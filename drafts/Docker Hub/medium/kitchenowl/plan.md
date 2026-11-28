@@ -47,7 +47,7 @@ Python version gap: upstream backend builds on Python 3.14, and the base here is
 - B: use `ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, the pin `apps/changedetection` uses to stay on 3.14. The node part is unused, but the base is the only 3.14 ContainerForge base with a verified digest.
 Pick A first. Fall back to B only if the backend fails on 3.15.
 
-Web: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f` (same as `apps/it-tools` and `apps/nginx`). It replaces upstream `nginx-unprivileged:stable-alpine`, because the musl build cannot be copied to Ubuntu.
+Web: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1` (same as `apps/it-tools` and `apps/nginx`). It replaces upstream `nginx-unprivileged:stable-alpine`, because the musl build cannot be copied to Ubuntu.
 
 ## 4. Dockerfile
 
@@ -96,7 +96,7 @@ WORKDIR /app/kitchenowl/backend
 ### Web (`apps/kitchenowl-web/Dockerfile`)
 
 ```dockerfile
-FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f
+FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1
 
 ARG VERSION
 USER root

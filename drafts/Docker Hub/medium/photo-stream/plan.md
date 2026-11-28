@@ -35,7 +35,7 @@ No `root/`, no `DOWNSTREAM_CHANGES.md` (not a `FROM` base). `etc/` is not needed
 ## 3. Base image
 
 - Build stage: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. Reason: Ruby and Jekyll need apt packages, and the ubuntu base is the generic userland.
-- Final stage: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f`. Reason: the site is static once built, so nginx serves it. The draft's runtime choice is nginx; ubuntu is the fallback only if Jekyll must run at container start (see section 10).
+- Final stage: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1`. Reason: the site is static once built, so nginx serves it. The draft's runtime choice is nginx; ubuntu is the fallback only if Jekyll must run at container start (see section 10).
 - Closest siblings: `apps/nginx` (runtime), `apps/it-tools` and `apps/theme-park` (nginx static sites), `apps/adguardhome-sync` (prebuilt binary layout reference only).
 
 ## 4. Dockerfile

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Browserless start for ContainerForge. Writable state lives in /config and /tmp; /app is read-only at runtime.
+set -e
 
 # create directory structure
 mkdir -p \

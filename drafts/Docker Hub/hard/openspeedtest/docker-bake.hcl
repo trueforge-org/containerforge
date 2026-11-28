@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://github.com/openspeedtest/Speed-Test versioning=loose
   // No releases or tags exist, so VERSION is a commit SHA on main.
+  // renovate: datasource=git-refs depName=https://github.com/openspeedtest/Speed-Test versioning=loose
   default = "f4263546f50694a154fdd27a03000390949068df"
 }
 

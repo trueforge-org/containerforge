@@ -68,5 +68,5 @@ EXPOSE 32168
 
 VOLUME /config
 
-WORKDIR /app/server
+WORKDIR /app/server/server
 CMD ["/start.sh"]

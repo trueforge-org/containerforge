@@ -63,3 +63,5 @@ COPY --chmod=0755 . /
 EXPOSE 8080
 
 VOLUME /config
+
+CMD ["/start.sh"]

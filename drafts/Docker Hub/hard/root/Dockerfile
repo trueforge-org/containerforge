@@ -4,8 +4,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83
 ARG VERSION
 ARG ROOT_SHA256
 ARG TARGETARCH
+# UNVERIFIED: 7.2.2 is a placeholder pin; confirm it exists and supports the ROOT python bindings.
 # renovate: datasource=pypi depName=notebook
-# UNVERIFIED: 7.6.5 is a placeholder pin; confirm it exists and supports the ROOT python bindings.
 ARG JUPYTER_VERSION=7.2.2
 USER root
 

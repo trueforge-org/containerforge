@@ -32,7 +32,7 @@ No defaults/, etc/ or health/ needed. `root/` is not used. No DOWNSTREAM_CHANGES
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:74b81362a2cf4b7f6efb8eb67baf0d1090ce56b38fc9e7a0dc11333b35179e1a`. Fits because the `novm` archive needs Java 17+ and the draft chose java17. Closest sibling: `apps/nzbhydra2` (java17 base, downloaded archive, `/config` data). UNVERIFIED: that the java17 base ships a JRE with all modules SongKong needs (bundled-JVM variant is the fallback; then use the ubuntu base).
+`FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8`. Fits because the `novm` archive needs Java 17+ and the draft chose java17. Closest sibling: `apps/nzbhydra2` (java17 base, downloaded archive, `/config` data). UNVERIFIED: that the java17 base ships a JRE with all modules SongKong needs (bundled-JVM variant is the fallback; then use the ubuntu base).
 
 ## 4. Dockerfile
 

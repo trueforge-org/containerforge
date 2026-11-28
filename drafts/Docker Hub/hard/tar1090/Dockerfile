@@ -36,7 +36,7 @@ USER root
 # UNVERIFIED: which of these the nginx base already provides; apt skips installed packages.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        librtlsdr0 libusb-1.0-0 libncurses6 libzstd1 && \
+        librtlsdr0 libusb-1.0-0 libncurses6 libzstd1 jq && \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /src/readsb/readsb /usr/local/bin/readsb

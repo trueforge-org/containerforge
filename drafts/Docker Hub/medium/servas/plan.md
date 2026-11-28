@@ -45,7 +45,7 @@ The final stage is `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b143
 1. `ARG VERSION=1.2.0`, `ARG TARGETARCH`.
 2. Build stage A (composer): fetch the source archive (sha256 pinned), `composer install --no-dev --optimize-autoloader --no-plugins --no-scripts`, then `composer dump-autoload --no-dev --classmap-authoritative`. Use a PHP CLI with composer; check what the ContainerForge build base provides (UNVERIFIED).
 3. Build stage B (assets): `npm install` and `npm run build` from `package.json`, `.npmrc`, `vite.config.js`, `resources/` (upstream's copy list).
-4. Final stage: `apt-get install --no-install-recommends` the pinned PHP packages from section 3 and `mariadb-client`, `sqlite3`, `nginx` (or the nginx base `ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f` if its layout fits; check `apps/nginx`). Remove apt lists.
+4. Final stage: `apt-get install --no-install-recommends` the pinned PHP packages from section 3 and `mariadb-client`, `sqlite3`, `nginx` (or the nginx base `ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1` if its layout fits; check `apps/nginx`). Remove apt lists.
 5. Copy the app from build stage A and the build output from B into `/app`, with `public/build`. Remove `docker/` as upstream does.
 6. Listen on a non-root port: set nginx `listen 8080` (or the chosen high port) and `EXPOSE 8080`. Port 80 needs root. This is a deliberate change from upstream `:80`; record it in the PR.
 7. License: copy `LICENSE` to `/usr/share/licenses/servas/LICENSE`. GPL-3.0.

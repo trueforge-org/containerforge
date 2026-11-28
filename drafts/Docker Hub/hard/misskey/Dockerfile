@@ -81,3 +81,5 @@ COPY --chmod=0755 . /
 EXPOSE 3000
 
 VOLUME /config
+
+CMD ["/start.sh"]

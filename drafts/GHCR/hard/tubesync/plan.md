@@ -34,7 +34,7 @@ No `root/`. No `DOWNSTREAM_CHANGES.md`. Closest Python siblings: `apps/bazarr` (
 
 ## 3. Base image
 
-Runtime: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`, matching `apps/bazarr`. Upstream is Python with Django, so the Python base fits. Alternative: `ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f` if the web layer is nginx-first. Decision needed (section 10). Do not install Python from apt; the base provides it. s6-overlay is not provided by the base; decide whether to use it or a simpler supervisor (see section 7).
+Runtime: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`, matching `apps/bazarr`. Upstream is Python with Django, so the Python base fits. Alternative: `ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1` if the web layer is nginx-first. Decision needed (section 10). Do not install Python from apt; the base provides it. s6-overlay is not provided by the base; decide whether to use it or a simpler supervisor (see section 7).
 
 ## 4. Dockerfile
 

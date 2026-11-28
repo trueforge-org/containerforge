@@ -10,7 +10,7 @@ variable "VERSION" {
 }
 
 variable "SRC_SHA256" {
-  // UNVERIFIED: fill in the sha256 of the 2026.11.0 tag tarball before building. Bump by hand with VERSION.
+  // UNVERIFIED: fill in the sha256 of the 2026.11.1 tag tarball before building. Bump by hand with VERSION.
   default = ""
 }
 

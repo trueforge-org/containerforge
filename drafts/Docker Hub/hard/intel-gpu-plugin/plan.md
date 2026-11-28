@@ -5,7 +5,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `0.37.1` (GitHub release `v0.37.1`, published 2026-10-02; matches the draft tag). The release has no attached assets, so the binary must be built from source. |
+| Version | `0.37.2` (bumped by renovate from `0.37.1`, GitHub release `v0.37.1` published 2026-10-02; Docker Hub and the bake file are at 0.37.2). The release has no attached assets, so the binary must be built from source. |
 | Renovate | `// renovate: datasource=github-releases depName=intel/intel-device-plugins-for-kubernetes versioning=semver` (tags are `v0.37.1`; confirm the `v` prefix is stripped by renovate, as in `apps/adguardhome-sync`). |
 | License | `Apache-2.0` (file header of the upstream Dockerfile and repo `LICENSE`, 11357 bytes). |
 | Source URL | https://github.com/intel/intel-device-plugins-for-kubernetes |
@@ -47,7 +47,7 @@ Final stage:
 
 ## 5. docker-bake.hcl
 
-`APP = "intel-gpu-plugin"`, `VERSION = "0.37.1"` with the renovate comment from section 1, `LICENSE = "Apache-2.0"`, `SOURCE = "https://github.com/intel/intel-device-plugins-for-kubernetes"`. Targets: `docker-metadata-action`, `image` (args `VERSION`, OCI labels), `image-local`, `image-all` (amd64, arm64; the plugin is Intel-GPU/x86 hardware oriented but compiles for arm64), `group "default"`. `docker buildx bake --print`.
+`APP = "intel-gpu-plugin"`, `VERSION = "0.37.2"` with the renovate comment from section 1, `LICENSE = "Apache-2.0"`, `SOURCE = "https://github.com/intel/intel-device-plugins-for-kubernetes"`. Targets: `docker-metadata-action`, `image` (args `VERSION`, OCI labels), `image-local`, `image-all` (amd64, arm64; the plugin is Intel-GPU/x86 hardware oriented but compiles for arm64), `group "default"`. `docker buildx bake --print`.
 
 ## 6. settings.yaml
 
@@ -111,9 +111,9 @@ cd apps/intel-gpu-plugin
 docker buildx bake --print
 docker buildx bake --set image-local.platform=linux/amd64 image-local
 docker run --rm -d --name intel-gpu-plugin-probe --read-only --tmpfs /tmp \
-  -v intel-gpu-plugin-probe-config:/config intel-gpu-plugin:0.37.1
+  -v intel-gpu-plugin-probe-config:/config intel-gpu-plugin:0.37.2
 docker logs intel-gpu-plugin-probe
-forgetool containers test --image intel-gpu-plugin:0.37.1 --config ./apps/intel-gpu-plugin/container-test.yaml
+forgetool containers test --image intel-gpu-plugin:0.37.2 --config ./apps/intel-gpu-plugin/container-test.yaml
 docker rm -f intel-gpu-plugin-probe; docker volume rm intel-gpu-plugin-probe-config
 ```
 Expected readiness signal: UNVERIFIED (plugin startup log line, likely a "GPU device plugin" / device scan message). For a fuller check, run with `-v /var/lib/kubelet/device-plugins:/var/lib/kubelet/device-plugins --device /dev/dri` on a node with an Intel GPU, or in a kind/k3s cluster.

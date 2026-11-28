@@ -33,7 +33,7 @@ No `defaults/`, no `root/`, no DOWNSTREAM_CHANGES.md.
 
 1. `ARG VERSION`, `ARG TARGETARCH` (values `amd64`/`arm64` match asset names directly), `USER root`.
 2. `curl -fL -o /tmp/portainer.tar.gz https://github.com/portainer/portainer/releases/download/${VERSION}/portainer-${VERSION}-linux-${TARGETARCH}.tar.gz` and `curl -fL -o /tmp/portainer.sha256 .../portainer-${VERSION}-linux-${TARGETARCH}-checksum.txt`; verify with `sha256sum` against the tarball hash.
-3. `tar xzf /tmp/portainer.tar.gz -C /tmp/pt`; `mkdir -p /app`; move binary to `/app/portainer`, `public` to `/app/public`, `mustache-templates` to `/app/mustache-templates`. Portainer looks for assets relative to the working dir (upstream uses `/public`), so set `--assets /app/public` (UNVERIFIED flag) or symlink `/public -> /app/public`.
+3. `tar xzf /tmp/portainer.tar.gz -C /tmp/pt`; `mkdir -p /app`; move binary to `/app/portainer`, `public` to `/app/public`, `mustache-templates` to `/app/mustache-templates`. Portainer looks for assets relative to the working dir (upstream uses `/public`), so set `--assets /app` (the dir that holds `public/` and `mustache-templates/`; UNVERIFIED flag) or symlink `/public -> /app/public`.
 4. Licenses: `curl` the repo `LICENSE` at tag `${VERSION}` into `/usr/share/licenses/portainer/LICENSE` (the archive does not necessarily contain it; UNVERIFIED).
 5. `chown -R apps:apps /app && chmod -R 755 /app`; `rm -rf /tmp/*`.
 6. `ENV HOME=/config` (upstream cache `/.cache` per the draft is replaced by `XDG_CACHE_HOME=/tmp/cache`).
@@ -62,7 +62,7 @@ Header, `schema_version: 1`, `upstream_env_url: "https://github.com/portainer/po
 
 ## 7. start.sh
 
-`mkdir -p /config /tmp/cache`; export `XDG_CACHE_HOME=/tmp/cache`; no seeding (Portainer initialises its own DB in the data dir); final: `exec /app/portainer --data "${PORTAINER_DATA:-/config}" --bind "${PORTAINER_BIND:-:9000}" --bind-https "${PORTAINER_BIND_HTTPS:-:9443}" --tunnel-port "${PORTAINER_TUNNEL_PORT:-8000}" --assets /app/public` (flag names UNVERIFIED, confirm with `--help`). `:9000` binds all interfaces. No TLS key written to /app: Portainer self-generates certs in the data dir. Admin password is set in the UI on first start within 5 minutes (UNVERIFIED current behaviour).
+`mkdir -p /config /tmp/cache`; export `XDG_CACHE_HOME=/tmp/cache`; no seeding (Portainer initialises its own DB in the data dir); final: `exec /app/portainer --data "${PORTAINER_DATA:-/config}" --bind "${PORTAINER_BIND:-:9000}" --bind-https "${PORTAINER_BIND_HTTPS:-:9443}" --tunnel-port "${PORTAINER_TUNNEL_PORT:-8000}" --assets /app` (flag names UNVERIFIED, confirm with `--help`). `:9000` binds all interfaces. No TLS key written to /app: Portainer self-generates certs in the data dir. Admin password is set in the UI on first start within 5 minutes (UNVERIFIED current behaviour).
 
 ## 8. container-test.yaml
 

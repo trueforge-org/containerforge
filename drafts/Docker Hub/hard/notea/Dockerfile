@@ -83,3 +83,5 @@ EXPOSE 3000 9000
 VOLUME /config
 
 WORKDIR /app/notea
+
+CMD ["/start.sh"]

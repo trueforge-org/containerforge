@@ -21,7 +21,7 @@
 - No `root/`. No `DOWNSTREAM_CHANGES.md`.
 
 ## 3. Base image
-`FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f` (draft names nginx as runtime; the overlay is nginx config). Closest siblings: `apps/nginx` base, `apps/it-tools`, `apps/theme-park`. UNVERIFIED: the base nginx has the modules the config needs (`slice`, `stream`, `stream_ssl_preread`, `realip`); check `nginx -V`. If missing, fall back to ubuntu + apt `nginx-full`, pinned.
+`FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1` (draft names nginx as runtime; the overlay is nginx config). Closest siblings: `apps/nginx` base, `apps/it-tools`, `apps/theme-park`. UNVERIFIED: the base nginx has the modules the config needs (`slice`, `stream`, `stream_ssl_preread`, `realip`); check `nginx -V`. If missing, fall back to ubuntu + apt `nginx-full`, pinned.
 
 ## 4. Dockerfile
 1. `ARG VERSION`, `USER root`.

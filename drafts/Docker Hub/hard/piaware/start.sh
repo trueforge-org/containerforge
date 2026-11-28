@@ -26,7 +26,7 @@ trap 'cleanup; exit 0' TERM INT
 # Look for an RTL-SDR (USB character device under /dev/bus/usb).
 # UNVERIFIED: the device check. It is a rough test and does not check the vendor ID.
 receiver=false
-if find /dev/bus/usb -mindepth 2 -maxdepth 2 -type c 2>/dev/null | grep -q .; then
+if [[ -n "$(find /dev/bus/usb -mindepth 2 -maxdepth 2 -type c 2>/dev/null || true)" ]]; then
   receiver=true
 fi
 

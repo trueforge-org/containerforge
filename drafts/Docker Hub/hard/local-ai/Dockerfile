@@ -47,3 +47,5 @@ EXPOSE 8080
 
 VOLUME /config
 WORKDIR /config
+
+CMD ["/start.sh"]

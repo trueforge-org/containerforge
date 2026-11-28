@@ -3,6 +3,7 @@
 timeoutSeconds: 300
 tcp:
 - port: '3000'
+- port: '3001'
 filePaths:
 - /app/bin/bitcoin-qt
 - /app/bin/bitcoind

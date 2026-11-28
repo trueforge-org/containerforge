@@ -10,8 +10,8 @@ variable "VERSION" {
 }
 
 variable "OBS_VERSION" {
-  // renovate: datasource=repology depName=ubuntu_26_04/obs-studio versioning=loose
   // UNVERIFIED: this lookup may not work in CI, otherwise bump by hand
+  // renovate: datasource=repology depName=ubuntu_26_04/obs-studio versioning=loose
   default = "32.1.0"
 }
 

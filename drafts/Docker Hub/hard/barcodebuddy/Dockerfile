@@ -47,6 +47,7 @@ RUN echo "*** Installing Barcode Buddy ***" && \
     /etc/nginx/nginx.conf && \
   echo "*** Creating data link and license ***" && \
   ln -s /config /data && \
+  touch /app/.isdocker && \
   mkdir -p /usr/share/licenses/barcodebuddy && \
   cp /app/bbuddy/LICENSE.md /usr/share/licenses/barcodebuddy/LICENSE && \
   echo "*** Cleaning Up ***" && \

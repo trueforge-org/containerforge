@@ -6,7 +6,8 @@ USER root
 
 # apps/python-node was removed from this repo (apps/budge still pulls this image).
 # UNVERIFIED: Node major in this image; the upstream image uses Node 24.
-ENV NODE_ENV=production \
+ENV HOME=/config \
+    NODE_ENV=production \
     npm_config_cache=/tmp/.npm
 
 # No upstream checksum for the source archive (HTTPS only).

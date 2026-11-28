@@ -5,11 +5,11 @@
 
 | Item | Value |
 |---|---|
-| Version | `2026.11.0` (latest release, published 2026-11-12). Tags have no `v` prefix. Matches the draft. |
+| Version | `2026.11.1` (latest release, published 2026-11-26). Tags have no `v` prefix. Matches the draft. |
 | Renovate | `datasource=github-releases depName=misskey-dev/misskey versioning=loose` (calendar versions, not strict semver) |
 | License | AGPL-3.0 (`AGPL-3.0-only` per the `SPDX-License-Identifier` headers; LICENSE is the AGPL v3 text) |
 | Source | https://github.com/misskey-dev/misskey |
-| Download | `https://github.com/misskey-dev/misskey/archive/refs/tags/2026.11.0.tar.gz` (same for both arches). No release binary, so it is a source build. No git submodules (no `.gitmodules`). |
+| Download | `https://github.com/misskey-dev/misskey/archive/refs/tags/2026.11.1.tar.gz` (same for both arches). No release binary, so it is a source build. No git submodules (no `.gitmodules`). |
 | Checksum | None published. Pin the sha256 of the tag tarball as an `ARG` (compute at implementation time). UNVERIFIED value. |
 | Upstream Dockerfile | Reviewed `2026.11.0/Dockerfile`: `node:26.13.1-trixie` build stages, `pnpm i --frozen-lockfile`, `pnpm build`, a target-arch stage for native modules, runtime `node:...-slim` with `ffmpeg tini curl libjemalloc2`, `HEALTHCHECK` through `healthcheck.sh`, `CMD ["node", "scripts/start.mjs", "--migrate"]`. |
 | Node and pnpm | `.node-version` is `26.13.1`. `packageManager` is `pnpm@12.17.0`. The `ghcr.io/trueforge-org/python-node` Node version is UNVERIFIED (budge's Dockerfile mentions Node 24). If it is older than 26, install the exact Node from `nodejs.org` or `corepack`, otherwise the build may fail. |
@@ -56,7 +56,7 @@ Final stage (python-node):
 ## 5. docker-bake.hcl
 
 - `APP=misskey`, `LICENSE=AGPL-3.0-only`, `SOURCE=https://github.com/misskey-dev/misskey`.
-- `VERSION` `2026.11.0` with `// renovate: datasource=github-releases depName=misskey-dev/misskey versioning=loose`; extra `SRC_SHA256` (manual bump). Both are passed as `args`.
+- `VERSION` `2026.11.1` with `// renovate: datasource=github-releases depName=misskey-dev/misskey versioning=loose`; extra `SRC_SHA256` (manual bump). Both are passed as `args`.
 - Standard four targets plus `group "default"`. Check with `docker buildx bake --print`. `image-all` builds natively for both arches (slow, so consider building arm64 on a native runner).
 
 ## 6. settings.yaml
@@ -159,11 +159,11 @@ cd apps/misskey
 docker buildx bake --print
 docker buildx bake --set image-local.platform=linux/amd64 image-local
 docker volume create misskey-probe-config
-docker run --rm -d --name misskey-probe --read-only --tmpfs /tmp -v misskey-probe-config:/config misskey:2026.11.0
+docker run --rm -d --name misskey-probe --read-only --tmpfs /tmp -v misskey-probe-config:/config misskey:2026.11.1
 docker logs -f misskey-probe        # no env: expect the "MISSKEY_URL and DATABASE_PASSWORD are not set" line and the stub on 3000
 docker rm -f misskey-probe; docker volume rm misskey-probe-config
 ```
-Then do a real run with the `postgresql` and `valkey` images on one network and the required env set. Expect migrations followed by a "Now listening on port 3000" style log and `curl http://localhost:3000/healthz` returning 200. Run `forgetool containers test --image misskey:2026.11.0 --config ./apps/misskey/container-test.yaml`.
+Then do a real run with the `postgresql` and `valkey` images on one network and the required env set. Expect migrations followed by a "Now listening on port 3000" style log and `curl http://localhost:3000/healthz` returning 200. Run `forgetool containers test --image misskey:2026.11.1 --config ./apps/misskey/container-test.yaml`.
 
 ## 12. PR checklist
 

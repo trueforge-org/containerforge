@@ -55,7 +55,7 @@ No apt packages. `plexapi>=4.7.0` is a lower bound only (pure Python); UNVERIFIE
 ## 5. docker-bake.hcl
 
 - `APP = "plex-playlist-sync"`
-- `VERSION`: `// renovate: datasource=github-releases depName=rnagabhyrava/plex-playlist-sync versioning=semver` + `default = "1.0.2"` (renovate will find nothing newer, the repo is archived).
+- `VERSION`: `// renovate: datasource=github-releases depName=rnagabhyrava/plex-playlist-sync extractVersion=^v(?<version>.+)$ versioning=semver` + `default = "1.0.2"` (renovate will find nothing newer, the repo is archived).
 - `LICENSE = "GPL-3.0-only"` pending the check in section 1; `SOURCE = "https://github.com/rnagabhyrava/plex-playlist-sync"`
 - Four standard targets and the default group as in `apps/adguardhome-sync/docker-bake.hcl`; validate with `docker buildx bake --print`.
 

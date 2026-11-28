@@ -34,7 +34,7 @@ No `defaults/`, no `root/`. No `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 ## 3. Base image
 
-Recommended: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f`.
+Recommended: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1`.
 
 Why: the report is an HTML page served by a web server. `apps/nginx/Dockerfile` already provides nginx on the same ubuntu base (`ghcr.io/trueforge-org/ubuntu:26.4@sha256:19cb2ce...`), so nginx does not need to be installed again. goaccess is then the only package added with apt.
 

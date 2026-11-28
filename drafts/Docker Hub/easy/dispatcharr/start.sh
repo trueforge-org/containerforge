@@ -48,7 +48,7 @@ if [[ "$ROLE" == "web" ]]; then
   fi
 
   # nginx answers 502 until uwsgi is up, so the port opens even without a database
-  nginx -g 'daemon off;' -c /etc/dispatcharr/nginx.conf &
+  nginx -g 'daemon off;' -c /etc/dispatcharr/nginx.conf -e /tmp/nginx/error.log &
   NGINX_PID=$!
 
   wait_for_database

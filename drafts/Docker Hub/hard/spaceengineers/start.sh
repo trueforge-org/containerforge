@@ -30,6 +30,6 @@ PUBLIC_IP="${PUBLIC_IP:-}"
 
 # UNVERIFIED: the exe location and the -noconsole/-ignorelastsession/-path flags come from community guides,
 # not the upstream entrypoint, which could not be read. Check them against the upstream image.
-cd "${GAME_DIR}"
-exec wine "${GAME_DIR}/DedicatedServer64/SpaceEngineersDedicated.exe" \
+cd "${GAME_DIR}/DedicatedServer64"
+exec wine SpaceEngineersDedicated.exe \
   -noconsole -ignorelastsession -path "Z:\\config\\instances\\${INSTANCE_NAME}"

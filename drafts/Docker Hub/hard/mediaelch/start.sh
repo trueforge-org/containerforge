@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # MediaElch wrapper for ContainerForge. The web desktop itself is the kasmvnc start script, which is not re-implemented here.
+set -euo pipefail
 
 # create directory structure
 mkdir -p \

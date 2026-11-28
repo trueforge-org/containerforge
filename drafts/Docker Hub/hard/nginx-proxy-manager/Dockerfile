@@ -70,6 +70,7 @@ RUN set -eux; \
     cp -a /src/backend/. /out/app/; \
     cp -a /src/frontend/dist /out/app/frontend; \
     cp -a /src/docker/rootfs/etc/nginx /out/etc/nginx; \
+    cp /src/docker/rootfs/etc/letsencrypt.ini /out/etc/letsencrypt.ini; \
     cp -a /src/docker/rootfs/var/www/html /out/var/www/html; \
     cp /src/LICENSE /out/licenses/LICENSE; \
     rm -rf /tmp/yarn /tmp/npm
@@ -98,6 +99,7 @@ RUN ln -s /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx
 
 COPY --from=app /out/app /app/npm
 COPY --from=app /out/etc/nginx /etc/nginx
+COPY --from=app /out/etc/letsencrypt.ini /etc/letsencrypt.ini
 COPY --from=app /out/var/www/html /var/www/html
 COPY --from=app /out/licenses/LICENSE /usr/share/licenses/nginx-proxy-manager/LICENSE
 

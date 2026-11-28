@@ -41,10 +41,10 @@ Why: the vendor payload is a .NET 9 app plus Python modules that install their o
 2. `ENV HOME=/config DOTNET_ROOT=/app/dotnet PATH=/app/dotnet:$PATH DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1 DOTNET_RUNNING_IN_CONTAINER=true`, plus the writable-path overrides from section 9.
 3. `apt-get install -y --no-install-recommends libicu-dev libgomp1 libgl1 libglib2.0-0 libsm6 libxext6 libxrender1 ffmpeg` (inferred: needed by the vision modules' OpenCV/torch wheels; drop whatever the first run does not need; `libicu`, `libssl3`, `unzip`, `curl` are in the base). No pin because these are not tied to `VERSION`.
 4. .NET runtime: `curl -fsSL https://dot.net/v1/dotnet-install.sh -o /tmp/dotnet-install.sh && bash /tmp/dotnet-install.sh -c 9.0 --install-dir /app/dotnet --runtime aspnetcore` (the server needs `Microsoft.AspNetCore.App`, which the `--runtime dotnet` used by webgrabplus does NOT include).
-5. Server: `case "$TARGETARCH" in amd64) ARCH=x64;; arm64) ARCH=arm64;; esac`; download the zip for `Ubuntu_${ARCH}`, verify the pinned sha256, `unzip`, `dpkg-deb -x *.deb /tmp/cpai`, `mkdir -p /app/server && cp -a /tmp/cpai/usr/bin/codeproject.ai-server-${VERSION}/. /app/server/` (do NOT `dpkg -i`: its postinst runs `setup.sh` which downloads runtimes into `/usr/bin` and expects systemd). Keep `modules/`, `runtimes/`, `downloads/` directories.
+5. Server: `case "$TARGETARCH" in amd64) ARCH=x64;; arm64) ARCH=arm64;; esac`; download the zip for `Ubuntu_${ARCH}`, verify the pinned sha256, `unzip`, `dpkg-deb -x *.deb /tmp/cpai`, `mkdir -p /app/server && cp -a /tmp/cpai/usr/bin/codeproject.ai-server-${VERSION}/. /app/server/` (do NOT `dpkg -i`: its postinst runs `setup.sh` which downloads runtimes into `/usr/bin` and expects systemd). Keep `modules/`, `runtimes/`, `downloads/` directories. The deb directory holds the `server/` subfolder, so the DLL ends up at `/app/server/server/CodeProject.AI.Server.dll` and LICENCE.md at `/app/server/LICENCE.md`.
 6. Licenses: copy `/app/server/LICENCE.md` to `/usr/share/licenses/codeproject-ai-server/LICENCE.md` (SSPL text).
 7. Settings dir symlink: `mkdir -p /etc/codeproject && ln -s /config/settings /etc/codeproject/ai` (the symlink target is created by `start.sh`; the link itself is baked into the image so a read-only rootfs is fine).
-8. `chown -R apps:apps /app`, cleanup `rm -rf /tmp/* /var/lib/apt/lists/*`; `USER apps`; `COPY --chmod=0755 . /`; `EXPOSE 32168`; `VOLUME /config`; `WORKDIR /app/server`.
+8. `chown -R apps:apps /app`, cleanup `rm -rf /tmp/* /var/lib/apt/lists/*`; `USER apps`; `COPY --chmod=0755 . /`; `EXPOSE 32168`; `VOLUME /config`; `WORKDIR /app/server/server`.
 
 ## 5. docker-bake.hcl
 
@@ -80,7 +80,7 @@ export ModuleOptions__RuntimesDirPath=/config/runtimes
 export ModuleOptions__DownloadedModulePackagesDirPath=/config/downloads/modules/packages
 export ModuleOptions__DownloadedModelsPackagesDirPath=/config/downloads/models
 export TMPDIR=/tmp
-cd /app/server
+cd /app/server/server
 exec /app/dotnet/dotnet CodeProject.AI.Server.dll
 ```
 Idempotent. UNVERIFIED: the `/app/preinstalled-modules` source path (the deb installs modules under `/app/server/modules`; the docs only name `/app/preinstalled-modules` for the Docker image); that the server reads the `ModuleOptions__*` env overrides (standard ASP.NET configuration, `appsettings.json` keys confirmed) and where the logs directory is resolved (`LoggingDir: "logs"` relative to the root). If env overrides are ignored, fall back to a seeded `/config/appsettings.override.json`... only if the server loads it; otherwise this app is blocked for read-only `/app`. Do not use `start.sh` shipped by the vendor (it runs `open` and sleeps).
@@ -96,7 +96,7 @@ http:
 - port: '32168'
   path: /
 filePaths:
-- /app/server/CodeProject.AI.Server.dll
+- /app/server/server/CodeProject.AI.Server.dll
 - /app/dotnet/dotnet
 - /usr/share/licenses/codeproject-ai-server/LICENCE.md
 ```

@@ -33,7 +33,7 @@ apps/h5ai/
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:1e4f20bfcf614853820179bb28127b1375061c09f565bb7010495845d4742c9f` (nginx already installed, pinned to VERSION there; PHP added with apt). Alternative from draft: ubuntu base plus `nginx`; rejected to avoid duplicating the nginx install. Note the nginx image CMD uses `/config/nginx.conf`; we override with our own start.sh. Closest siblings: `apps/it-tools` (nginx static), `apps/bookstack` (PHP 8.5 on ubuntu).
+`FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1` (nginx already installed, pinned to VERSION there; PHP added with apt). Alternative from draft: ubuntu base plus `nginx`; rejected to avoid duplicating the nginx install. Note the nginx image CMD uses `/config/nginx.conf`; we override with our own start.sh. Closest siblings: `apps/it-tools` (nginx static), `apps/bookstack` (PHP 8.5 on ubuntu).
 
 ## 4. Dockerfile
 

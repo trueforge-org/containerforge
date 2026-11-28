@@ -42,7 +42,7 @@ A pure Python script with pip dependencies, so the python base (with `/app/venv`
 
 ## 4. Dockerfile
 
-1. `FROM` above, `ARG VERSION`, `ARG GODADDYPY_VERSION=2.2.6`, `ARG PIF_VERSION=0.8.2`, each pip ARG preceded by `# renovate: datasource=pypi depName=<name>` (pattern from `apps/changedetection`'s `PLAYWRIGHT_VERSION`).
+1. `FROM` above, `ARG VERSION`, `ARG GODADDYPY_VERSION=2.5.1` (bumped from the upstream-tested 2.2.6 by Renovate), `ARG PIF_VERSION=0.8.2`, each pip ARG preceded by `# renovate: datasource=pypi depName=<name>` (pattern from `apps/changedetection`'s `PLAYWRIGHT_VERSION`).
 2. `USER root`. No apt packages: the python base already has `curl`, `ca-certificates` and the venv. Do not add `apt-get install`.
 3. One `RUN`:
    - `mkdir -p /app/bin /usr/share/licenses/godaddy-ddns`
@@ -173,7 +173,7 @@ No `tcp`/`http` probe because `settings.yaml` lists no ports. The test runs with
 - `pif` is GPL 2.0/LGPL 2.1 per PyPI metadata (UNVERIFIED which of the two applies, the package is unmaintained since 2016). It also calls third party "what is my IP" services (`pif` default sources, UNVERIFIED which) and the script sets `urllib3.disable_warnings` for unverified HTTPS, which suggests some lookups skip TLS verification. Needs review before shipping.
 - The GoDaddy production DNS API has reportedly been restricted to accounts with enough domains or a qualifying plan (UNVERIFIED, not checked against GoDaddy documentation). Users may get 403 even with correct keys. Mention in the PR.
 - Draft caveats: needs a GoDaddy API key and secret (handled: idle with message). The chart's `:latest` tag is a Docker Hub image last pushed 2020-04-28, older than the master fix; this plan pins the commit instead.
-- `godaddypy` pinned to 2.2.6 to match upstream's tested set; 2.5.1 exists (API compatibility UNVERIFIED). Renovate would propose it; test before merging.
+- `godaddypy` is at 2.5.1 in the Dockerfile (Renovate bump); upstream tested 2.2.6. API compatibility of 2.5.1 is UNVERIFIED, test before merging.
 - Python 3.15 compatibility of `pif`/`godaddypy` is UNVERIFIED (fallback in section 3).
 - The short SHA as `VERSION` gives a non-semver tag; the script has no real version number.
 - arm64: no blocker, everything is pure Python (the upstream Docker Hub image is amd64 only, which does not matter here).

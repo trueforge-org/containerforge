@@ -10,8 +10,8 @@ variable "VERSION" {
 }
 
 variable "MONGODB_VERSION" {
-  // renovate: datasource=github-tags depName=mongodb/mongo extractVersion=^r(?<version>\d+\.\d+\.\d+)$ versioning=semver
   // UNVERIFIED: restrict to the 8.0 line with allowedVersions, Omada v6 is tested with MongoDB 8.0
+  // renovate: datasource=github-tags depName=mongodb/mongo extractVersion=^r(?<version>\d+\.\d+\.\d+)$ versioning=semver
   default = "8.0.38"
 }
 

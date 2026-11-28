@@ -23,5 +23,5 @@ export TMPDIR=/tmp
 
 # UNVERIFIED: logs are written under the install root (LoggingDir "logs"). If the server writes to /app/server/logs,
 # this fails on the read-only rootfs. Check the first run.
-cd /app/server
+cd /app/server/server
 exec /app/dotnet/dotnet CodeProject.AI.Server.dll

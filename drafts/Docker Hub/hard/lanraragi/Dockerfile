@@ -90,3 +90,5 @@ EXPOSE 3000
 VOLUME /config
 
 WORKDIR /config
+
+CMD ["/start.sh"]

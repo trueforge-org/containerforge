@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=docker depName=slechev/openwebrxplus-softmbe versioning=loose
   // Must match the openwebrx package version in the Dockerfile (the OpenWebRX+ PPA tracks the app version).
+  // renovate: datasource=docker depName=slechev/openwebrxplus-softmbe versioning=loose
   default = "1.2.131"
 }
 

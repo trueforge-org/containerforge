@@ -5,7 +5,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | v6-40-04 (GitHub release 2026-08-27; the version in the asset name is 6.40.04) |
+| Version | v6-40-04 (GitHub release 2026-08-27; the version in the asset name is 6.40.04). The bake file now tracks v6-42-00 (renovate); UNVERIFIED that a `ubuntu26.04-gcc15.2` asset exists for it. |
 | Draft tag | `bgameiro/arch-cern-root:latest` (Arch, pacman). Not used. |
 | Renovate | `datasource=github-releases depName=root-project/root`, tags look like `v6-40-04`, so `versioning=regex:^v(?<major>\d+)-(?<minor>\d+)-(?<patch>\d+)$`. UNVERIFIED: that renovate's regex versioning accepts the leading-zero patch `04`; test with `renovate-config-validator` or a dry run. |
 | License | LGPL-2.1-or-later (from memory of the repo's LICENSE). UNVERIFIED: not re-fetched in this session. |
@@ -35,7 +35,7 @@ The release tarball is built for Ubuntu 26.04 with gcc 15.2, so it matches the u
 
 ## 4. Dockerfile
 
-1. `ARG VERSION` (value `v6-40-04`) and `ARG ROOT_SHA256`, `ARG TARGETARCH`, then `USER root`.
+1. `ARG VERSION` (value `v6-42-00`, as in the bake file) and `ARG ROOT_SHA256`, `ARG TARGETARCH`, then `USER root`.
 2. Fail fast on arm64: `test "${TARGETARCH}" = "amd64"` with a clear message, because no arm64 asset exists.
 3. `apt-get install -y --no-install-recommends` the runtime libraries ROOT needs (UNVERIFIED list; derive it with `ldd` against `/app/root/bin/root.exe` in the first build, typical: `libtbb12`, `libxpm4`, `libxft2`, `libxext6`, `libx11-6`, `libssl3t64`, `libgl1`, `libglu1-mesa`, `libpng16-16t64`, `libjpeg-turbo8`, `libgsl28`, `libfftw3-double3`, `python3`, `python3-venv`, `python3-numpy`, `python3-dev` only if PyROOT needs headers), plus `ca-certificates`, `curl`. Pin only when a package is the shipped product (none is).
 4. Download, verify and extract:
@@ -61,7 +61,7 @@ The release tarball is built for Ubuntu 26.04 with gcc 15.2, so it matches the u
 variable "APP" { default = "root" }
 variable "VERSION" {
   // renovate: datasource=github-releases depName=root-project/root versioning=regex:^v(?<major>\d+)-(?<minor>\d+)-(?<patch>\d+)$
-  default = "v6-40-04"
+  default = "v6-42-00"
 }
 variable "LICENSE" { default = "LGPL-2.1-or-later" }
 variable "SOURCE" { default = "https://github.com/root-project/root" }
@@ -131,9 +131,9 @@ docker buildx bake --print
 docker buildx bake --set image-local.platform=linux/amd64 image-local
 docker volume create root-probe-config
 docker run --rm -d --name root-probe --read-only --tmpfs /tmp \
-  -v root-probe-config:/config root:v6-40-04
+  -v root-probe-config:/config root:v6-42-00
 docker logs -f root-probe
-forgetool containers test --image root:v6-40-04 --config ./apps/root/container-test.yaml
+forgetool containers test --image root:v6-42-00 --config ./apps/root/container-test.yaml
 docker rm -f root-probe; docker volume rm root-probe-config
 ```
 

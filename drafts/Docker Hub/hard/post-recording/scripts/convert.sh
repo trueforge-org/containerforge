@@ -21,10 +21,10 @@ fi
 # Chapters (comchap) or ad removal (comcut). UNVERIFIED: the exact CLI of comchap/comcut.
 case "${POST_PROCESS:-comchap}" in
   comchap|comcut)
-    "/usr/local/bin/${POST_PROCESS:-comchap}" "$work/$stem.$fmt" || echo "${POST_PROCESS} failed for $src" >&2
+    "/usr/local/bin/${POST_PROCESS:-comchap}" "$work/$stem.$fmt" || echo "${POST_PROCESS:-comchap} failed for $src" >&2
     ;;
   *)
-    echo "unknown POST_PROCESS: ${POST_PROCESS}" >&2
+    echo "unknown POST_PROCESS: ${POST_PROCESS:-}" >&2
     ;;
 esac
 
