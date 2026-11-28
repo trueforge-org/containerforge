@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=lklynet/aurral versioning=semver
-  default = "3.1.0"
+  default = "3.2.0"
 }
 
 variable "LICENSE" {
