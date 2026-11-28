@@ -5,9 +5,9 @@
 
 | Item | Value |
 | --- | --- |
-| Version | `v2026.11.24-8752.ga8c0f05` (latest GitHub release of DIYgod/RSSHub, published 2026-11-24 per the API; the release tag changes almost daily) |
+| Version | `v2026.11.28-8778.g2b431b5` (latest GitHub release of DIYgod/RSSHub, published 2026-11-28 per the bake file; the plan was first written against v2026.11.24-8752.ga8c0f05; the release tag changes almost daily) |
 | Draft tag | `browserless/chrome:1.61.1-chrome-stable` (linked as the source repository, https://github.com/browserless/chrome). The draft's source and link point at the Chrome sidecar. The real application is DIYgod/RSSHub. The plan packages RSSHub and does not package browserless. |
-| Renovate | `datasource=github-releases depName=DIYgod/RSSHub versioning=loose`. UNVERIFIED: whether the git-describe style tag (`v2026.11.24-8752.ga8c0f05`) is accepted as a valid version by renovate's loose versioning, and whether the daily churn is acceptable (consider pinning updates to weekly in the renovate config). |
+| Renovate | `datasource=github-releases depName=DIYgod/RSSHub versioning=loose`. UNVERIFIED: whether the git-describe style tag (`v2026.11.28-8778.g2b431b5`) is accepted as a valid version by renovate's loose versioning, and whether the daily churn is acceptable (consider pinning updates to weekly in the renovate config). |
 | License | AGPL-3.0 (RSSHub repository). UNVERIFIED: not re-fetched this session. SPDX `AGPL-3.0-only`. |
 | Source | https://github.com/DIYgod/RSSHub (docs https://docs.rsshub.app/) |
 | Download URLs | No release assets are used. Build from the tagged source: `https://github.com/DIYgod/RSSHub/archive/refs/tags/${VERSION}.tar.gz` (standard GitHub archive URL, UNVERIFIED for this tag name containing `+`/`.` characters). |
@@ -47,12 +47,12 @@ Build stage: `FROM docker.io/library/node:26-trixie AS build` (copy the exact di
 variable "APP" { default = "rsshub" }
 variable "VERSION" {
   // renovate: datasource=github-releases depName=DIYgod/RSSHub versioning=loose
-  default = "v2026.11.24-8752.ga8c0f05"
+  default = "v2026.11.28-8778.g2b431b5"
 }
 variable "LICENSE" { default = "AGPL-3.0-only" }
 variable "SOURCE" { default = "https://github.com/DIYgod/RSSHub" }
 ```
-Targets: `docker-metadata-action`, `image` (arg `VERSION`, OCI labels), `image-local`, `image-all` (amd64, arm64; both work because there is no bundled browser), `group "default"`. Validate with `docker buildx bake --print`. The image tag will contain a long git-describe string; if that is not acceptable, use only the date part `2026.11.24` for `VERSION` and look up the tag with a build step (UNVERIFIED, open question for the user).
+Targets: `docker-metadata-action`, `image` (arg `VERSION`, OCI labels), `image-local`, `image-all` (amd64, arm64; both work because there is no bundled browser), `group "default"`. Validate with `docker buildx bake --print`. The image tag will contain a long git-describe string; if that is not acceptable, use only the date part `2026.11.28` for `VERSION` and look up the tag with a build step (UNVERIFIED, open question for the user).
 
 ## 6. settings.yaml
 
@@ -107,9 +107,9 @@ docker buildx bake --print
 docker buildx bake --set image-local.platform=linux/amd64 image-local
 docker volume create rsshub-probe-config
 docker run --rm -d --name rsshub-probe --read-only --tmpfs /tmp \
-  -v rsshub-probe-config:/config rsshub:v2026.11.24-8752.ga8c0f05
+  -v rsshub-probe-config:/config rsshub:v2026.11.28-8778.g2b431b5
 docker logs -f rsshub-probe
-forgetool containers test --image rsshub:v2026.11.24-8752.ga8c0f05 --config ./apps/rsshub/container-test.yaml
+forgetool containers test --image rsshub:v2026.11.28-8778.g2b431b5 --config ./apps/rsshub/container-test.yaml
 docker rm -f rsshub-probe; docker volume rm rsshub-probe-config
 ```
 
