@@ -6,7 +6,7 @@
 
 | Item | Value |
 | --- | --- |
-| Version | 6.7.9 (tag `v6.7.9`, published 2026-10-11, GitHub "Latest"). Draft says 6.2.21, which is stale; use 6.7.9 |
+| Version | 6.7.9 was the latest at verification time (tag `v6.7.9`, published 2026-10-11); `docker-bake.hcl` now carries 6.7.12 (renovate bump). Draft says 6.2.21, which is stale |
 | Renovate | `datasource=github-releases depName=firefly-iii/firefly-iii versioning=semver` |
 | License | AGPL-3.0 (GitHub API `AGPL-3.0`); bake value `AGPL-3.0-only` (UNVERIFIED only vs or-later) |
 | Source URL | https://github.com/firefly-iii/firefly-iii |
@@ -64,7 +64,7 @@ target "docker-metadata-action" {}
 variable "APP" { default = "fireflyiii" }
 variable "VERSION" {
   // renovate: datasource=github-releases depName=firefly-iii/firefly-iii versioning=semver
-  default = "6.7.9"
+  default = "6.7.12"
 }
 variable "LICENSE" { default = "AGPL-3.0-only" }
 variable "SOURCE"  { default = "https://github.com/firefly-iii/firefly-iii" }
@@ -129,7 +129,7 @@ Draft expectations: chart sets UID 33, `readOnlyRootFilesystem: false`. Image ru
 
 ## 10. Risks, caveats and open questions
 
-- Draft version 6.2.21 is old; 6.7.9 needs PHP >= 8.5 (satisfied by Ubuntu 26.04 only if `php8.5-*` packages exist for every extension; verify before building).
+- Draft version 6.2.21 is old; 6.7.x needs PHP >= 8.5 (satisfied by Ubuntu 26.04 only if `php8.5-*` packages exist for every extension; verify before building).
 - Three processes in one container (nginx, php-fpm, scheduler) via a plain shell; no real supervisor. Acceptable for a first version, document it.
 - Cron cadence and `.sha256` file format are UNVERIFIED (docs blocked with HTTP 403).
 - Archive layout (flat vs top-level dir) UNVERIFIED.
@@ -145,9 +145,9 @@ cd apps/fireflyiii
 docker buildx bake --print
 docker buildx bake --set image-local.platform=linux/amd64 image-local
 docker run --rm -d --name fireflyiii-probe --read-only --tmpfs /tmp \
-  -v fireflyiii-probe-config:/config fireflyiii:6.7.9
+  -v fireflyiii-probe-config:/config fireflyiii:6.7.12
 docker logs -f fireflyiii-probe
-forgetool containers test --image fireflyiii:6.7.9 --config ./apps/fireflyiii/container-test.yaml
+forgetool containers test --image fireflyiii:6.7.12 --config ./apps/fireflyiii/container-test.yaml
 docker rm -f fireflyiii-probe; docker volume rm fireflyiii-probe-config
 ```
 

@@ -2,6 +2,7 @@
 # Any FLEXO_* variable switches flexo from /etc/flexo/flexo.toml to env-only config, and flexo then unwraps
 # every required value. So all of them are exported here with defaults from upstream flexo.toml
 # (the [mirrors_auto] values come from the planning notes).
+# FLEXO_MIRRORS_AUTO_ALLOWED_COUNTRIES is optional (comma separated, e.g. DE,AT) and is left unset unless the user sets it.
 # UNVERIFIED: whether string values need TOML quotes in env mode. Check with a real start.
 set -euo pipefail
 
@@ -13,7 +14,6 @@ set -euo pipefail
 : "${FLEXO_MIRROR_SELECTION_METHOD:=auto}"
 : "${FLEXO_MIRRORS_PREDEFINED:=[]}"
 : "${FLEXO_NUM_VERSIONS_RETAIN:=3}"
-: "${FLEXO_MIRRORS_AUTO_ALLOWED_COUNTRIES:=[]}"
 : "${FLEXO_MIRRORS_AUTO_HTTPS_REQUIRED:=true}"
 : "${FLEXO_MIRRORS_AUTO_IPV4:=true}"
 : "${FLEXO_MIRRORS_AUTO_IPV6:=false}"
@@ -24,7 +24,7 @@ set -euo pipefail
 
 export FLEXO_CACHE_DIRECTORY FLEXO_MIRRORLIST_FALLBACK_FILE FLEXO_MIRRORLIST_LATENCY_TEST_RESULTS_FILE \
   FLEXO_PORT FLEXO_LISTEN_IP_ADDRESS FLEXO_MIRROR_SELECTION_METHOD FLEXO_MIRRORS_PREDEFINED \
-  FLEXO_NUM_VERSIONS_RETAIN FLEXO_MIRRORS_AUTO_ALLOWED_COUNTRIES FLEXO_MIRRORS_AUTO_HTTPS_REQUIRED \
+  FLEXO_NUM_VERSIONS_RETAIN FLEXO_MIRRORS_AUTO_HTTPS_REQUIRED \
   FLEXO_MIRRORS_AUTO_IPV4 FLEXO_MIRRORS_AUTO_IPV6 FLEXO_MIRRORS_AUTO_MAX_SCORE \
   FLEXO_MIRRORS_AUTO_NUM_MIRRORS FLEXO_MIRRORS_AUTO_MIRRORS_RANDOM_OR_SORT FLEXO_MIRRORS_AUTO_TIMEOUT
 

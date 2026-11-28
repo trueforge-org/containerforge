@@ -34,8 +34,9 @@ env:
   - name: FLEXO_NUM_VERSIONS_RETAIN
     default: "3"
     required: false
+  # comma separated country codes, for example DE,AT. Empty means all countries.
   - name: FLEXO_MIRRORS_AUTO_ALLOWED_COUNTRIES
-    default: "[]"
+    default: ""
     required: false
   - name: FLEXO_MIRRORS_AUTO_HTTPS_REQUIRED
     default: "true"

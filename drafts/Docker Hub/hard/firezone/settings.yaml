@@ -77,4 +77,3 @@ volumes:
     required: true
 dependencies:
   - name: postgresql
-    required: true
