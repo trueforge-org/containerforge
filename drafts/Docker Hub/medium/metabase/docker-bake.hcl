@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=metabase/metabase versioning=loose
-  default = "0.65.6"
+  default = "0.65.7"
 }
 
 variable "LICENSE" {
