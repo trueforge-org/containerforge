@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=miniflux/v2 versioning=loose
-  default = "2.3.5"
+  default = "2.3.6"
 }
 
 variable "LICENSE" {
