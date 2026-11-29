@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=navidrome/navidrome versioning=semver
-  default = "v0.64.2"
+  default = "v0.65.0"
 }
 
 variable "LICENSE" {
