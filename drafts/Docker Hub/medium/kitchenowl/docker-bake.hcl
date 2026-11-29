@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=TomBursch/kitchenowl versioning=semver
-  default = "0.8.1"
+  default = "0.9.0"
 }
 
 variable "LICENSE" {
