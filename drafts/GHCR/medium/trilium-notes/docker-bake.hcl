@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=TriliumNext/Trilium versioning=semver
-  default = "0.107.0"
+  default = "0.108.0"
 }
 
 variable "LICENSE" {
