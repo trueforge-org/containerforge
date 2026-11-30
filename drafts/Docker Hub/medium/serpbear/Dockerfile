@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 # UNVERIFIED: no upstream checksum is published. Compute sha256 of the tag archive once and pin it in docker-bake.hcl. Until then the build fails.
@@ -29,7 +29,7 @@ RUN echo "*** Downloading SerpBear ${VERSION} ***" && \
   echo "*** Cleaning Up ***" && \
   rm -rf /tmp/*
 
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 USER root

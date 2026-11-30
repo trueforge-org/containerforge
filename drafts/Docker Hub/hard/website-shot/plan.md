@@ -32,7 +32,7 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: Node app built with yarn (draft). Closest sibling: `apps/budge/Dockerfile` (python-node, npm build from a GitHub tarball into `/app`). Node major shipped in the base is UNVERIFIED (budge comments mention Node 24). Nuxt 2 and webpack 4 on Node >= 17 need `NODE_OPTIONS=--openssl-legacy-provider` during build and at runtime. The python half of the base is not used by the app.
 

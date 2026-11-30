@@ -37,7 +37,7 @@ Status: BLOCKED pending a licence check and a decision on the docker tooling. Th
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the build and final stage, as the draft proposes. Reason: the draft's Node IDE with a native `node-pty` build needs node and build tools. Node version inside `python-node` is UNVERIFIED; check the `apps/python-node` Dockerfile or its settings before pinning a c9/core node requirement.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the build and final stage, as the draft proposes. Reason: the draft's Node IDE with a native `node-pty` build needs node and build tools. Node version inside `python-node` is UNVERIFIED; check the `apps/python-node` Dockerfile or its settings before pinning a c9/core node requirement.
 
 Closest sibling: `apps/changedetection` and `apps/budge` (python-node). Both exist in `apps/` (`apps/budge` uses the same `python-node:3.15.2@sha256:0e0409c2...` base; `apps/changedetection` uses 3.14.8). There is no `apps/python-node` folder, so the source of the `python-node` base image is UNVERIFIED (not in `apps/`).
 

@@ -31,7 +31,7 @@ No `defaults/`, `etc/` or `health/` needed: all configuration is env. No `root/`
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Upstream's final stage is alpine/musl, so `COPY --from=` of the upstream image is not usable on glibc Ubuntu (the draft already says `copy-from: no`). The build runs from source on the python-node base, which provides Node. Node major shipped by `python-node:3.15.2` is UNVERIFIED here (the budge Dockerfile comment suggests Node 24). Closest siblings: `apps/budge` and `apps/changedetection` (python-node with a Node build step).
 

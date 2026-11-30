@@ -31,7 +31,7 @@ No `defaults/`, `etc/`, `health/`, `root/`. No `DOWNSTREAM_CHANGES.md` (not a `F
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Fits because uptime-kuma is a Node app and the python-node base provides `node` and `npm` (the draft's choice). Closest sibling: `apps/changedetection` (python-node base, `/app/<app>` source tree installed at build time, `apt` build deps purged after install, `USER apps`, `/config` WORKDIR and VOLUME). Node version provided by the base and the version uptime-kuma 2.5.12 needs: UNVERIFIED (check `node --version` in the build; if the base's Node is too old for 2.5.12, record it as a blocker).
 

@@ -36,7 +36,7 @@ No `defaults/` unless the app needs seeded YAML (see section 7). No `root/`. No 
 
 ## 3. Base image
 
-- Build stage and final stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`. It is the existing node-capable base (budge and diskover use it), and budge's Dockerfile notes Node 24 on it. Node is needed at runtime for the Next.js standalone server, so the final stage needs node too.
+- Build stage and final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`. It is the existing node-capable base (budge and diskover use it), and budge's Dockerfile notes Node 24 on it. Node is needed at runtime for the Next.js standalone server, so the final stage needs node too.
 - Rejected: `ubuntu` plus a separate Node install. More work for no gain, and it would duplicate the python-node base's node.
 - Closest sibling: `apps/budge` (python-node, Node build of a web app, `USER apps`, `/config` volume).
 - UNVERIFIED: exact Node major in python-node; confirm with `node -v` in step 2 (must be Node 24 to match upstream).

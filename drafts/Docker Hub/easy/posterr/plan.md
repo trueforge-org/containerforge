@@ -33,7 +33,7 @@ No `defaults/` (the app creates its own settings file). No `DOWNSTREAM_CHANGES.m
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: the draft and the agent table specify the Node-capable base for npm apps (`apps/budge` uses the same image with Node 24 and `npm`). Python is unused here. Closest sibling: `apps/budge` (python-node, npm install, source under `/app/www/public`, `exec npm ...` in `start.sh`). UNVERIFIED: the Node major in this image (budge's comments mention Node 24, matching upstream's `node:24`); confirm with `node --version` in the build step. `apps/python-node` was deleted from the repo on 2026-11-17 (commit `ab442d1c6`), although apps still use the published image; `apps/ubuntu/Dockerfile` now installs Node itself (`NODE_VERSION` 26.13.1 in its bake file). Maintainers should decide whether a new app should use the plain `ubuntu` base instead (see section 10).
 

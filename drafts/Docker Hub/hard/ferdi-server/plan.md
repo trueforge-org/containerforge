@@ -27,7 +27,7 @@ Corrections to the draft: the Hub image `getferdi/ferdi-server:1.3.2` is the dea
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (as the draft proposes). Reason: it carries Node and a Python toolchain for node-gyp (sqlite3 native build). Because engines pin `node: 24.22.1` exactly, confirm `node -v` in the base equals `v24.22.1` (UNVERIFIED); if not, either relax with `--engine-strict=false` after checking compatibility, or install the exact Node from nodejs.org with its SHASUMS check as `apps/ubuntu/Dockerfile` does. Closest siblings: `apps/hedgedoc`, `apps/planka`, `apps/thelounge` (Node apps on python-node).
+`FROM ghcr.io/trueforge-org/python:3.15.2` (as the draft proposes). Reason: it carries Node and a Python toolchain for node-gyp (sqlite3 native build). Because engines pin `node: 24.22.1` exactly, confirm `node -v` in the base equals `v24.22.1` (UNVERIFIED); if not, either relax with `--engine-strict=false` after checking compatibility, or install the exact Node from nodejs.org with its SHASUMS check as `apps/ubuntu/Dockerfile` does. Closest siblings: `apps/hedgedoc`, `apps/planka`, `apps/thelounge` (Node apps on python-node).
 
 ## 4. Dockerfile
 

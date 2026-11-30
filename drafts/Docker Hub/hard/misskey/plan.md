@@ -33,7 +33,7 @@ apps/misskey/
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, for both a build stage and the final stage (node-gyp needs Python for native modules). Closest siblings: `apps/hedgedoc` and `apps/budge` (source build with yarn or npm on this base), and `apps/mastodon` for the "DB and Valkey required" pattern. Fallback if the Node version is wrong: ubuntu base plus Node from nodejs.org.
+`FROM ghcr.io/trueforge-org/python:3.15.2`, for both a build stage and the final stage (node-gyp needs Python for native modules). Closest siblings: `apps/hedgedoc` and `apps/budge` (source build with yarn or npm on this base), and `apps/mastodon` for the "DB and Valkey required" pattern. Fallback if the Node version is wrong: ubuntu base plus Node from nodejs.org.
 
 ## 4. Dockerfile
 

@@ -36,7 +36,7 @@ No `defaults/`: Twitch credentials are entered in the app, and the app creates i
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 - Fits because the server is Python (pipenv) and the client and tools are Node. `python-node` already provides both, plus `/app/venv`.
 - Closest sibling: `apps/changedetection` (python-node, venv in `/app/venv`, Node available).

@@ -30,7 +30,7 @@
 ## 3. Base image
 
 Runtime: `ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`.
-Build stage for the web UI: `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (has node, so the `webui` build does not need a separate `node` image).
+Build stage for the web UI: `ghcr.io/trueforge-org/python:3.15.2` (has node, so the `webui` build does not need a separate `node` image).
 
 Reason: qbitrr is a pip-installed Python package, which the `python` base is made for; it sets `VENV_FOLDER=/app/venv` and the pip/uv environment. Upstream uses `python:3.14-slim`; the move to 3.15.2 is a behaviour change to test. Closest siblings: `apps/bazarr` (python), `apps/changedetection` (python-node, webui build).
 

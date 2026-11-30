@@ -1,6 +1,6 @@
 # UNVERIFIED: base and digest taken from plan.md section 3 (python-node 3.15.2).
 # Confirm the image provides Node and npm at the expected major version before the first build.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 ARG TARGETARCH

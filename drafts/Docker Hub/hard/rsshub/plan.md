@@ -28,7 +28,7 @@ No `defaults/` (RSSHub is configured by env only). No `root/`. No `DOWNSTREAM_CH
 
 ## 3. Base image
 
-Build stage: `FROM docker.io/library/node:26-trixie AS build` (copy the exact digest-pinned form the upstream Dockerfile uses at implementation; UNVERIFIED digest). Final stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` as the draft says, provided `node -v` in that image meets RSSHub's `engines` requirement (upstream builds on Node 26, UNVERIFIED for the python-node image). If the Node major differs, use the ubuntu base instead and `COPY --from=build /usr/local/bin/node` plus `/usr/local/lib/node_modules` into it. Closest sibling: `apps/budge`/`apps/changedetection` (python-node final stages).
+Build stage: `FROM docker.io/library/node:26-trixie AS build` (copy the exact digest-pinned form the upstream Dockerfile uses at implementation; UNVERIFIED digest). Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2` as the draft says, provided `node -v` in that image meets RSSHub's `engines` requirement (upstream builds on Node 26, UNVERIFIED for the python-node image). If the Node major differs, use the ubuntu base instead and `COPY --from=build /usr/local/bin/node` plus `/usr/local/lib/node_modules` into it. Closest sibling: `apps/budge`/`apps/changedetection` (python-node final stages).
 
 ## 4. Dockerfile
 

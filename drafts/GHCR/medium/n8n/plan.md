@@ -30,7 +30,7 @@ No `defaults/`, `etc/` or `health/` (n8n creates its own state). No `root/`. No 
 
 ## 3. Base image
 
-Runtime image is `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, the same digest `apps/budge` uses. It provides Node, which the draft's reason depends on. Closest sibling: `apps/budge` (python-node). Node version inside the base is UNVERIFIED against n8n's `>=24.0.0`; check with `docker run --rm <base> node --version` before the build. If it is below 24, this is a blocker (section 10).
+Runtime image is `ghcr.io/trueforge-org/python:3.15.2`, the same digest `apps/budge` uses. It provides Node, which the draft's reason depends on. Closest sibling: `apps/budge` (python-node). Node version inside the base is UNVERIFIED against n8n's `>=24.0.0`; check with `docker run --rm <base> node --version` before the build. If it is below 24, this is a blocker (section 10).
 
 Build stage: use the same python-node base. Do not use the upstream Alpine image (musl does not run on glibc Ubuntu, and `copy-from` is therefore not used).
 
@@ -42,7 +42,7 @@ Build stage: use the same python-node base. Do not use the upstream Alpine image
 4. Install into a prefix under `/app`: `npm install -g --prefix /app/n8n n8n@${VERSION}` (or `npm install --prefix /app/n8n n8n@${VERSION}`). Use `--omit=dev` if the package lock allows it. Build-time writes to `/app` are fine; runtime writes are not.
 5. Drop what is not needed at runtime: `rm -rf /tmp/*` and `npm cache clean --force`.
 6. License: `mkdir -p /usr/share/licenses/n8n && cp /app/n8n/lib/node_modules/n8n/LICENSE.md /usr/share/licenses/n8n/` (path inside the npm tree is UNVERIFIED; locate it in the build with `find`).
-7. Final stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (no `AS`; same image as the build stage), `ARG VERSION`, `USER root`.
+7. Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2` (no `AS`; same image as the build stage), `ARG VERSION`, `USER root`.
 8. `COPY --from=build /app/n8n /app/n8n` and `COPY --from=build /usr/share/licenses/n8n /usr/share/licenses/n8n`, then `chown -R apps:apps /app && chmod -R 755 /app`.
 9. `ENV HOME=/config N8N_RELEASE_TYPE=dev SHELL=/bin/sh NODE_ENV=production`. Set `HOME=/config` the same way `apps/adguardhome-sync` does, so n8n's `~/.n8n` lands in `/config/.n8n` (UNVERIFIED that this matches n8n's user folder logic; the user-folder variable is the alternative).
 10. Tail:

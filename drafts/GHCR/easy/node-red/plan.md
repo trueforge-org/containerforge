@@ -37,7 +37,7 @@ Files in `apps/node-red/`:
 
 - Draft says runtime image `ghcr.io/trueforge-org/python-node`. The protocol table maps Node-only apps to `ghcr.io/trueforge-org/ubuntu`, and Node-RED needs no Python.
 - Decision needed: Node-RED needs Node 24 (the upstream base). The ContainerForge `ubuntu` base has no Node, so the build must install it. The only ContainerForge base in this repo that ships Node is `python-node` (used by `apps/budge` and `apps/changedetection`). Its Node version is UNVERIFIED as a pin; a comment in `apps/budge/Dockerfile` refers to "Node 24" on this base, which matches upstream's `node:24`. The `python-node` image has no `apps/python-node` folder in this repo, so the digest comes from `apps/budge/Dockerfile` (confirmed identical).
-- Recommended: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (the digest from the brief), since it is the existing Node base in the repo and avoids a second Node install. Record the Node version in the PR.
+- Recommended: `FROM ghcr.io/trueforge-org/python:3.15.2` (the digest from the brief), since it is the existing Node base in the repo and avoids a second Node install. Record the Node version in the PR.
 - Closest sibling: `apps/budge` (python-node, npm install of an app, `USER root` for install then `apps`).
 
 ## 4. Dockerfile

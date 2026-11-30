@@ -29,7 +29,7 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 ## 3. Base image
 
-- `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the build stage and the final stage. The Node version inside the base is UNVERIFIED; the upstream build uses Node 26.12.1, so confirm the base Node version is compatible before relying on it. If the build fails on the Node version, stop and report it, do not pin a different Node silently.
+- `FROM ghcr.io/trueforge-org/python:3.15.2` for the build stage and the final stage. The Node version inside the base is UNVERIFIED; the upstream build uses Node 26.12.1, so confirm the base Node version is compatible before relying on it. If the build fails on the Node version, stop and report it, do not pin a different Node silently.
 - Closest sibling: `apps/budge` (python-node, Node build of a web app, `USER apps`, `COPY --chmod=0755 . /`).
 
 ## 4. Dockerfile

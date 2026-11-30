@@ -37,7 +37,7 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Fits because the app needs both Python (server) and Node (client build), and python-node provides both. Closest siblings: `apps/changedetection` (python-node, Python venv at `/app/venv`, pip install into it at build time, `USER apps`, `/config` volume) and `apps/thelounge` (node app on python-node).
 

@@ -32,7 +32,7 @@ No `defaults/`, `etc/`, `health/` needed unless the default `conf.yml` must be s
 
 ## 3. Base image
 
-Build stage and final stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`.
+Build stage and final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`.
 
 Why: the draft's runtime is Node, and `python-node` is the ContainerForge base that carries Node, so no extra Node install is needed in the final stage. Closest siblings: `apps/changedetection` and `apps/budge` (python-node base with a Node frontend).
 

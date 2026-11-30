@@ -32,7 +32,7 @@ No `defaults/`, `etc/`, `health/`. No `root/`. No `DOWNSTREAM_CHANGES.md` (not a
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`. The draft chooses the node-providing base, and the closest sibling is `apps/budge` (same base, node build). The node major version in the base is UNVERIFIED: it must satisfy `engines` (>=16.20) and the build (`tsc`). Upstream builds on `node:20`.
+`FROM ghcr.io/trueforge-org/python:3.15.2`. The draft chooses the node-providing base, and the closest sibling is `apps/budge` (same base, node build). The node major version in the base is UNVERIFIED: it must satisfy `engines` (>=16.20) and the build (`tsc`). Upstream builds on `node:20`.
 
 ## 4. Dockerfile
 

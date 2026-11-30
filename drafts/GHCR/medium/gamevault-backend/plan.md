@@ -32,7 +32,7 @@ No `defaults/`, `etc/`, `health/`, `root/`. No `DOWNSTREAM_CHANGES.md` (not a FR
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, as the draft specifies. Closest sibling: `apps/budge` (node build on the same base). The node major version of the base is UNVERIFIED against pnpm 11's requirement. If it is too old, switch the base to `ghcr.io/trueforge-org/ubuntu` and install node (decision after the first build).
+`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft specifies. Closest sibling: `apps/budge` (node build on the same base). The node major version of the base is UNVERIFIED against pnpm 11's requirement. If it is too old, switch the base to `ghcr.io/trueforge-org/ubuntu` and install node (decision after the first build).
 
 ## 4. Dockerfile
 

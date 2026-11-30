@@ -34,7 +34,7 @@ No `defaults/`, `etc/` or `health/` unless the build proves they are needed. Nev
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Reason: the app is a Node server, and the base provides Node and Python on the ubuntu userland. The draft named python-node, and sibling `apps/budge` uses the same base for an npm build. Node 24 is required by the upstream build. Confirm the node version in the pinned base with `node --version` in step 2 of the build (UNVERIFIED). If the base has an older Node, pin Node 24 in the build stage instead.
 

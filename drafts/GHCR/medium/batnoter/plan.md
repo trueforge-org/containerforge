@@ -39,7 +39,7 @@ Never use `root/`. No `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 Reason: the static UI is served by nginx, and `apps/nginx` is the matching ContainerForge runtime. Use `apps/nginx` as the closest sibling; read its Dockerfile, `settings.yaml` and `container-test.yaml` before writing ours.
 
-Build stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the React build. The build needs Node. Node 16 (upstream) is end of life, so the plan uses the base's Node version and records the change. Confirm `node --version` in the build (UNVERIFIED) and check that `npm run build` works on it.
+Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2` for the React build. The build needs Node. Node 16 (upstream) is end of life, so the plan uses the base's Node version and records the change. Confirm `node --version` in the build (UNVERIFIED) and check that `npm run build` works on it.
 
 ## 4. Dockerfile
 

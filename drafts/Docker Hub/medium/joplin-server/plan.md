@@ -32,7 +32,7 @@ No `defaults/`, `etc/`, `scripts/` or `health/` needed: nothing is seeded and no
 
 ## 3. Base image
 
-Build stage and final stage both use `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`. It is the only ContainerForge base with Node (see the `apps/changedetection` precedent, which uses `python-node` for a Node tool).
+Build stage and final stage both use `FROM ghcr.io/trueforge-org/python:3.15.2`. It is the only ContainerForge base with Node (see the `apps/changedetection` precedent, which uses `python-node` for a Node tool).
 
 Open check: the Node version in `python-node` is UNVERIFIED. Upstream builds with Node 24 (`node:24.22.1`). Run `node --version` and `yarn --version` in the base before writing the Dockerfile. If the base Node is below 24, stop and report it as a blocker. Do not switch to `ubuntu` and install Node by hand without an approved plan.
 

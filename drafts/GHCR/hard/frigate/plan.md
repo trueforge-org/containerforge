@@ -42,7 +42,7 @@ Exact file list for `apps/frigate/`, if the port proceeds:
 ## 3. Base image
 
 - Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`. Python is the runtime, so the python base is the closest fit. The draft says so, and the porter table says Python uses the python base.
-- Node is needed only for the web UI build. A build stage on `python-node` (`ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`) or on ubuntu with node is a choice for the build stage (UNVERIFIED: which is available at the required node version).
+- Node is needed only for the web UI build. A build stage on `python-node` (`ghcr.io/trueforge-org/python:3.15.2`) or on ubuntu with node is a choice for the build stage (UNVERIFIED: which is available at the required node version).
 - Closest sibling: `apps/bazarr` (python, `USER apps`, `COPY --chmod=0755 . /`). `apps/changedetection` and `apps/budge` are python-node siblings.
 - Important mismatch: upstream is `debian:12`, not ubuntu. The ContainerForge rule is the ubuntu or python base, so the upstream Debian package set cannot be copied as-is. This is a real blocker, see section 10.
 

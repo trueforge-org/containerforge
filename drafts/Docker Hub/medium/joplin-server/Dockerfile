@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 USER root
@@ -37,7 +37,7 @@ RUN echo "*** Staging runtime tree ***" && \
   install -D -m 0644 /tmp/joplin/LICENSE /usr/share/licenses/joplin-server/LICENSE && \
   rm -rf /tmp/joplin /tmp/yarn-cache
 
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 USER root

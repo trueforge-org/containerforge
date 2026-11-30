@@ -34,7 +34,7 @@ No `defaults/`, `etc/` or `health/` (the app creates its own data and JWT on fir
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the final stage, as the draft proposes. Closest sibling: `apps/thelounge` (python-node, npm/yarn app, `WORKDIR /config`). The node version shipped in python-node is UNVERIFIED against `node >=22`; check with `node --version` in the built image before relying on it. If it is below 22, switch to a base that provides Node 22 and record that in this plan.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage, as the draft proposes. Closest sibling: `apps/thelounge` (python-node, npm/yarn app, `WORKDIR /config`). The node version shipped in python-node is UNVERIFIED against `node >=22`; check with `node --version` in the built image before relying on it. If it is below 22, switch to a base that provides Node 22 and record that in this plan.
 
 ## 4. Dockerfile
 

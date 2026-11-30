@@ -33,7 +33,7 @@ Runtime source is copied to `/app/` through the `app/` folder of the allow-list 
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Fits because it is the ContainerForge Node runtime (the `node` binary comes from this base, see `apps/budge`, `apps/changedetection`). Upstream uses `node:24-alpine` (musl). ContainerForge is glibc Ubuntu, so the Ubuntu-based node runtime is used instead of the alpine image. Closest sibling: `apps/budge` (Node app on python-node, builds with npm, moves state to `/config`).
 

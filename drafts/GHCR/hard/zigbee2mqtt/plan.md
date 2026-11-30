@@ -36,7 +36,7 @@ Files in `apps/zigbee2mqtt/`:
 
 ## 3. Base image
 
-- `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, as the draft proposes. Node is needed; the python part is unused.
+- `FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft proposes. Node is needed; the python part is unused.
 - Closest siblings (both exist): `apps/changedetection`, `apps/budge`.
 - `package.json` at 2.14.3 declares `engines.node` `^22.2.0 || ^24 || <=26.2` and `packageManager` `pnpm@11.26.0` (GitHub API). Check the Node major in `python-node` falls in that range before the first build. The python-node base exists in the repo (used by `apps/changedetection`, `apps/thelounge`).
 

@@ -35,7 +35,7 @@ Never `root/`. No `DOWNSTREAM_CHANGES.md`: not a `FROM` base for another contain
 
 ## 3. Base image
 
-- Runtime: `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (from the brief), as the draft states. Closest siblings: `apps/changedetection` and `apps/budge` (node-based python-node images).
+- Runtime: `ghcr.io/trueforge-org/python:3.15.2` (from the brief), as the draft states. Closest siblings: `apps/changedetection` and `apps/budge` (node-based python-node images).
 - Node version in python-node: UNVERIFIED. Upstream uses `node:24-trixie-slim`. The app needs a Node version it supports: check `engines` in the npm package (section 1 UNVERIFIED) before choosing.
 - Alternative: `ghcr.io/trueforge-org/ubuntu` plus a Node install. Not preferred: python-node already ships Node.
 - Builder stage for native modules: required, because `npm install` compiles native modules (upstream builder). Use the same `python-node` base as a build stage (`AS build`), install `build-essential` and `python3` there only, then `COPY --from=build` the `node_modules` tree. UNVERIFIED: whether python-node already has build tools.

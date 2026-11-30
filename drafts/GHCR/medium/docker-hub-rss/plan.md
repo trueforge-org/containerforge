@@ -33,7 +33,7 @@ No `defaults/`, `etc/`, `health/`, `root/`. No `DOWNSTREAM_CHANGES.md` (not used
 
 ## 3. Base image
 
-Runtime stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, following the draft's choice and the Node-app precedent `apps/budge` (which states the base ships Node 24). The porter table lists "Node → ubuntu"; the draft and budge use python-node, so this plan follows python-node. Confirm the node version in the base before the build (UNVERIFIED: the base's exact Node version).
+Runtime stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, following the draft's choice and the Node-app precedent `apps/budge` (which states the base ships Node 24). The porter table lists "Node → ubuntu"; the draft and budge use python-node, so this plan follows python-node. Confirm the node version in the base before the build (UNVERIFIED: the base's exact Node version).
 
 Build stage: the same python-node image (it has npm and Node), so there is no second Node install. Closest siblings: `apps/budge` (node build on python-node), `apps/changedetection` (python-node).
 

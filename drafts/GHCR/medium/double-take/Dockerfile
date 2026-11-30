@@ -64,7 +64,7 @@ WORKDIR /src/frontend
 RUN bun install --frozen-lockfile && bun run -b build
 
 # Final runtime stage.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 # set version label
 ARG VERSION

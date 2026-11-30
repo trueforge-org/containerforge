@@ -35,7 +35,7 @@ No `root/`. `DOWNSTREAM_CHANGES.md` is not needed unless this image becomes a `F
 
 ## 3. Base image
 
-**Blocked for now.** The natural base is `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (Python plus Node, matching the upstream node build stage and python runtime). But the upstream runtime is `ghcr.io/dispatcharr/dispatcharr:base`, which contains the Python venv, nginx, redis and celery.
+**Blocked for now.** The natural base is `ghcr.io/trueforge-org/python:3.15.2` (Python plus Node, matching the upstream node build stage and python runtime). But the upstream runtime is `ghcr.io/dispatcharr/dispatcharr:base`, which contains the Python venv, nginx, redis and celery.
 
 Two options:
 1. **Preferred if the upstream base is reproducible:** rebuild the upstream `base` stage on the ContainerForge `ubuntu` base (`ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`), then add the app layer. Requires reading the upstream base Dockerfile first (`UNVERIFIED: not in this repo or fetched`).
@@ -47,7 +47,7 @@ Closest sibling: `apps/bazarr` (Python), `apps/changedetection` (python-node; it
 
 Only after option 1 or 2 in section 3 is chosen:
 
-1. Build stage `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS frontend` (`USER root`). Copy the frontend source from the upstream repo at pinned `ARG VERSION`, run `npm ci` (or `npm install --no-audit --progress=false` as upstream), `npm run build`, delete `node_modules` and `.cache`. Build artifacts live in `/tmp`.
+1. Build stage `FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend` (`USER root`). Copy the frontend source from the upstream repo at pinned `ARG VERSION`, run `npm ci` (or `npm install --no-audit --progress=false` as upstream), `npm run build`, delete `node_modules` and `.cache`. Build artifacts live in `/tmp`.
 2. Runtime stage on the chosen base. `ARG VERSION` must match `docker-bake.hcl`.
 3. `apt-get install -y --no-install-recommends ffmpeg nginx redis-server supervisor` only for packages the chosen base lacks. Pin the apt packages where they come from apt and check against `VERSION` (version alignment rule).
 4. Source: `curl -fL https://github.com/Dispatcharr/Dispatcharr/archive/refs/tags/${VERSION}.tar.gz | tar xz -C /app --strip-components=1`, verified by pinned tag.

@@ -35,7 +35,7 @@ No `defaults/`, `etc/` or `health/` unless step 1 of section 11 shows a seed fil
 ## 3. Base image
 
 ```dockerfile
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 ```
 
 Fits if the app runs on Node. Node version in `python-node` is UNVERIFIED in this repo (check `node --version` in step 2). Bun is not in `python-node`. If the 1.0.9 zip needs Bun, see section 10. Closest sibling: `apps/budge` (python-node, npm install and build in `/app`, `USER apps`, `/config` data).

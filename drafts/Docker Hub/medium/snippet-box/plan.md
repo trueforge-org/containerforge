@@ -31,7 +31,7 @@ No `defaults/`, `etc/` or `health/`. No `root/`. No `DOWNSTREAM_CHANGES.md` (not
 
 ## 3. Base image
 
-Final and build stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`. It provides Node and npm, as `budge` and `changedetection` use it. Closest sibling: `apps/budge` (Node build in the image, `/config` as writable data, `WORKDIR /config`). The Node major of this base is UNVERIFIED (section 1). If it is not compatible, the fallback is the ubuntu base with a pinned Node install, which is a larger change and needs a separate decision.
+Final and build stage: `FROM ghcr.io/trueforge-org/python:3.15.2`. It provides Node and npm, as `budge` and `changedetection` use it. Closest sibling: `apps/budge` (Node build in the image, `/config` as writable data, `WORKDIR /config`). The Node major of this base is UNVERIFIED (section 1). If it is not compatible, the fallback is the ubuntu base with a pinned Node install, which is a larger change and needs a separate decision.
 
 ## 4. Dockerfile
 

@@ -35,7 +35,7 @@ No `root/` (never used). No `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Reason: the app needs Node for the backend and Python for yt-dlp, and the draft asks for `python-node`. Closest sibling: `apps/budge` (Node backend on python-node, `/config` writes, `start.sh` launches node).
 

@@ -1,5 +1,5 @@
 # Stage 1: build Notea from its release tag. Upstream publishes no binaries or checksums (UNVERIFIED).
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS notea
+FROM ghcr.io/trueforge-org/python:3.15.2 AS notea
 
 ARG VERSION
 USER root
@@ -52,7 +52,7 @@ RUN \
   rm -rf /tmp/* /var/lib/apt/lists/*
 
 # Final stage
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 ARG MINIO_VERSION

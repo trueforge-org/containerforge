@@ -32,7 +32,7 @@ No `defaults/` or `etc/`. No `root/`. No `DOWNSTREAM_CHANGES.md` (vertex is not 
 
 ## 3. Base image
 
-Runtime: `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (node runtime included, see `apps/budge` for a python-node Node build). Build stage uses the same image, so no Alpine stage is needed.
+Runtime: `ghcr.io/trueforge-org/python:3.15.2` (node runtime included, see `apps/budge` for a python-node Node build). Build stage uses the same image, so no Alpine stage is needed.
 
 Reason: the upstream build is Node-only. Choosing `python-node` follows the draft and the porter table (Node + Python in one base). The `ubuntu` base would also work (`npm` installed separately) and is the fallback if the `python-node` node version is too old for the vertex `package.json` engines field (UNVERIFIED: the engines field was not read).
 

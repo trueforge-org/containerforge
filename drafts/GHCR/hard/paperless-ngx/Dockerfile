@@ -7,7 +7,7 @@ ARG VERSION=3.5.1
 ARG SOURCE_SHA256=""
 
 # Source stage: download the release tarball once and verify it.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS source
+FROM ghcr.io/trueforge-org/python:3.15.2 AS source
 
 ARG VERSION
 ARG SOURCE_SHA256
@@ -29,7 +29,7 @@ RUN set -eux; \
 
 # Frontend stage: Angular build (upstream compile-frontend). Output is copied into the runtime stage.
 # UNVERIFIED: output path of `ng build` (plan expects documents/static/frontend under src/).
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend
 
 USER root
 

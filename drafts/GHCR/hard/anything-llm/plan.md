@@ -34,7 +34,7 @@
 
 ## 3. Base image
 
-- `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (the digest is the one used by `apps/budge`).
+- `FROM ghcr.io/trueforge-org/python:3.15.2` (the digest is the one used by `apps/budge`).
 - Why: the upstream frontend and server need Node 24. The `budge` comment says the python-node base ships Node 24, which matches. The collector is Python-based, so a Python base is also needed.
 - Closest siblings: `apps/budge` (python-node, node-based build), `apps/changedetection` (python-node with a venv).
 - UNVERIFIED: the exact Node and Python versions in the base. The build stage must run `node --version` and `python3 --version` as the first check and stop if Node is not 24.x.

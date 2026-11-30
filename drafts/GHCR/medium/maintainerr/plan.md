@@ -31,7 +31,7 @@ No `defaults/`, `etc/` or `health/` needed (the app creates its database and log
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for both the build stage and the final stage. Node is required at build (yarn, turbo, node-canvas) and at runtime (`node dist/main`). The porter table maps "Node" to `ubuntu`, but ubuntu does not ship node; `python-node` is the only ContainerForge base with node, and it is what `apps/changedetection` and `apps/budge` use for node work. Node version inside the base is UNVERIFIED (budge's comment suggests Node 24). Upstream needs the node engine declared in its `package.json`: check with `node -v` in the base before the first build (section 11). Closest siblings: `apps/changedetection` (python-node, build deps, `USER apps`), `apps/adguardhome-sync` (single-binary pattern).
+`FROM ghcr.io/trueforge-org/python:3.15.2` for both the build stage and the final stage. Node is required at build (yarn, turbo, node-canvas) and at runtime (`node dist/main`). The porter table maps "Node" to `ubuntu`, but ubuntu does not ship node; `python-node` is the only ContainerForge base with node, and it is what `apps/changedetection` and `apps/budge` use for node work. Node version inside the base is UNVERIFIED (budge's comment suggests Node 24). Upstream needs the node engine declared in its `package.json`: check with `node -v` in the base before the first build (section 11). Closest siblings: `apps/changedetection` (python-node, build deps, `USER apps`), `apps/adguardhome-sync` (single-binary pattern).
 
 ## 4. Dockerfile
 

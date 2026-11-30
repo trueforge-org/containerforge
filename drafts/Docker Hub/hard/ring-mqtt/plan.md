@@ -32,7 +32,7 @@ No `root/`. No `DOWNSTREAM_CHANGES.md`.
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: provides Node (UNVERIFIED: its Node major; upstream uses Node 22, check `node -v` in the base and that `engines` in `package.json` is met). Python is unused. If the Node version is wrong, use ubuntu 26.04 (`ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`) plus NodeSource, like `apps/mstream`. Closest siblings: `apps/mstream` (npm app on ubuntu), `apps/changedetection` (python-node).
 

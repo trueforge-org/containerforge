@@ -30,7 +30,7 @@
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Fits because the app is Node and calls PlatformIO, a Python tool, so the python-node base covers both. The draft's choice is kept. Closest siblings: `apps/budge` (same python-node:3.15.2 digest) and `apps/changedetection` (python-node:3.14.8). UNVERIFIED: the Node major shipped in python-node:3.15.2; the upstream Dockerfile uses Node 22, so check it in the build and record it. If the base's Node is not 22, the `npm ci` step must still work, and the mismatch goes in section 10.
 

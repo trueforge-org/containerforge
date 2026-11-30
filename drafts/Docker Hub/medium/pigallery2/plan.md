@@ -32,7 +32,7 @@ No `root/`, no `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the final stage and the build stage. Reason: Node.js app with native modules, so the python-node base provides node and npm. Closest siblings: `apps/changedetection` and `apps/budge` (python-node). UNVERIFIED: the Node major version shipped in the python-node base. Upstream uses Node 26, so check that the base's node satisfies the release's `engines` field before building.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage and the build stage. Reason: Node.js app with native modules, so the python-node base provides node and npm. Closest siblings: `apps/changedetection` and `apps/budge` (python-node). UNVERIFIED: the Node major version shipped in the python-node base. Upstream uses Node 26, so check that the base's node satisfies the release's `engines` field before building.
 
 ## 4. Dockerfile
 

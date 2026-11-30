@@ -1,6 +1,6 @@
 
 # Build stage: Python backend venv and Nuxt web frontend. Python 3.15 is a risk (upstream targets 3.14), see the PR notes.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 USER root
@@ -29,7 +29,7 @@ RUN echo "*** Building Baserow ${VERSION} ***" && \
 
 # Runtime stage. Caddy comes from the sibling caddy image (binary at /app/caddy there).
 # UNVERIFIED: no digest pinned for the caddy image. Pin it before merging.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 USER root

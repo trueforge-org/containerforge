@@ -33,7 +33,7 @@ No `DOWNSTREAM_CHANGES.md`.
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: the app is Node-only, and python-node provides Node (draft reason). Closest siblings: `apps/kasm` and `apps/budge` (python-node final stage). Do not reuse the fork's `node:14.8.0-stretch` base: it is EOL.
 

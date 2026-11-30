@@ -38,7 +38,7 @@ No `defaults/`, `etc/`, `health/` needed. `settings-user.cjs` is seeded from the
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: the app needs Node at runtime (`node app.js`), and `python-node` is the ContainerForge base that provides it. The draft named it too. Closest sibling: `apps/changedetection` and `apps/budge` (python-node with a Node app). The Node version inside the image is UNVERIFIED: check `node --version` on the first build and confirm `>= 16`.
 

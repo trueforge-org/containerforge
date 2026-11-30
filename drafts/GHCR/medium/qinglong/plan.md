@@ -33,7 +33,7 @@ Not needed: `defaults/` (Qinglong creates its own config on first start, UNVERIF
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the final stage. It is the Python plus Node base the draft names. The build stage uses the same image (Node and pnpm are needed to build). Closest siblings: `apps/changedetection` and `apps/budge` (both python-node). No existing `apps/*` sibling is a Node panel with cron. Dependency containers: none in the draft; no `apps/` dependency is needed.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage. It is the Python plus Node base the draft names. The build stage uses the same image (Node and pnpm are needed to build). Closest siblings: `apps/changedetection` and `apps/budge` (both python-node). No existing `apps/*` sibling is a Node panel with cron. Dependency containers: none in the draft; no `apps/` dependency is needed.
 
 ## 4. Dockerfile
 

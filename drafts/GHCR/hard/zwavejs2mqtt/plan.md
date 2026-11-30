@@ -34,7 +34,7 @@ Files in `apps/zwavejs2mqtt/`:
 
 ## 3. Base image
 
-- `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, as the draft proposes.
+- `FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft proposes.
 - Why: it provides Node for the prebuilt zip, and we keep the ubuntu-based runtime rules. The python part is unused.
 - Open question: the Node major on python-node must be at least the upstream's Node 24 runtime, which we do not reproduce. Confirm the node version in the base before the first build.
 - Closest sibling: any `python-node` app, such as `apps/changedetection` or `apps/budge`.

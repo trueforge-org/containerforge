@@ -32,7 +32,7 @@ No `defaults/`, `etc/`, `scripts/` or `health/` needed. Do not use `root/`. No `
 
 Draft suggests `ghcr.io/trueforge-org/python-node` as runtime. The porter base table maps Node to `ghcr.io/trueforge-org/ubuntu`. Recommendation: use `python-node`, which is the only repo base that ships Node (used by `apps/budge`), and record the deviation from the table in the PR. Use the digest exactly as in the brief:
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Closest sibling: `apps/budge` (Node backend and frontend built in the image, `USER apps`, `COPY --chmod=0755 . /`). Do not use `apps/python` (the app is not Python). The `python-runtime` rules do not apply, since there is no venv.
 

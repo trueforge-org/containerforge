@@ -32,7 +32,7 @@ No `defaults/`, `etc/` or `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.m
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: this is the repo's only Node-capable base (the draft names it). Check `node --version` and `npm --version` in it, since old deps (jade 1.x, i18n 0.7) may not like Node 24 (UNVERIFIED). Closest sibling: `apps/budge` (python-node, source tarball into `/app/www/public`, `npm install`, start.sh with `exec`). The python part is unused; accept it as the cost of reusing the only Node base, or ask the maintainers whether a plain node base is wanted.
 

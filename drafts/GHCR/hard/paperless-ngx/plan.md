@@ -37,7 +37,7 @@ Never `root/`. `DOWNSTREAM_CHANGES.md` not applicable: this app is not a `FROM` 
 ## 3. Base image
 
 - Runtime: `ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` (digest copied from the brief). Fits a Django app on Python with `uv` available. Closest sibling: `apps/bazarr` (Python app, `uv pip install --requirement`, `USER apps`, `COPY --chmod=0755 . /`, `CMD [""]`).
-- Frontend build stage (only if the tarball lacks the frontend): `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, used as `AS frontend`, then `COPY --from=frontend`. This keeps Node out of the runtime image. Node version in python-node: UNVERIFIED (upstream uses `node:24`).
+- Frontend build stage (only if the tarball lacks the frontend): `ghcr.io/trueforge-org/python:3.15.2`, used as `AS frontend`, then `COPY --from=frontend`. This keeps Node out of the runtime image. Node version in python-node: UNVERIFIED (upstream uses `node:24`).
 - Do not use `ghcr.io/trueforge-org/ubuntu` for the final stage: Python is needed and `python` already provides it.
 
 ## 4. Dockerfile

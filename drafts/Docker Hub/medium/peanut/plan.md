@@ -33,7 +33,7 @@ Upstream `entrypoint.mjs` and `healthcheck.mjs` live in the repo root. `include/
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Fits because it is the ContainerForge Node runtime (`apps/budge`, `apps/changedetection`). Upstream runner is `dhi.io/node:24`, which is not used here. Closest sibling: `apps/budge` (Node app with a build stage on python-node, state in `/config`).
 

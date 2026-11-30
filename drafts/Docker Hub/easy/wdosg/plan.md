@@ -35,7 +35,7 @@ No `defaults/` or `etc/`: the app creates its own database and library directori
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: Node app, and the draft names `python-node`. It supplies `node`, `npm` and a Python for `node-gyp`. Closest siblings: `apps/thelounge` and `apps/budge` (npm install into `/app`, state in `/config`). UNVERIFIED: the Node major in the base; `sqlite3@5` needs a supported Node (upstream uses Node 23), so check `node -v` in the first build and adjust only if it fails.
 

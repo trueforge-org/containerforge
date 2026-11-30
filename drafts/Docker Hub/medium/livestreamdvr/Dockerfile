@@ -1,5 +1,5 @@
 # UNVERIFIED: the Pipfile python_version is not checked. If a dependency rejects 3.15, fall back to python-node:3.14.8 as apps/changedetection does.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -53,7 +53,7 @@ RUN echo "*** Installing TwitchDownloaderCLI ${TD_VERSION} ***" && \
 # TODO: the ttv-lol Streamlink plugin (docker/fetch-ttv-lol.sh) is not added. It downloads an unpinned "latest" with no checksum.
 # TODO: the Node/Yarn builds of server and client-vue are not written yet. Add them once the zip layout is confirmed.
 
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 USER root
 

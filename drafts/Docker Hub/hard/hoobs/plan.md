@@ -33,7 +33,7 @@ No `defaults/` unless first-run seeding turns out to need a template (UNVERIFIED
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (Node plus Python for node-gyp as the draft proposes). Concern: python-node ships a recent Node (the ubuntu base currently ships Node 26.13.1); `node-pty` and homebridge 1.3 era code may not build on it. Fallback: install an older Node LTS from nodejs.org tarball (with SHASUMS256 verification, as in `apps/ubuntu/Dockerfile`) into `/usr/local`. Closest sibling: `apps/changedetection` (python-node plus npm tooling).
+`FROM ghcr.io/trueforge-org/python:3.15.2` (Node plus Python for node-gyp as the draft proposes). Concern: python-node ships a recent Node (the ubuntu base currently ships Node 26.13.1); `node-pty` and homebridge 1.3 era code may not build on it. Fallback: install an older Node LTS from nodejs.org tarball (with SHASUMS256 verification, as in `apps/ubuntu/Dockerfile`) into `/usr/local`. Closest sibling: `apps/changedetection` (python-node plus npm tooling).
 
 ## 4. Dockerfile
 

@@ -38,7 +38,7 @@ No `defaults/`. No `root/`. No `DOWNSTREAM_CHANGES.md`.
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 The draft chose python-node for the Node runtime; Python itself is not used. UNVERIFIED: whether plain `ghcr.io/trueforge-org/ubuntu` already carries Node (its Dockerfile has a `NODE_VERSION` install step); if it does, ubuntu is the leaner choice. `fast-cli` 6.0.0 needs Node `>=22.12.0`; confirm `node --version` in the build. Closest sibling: `apps/budge` (python-node, `npm install` into `/app`).
 

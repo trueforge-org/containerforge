@@ -1,7 +1,7 @@
 
 # Build stage: fetch the upstream source at the tag and build client and server.
 # UNVERIFIED: the upstream Dockerfile is Alpine (musl) and runs as root. This is a rewrite of the install steps for the ubuntu-based python-node image.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -51,7 +51,7 @@ RUN \
     /var/lib/apt/lists/*
 
 ############## runtime stage ##############
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 ARG TARGETARCH

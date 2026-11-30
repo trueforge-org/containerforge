@@ -32,7 +32,7 @@ No `etc/` or `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md` (not a `FR
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the build and final stages. MeshCentral is a pure Node.js server, so node is the only runtime needed. Alpine (upstream `node:24.22.1-alpine3.24`) is not reusable: the image is musl and ContainerForge is glibc Ubuntu. Node version inside the base is UNVERIFIED; upstream engine `>=20.0.0` is met if the base node is 20 or newer (budge's comment suggests Node 24). Closest siblings: `apps/changedetection` (python-node, build deps, `USER apps`), `apps/mongosh` (npm-packaged tool, `datasource=npm`).
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the build and final stages. MeshCentral is a pure Node.js server, so node is the only runtime needed. Alpine (upstream `node:24.22.1-alpine3.24`) is not reusable: the image is musl and ContainerForge is glibc Ubuntu. Node version inside the base is UNVERIFIED; upstream engine `>=20.0.0` is met if the base node is 20 or newer (budge's comment suggests Node 24). Closest siblings: `apps/changedetection` (python-node, build deps, `USER apps`), `apps/mongosh` (npm-packaged tool, `datasource=npm`).
 
 ## 4. Dockerfile
 

@@ -35,7 +35,7 @@ apps/airdcpp-webclient/
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Why: extensions need Node and upstream uses Node 24; the `python-node` base provides Node (budge's Dockerfile comment indicates Node 24; UNVERIFIED for this tag, check `node --version` at build). The draft's primary base is plain ubuntu with nodejs from apt; if `python-node` is judged too heavy, switch to `ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a...6454` and `apt-get install nodejs` (Ubuntu 26.04 nodejs version UNVERIFIED). Closest sibling: `apps/budge` (python-node, prebuilt tarball).
 

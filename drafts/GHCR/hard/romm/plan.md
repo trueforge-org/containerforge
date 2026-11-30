@@ -41,7 +41,7 @@ Files under `apps/romm/`:
 ## 3. Base image
 
 - `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` as the runtime (copy exactly from the brief). The python base already runs as `apps`, so no `USER` change is needed for the runtime.
-- Frontend build: a separate `node` build stage. Use `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS frontend-build`, as `apps/changedetection` and other node apps in this repo do (there is no `apps/python-node` folder). Do not run `npm` in the runtime stage.
+- Frontend build: a separate `node` build stage. Use `FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend-build`, as `apps/changedetection` and other node apps in this repo do (there is no `apps/python-node` folder). Do not run `npm` in the runtime stage.
 - The upstream `FROM python:...-alpine` and `nginx:...-alpine` are musl; they cannot be copied. The nginx binary is built from source in the upstream file with `ngx_http_zip_module`. Either reproduce that in a build stage on ubuntu or drop the zip module if not needed (`UNVERIFIED`).
 - Closest sibling: `apps/bazarr` (python backend), `apps/python` (base) and the python-runtime rules.
 - Base reuse: the ubuntu base is the foundation of python, so do not re-install packages `python` already has.

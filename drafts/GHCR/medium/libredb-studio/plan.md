@@ -31,7 +31,7 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Fits because the app is a Node runtime only. The draft names python-node as runtime, and it provides `/usr/bin/node` on glibc Ubuntu. Closest siblings: `apps/budge` (python-node, Node build plus `USER apps`, `/config` volume) and `apps/changedetection` (python-node, pinned tarball from GitHub releases with fallback to `v${VERSION}`). Node major shipped by `python-node:3.15.2` is UNVERIFIED here (the budge Dockerfile comment hints at Node 24).
 

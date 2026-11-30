@@ -32,7 +32,7 @@
 
 ## 3. Base image
 
-Runtime and build base: `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`. This is the base used by the node-based sibling `apps/budge` (node build, npm, glibc). The upstream `node:lts-alpine` base is musl and cannot be reused (copy-from is `no`, see draft). Closest sibling: `apps/budge` (Node backend and frontend built in the image, `/app/www/public` layout, `npm pkg set`, cleanup block). The Python part of the base is unused, which is acceptable because the sibling does the same. Check `node --version` in the base before the build, because upstream `typescript@^4.3.5` and `node-sass`-free `sass` need a supported Node. UNVERIFIED: node major in this base.
+Runtime and build base: `ghcr.io/trueforge-org/python:3.15.2`. This is the base used by the node-based sibling `apps/budge` (node build, npm, glibc). The upstream `node:lts-alpine` base is musl and cannot be reused (copy-from is `no`, see draft). Closest sibling: `apps/budge` (Node backend and frontend built in the image, `/app/www/public` layout, `npm pkg set`, cleanup block). The Python part of the base is unused, which is acceptable because the sibling does the same. Check `node --version` in the base before the build, because upstream `typescript@^4.3.5` and `node-sass`-free `sass` need a supported Node. UNVERIFIED: node major in this base.
 
 ## 4. Dockerfile
 

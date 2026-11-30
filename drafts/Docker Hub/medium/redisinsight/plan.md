@@ -33,7 +33,7 @@ No `defaults/`, `etc/`, `health/`, `root/`. `DOWNSTREAM_CHANGES.md` not needed (
 
 ## 3. Base image
 
-`ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the build stage and the final stage. It provides Node.js on glibc, which the Node server needs. Closest sibling: `apps/budge` (python-node, node app). Python is not used by this app; the python rules do not apply.
+`ghcr.io/trueforge-org/python:3.15.2` for the build stage and the final stage. It provides Node.js on glibc, which the Node server needs. Closest sibling: `apps/budge` (python-node, node app). Python is not used by this app; the python rules do not apply.
 
 If the Node major version in `python-node` differs from upstream 24.x, record it in section 10 and check that `npm ci` works. Node version of this base: UNVERIFIED (not fetched; read it from the base's own build).
 

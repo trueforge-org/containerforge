@@ -32,7 +32,7 @@ No `defaults/`, `etc/` or `health/` needed. No `root/` (never used). No `DOWNSTR
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 The porter table maps Node to the ubuntu base. This plan uses `python-node` anyway, because it is the base the exemplars use for Node-in-container (`apps/changedetection` and `apps/budge`, which run Node through python-node). Reason to pick it: the Node runtime is present, and it avoids a second Node install. Node version: the README needs >= 22.12.0 LTS. The `budge` comment says python-node ships Node 24, which satisfies that. UNVERIFIED for the exact Node version in this image: check with `node --version` in the build.
 

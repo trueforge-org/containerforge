@@ -3,7 +3,7 @@
 # UNVERIFIED items are marked inline.
 
 # Web UI build (node). UNVERIFIED: node version available on this base; npm ci needs a lockfile in web/.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS web-build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS web-build
 
 ARG VERSION
 USER root

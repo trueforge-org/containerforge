@@ -33,7 +33,7 @@ No `defaults/` or `etc/` are needed if the config comes from the environment. Ad
 
 ## 3. Base image
 
-- Build and final stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`.
+- Build and final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`.
 - Why: the app is Node, and the base provides Node. `apps/budge` is a Node app on this base. The porter table maps Node to `ubuntu`, but the ubuntu base does not provide Node (UNVERIFIED for every ubuntu version), so `python-node` is the closer fit. The exact Node version in this base is UNVERIFIED: check `node --version` in the build.
 - Closest siblings: `apps/budge` (Node app, native module build, `sqlite3` in apt) and `apps/bookstack` (symlinks from `/app` into `/config`).
 - Not `ghcr.io/trueforge-org/ubuntu` alone: no Node.

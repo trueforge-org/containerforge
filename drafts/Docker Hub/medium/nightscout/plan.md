@@ -36,7 +36,7 @@ No `defaults/`, `etc/` or `health/` (no seed config is known). No `root/`. No `D
 ## 3. Base image
 
 ```dockerfile
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 ```
 
 Build and run on glibc Ubuntu through `python-node`. Do not `COPY --from=node:22-alpine`: the upstream image is musl (Alpine), which does not run on glibc Ubuntu. The Node version inside `python-node` is UNVERIFIED in this repo; check `node --version` in step 2. Node 20 or newer is required (engines). If the base has an older Node, stop and ask the user rather than installing Node from an unpinned source. Closest sibling: `apps/budge` (python-node, npm build in `/app`).

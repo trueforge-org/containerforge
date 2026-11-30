@@ -28,7 +28,7 @@
 
 ## 3. Base image
 
-Build stage: `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (provides node for `npm install` and `npm run build`).
+Build stage: `ghcr.io/trueforge-org/python:3.15.2` (provides node for `npm install` and `npm run build`).
 Runtime stage: `ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1`.
 
 Reason: upstream builds with `node:12.2.0-alpine` and serves with `nginx:1.16.0-alpine`. Both are musl and EOL, so the rebuild uses the ContainerForge node and nginx bases (glibc Ubuntu, supported). Closest siblings: `apps/it-tools` (builds a static site, copies it to `/usr/share/nginx/html`, same nginx base) and `apps/theme-park`.

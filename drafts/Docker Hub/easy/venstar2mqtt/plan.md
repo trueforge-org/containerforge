@@ -35,7 +35,7 @@ apps/venstar2mqtt/
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 - Why: the draft names `python-node`, and it is the repo's Node-capable base (it provides `node` and `npm`, as used by `apps/budge`, `apps/thelounge` and `apps/wikijs`). Python is unused but harmless.
 - Closest siblings: `apps/thelounge` (npm app, state in `/config`) and `apps/budge`.

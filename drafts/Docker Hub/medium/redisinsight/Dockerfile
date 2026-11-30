@@ -2,7 +2,7 @@
 
 # Build stage: build the Node server from the source tag. The release AppImages are desktop bundles, not the server.
 # python-node provides Node.js on glibc. UNVERIFIED: the Node major must be compatible with upstream node 24.x.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 USER root
@@ -32,7 +32,7 @@ RUN set -eux; \
     npm run build:api; \
     npm ci --prefix redisinsight/api --omit=dev
 
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 USER root

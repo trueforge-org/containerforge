@@ -31,7 +31,7 @@ No `defaults/` unless the upstream config needs seeding (decide after reading th
 
 ## 3. Base image
 
-Runtime stage: `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (the `FROM` line used by 11 existing apps, including `apps/budge`; `apps/changedetection` uses the older `python-node:3.14.8` tag). It provides Node, which is what the upstream runs.
+Runtime stage: `ghcr.io/trueforge-org/python:3.15.2` (the `FROM` line used by 11 existing apps, including `apps/budge`; `apps/changedetection` uses the older `python-node:3.14.8` tag). It provides Node, which is what the upstream runs.
 
 Build stage: `haxe:4.3-alpine3.22`, the same image upstream uses. Its output is JavaScript, so the build stage's musl libc does not reach the final image. The build stage needs a digest: UNVERIFIED (not fetched; `docker buildx imagetools inspect haxe:4.3-alpine3.22` gives it). Do not invent one.
 
@@ -53,7 +53,7 @@ RUN haxelib setup /src/haxelib && haxelib install all --always && haxe build-all
 RUN rm -rf /src/.git
 
 # runtime stage
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 ARG VERSION
 ARG TARGETARCH
 USER root

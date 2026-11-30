@@ -33,7 +33,7 @@
 
 ## 3. Base image
 
-- Final stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+- Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`
 - Why: the runtime needs `node` (`node server.js`, `npx concurrently`, `npx sequelize-cli`). `python-node` provides it, as the draft says. The Python part is unused; if the `python-node` Node major is below 22, UNVERIFIED, check `node --version` in the build (Next 12 with the upstream lockfile was built on Node 22).
 - Closest sibling: `apps/changedetection` or `apps/budge` (python-node with a JavaScript app).
 - Build stage: use the same `python-node` digest for `npm ci` and `npm run build`, so the build and runtime Node major match. Do not use a `node:` image; it is not in the ContainerForge base table.

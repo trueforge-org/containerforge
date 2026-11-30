@@ -35,7 +35,7 @@ No `defaults/`, `etc/` or `health/` needed. No `root/`. `DOWNSTREAM_CHANGES.md` 
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, as the draft proposes. Closest sibling: `apps/thelounge` (python-node, `WORKDIR /config`). The Node version in python-node is UNVERIFIED against `node >=22`; check with `node --version` in the built image.
+`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft proposes. Closest sibling: `apps/thelounge` (python-node, `WORKDIR /config`). The Node version in python-node is UNVERIFIED against `node >=22`; check with `node --version` in the built image.
 
 ## 4. Dockerfile
 

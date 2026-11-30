@@ -1,7 +1,7 @@
 
 # Build stage: upstream release has no binary assets, so the tag archive is built from source.
 # UNVERIFIED: the Node runtime here is 24 (python-node); upstream builds on Node 20.19.5. Prove it in the build run.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 ARG VERSION
 ARG COMMIT_TAG
 USER root
@@ -38,7 +38,7 @@ RUN echo "*** Building Agregarr ***" && \
   printf '{"commitTag":"%s"}\n' "${COMMIT_TAG}" > committag.json && \
   rm -rf /tmp/.cache /tmp/.yarn
 
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 USER root
 

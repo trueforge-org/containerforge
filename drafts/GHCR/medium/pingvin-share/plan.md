@@ -34,7 +34,7 @@ Not needed: `root/` (never used), `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`.
+`FROM ghcr.io/trueforge-org/python:3.15.2`.
 
 Fit: the app is Node only, but the Python stage is needed for `node-gyp` in `backend-dependencies` upstream, and `python-node` already ships Node. Python is not needed at runtime. Node major version in the base: UNVERIFIED. Upstream builds with Node 22, so confirm `node --version` in the base before building. If the base's Node is not 22, the draft's Node-only table row points to `ghcr.io/trueforge-org/ubuntu` plus a Node 22 install, which is a larger change; decide in the probe.
 

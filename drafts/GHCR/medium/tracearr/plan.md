@@ -31,7 +31,7 @@ No `defaults/` or `etc/` unless the entrypoint's config seeding needs them (reas
 
 ## 3. Base image
 
-Final stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`, the Node sibling used by `apps/budge`. The draft calls it the runtime image. Build stage: the same base (it has Node and npm). `apps/budge` is the closest sibling (python-node, node build inside the image, `USER apps`, `VOLUME /config`).
+Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, the Node sibling used by `apps/budge`. The draft calls it the runtime image. Build stage: the same base (it has Node and npm). `apps/budge` is the closest sibling (python-node, node build inside the image, `USER apps`, `VOLUME /config`).
 
 Node version: the python-node base's Node version is UNVERIFIED. The upstream builder uses Node 26. If the base Node is older than the upstream `engines` requirement (package.json not fetched, UNVERIFIED), stop and ask whether to rebase on a Node 26 base, rather than shipping an unsupported Node.
 

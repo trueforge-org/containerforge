@@ -32,7 +32,7 @@ No `defaults/` needed if the project is scaffolded at build time. No `root/`. No
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (the build and final stage). It provides node and npm, as `budge` does. Strapi 5.63 needs Node 22 to 26, so the Node major of this base must be checked first: `docker run --rm <base> node -v`. If it is below 22, the base is not usable and the plan is blocked (section 10). Closest sibling: `apps/budge` (a Node app built in the image, `/config` as writable state).
+`FROM ghcr.io/trueforge-org/python:3.15.2` (the build and final stage). It provides node and npm, as `budge` does. Strapi 5.63 needs Node 22 to 26, so the Node major of this base must be checked first: `docker run --rm <base> node -v`. If it is below 22, the base is not usable and the plan is blocked (section 10). Closest sibling: `apps/budge` (a Node app built in the image, `/config` as writable state).
 
 ## 4. Dockerfile
 

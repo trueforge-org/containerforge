@@ -1,6 +1,6 @@
 # UNVERIFIED throughout: no upstream Dockerfile exists. The data dir, web port, CLI subcommand and Node compatibility
 # of @hoobs/hoobs 3.x must be checked by running hoobs/hoobs and the package before this build is trusted.
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 ARG TARGETARCH

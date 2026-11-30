@@ -33,7 +33,7 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 ## 3. Base image
 
-Runtime: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`. The draft chose this base. The copilot instructions map "Node" to `ghcr.io/trueforge-org/ubuntu`. A pure Node app would therefore normally use ubuntu. The python-node base already carries Node, and the deviation is recorded in section 10 as a decision for the user.
+Runtime: `FROM ghcr.io/trueforge-org/python:3.15.2`. The draft chose this base. The copilot instructions map "Node" to `ghcr.io/trueforge-org/ubuntu`. A pure Node app would therefore normally use ubuntu. The python-node base already carries Node, and the deviation is recorded in section 10 as a decision for the user.
 
 Build stage: the same `python-node` base (node and npm are already there), so `npm ci` and `npm run build` run with the pinned base.
 

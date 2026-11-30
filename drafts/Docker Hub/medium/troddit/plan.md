@@ -32,7 +32,7 @@ No `defaults/`, `etc/`, `health/`, `root/` needed. No `DOWNSTREAM_CHANGES.md` (n
 
 ## 3. Base image
 
-Final stage and build stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`.
+Final stage and build stage: `FROM ghcr.io/trueforge-org/python:3.15.2`.
 Reason: Next.js needs Node at runtime (`node server.js`), and `python-node` is the ContainerForge base that already ships Node. Closest sibling: `apps/changedetection` (python-node, node present, build step in the image). The `node:18-alpine` upstream is musl and cannot be reused on glibc Ubuntu.
 UNVERIFIED: the Node version inside `python-node:3.15.2`. The writer must run `node --version` in the base first. Next 13 requires Node 16.14 or newer. If the base Node is older than 18, stop and record the blocker in section 10.
 

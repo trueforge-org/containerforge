@@ -35,7 +35,7 @@ apps/xen-orchestra/
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` for the runtime and the build stage (Node runtime from the draft). Node major in the base is UNVERIFIED; upstream uses Node 24, so confirm `node --version` and that it satisfies xo-server (`>=14` in package.json). Closest siblings: `apps/budge`, `apps/changedetection` (python-node + npm build). `yarn` 1.22.22 must be installed globally (`npm i -g yarn@1.22.22` into `/usr/local`) if the base lacks it.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the runtime and the build stage (Node runtime from the draft). Node major in the base is UNVERIFIED; upstream uses Node 24, so confirm `node --version` and that it satisfies xo-server (`>=14` in package.json). Closest siblings: `apps/budge`, `apps/changedetection` (python-node + npm build). `yarn` 1.22.22 must be installed globally (`npm i -g yarn@1.22.22` into `/usr/local`) if the base lacks it.
 
 ## 4. Dockerfile
 

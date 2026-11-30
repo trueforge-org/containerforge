@@ -1,5 +1,5 @@
 # UNVERIFIED: python-node is used as the Node source (plan section 3 leaves the ubuntu Node version unpinned)
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 # build variables
 ARG VERSION
@@ -35,7 +35,7 @@ RUN \
 
 ############## runtime stage ##############
 # UNVERIFIED: same base as the build stage, so Node is available at runtime
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 # set version label
 ARG VERSION

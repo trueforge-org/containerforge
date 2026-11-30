@@ -30,7 +30,7 @@ apps/valetudo-mapper/
 `defaults/config.json` is the seed for an empty `/config`: it is the upstream default config with `webserver.enabled` set to `true` (needed so port 3000 exists and can be probed). No `root/`. No `DOWNSTREAM_CHANGES.md`.
 
 ## 3. Base image
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 It is the repo's Node base (the draft names it as `ghcr.io/trueforge-org/python-node`); the Python part is unused. Closest sibling: `apps/budge` (python-node, `npm install` of a GitHub tarball, `start.sh` runs node). No native build is expected (jimp and mqtt are pure JavaScript), so no build packages.
 

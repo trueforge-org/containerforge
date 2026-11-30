@@ -35,7 +35,7 @@ Files in `apps/scrypted/`:
 
 ## 3. Base image
 
-- Draft proposes `ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` as the runtime image, on the ubuntu foundation.
+- Draft proposes `ghcr.io/trueforge-org/python:3.15.2` as the runtime image, on the ubuntu foundation.
 - Reason: scrypted needs Node.js and Python plugin runtimes. The python-node image covers both.
 - Upstream `scrypted-common` (noble, bundles ffmpeg) is NOT used. Install ffmpeg via apt only if the server needs it (UNVERIFIED).
 - Closest siblings: `apps/changedetection` and `apps/budge` (python-node).

@@ -31,7 +31,7 @@ No `defaults/`, `etc/`, `health/` needed (the app takes its config from env). No
 
 ## 3. Base image
 
-- Build stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5` (the python-node runtime, which ships Node). Node version inside this base is UNVERIFIED; the app needs Node >= 18.18.
+- Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2` (the python-node runtime, which ships Node). Node version inside this base is UNVERIFIED; the app needs Node >= 18.18.
 - Final stage: same base, same digest. Closest sibling: `apps/budge` (python-node, Node build of a web app, `USER apps`, `COPY --chmod=0755 . /`, `EXPOSE`, `VOLUME /config`).
 - Why not ubuntu: the app is Node; python-node is the established Node runtime in this repo. The draft's `ghcr.io/trueforge-org/python-node` runtime choice matches.
 

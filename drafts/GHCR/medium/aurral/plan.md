@@ -37,7 +37,7 @@ Add `defaults/` only if the app needs a seeded config. Never use `root/`. No `DO
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5`
+`FROM ghcr.io/trueforge-org/python:3.15.2`
 
 Reason: the app is a Node backend, and yt-dlp needs Python 3, which the base already has. The draft gives python-node as the runtime. Upstream `.nvmrc` is 26.12.0 and the upstream image uses `node:26.13.0`; the base's Node (24 per the `apps/budge` comment) must run `backend/server.ts` directly (type stripping), UNVERIFIED. Closest siblings: `apps/budge` (python-node, npm build) and `apps/changedetection` (python-node with a Node build).
 
