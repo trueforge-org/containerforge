@@ -5,7 +5,7 @@ ARG VERSION
 ARG TARGETARCH
 
 # renovate: datasource=github-releases depName=aptible/supercronic versioning=semver
-ARG SUPERCRONIC_VERSION=0.2.51
+ARG SUPERCRONIC_VERSION=0.2.52
 # renovate: datasource=npm depName=playwright
 ARG PLAYWRIGHT_VERSION=1.65.1
 
