@@ -14,7 +14,7 @@ A plan for future Workflow runs that turn every draft under `drafts/` into a bui
 6. Push as it goes. Check CI between containers, and mark the PR ready for review when CI is green.
 7. Clean up after itself, so that only the Ubuntu base image layers are left in Docker, without touching anything the devcontainer uses (see [Clean-up](#clean-up)).
 
-The work runs as several Workflow runs, one per [batch](#batches), not one run for all 678.
+The work runs as many small Workflow runs, one per [batch](#batches) of at most 5 containers, not one run for all 678.
 
 ## Rules that apply to every step
 
@@ -109,7 +109,7 @@ The workflow may give up on a container that takes too long, even before the rou
 - **When the budget is used up:**
   1. Stop work on the container and set its status to `timed-out`.
   2. Commit and push any finished work on `port/<app>`, as a `fix(<app>): wip <reason>` commit if it is mid-fix. Never leave work only in the worktree.
-  3. Write `result.md` in the container's original draft folder, `drafts/<registry>/<difficulty>/<folder>/result.md`, in the main checkout. Commit it to `main` in the same small batches as `drafts/progress.md` (see [Progress and reporting](#7-progress-and-reporting)), never on the `port/<app>` branch.
+  3. Write `result.md` in the container's original draft folder, `drafts/<registry>/<difficulty>/<folder>/result.md`, in the main checkout. Commit it to `main` together with `drafts/progress.md` at the end of the batch (see [Progress and reporting](#7-progress-and-reporting)), never on the `port/<app>` branch.
   4. Add a timed-out note to the PR body with a link to that `result.md`. The PR stays a draft.
   5. The container is abandoned, so [clean-up](#clean-up) A runs.
 
@@ -234,16 +234,18 @@ The Workflow engine runs at most `min(16, CPUs - 2)` agents at the same time. On
 No agent sits and waits for CI. Waiting would hold one of the 4 agent slots for 20 minutes or more per PR. Instead:
 
 - **Between two containers**, the loop starts one Haiku agent that checks every `ci-pending` PR once, with `gh pr checks <pr>` (no `--watch`), and returns one line per PR: `green`, `pending`, `real failure` or `infra noise`. The loop then handles each one: mark ready and clean-up B, re-run once, or queue fix rounds at the front.
-- **At the end of a batch**, while PRs are still `pending`, one Haiku agent polls them quietly: a shell loop that runs `gh pr checks` every 60 seconds and prints only the final state, for at most 45 minutes. It then returns the same one-line results. The loop handles them and repeats this at most 3 times.
+- **At the end of a batch**, while PRs are still `pending`, one Haiku agent polls them quietly: a shell loop that runs `gh pr checks` every 60 seconds and prints only the final state, for at most 45 minutes. It then returns the same one-line results, and the loop handles them. This poll runs once per batch.
 - PRs still pending after that stay `ci-pending` in the work list. The next batch checks them first.
 
 ### Batches
 
-A single Workflow run may start at most 1000 agents. A container takes about 5 agents (setup, plan, implement, finish, clean-up) plus 2 per round (Haiku and Sonnet fix) plus its share of CI checks. That is roughly 7 to 12 agents per container, so 678 containers do not fit in one run.
+**A batch is at most 5 containers.** Each Workflow run handles one batch, passed in through `args`, for example `{ size: 5 }`. The run takes the next 5 open rows of `worklist.tsv` in order, plus any `ci-pending` rows from earlier batches.
 
-- Each run handles one **batch**, passed in through `args`, for example `{ difficulty: 'easy', limit: 80 }`. About 80 containers per run keeps a safe margin.
-- The script counts the agents it has started. When fewer than 60 remain, it starts no new containers. It finishes the ones it has, runs the end-of-batch CI checks, and returns, logging what it left for the next batch.
-- Builds run one at a time at about 15 to 30 minutes each, so all 678 take roughly 7 to 14 days of running time. Batches also make it possible to stop and check the results between runs.
+- **Why small:** every batch ends with a natural review point. The operator can look at 5 PRs, stop, adjust the plan or the prompts, and start the next batch. A mistake in the prompts costs at most 5 PRs.
+- **Agent limit:** a batch uses at most about 5 × (5 + 2 × 10 rounds) = 125 agents, far below the 1000-agent limit of a run, so the script does not need to count agents.
+- **Plan ahead:** with 5 containers, plan-ahead covers most of the batch while the first container builds. `planAhead` stays at 3.
+- **Number of runs:** 678 containers make about 136 batches. Builds run one at a time at about 15 to 30 minutes each, so all of them take roughly 7 to 14 days of running time in total. Start the next batch with a new run, by hand or with `/loop`.
+- **The first batch is the pilot:** the first 5 `easy` drafts. Check those PRs by hand before starting the second batch.
 
 ## 5. Base images and downstream impact
 
@@ -262,13 +264,12 @@ export const meta = {
   ],
 }
 
-// args: { difficulty, limit, planAhead = 3, maxRounds = 10, budgetSeconds = 7200 }
+// args: { size = 5 (max 5), planAhead = 3, maxRounds = 10, budgetSeconds = 7200 }
 // No Date.now(): every container agent returns { startedAt, endedAt } from `date +%s`,
 // and the script adds them up per container for the time budget.
-// The script counts agent() calls; it stops taking new containers below 60 left.
 //
 // Prepare (haiku): read drafts/worklist.tsv, apply the "already done" checks,
-//   return the batch rows in order, plus the ci-pending rows of earlier batches.
+//   return the next `size` open rows in order, plus the ci-pending rows of earlier batches.
 //   Check those ci-pending rows first.
 //
 // Plan ahead (up to planAhead containers in front of the build loop):
@@ -290,10 +291,10 @@ export const meta = {
 //                   green       → gh pr ready, clean-up (B), status ready
 //                   real fail   → shorten log, put container at the front for fix rounds
 //                   infra noise → gh run rerun --failed once
-//                 every 10 containers: haiku commits drafts/progress.md,
-//                   worklist.tsv and any result.md to main
 //
-// End of batch: up to 3 quiet CI polls (≤45 min each) for ci-pending PRs, handled as above.
+// End of batch: one quiet CI poll (≤45 min) for ci-pending PRs, handled as above;
+//   still pending → stays ci-pending for the next batch.
+//   haiku commits drafts/progress.md, worklist.tsv and any result.md to main.
 // Clean-up only ever removes the run's own objects (see the Clean-up section).
 // After the last batch: docker buildx rm drafts-to-apps.
 //
@@ -306,7 +307,7 @@ Restart a stopped batch with `resumeFromRunId`. The [already done](#already-done
 
 ## 7. Progress and reporting
 
-- Keep `drafts/progress.md` and the status columns of `drafts/worklist.tsv` up to date on `main` (one line per container: app, difficulty, PR URL, status, rounds, active time, last error). Commit them in small batches, for example after every 10 containers, so they never make a container PR touch two folders. Commit any new `result.md` files in the same batches. Only the build loop writes to the main checkout, so these commits never race.
+- Keep `drafts/progress.md` and the status columns of `drafts/worklist.tsv` up to date on `main` (one line per container: app, difficulty, PR URL, status, rounds, active time, last error). Commit them to `main` once at the end of each batch, so they never make a container PR touch two folders. Commit any new `result.md` files in the same commit. Only the build loop writes to the main checkout, so these commits never race.
 - At the end of each batch, report the totals per status and per difficulty, and list every `unfixable`, `timed-out`, `skipped` and still `ci-pending` container with its reason. For `timed-out` containers, link their `result.md`.
 
 ## 8. Before you start
@@ -320,7 +321,7 @@ Restart a stopped batch with `resumeFromRunId`. The [already done](#already-done
   - Create the run's own builder: `docker buildx create --name drafts-to-apps --driver docker-container`. Do not make it the default builder, so the devcontainer keeps using `default`. After the last batch, remove it with `docker buildx rm drafts-to-apps`.
 - Check the number of CPUs (`nproc`) and set `planAhead` to `min(16, CPUs - 2) - 1`.
 - Tell the user about the Contributor License Agreement. They must sign it themselves at <https://cla-assistant.io/trueforge-org/containerforge>, and the `license/cla` check on each PR shows its status.
-- Cost: 678 drafts means about 678 PRs and CI runs, and roughly 7 to 12 agents per container: Haiku for setup, tests, CI checks and bookkeeping, Sonnet or Opus for the plan, Sonnet for implementing and fixing. Run a pilot batch of about 5 `easy` drafts first and check the PRs by hand before the full run.
+- Cost: 678 drafts means about 678 PRs and CI runs, and roughly 7 to 12 agents per container: Haiku for setup, tests, CI checks and bookkeeping, Sonnet or Opus for the plan, Sonnet for implementing and fixing. The first batch of 5 `easy` drafts is the pilot. Check its PRs by hand before starting the second batch.
 - Starting the run is the user's approval to push branches and open PRs. Get that approval explicitly at the start.
 
 ## 9. Open questions for the operator
@@ -331,4 +332,4 @@ Restart a stopped batch with `resumeFromRunId`. The [already done](#already-done
 4. Should `unfixable` containers stay as draft PRs (default) or be closed, with the draft restored under `drafts/`?
 5. Is 2 hours of active time per container the right budget? Should it depend on difficulty, for example more time for `hard` and `very-hard`?
 6. Plan stage: is Sonnet good enough for `easy` drafts (default), or should Opus check every plan? Patching instead of a full rewrite is the default for both.
-7. Batch size: is about 80 containers per run right, or should a batch be one whole difficulty with the agent count as the only limit?
+7. Should the next batch start automatically (for example with `/loop`), or only after the operator has checked the previous one?
