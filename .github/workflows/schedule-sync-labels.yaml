@@ -33,7 +33,6 @@ jobs:
 
   shared-config:
     name: Sync Shared Config
-    # Daily or on demand. The .github repository is the source, so it has nothing to copy.
     runs-on: ubuntu-latest
     concurrency:
       group: sync-shared-config
