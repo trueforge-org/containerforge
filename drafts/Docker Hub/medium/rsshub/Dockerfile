@@ -1,7 +1,7 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
 
 # renovate: datasource=github-tags depName=DIYgod/RSSHub versioning=loose
-ARG VERSION=v2026.11.30-8797.ge5243b9
+ARG VERSION=v2026.11.30-8798.ge5108a1
 ARG TARGETARCH
 
 ENV \
