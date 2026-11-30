@@ -3,7 +3,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83
 # renovate: datasource=github-releases depName=semaphoreui/semaphore versioning=semver
 ARG VERSION=2.20.23
 # renovate: datasource=github-releases depName=opentofu/opentofu
-ARG TOFU_VERSION=1.13.10
+ARG TOFU_VERSION=1.13.11
 # renovate: datasource=github-releases depName=hashicorp/terraform
 ARG TERRAFORM_VERSION=1.17.2
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt
