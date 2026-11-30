@@ -33,7 +33,7 @@ No `defaults/`, `etc/` or `health/`: Slash creates its own database on first sta
 
 Final stage: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The app is a static Go binary (`CGO_ENABLED=0`), so ubuntu is only the userland. Closest sibling: `apps/pwndrop` (Go build stage, then ubuntu runtime stage).
 
-Build stages (build-only, never shipped): `FROM golang:1.23-alpine` for the binary, as `go-runtime.instructions.md` allows; and a Node 22 stage for the UI. The Node stage digest is UNVERIFIED: get it with `docker buildx imagetools inspect node:22-alpine` before pinning. Alternative: reuse `ghcr.io/trueforge-org/python-node` if its Node major is 22 (UNVERIFIED, see section 10).
+Build stages (build-only, never shipped): `FROM golang:1.23-alpine` for the binary, as `go-runtime.instructions.md` allows; and a Node 22 stage for the UI. The Node stage digest is UNVERIFIED: get it with `docker buildx imagetools inspect node:22-alpine` before pinning. Alternative: reuse `ghcr.io/trueforge-org/python` if its Node major is 22 (UNVERIFIED, see section 10).
 
 ## 4. Dockerfile
 

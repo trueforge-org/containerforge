@@ -35,7 +35,7 @@ Files under `apps/rflood/`:
 ## 3. Base image
 
 - `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`
-- Reason: the upstream base is musl (hotio Alpine). rtorrent is built or installed on glibc ubuntu. `ghcr.io/trueforge-org/python-node` is not needed: flood is a prebuilt binary, so Node is not a runtime dependency. The draft's "alternative runtime image" is not required for this plan.
+- Reason: the upstream base is musl (hotio Alpine). rtorrent is built or installed on glibc ubuntu. `ghcr.io/trueforge-org/python` is not needed: flood is a prebuilt binary, so Node is not a runtime dependency. The draft's "alternative runtime image" is not required for this plan.
 - Closest sibling: `apps/flood` (same flood binary from the same release URL pattern; reuse its `USER apps` and `COPY --chmod=0755 . /` layout).
 
 ## 4. Dockerfile

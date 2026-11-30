@@ -34,14 +34,14 @@ No `defaults/`, `etc/`, `health/` needed unless the default `conf.yml` must be s
 
 Build stage and final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`.
 
-Why: the draft's runtime is Node, and `python-node` is the ContainerForge base that carries Node, so no extra Node install is needed in the final stage. Closest siblings: `apps/changedetection` and `apps/budge` (python-node base with a Node frontend).
+Why: the draft's runtime is Node, and `python` is the ContainerForge base that carries Node, so no extra Node install is needed in the final stage. Closest siblings: `apps/changedetection` and `apps/budge` (python base with a Node frontend).
 
-UNVERIFIED: the exact Node major shipped in `python-node:3.15.2` (must be 24 or newer to match upstream `node:24`). Check with `docker run --rm <image> node --version` before writing the Dockerfile. Also UNVERIFIED: whether `yarn` is present. If not, use `corepack enable` in the build stage (as root, writes to /usr/local, not /app) or `npm i -g yarn@<pinned>`.
+UNVERIFIED: the exact Node major shipped in `python:3.15.2` (must be 24 or newer to match upstream `node:24`). Check with `docker run --rm <image> node --version` before writing the Dockerfile. Also UNVERIFIED: whether `yarn` is present. If not, use `corepack enable` in the build stage (as root, writes to /usr/local, not /app) or `npm i -g yarn@<pinned>`.
 
 ## 4. Dockerfile
 
 1. `ARG VERSION`, `ARG TARGETARCH` (not needed for the code itself; used only for OCI labels if present in siblings).
-2. Build stage `FROM <python-node> AS build`, `USER root`.
+2. Build stage `FROM <python> AS build`, `USER root`.
 3. `ENV YARN_CACHE_FOLDER=/tmp/yarn NPM_CONFIG_CACHE=/tmp/npm DO_NOT_TRACK=1`. All caches to `/tmp`, never `/config` or `/app`.
 4. Fetch the release tarball and verify it against the published checksum, then extract to `/tmp/src`:
    ```dockerfile
@@ -55,7 +55,7 @@ UNVERIFIED: the exact Node major shipped in `python-node:3.15.2` (must be 24 or 
    The `.sha256` file format must be confirmed on the first download (it may name a different filename; adjust `sha256sum -c` accordingly).
 5. `cd /tmp/src && yarn install --frozen-lockfile --network-timeout 600000 && yarn build`.
 6. Production deps in a separate step: `yarn install --production --frozen-lockfile --network-timeout 600000 && yarn cache clean` (as in upstream `deps` stage).
-7. Final stage `FROM <python-node>` (same digest), `USER root`:
+7. Final stage `FROM <python>` (same digest), `USER root`:
    - `mkdir -p /app/dashy`, `COPY --from=build --chown=root:root /tmp/src/dist /app/dashy/dist` and the same for `public`, `services`, `server.js`, `package.json`, the config schema, and `node_modules` from the prod-deps step. Exact file list: copy what upstream's final stage copies (section 1).
    - License: `install -Dm0644 /tmp/src/LICENSE /usr/share/licenses/dashy/LICENSE` (ship the upstream LICENSE in `/usr/share/licenses/<app>/`).
    - `ln -s /config/user-data /app/dashy/user-data` (upstream writes config here; symlink so writes land in `/config`). Dangling until `start.sh` creates `/config/user-data`.
@@ -74,7 +74,7 @@ UNVERIFIED: the exact Node major shipped in `python-node:3.15.2` (must be 24 or 
    ```
    `WORKDIR` matches the app root so `node server.js` resolves `dist`, `public` and `user-data` relatively.
 
-Build-time only: no apt packages are needed (the base already has curl and tar; `python-node` provides Node and npm).
+Build-time only: no apt packages are needed (the base already has curl and tar; `python` provides Node and npm).
 
 ## 5. docker-bake.hcl
 
@@ -216,7 +216,7 @@ Draft expectations reconciled:
 
 - Version drift: chart tag is `latest`, draft binary pins 4.9.0, and the current release is 4.10.0. Pin 4.10.0 and call out that the chart's `latest` may be newer.
 - UNVERIFIED: whether the release tarball contains source or dist (section 1). Affects the build stage.
-- UNVERIFIED: the Node major in `python-node:3.15.2` (section 3). Upstream targets Node 24.
+- UNVERIFIED: the Node major in `python:3.15.2` (section 3). Upstream targets Node 24.
 - UNVERIFIED: `.sha256` file format (section 4, step 4).
 - UNVERIFIED: whether dashy writes to `public/item-icons` at runtime.
 - Signals: upstream uses `tini` as PID 1. Plan execs node directly. If the container does not exit on SIGTERM, add `tini` from apt (not in base; pin version against the Ubuntu archive) to the final stage.

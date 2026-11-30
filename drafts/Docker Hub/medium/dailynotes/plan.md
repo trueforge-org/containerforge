@@ -14,7 +14,7 @@
 | Per-arch download URLs | Same source tarball for amd64 and arm64. The app is built from source (pip + npm). UNVERIFIED: wheels on arm64 for the pinned Python packages. |
 | Checksum source | None published. UNVERIFIED: no checksum source found. |
 | Upstream Dockerfile reviewed | https://raw.githubusercontent.com/djedi/DailyNotes/9d1a3a7ea3597d93b2c8c4600437318a59eaa028/Dockerfile |
-| Upstream build | Builder `FROM nikolaik/python-nodejs:python3.10-nodejs24`. Installs `build-essential` and `libffi-dev`. `pip install -r requirements.txt`. `cd client && npm install --prefer-offline --no-audit --legacy-peer-deps && npm run build` (output `/app/dist/`). |
+| Upstream build | Builder `FROM nikolaik/pythonjs:python3.10-nodejs24`. Installs `build-essential` and `libffi-dev`. `pip install -r requirements.txt`. `cd client && npm install --prefer-offline --no-audit --legacy-peer-deps && npm run build` (output `/app/dist/`). |
 | Upstream runtime | `FROM python:3.10-slim`. Installs `libffi-dev` and `curl`. Copies site-packages and `/usr/local/bin` from the builder. Copies `server.py`, `config.py`, `requirements.txt`, `run.sh`, `verify_env.py`, `verify_data_migrations.py`, `app`, `migrations`, `dist`. `chmod +x run.sh verify_env.py verify_data_migrations.py`. `mkdir -p /app/config`. |
 | Upstream user | Not set: runs as root. No VOLUME. No ENV or ARG. |
 | Upstream entrypoint | `ENTRYPOINT ["./run.sh"]`, no CMD. UNVERIFIED: the content of `run.sh` was not read. It may do ownership changes (`PUID`/`PGID`) and call `verify_env.py` and `verify_data_migrations.py`. |
@@ -39,9 +39,9 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Fits because the app needs both Python (server) and Node (client build), and python-node provides both. Closest siblings: `apps/changedetection` (python-node, Python venv at `/app/venv`, pip install into it at build time, `USER apps`, `/config` volume) and `apps/thelounge` (node app on python-node).
+Fits because the app needs both Python (server) and Node (client build), and python provides both. Closest siblings: `apps/changedetection` (python, Python venv at `/app/venv`, pip install into it at build time, `USER apps`, `/config` volume) and `apps/thelounge` (node app on python).
 
-Fallback: if a pinned Python package does not support 3.15, use `ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, which `apps/changedetection` uses for a litellm limit. UNVERIFIED: whether `requirements.txt` at this commit installs on 3.15.
+Fallback: if a pinned Python package does not support 3.15, use `ghcr.io/trueforge-org/python:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, which `apps/changedetection` uses for a litellm limit. UNVERIFIED: whether `requirements.txt` at this commit installs on 3.15.
 
 Upstream Python is 3.10. The base Python is 3.15.2. UNVERIFIED: the pinned Python dependencies install on 3.15.
 

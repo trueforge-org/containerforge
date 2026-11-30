@@ -18,7 +18,7 @@
 | Data path | `/ql/data` (upstream VOLUME). Log dir `dir_log` UNVERIFIED (not fetched). |
 | Packages (upstream) | Builder: `git`, `pnpm@8.3.1`, `pm2`, `ts-node`, `typescript@5`, `pnpm install --prod --frozen-lockfile`. Final apk: bash coreutils git curl wget tzdata perl openssl nodejs jq openssh procps netcat-openbsd unzip npm; pip `requests`. |
 | Docs | https://qinglong.online/guide/getting-started/installation-guide (not fetched, UNVERIFIED for install details). |
-| Node version | Upstream builds on Node 24.18.1. The ContainerForge `python-node` base Node version is UNVERIFIED, check with `docker run --rm <base> node -v` before the Dockerfile is written. |
+| Node version | Upstream builds on Node 24.18.1. The ContainerForge `python` base Node version is UNVERIFIED, check with `docker run --rm <base> node -v` before the Dockerfile is written. |
 
 ## 2. Target layout
 
@@ -33,11 +33,11 @@ Not needed: `defaults/` (Qinglong creates its own config on first start, UNVERIF
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage. It is the Python plus Node base the draft names. The build stage uses the same image (Node and pnpm are needed to build). Closest siblings: `apps/changedetection` and `apps/budge` (both python-node). No existing `apps/*` sibling is a Node panel with cron. Dependency containers: none in the draft; no `apps/` dependency is needed.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage. It is the Python plus Node base the draft names. The build stage uses the same image (Node and pnpm are needed to build). Closest siblings: `apps/changedetection` and `apps/budge` (both python). No existing `apps/*` sibling is a Node panel with cron. Dependency containers: none in the draft; no `apps/` dependency is needed.
 
 ## 4. Dockerfile
 
-Build stage `FROM <python-node> AS build`, final stage `FROM <python-node>`.
+Build stage `FROM <python> AS build`, final stage `FROM <python>`.
 
 1. `ARG VERSION`, `ARG TARGETARCH`. `USER root` for installs.
 2. Build stage:
@@ -194,8 +194,8 @@ Reconciliation with the draft's expectations: draft says non-root no, read-only-
 
 ## 10. Risks, caveats and open questions
 
-- Upstream image is alpine/musl (`node:24-alpine`, `python:3.11-alpine`). This plan uses ubuntu-based python-node (glibc). Any native npm module that ships only a musl binary will fail. Check during build.
-- Node version: upstream pins Node 24.18.1 via the alpine image; the python-node base Node version is UNVERIFIED. If it is older than the Qinglong `engines` field, the build must change base or pull Node (no `copy-from` of the upstream image: it is musl, so `copy-from` is `no`).
+- Upstream image is alpine/musl (`node:24-alpine`, `python:3.11-alpine`). This plan uses ubuntu-based python (glibc). Any native npm module that ships only a musl binary will fail. Check during build.
+- Node version: upstream pins Node 24.18.1 via the alpine image; the python base Node version is UNVERIFIED. If it is older than the Qinglong `engines` field, the build must change base or pull Node (no `copy-from` of the upstream image: it is musl, so `copy-from` is `no`).
 - `pnpm@8.3.1` is pinned upstream; newer pnpm may change lockfile handling. Keep the pin.
 - Cron under non-root `apps`: `crond` may need root. Mitigated by `QL_SCHEDULER=node` if confirmed.
 - `/etc/resolv.conf` and `/etc/hosts` writes in the entrypoint are incompatible with `apps` user and read-only rootfs (section 9).

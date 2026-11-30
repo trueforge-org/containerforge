@@ -11,7 +11,7 @@ RUN echo "*** Fetching Hasty Paste source ***" && \
   rm /tmp/hasty-paste.tar.gz
 
 # Frontend build (upstream node-base + node-build stages).
-# UNVERIFIED: exact Node major in python-node; confirm with `node -v`.
+# UNVERIFIED: exact Node major in python; confirm with `node -v`.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS web-build
 USER root
 ENV HOME=/tmp \

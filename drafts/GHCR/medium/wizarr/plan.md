@@ -37,7 +37,7 @@ No `defaults/`, `etc/` or `health/` needed: the app creates its database on firs
 
 - Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`. Fits because the app is a Python Flask app with a venv built at image build time; the python base supplies the interpreter.
 - Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, because the static-asset build needs `npm` and the Python build needs `pip`. The draft's "Runtime image: python" and "node/npm: npm (inferred)" match this split.
-- Closest sibling: `apps/bazarr` (python base, `uv pip install` of requirements at build time, `/app/bin` for app code, `exec` in `start.sh`). Second sibling for a python-node build: `apps/changedetection` (python-node base, venv under `/app`).
+- Closest sibling: `apps/bazarr` (python base, `uv pip install` of requirements at build time, `/app/bin` for app code, `exec` in `start.sh`). Second sibling for a python build: `apps/changedetection` (python base, venv under `/app`).
 
 ## 4. Dockerfile
 

@@ -30,7 +30,7 @@
 - `apps/tubesync/start.sh` (process supervisor entry)
 - `apps/tubesync/defaults/` for the nginx/openresty config seed, only if the design needs it (reason: static config under `/app` is read-only).
 
-No `root/`. No `DOWNSTREAM_CHANGES.md`. Closest Python siblings: `apps/bazarr` (ffmpeg plus Python) and `apps/changedetection` (python-node). Use `apps/nginx` as the reference for an nginx-in-container layout.
+No `root/`. No `DOWNSTREAM_CHANGES.md`. Closest Python siblings: `apps/bazarr` (ffmpeg plus Python) and `apps/changedetection` (python). Use `apps/nginx` as the reference for an nginx-in-container layout.
 
 ## 3. Base image
 

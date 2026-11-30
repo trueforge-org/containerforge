@@ -34,13 +34,13 @@
 ## 3. Base image
 
 - Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`
-- Why: the runtime needs `node` (`node server.js`, `npx concurrently`, `npx sequelize-cli`). `python-node` provides it, as the draft says. The Python part is unused; if the `python-node` Node major is below 22, UNVERIFIED, check `node --version` in the build (Next 12 with the upstream lockfile was built on Node 22).
-- Closest sibling: `apps/changedetection` or `apps/budge` (python-node with a JavaScript app).
-- Build stage: use the same `python-node` digest for `npm ci` and `npm run build`, so the build and runtime Node major match. Do not use a `node:` image; it is not in the ContainerForge base table.
+- Why: the runtime needs `node` (`node server.js`, `npx concurrently`, `npx sequelize-cli`). `python` provides it, as the draft says. The Python part is unused; if the `python` Node major is below 22, UNVERIFIED, check `node --version` in the build (Next 12 with the upstream lockfile was built on Node 22).
+- Closest sibling: `apps/changedetection` or `apps/budge` (python with a JavaScript app).
+- Build stage: use the same `python` digest for `npm ci` and `npm run build`, so the build and runtime Node major match. Do not use a `node:` image; it is not in the ContainerForge base table.
 
 ## 4. Dockerfile
 
-1. `ARG VERSION=3.1.2` and `ARG TARGETARCH`. `FROM <python-node> AS build`.
+1. `ARG VERSION=3.1.2` and `ARG TARGETARCH`. `FROM <python> AS build`.
 2. Fetch the source tarball for the tag, verify its sha256 (pin in an `ARG`), extract to `/build/serpbear`.
 3. Build stage: install `build-essential` and `python3` only if the `sqlite3` native module must compile on glibc (`npm ci` on glibc may use a prebuilt binary; check the install log in a build round; UNVERIFIED).
 4. `npm ci` then `npm run build` (Next `output: 'standalone'`). Remove `data`, `__tests__`, `__mocks__` before the build, as upstream does.

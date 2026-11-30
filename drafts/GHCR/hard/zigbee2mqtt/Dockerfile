@@ -7,7 +7,7 @@ USER root
 
 ENV NODE_ENV=production
 
-# UNVERIFIED: python-node Node major must fall in upstream engines.node (^22.2.0 || ^24 || <=26.2); check before first build.
+# UNVERIFIED: python Node major must fall in upstream engines.node (^22.2.0 || ^24 || <=26.2); check before first build.
 # UNVERIFIED: no published checksum for the source archive; add a sha256 check once it is computed from a first download.
 RUN \
   echo "**** install build packages ****" && \

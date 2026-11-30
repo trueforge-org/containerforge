@@ -34,11 +34,11 @@ No `root/`. No `DOWNSTREAM_CHANGES.md`.
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: provides Node (UNVERIFIED: its Node major; upstream uses Node 22, check `node -v` in the base and that `engines` in `package.json` is met). Python is unused. If the Node version is wrong, use ubuntu 26.04 (`ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`) plus NodeSource, like `apps/mstream`. Closest siblings: `apps/mstream` (npm app on ubuntu), `apps/changedetection` (python-node).
+Why: provides Node (UNVERIFIED: its Node major; upstream uses Node 22, check `node -v` in the base and that `engines` in `package.json` is met). Python is unused. If the Node version is wrong, use ubuntu 26.04 (`ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`) plus NodeSource, like `apps/mstream`. Closest siblings: `apps/mstream` (npm app on ubuntu), `apps/changedetection` (python).
 
 ## 4. Dockerfile
 
-1. `FROM <python-node>`, `ARG VERSION`, `ARG GO2RTC_VERSION`, `ARG TARGETARCH`, `USER root`.
+1. `FROM <python>`, `ARG VERSION`, `ARG GO2RTC_VERSION`, `ARG TARGETARCH`, `USER root`.
 2. apt (check what the base already has; do not reinstall): `ffmpeg` (draft; UNVERIFIED that the embedded stream helper needs the system ffmpeg), `jq`, `mosquitto-clients` only if the init scripts use them (UNVERIFIED), `tzdata`.
 3. App: download `v${VERSION}.tar.gz` (checksum pinned), extract to `/app/ring-mqtt` with `--strip-components=1`, `cd /app/ring-mqtt && npm install --omit=dev --cache /tmp/.npm` (upstream uses plain `npm install`; `--omit=dev` UNVERIFIED but safe if no build step needs dev deps), `chmod -R a+rX /app`. Remove `/app/ring-mqtt/bin` as upstream does.
 4. go2rtc: map `TARGETARCH` (`amd64`, `arm64` map directly onto asset suffixes), `curl -fL -o /usr/local/bin/go2rtc https://github.com/AlexxIT/go2rtc/releases/download/v${GO2RTC_VERSION}/go2rtc_linux_${TARGETARCH}`, verify checksum, `chmod 0755`.
@@ -138,7 +138,7 @@ Draft expected UID 0 and writable rootfs; this plan uses UID `apps` and a read-o
 - The upstream s6 scripts were not readable (404 on `init/s6/...`, `scripts/start-ring-mqtt.sh` paths guessed). Read the actual v5.9.3 tree before writing start.sh.
 - No env-based MQTT configuration is verified, so users must edit `/config/config.json`. Consider adding documented env mapping only after reading the scripts.
 - Streaming needs 8554 reachable; go2rtc 1984 API stays internal. Draft listed 1984; not exposed here.
-- Node version of python-node base not checked. License type not checked. go2rtc newer than upstream pin (1.9.15 vs 1.9.14).
+- Node version of python base not checked. License type not checked. go2rtc newer than upstream pin (1.9.15 vs 1.9.14).
 - No arm64 blocker (Node + go2rtc arm64 binary exists per upstream Dockerfile).
 - UNVERIFIED count: 9.
 

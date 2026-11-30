@@ -1,5 +1,5 @@
 
-# UNVERIFIED: the Node major in the python-node base; check `node --version` in the build
+# UNVERIFIED: the Node major in the python base; check `node --version` in the build
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION

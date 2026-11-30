@@ -1,5 +1,5 @@
 # Upstream: diamkil/socials @ 2b7a17b (node:lts-alpine, yarn, runs as root).
-# Adapted: glibc python-node base, example profiles moved to /defaults, data in /config, USER apps.
+# Adapted: glibc python base, example profiles moved to /defaults, data in /config, USER apps.
 
 FROM ghcr.io/trueforge-org/python:3.15.2
 

@@ -34,19 +34,19 @@ No `defaults/` or `etc/` are needed if the config comes from the environment. Ad
 ## 3. Base image
 
 - Build and final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`.
-- Why: the app is Node, and the base provides Node. `apps/budge` is a Node app on this base. The porter table maps Node to `ubuntu`, but the ubuntu base does not provide Node (UNVERIFIED for every ubuntu version), so `python-node` is the closer fit. The exact Node version in this base is UNVERIFIED: check `node --version` in the build.
+- Why: the app is Node, and the base provides Node. `apps/budge` is a Node app on this base. The porter table maps Node to `ubuntu`, but the ubuntu base does not provide Node (UNVERIFIED for every ubuntu version), so `python` is the closer fit. The exact Node version in this base is UNVERIFIED: check `node --version` in the build.
 - Closest siblings: `apps/budge` (Node app, native module build, `sqlite3` in apt) and `apps/bookstack` (symlinks from `/app` into `/config`).
 - Not `ghcr.io/trueforge-org/ubuntu` alone: no Node.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `USER root`.
 2. `apt-get install -y --no-install-recommends build-essential python3 git sqlite3`. `build-essential` and `python3` are needed to compile `sqlite3` (native). `git` is needed for the `git+https` dependency (`bittrex-signalr-client`). Remove `build-essential` in the same layer after `npm install`, as `apps/budge` does.
 3. `ENV HOME=/tmp NPM_CONFIG_CACHE=/tmp/npm-cache`. Node's cache and build output go to `/tmp`.
 4. Fetch and unpack (create the directory first with `mkdir -p /app/crypto-exchanges-gateway`): `curl -fL https://github.com/aloysius-pgast/crypto-exchanges-gateway/archive/refs/tags/${VERSION}.tar.gz | tar xz -C /app/crypto-exchanges-gateway --strip-components=1`.
 5. In `/app/crypto-exchanges-gateway`: `npm install` (not `--unsafe-perm` unless the build fails without it, UNVERIFIED), then `npm run build` for the UI (UNVERIFIED: check the scripts in `package.json`). Then `npm prune --omit=dev`, and remove `/tmp/*`.
 6. Copy the upstream license into `/usr/share/licenses/crypto-exchanges-gateway/` (file name UNVERIFIED).
-7. Final stage: the same `python-node` base. If the build stage is kept in one stage, skip this. Otherwise `COPY --from=build /app/crypto-exchanges-gateway /app/crypto-exchanges-gateway` and `COPY --from=build /usr/share/licenses/ /usr/share/licenses/`. Build-time `node_modules` must match the final Node version, so one stage is safer for the first attempt.
+7. Final stage: the same `python` base. If the build stage is kept in one stage, skip this. Otherwise `COPY --from=build /app/crypto-exchanges-gateway /app/crypto-exchanges-gateway` and `COPY --from=build /usr/share/licenses/ /usr/share/licenses/`. Build-time `node_modules` must match the final Node version, so one stage is safer for the first attempt.
 8. Symlinks from upstream writable paths into `/config` (dangling links are fine until `start.sh` creates the targets, as in `apps/bookstack`):
 
 ```dockerfile
@@ -174,7 +174,7 @@ Other caveats:
 - The draft's binary link (release `1.13.2`) has no assets, so there is no prebuilt binary to fetch. The app is built from source, as in the plan.
 - Many exchange libraries (`ccxt`, `binance`, `poloniex-api-node`, `node-bittrex-api`) are pulled in at install time. Their versions are not pinned by this plan (UNVERIFIED: check `package-lock.json` in the tarball).
 - The app needs API keys or accounts for real data, and `custom_config/config.json` is the documented way to configure it. The test does not provide keys.
-- No musl-only, GPU or privileged needs were found. The runtime is glibc (`python-node`), so the upstream musl alpine base is not reused.
+- No musl-only, GPU or privileged needs were found. The runtime is glibc (`python`), so the upstream musl alpine base is not reused.
 
 ## 11. Build and test steps
 

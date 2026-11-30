@@ -32,7 +32,7 @@ No `etc/` or `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md` (not a `FR
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` for the build and final stages. MeshCentral is a pure Node.js server, so node is the only runtime needed. Alpine (upstream `node:24.22.1-alpine3.24`) is not reusable: the image is musl and ContainerForge is glibc Ubuntu. Node version inside the base is UNVERIFIED; upstream engine `>=20.0.0` is met if the base node is 20 or newer (budge's comment suggests Node 24). Closest siblings: `apps/changedetection` (python-node, build deps, `USER apps`), `apps/mongosh` (npm-packaged tool, `datasource=npm`).
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the build and final stages. MeshCentral is a pure Node.js server, so node is the only runtime needed. Alpine (upstream `node:24.22.1-alpine3.24`) is not reusable: the image is musl and ContainerForge is glibc Ubuntu. Node version inside the base is UNVERIFIED; upstream engine `>=20.0.0` is met if the base node is 20 or newer (budge's comment suggests Node 24). Closest siblings: `apps/changedetection` (python, build deps, `USER apps`), `apps/mongosh` (npm-packaged tool, `datasource=npm`).
 
 ## 4. Dockerfile
 
@@ -254,7 +254,7 @@ Read-only rootfs check: run with `--read-only --tmpfs /tmp`. Node and npm writes
 
 - Ports: 8443 and 8080 are a deliberate ContainerForge change from 443 and 80. Enrollment URLs for agents include the port, so the user-facing URL changes unless the reverse proxy or chart Service maps it. This is the main product decision: confirm before merging.
 - Hostname: agents enroll against the server host name. The default `HOSTNAME=localhost` is not usable for real devices. The draft caveat is right; `start.sh` must write the real name, and the exact `config.json` key is UNVERIFIED (section 7).
-- Node version in the python-node base is UNVERIFIED. MeshCentral requires node `>=20.0.0`.
+- Node version in the python base is UNVERIFIED. MeshCentral requires node `>=20.0.0`.
 - `defaults/config.json.template` comes from upstream `docker/config.json.template` (commit `f4361435...`). It contains a `$schema` URL and placeholder values (`myserver.mydomain.com`, `MyReallySecretPassword1`); the `_sessionKey` value is a placeholder: remove it from the seeded file or regenerate it on first start, and say so in the PR (do not ship a known secret).
 - Upstream `dep-compiler` adds `modern-syslog`, `telegram`, `ssh2`, `nodemailer`, `image-size`, `wildleek`, `yub`, `mongodb`, `pg` and `mariadb` only when enabled through build args. None are added here; the default upstream build does not enable them, so no native build is needed in the plan. Transitive natives are UNVERIFIED.
 - Upstream `entrypoint.sh` also handles MongoDB, PostgreSQL, MariaDB, Stylish UI, plugins and WebRTC via env: out of scope for this first version. Document it; add connectors as a follow-up.
@@ -267,7 +267,7 @@ Read-only rootfs check: run with `--read-only --tmpfs /tmp`. Node and npm writes
 Run from `/workspaces/containers/apps/meshcentral/` (copy the files there; the draft folder stays unchanged):
 
 1. `docker buildx bake --print` (must exit 0).
-2. Check base facts: `docker run --rm ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409... sh -c 'node -v; echo $TMPDIR'`.
+2. Check base facts: `docker run --rm ghcr.io/trueforge-org/python:3.15.2@sha256:0e0409... sh -c 'node -v; echo $TMPDIR'`.
 3. `docker buildx bake --set image-local.platform=linux/amd64 image-local`.
 4. Check the seeded config keys before the probe: `docker run --rm --entrypoint sh meshcentral:1.3.2 -c 'cat /defaults/config.json.template | head -40'` (confirms the jq key for the hostname from section 7).
 5. Probe: `docker run --rm -d --name meshcentral-probe --read-only --tmpfs /tmp -v meshcentral-probe-config:/config meshcentral:1.3.2`, then `docker logs -f meshcentral-probe`.

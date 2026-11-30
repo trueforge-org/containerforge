@@ -36,20 +36,20 @@ Not needed: `root/` (never used), `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`.
 
-Fit: the app is Node only, but the Python stage is needed for `node-gyp` in `backend-dependencies` upstream, and `python-node` already ships Node. Python is not needed at runtime. Node major version in the base: UNVERIFIED. Upstream builds with Node 22, so confirm `node --version` in the base before building. If the base's Node is not 22, the draft's Node-only table row points to `ghcr.io/trueforge-org/ubuntu` plus a Node 22 install, which is a larger change; decide in the probe.
+Fit: the app is Node only, but the Python stage is needed for `node-gyp` in `backend-dependencies` upstream, and `python` already ships Node. Python is not needed at runtime. Node major version in the base: UNVERIFIED. Upstream builds with Node 22, so confirm `node --version` in the base before building. If the base's Node is not 22, the draft's Node-only table row points to `ghcr.io/trueforge-org/ubuntu` plus a Node 22 install, which is a larger change; decide in the probe.
 
-Closest siblings: `apps/changedetection` (python-node, npm build, `/app` source copy, `/config` for data) and `apps/budge` (Node app built into `/app/www`, `exec` on a Node process).
+Closest siblings: `apps/changedetection` (python, npm build, `/app` source copy, `/config` for data) and `apps/budge` (Node app built into `/app/www`, `exec` on a Node process).
 
 ## 4. Dockerfile
 
-1. `FROM <python-node> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
+1. `FROM <python> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
 2. Fetch source: `curl -fL https://github.com/stonith404/pingvin-share/archive/refs/tags/v${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1`, with the same non-`v` fallback as `apps/changedetection`.
 3. Build stage steps, mirroring upstream:
    - `cd /tmp/src/frontend && npm ci && npm run build`
    - `cd /tmp/src/backend && npm ci && npx prisma generate && npm run build && npm prune --omit=dev`
    - `ENV npm_config_cache=/tmp/npm NODE_ENV=production` (caches in `/tmp`, never `/config`).
    - Remove `/tmp/src` after copying the outputs.
-4. Final stage `FROM <python-node>` (same digest), `ARG VERSION`, `ARG TARGETARCH`, `USER root`:
+4. Final stage `FROM <python>` (same digest), `ARG VERSION`, `ARG TARGETARCH`, `USER root`:
    - `apt-get update && apt-get install -y --no-install-recommends caddy su-exec openssl curl` (only if Caddy is kept; see section 10). Package availability for `caddy` on Ubuntu 26.04: UNVERIFIED.
    - Copy the built frontend and backend to `/app/frontend` and `/app/backend` with `COPY --from=build`.
    - Copy the upstream `Caddyfile` and `Caddyfile.trust-proxy` to `/app/reverse-proxy/` (only if Caddy is kept).

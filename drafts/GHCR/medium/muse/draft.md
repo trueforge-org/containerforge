@@ -27,7 +27,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Node.js bot that also needs yt-dlp via pip, so both python and node are required.
 
 ## Package requirements

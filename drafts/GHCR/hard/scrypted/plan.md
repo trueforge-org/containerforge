@@ -36,10 +36,10 @@ Files in `apps/scrypted/`:
 ## 3. Base image
 
 - Draft proposes `ghcr.io/trueforge-org/python:3.15.2` as the runtime image, on the ubuntu foundation.
-- Reason: scrypted needs Node.js and Python plugin runtimes. The python-node image covers both.
+- Reason: scrypted needs Node.js and Python plugin runtimes. The python image covers both.
 - Upstream `scrypted-common` (noble, bundles ffmpeg) is NOT used. Install ffmpeg via apt only if the server needs it (UNVERIFIED).
-- Closest siblings: `apps/changedetection` and `apps/budge` (python-node).
-- Check the python-node image has Node and npm at the expected major version before install (UNVERIFIED).
+- Closest siblings: `apps/changedetection` and `apps/budge` (python).
+- Check the python image has Node and npm at the expected major version before install (UNVERIFIED).
 
 ## 4. Dockerfile
 
@@ -93,7 +93,7 @@ Files in `apps/scrypted/`:
 ## 10. Risks, caveats and open questions
 
 - Draft version is outdated (v0.123.58 vs v0.147.0). Confirm the version used by the chart before pinning.
-- Draft base jammy and scrypted-common are not used; the python-node choice is a deviation that must be checked against the server's runtime needs.
+- Draft base jammy and scrypted-common are not used; the python choice is a deviation that must be checked against the server's runtime needs.
 - Plugins download at first start; the first run needs internet and is slow. The test must not depend on plugin download.
 - Camera discovery and mDNS need host networking (inferred).
 - Arm64 and license SPDX are unverified.

@@ -33,11 +33,11 @@ No `defaults/`, `etc/` or `health/` needed unless the nginx site config must cha
 - Build stage: `ghcr.io/trueforge-org/python:3.15.2` (provides Node for the Yarn build, per the draft). UNVERIFIED: Node major version in this base; check `node --version` in the build. Yarn via `corepack enable` as upstream.
 - Final stage: `ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1`. Fits: serves static files on 8080 and already runs as `apps`. Closest sibling: `apps/it-tools` (static frontend on nginx) and `apps/theme-park`.
 
-Rationale for not using `node:24-alpine` (upstream): musl build stage; ContainerForge builds on glibc. The dist output is arch-neutral JS/CSS/HTML, so the build can run on the python-node base. Alternative: the ubuntu base with Node installed by apt (not confirmed to exist in the archive; UNVERIFIED).
+Rationale for not using `node:24-alpine` (upstream): musl build stage; ContainerForge builds on glibc. The dist output is arch-neutral JS/CSS/HTML, so the build can run on the python base. Alternative: the ubuntu base with Node installed by apt (not confirmed to exist in the archive; UNVERIFIED).
 
 ## 4. Dockerfile
 
-1. Build stage: `FROM <python-node digest> AS build`, `ARG VERSION`, `USER root`.
+1. Build stage: `FROM <python digest> AS build`, `ARG VERSION`, `USER root`.
 2. `ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 YARN_CACHE_FOLDER=/tmp/yarn`. Caches to `/tmp` only.
 3. `curl -fL https://github.com/bndw/wifi-card/archive/${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1` (VERSION = commit SHA).
 4. `cd /tmp/src && corepack enable && yarn install --immutable && yarn build`. Output `/tmp/src/dist`.
@@ -130,7 +130,7 @@ Reconciling the draft's security expectations: the chart runs as UID 0 with `rea
 
 - No release or tag: Renovate tracks master commits, which creates churn. Pin the commit; accept churn or add a schedule limit.
 - Static frontend: any runtime config must be built in. Confirm in the source whether a config file is read at runtime (UNVERIFIED).
-- Upstream builder is musl (`node:24-alpine`). The glibc build on python-node may differ in Yarn/Node behaviour. Build the commit and check the output.
+- Upstream builder is musl (`node:24-alpine`). The glibc build on python may differ in Yarn/Node behaviour. Build the commit and check the output.
 - No blockers identified: not privileged, no GPU, arm64 is not a concern for an arch-neutral static build (confirm by `bake` `image-all`).
 
 ## 11. Build and test steps
@@ -155,5 +155,5 @@ Expected readiness signal: nginx stays running with no `[emerg]` lines; `curl -I
 - Fill `.github/PULL_REQUEST_TEMPLATE.md`, keep sections, check only applicable boxes.
 - Notes section includes `🤖 This PR is AI generated.`
 - CLA: a signed Contributor License Agreement is required (https://cla-assistant.io/trueforge-org/containerforge). Only the user can sign it; the `license/cla` check shows status.
-- Untested (state honestly in the PR): the Yarn build on python-node, the nginx listen port and web root, the read-only run, and arm64.
+- Untested (state honestly in the PR): the Yarn build on python, the nginx listen port and web root, the read-only run, and arm64.
 - `docker buildx bake --print` passes; bake `VERSION` equals the Dockerfile `ARG VERSION`; no assertion weakened.

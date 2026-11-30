@@ -12,7 +12,7 @@
 | Source URL | https://github.com/magne4000/quassel-webserver |
 | Download | No binary. `https://github.com/magne4000/quassel-webserver/archive/${VERSION}.tar.gz` (the linuxserver Dockerfile uses this pattern with `QUASSELWEB_COMMIT`). No checksum published; the commit SHA is the pin. Source: https://api.github.com/repos/linuxserver/docker-quassel-web/contents/Dockerfile (decoded). |
 | Build step | NONE. `package.json` scripts are `start: node app.js` and `dev: nodemon app.js -m http -p 64111`. The README install is `npm install --production`. The draft's "frontend build" is not supported by upstream. |
-| Node | `engines.node >= 16`; README recommends v20. Node version in `python-node` UNVERIFIED. |
+| Node | `engines.node >= 16`; README recommends v20. Node version in `python` UNVERIFIED. |
 | Dependencies | `libquassel ^4.0.0`, `express ^4.18.2`, `ws ^8.14.2`, `less`, `less-middleware`, `pug`, `commander`, `morgan`, `serve-favicon`, `untildify`, `resolve-esm`, `body-parser`, `cookie-parser`; optional `@httptoolkit/httpolyglot`. Source: https://api.github.com/repos/magne4000/quassel-webserver/contents/package.json |
 | Upstream Dockerfile reviewed | linuxserver/docker-quassel-web `Dockerfile`: `FROM ghcr.io/linuxserver/baseimage-alpine:3.20`; apk `npm`; `mkdir /app/quassel-web`; `curl` the master tarball; `tar xf --strip-components=1`; `cd /app/quassel-web && npm install`; `EXPOSE 64443`; `VOLUME /config`. |
 | Upstream CLI | `app.js`: `-c, --config <value>`, `-s, --socket <path>`, `-l, --listen [0.0.0.0]`, `-p, --port [64080\|64443]`, `-m, --mode (http\|https) [https]`. Source: https://api.github.com/repos/magne4000/quassel-webserver/contents/app.js |
@@ -40,12 +40,12 @@ No `defaults/`, `etc/`, `health/` needed. `settings-user.cjs` is seeded from the
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: the app needs Node at runtime (`node app.js`), and `python-node` is the ContainerForge base that provides it. The draft named it too. Closest sibling: `apps/changedetection` and `apps/budge` (python-node with a Node app). The Node version inside the image is UNVERIFIED: check `node --version` on the first build and confirm `>= 16`.
+Why: the app needs Node at runtime (`node app.js`), and `python` is the ContainerForge base that provides it. The draft named it too. Closest sibling: `apps/changedetection` and `apps/budge` (python with a Node app). The Node version inside the image is UNVERIFIED: check `node --version` on the first build and confirm `>= 16`.
 
 ## 4. Dockerfile
 
 1. `ARG VERSION` (commit SHA), aligned with the bake file.
-2. Single stage on `python-node`. The app is plain JS with no build step, so a build stage would copy the same files. (Use a build stage only if a native module appears.)
+2. Single stage on `python`. The app is plain JS with no build step, so a build stage would copy the same files. (Use a build stage only if a native module appears.)
 3. Install the app:
    - `ENV HOME=/tmp NPM_CONFIG_CACHE=/tmp/npm-cache NPM_CONFIG_UPDATE_NOTIFIER=false`
    - `RUN mkdir -p /app/quassel-web && curl -fL "https://github.com/magne4000/quassel-webserver/archive/${VERSION}.tar.gz" -o /tmp/quassel-web.tar.gz && tar xzf /tmp/quassel-web.tar.gz -C /app/quassel-web --strip-components=1 && rm /tmp/quassel-web.tar.gz`
@@ -243,7 +243,7 @@ filePaths:
 - HTTPS mode is not included in the first version: it needs cert files in a writable place. Option: `/config/ssl/` plus `QUASSEL_HTTPS` handling in `start.sh`, with ports 64443 added to `settings.yaml` at that time. Not in this plan.
 - Port: the draft's 8080 is not an upstream default. The plan uses 64080 (http default). linuxserver's `EXPOSE 64443` is the https default.
 - Draft's "frontend build" claim is wrong: there is no build script. The npm step is `install` only.
-- Node version in `python-node` is UNVERIFIED against `engines >= 16`.
+- Node version in `python` is UNVERIFIED against `engines >= 16`.
 - The upstream project is not actively maintained (README). The pinned master commit is from 2023-11-10. The linuxserver chart image is from 2021 and the docker repo is archived.
 - Input validation: `QUASSEL_CORE`, `QUASSEL_PORT`, `URL_BASE` end up in JavaScript. Validate them in `start.sh` (hostname/IP characters, digits, path characters) and fail on anything else.
 - Blockers: none. The app needs a reachable Quassel core, which is an external dependency to state in the PR.

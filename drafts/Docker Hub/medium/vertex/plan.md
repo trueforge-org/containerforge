@@ -32,16 +32,16 @@ No `defaults/` or `etc/`. No `root/`. No `DOWNSTREAM_CHANGES.md` (vertex is not 
 
 ## 3. Base image
 
-Runtime: `ghcr.io/trueforge-org/python:3.15.2` (node runtime included, see `apps/budge` for a python-node Node build). Build stage uses the same image, so no Alpine stage is needed.
+Runtime: `ghcr.io/trueforge-org/python:3.15.2` (node runtime included, see `apps/budge` for a python Node build). Build stage uses the same image, so no Alpine stage is needed.
 
-Reason: the upstream build is Node-only. Choosing `python-node` follows the draft and the porter table (Node + Python in one base). The `ubuntu` base would also work (`npm` installed separately) and is the fallback if the `python-node` node version is too old for the vertex `package.json` engines field (UNVERIFIED: the engines field was not read).
+Reason: the upstream build is Node-only. Choosing `python` follows the draft and the porter table (Node + Python in one base). The `ubuntu` base would also work (`npm` installed separately) and is the fallback if the `python` node version is too old for the vertex `package.json` engines field (UNVERIFIED: the engines field was not read).
 
-Closest sibling: `apps/budge` (python-node, npm build, `/config` data, `start.sh` with `exec`).
+Closest sibling: `apps/budge` (python, npm build, `/config` data, `start.sh` with `exec`).
 
 ## 4. Dockerfile
 
 1. `ARG VERSION` (commit SHA) and `ARG TARGETARCH`. Keep the `docker-bake.hcl` default identical.
-2. `FROM` python-node (digest as in section 3), `USER root`.
+2. `FROM` python (digest as in section 3), `USER root`.
 3. Build packages only when needed: native modules may need `build-essential python3 make g++` (apt). Install them with `--no-install-recommends` and purge them in the same `RUN`, as `apps/budge` does.
 4. Redis (if `start.sh` needs it, see section 10): `apt-get install -y --no-install-recommends redis-server`, pinned against the Ubuntu archive version (UNVERIFIED package name).
 5. Fetch and unpack source to `/app/vertex`:
@@ -170,7 +170,7 @@ Draft security expectations reconciled: the chart runs as UID 0 with `readOnlyRo
 ## 10. Risks, caveats and open questions
 
 - No upstream release: builds change with every master push. Renovate on commits is noisy. Mitigation: pin the SHA and let renovate propose bumps.
-- Upstream Dockerfile is Alpine (`lswl/vertex-base`, `apk`). Node native modules compiled on glibc (`python-node`) may differ. Verify `npm ci` succeeds on amd64 and arm64 (UNVERIFIED for arm64).
+- Upstream Dockerfile is Alpine (`lswl/vertex-base`, `apk`). Node native modules compiled on glibc (`python`) may differ. Verify `npm ci` succeeds on amd64 and arm64 (UNVERIFIED for arm64).
 - Redis is required (upstream `start.sh` starts it); chromium and Xvfb are started/linked upstream and whether the app needs them at runtime is UNVERIFIED. Add the apt packages (pinned) and the start order in `start.sh`.
 - Torrent daemon: peers and trackers need inbound ports. The container listens on 3000 only in this plan; BitTorrent ports are UNVERIFIED and not declared in settings.yaml.
 - Blockers: none confirmed. No musl-only binary, no GPU, not privileged. Redis/chromium are the main unknowns.

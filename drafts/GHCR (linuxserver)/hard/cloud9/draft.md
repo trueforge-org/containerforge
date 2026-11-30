@@ -29,14 +29,14 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node.js IDE with a native node-pty build, so python-node provides the node runtime and build tools.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js IDE with a native node-pty build, so python provides the node runtime and build tools.
 
 ## Package requirements
 
 Packages the Dockerfile will most likely need, inferred from this spec. `(inferred)` marks a guess.
 
-- apt: none (python-node base provides build tools) | none
+- apt: none (python base provides build tools) | none
 - python/pip: none | none
 - node/npm: c9/core deps and node-pty native build (inferred)
 - other: source build of c9/core

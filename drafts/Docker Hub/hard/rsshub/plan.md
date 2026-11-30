@@ -28,7 +28,7 @@ No `defaults/` (RSSHub is configured by env only). No `root/`. No `DOWNSTREAM_CH
 
 ## 3. Base image
 
-Build stage: `FROM docker.io/library/node:26-trixie AS build` (copy the exact digest-pinned form the upstream Dockerfile uses at implementation; UNVERIFIED digest). Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2` as the draft says, provided `node -v` in that image meets RSSHub's `engines` requirement (upstream builds on Node 26, UNVERIFIED for the python-node image). If the Node major differs, use the ubuntu base instead and `COPY --from=build /usr/local/bin/node` plus `/usr/local/lib/node_modules` into it. Closest sibling: `apps/budge`/`apps/changedetection` (python-node final stages).
+Build stage: `FROM docker.io/library/node:26-trixie AS build` (copy the exact digest-pinned form the upstream Dockerfile uses at implementation; UNVERIFIED digest). Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2` as the draft says, provided `node -v` in that image meets RSSHub's `engines` requirement (upstream builds on Node 26, UNVERIFIED for the python image). If the Node major differs, use the ubuntu base instead and `COPY --from=build /usr/local/bin/node` plus `/usr/local/lib/node_modules` into it. Closest sibling: `apps/budge`/`apps/changedetection` (python final stages).
 
 ## 4. Dockerfile
 
@@ -91,7 +91,7 @@ The browser-route path (remote Chrome) is not covered, since the test has no env
 ## 10. Risks, caveats and open questions
 
 - The draft sidecar (browserless/chrome 1.61.1 on port 3000, needs `--shm-size` and sandbox flags) is not packaged: that image is old, and bundling Chromium into a rootless read-only image is the hard part. This plan uses a remote browser via `PLAYWRIGHT_WS_ENDPOINT`. Ask whether a separate `chrome`/browserless app should be added instead.
-- RSSHub needs a recent Node (upstream builds on 26); python-node's Node version is UNVERIFIED.
+- RSSHub needs a recent Node (upstream builds on 26); python's Node version is UNVERIFIED.
 - Build size and time: a full pnpm install of the monorepo; the `minify-docker.js` pruning step must be reproduced exactly.
 - Tag format (daily git-describe) causes renovate churn.
 - Upstream sets `LD_PRELOAD=libjemalloc.so.2`; keeping it needs `libjemalloc2`, otherwise drop it (memory behaviour differs, not a functional issue).

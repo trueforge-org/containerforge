@@ -35,20 +35,20 @@
 ## 3. Base image
 
 - `FROM ghcr.io/trueforge-org/python:3.15.2` (the digest is the one used by `apps/budge`).
-- Why: the upstream frontend and server need Node 24. The `budge` comment says the python-node base ships Node 24, which matches. The collector is Python-based, so a Python base is also needed.
-- Closest siblings: `apps/budge` (python-node, node-based build), `apps/changedetection` (python-node with a venv).
+- Why: the upstream frontend and server need Node 24. The `budge` comment says the python base ships Node 24, which matches. The collector is Python-based, so a Python base is also needed.
+- Closest siblings: `apps/budge` (python, node-based build), `apps/changedetection` (python with a venv).
 - UNVERIFIED: the exact Node and Python versions in the base. The build stage must run `node --version` and `python3 --version` as the first check and stop if Node is not 24.x.
-- Note: `python-node` runs as `apps` by default; the upstream `anythingllm` user is replaced by `apps`.
+- Note: `python` runs as `apps` by default; the upstream `anythingllm` user is replaced by `apps`.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
 2. Install the native build deps needed by LanceDB and sqlite (UNVERIFIED package list, pin against the base; do not re-install what the base has). Install `yarn` 1.22.19 with `npm install --global yarn@1.22.19` (pin), and `uv` 0.6.10 as upstream does (checksum from the uv release, UNVERIFIED).
 3. Fetch the source tarball `https://github.com/Mintplex-Labs/anything-llm/archive/refs/tags/v${VERSION}.tar.gz` and extract to `/build`.
 4. Frontend: `cd /build/frontend && yarn install && yarn build` (output `/build/frontend/dist`). Server: `cd /build/server && yarn install --production`. Collector: `cd /build/collector && yarn install --production`. Caches to `/tmp` (`YARN_CACHE_FOLDER=/tmp/yarn`, `npm_config_cache=/tmp/npm`).
 5. Copy the built frontend to `/build/server/public`, as upstream does.
 6. Chromium: the upstream arm64 build downloads a patched Chromium, and the amd64 build does not. Decide how amd64 gets Chromium (UNVERIFIED; upstream amd64 path not read). Prefer the apt or Puppeteer path that works with `PUPPETEER_SKIP_CHROMIUM_DOWNLOAD` and a pinned version.
-7. Final stage `FROM <python-node>`, `ARG VERSION`, `USER root`: copy `/build/server` to `/app/server`, `/build/collector` to `/app/collector`, the built frontend, and `docker/.env.example` as `/app/server/.env.example` (not `.env`, since `/app` is read-only).
+7. Final stage `FROM <python>`, `ARG VERSION`, `USER root`: copy `/build/server` to `/app/server`, `/build/collector` to `/app/collector`, the built frontend, and `docker/.env.example` as `/app/server/.env.example` (not `.env`, since `/app` is read-only).
 8. Symlinks at build time (not at runtime): `/app/server/storage -> /config/storage`, `/app/collector/hotdir -> /config/hotdir`, `/app/collector/outputs -> /config/outputs`. Build-time symlinks are allowed; `/app` stays unchanged at runtime.
 9. `ENV NODE_ENV=production ANYTHING_LLM_RUNTIME=docker STORAGE_DIR=/config/storage HOME=/config XDG_CACHE_HOME=/tmp`.
 10. `COPY --chmod=0755 . /`, `EXPOSE 3001`, `VOLUME /config`, `USER apps`.
@@ -89,7 +89,7 @@
 
 - Schema header from the sibling apps (`apps/planka/container-test.yaml` style).
 - `tcp` on `3001`. `http` on `/` (expected status: UNVERIFIED, check the route and the upstream `docker-healthcheck.sh`).
-- `timeoutSeconds`: start-up runs `prisma migrate deploy` and a large Node server, so use a value above the python-node sibling default (UNVERIFIED; check `apps/budge/container-test.yaml`).
+- `timeoutSeconds`: start-up runs `prisma migrate deploy` and a large Node server, so use a value above the python sibling default (UNVERIFIED; check `apps/budge/container-test.yaml`).
 - `filePaths`: `/config/storage`, `/app/server/public/index.html` (UNVERIFIED path after build).
 - No database dependency in settings, so no narrowing is needed. The test runs with no env vars: `JWT_SECRET` is generated on first start, so the empty-env path must work.
 
@@ -109,7 +109,7 @@
 ## 10. Risks, caveats and open questions
 
 - Desktop AppImages in the draft are not a server build. The server image must be built from source.
-- Node 24 must be present in the base. Blocker if python-node ships another Node version (check first in step 3 of section 1).
+- Node 24 must be present in the base. Blocker if python ships another Node version (check first in step 3 of section 1).
 - Chromium on amd64: the upstream amd64 path is not read. Blocker for any PDF or web-scrape features until resolved (UNVERIFIED).
 - `SYS_ADMIN` in the chart: assumed to be for Chromium sandboxing. Not granted here; if the app fails rootless, the fix is `--no-sandbox` flags, not a capability.
 - The upstream image tag is `latest` (rolling). ContainerForge pins `1.20.0`, which differs from the upstream `DEPLOYMENT_VERSION=1.19.0`: UNVERIFIED which version the built image reports.

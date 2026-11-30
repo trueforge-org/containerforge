@@ -14,7 +14,7 @@ RUN mkdir -p /src && \
   rm /tmp/mealie.tar.gz
 
 # Frontend build. UNVERIFIED: upstream uses node 26; the node major in this base is not confirmed.
-FROM ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 USER root
 ENV npm_config_cache=/tmp/npm

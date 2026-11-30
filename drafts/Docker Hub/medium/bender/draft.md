@@ -27,8 +27,8 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node app built with npm, so python-node fits.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node app built with npm, so python fits.
 
 ## Package requirements
 
@@ -36,7 +36,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: none
 - python/pip: none
-- node/npm: node (python-node sibling), repo npm deps via npm install and npm run build
+- node/npm: node (python sibling), repo npm deps via npm install and npm run build
 - other: git clone of jez500/bender tag 1.0.3 (version needs checking)
 
 ## Ports

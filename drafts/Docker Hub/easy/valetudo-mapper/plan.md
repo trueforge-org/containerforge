@@ -32,7 +32,7 @@ apps/valetudo-mapper/
 ## 3. Base image
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-It is the repo's Node base (the draft names it as `ghcr.io/trueforge-org/python-node`); the Python part is unused. Closest sibling: `apps/budge` (python-node, `npm install` of a GitHub tarball, `start.sh` runs node). No native build is expected (jimp and mqtt are pure JavaScript), so no build packages.
+It is the repo's Node base (the draft names it as `ghcr.io/trueforge-org/python`); the Python part is unused. Closest sibling: `apps/budge` (python, `npm install` of a GitHub tarball, `start.sh` runs node). No native build is expected (jimp and mqtt are pure JavaScript), so no build packages.
 
 ## 4. Dockerfile
 1. `ARG VERSION`, `ARG VALETUDO_MAPPER_COMMIT`, `USER root`, `ENV HOME=/tmp NPM_CONFIG_CACHE=/tmp/npm-cache NODE_ENV=production`.

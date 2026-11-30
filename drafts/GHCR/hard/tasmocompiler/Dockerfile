@@ -37,7 +37,7 @@ ENV HOME=/tmp/home \
 
 # UNVERIFIED: pioarduino==6.2.0 is the pin in upstream's Dockerfile at the draft commit;
 # not re-checked at the v14.0.3 tag. uv is unpinned, as upstream.
-# UNVERIFIED: git is kept from upstream; check whether python-node already ships it.
+# UNVERIFIED: git is kept from upstream; check whether python already ships it.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends git; \

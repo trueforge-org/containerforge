@@ -34,7 +34,7 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: Node app built with yarn (draft). Closest sibling: `apps/budge/Dockerfile` (python-node, npm build from a GitHub tarball into `/app`). Node major shipped in the base is UNVERIFIED (budge comments mention Node 24). Nuxt 2 and webpack 4 on Node >= 17 need `NODE_OPTIONS=--openssl-legacy-provider` during build and at runtime. The python half of the base is not used by the app.
+Why: Node app built with yarn (draft). Closest sibling: `apps/budge/Dockerfile` (python, npm build from a GitHub tarball into `/app`). Node major shipped in the base is UNVERIFIED (budge comments mention Node 24). Nuxt 2 and webpack 4 on Node >= 17 need `NODE_OPTIONS=--openssl-legacy-provider` during build and at runtime. The python half of the base is not used by the app.
 
 ## 4. Dockerfile
 
@@ -139,7 +139,7 @@ Draft security expectations: runAsUser 1000, rootfs writable. Image runs as UID 
 
 - Upstream is archived (2024-03-10): no security fixes; stale Nuxt 2, webpack 4, puppeteer 14.
 - Chromium source: UNVERIFIED that a Playwright Chromium works with puppeteer 14 over CDP; fallback is `PUPPETEER_EXECUTABLE_PATH` with a Chrome-for-Testing download (amd64 only, no linux arm64 build) which would force amd64-only.
-- Node version of the python-node base is UNVERIFIED; if it is >= 17, keep `--openssl-legacy-provider`. If the dependency tree fails (draft caveat), consider pinning an older Node via a separate download.
+- Node version of the python base is UNVERIFIED; if it is >= 17, keep `--openssl-legacy-provider`. If the dependency tree fails (draft caveat), consider pinning an older Node via a separate download.
 - Memory-hungry Chromium: recommend >= 1 GiB limit.
 - `BLOCK_ADS` read location UNVERIFIED (set in upstream Dockerfile).
 - Renovate cannot track new versions (archived repo).

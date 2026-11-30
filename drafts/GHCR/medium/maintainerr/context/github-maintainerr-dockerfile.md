@@ -55,7 +55,7 @@
 - `exec curl -fsS` (fails on HTTP 4xx/5xx); exit status is curl's.
 
 ## Gotchas for our build
-- Upstream base is Node 26 Alpine (musl). Our `python-node` base is glibc; the Node version there is not verified (plan.md section 3).
+- Upstream base is Node 26 Alpine (musl). Our `python` base is glibc; the Node version there is not verified (plan.md section 3).
 - Upstream writes `/opt/data/ui` and `/opt/data/logs`; the plan moves these to `/config` (`DATA_DIR=/config`).
 - Upstream `mkdir -m 777` and `chown` are not needed in our layout.
 - `start.sh` must be kept or rewritten with `/config` paths. The plan's `start.sh` mirrors this logic.

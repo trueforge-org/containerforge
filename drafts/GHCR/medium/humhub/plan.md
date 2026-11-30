@@ -34,11 +34,11 @@ No `root/`. No `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` for the final stage. The ubuntu base carries apt, so PHP comes from the archive (`php8.5-*`), as in `apps/bookstack/Dockerfile`. Closest sibling: `apps/bookstack` (PHP app on ubuntu with a Composer install, runtime `/config` symlinks, `clear_env = no` for php-fpm).
 
-Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2` only if Node is needed for the grunt asset build. Node is in this base. UNVERIFIED whether the ubuntu base has a usable `nodejs`; the python-node base avoids that question.
+Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2` only if Node is needed for the grunt asset build. Node is in this base. UNVERIFIED whether the ubuntu base has a usable `nodejs`; the python base avoids that question.
 
 ## 4. Dockerfile
 
-1. Build stage: `FROM <python-node> AS build`, `ARG VERSION`, `ARG HUMHUB_SHA256`, `USER root`.
+1. Build stage: `FROM <python> AS build`, `ARG VERSION`, `ARG HUMHUB_SHA256`, `USER root`.
 2. Install `composer` and `php8.5-cli` plus the extensions used by build (`php8.5-xml`, `php8.5-curl`, `php8.5-gd`, `php8.5-intl`, `php8.5-mbstring`, `php8.5-zip`, `php8.5-mysql`). Pin nothing from apt, because the base release provides them. Check against upstream composer requirements at `VERSION` (UNVERIFIED).
 3. `curl -fL -o /tmp/humhub.tar.gz https://github.com/humhub/humhub/archive/v${VERSION}.tar.gz`, `echo "${HUMHUB_SHA256}  /tmp/humhub.tar.gz" | sha256sum -c -`, then extract to `/tmp/humhub-src` with `--strip-components=1`.
 4. `cd /tmp/humhub-src && composer install --no-dev --optimize-autoloader`, then `npm ci && npx grunt` (asset build, mirrors the upstream builder stage). Remove `node_modules` afterward.

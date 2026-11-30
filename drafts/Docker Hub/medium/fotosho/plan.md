@@ -35,7 +35,7 @@ No `defaults/` or `etc/` until the data path is known. No `root/`. No `DOWNSTREA
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`
 
-Why not `python-node` (the draft's choice): the copilot porter table maps Node to the ubuntu base, which already ships Node 26.13.1 (`apps/ubuntu/docker-bake.hcl`). Python is not used. Node 12 is EOL, so the app must run on a newer Node (section 10).
+Why not `python` (the draft's choice): the copilot porter table maps Node to the ubuntu base, which already ships Node 26.13.1 (`apps/ubuntu/docker-bake.hcl`). Python is not used. Node 12 is EOL, so the app must run on a newer Node (section 10).
 
 Closest siblings: `apps/adguardhome-sync` (layout, `USER apps`, `COPY --chmod`), `apps/budge` (Node build inside the image, npm install, cache cleanup).
 

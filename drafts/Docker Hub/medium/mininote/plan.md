@@ -6,7 +6,7 @@
 | Item | Value |
 | --- | --- |
 | Version to build | No GitHub releases and no tags. Pin the master commit `e9d24b5` (committed 2025-05-26T06:26:22Z, HEAD of master when checked). The full 40-character SHA is UNVERIFIED: resolve it with `git ls-remote` before writing `VERSION`. |
-| Difference from draft | The draft says the base is `python-node` because the app is Node. Upstream Dockerfile is `FROM node:22-alpine`, so the ContainerForge base is a replacement, not a copy of upstream. The draft's `8080` port is inferred; the README Docker example maps `3000:3000`. |
+| Difference from draft | The draft says the base is `python` because the app is Node. Upstream Dockerfile is `FROM node:22-alpine`, so the ContainerForge base is a replacement, not a copy of upstream. The draft's `8080` port is inferred; the README Docker example maps `3000:3000`. |
 | Docker Hub | `n1try/mininote` has only the `latest` tag (last updated 2021-08-08, amd64 only), so it is stale. The upstream README points to `ghcr.io/muety/mininote:latest`, which was NOT verified (GHCR not fetched). |
 | Renovate | `datasource=git-refs depName=https://github.com/muety/mininote currentValue=master` (same pattern as `apps/fenrus`). The draft's `docker` datasource on `n1try/mininote` would track only `latest`, so it is not used. |
 | License | MIT (GitHub repo license). |
@@ -34,13 +34,13 @@ No `defaults/`, `etc/` or `health/` needed. No `root/` (never used). No `DOWNSTR
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-The porter table maps Node to the ubuntu base. This plan uses `python-node` anyway, because it is the base the exemplars use for Node-in-container (`apps/changedetection` and `apps/budge`, which run Node through python-node). Reason to pick it: the Node runtime is present, and it avoids a second Node install. Node version: the README needs >= 22.12.0 LTS. The `budge` comment says python-node ships Node 24, which satisfies that. UNVERIFIED for the exact Node version in this image: check with `node --version` in the build.
+The porter table maps Node to the ubuntu base. This plan uses `python` anyway, because it is the base the exemplars use for Node-in-container (`apps/changedetection` and `apps/budge`, which run Node through python). Reason to pick it: the Node runtime is present, and it avoids a second Node install. Node version: the README needs >= 22.12.0 LTS. The `budge` comment says python ships Node 24, which satisfies that. UNVERIFIED for the exact Node version in this image: check with `node --version` in the build.
 
-Closest sibling: `apps/budge` (python-node, Node app built from a tarball, `/config` state, `start.sh` that `exec`s the Node process).
+Closest sibling: `apps/budge` (python, Node app built from a tarball, `/config` state, `start.sh` that `exec`s the Node process).
 
 ## 4. Dockerfile
 
-1. `FROM` the python-node base above.
+1. `FROM` the python base above.
 2. `ARG VERSION`, `ARG base_url=/` (kept from upstream, build-time only).
 3. `USER root` for the install steps only.
 4. apt packages: none expected (upstream needs none on Alpine; pure JS). Do not add packages without a failure to justify them.
@@ -237,10 +237,10 @@ Draft expectations, reconciled:
 - Data store: the native location and database type are not stated in the README or Dockerfile (UNVERIFIED). The draft's assumption of a database is not confirmed. Without that, the `/config/data` symlink target may be wrong.
 - Port: 3000 is from the README Docker example only (UNVERIFIED in source).
 - Build: webpack on Node 22 is slow and memory-heavy (draft, inferred). The build may need more RAM than the default runner.
-- Node version: >= 22.12.0 required by the README. python-node's Node version is UNVERIFIED for this tag.
+- Node version: >= 22.12.0 required by the README. python's Node version is UNVERIFIED for this tag.
 - Corepack and `yarn set version stable` need network during the build.
 - Upstream image: `ghcr.io/muety/mininote:latest` is referenced by the README but was NOT verified, and the Docker Hub image is stale (2021, amd64 only).
-- Blockers: no release tags; the draft's python-node choice differs from upstream (node:22-alpine, replaced here); data store unverified; webpack build memory. No musl-only issue once Ubuntu/python-node is used. arm64: no upstream image; pure JS per the draft, so a native build is plausible but UNVERIFIED until built.
+- Blockers: no release tags; the draft's python choice differs from upstream (node:22-alpine, replaced here); data store unverified; webpack build memory. No musl-only issue once Ubuntu/python is used. arm64: no upstream image; pure JS per the draft, so a native build is plausible but UNVERIFIED until built.
 
 ## 11. Build and test steps
 
@@ -268,5 +268,5 @@ docker rm -f mininote-probe; docker volume rm mininote-probe-config
 - Fill `.github/PULL_REQUEST_TEMPLATE.md`, keep its sections, and check only the boxes that apply.
 - Notes section includes `🤖 This PR is AI generated.`
 - CLA: a signed Contributor License Agreement is required (https://cla-assistant.io/trueforge-org/containerforge). Tell the user. Only the user can sign it. The `license/cla` check shows the status.
-- Say in the PR what was not tested: the full commit SHA resolution, the data store location, the port in source, the webpack build on both arches, the HTTPS env vars, arm64 (unless built), the Node version in python-node, and the `ghcr.io/muety/mininote` image (not used).
+- Say in the PR what was not tested: the full commit SHA resolution, the data store location, the port in source, the webpack build on both arches, the HTTPS env vars, arm64 (unless built), the Node version in python, and the `ghcr.io/muety/mininote` image (not used).
 - `docker buildx bake --print` passes; bake `VERSION` equals Dockerfile `ARG VERSION`; no assertion weakened.

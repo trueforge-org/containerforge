@@ -37,14 +37,14 @@ No `defaults/`, `health/` needed. Never use `root/`. No `DOWNSTREAM_CHANGES.md` 
 
 Runtime image: `ghcr.io/trueforge-org/python:3.15.2`
 
-Rationale: the draft says python-node provides node, and `apps/changedetection` and `apps/budge` already use it for node work. Open conflict: `.github/agents/container-porter.agent.md` maps "Node" to `ghcr.io/trueforge-org/ubuntu`. Either choice needs a reviewer's decision (section 10). This plan follows the draft, and the Python part of the base is unused.
+Rationale: the draft says python provides node, and `apps/changedetection` and `apps/budge` already use it for node work. Open conflict: `.github/agents/container-porter.agent.md` maps "Node" to `ghcr.io/trueforge-org/ubuntu`. Either choice needs a reviewer's decision (section 10). This plan follows the draft, and the Python part of the base is unused.
 
-Foundation for build stage: the same python-node image, so the build and runtime share one userland and Node version. Closest siblings: `apps/changedetection` (python-node, multi-step build, `USER apps`, `COPY --chmod=0755 . /`) and `apps/budge`.
+Foundation for build stage: the same python image, so the build and runtime share one userland and Node version. Closest siblings: `apps/changedetection` (python, multi-step build, `USER apps`, `COPY --chmod=0755 . /`) and `apps/budge`.
 
 ## 4. Dockerfile
 
 1. Header: `ARG VERSION` (commit SHA or tag, must match bake default), `ARG TARGETARCH`.
-2. Build stage `FROM <python-node> AS build` (or single stage if the runtime needs no extra copy; choose one and keep the multi-stage pattern if the builder writes large trees).
+2. Build stage `FROM <python> AS build` (or single stage if the runtime needs no extra copy; choose one and keep the multi-stage pattern if the builder writes large trees).
 3. `USER root` for apt installs only:
    - `build-essential python3` (needed by native npm modules; the upstream builder installs them). Do NOT install them in the runtime stage if the final node_modules does not need them. Purge after build (changedetection pattern).
 4. Fetch source, pinned:
@@ -176,7 +176,7 @@ filePaths:
 
 - Version choice (decision needed): the only GitHub release (0.5.5, 2024-11-14) has no binaries. The repo has moved on (pushed 2025-09-21). This plan proposes pinning a commit SHA on `main` (a planned approach, see the fenrus plan; `apps/tvheadend` pins a branch). Reviewer must confirm the commit is one the upstream considers stable.
 - Chart image is stale: `pepperlabs/peppermint:latest` was last pushed 2024-11-15. The ContainerForge image will not match it. Document that in the PR.
-- Base choice conflict: python-node (draft and sibling pattern) vs ubuntu (porter table for Node). Reviewer decides; this plan assumes python-node.
+- Base choice conflict: python (draft and sibling pattern) vs ubuntu (porter table for Node). Reviewer decides; this plan assumes python.
 - Runtime env vars are unknown (section 1). Blocking: `settings.yaml` and `start.sh` cannot be finished until the source is read at the chosen commit.
 - License is `NOASSERTION` on GitHub. Confirm before `LICENSE` is set.
 - Two listeners under pm2, plus migrations before start, is a larger runtime surface than most siblings. Keep `start.sh` simple and log the migration result.

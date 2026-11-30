@@ -6,7 +6,7 @@ ARG HUMHUB_SHA256=2f585748341958cb4ca75f40c72cba71fffa88cce7e9d10b971903c54836db
 USER root
 
 # Build tools run on the ubuntu base: composer for PHP dependencies, node for the grunt asset build.
-# UNVERIFIED: the ubuntu node/npm packages are suitable for grunt; the python-node base cannot provide composer.
+# UNVERIFIED: the ubuntu node/npm packages are suitable for grunt; the python base cannot provide composer.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         composer \

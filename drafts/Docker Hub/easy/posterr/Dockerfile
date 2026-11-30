@@ -4,7 +4,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 ARG VERSION
 USER root
 
-# apps/python-node was removed from this repo (apps/budge still pulls this image).
+# apps/python was removed from this repo (apps/budge still pulls this image).
 # UNVERIFIED: Node major in this image; the upstream image uses Node 24.
 ENV HOME=/config \
     NODE_ENV=production \

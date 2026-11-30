@@ -35,15 +35,15 @@ apps/xen-orchestra/
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` for the runtime and the build stage (Node runtime from the draft). Node major in the base is UNVERIFIED; upstream uses Node 24, so confirm `node --version` and that it satisfies xo-server (`>=14` in package.json). Closest siblings: `apps/budge`, `apps/changedetection` (python-node + npm build). `yarn` 1.22.22 must be installed globally (`npm i -g yarn@1.22.22` into `/usr/local`) if the base lacks it.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the runtime and the build stage (Node runtime from the draft). Node major in the base is UNVERIFIED; upstream uses Node 24, so confirm `node --version` and that it satisfies xo-server (`>=14` in package.json). Closest siblings: `apps/budge`, `apps/changedetection` (python + npm build). `yarn` 1.22.22 must be installed globally (`npm i -g yarn@1.22.22` into `/usr/local`) if the base lacks it.
 
 ## 4. Dockerfile
 
-1. Stage `build` (`FROM` the python-node line): `USER root`; `apt-get install -y --no-install-recommends build-essential python3 libpng-dev libfuse-dev pkg-config` (git, ca-certificates, curl already in ubuntu base; `libfuse-dev` is a guess for native modules, UNVERIFIED). `ARG XO_REF`, `ENV YARN_CACHE_FOLDER=/tmp/yarn npm_config_cache=/tmp/npm TURBO_TELEMETRY_DISABLED=1`.
+1. Stage `build` (`FROM` the python line): `USER root`; `apt-get install -y --no-install-recommends build-essential python3 libpng-dev libfuse-dev pkg-config` (git, ca-certificates, curl already in ubuntu base; `libfuse-dev` is a guess for native modules, UNVERIFIED). `ARG XO_REF`, `ENV YARN_CACHE_FOLDER=/tmp/yarn npm_config_cache=/tmp/npm TURBO_TELEMETRY_DISABLED=1`.
    - `curl -fsSL https://github.com/vatesfr/xen-orchestra/archive/${XO_REF}.tar.gz | tar xz -C /build --strip-components=1`
    - `yarn config set network-timeout 200000 && yarn install --frozen-lockfile && yarn build`
    - plugin symlinks as upstream (`find packages -maxdepth 1 -mindepth 1 -not -name xo-server -not -name xo-web ... -exec ln -s ...`), converted to real links relative to `/app/xen-orchestra`.
-2. Final stage (python-node line), `ARG VERSION`, `ARG TARGETARCH`, `USER root`:
+2. Final stage (python line), `ARG VERSION`, `ARG TARGETARCH`, `USER root`:
    - `apt-get install -y --no-install-recommends valkey-server libvhdi-utils libxml2 lvm2 libfuse2t64 nfs-common cifs-utils ntfs-3g netbase procps` (package names from the upstream image; `redis-server` replaced by `valkey-server`, and Ubuntu 26.04 availability of each package is UNVERIFIED). Pin `valkey-server=${VALKEY_PACKAGE_VERSION}` the way `apps/valkey/Dockerfile` pins `PACKAGE_VERSION` (current valkey pin there is `9.0.4-0ubuntu0.2`, re-check for 26.04 at implementation).
    - `COPY --from=build /build /app/xen-orchestra`; `chown -R root:root /app && chmod -R a+rX /app`.
    - License notices: copy xo-server `package.json` license field and the repo `README.md` to `/usr/share/licenses/xen-orchestra/` (no LICENSE file exists upstream; AGPL-3.0 text from `/usr/share/common-licenses/AGPL-3` if present, otherwise fetch from gnu.org).

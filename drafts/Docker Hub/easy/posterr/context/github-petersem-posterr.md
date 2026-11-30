@@ -27,7 +27,7 @@ HEALTHCHECK --interval=10s --timeout=5s --retries=3 --start-period=15s CMD node 
 CMD ["node", "index.js"]
 ```
 - No ARG, no USER (upstream runs as default root in alpine), no VOLUME, no ENTRYPOINT.
-- Upstream installs tzdata and net-tools with apk. Upstream base is alpine; ContainerForge uses an Ubuntu based python-node image.
+- Upstream installs tzdata and net-tools with apk. Upstream base is alpine; ContainerForge uses an Ubuntu based python image.
 
 ## Runtime deps
 package.json (version 1.21.18, MIT, main index.js, start = `node index.js`, test is a stub):

@@ -41,7 +41,7 @@ apps/kitana/
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 ```
 
-Pure Python tool, as the draft says. The base ships `/app/venv` (pip, setuptools and wheel pinned), `curl`, `unzip` and build tools. The 3.15 base is what is available; if the compatibility patches in section 4 do not hold, ask maintainers whether an older python base tag may be used (several apps still pin `python:3.14.8`; `apps/changedetection` pins `python-node:3.14.8`).
+Pure Python tool, as the draft says. The base ships `/app/venv` (pip, setuptools and wheel pinned), `curl`, `unzip` and build tools. The 3.15 base is what is available; if the compatibility patches in section 4 do not hold, ask maintainers whether an older python base tag may be used (several apps still pin `python:3.14.8`; `apps/changedetection` pins `python:3.14.8`).
 
 ## 4. Dockerfile
 

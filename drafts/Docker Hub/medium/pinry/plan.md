@@ -34,11 +34,11 @@ No `defaults/` unless a settings module needs seeding; no `root/`; no `DOWNSTREA
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` for the final stage. Reason: Django app installed with pip, matching the draft. Closest sibling: `apps/python` (venv under `/app/venv`) and `apps/bazarr` (Python app layout). The frontend build needs node, so use the python-node base for a build stage only: `FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend`. Upstream pins Python 3.9 and node 18; UNVERIFIED that pinry 2.1.14 runs on Python 3.15 (see section 10).
+`FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` for the final stage. Reason: Django app installed with pip, matching the draft. Closest sibling: `apps/python` (venv under `/app/venv`) and `apps/bazarr` (Python app layout). The frontend build needs node, so use the python base for a build stage only: `FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend`. Upstream pins Python 3.9 and node 18; UNVERIFIED that pinry 2.1.14 runs on Python 3.15 (see section 10).
 
 ## 4. Dockerfile
 
-1. Frontend stage `FROM <python-node digest> AS frontend`, `ARG VERSION`, `USER root`.
+1. Frontend stage `FROM <python digest> AS frontend`, `ARG VERSION`, `USER root`.
 2. `ENV PNPM_HOME=/tmp/pnpm PATH=/tmp/pnpm:$PATH`; `corepack enable` or `npm install -g pnpm@<pinned>` (pin the pnpm version from the repo's `pinry-spa/package.json` `packageManager` field; UNVERIFIED value).
 3. `curl -fL "https://github.com/pinry/pinry/archive/refs/tags/v${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1`.
 4. `cd /tmp/src/pinry-spa && pnpm install --frozen-lockfile && pnpm build` (output directory is the upstream `dist`; UNVERIFIED name, check in the build).
@@ -189,7 +189,7 @@ Draft security expectations, reconciled: the chart runs as UID 0 with `runAsNonR
 - **Secret key.** Django needs a key from the environment; the upstream default is not for production (draft caveat). The plan must not hard-code a key in the image.
 - **Admin account.** `createsuperuser` is a manual step after first start (draft caveat, inferred). Document it in the PR, not in `start.sh`.
 - **PyPI `pinry` is stale** (1.3.2, 2013). The draft's `pip:pinry` source is rejected; the tag archive is used instead.
-- **Frontend build** needs node 18 upstream; the python-node base's node version is UNVERIFIED.
+- **Frontend build** needs node 18 upstream; the python base's node version is UNVERIFIED.
 - Not blocking: BSD-2-Clause license, no database dependency is confirmed, not privileged, no GPU. arm64 is not published upstream (`copy-from arm64: no`), but building from source covers arm64, untested.
 
 ## 11. Build and test steps

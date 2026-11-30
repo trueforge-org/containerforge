@@ -33,7 +33,7 @@ No `defaults/` needed: defaults are the upstream `static/` shipped in `/app/stat
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: Node app built with npm; this is the Node-capable base. Python is unused. Closest sibling: `apps/budge` (python-node, npm build into `/app/www`). The base's Node version is 24 per the budge Dockerfile comment (UNVERIFIED for this tag).
+Why: Node app built with npm; this is the Node-capable base. Python is unused. Closest sibling: `apps/budge` (python, npm build into `/app/www`). The base's Node version is 24 per the budge Dockerfile comment (UNVERIFIED for this tag).
 
 ## 4. Dockerfile
 

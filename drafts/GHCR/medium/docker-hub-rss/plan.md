@@ -33,18 +33,18 @@ No `defaults/`, `etc/`, `health/`, `root/`. No `DOWNSTREAM_CHANGES.md` (not used
 
 ## 3. Base image
 
-Runtime stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, following the draft's choice and the Node-app precedent `apps/budge` (which states the base ships Node 24). The porter table lists "Node → ubuntu"; the draft and budge use python-node, so this plan follows python-node. Confirm the node version in the base before the build (UNVERIFIED: the base's exact Node version).
+Runtime stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, following the draft's choice and the Node-app precedent `apps/budge` (which states the base ships Node 24). The porter table lists "Node → ubuntu"; the draft and budge use python, so this plan follows python. Confirm the node version in the base before the build (UNVERIFIED: the base's exact Node version).
 
-Build stage: the same python-node image (it has npm and Node), so there is no second Node install. Closest siblings: `apps/budge` (node build on python-node), `apps/changedetection` (python-node).
+Build stage: the same python image (it has npm and Node), so there is no second Node install. Closest siblings: `apps/budge` (node build on python), `apps/changedetection` (python).
 
 ## 4. Dockerfile
 
-1. `FROM python-node@sha256:… AS build`, `ARG VERSION`, `USER root`.
+1. `FROM python@sha256:… AS build`, `ARG VERSION`, `USER root`.
 2. Install `git` in the build stage only (needed for the `github:` dependency): `apt-get install -y --no-install-recommends git` (check first whether the base already has it).
 3. Pin yarn 1 for the existing `yarn.lock`: `npm install -g yarn@1` (version UNVERIFIED for the current lockfile; check that `yarn install --frozen-lockfile` passes).
 4. Fetch source: `curl -fL https://github.com/TheConnMan/docker-hub-rss/archive/${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1`, with `/tmp/src` created first.
 5. `cd /tmp/src && yarn install --frozen-lockfile --production` (no dev deps). Caches go to `/tmp` via `ENV YARN_CACHE_FOLDER=/tmp/yarn` and `npm_config_cache=/tmp/npm`.
-6. Final stage `FROM <python-node>`, `USER root`: `mkdir -p /app/docker-hub-rss` and `COPY --from=build --chmod=0755 /tmp/src/ /app/docker-hub-rss/` (the final stage is a separate image, so the source must come from the build stage). Keep `apt` lists cleaned.
+6. Final stage `FROM <python>`, `USER root`: `mkdir -p /app/docker-hub-rss` and `COPY --from=build --chmod=0755 /tmp/src/ /app/docker-hub-rss/` (the final stage is a separate image, so the source must come from the build stage). Keep `apt` lists cleaned.
 7. License: `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/docker-hub-rss/LICENSE` (UNVERIFIED: that the repo ships a file named `LICENSE`).
 8. `ENV PORT=3000 FLUENTD_HOST= FLUENTD_TAGS=` only where needed; keep defaults in `settings.yaml`, not the Dockerfile.
 9. Tail:
@@ -168,7 +168,7 @@ Draft expectations reconciled: non-root is confirmed as possible (no state). Rea
 - No tags or releases: Renovate tracks the `master` commit and bumps on every push. Consider a `limit` or a schedule in the renovate config (UNVERIFIED that the repo config allows it).
 - Build reproducibility: the commit is pinned, but the git dependency `fluent-logger-node` is resolved from GitHub at build time. If GitHub is unreachable the build fails. No checksum for that dependency is published.
 - The chart's `latest` digest may not match `master` HEAD. Confirm the source commit behind the digest before pinning (UNVERIFIED).
-- Node version: upstream uses Node 22 (alpine). The python-node base's Node version is UNVERIFIED; the app's dependencies (`express@4`, `log4js@6`) should work on Node 24, but test it.
+- Node version: upstream uses Node 22 (alpine). The python base's Node version is UNVERIFIED; the app's dependencies (`express@4`, `log4js@6`) should work on Node 24, but test it.
 - Outbound network required at runtime (Docker Hub API). Container tests run without egress may return errors on `/r/...` routes; the test only covers `/info`.
 - Blockers: none found (not musl-only, no GPU, no privileged, arm64 native build).
 

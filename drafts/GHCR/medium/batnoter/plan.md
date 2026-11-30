@@ -43,7 +43,7 @@ Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2` for the React build. The
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build` with `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python> AS build` with `ARG VERSION`, `USER root`.
 2. Source: `curl -fL "https://github.com/batnoter/batnoter/archive/refs/tags/v${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1`. The tag is `v1.0.0`; `VERSION` is `1.0.0`.
 3. Install and build in the app folder: `cd /tmp/src && npm ci` (`package-lock.json` exists at v1.0.0, upstream used `npm i`), then `npm run build`.
 4. Final stage `FROM <nginx>` with `USER root` only if a copy needs it (no apt needed).

@@ -17,7 +17,7 @@ RUN \
   tar xzf /tmp/troddit.tar.gz -C /app/troddit --strip-components=1 && \
   rm /tmp/troddit.tar.gz
 
-# UNVERIFIED: npm is present in python-node:3.15.2 and the Node version is >= 16.14 (Next 13 needs it).
+# UNVERIFIED: npm is present in python:3.15.2 and the Node version is >= 16.14 (Next 13 needs it).
 # Upstream's alpine-only apk packages (libc6-compat, g++, make, py3-pip) are not needed on glibc.
 # Dev dependencies are needed for `next build`, so install them first, then prune.
 RUN \

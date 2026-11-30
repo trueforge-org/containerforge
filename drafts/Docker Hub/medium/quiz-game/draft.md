@@ -29,7 +29,7 @@
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
 - **Runtime image**: [nginx](https://github.com/trueforge-org/containerforge/tree/main/apps/nginx) (`ghcr.io/trueforge-org/nginx`)
-- **Alternative runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Alternative runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Node build produces static files that nginx serves.
 
 ## Package requirements

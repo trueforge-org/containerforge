@@ -27,7 +27,7 @@ ARG VERSION
 
 USER root
 
-# UNVERIFIED: the Node major in python-node must satisfy RSSHub's engines field (upstream builds on Node 26).
+# UNVERIFIED: the Node major in python must satisfy RSSHub's engines field (upstream builds on Node 26).
 COPY --from=build /app /app
 
 RUN \

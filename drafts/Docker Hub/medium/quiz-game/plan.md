@@ -33,11 +33,11 @@ Runtime stage: `ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e
 
 Reason: upstream builds with `node:12.2.0-alpine` and serves with `nginx:1.16.0-alpine`. Both are musl and EOL, so the rebuild uses the ContainerForge node and nginx bases (glibc Ubuntu, supported). Closest siblings: `apps/it-tools` (builds a static site, copies it to `/usr/share/nginx/html`, same nginx base) and `apps/theme-park`.
 
-UNVERIFIED: the node version in `python-node` may differ from node 12. If `npm install` or `npm run build` fails on it, the fix is to check the upstream `package.json` engines, not to pin an EOL node.
+UNVERIFIED: the node version in `python` may differ from node 12. If `npm install` or `npm run build` fails on it, the fix is to check the upstream `package.json` engines, not to pin an EOL node.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION` (the commit SHA), `WORKDIR /app`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION` (the commit SHA), `WORKDIR /app`.
 2. Fetch the pinned source: `curl -fL https://github.com/ASKJR/quiz-game/archive/${VERSION}.tar.gz | tar xz --strip-components=1 -C /app`. Then `npm install --silent` (prefer `npm ci`: `package-lock.json` exists in the repo), and `npm run build`. Output is `/app/dist`.
 3. Final stage `FROM <nginx>`, `ARG VERSION`, `USER root`.
 4. Copy the built static files: `COPY --from=build /app/dist /app/www` (served from `/app/www` so `/app` is the read-only app dir, not `/usr/share/nginx/html`; confirm the nginx sibling's document root first).

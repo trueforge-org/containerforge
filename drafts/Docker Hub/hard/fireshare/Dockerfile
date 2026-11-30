@@ -1,6 +1,6 @@
 
 # stay on python 3.14, matching apps/changedetection (upstream targets 3.14)
-FROM ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 ARG TARGETARCH

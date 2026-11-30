@@ -35,7 +35,7 @@ No `defaults/` or `etc/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md` (wekan i
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` for both stages.
 
-Reason: the release bundle carries its own Node binary, so `python-node` (the draft's choice) adds nothing. The porter table maps Node to `ubuntu`. Closest sibling: `apps/mongodb` (for the dependency, not the build). For a zip-based bundle pattern, use `apps/adguardhome-sync` (prebuilt archive, `chown -R apps:apps /app`).
+Reason: the release bundle carries its own Node binary, so `python` (the draft's choice) adds nothing. The porter table maps Node to `ubuntu`. Closest sibling: `apps/mongodb` (for the dependency, not the build). For a zip-based bundle pattern, use `apps/adguardhome-sync` (prebuilt archive, `chown -R apps:apps /app`).
 
 ## 4. Dockerfile
 

@@ -1,6 +1,6 @@
 
 # Build stage: pnpm and turbo build from the tagged source.
-# Upstream builds on node:26-alpine. Here the python-node base is used (Node 26 match UNVERIFIED: check node -v before finishing).
+# Upstream builds on node:26-alpine. Here the python base is used (Node 26 match UNVERIFIED: check node -v before finishing).
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 # set version label

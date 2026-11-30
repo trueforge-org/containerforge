@@ -29,7 +29,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Node.js server that also needs Python plugin runtimes.
 
 ## Package requirements
@@ -37,7 +37,7 @@
 Packages the Dockerfile will most likely need, inferred from this spec. `(inferred)` marks a guess.
 
 - apt: ffmpeg (inferred)
-- python/pip: none (python-node runtime covers plugin runtimes)
+- python/pip: none (python runtime covers plugin runtimes)
 - node/npm: @scrypted/server
 - other: none
 

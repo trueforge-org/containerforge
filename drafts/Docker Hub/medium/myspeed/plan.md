@@ -38,7 +38,7 @@ No `defaults/`, `etc/` or `health/` unless step 1 of section 11 shows a seed fil
 FROM ghcr.io/trueforge-org/python:3.15.2
 ```
 
-Fits if the app runs on Node. Node version in `python-node` is UNVERIFIED in this repo (check `node --version` in step 2). Bun is not in `python-node`. If the 1.0.9 zip needs Bun, see section 10. Closest sibling: `apps/budge` (python-node, npm install and build in `/app`, `USER apps`, `/config` data).
+Fits if the app runs on Node. Node version in `python` is UNVERIFIED in this repo (check `node --version` in step 2). Bun is not in `python`. If the 1.0.9 zip needs Bun, see section 10. Closest sibling: `apps/budge` (python, npm install and build in `/app`, `USER apps`, `/config` data).
 
 ## 4. Dockerfile
 
@@ -167,7 +167,7 @@ filePaths:
 ## 10. Risks, caveats and open questions
 
 - Blocker: the draft's Node 18 Dockerfile and its pinned commit are unverified, and the current upstream is Bun-based. Decide which runtime 1.0.9 needs by inspecting the zip (`package.json` `engines`, `scripts.start`, `bun.lock` or `package-lock.json`).
-- If 1.0.9 needs Bun, `python-node` does not provide it. Options: (a) install a pinned Bun release with its checksum, which is a new download to verify; (b) stop and ask the user. Do not add `oven/bun` as a `FROM` base without a decision.
+- If 1.0.9 needs Bun, `python` does not provide it. Options: (a) install a pinned Bun release with its checksum, which is a new download to verify; (b) stop and ask the user. Do not add `oven/bun` as a `FROM` base without a decision.
 - Native module `@resvg/resvg-js` (development branch): if the 1.0.9 build has a native module, check that a prebuilt arm64 and amd64 binary exists for glibc. Musl builds do not run on Ubuntu.
 - The zip is the only asset. No arch-specific binary (`linux-x64` / `linux-arm64`) is confirmed on the v1.0.9 release. Do not claim one is available.
 - The draft's `copy-from` value is `no` because the draft says the upstream image is Alpine (musl). UNVERIFIED for the 1.0.9 image. Keep `no` unless verified.

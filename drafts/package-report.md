@@ -558,7 +558,7 @@ Drafts with any: 152 of 712
 | nodejs | 6 |
 | npm | 5 |
 | frontend build deps | 4 |
-| node runtime from python-node | 3 |
+| node runtime from python | 3 |
 | repo npm deps | 3 |
 | puppeteer | 3 |
 | node + npm | 3 |
@@ -595,7 +595,7 @@ Drafts with any: 152 of 712
 | node runtime | 1 |
 | npm or yarn for build | 1 |
 | npm for asset build | 1 |
-| nodejs 12 via python-node | 1 |
+| nodejs 12 via python | 1 |
 | npm for frontend build | 1 |
 | repo npm deps via npm install and npm run build | 1 |
 | app npm deps incl. native modules | 1 |
@@ -1115,7 +1115,7 @@ Drafts with any: 443 of 712
 | kanboard source from repo checkout | 1 |
 | komga-1.30.1.jar release download ; JVM from java21 sibling | 1 |
 | Dart SDK | 1 |
-| bun ; node runtime from python-node sibling | 1 |
+| bun ; node runtime from python sibling | 1 |
 | Deno runtime | 1 |
 | git clone of source at build time | 1 |
 | game pak files supplied at runtime | 1 |
@@ -1916,7 +1916,7 @@ Drafts with any: 443 of 712
 ### Docker Hub/hard/dizquetv
 - apt: ffmpeg (inferred, needed for streaming)
 - python/pip: none
-- node/npm: dizquetv 1.7.0 npm package (runs as-is; node from python-node runtime)
+- node/npm: dizquetv 1.7.0 npm package (runs as-is; node from python runtime)
 - other: none
 
 ### Docker Hub/hard/docker
@@ -1964,7 +1964,7 @@ Drafts with any: 443 of 712
 ### Docker Hub/hard/factorioservermanager
 - apt: none
 - python/pip: none
-- node/npm: node runtime and FSM npm deps (inferred, from python-node base)
+- node/npm: node runtime and FSM npm deps (inferred, from python base)
 - other: Factorio headless server (vendor download, needs account, x86_64 only); FSM 0.10.1 release zip (amd64)
 
 ### Docker Hub/hard/farmos
@@ -2294,7 +2294,7 @@ Drafts with any: 443 of 712
 ### Docker Hub/hard/outline
 - apt: none
 - python/pip: none
-- node/npm: node runtime from python-node, yarn (inferred)
+- node/npm: node runtime from python, yarn (inferred)
 - other: outline monorepo source build (large frontend build)
 
 ### Docker Hub/hard/paperless-ngx
@@ -2384,7 +2384,7 @@ Drafts with any: 443 of 712
 ### Docker Hub/hard/ring-mqtt
 - apt: ffmpeg (inferred)
 - python/pip: none
-- node/npm: ring-mqtt npm app (interpreted), node runtime from python-node
+- node/npm: ring-mqtt npm app (interpreted), node runtime from python
 - other: go2rtc binary (streaming), s6-overlay, bashio
 
 ### Docker Hub/hard/rmlint
@@ -2402,13 +2402,13 @@ Drafts with any: 443 of 712
 ### Docker Hub/hard/rsshub
 - apt: none
 - python/pip: none
-- node/npm: rsshub npm app (inferred), node runtime from python-node
+- node/npm: rsshub npm app (inferred), node runtime from python
 - other: none (headless Chrome comes from the browserless sidecar base)
 
 ### Docker Hub/hard/rss-proxy
 - apt: none
 - python/pip: none
-- node/npm: node runtime (inferred, from python-node alternative)
+- node/npm: node runtime (inferred, from python alternative)
 - other: feedless core JVM app (upstream image, damoeb/feedless), headless browser rendering (inferred), java17 base
 
 ### Docker Hub/hard/seafile
@@ -2510,7 +2510,7 @@ Drafts with any: 443 of 712
 ### Docker Hub/hard/trango
 - apt: nginx, build-essential, cmake, libboost-all-dev (inferred)
 - python/pip: flask and repo requirements (inferred)
-- node/npm: nodejs 12 via python-node, repo npm deps (inferred)
+- node/npm: nodejs 12 via python, repo npm deps (inferred)
 - other: git clone of trango-io/trango-self-hosted, C++ discovery server build
 
 ### Docker Hub/hard/twonky-server
@@ -2588,7 +2588,7 @@ Drafts with any: 443 of 712
 ### Docker Hub/medium/bender
 - apt: none
 - python/pip: none
-- node/npm: node (python-node sibling), repo npm deps via npm install and npm run build
+- node/npm: node (python sibling), repo npm deps via npm install and npm run build
 - other: git clone of jez500/bender tag 1.0.3 (version needs checking)
 
 ### Docker Hub/medium/bitcoinunlimited
@@ -4423,7 +4423,7 @@ Drafts with any: 443 of 712
 
 ### GHCR/hard/scrypted
 - apt: ffmpeg (inferred)
-- python/pip: none (python-node runtime covers plugin runtimes)
+- python/pip: none (python runtime covers plugin runtimes)
 - node/npm: @scrypted/server
 - other: none
 
@@ -4656,7 +4656,7 @@ Drafts with any: 443 of 712
 - other: none
 
 ### GHCR (linuxserver)/hard/cloud9
-- apt: none (python-node base provides build tools) | none
+- apt: none (python base provides build tools) | none
 - python/pip: none | none
 - node/npm: c9/core deps and node-pty native build (inferred)
 - other: source build of c9/core
@@ -5013,7 +5013,7 @@ Drafts with any: 443 of 712
 - apt: none
 - python/pip: none
 - node/npm: none
-- other: bun (inferred, build stage); node runtime from python-node sibling
+- other: bun (inferred, build stage); node runtime from python sibling
 
 ### GHCR/medium/linkding
 - apt: none
@@ -5137,7 +5137,7 @@ Drafts with any: 443 of 712
 
 ### GHCR/medium/qinglong
 - apt: cron (inferred) | none
-- python/pip: helper packages, names not in draft (python-node base provides python)
+- python/pip: helper packages, names not in draft (python base provides python)
 - node/npm: pnpm (inferred), Node/TypeScript deps from repo
 - other: git clone of source at build time
 
@@ -5300,7 +5300,7 @@ Drafts with any: 443 of 712
 ### GHCR/medium/youtubedl-material
 - apt: ffmpeg
 - python/pip: yt-dlp
-- node/npm: npm deps from release zip (inferred); node runtime from python-node base
+- node/npm: npm deps from release zip (inferred); node runtime from python base
 - other: none
 
 ### GHCR/very-hard/mend-renovate

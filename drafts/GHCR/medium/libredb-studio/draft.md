@@ -30,7 +30,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Next.js app built with bun and run on the node sibling.
 
 ## Package requirements
@@ -40,7 +40,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 - apt: none
 - python/pip: none
 - node/npm: none
-- other: bun (inferred, build stage); node runtime from python-node sibling
+- other: bun (inferred, build stage); node runtime from python sibling
 
 ## Ports
 

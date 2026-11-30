@@ -35,18 +35,18 @@ Upstream `entrypoint.mjs` and `healthcheck.mjs` live in the repo root. `include/
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Fits because it is the ContainerForge Node runtime (`apps/budge`, `apps/changedetection`). Upstream runner is `dhi.io/node:24`, which is not used here. Closest sibling: `apps/budge` (Node app with a build stage on python-node, state in `/config`).
+Fits because it is the ContainerForge Node runtime (`apps/budge`, `apps/changedetection`). Upstream runner is `dhi.io/node:24`, which is not used here. Closest sibling: `apps/budge` (Node app with a build stage on python, state in `/config`).
 
-UNVERIFIED: whether `python-node:3.15.2` ships `corepack` (needed for `pnpm`). Check `corepack --version` in the image. If absent, use `npm install -g pnpm@10.25.0` (matches `packageManager`). UNVERIFIED: the Node major in the base. Next.js needs Node 20.9+ at least; upstream targets Node 24. If the base Node is older than 20.9, stop and record as a blocker.
+UNVERIFIED: whether `python:3.15.2` ships `corepack` (needed for `pnpm`). Check `corepack --version` in the image. If absent, use `npm install -g pnpm@10.25.0` (matches `packageManager`). UNVERIFIED: the Node major in the base. Next.js needs Node 20.9+ at least; upstream targets Node 24. If the base Node is older than 20.9, stop and record as a blocker.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION` (`v6.1.2`), `ARG TARGETARCH`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION` (`v6.1.2`), `ARG TARGETARCH`, `USER root`.
 2. Download the pinned source tarball to `/tmp/src` (`mkdir -p /tmp/src` first):
    `curl -fsSL "https://github.com/Brandawg93/PeaNUT/archive/refs/tags/${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1`
 3. `ENV PNPM_HOME=/tmp/pnpm PATH=/tmp/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1 NPM_CONFIG_CACHE=/tmp/npm-cache`. All caches in `/tmp`, never `/config` or `/app`.
 4. `cd /tmp/src && corepack enable && pnpm i --frozen-lockfile --ignore-scripts && pnpm run build`. The upstream `next-ws` script is also run (`pnpm run next-ws`) before `build`, matching upstream. UNVERIFIED: that `next-ws` exists in `package.json` at 7ad39fd. Check the `scripts` block when building.
-5. Runtime stage `FROM <python-node>` (same digest), `ARG VERSION`, `USER root`.
+5. Runtime stage `FROM <python>` (same digest), `ARG VERSION`, `USER root`.
 6. Copy the standalone output into `/app`:
    - `COPY --from=build /tmp/src/.next/standalone/ /app/`
    - `COPY --from=build /tmp/src/.next/static/ /app/.next/static/`
@@ -231,7 +231,7 @@ No `privileged`, no extra capabilities, no GPU.
 
 ## 10. Risks, caveats and open questions
 
-- `dhi.io/node:24` (upstream runner) is not reused. The Node major and `corepack` in `python-node:3.15.2` are UNVERIFIED (section 3).
+- `dhi.io/node:24` (upstream runner) is not reused. The Node major and `corepack` in `python:3.15.2` are UNVERIFIED (section 3).
 - NUT server dependency: PeaNUT needs a reachable `upsd`. Not part of this container. The app should still start and serve its UI without it. Confirm (section 8).
 - `entrypoint.mjs` and `healthcheck.mjs` are fetched from the tag (section 4 step 6). Verify they exist at `v6.1.2`. If the tag lacks them, use the upstream `node server.js` path (section 7).
 - Tag integrity: `v6.1.2` to commit `7ad39fd` is UNVERIFIED (section 1).

@@ -31,8 +31,8 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node.js service driving a headless browser, so python-node provides the Node runtime.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js service driving a headless browser, so python provides the Node runtime.
 
 ## Package requirements
 
@@ -40,7 +40,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: none
 - python/pip: none
-- node/npm: rsshub npm app (inferred), node runtime from python-node
+- node/npm: rsshub npm app (inferred), node runtime from python
 - other: none (headless Chrome comes from the browserless sidecar base)
 
 ## Ports

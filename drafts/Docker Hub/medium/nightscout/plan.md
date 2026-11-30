@@ -39,7 +39,7 @@ No `defaults/`, `etc/` or `health/` (no seed config is known). No `root/`. No `D
 FROM ghcr.io/trueforge-org/python:3.15.2
 ```
 
-Build and run on glibc Ubuntu through `python-node`. Do not `COPY --from=node:22-alpine`: the upstream image is musl (Alpine), which does not run on glibc Ubuntu. The Node version inside `python-node` is UNVERIFIED in this repo; check `node --version` in step 2. Node 20 or newer is required (engines). If the base has an older Node, stop and ask the user rather than installing Node from an unpinned source. Closest sibling: `apps/budge` (python-node, npm build in `/app`).
+Build and run on glibc Ubuntu through `python`. Do not `COPY --from=node:22-alpine`: the upstream image is musl (Alpine), which does not run on glibc Ubuntu. The Node version inside `python` is UNVERIFIED in this repo; check `node --version` in step 2. Node 20 or newer is required (engines). If the base has an older Node, stop and ask the user rather than installing Node from an unpinned source. Closest sibling: `apps/budge` (python, npm build in `/app`).
 
 ## 4. Dockerfile
 
@@ -214,7 +214,7 @@ filePaths:
 - Blocker: MongoDB is required. The app does not run without `MONGO_CONNECTION`. Users must run `apps/mongodb` or an external Mongo.
 - Blocker: `API_SECRET` must be set before the first start. Without it the app either refuses to run or is insecure (draft and chart). Check which one v15.0.9 does (UNVERIFIED). Either way, `start.sh` refuses to start with the message in section 7.
 - Blocker: the Hub image is a 2020 Travis test image, amd64 only. Build from source. Do not use it as `copy-from` (its upstream is Travis, not a release).
-- Node 20 or newer is required. The Node version in `python-node` is UNVERIFIED. If the base is older, stop and ask.
+- Node 20 or newer is required. The Node version in `python` is UNVERIFIED. If the base is older, stop and ask.
 - Env names from the chart are UNVERIFIED. `INSECURE_USE_http` looks like a spelling variant of the upstream variable; confirm before writing it into `settings.yaml`.
 - The `--force` flag in `npm ci` is copied from upstream; check whether it is still needed.
 - Arm64: the upstream build is multi-arch in principle, but untested here. Say so in the PR if not run.
@@ -263,5 +263,5 @@ docker rm -f nightscout-probe; docker volume rm nightscout-probe-config
 - Fill `.github/PULL_REQUEST_TEMPLATE.md` and keep its sections. Check only applicable boxes.
 - Notes section includes `🤖 This PR is AI generated.`
 - CLA: contributions need a signed CLA (https://cla-assistant.io/trueforge-org/containerforge). Only the user can sign it. The `license/cla` check shows the status.
-- Say what was not tested: the full functional run with MongoDB (if not done), the env names not confirmed in upstream source, the Node version in `python-node`, arm64, and the no-secret exit path.
+- Say what was not tested: the full functional run with MongoDB (if not done), the env names not confirmed in upstream source, the Node version in `python`, arm64, and the no-secret exit path.
 - `docker buildx bake --print` passes, and the bake `VERSION` equals the Dockerfile `ARG VERSION`.

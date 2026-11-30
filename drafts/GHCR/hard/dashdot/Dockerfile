@@ -1,5 +1,5 @@
 # Initial draft from plan.md. Not built or tested.
-# UNVERIFIED: Node and Yarn versions in the python-node base (plan section 3). Check before relying on them.
+# UNVERIFIED: Node and Yarn versions in the python base (plan section 3). Check before relying on them.
 
 ############## build ##############
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build

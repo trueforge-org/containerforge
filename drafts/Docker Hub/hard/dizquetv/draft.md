@@ -28,7 +28,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Node.js app that runs as-is from its npm package.
 
 ## Package requirements
@@ -37,7 +37,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: ffmpeg (inferred, needed for streaming)
 - python/pip: none
-- node/npm: dizquetv 1.7.0 npm package (runs as-is; node from python-node runtime)
+- node/npm: dizquetv 1.7.0 npm package (runs as-is; node from python runtime)
 - other: none
 
 ## Ports

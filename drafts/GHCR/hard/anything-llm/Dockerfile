@@ -11,7 +11,7 @@ RUN \
   node --version | grep -q '^v24\.' && \
   python3 --version
 
-# UNVERIFIED: whether python-node already ships build-essential and python3-dev. Remove these if it does.
+# UNVERIFIED: whether python already ships build-essential and python3-dev. Remove these if it does.
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \

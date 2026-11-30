@@ -27,8 +27,8 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node.js app built with npm, so python-node provides the needed runtime.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js app built with npm, so python provides the needed runtime.
 
 ## Package requirements
 
@@ -50,7 +50,7 @@ Ports the software is likely to listen on inside the container (container side, 
 What the TrueCharts values.yaml (expanded from the common library defaults) suggests for this container. These are expectations to verify, not guarantees.
 
 - chart: charts/stable/clarkson
-- non-root: possible - chart runAsUser 0 for linuxserver; draft is an npm-built Node app on python-node
+- non-root: possible - chart runAsUser 0 for linuxserver; draft is an npm-built Node app on python
 - read-only-rootfs: possible - chart sets readOnlyRootFilesystem false; npm build output location not shown
 - privileged: no - not set in values
 - other-security: none

@@ -35,7 +35,7 @@ No `defaults/`, `etc/` or `health/` needed. No `root/`. `DOWNSTREAM_CHANGES.md` 
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft proposes. Closest sibling: `apps/thelounge` (python-node, `WORKDIR /config`). The Node version in python-node is UNVERIFIED against `node >=22`; check with `node --version` in the built image.
+`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft proposes. Closest sibling: `apps/thelounge` (python, `WORKDIR /config`). The Node version in python is UNVERIFIED against `node >=22`; check with `node --version` in the built image.
 
 ## 4. Dockerfile
 
@@ -158,7 +158,7 @@ Draft expectations reconciled: the chart runs as UID 0 with writable `/root`. Th
 - `root: "/"` upstream gives access to the container filesystem; the plan avoids that default.
 - `node-pty` may compile (UNVERIFIED prebuilds). Terminal is off by default; decide whether to ship node-pty at all.
 - Upstream image is 19.23.2 with an unpinned node base and an unpinned bun installer; this plan removes both.
-- Node version in python-node is UNVERIFIED against `node >=22`.
+- Node version in python is UNVERIFIED against `node >=22`.
 - No blockers confirmed (no GPU, no privileged need, no database).
 
 ## 11. Build and test steps

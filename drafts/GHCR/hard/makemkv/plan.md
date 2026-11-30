@@ -37,7 +37,7 @@
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`, for the build stage and the final stage.
 
-Why it fits: the draft's runtime needs are a desktop GUI over VNC, which the upstream jlesage Alpine base provides but ContainerForge does not. The draft intends ubuntu alone, which is the ContainerForge default for generic userland. Closest sibling for a GUI/VNC app: `apps/kasmvnc` (ubuntu-based runtime with Xvnc and nginx, from `python-node` plus `ubuntu` build stages).
+Why it fits: the draft's runtime needs are a desktop GUI over VNC, which the upstream jlesage Alpine base provides but ContainerForge does not. The draft intends ubuntu alone, which is the ContainerForge default for generic userland. Closest sibling for a GUI/VNC app: `apps/kasmvnc` (ubuntu-based runtime with Xvnc and nginx, from `python` plus `ubuntu` build stages).
 
 Note: the upstream jlesage base (`baseimage-gui`) is not used. Its s6 services, noVNC and VNC wiring must be reproduced or replaced, which is the main reason for the hard rating.
 

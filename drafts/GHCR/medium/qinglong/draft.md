@@ -29,15 +29,15 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node.js and TypeScript panel with Python helpers; draft names the python-node sibling.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js and TypeScript panel with Python helpers; draft names the python sibling.
 
 ## Package requirements
 
 Packages the Dockerfile will most likely need, inferred from this spec. `(inferred)` marks a guess.
 
 - apt: cron (inferred) | none
-- python/pip: helper packages, names not in draft (python-node base provides python)
+- python/pip: helper packages, names not in draft (python base provides python)
 - node/npm: pnpm (inferred), Node/TypeScript deps from repo
 - other: git clone of source at build time
 
@@ -107,7 +107,7 @@ Where we can fetch the ready-made executable for each architecture ourselves: a 
 
 ### Reason
 
-- **Reason**: Node.js and TypeScript panel with Python helper packages, built from a git clone with pnpm in a builder stage. Port onto the python-node sibling, keep data under /config and runtime files under /tmp, and manage the cron and task processes in one entrypoint.
+- **Reason**: Node.js and TypeScript panel with Python helper packages, built from a git clone with pnpm in a builder stage. Port onto the python sibling, keep data under /config and runtime files under /tmp, and manage the cron and task processes in one entrypoint.
 
 ### amd64 / arm64
 

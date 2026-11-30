@@ -36,20 +36,20 @@ No `defaults/`, `etc/` or `health/` unless the build proves they are needed. Nev
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Reason: the app is a Node server, and the base provides Node and Python on the ubuntu userland. The draft named python-node, and sibling `apps/budge` uses the same base for an npm build. Node 24 is required by the upstream build. Confirm the node version in the pinned base with `node --version` in step 2 of the build (UNVERIFIED). If the base has an older Node, pin Node 24 in the build stage instead.
+Reason: the app is a Node server, and the base provides Node and Python on the ubuntu userland. The draft named python, and sibling `apps/budge` uses the same base for an npm build. Node 24 is required by the upstream build. Confirm the node version in the pinned base with `node --version` in step 2 of the build (UNVERIFIED). If the base has an older Node, pin Node 24 in the build stage instead.
 
-Closest siblings: `apps/budge` (python-node, npm build, `/app` plus `/config`) and `apps/bazarr` (layout reference).
+Closest siblings: `apps/budge` (python, npm build, `/app` plus `/config`) and `apps/bazarr` (layout reference).
 
 ## 4. Dockerfile
 
-1. `ARG VERSION`, `ARG TARGETARCH`. Build stage `FROM <python-node> AS build` with `USER root`.
+1. `ARG VERSION`, `ARG TARGETARCH`. Build stage `FROM <python> AS build` with `USER root`.
 2. Install build deps with apt: `apt-get install -y --no-install-recommends ffmpeg` in the final stage only; build stage needs `build-essential python3` only if a native module has no prebuilt binary (UNVERIFIED, see section 10).
 3. Download the source at the tag. Use the same URL pattern as `apps/budge`:
    `curl -fL -o /tmp/abs.tar.gz "https://github.com/advplyr/audiobookshelf/archive/refs/tags/v${VERSION}.tar.gz"` then `tar xf /tmp/abs.tar.gz -C /tmp/src --strip-components=1`. The `v` prefix matters: the tag is `v2.38.0` while `VERSION` is `2.38.0`.
 4. Client build: `cd /tmp/src/client && npm ci && npm run generate` (client script names as in the upstream Dockerfile; UNVERIFIED for the tag).
 5. Server build: `cd /tmp/src && npm ci --include=dev --ignore-scripts && npm run build:server`, then `npm ci --omit=dev` in the same tree.
 6. nunicode-sqlite: the upstream zip is musl-only and cannot be used on glibc ubuntu. Do not copy it. At v2.38.0 `server/Database.js` loads the extension only `if (process.env.NUSQLITE3_PATH)`, so leave that variable unset. `server/managers/BinaryManager.js` registers `libnusqlite3` (and other binaries) for runtime download; where it writes is UNVERIFIED, check it works with a read-only `/app` and point it at `/config` or `/tmp` if needed.
-7. Final stage: `FROM <python-node>` again (or the same base), `USER root`, `apt-get install -y --no-install-recommends ffmpeg tzdata`, then clean apt lists (`tini` is already in the ubuntu base, whose `ENTRYPOINT` is `tini -- /entrypoint.sh`).
+7. Final stage: `FROM <python>` again (or the same base), `USER root`, `apt-get install -y --no-install-recommends ffmpeg tzdata`, then clean apt lists (`tini` is already in the ubuntu base, whose `ENTRYPOINT` is `tini -- /entrypoint.sh`).
 8. `mkdir -p /app/audiobookshelf` and `COPY --from=build /tmp/src/dist-server /app/audiobookshelf/dist-server`, `/tmp/src/client/dist /app/audiobookshelf/client/dist`, `/tmp/src/node_modules`, `/tmp/src/package.json`. License: `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/audiobookshelf/LICENSE`.
 9. ENV (`/app` stays read-only): `NODE_ENV=production`, `CONFIG_PATH=/config`, `METADATA_PATH=/metadata`, `SOURCE=docker`, `HOME=/config`, `XDG_CACHE_HOME=/tmp`, `PORT` set to the chosen port (section 9).
 10. Tail:

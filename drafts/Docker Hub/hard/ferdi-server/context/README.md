@@ -29,7 +29,7 @@ Fetched 2026-11-26.
 | https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json | forgetool schema URL |
 | https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu | containerforge apps/<base> link |
 | http://localhost:${PORT}/health, http://localhost:3333/health | localhost |
-| ghcr.io/trueforge-org/python-node, ghcr.io/trueforge-org/ubuntu | ghcr image refs, not web pages |
+| ghcr.io/trueforge-org/python, ghcr.io/trueforge-org/ubuntu | ghcr image refs, not web pages |
 
 ## Fetch failures
 

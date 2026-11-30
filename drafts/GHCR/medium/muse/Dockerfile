@@ -5,7 +5,7 @@ ARG VERSION
 ARG YT_DLP_VERSION
 USER root
 
-# UNVERIFIED: Node in python-node must be >= 22.12.0 (muse engines); check with node --version at build
+# UNVERIFIED: Node in python must be >= 22.12.0 (muse engines); check with node --version at build
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \

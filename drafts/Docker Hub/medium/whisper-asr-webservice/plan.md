@@ -31,7 +31,7 @@ No `defaults/` or `etc/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md` (not a `
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` for both stages (the python base already provides `/app/venv` via `VENV_FOLDER`, and `PIP_*` cache settings; see `apps/python`). BLOCKER (needs a human decision): upstream `requires-python` is `>=3.10,<3.14` (section 1), so Python 3.15.2 is NOT supported. The only python bases in this repo are `python:3.15.2` and `python:3.14.8` (and `python-node` at the same versions); both are outside the range. Options: add a Python 3.13 (or 3.12) base image as a separate task first, or install an older Python via apt on `ubuntu` (UNVERIFIED availability on 26.04). Do not build on 3.15 as written here; the `FROM` line above is a placeholder until that is decided.
+`FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` for both stages (the python base already provides `/app/venv` via `VENV_FOLDER`, and `PIP_*` cache settings; see `apps/python`). BLOCKER (needs a human decision): upstream `requires-python` is `>=3.10,<3.14` (section 1), so Python 3.15.2 is NOT supported. The only python bases in this repo are `python:3.15.2` and `python:3.14.8` (and `python` at the same versions); both are outside the range. Options: add a Python 3.13 (or 3.12) base image as a separate task first, or install an older Python via apt on `ubuntu` (UNVERIFIED availability on 26.04). Do not build on 3.15 as written here; the `FROM` line above is a placeholder until that is decided.
 
 Closest sibling: `apps/bazarr` (python app that installs ffmpeg via apt on the python base, pip/venv, `/config` data).
 

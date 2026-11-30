@@ -33,7 +33,7 @@ No `defaults/`, `etc/` or `health/` needed: Watcharr creates its data on first s
 
 ## 3. Base image
 
-Final stage: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The Go server is the only runtime process and needs no interpreter, so ubuntu alone is enough (draft's "Runtime image: none"). The python-node alternative in the draft is not needed: the Node runtime is only used upstream to run `npm ci` for `/ui`, and the upstream CMD runs only `/watcharr` (see open question in section 10).
+Final stage: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The Go server is the only runtime process and needs no interpreter, so ubuntu alone is enough (draft's "Runtime image: none"). The python alternative in the draft is not needed: the Node runtime is only used upstream to run `npm ci` for `/ui`, and the upstream CMD runs only `/watcharr` (see open question in section 10).
 
 Build stages: `FROM golang:1.27-bookworm@sha256:<digest resolved at implementation; UNVERIFIED>` for the Go binary (glibc, so it links against the same glibc family as ubuntu), and `FROM node:24-bookworm@sha256:<digest resolved at implementation; UNVERIFIED>` for the UI. Digests are not in the brief and were not fetched; resolve them with `docker buildx imagetools inspect` before the first build, and keep the pinned form.
 
@@ -196,14 +196,14 @@ Draft expectations reconciled:
 
 ## 10. Risks, caveats and open questions
 
-- **UI serving (open):** the upstream runner stage uses Node only for `npm ci --omit=dev` in `/ui`, and CMD runs only `/watcharr`. This suggests the Go server serves the built UI from `/ui`, but the path the server reads for the UI is UNVERIFIED (not read from source in this run). Check `server/` for the static dir before dropping Node from the final image. If the UI needs a Node runtime, the final stage must switch to `ghcr.io/trueforge-org/python-node` (draft alternative) or add a node process to `start.sh`.
+- **UI serving (open):** the upstream runner stage uses Node only for `npm ci --omit=dev` in `/ui`, and CMD runs only `/watcharr`. This suggests the Go server serves the built UI from `/ui`, but the path the server reads for the UI is UNVERIFIED (not read from source in this run). Check `server/` for the static dir before dropping Node from the final image. If the UI needs a Node runtime, the final stage must switch to `ghcr.io/trueforge-org/python` (draft alternative) or add a node process to `start.sh`.
 - **Working directory (inferred):** upstream sets no WORKDIR; `./data` resolves to `/data`. The plan replaces this with `WATCHARR_DATA=/config/data`. Confirm the `WATCHARR_DATA` path is used for `img/up` and `img/games` too.
 - **cgo and glibc:** the upstream stage uses Alpine with `musl`. The plan builds against glibc (bookworm). Confirm the binary starts on ubuntu 26.04 (`ldd` and a container run).
 - **Go version:** `go 1.27` is required by `server/go.mod`. The `golang:1.27-bookworm` tag must exist (UNVERIFIED digest; tag existence not checked).
 - **Build time:** the draft's caveat holds: Go plus npm compile on both arches is slow, and `image-all` is two compiles.
 - **arm64:** not validated. The plan treats arm64 as a build-from-source target with the same Dockerfile; no arm64 run was done.
 - **First-run admin:** a manual UI step (draft caveat). The container test does not create an account.
-- **Draft's base-choice question:** the draft lists python-node as an alternative runtime. Resolved here as ubuntu only, pending the UI open question above.
+- **Draft's base-choice question:** the draft lists python as an alternative runtime. Resolved here as ubuntu only, pending the UI open question above.
 - No blockers known: not musl-only (the upstream musl build is not reused), no GPU, no privileged needs, no dependency containers.
 
 ## 11. Build and test steps

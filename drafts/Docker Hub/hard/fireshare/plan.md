@@ -13,7 +13,7 @@
 | Artifacts | No binary release assets (release lists none via API). Build from source tag `https://github.com/fireshare-app/fireshare/archive/refs/tags/v${VERSION}.tar.gz`; same for amd64 and arm64 |
 | Checksum source | None published for source tarballs. Tag pin only; Git tag `v1.9.4` resolves to commit `8a321df459ecf3bc0ab00b97e416d7104797cdf1` (confirmed via the GitHub API on 2026-11-25; a tarball cannot be compared against it without git, so the tarball content is not checksum-verified) |
 | Upstream Dockerfiles reviewed | `Dockerfile` (CUDA, source-built ffmpeg, not usable) and `Dockerfile.lite` (python:3.14-slim-bookworm, `ffmpeg` from apt, nginx-extras, supervisor, gosu; client built in `node:24-slim` with `npm ci && npm run build`, server installed with `pip install /app/server`). Lite is the template for this port |
-| Python | upstream runs 3.14; `app/server/requirements.txt` pins old versions (e.g. Flask 3.1.1). Use python-node 3.14.8 like `apps/changedetection` does, not 3.15.2 (UNVERIFIED that the pins build on 3.15) |
+| Python | upstream runs 3.14; `app/server/requirements.txt` pins old versions (e.g. Flask 3.1.1). Use python 3.14.8 like `apps/changedetection` does, not 3.15.2 (UNVERIFIED that the pins build on 3.15) |
 | Layout | Server `app/server` (module `fireshare`, `FLASK_APP=/app/server/fireshare:create_app()`), client build output `/app/build`, nginx template `app/nginx/prod.conf`, migrations in `/migrations`, gunicorn config `/app/server/gunicorn.conf.py`, gunicorn binds `127.0.0.1:5000`, nginx serves on `FIRESHARE_PORT` (default 80) |
 | Env vars (docs/EnvironmentVariables.md) | `DATA_DIRECTORY`, `PROCESSED_DIRECTORY`, `VIDEO_DIRECTORY`, `IMAGE_DIRECTORY`, `DOMAIN`, `ADMIN_USERNAME` (default `admin`), `ADMIN_PASSWORD` (default `admin`), `SECRET_KEY` (auto-generated into `/data/.secret_key`), `FIRESHARE_PORT` (80), `ENABLE_TRANSCODING` (false), `TRANSCODE_GPU` (false), `TRANSCODE_TIMEOUT` (7200), `MINUTES_BETWEEN_VIDEO_SCANS` (5), `FS_LOGLEVEL` (INFO), `THUMBNAIL_VIDEO_LOCATION` (50), `GUNICORN_WORKERS`, `GUNICORN_WORKER_CAP` (4), `GUNICORN_THREADS` (8), `SECURE_COOKIES` (false), `CORS_ORIGINS`, `LOGIN_IP_WHITELIST`, `LOGIN_IP_WHITELIST_TRUSTED_PROXIES` (1), `DISABLE_ADMINCREATE`, `STEAMGRIDDB_API_KEY`, `ANALYTICS_TRACKING_SCRIPT`, `DISCORD_WEBHOOK_URL`, `GENERIC_WEBHOOK_URL`, `GENERIC_WEBHOOK_PAYLOAD`, `PUID`/`PGID` (default 1000, handled by upstream entrypoint only) |
 | Startup order (entrypoint.sh) | chown dirs, mount validation (exits if `/data`, `/videos`, `/processed` are not mountpoints), render nginx config, start nginx (`daemon on`), generate `SECRET_KEY`, `flask db upgrade`, `fireshare migrate-game-assets`, first-boot `python -m fireshare.cli create-boomerang-posters`, then `gunicorn --config /app/server/gunicorn.conf.py --bind=127.0.0.1:5000 "fireshare:create_app(init_schedule=True)"` as appuser via gosu |
@@ -24,7 +24,7 @@
 
 ```
 apps/fireshare/
-  Dockerfile              multi-stage: client build stage + python-node runtime
+  Dockerfile              multi-stage: client build stage + python runtime
   docker-bake.hcl
   settings.yaml
   container-test.yaml
@@ -36,7 +36,7 @@ apps/fireshare/
 
 ## 3. Base image
 
-Runtime and build stage: `ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca` (copied from `apps/changedetection/Dockerfile`, which stays on 3.14 for the same kind of reason; the python-node 3.15.2 digest from the brief is not used because upstream targets 3.14). Reason: Flask server needs Python, the React client needs Node and npm. Closest siblings: `apps/changedetection` (python-node, `/app/venv`), `apps/budge` (node build inside the final image). Follow `python-runtime.instructions.md`: `/app/venv` read-only at runtime, caches in `/tmp`. If 3.14.8 tag/digest is no longer current when implementing, re-copy from changedetection.
+Runtime and build stage: `ghcr.io/trueforge-org/python:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca` (copied from `apps/changedetection/Dockerfile`, which stays on 3.14 for the same kind of reason; the python 3.15.2 digest from the brief is not used because upstream targets 3.14). Reason: Flask server needs Python, the React client needs Node and npm. Closest siblings: `apps/changedetection` (python, `/app/venv`), `apps/budge` (node build inside the final image). Follow `python-runtime.instructions.md`: `/app/venv` read-only at runtime, caches in `/tmp`. If 3.14.8 tag/digest is no longer current when implementing, re-copy from changedetection.
 
 ## 4. Dockerfile
 

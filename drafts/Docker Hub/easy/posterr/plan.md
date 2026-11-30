@@ -35,7 +35,7 @@ No `defaults/` (the app creates its own settings file). No `DOWNSTREAM_CHANGES.m
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: the draft and the agent table specify the Node-capable base for npm apps (`apps/budge` uses the same image with Node 24 and `npm`). Python is unused here. Closest sibling: `apps/budge` (python-node, npm install, source under `/app/www/public`, `exec npm ...` in `start.sh`). UNVERIFIED: the Node major in this image (budge's comments mention Node 24, matching upstream's `node:24`); confirm with `node --version` in the build step. `apps/python-node` was deleted from the repo on 2026-11-17 (commit `ab442d1c6`), although apps still use the published image; `apps/ubuntu/Dockerfile` now installs Node itself (`NODE_VERSION` 26.13.1 in its bake file). Maintainers should decide whether a new app should use the plain `ubuntu` base instead (see section 10).
+Why: the draft and the agent table specify the Node-capable base for npm apps (`apps/budge` uses the same image with Node 24 and `npm`). Python is unused here. Closest sibling: `apps/budge` (python, npm install, source under `/app/www/public`, `exec npm ...` in `start.sh`). UNVERIFIED: the Node major in this image (budge's comments mention Node 24, matching upstream's `node:24`); confirm with `node --version` in the build step. `apps/python` was deleted from the repo on 2026-11-17 (commit `ab442d1c6`), although apps still use the published image; `apps/ubuntu/Dockerfile` now installs Node itself (`NODE_VERSION` 26.13.1 in its bake file). Maintainers should decide whether a new app should use the plain `ubuntu` base instead (see section 10).
 
 ## 4. Dockerfile
 
@@ -145,11 +145,11 @@ Draft reconciliation: chart uses UID 0 and `readOnlyRootFilesystem: false`; this
 
 - Draft caveat confirmed: upstream writes inside the app folder; the symlink plan removes that. The draft's arm64 doubt is moot: we build from source tarball (JS only), so there is no per-arch binary.
 - Version mismatch in the draft (v1.15.0 binaries zip) vs the real current tag (v1.21.18). If maintainers prefer GitHub *releases*, Renovate will stay on 1.15.0, so `github-tags` is used.
-- UNVERIFIED: Node major in `python-node` and whether any transitive dependency needs a native build (add `build-essential python3` temporarily as `apps/budge` does if `npm ci` fails on arm64).
+- UNVERIFIED: Node major in `python` and whether any transitive dependency needs a native build (add `build-essential python3` temporarily as `apps/budge` does if `npm ci` fails on arm64).
 - `classes/core/cache.js` requires the deprecated `request` package, which is only present transitively (in the lockfile); install with `npm ci` so the lockfile is honored.
 - `/tmp` is a RAM tmpfs: a large poster cache consumes memory. Alternative is `/config/saved` (persistent), rejected because it is a cache.
 - Plex token is stored in plaintext in `/config/config/settings.json`.
-- Python half of the base image is unused, and `apps/python-node` no longer exists in the repo, so the pinned image may stop receiving updates. A leaner option is `ghcr.io/trueforge-org/ubuntu`, whose current Dockerfile already installs Node (UNVERIFIED that the pinned ubuntu digest includes it). Maintainer decision.
+- Python half of the base image is unused, and `apps/python` no longer exists in the repo, so the pinned image may stop receiving updates. A leaner option is `ghcr.io/trueforge-org/ubuntu`, whose current Dockerfile already installs Node (UNVERIFIED that the pinned ubuntu digest includes it). Maintainer decision.
 - No source checksum.
 
 ## 11. Build and test steps

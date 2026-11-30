@@ -32,16 +32,16 @@ No `root/`, no `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage and the build stage. Reason: Node.js app with native modules, so the python-node base provides node and npm. Closest siblings: `apps/changedetection` and `apps/budge` (python-node). UNVERIFIED: the Node major version shipped in the python-node base. Upstream uses Node 26, so check that the base's node satisfies the release's `engines` field before building.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage and the build stage. Reason: Node.js app with native modules, so the python base provides node and npm. Closest siblings: `apps/changedetection` and `apps/budge` (python). UNVERIFIED: the Node major version shipped in the python base. Upstream uses Node 26, so check that the base's node satisfies the release's `engines` field before building.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node digest> AS build`, `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python digest> AS build`, `ARG VERSION`, `USER root`.
 2. `apt-get install -y --no-install-recommends unzip build-essential python3 libvips-dev libheif-dev libraw-dev ffmpeg` (names are the Ubuntu equivalents of the alpine packages; check each against the ubuntu 26.04 archive and pin the versions that are not in the base). Skip packages already in the base (`curl`, `ca-certificates` are present). `rm -rf /var/lib/apt/lists/*`.
 3. `ENV NPM_CONFIG_CACHE=/tmp/npm SHARP_FORCE_GLOBAL_LIBVIPS=1 npm_config_build_from_source=true`.
 4. `curl -fL -o /tmp/pigallery2-release.zip "https://github.com/bpatrik/pigallery2/releases/download/${VERSION}/pigallery2-release.zip"`, then `echo "<sha256> /tmp/pigallery2-release.zip" | sha256sum -c -`, then `unzip -q /tmp/pigallery2-release.zip -d /tmp/src`.
 5. `cd /tmp/src && npm ci --omit=dev` (or `npm install --omit=dev` if no lockfile; UNVERIFIED: whether the zip has a lockfile). This rebuilds native modules (sharp, sqlite) for the build architecture (glibc, amd64 or arm64), so the zip's own `node_modules` is not trusted.
-6. Final stage `FROM <python-node digest>`, `USER root`, `apt-get install -y --no-install-recommends libvips42 ffmpeg` (runtime libs only; pin versions), `rm -rf /var/lib/apt/lists/*`.
+6. Final stage `FROM <python digest>`, `USER root`, `apt-get install -y --no-install-recommends libvips42 ffmpeg` (runtime libs only; pin versions), `rm -rf /var/lib/apt/lists/*`.
 7. `COPY --from=build /tmp/src /app/pigallery2`, `chown -R apps:apps /app && chmod -R 755 /app`.
 8. License: `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/pigallery2/LICENSE` (UNVERIFIED: the LICENSE file is in the zip; the API reports MIT).
 9. `ENV NODE_ENV=production PI_DOCKER=true` plus the path variables the source reads (names UNVERIFIED, see section 1).
@@ -182,7 +182,7 @@ Port 8080 has both a `tcp` and an `http` probe. `timeoutSeconds: 120` is a start
 | `/app/data/tmp` (chart PVC `tmp`) | `/tmp` (ephemeral, per the rules; chart's own `tmp` mount is not the common `/tmp`) |
 | Node and npm caches | `/tmp` (`NPM_CONFIG_CACHE` in build stage only) |
 
-Draft security expectations, reconciled: the chart runs as UID 0 with `readOnlyRootFilesystem: false`. This image runs as `apps` and must work with `--read-only --tmpfs /tmp`. Not privileged. The alpine-vs-debian variant question from the draft is moot: this plan uses the ubuntu-based python-node base, not alpine.
+Draft security expectations, reconciled: the chart runs as UID 0 with `readOnlyRootFilesystem: false`. This image runs as `apps` and must work with `--read-only --tmpfs /tmp`. Not privileged. The alpine-vs-debian variant question from the draft is moot: this plan uses the ubuntu-based python base, not alpine.
 
 ## 10. Risks, caveats and open questions
 
@@ -190,7 +190,7 @@ Draft security expectations, reconciled: the chart runs as UID 0 with `readOnlyR
 - **Port 80 to 8080.** The upstream image exposes 80. Changing it requires a config key or env var that is not confirmed yet (UNVERIFIED). If no supported setting exists, the image must run behind the nginx sibling instead, which changes the plan.
 - **Thumbnail CPU and RAM** on large libraries (draft caveat, inferred).
 - **Upstream data path env names** are not confirmed; without them, the paths cannot be remapped to `/config` safely.
-- **Node version** in the python-node base versus upstream Node 26 is UNVERIFIED.
+- **Node version** in the python base versus upstream Node 26 is UNVERIFIED.
 - **ffmpeg** is large; keep it only if the app needs it for video thumbnails (UNVERIFIED).
 - Not blocking: MIT license, no database, not privileged, no GPU. arm64 is listed upstream but untested here.
 

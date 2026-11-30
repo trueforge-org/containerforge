@@ -37,9 +37,9 @@ apps/venstar2mqtt/
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-- Why: the draft names `python-node`, and it is the repo's Node-capable base (it provides `node` and `npm`, as used by `apps/budge`, `apps/thelounge` and `apps/wikijs`). Python is unused but harmless.
+- Why: the draft names `python`, and it is the repo's Node-capable base (it provides `node` and `npm`, as used by `apps/budge`, `apps/thelounge` and `apps/wikijs`). Python is unused but harmless.
 - Closest siblings: `apps/thelounge` (npm app, state in `/config`) and `apps/budge`.
-- UNVERIFIED: the Node major in `python-node`. `mqtt@^4`, `got@^11` and `cron@^1` run on current Node LTS, but confirm with `docker run --rm --entrypoint node <image> -v` while building.
+- UNVERIFIED: the Node major in `python`. `mqtt@^4`, `got@^11` and `cron@^1` run on current Node LTS, but confirm with `docker run --rm --entrypoint node <image> -v` while building.
 
 ## 4. Dockerfile
 

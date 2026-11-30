@@ -15,4 +15,4 @@ Skipped: none of the listed categories present in urls.txt (already filtered). D
 - https://api.github.com/repos/Koenkk/zigbee2mqtt/releases/tags/2.14.3: 403; HTML release page used instead (succeeded).
 
 ## plan.md corrections
-- None. Ports (8080), `/app/data` and Dockerfile facts match fetched sources. Upstream base is alpine, plan uses python-node by design (not a factual error).
+- None. Ports (8080), `/app/data` and Dockerfile facts match fetched sources. Upstream base is alpine, plan uses python by design (not a factual error).

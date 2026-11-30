@@ -34,11 +34,11 @@ No `defaults/`, `etc/` or `health/` (the app creates its own data and JWT on fir
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage, as the draft proposes. Closest sibling: `apps/thelounge` (python-node, npm/yarn app, `WORKDIR /config`). The node version shipped in python-node is UNVERIFIED against `node >=22`; check with `node --version` in the built image before relying on it. If it is below 22, switch to a base that provides Node 22 and record that in this plan.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the final stage, as the draft proposes. Closest sibling: `apps/thelounge` (python, npm/yarn app, `WORKDIR /config`). The node version shipped in python is UNVERIFIED against `node >=22`; check with `node --version` in the built image before relying on it. If it is below 22, switch to a base that provides Node 22 and record that in this plan.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build` (same digest), `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python> AS build` (same digest), `ARG VERSION`, `USER root`.
 2. Download the source tarball to `/tmp`, verify the sha256 above, extract to `/tmp/src`, then `mkdir -p /app/bytestash && cp -r /tmp/src/server/src /tmp/src/server/docs /tmp/src/server/package.json /app/bytestash/`. Copy `/tmp/src/client` build output to `/app/client/build` after `npm ci && npm run build` in the client folder (client build step runs in the build stage, same Node version).
 3. Install server deps in `/app/bytestash`: `npm install --omit=dev` (native modules compile here if no prebuild). Install build tools with `apt-get install -y --no-install-recommends build-essential python3` in the build stage only if the compile is needed (UNVERIFIED).
 4. Copy `/tmp/src/LICENSE` to `/usr/share/licenses/bytestash/LICENSE` in the build stage first, then remove npm caches (`npm cache clean --force`) and only the `/tmp` build files (not the license).
@@ -158,7 +158,7 @@ Draft expectations reconciled: the chart runs as UID 568 and read-only rootfs (c
 ## 10. Risks, caveats and open questions
 
 - Native modules `better-sqlite3` and `bcrypt` may compile on arm64 (slow, needs build tools). UNVERIFIED which path each arch takes.
-- Node version in python-node is UNVERIFIED against `node >=22`.
+- Node version in python is UNVERIFIED against `node >=22`.
 - The env list is from the main branch, not the pinned tag. Re-check against v1.6.2 before merging.
 - The `/app/data` symlink is required; if the app's path logic changes upstream, the data would fall outside `/config`.
 - Upstream has no published checksum for the source tarball; our hash is computed from the fetched file.

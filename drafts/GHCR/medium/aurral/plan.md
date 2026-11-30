@@ -39,18 +39,18 @@ Add `defaults/` only if the app needs a seeded config. Never use `root/`. No `DO
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Reason: the app is a Node backend, and yt-dlp needs Python 3, which the base already has. The draft gives python-node as the runtime. Upstream `.nvmrc` is 26.12.0 and the upstream image uses `node:26.13.0`; the base's Node (24 per the `apps/budge` comment) must run `backend/server.ts` directly (type stripping), UNVERIFIED. Closest siblings: `apps/budge` (python-node, npm build) and `apps/changedetection` (python-node with a Node build).
+Reason: the app is a Node backend, and yt-dlp needs Python 3, which the base already has. The draft gives python as the runtime. Upstream `.nvmrc` is 26.12.0 and the upstream image uses `node:26.13.0`; the base's Node (24 per the `apps/budge` comment) must run `backend/server.ts` directly (type stripping), UNVERIFIED. Closest siblings: `apps/budge` (python, npm build) and `apps/changedetection` (python with a Node build).
 
 The `ffmpeg` and `ffprobe` binaries come from a separate stage (see section 4). `cloudflared` also comes from a separate stage. Neither is a `COPY --from` of a musl-built image: `mwader/static-ffmpeg` is a static build, and `cloudflare/cloudflared` is glibc-independent Go.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS builder` with `ARG VERSION`, `ARG APP_VERSION`, `ARG GITHUB_REPO=lklynet/aurral`, `ARG RELEASE_CHANNEL=stable`, `USER root`.
+1. Build stage `FROM <python> AS builder` with `ARG VERSION`, `ARG APP_VERSION`, `ARG GITHUB_REPO=lklynet/aurral`, `ARG RELEASE_CHANNEL=stable`, `USER root`.
 2. Source: `curl -fL "https://github.com/lklynet/aurral/archive/refs/tags/v${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1`. The `v` prefix matches the tag.
 3. pnpm: install the version pinned in the repo's `packageManager` field (UNVERIFIED; upstream uses `vp`, the vite-plus CLI, which is a separate binary). Decision for the builder: either run `pnpm install --frozen-lockfile` with the pinned pnpm, or take the `vp` binary from `ghcr.io/voidzero-dev/vite-plus:1.7.0@sha256:dcdbe5282b3c...` as a `COPY --from`. Prefer the pnpm route if it works, because it avoids a third-party build image.
 4. Frontend: `pnpm --filter aurral-frontend run build` with `VITE_APP_VERSION=${APP_VERSION}`, `VITE_GITHUB_REPO=${GITHUB_REPO}`, `VITE_RELEASE_CHANNEL=${RELEASE_CHANNEL}`.
 5. Backend deps: `pnpm install --frozen-lockfile --prod --filter aurral --filter aurral-backend`, then `node -e "require('sharp')"` in `backend/`.
-6. Final stage `FROM <python-node>` with `USER root`:
+6. Final stage `FROM <python>` with `USER root`:
    - `apt-get install -y --no-install-recommends fontconfig fonts-dejavu-core fonts-noto-color-emoji libjemalloc2` (python3 and ca-certificates are already in the base; check before installing; `tini` is already in the ubuntu base).
    - `COPY --from=ghcr.io/trueforge-org/...`: not used. Copy ffmpeg and ffprobe with `COPY --from=mwader/static-ffmpeg:9.0.2-1@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822 /ffmpeg /ffprobe /usr/local/bin/` (same form as upstream v3.1.0).
    - `COPY --from=cloudflare/cloudflared:2026.11.2@sha256:55c7e3e8d89d5e8d20b75a82f3602cbf98e06db406e73e282073cfdc5a9a3af6 /usr/local/bin/cloudflared /usr/local/bin/cloudflared`.

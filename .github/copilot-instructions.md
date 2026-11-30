@@ -28,7 +28,7 @@ When you touch any of these files, you MUST first load and follow the matching i
 | `apps/**/settings.yaml` | [settings-yaml.instructions.md](instructions/settings-yaml.instructions.md) |
 | `apps/**/container-test.yaml` | [container-test.instructions.md](instructions/container-test.instructions.md) |
 | `apps/**/start.sh`, `apps/**/entrypoint.sh`, `apps/**/root/**/run` | [start-script.instructions.md](instructions/start-script.instructions.md) |
-| Any Python-based app (base `python` / `python-node`, or `/app/venv` present) | [python-runtime.instructions.md](instructions/python-runtime.instructions.md) |
+| Any Python-based app (base `python` / `python`, or `/app/venv` present) | [python-runtime.instructions.md](instructions/python-runtime.instructions.md) |
 | Any Go-based app (Go build stage, or base `golang`) | [go-runtime.instructions.md](instructions/go-runtime.instructions.md) |
 | Any build/run/test work in `apps/<app>/` (all agents and AI runners) | [build-test-protocol.instructions.md](instructions/build-test-protocol.instructions.md) |
 

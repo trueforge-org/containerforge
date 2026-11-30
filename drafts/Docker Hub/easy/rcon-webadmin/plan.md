@@ -33,7 +33,7 @@ No `defaults/`: the db seed is created at build time inside the image (section 4
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Matches the draft and the siblings `apps/thelounge` and `apps/budge` (same FROM line; `budge` runs `npm` without installing it, so the base provides Node.js). The python half of the base is unused. Note: `apps/python-node` was deleted from this repo (commit `ab442d1c6`, 2026-11-17), and the current `apps/ubuntu/Dockerfile` installs Node.js itself (`NODE_VERSION` in `apps/ubuntu/docker-bake.hcl`). Maintainers should confirm whether new apps should still use `python-node` or `ubuntu`. UNVERIFIED: that the pinned `ubuntu` digest already contains Node. No Python runtime rules apply (no venv use), but keep the base's `/app/venv` untouched.
+Matches the draft and the siblings `apps/thelounge` and `apps/budge` (same FROM line; `budge` runs `npm` without installing it, so the base provides Node.js). The python half of the base is unused. Note: `apps/python` was deleted from this repo (commit `ab442d1c6`, 2026-11-17), and the current `apps/ubuntu/Dockerfile` installs Node.js itself (`NODE_VERSION` in `apps/ubuntu/docker-bake.hcl`). Maintainers should confirm whether new apps should still use `python` or `ubuntu`. UNVERIFIED: that the pinned `ubuntu` digest already contains Node. No Python runtime rules apply (no venv use), but keep the base's `/app/venv` untouched.
 
 ## 4. Dockerfile
 

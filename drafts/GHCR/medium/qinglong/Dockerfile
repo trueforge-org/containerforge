@@ -3,7 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 ARG VERSION
 USER root
 
-# UNVERIFIED: the Node version in the python-node base must satisfy the Qinglong engines field (upstream builds on Node 24.18.1 alpine).
+# UNVERIFIED: the Node version in the python base must satisfy the Qinglong engines field (upstream builds on Node 24.18.1 alpine).
 # pnpm is pinned to the version the upstream builder uses; it is not renovate-managed.
 # Built from the tag archive, since the release has no assets. UNVERIFIED: the tag archive URL until the first curl.
 ENV npm_config_cache=/tmp/npm-cache

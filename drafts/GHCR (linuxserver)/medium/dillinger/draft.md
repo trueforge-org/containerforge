@@ -29,8 +29,8 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node.js editor built with npm, so python-node provides the runtime.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js editor built with npm, so python provides the runtime.
 
 ## Package requirements
 
@@ -52,7 +52,7 @@ Ports the software is likely to listen on inside the container (container side, 
 What the TrueCharts values.yaml (expanded from the common library defaults) suggests for this container. These are expectations to verify, not guarantees.
 
 - chart: charts/stable/dillinger
-- non-root: possible - chart runAsUser 0 for linuxserver; draft is an npm-built Node editor on python-node
+- non-root: possible - chart runAsUser 0 for linuxserver; draft is an npm-built Node editor on python
 - read-only-rootfs: possible - chart sets readOnlyRootFilesystem false; state in /config
 - privileged: no - not set in values
 - other-security: none

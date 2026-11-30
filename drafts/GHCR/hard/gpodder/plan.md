@@ -40,7 +40,7 @@ No `defaults/`, `etc/`, `root/`. `DOWNSTREAM_CHANGES.md` not needed.
 
 The draft's Base container section (ubuntu + python) is consistent with this. Python version compatibility of gPodder 3.11.5 with the 3.15 base is UNVERIFIED: test it in step 2.
 
-Closest siblings: `apps/bazarr` (python), `apps/changedetection` (python-node). Confirm with `ls apps/` before implementing.
+Closest siblings: `apps/bazarr` (python), `apps/changedetection` (python). Confirm with `ls apps/` before implementing.
 
 ## 4. Dockerfile
 

@@ -1,4 +1,4 @@
-# UNVERIFIED: the python-node base's Node version must satisfy the upstream engine (plan section 10)
+# UNVERIFIED: the python base's Node version must satisfy the upstream engine (plan section 10)
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 # build variables

@@ -37,7 +37,7 @@ No `defaults/`, `etc/` or `health/` needed unless the data-path fix in section 9
 
 Fits because Kapowarr is a pip-installed Python app. The base provides `/app/venv` (created by `python3 -m venv /app/venv`) and the pip settings. Closest sibling: `apps/bazarr` (Python app from a release zip, installed with pip). The python base's `/app/venv` is the only venv used, per the python runtime rules.
 
-The upstream `python:3.8` is EOL. The ContainerForge python sibling replaces it. Compatibility of Kapowarr V1.3.2 and its requirements with Python 3.15 is UNVERIFIED. Fallback if the install fails: `ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, used by `apps/changedetection` for the same reason (3.14 pin). Record the choice in the PR.
+The upstream `python:3.8` is EOL. The ContainerForge python sibling replaces it. Compatibility of Kapowarr V1.3.2 and its requirements with Python 3.15 is UNVERIFIED. Fallback if the install fails: `ghcr.io/trueforge-org/python:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, used by `apps/changedetection` for the same reason (3.14 pin). Record the choice in the PR.
 
 ## 4. Dockerfile
 

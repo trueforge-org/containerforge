@@ -17,7 +17,7 @@ Fetched 2026-11-26.
 - https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json: forgetool schema URL (skip rule).
 - https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json: forgetool schema URL (skip rule).
 - https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu: containerforge apps/<base> link (skip rule).
-- ghcr.io/trueforge-org/python-node, ghcr.io/trueforge-org/ubuntu: image refs, not web pages (skip rule).
+- ghcr.io/trueforge-org/python, ghcr.io/trueforge-org/ubuntu: image refs, not web pages (skip rule).
 - http://localhost:8080/, http://hexo-blog-probe:8080/: local test endpoints (skip rule for localhost; probe host is a local test name).
 - npm:hexo, hexo-cli, hexo-server: npm packages, not fetched from the npm registry; covered by the hexojs/hexo repo summary.
 

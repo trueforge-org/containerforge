@@ -30,17 +30,17 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 ## 3. Base image
 
 - `FROM ghcr.io/trueforge-org/python:3.15.2` for the build stage and the final stage. The Node version inside the base is UNVERIFIED; the upstream build uses Node 26.12.1, so confirm the base Node version is compatible before relying on it. If the build fails on the Node version, stop and report it, do not pin a different Node silently.
-- Closest sibling: `apps/budge` (python-node, Node build of a web app, `USER apps`, `COPY --chmod=0755 . /`).
+- Closest sibling: `apps/budge` (python, Node build of a web app, `USER apps`, `COPY --chmod=0755 . /`).
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
 2. `ENV npm_config_cache=/tmp/npm-cache` (npm cache in `/tmp`, never `/config`).
 3. Fetch the source at the pinned ref: `curl -fL -o /tmp/send.tar.gz https://gitlab.com/timvisee/send/-/archive/${VERSION}/send-${VERSION}.tar.gz` (UNVERIFIED URL form), verify the checksum (UNVERIFIED source), extract to `/tmp/src` with `--strip-components=1`.
 4. Build as upstream does: `cd /tmp/src && PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm ci && npm run build`. Then `npm prune --omit=dev` in `/tmp/src`.
 5. License: copy the pinned `LICENSE` into `/usr/share/licenses/send/LICENSE` (path and content UNVERIFIED until the source is read).
 6. Cleanup: `rm -rf /tmp/* $HOME/.cache`.
-7. Final stage: `FROM <python-node>`, `USER root`, `mkdir -p /app/send`, `COPY --from=build /tmp/src/package*.json /app/send/`, one `COPY --from=build` per directory so the layout is kept (`/tmp/src/app` to `/app/send/app/`, `/tmp/src/common` to `/app/send/common/`, `/tmp/src/server` to `/app/send/server/`; a multi-source COPY into `/app/send/` would flatten them), `COPY --from=build /tmp/src/public/locales /app/send/public/locales`, `COPY --from=build /tmp/src/dist /app/send/dist`, `COPY --from=build /tmp/src/node_modules /app/send/node_modules`. Add `COPY --from=build /usr/share/licenses/send /usr/share/licenses/send`. Keep only the paths the server needs; confirm against the upstream `COPY` list above.
+7. Final stage: `FROM <python>`, `USER root`, `mkdir -p /app/send`, `COPY --from=build /tmp/src/package*.json /app/send/`, one `COPY --from=build` per directory so the layout is kept (`/tmp/src/app` to `/app/send/app/`, `/tmp/src/common` to `/app/send/common/`, `/tmp/src/server` to `/app/send/server/`; a multi-source COPY into `/app/send/` would flatten them), `COPY --from=build /tmp/src/public/locales /app/send/public/locales`, `COPY --from=build /tmp/src/dist /app/send/dist`, `COPY --from=build /tmp/src/node_modules /app/send/node_modules`. Add `COPY --from=build /usr/share/licenses/send /usr/share/licenses/send`. Keep only the paths the server needs; confirm against the upstream `COPY` list above.
 8. Tail:
 
 ```dockerfile

@@ -39,7 +39,7 @@ No `DOWNSTREAM_CHANGES.md` (nothing uses this as a `FROM` base).
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`
 
-Why: the upstream `jlesage/baseimage-gui` is Alpine. The GUI and VNC layer must come from a glibc base. Closest sibling for a GUI on ubuntu: `apps/kasmvnc` (ubuntu 26.04 build stages, python-node final stage, openbox installed via apt; its openbox config lives in a legacy `root/defaults/` tree, which must not be copied: put any seed files in `defaults/` instead).
+Why: the upstream `jlesage/baseimage-gui` is Alpine. The GUI and VNC layer must come from a glibc base. Closest sibling for a GUI on ubuntu: `apps/kasmvnc` (ubuntu 26.04 build stages, python final stage, openbox installed via apt; its openbox config lives in a legacy `root/defaults/` tree, which must not be copied: put any seed files in `defaults/` instead).
 
 ## 4. Dockerfile
 

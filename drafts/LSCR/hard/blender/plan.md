@@ -35,7 +35,7 @@ Chosen: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf
 
 Reason: Blender only needs the Ubuntu userland. The linuxserver selkies base would be a root s6 image that conflicts with `USER apps` and the read-only rootfs, so it is not reused.
 
-Closest siblings: `apps/xvfb` (virtual X display on ubuntu:26.04, `USER apps`) and `apps/kasmvnc` (desktop over web on python-node/ubuntu, `EXPOSE 3000 3001`). Reuse their desktop approach, not linuxserver's.
+Closest siblings: `apps/xvfb` (virtual X display on ubuntu:26.04, `USER apps`) and `apps/kasmvnc` (desktop over web on python/ubuntu, `EXPOSE 3000 3001`). Reuse their desktop approach, not linuxserver's.
 
 ## 4. Dockerfile
 

@@ -35,7 +35,7 @@ No `defaults/`, `etc/`, `health/` needed: the app creates its own database on fi
 ## 3. Base image
 
 - Final stage: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The ubuntu base is the required final-stage base for a static Go binary plus a static web bundle; no language runtime is needed at runtime.
-- Node build stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, because it already ships Node (`apps/budge` uses it for a Node 24 build). Reuse the node base and avoid a second `node:24-slim` pull. pnpm is enabled via corepack, as `apps/it-tools` does (it installs corepack with npm first). UNVERIFIED: exact Node major in python-node; confirm with `node -v` in step 2.
+- Node build stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, because it already ships Node (`apps/budge` uses it for a Node 24 build). Reuse the node base and avoid a second `node:24-slim` pull. pnpm is enabled via corepack, as `apps/it-tools` does (it installs corepack with npm first). UNVERIFIED: exact Node major in python; confirm with `node -v` in step 2.
 - Go build stage: upstream uses `golang:1.26-alpine`. Go apps in `apps/` such as `apps/pwndrop` build on the ubuntu base with apt `golang-go`; this plan instead follows the go-runtime rule (`FROM golang:<ver> AS build`). Use `FROM golang:1.26-alpine@<digest>` (digest UNVERIFIED: resolve it in step 2 and pin it). The binary is static (`CGO_ENABLED=0`), so alpine as a build image is fine; it is not shipped.
 - Closest siblings: `apps/it-tools` (node build stage, copy output into nginx final stage) and `apps/adguardhome-sync` (prebuilt binary in ubuntu with `ARG VERSION` and `TARGETARCH`).
 
@@ -43,7 +43,7 @@ No `defaults/`, `etc/`, `health/` needed: the app creates its own database on fi
 
 Build context: the upstream Dockerfile lives in `app/`, so the source tarball must be unpacked so that `app/` paths resolve (confirm in step 2).
 
-1. Stage `web-build` from the python-node digest above:
+1. Stage `web-build` from the python digest above:
    - `ARG VERSION`, `USER root`.
    - Fetch the tag source: `curl -fL https://github.com/enchant97/hasty-paste/archive/refs/tags/v${VERSION}.tar.gz | tar xz -C /src --strip-components=1` (URL form is standard GitHub; confirm it resolves in step 2).
    - `ENV PNPM_HOME=/tmp/pnpm PATH=/tmp/pnpm:$PATH`, `corepack enable`, `corepack prepare pnpm --activate`.

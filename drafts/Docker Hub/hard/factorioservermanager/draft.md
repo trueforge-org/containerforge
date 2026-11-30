@@ -28,7 +28,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Node manager that starts headless game servers.
 
 ## Package requirements
@@ -37,7 +37,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: none
 - python/pip: none
-- node/npm: node runtime and FSM npm deps (inferred, from python-node base)
+- node/npm: node runtime and FSM npm deps (inferred, from python base)
 - other: Factorio headless server (vendor download, needs account, x86_64 only); FSM 0.10.1 release zip (amd64)
 
 ## Ports

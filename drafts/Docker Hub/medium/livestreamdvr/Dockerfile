@@ -1,4 +1,4 @@
-# UNVERIFIED: the Pipfile python_version is not checked. If a dependency rejects 3.15, fall back to python-node:3.14.8 as apps/changedetection does.
+# UNVERIFIED: the Pipfile python_version is not checked. If a dependency rejects 3.15, fall back to python:3.14.8 as apps/changedetection does.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION

@@ -28,7 +28,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Alternative runtime image**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`)
 - **Reason**: Node and Python runtimes cover most of the stack, with a C++ server that would need ubuntu as the alternative.
 
@@ -38,7 +38,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: nginx, build-essential, cmake, libboost-all-dev (inferred)
 - python/pip: flask and repo requirements (inferred)
-- node/npm: nodejs 12 via python-node, repo npm deps (inferred)
+- node/npm: nodejs 12 via python, repo npm deps (inferred)
 - other: git clone of trango-io/trango-self-hosted, C++ discovery server build
 
 ## Ports

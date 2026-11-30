@@ -31,7 +31,7 @@ No `defaults/` (OctoPrint creates `config.yaml` itself on first run; the first-r
 
 `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`
 
-Why: pure Python app, `/app/venv` bundled by the base, pip installs into it at build time (read-only at runtime). Closest siblings: `apps/bazarr`, `apps/changedetection` (pip into `/app/venv/bin/pip`). Fallback if a transitive dependency lacks Python 3.15 wheels (UNVERIFIED): pin a `python:3.14.x` digest (changedetection uses `python-node:3.14.8`), with a comment. `python-runtime.instructions.md` applies: `/app/venv` read-only, caches in `/tmp`.
+Why: pure Python app, `/app/venv` bundled by the base, pip installs into it at build time (read-only at runtime). Closest siblings: `apps/bazarr`, `apps/changedetection` (pip into `/app/venv/bin/pip`). Fallback if a transitive dependency lacks Python 3.15 wheels (UNVERIFIED): pin a `python:3.14.x` digest (changedetection uses `python:3.14.8`), with a comment. `python-runtime.instructions.md` applies: `/app/venv` read-only, caches in `/tmp`.
 
 ## 4. Dockerfile
 

@@ -31,19 +31,19 @@ No `defaults/`, `etc/`, `health/` needed (the app takes its config from env). No
 
 ## 3. Base image
 
-- Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2` (the python-node runtime, which ships Node). Node version inside this base is UNVERIFIED; the app needs Node >= 18.18.
-- Final stage: same base, same digest. Closest sibling: `apps/budge` (python-node, Node build of a web app, `USER apps`, `COPY --chmod=0755 . /`, `EXPOSE`, `VOLUME /config`).
-- Why not ubuntu: the app is Node; python-node is the established Node runtime in this repo. The draft's `ghcr.io/trueforge-org/python-node` runtime choice matches.
+- Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2` (the python runtime, which ships Node). Node version inside this base is UNVERIFIED; the app needs Node >= 18.18.
+- Final stage: same base, same digest. Closest sibling: `apps/budge` (python, Node build of a web app, `USER apps`, `COPY --chmod=0755 . /`, `EXPOSE`, `VOLUME /config`).
+- Why not ubuntu: the app is Node; python is the established Node runtime in this repo. The draft's `ghcr.io/trueforge-org/python` runtime choice matches.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `USER root`.
 2. Set `ENV npm_config_cache=/tmp/npm-cache` (npm cache must be in `/tmp`, never `/config`).
 3. Fetch and verify the npm tarball: `curl -fL -o /tmp/mongo-express.tgz https://registry.npmjs.org/mongo-express/-/mongo-express-${VERSION}.tgz`, verify with `sha512` against `dist.integrity` (see section 1), then `mkdir -p /app/mongo-express && tar xzf /tmp/mongo-express.tgz -C /app/mongo-express --strip-components=1`. The tarball is pure JS, so one fetch serves both arches.
 4. `cd /app/mongo-express && npm ci --omit=dev && npm cache clean --force` (only if the tarball ships a lockfile; otherwise `npm install --omit=dev`). UNVERIFIED: whether the npm tarball includes `package-lock.json`. Check the `files` list before choosing.
 5. License: `install -Dm0644 /app/mongo-express/LICENSE /usr/share/licenses/mongo-express/LICENSE`.
 6. Cleanup: `rm -rf /tmp/* $HOME/.cache /var/lib/apt/lists/*` (only what was created).
-7. Final stage: `FROM <python-node>`, `USER root`, `COPY --from=build /app/mongo-express /app/mongo-express`, `COPY --from=build /usr/share/licenses/mongo-express /usr/share/licenses/mongo-express`, then `chown -R apps:apps /app/mongo-express` is NOT needed because `/app` is read-only at runtime and is not written to.
+7. Final stage: `FROM <python>`, `USER root`, `COPY --from=build /app/mongo-express /app/mongo-express`, `COPY --from=build /usr/share/licenses/mongo-express /usr/share/licenses/mongo-express`, then `chown -R apps:apps /app/mongo-express` is NOT needed because `/app` is read-only at runtime and is not written to.
 8. Tail:
 
 ```dockerfile

@@ -33,7 +33,7 @@ apps/breitbandmessung-de/
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: Node runtime for the script (the repo has no node-only base). The draft's alternative, plain ubuntu plus apt chromium, does not work: on Ubuntu the apt `chromium-browser`/`chromium` packages are snap stubs that cannot run in a container (well-known Ubuntu behaviour; not re-verified for 26.04). Closest sibling: `apps/changedetection` (python-node plus a Playwright browser dependency) and `apps/budge`.
+Why: Node runtime for the script (the repo has no node-only base). The draft's alternative, plain ubuntu plus apt chromium, does not work: on Ubuntu the apt `chromium-browser`/`chromium` packages are snap stubs that cannot run in a container (well-known Ubuntu behaviour; not re-verified for 26.04). Closest sibling: `apps/changedetection` (python plus a Playwright browser dependency) and `apps/budge`.
 
 ## 4. Dockerfile
 
@@ -119,7 +119,7 @@ runners:
 mainRunner:
   enabled: false
 ```
-UNVERIFIED: the node binary path (`/usr/local/bin/node` vs `/usr/bin/node`) in `python-node` and the exact `chromium --version` and `supercronic -version` output formats; confirm at the build step and keep the assertions equally strong. Runs with no env vars.
+UNVERIFIED: the node binary path (`/usr/local/bin/node` vs `/usr/bin/node`) in `python` and the exact `chromium --version` and `supercronic -version` output formats; confirm at the build step and keep the assertions equally strong. Runs with no env vars.
 
 ## 9. Rootless and read-only-rootfs adaptations
 

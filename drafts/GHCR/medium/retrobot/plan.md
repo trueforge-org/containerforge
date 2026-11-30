@@ -30,7 +30,7 @@ No `defaults/`, `etc/`, `scripts/` or `health/` needed. Do not use `root/`. No `
 
 ## 3. Base image
 
-Draft suggests `ghcr.io/trueforge-org/python-node` as runtime. The porter base table maps Node to `ghcr.io/trueforge-org/ubuntu`. Recommendation: use `python-node`, which is the only repo base that ships Node (used by `apps/budge`), and record the deviation from the table in the PR. Use the digest exactly as in the brief:
+Draft suggests `ghcr.io/trueforge-org/python` as runtime. The porter base table maps Node to `ghcr.io/trueforge-org/ubuntu`. Recommendation: use `python`, which is the only repo base that ships Node (used by `apps/budge`), and record the deviation from the table in the PR. Use the digest exactly as in the brief:
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
@@ -157,7 +157,7 @@ filePaths:
 - Chart image `ghcr.io/rossimo/retrobot:latest` is not tied to a tag. The Dockerfile in the draft is from `d04ddd8`; confirm that the published image was built from it (UNVERIFIED).
 - No port and no documented env vars. Readiness and config names are UNVERIFIED until the source's entry code is read.
 - Bot token: required at runtime, supplied by the user. Do not bake it into the image. Confirm whether the source exits at start without it (affects the test, section 8).
-- Node base: the porter table says Node maps to ubuntu; this plan uses python-node (budge precedent). Confirm the Node major version works with the source's dependencies.
+- Node base: the porter table says Node maps to ubuntu; this plan uses python (budge precedent). Confirm the Node major version works with the source's dependencies.
 - Native modules: `yarn install` may need `build-essential` and `python3` (draft inference). Do not add them unless the install fails; then remove them from the final image.
 - Blockers: no arm64 issues are known (JS only), but arm64 has not been tested. `UNVERIFIED`.
 

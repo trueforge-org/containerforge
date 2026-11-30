@@ -17,7 +17,7 @@
 | Data path | Sequelize SQLite, `storage: 'data/db.sqlite3'` relative to the working directory (`src/db/index.ts`). Chart mount `/app/data`. |
 | Dependencies | None (embedded SQLite). |
 | Blockers | Upstream is Node 14 (EOL). `node-sass` (client) and `sqlite3` (server) are native modules that must compile on the target Node. Repo not updated since 2023-04. |
-| UNVERIFIED | (a) the Node major in `ghcr.io/trueforge-org/python-node:3.15.2` (no `apps/python-node` in this repo; check with `docker run --rm <base> node -v` in the build step); (b) whether `node-sass` builds on that Node major; (c) the `PORT` value the chart uses (5039). |
+| UNVERIFIED | (a) the Node major in `ghcr.io/trueforge-org/python:3.15.2` (no `apps/python` in this repo; check with `docker run --rm <base> node -v` in the build step); (b) whether `node-sass` builds on that Node major; (c) the `PORT` value the chart uses (5039). |
 
 ## 2. Target layout
 

@@ -31,7 +31,7 @@ No `defaults/`, `etc/` or `health/` needed. Never `root/`. No `DOWNSTREAM_CHANGE
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft says. The repo's `apps/budge/Dockerfile` comment states that `python-node` ships Node 24, which satisfies `>=22.19.0`. Node is the only runtime needed; Python is unused but is part of the chosen base. Closest sibling: `apps/budge` (node app on python-node). If the Node version check fails on the pinned digest, switch to `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` and add Node 22+ from a pinned source (UNVERIFIED for a pinned Ubuntu Node package).
+`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft says. The repo's `apps/budge/Dockerfile` comment states that `python` ships Node 24, which satisfies `>=22.19.0`. Node is the only runtime needed; Python is unused but is part of the chosen base. Closest sibling: `apps/budge` (node app on python). If the Node version check fails on the pinned digest, switch to `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` and add Node 22+ from a pinned source (UNVERIFIED for a pinned Ubuntu Node package).
 
 ## 4. Dockerfile
 
@@ -195,7 +195,7 @@ Security expectations from the draft are confirmed as expectations only: the cha
 - **First-run setup**: the browser asks for the server password and the budget file. The `reset-password` script exists in the package (`scripts` list). Passwords are not required at container start, so the test is unaffected.
 - **Chart tag**: the chart pins `26.11.0@sha256:06cf186569cf58d93e12659ff1a517b65b5b0ebee7050a3991d4bd8a1d398da6` for the GHCR image. This plan uses the npm version, so the GHCR digest is not reused.
 - **Upstream image arch list**: UNVERIFIED (no manifest fetched).
-- **Node version**: `>=22.19.0` required. Relies on the `python-node` base shipping Node 24 (repo comment in `apps/budge`, not a fetched page).
+- **Node version**: `>=22.19.0` required. Relies on the `python` base shipping Node 24 (repo comment in `apps/budge`, not a fetched page).
 
 ## 11. Build and test steps
 

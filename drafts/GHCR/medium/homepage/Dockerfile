@@ -1,6 +1,6 @@
 
 # Build stage: Next.js standalone build from the tagged source.
-# Upstream builds on node:24-slim and runs on node:24-alpine. Both stages here use the python-node base (Node 24 expected, UNVERIFIED: confirm with node -v).
+# Upstream builds on node:24-slim and runs on node:24-alpine. Both stages here use the python base (Node 24 expected, UNVERIFIED: confirm with node -v).
 FROM ghcr.io/trueforge-org/python:3.15.2 AS builder
 
 # set version label

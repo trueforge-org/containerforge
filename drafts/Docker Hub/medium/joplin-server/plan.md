@@ -32,9 +32,9 @@ No `defaults/`, `etc/`, `scripts/` or `health/` needed: nothing is seeded and no
 
 ## 3. Base image
 
-Build stage and final stage both use `FROM ghcr.io/trueforge-org/python:3.15.2`. It is the only ContainerForge base with Node (see the `apps/changedetection` precedent, which uses `python-node` for a Node tool).
+Build stage and final stage both use `FROM ghcr.io/trueforge-org/python:3.15.2`. It is the only ContainerForge base with Node (see the `apps/changedetection` precedent, which uses `python` for a Node tool).
 
-Open check: the Node version in `python-node` is UNVERIFIED. Upstream builds with Node 24 (`node:24.22.1`). Run `node --version` and `yarn --version` in the base before writing the Dockerfile. If the base Node is below 24, stop and report it as a blocker. Do not switch to `ubuntu` and install Node by hand without an approved plan.
+Open check: the Node version in `python` is UNVERIFIED. Upstream builds with Node 24 (`node:24.22.1`). Run `node --version` and `yarn --version` in the base before writing the Dockerfile. If the base Node is below 24, stop and report it as a blocker. Do not switch to `ubuntu` and install Node by hand without an approved plan.
 
 The Python part of the base is not used by this app. Ignore `/app/venv`.
 
@@ -42,7 +42,7 @@ The Python part of the base is not used by this app. Ignore `/app/venv`.
 
 Two stages, both on the base above.
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `USER root`.
 2. Install build packages only in the build stage: `python3`, `tini`, and the cairo, pango, jpeg, gif and rsvg development libraries (exact names UNVERIFIED; take them from the upstream `Dockerfile.server` builder stage). `rm -rf /var/lib/apt/lists/*`.
 3. Fetch and extract the source:
 
@@ -67,7 +67,7 @@ UNVERIFIED: whether the upstream builder runs a TypeScript build of `packages/se
 
 5. Move the result into the runtime layout and make it writable only for build: `mkdir -p /app/joplin && cp -a /tmp/joplin/. /app/joplin/`, then `chown -R apps:apps /app/joplin && chmod -R 755 /app/joplin`.
 6. License file: `mkdir -p /usr/share/licenses/joplin-server && cp /tmp/joplin/LICENSE /usr/share/licenses/joplin-server/LICENSE`. Clear `/tmp/*`.
-7. Final stage `FROM <python-node>` (same digest), `ARG VERSION`, `COPY --from=build --chown=apps:apps /app/joplin /app/joplin` plus the license directory, then `USER apps`, `COPY --chmod=0755 . /`, `ENV NODE_ENV=production RUNNING_IN_DOCKER=1`, `WORKDIR /app/joplin/packages/server`, `EXPOSE 22300`, `VOLUME /config`.
+7. Final stage `FROM <python>` (same digest), `ARG VERSION`, `COPY --from=build --chown=apps:apps /app/joplin /app/joplin` plus the license directory, then `USER apps`, `COPY --chmod=0755 . /`, `ENV NODE_ENV=production RUNNING_IN_DOCKER=1`, `WORKDIR /app/joplin/packages/server`, `EXPOSE 22300`, `VOLUME /config`.
 
 Only the `ENV` values listed as verified in section 1 go into the Dockerfile. Do not add `APP_NAME` or `LICENSE_REQUIRED` values until their values are confirmed.
 
@@ -229,7 +229,7 @@ Draft expectations reconciled:
 
 - Version: draft and chart pin `3.7.6`, which matches the Docker Hub tag. Upstream is at `3.7.24`, which is not on Docker Hub, but the plan builds from source. Recommended: `3.7.6` for this PR for parity with the chart. Bump in a separate PR.
 - License: the root `LICENSE` is GPL-3.0, but upstream sets `packages/server` to `UNLICENSED` at build time. The bake value must match the software in the image. Decision needed before commit. Use `GPL-3.0` as the proposal until confirmed.
-- Node 24: upstream needs it, and the `python-node` base Node version is UNVERIFIED (section 3).
+- Node 24: upstream needs it, and the `python` base Node version is UNVERIFIED (section 3).
 - Build time and disk: yarn monorepo plus native cairo/pango builds. Expect a slow build on arm64. Plan the build on amd64 first.
 - PM2 removed: a deliberate deviation from upstream. Reason: writable `PM2_HOME` and log rotation are not needed by a container that already has logs on stdout.
 - Upstream `tini` as PID 1 versus `exec yarn start-prod`: signal handling must be checked on `docker stop`.

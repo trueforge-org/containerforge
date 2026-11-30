@@ -1,6 +1,6 @@
 # NOTE: initial draft, not built. Open decisions (plan section 10): the version (2.49.6 in the
 # plan, 2.49.8 seen as latest on 2026-11-27) and the Sustainable Use License for distribution.
-# The base Node major must be >= 24 (n8n engines), which is UNVERIFIED for python-node.
+# The base Node major must be >= 24 (n8n engines), which is UNVERIFIED for python.
 
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 

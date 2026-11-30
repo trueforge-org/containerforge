@@ -14,7 +14,7 @@
 - The app runs as plain Node: `node server.js [config-path]`. Default config path is `config.js` in the cwd.
 
 ## Runtime deps
-- Node.js. Fork Dockerfile uses `node:14.8.0-stretch` (EOL). Plan uses python-node.
+- Node.js. Fork Dockerfile uses `node:14.8.0-stretch` (EOL). Plan uses python.
 - npm deps (package.json): `redis 0.8.1`, `connect ^3.7.0`, `winston ^2.0.0`, `uglify-js 3.1.6`, plus connect-ratelimit and others. Extra storage drivers are only needed if that storage type is selected.
 
 ## Fork Dockerfile (summary)
@@ -72,7 +72,7 @@ No tags or releases. Pin by commit. Latest commit 8c45a370a79cc5caaf446ba0088574
 Node JS; arch-neutral. No native modules are listed in the core package.json (per plan).
 
 ## Gotchas
-- Node 14 EOL base in the fork; plan moves to python-node (Node version there is not verified against the fork's dependencies; run it).
+- Node 14 EOL base in the fork; plan moves to python (Node version there is not verified against the fork's dependencies; run it).
 - Config is JSON in a `.js` file; generated from env at start.
 - `recompressStaticAssets` writes into `static/`.
 - Rate-limit quirk above.

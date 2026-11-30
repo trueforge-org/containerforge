@@ -32,12 +32,12 @@
 Runtime: `ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`.
 Build stage for the web UI: `ghcr.io/trueforge-org/python:3.15.2` (has node, so the `webui` build does not need a separate `node` image).
 
-Reason: qbitrr is a pip-installed Python package, which the `python` base is made for; it sets `VENV_FOLDER=/app/venv` and the pip/uv environment. Upstream uses `python:3.14-slim`; the move to 3.15.2 is a behaviour change to test. Closest siblings: `apps/bazarr` (python), `apps/changedetection` (python-node, webui build).
+Reason: qbitrr is a pip-installed Python package, which the `python` base is made for; it sets `VENV_FOLDER=/app/venv` and the pip/uv environment. Upstream uses `python:3.14-slim`; the move to 3.15.2 is a behaviour change to test. Closest siblings: `apps/bazarr` (python), `apps/changedetection` (python, webui build).
 
 ## 4. Dockerfile
 
 1. `ARG VERSION`, `ARG TARGETARCH`.
-2. Build stage `FROM <python-node> AS webui`: `WORKDIR /src`, fetch the source archive of tag `v${VERSION}` (`https://github.com/Feramance/qBitrr/archive/refs/tags/v${VERSION}.tar.gz`), `npm ci` and `npm run build` in `webui/`, output to `qBitrr/static`. Pin the archive by its release checksum or by the tag's commit SHA (UNVERIFIED: the archive's checksum is not published; record the SHA at review).
+2. Build stage `FROM <python> AS webui`: `WORKDIR /src`, fetch the source archive of tag `v${VERSION}` (`https://github.com/Feramance/qBitrr/archive/refs/tags/v${VERSION}.tar.gz`), `npm ci` and `npm run build` in `webui/`, output to `qBitrr/static`. Pin the archive by its release checksum or by the tag's commit SHA (UNVERIFIED: the archive's checksum is not published; record the SHA at review).
 3. Python stage `FROM <python> AS app`: install the source archive with `pip install ".[fast]"` into the base venv at build time (`/app/venv/bin/pip`), not at runtime. Copy the built `qBitrr/static` in before install so the package ships the UI.
 4. Final stage `FROM <python>`: `USER root`, `apt-get install --no-install-recommends tini gosu curl` only if `start.sh` needs them (it should not, because `start.sh` runs as `apps`); otherwise install nothing. `apt-get clean` and remove lists.
 5. Tail:

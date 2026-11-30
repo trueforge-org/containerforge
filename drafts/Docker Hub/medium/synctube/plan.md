@@ -16,7 +16,7 @@
 | Ports | The upstream Dockerfile has no `EXPOSE`, but upstream `default-config.json` sets `"port": 4200`, which confirms the draft's 4200 (the listen address was not checked). |
 | Env vars | UNVERIFIED: none fetched. Read the upstream config and README before listing any. |
 | Data and config paths | UNVERIFIED for upstream. The draft's `/usr/src/app/user` is a chart path (pvc), not an upstream path. The upstream Dockerfile does not set a data directory. |
-| arm64 | The Haxe output is JavaScript (arch-neutral), and the Node runtime is per arch from the `python-node` base, so arm64 is expected to work. UNVERIFIED: no arm64 build has been run. |
+| arm64 | The Haxe output is JavaScript (arch-neutral), and the Node runtime is per arch from the `python` base, so arm64 is expected to work. UNVERIFIED: no arm64 build has been run. |
 | Copy-from images | `no` for both arches: upstream's image is a 2021 amd64 build on alpine (musl). Not usable on glibc Ubuntu. |
 
 ## 2. Target layout
@@ -31,11 +31,11 @@ No `defaults/` unless the upstream config needs seeding (decide after reading th
 
 ## 3. Base image
 
-Runtime stage: `ghcr.io/trueforge-org/python:3.15.2` (the `FROM` line used by 11 existing apps, including `apps/budge`; `apps/changedetection` uses the older `python-node:3.14.8` tag). It provides Node, which is what the upstream runs.
+Runtime stage: `ghcr.io/trueforge-org/python:3.15.2` (the `FROM` line used by 11 existing apps, including `apps/budge`; `apps/changedetection` uses the older `python:3.14.8` tag). It provides Node, which is what the upstream runs.
 
 Build stage: `haxe:4.3-alpine3.22`, the same image upstream uses. Its output is JavaScript, so the build stage's musl libc does not reach the final image. The build stage needs a digest: UNVERIFIED (not fetched; `docker buildx imagetools inspect haxe:4.3-alpine3.22` gives it). Do not invent one.
 
-Closest siblings: `apps/changedetection` and `apps/budge` (python-node with a Node app). Build-stage-then-runtime pattern: `apps/pwndrop` (both stages on ubuntu).
+Closest siblings: `apps/changedetection` and `apps/budge` (python with a Node app). Build-stage-then-runtime pattern: `apps/pwndrop` (both stages on ubuntu).
 
 ## 4. Dockerfile
 

@@ -39,14 +39,14 @@ No `defaults/`, `health/` or `root/` (the upstream `root/` is not copied). No `D
 - Build stage: `FROM ghcr.io/trueforge-org/python:3.15.2 AS build`. Provides Node and npm for `npm ci` and `npm run build`.
 - Final stage: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1`. Serves the static `dist/`, and it is the sibling of this app's nginx role. Its Ubuntu 26.04 base is the same as the sibling `apps/nginx`.
 
-Closest siblings: `apps/nginx` (nginx on 8080, `USER apps`, `COPY --chmod=0755 . /`) and `apps/budge` / `apps/changedetection` (python-node build patterns).
+Closest siblings: `apps/nginx` (nginx on 8080, `USER apps`, `COPY --chmod=0755 . /`) and `apps/budge` / `apps/changedetection` (python build patterns).
 
 Alternative if the nginx base does not fit: `ghcr.io/trueforge-org/ubuntu:26.04` with apt `nginx`, pinned against an `ARG NGINX_VERSION` as `apps/nginx` does. Not chosen, because the nginx base already exists.
 
 ## 4. Dockerfile
 
 1. `ARG VERSION=1.3.2` in both stages, aligned with `docker-bake.hcl`.
-2. Build stage (no root step needed; it runs as the python-node default user):
+2. Build stage (no root step needed; it runs as the python default user):
    - `ENV HOME=/tmp NPM_CONFIG_CACHE=/tmp/npm-cache NPM_CONFIG_UPDATE_NOTIFIER=false`
    - `RUN curl -fL "https://github.com/linuxserver/nano-wallet/archive/refs/tags/${VERSION}.tar.gz" -o /tmp/nano-wallet.tar.gz && mkdir -p /tmp/src && tar xzf /tmp/nano-wallet.tar.gz -C /tmp/src --strip-components=1 && rm /tmp/nano-wallet.tar.gz`
    - `WORKDIR /tmp/src`, `RUN npm ci && npm run build`. Use `npm ci` because `package-lock.json` is committed. If the build fails on OpenSSL 3 (webpack 4 era), set `NODE_OPTIONS=--openssl-legacy-provider` for that step only and record it as a finding.

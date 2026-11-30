@@ -38,17 +38,17 @@ Files in `apps/zigbee2mqtt/`:
 
 - `FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft proposes. Node is needed; the python part is unused.
 - Closest siblings (both exist): `apps/changedetection`, `apps/budge`.
-- `package.json` at 2.14.3 declares `engines.node` `^22.2.0 || ^24 || <=26.2` and `packageManager` `pnpm@11.26.0` (GitHub API). Check the Node major in `python-node` falls in that range before the first build. The python-node base exists in the repo (used by `apps/changedetection`, `apps/thelounge`).
+- `package.json` at 2.14.3 declares `engines.node` `^22.2.0 || ^24 || <=26.2` and `packageManager` `pnpm@11.26.0` (GitHub API). Check the Node major in `python` falls in that range before the first build. The python base exists in the repo (used by `apps/changedetection`, `apps/thelounge`).
 
 ## 4. Dockerfile
 
 Build from source in a build stage, then copy into the ubuntu runtime. The release has no binary, so we build it ourselves.
 
-1. `FROM <python-node digest> AS build`. Install pnpm via `npm install -g pnpm@<version from packageManager>`, where the version is read from the source tree. Do not use a floating version.
+1. `FROM <python digest> AS build`. Install pnpm via `npm install -g pnpm@<version from packageManager>`, where the version is read from the source tree. Do not use a floating version.
 2. `ARG VERSION` and `ARG TARGETARCH`. Download `https://github.com/Koenkk/zigbee2mqtt/archive/refs/tags/${VERSION}.tar.gz` with curl to `/tmp`, verify the checksum (UNVERIFIED: no published checksum, so record the sha256 of the tarball in the Dockerfile after the first download and note it as self-computed), extract to `/tmp/src`.
 3. In `/tmp/src`: `pnpm install --frozen-lockfile --prod` then build `dist` as upstream CI does (`package.json` has `build`: `tsc && node index.js writehash`; this needs devDependencies, so install without `--prod` for the build, then prune).
-4. Final stage `FROM <ubuntu digest>` only if the python-node base is not used. Otherwise, stay on python-node and copy `/tmp/src` to `/app`.
-   - Preferred: keep the python-node base, so Node is present. Then the runtime copy is `COPY --from=build --chown=apps:apps /tmp/src /app`. Because `/app` is read-only at runtime, do this as `USER root`, then `USER apps`.
+4. Final stage `FROM <ubuntu digest>` only if the python base is not used. Otherwise, stay on python and copy `/tmp/src` to `/app`.
+   - Preferred: keep the python base, so Node is present. Then the runtime copy is `COPY --from=build --chown=apps:apps /tmp/src /app`. Because `/app` is read-only at runtime, do this as `USER root`, then `USER apps`.
 5. Ship the LICENSE to `/usr/share/licenses/zigbee2mqtt/`.
 6. `ENV HOME=/config` and `ENV TMPDIR=/tmp`.
 7. `USER apps`, then `COPY --chmod=0755 . /`.
@@ -100,7 +100,7 @@ Do not compile Go here, since none is needed. Do not run `chown -R` on `/app` be
 
 - Blocker: USB serial coordinator passthrough and permissions (hardware, deployment-level).
 - Build reproduction: the upstream image is built on alpine from CI artifacts; we rebuild from the source tarball, so the dist and dependency tree may differ. Verify `dist` exists after the build.
-- Native `@serialport/bindings-cpp` built on Ubuntu: confirm the build tools exist in the build stage (they do not in python-node by default; install under root in the build stage only).
+- Native `@serialport/bindings-cpp` built on Ubuntu: confirm the build tools exist in the build stage (they do not in python by default; install under root in the build stage only).
 - Node version compatibility: UNVERIFIED (see section 3).
 - No checksum for the source tarball: self-compute and document.
 - Port 8080 frontend and `/app/data` path confirmed on the Dockerfile; other paths UNVERIFIED.

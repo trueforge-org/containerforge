@@ -33,7 +33,7 @@ No `defaults/`, `etc/` or `health/` needed: all configuration is env. No `root/`
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Upstream's final stage is alpine/musl, so `COPY --from=` of the upstream image is not usable on glibc Ubuntu (the draft already says `copy-from: no`). The build runs from source on the python-node base, which provides Node. Node major shipped by `python-node:3.15.2` is UNVERIFIED here (the budge Dockerfile comment suggests Node 24). Closest siblings: `apps/budge` and `apps/changedetection` (python-node with a Node build step).
+Upstream's final stage is alpine/musl, so `COPY --from=` of the upstream image is not usable on glibc Ubuntu (the draft already says `copy-from: no`). The build runs from source on the python base, which provides Node. Node major shipped by `python:3.15.2` is UNVERIFIED here (the budge Dockerfile comment suggests Node 24). Closest siblings: `apps/budge` and `apps/changedetection` (python with a Node build step).
 
 ## 4. Dockerfile
 
@@ -169,7 +169,7 @@ filePaths:
 | Next.js cache `.next/cache` at runtime (UNVERIFIED whether `next` standalone writes it) | If the app writes at runtime, the read-only rootfs fails. Decide after the run in section 11. Options: set the cache elsewhere if supported, or document the failing path. Do not write into `/config` for a cache. |
 | Yarn/npm caches during build | `--cache-folder /tmp/yarn`, `/tmp/*` removed in the same layer |
 | Upstream `USER node` | Replaced by `USER apps` (base image rule). |
-| Upstream alpine base | Replaced by python-node glibc base (section 3). |
+| Upstream alpine base | Replaced by python glibc base (section 3). |
 
 Draft security expectations reconciled: chart runs as 568, read-only rootfs true, not privileged. The image fits `--read-only --tmpfs /tmp` on paper; the runtime cache question is the one to confirm.
 

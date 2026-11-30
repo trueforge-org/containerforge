@@ -27,4 +27,4 @@ Failures (1):
 
 ## plan.md corrections
 - None. Verified against fetched sources: base `baseimage-alpine:3.20`, MIT license (upstream API), ports 64080/64443, `settings.cjs` defaults, s6 scripts (settings-env.cjs, settings-user.cjs, `node app.js --config`), and archived linuxserver repo (last push 2024-12-26).
-- Not checked here, so not changed: `LICENSE-MIT` and `package-lock.json` in upstream master (plan claims both), `engines` Node >= 16 vs Node in python-node, and the README `npm install --production` line.
+- Not checked here, so not changed: `LICENSE-MIT` and `package-lock.json` in upstream master (plan claims both), `engines` Node >= 16 vs Node in python, and the README `npm install --production` line.

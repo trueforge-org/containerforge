@@ -46,7 +46,7 @@ RUN set -eux; \
     make install; \
     rm -rf /var/lib/apt/lists/* /tmp/openresty
 
-# Backend and frontend build. The python-node base keeps the Node runtime the same as the final stage.
+# Backend and frontend build. The python base keeps the Node runtime the same as the final stage.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS app
 
 ARG VERSION

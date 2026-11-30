@@ -28,7 +28,7 @@
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
 - **Runtime image**: none (ubuntu alone is enough)
-- **Alternative runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Alternative runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Go backend with a Node frontend build; ubuntu hosts the Go binary and Node is used at build time.
 
 ## Package requirements

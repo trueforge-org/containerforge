@@ -30,7 +30,7 @@
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
 - **Runtime image**: none (ubuntu alone is enough)
-- **Alternative runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Alternative runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Guess: Perl and Node app built from source, and Perl has no base.
 
 ## Package requirements

@@ -35,18 +35,18 @@ Runtime source is copied to `/app/` through the `app/` folder of the allow-list 
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Fits because it is the ContainerForge Node runtime (the `node` binary comes from this base, see `apps/budge`, `apps/changedetection`). Upstream uses `node:24-alpine` (musl). ContainerForge is glibc Ubuntu, so the Ubuntu-based node runtime is used instead of the alpine image. Closest sibling: `apps/budge` (Node app on python-node, builds with npm, moves state to `/config`).
+Fits because it is the ContainerForge Node runtime (the `node` binary comes from this base, see `apps/budge`, `apps/changedetection`). Upstream uses `node:24-alpine` (musl). ContainerForge is glibc Ubuntu, so the Ubuntu-based node runtime is used instead of the alpine image. Closest sibling: `apps/budge` (Node app on python, builds with npm, moves state to `/config`).
 
-UNVERIFIED: the Node major version in `python-node:3.15.2`. Check with `node -v` in the built image (step 11). Upstream needs Node 24 for `--disable-warning` and native TypeScript execution of `server/src/index.ts`. If the base Node is older than 22.18, the `server/src/index.ts` run path fails: stop and record as a blocker.
+UNVERIFIED: the Node major version in `python:3.15.2`. Check with `node -v` in the built image (step 11). Upstream needs Node 24 for `--disable-warning` and native TypeScript execution of `server/src/index.ts`. If the base Node is older than 22.18, the `server/src/index.ts` run path fails: stop and record as a blocker.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `USER root`.
 2. Download the source tarball and unpack to `/tmp/src` (run `mkdir -p /tmp/src` first, `tar -C` needs it to exist):
    `curl -fsSL "https://github.com/cglatot/pasta/archive/refs/tags/${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1`
 3. `ENV NPM_CONFIG_CACHE=/tmp/npm-cache` (npm cache in `/tmp`, rule).
 4. `cd /tmp/src && npm ci && npm run build`. Then `npm prune --omit=dev` (runtime needs only production deps; check after the build that `server/src` imports are satisfied).
-5. Runtime stage `FROM <python-node>` (same digest), `ARG VERSION`, `USER root`.
+5. Runtime stage `FROM <python>` (same digest), `ARG VERSION`, `USER root`.
 6. Copy the built app into `/app`:
    - `COPY --from=build /tmp/src/dist /app/dist`
    - `COPY --from=build /tmp/src/src/shared /app/src/shared`
@@ -225,7 +225,7 @@ No `privileged`, no extra capabilities, no GPU, no SYS_ADMIN needed.
 ## 10. Risks, caveats and open questions
 
 - Port change: upstream uses 80, this plan uses 3000. The TrueCharts chart must set the container port to 3000 (`PORT` env) for pasta. Document this in the PR and in `DOWNSTREAM_CHANGES.md` only if the app is a `FROM` base (it is not), so in the PR body instead.
-- Node version: `python-node:3.15.2` Node major is UNVERIFIED (section 3). Native TypeScript execution needs Node 22.18+ or 24. Check at build time.
+- Node version: `python:3.15.2` Node major is UNVERIFIED (section 3). Native TypeScript execution needs Node 22.18+ or 24. Check at build time.
 - `node_modules` in the runtime stage (section 4 step 6): upstream's runtime omits it. Verify by running the image; drop or keep accordingly.
 - Source binds: upstream `server/src/index.ts` bind address is UNVERIFIED (section 7).
 - `TZ` in settings is UNVERIFIED (section 6).
@@ -233,7 +233,7 @@ No `privileged`, no extra capabilities, no GPU, no SYS_ADMIN needed.
 - Upstream is a single-maintainer project. Last push 2026-11-16 (GitHub API). Treat as active but small.
 - The draft's security expectations (root, no read-only) are chart defaults. This image runs as `apps` and is read-only compatible per section 9.
 - Blockers: none confirmed. No musl-only dependency (no native modules), no GPU, no privileged mode.
-- arm64: the Ubuntu `python-node` arm64 build is used; not built or run here.
+- arm64: the Ubuntu `python` arm64 build is used; not built or run here.
 
 ## 11. Build and test steps
 

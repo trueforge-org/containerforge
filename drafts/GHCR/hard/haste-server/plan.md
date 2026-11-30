@@ -35,7 +35,7 @@ No `DOWNSTREAM_CHANGES.md`.
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: the app is Node-only, and python-node provides Node (draft reason). Closest siblings: `apps/kasm` and `apps/budge` (python-node final stage). Do not reuse the fork's `node:14.8.0-stretch` base: it is EOL.
+Why: the app is Node-only, and python provides Node (draft reason). Closest siblings: `apps/kasm` and `apps/budge` (python final stage). Do not reuse the fork's `node:14.8.0-stretch` base: it is EOL.
 
 ## 4. Dockerfile
 
@@ -144,7 +144,7 @@ Add `filePaths` for `/app/haste-server/server.js` and the license file if one is
 
 - **Blocker: source provenance.** The upstream `seejohnrun/haste-server` is unreachable. The image is built from an unmaintained fork (`nzzane`, last push 2021) with no license.
 - **Blocker: the published image is gone or unpinnable.** The draft's `ghcr.io/k8s-at-home/haste-server:latest` tag cannot be pinned, and the k8s-at-home repo is gone. The plan uses the fork source instead.
-- The fork's Node 14 / Debian stretch base is EOL. This plan moves to python-node. Run the app and confirm it starts on Node from python-node.
+- The fork's Node 14 / Debian stretch base is EOL. This plan moves to python. Run the app and confirm it starts on Node from python.
 - Pastes can be large (`MAX_LENGTH=400000`); `/config` size is not bounded by the image.
 - The npm `haste-server@0.2.1` (MIT) is a different fork; do not substitute it without review.
 - arm64 runtime not verified.

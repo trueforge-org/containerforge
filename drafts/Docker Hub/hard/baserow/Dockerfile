@@ -11,7 +11,7 @@ ENV \
   HOME=/tmp
 
 # UNVERIFIED: the install commands below are a sketch. Check deploy/all-in-one and backend/docker at the tag for the exact
-# uv and yarn steps. Also UNVERIFIED that uv is preinstalled in python-node.
+# uv and yarn steps. Also UNVERIFIED that uv is preinstalled in python.
 RUN echo "*** Building Baserow ${VERSION} ***" && \
   mkdir -p /src /app/baserow && \
   curl -fsSL "https://github.com/baserow/baserow/archive/refs/tags/${VERSION}.tar.gz" | tar xz --strip-components=1 -C /src && \

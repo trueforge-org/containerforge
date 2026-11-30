@@ -6,7 +6,7 @@
 | Item | Value |
 | --- | --- |
 | Version to build | Upstream has no GitHub releases and the newest tag is stale (`v0.4`; the code says `APP_VERSION = "v0.6"` in `server/pkg/env/constants.go`). The Docker image is a rolling build of master. This plan pins master commit `331fb8be7255a0a24a16c3f7c1e6710ffec428c6` (checked 2026-11-24). Docker Hub `machines/filestash:latest` was updated 2026-11-24. |
-| Difference from draft | The draft says "Go backend with a Node frontend build". Upstream `docker/Dockerfile` now has only a Go build (`make init && make build`, `golang:1.27.0-trixie`) and `debian:stable-slim`; there is no Node stage, so the base is plain ubuntu and `python-node` is not needed. The draft's `/app/data/state` path is confirmed (`FILESTASH_PATH` default `data/`). |
+| Difference from draft | The draft says "Go backend with a Node frontend build". Upstream `docker/Dockerfile` now has only a Go build (`make init && make build`, `golang:1.27.0-trixie`) and `debian:stable-slim`; there is no Node stage, so the base is plain ubuntu and `python` is not needed. The draft's `/app/data/state` path is confirmed (`FILESTASH_PATH` default `data/`). |
 | Renovate | `datasource=git-refs depName=https://github.com/mickael-kerjean/filestash currentValue=master` (precedent `apps/tvheadend`) |
 | License | AGPL-3.0 (GitHub SPDX `AGPL-3.0`; `LICENSE` is the GNU AGPL v3 text) -> `AGPL-3.0-only` in bake, matching the GitHub SPDX id (open question: upstream may allow "or later", UNVERIFIED) |
 | Source URL | https://github.com/mickael-kerjean/filestash |

@@ -37,19 +37,19 @@ Status: BLOCKED pending a licence check and a decision on the docker tooling. Th
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` for the build and final stage, as the draft proposes. Reason: the draft's Node IDE with a native `node-pty` build needs node and build tools. Node version inside `python-node` is UNVERIFIED; check the `apps/python-node` Dockerfile or its settings before pinning a c9/core node requirement.
+`FROM ghcr.io/trueforge-org/python:3.15.2` for the build and final stage, as the draft proposes. Reason: the draft's Node IDE with a native `node-pty` build needs node and build tools. Node version inside `python` is UNVERIFIED; check the `apps/python` Dockerfile or its settings before pinning a c9/core node requirement.
 
-Closest sibling: `apps/changedetection` and `apps/budge` (python-node). Both exist in `apps/` (`apps/budge` uses the same `python-node:3.15.2@sha256:0e0409c2...` base; `apps/changedetection` uses 3.14.8). There is no `apps/python-node` folder, so the source of the `python-node` base image is UNVERIFIED (not in `apps/`).
+Closest sibling: `apps/changedetection` and `apps/budge` (python). Both exist in `apps/` (`apps/budge` uses the same `python:3.15.2@sha256:0e0409c2...` base; `apps/changedetection` uses 3.14.8). There is no `apps/python` folder, so the source of the `python` base image is UNVERIFIED (not in `apps/`).
 
 ## 4. Dockerfile
 
 Only after section 10's decisions. Steps:
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION` (a pinned c9/core commit SHA), `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION` (a pinned c9/core commit SHA), `USER root`.
 2. `curl -fL https://github.com/c9/core/archive/${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1`.
 3. Install node dependencies with `npm ci` (or `npm install` if no lockfile; UNVERIFIED that a lockfile exists). Set `npm_config_cache=/tmp/npm`. The native `node-pty` build uses the base's build tools (draft; confirm).
 4. Copy the built tree into `/app/cloud9` in the final stage. Keep `/app` read-only at runtime.
-5. Final stage `FROM <python-node>`, `USER root` only for any apt step (none expected), then `COPY --chmod=0755 . /`, `EXPOSE 8000`, `VOLUME /config` (or the path the chart uses for `/code`, decided in section 9), final `USER apps`.
+5. Final stage `FROM <python>`, `USER root` only for any apt step (none expected), then `COPY --chmod=0755 . /`, `EXPOSE 8000`, `VOLUME /config` (or the path the chart uses for `/code`, decided in section 9), final `USER apps`.
 6. Docker tooling (docker-ce, docker-compose): omit by default. Including it needs the amd64-only repo and privileges, both blockers (section 10).
 
 ## 5. docker-bake.hcl

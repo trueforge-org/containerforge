@@ -29,9 +29,9 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Alternative runtime image**: [python](https://github.com/trueforge-org/containerforge/tree/main/apps/python) (`ghcr.io/trueforge-org/python`)
-- **Reason**: Flask backend plus a Node-built React client, so python-node per the reason.
+- **Reason**: Flask backend plus a Node-built React client, so python per the reason.
 
 ## Package requirements
 
@@ -108,7 +108,7 @@ Where we can fetch the ready-made executable for each architecture ourselves: a 
 
 ### Reason
 
-- **Reason**: Python Flask app plus React client built by node, running ffmpeg with NVIDIA CUDA/NVENC on nvidia/cuda 11.8. A GPU variant needs device access and a CUDA-capable ffmpeg; reuse python-node and the ffmpeg sibling for a CPU build. Rootless GPU use is the main blocker.
+- **Reason**: Python Flask app plus React client built by node, running ffmpeg with NVIDIA CUDA/NVENC on nvidia/cuda 11.8. A GPU variant needs device access and a CUDA-capable ffmpeg; reuse python and the ffmpeg sibling for a CPU build. Rootless GPU use is the main blocker.
 
 ### amd64 / arm64
 

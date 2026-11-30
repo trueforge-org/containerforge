@@ -1,4 +1,4 @@
-# Python + Node base as used by apps/changedetection and other python-node apps.
+# Python + Node base as used by apps/changedetection and other python apps.
 # UNVERIFIED: the Node major in this base must satisfy the server package.json "engines" (upstream uses Node 26).
 # If it does not, use option B in plan.md section 3.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS base

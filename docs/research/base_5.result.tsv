@@ -22,7 +22,7 @@ GHCR/easy/muximux/draft.md	ubuntu		Go binary with the frontend embedded.
 GHCR/easy/navidrome/draft.md	ubuntu		Go static binary with the web UI bundled.
 GHCR/easy/nebula-sync/draft.md	ubuntu		Go binary shipped in release tarballs.
 GHCR/easy/necesse/draft.md	steamcmd		Dedicated server pulled from Steam by SteamCMD at start.
-GHCR/easy/node-red/draft.md	python-node		Node.js app installed with npm, with no Python needs.
+GHCR/easy/node-red/draft.md	python		Node.js app installed with npm, with no Python needs.
 GHCR/easy/notifiarr/draft.md	ubuntu		Single Go binary fetched per architecture.
 GHCR/easy/novnc/draft.md	nginx	python	Static noVNC files served by nginx; websockify is an optional Python proxy.
 GHCR/easy/onlinecheckyourserver/draft.md	ubuntu		Shell script wrapper that needs only curl and the script itself.
@@ -59,8 +59,8 @@ GHCR/easy/unturned/draft.md	steamcmd		Dedicated server pulled from Steam by Stea
 GHCR/easy/verysync/draft.md	ubuntu		Guess: prebuilt linux tarballs with no language stated, so ubuntu.
 GHCR/easy/whoogle/draft.md	python		Python Flask app installed with pip.
 GHCR/easy/zurg/draft.md	ubuntu		Static Go binary in a linux zip.
-GHCR/hard/affine/draft.md	python-node		Node.js monorepo with no Python needs; Rust napi is a build step.
-GHCR/hard/anything-llm/draft.md	python-node		Node.js monorepo that also needs a Python collector.
+GHCR/hard/affine/draft.md	python		Node.js monorepo with no Python needs; Rust napi is a build step.
+GHCR/hard/anything-llm/draft.md	python		Node.js monorepo that also needs a Python collector.
 GHCR/hard/apache-musicindex/draft.md	ubuntu		Apache with an apt-installed module, so no language runtime base is needed.
 GHCR/hard/archivebox/draft.md	python		Python package installed with pip.
 GHCR/hard/authentik/draft.md	python		Python Django server is the main runtime.
@@ -70,11 +70,11 @@ GHCR/hard/birdnet-go/draft.md	ubuntu		Go binary in release tarballs.
 GHCR/hard/borg-server/draft.md	python		Python pip install of borgbackup is the main runtime; sshd comes from apt.
 GHCR/hard/chevereto/draft.md	ubuntu		PHP via apt on ubuntu per the PHP rule.
 GHCR/hard/czkawka/draft.md	ubuntu		Rust binary built on ubuntu with no language runtime base.
-GHCR/hard/dashdot/draft.md	python-node		Node.js server dashboard.
+GHCR/hard/dashdot/draft.md	python		Node.js server dashboard.
 GHCR/hard/debian-apt-mirror/draft.md	ubuntu		apt-mirror with apache2 and cron, all apt packages.
 GHCR/hard/debian-bullseye/draft.md	ubuntu		Guess: Debian desktop image with no application runtime to pick.
 GHCR/hard/deconz/draft.md	ubuntu		Vendor deb package installed on ubuntu.
-GHCR/hard/dispatcharr/draft.md	python	python-node	Python Django runtime; node is needed only for the frontend build.
+GHCR/hard/dispatcharr/draft.md	python	python	Python Django runtime; node is needed only for the frontend build.
 GHCR/hard/electrum/draft.md	python		Pure Python wallet core; the GUI is a desktop app.
 GHCR/hard/ersatztv/draft.md	ubuntu		.NET server with self-contained release tarballs.
 GHCR/hard/filebot/draft.md	java17		JVM application with no version named, so java17 is used by default.
@@ -82,7 +82,7 @@ GHCR/hard/firefox-syncserver/draft.md	python		Python 2.7 app, so the python base
 GHCR/hard/flaresolverr/draft.md	python		Python service that drives a Chromium browser.
 GHCR/hard/flashpaper/draft.md	ubuntu	nginx	PHP via apt on ubuntu per the PHP rule; nginx is the alternative web frontend.
 GHCR/hard/fluttercoin-wallet/draft.md	ubuntu		Headless fluttercoind binary from a release zip.
-GHCR/hard/frigate/draft.md	python	python-node	Python backend; node is needed only for the web UI build.
+GHCR/hard/frigate/draft.md	python	python	Python backend; node is needed only for the web UI build.
 GHCR/hard/generic-device-plugin/draft.md	ubuntu		Go daemon compiled from source.
 GHCR/hard/gpodder/draft.md	python		Pure Python core; the GUI is a desktop app.
 GHCR/hard/gravity/draft.md	ubuntu		Go server compiled from source.

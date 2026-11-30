@@ -33,19 +33,19 @@ No `root/`. No `DOWNSTREAM_CHANGES.md` (not used as a `FROM` base).
 
 ## 3. Base image
 
-- Final stage and build stage: `ghcr.io/trueforge-org/python:3.15.2`. It provides Python (for the `kobo-cloudscraper` venv) and Node. This matches the draft's choice of `python-node`. Sibling pattern: `apps/changedetection`, `apps/budge` (python-node apps).
-- UNVERIFIED: the Node major in `python-node:3.15.2`. Upstream needs Node 26 (`node:26.13.1`). If the base's Node is older than the `engines` field of `package.json`, use option B:
-  - B: build stage on `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` plus NodeSource or the upstream Node 26 binary (pinned by digest and checked by checksum). The runtime stays on python-node. Needs a maintainer decision.
+- Final stage and build stage: `ghcr.io/trueforge-org/python:3.15.2`. It provides Python (for the `kobo-cloudscraper` venv) and Node. This matches the draft's choice of `python`. Sibling pattern: `apps/changedetection`, `apps/budge` (python apps).
+- UNVERIFIED: the Node major in `python:3.15.2`. Upstream needs Node 26 (`node:26.13.1`). If the base's Node is older than the `engines` field of `package.json`, use option B:
+  - B: build stage on `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` plus NodeSource or the upstream Node 26 binary (pinned by digest and checked by checksum). The runtime stays on python. Needs a maintainer decision.
 - `pnpm` version: pin `pnpm@11.28.9` as upstream does. Install with `npm install -g pnpm@11.28.9` in the build stage only.
 
 ## 4. Dockerfile
 
-1. Base stage: `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:... AS base`, `USER root`, `RUN npm install -g pnpm@11.28.9`. Set `ENV HOME=/tmp COREPACK_HOME=/tmp/corepack` so caches land in `/tmp`.
+1. Base stage: `FROM ghcr.io/trueforge-org/python:3.15.2
 2. Source stage: `ARG VERSION`, fetch `https://github.com/bookorbit/bookorbit/archive/refs/tags/${VERSION}.tar.gz` into `/src` (`tar xz --strip-components=1`). Do not use a git clone (no history needed).
 3. Client build (`client-builder`): copy `package.json pnpm-workspace.yaml pnpm-lock.yaml patches/ packages/types/package.json client/package.json`, then `pnpm install --filter client... --frozen-lockfile` with the pnpm store at `/tmp/pnpm`. Then `pnpm --config.verify-deps-before-run=false --filter client run build-only`. Copy `client/dist` out.
 4. Server build (`server-builder`): same pattern with `server`. Run `pnpm --config.verify-deps-before-run=false --filter server run build`, then `pnpm --config.allow-unused-patches=true --filter server deploy --prod --legacy /deploy`. Copy `server/dist`, `server/src/db/migrations`, `server/entrypoint.sh` and `server/file-env.sh` from upstream.
 5. Python venv: `python3 -m venv /opt/bookorbit-python`, then `pip install --no-cache-dir -r server/requirements/kobo-cloudscraper.txt` in the build stage. Do not uninstall pip in a way that leaves the venv broken. Use `--no-cache-dir` so the cache is not kept.
-6. Final stage: `FROM python-node:... AS runtime`, `ARG VERSION`, `USER root`.
+6. Final stage: `FROM python:... AS runtime`, `ARG VERSION`, `USER root`.
 7. Apt packages (only those not already in the base; check first with `dpkg -l`): `poppler-utils`, `djvulibre-bin`, `ffmpeg`, `util-linux`, `tini`, `tzdata`. UNVERIFIED: package names in the 26.04 archive. `su-exec` and `py3-pip` are Alpine names and are not used. `apt-get install --no-install-recommends ...` then `rm -rf /var/lib/apt/lists/*`.
 8. `COPY --from=venv` the `/opt/bookorbit-python` venv (same base digest, so the interpreter path matches).
 9. `COPY --from=server-builder --chown=apps:apps /deploy ./` into `/app`, then `COPY --from=server-builder /src/server/dist`, `/src/server/entrypoint.sh`, `/src/server/file-env.sh`, `/src/client/dist ./public`, `/src/client/src/locales ./locales`, `/src/server/bin/kepubify/`, `/src/server/vendor/foliate/`, `/src/koreader-plugin/bookorbit.koplugin/` as upstream does. Copy `LICENSE`, `NOTICE`, `ADDITIONAL_TERMS.md` to `/app/` and to `/usr/share/licenses/bookorbit/`.

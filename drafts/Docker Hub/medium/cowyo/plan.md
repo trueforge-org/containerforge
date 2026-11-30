@@ -40,7 +40,7 @@ No `defaults/`, `etc/`, `health/` or `root/`: nothing needs seeding or config fi
 
 ## 4. Dockerfile
 
-1. Frontend stage `FROM <python-node> AS frontend`, `ARG VERSION`, `USER root`. Fetch the source into `/tmp/src`, `cd` into the frontend directory named by the upstream Dockerfile (UNVERIFIED: read it from the `v3.0.1` tag), then `npm ci` and `npm run build`. Clean `/tmp` and npm caches.
+1. Frontend stage `FROM <python> AS frontend`, `ARG VERSION`, `USER root`. Fetch the source into `/tmp/src`, `cd` into the frontend directory named by the upstream Dockerfile (UNVERIFIED: read it from the `v3.0.1` tag), then `npm ci` and `npm run build`. Clean `/tmp` and npm caches.
 2. Go build stage `FROM <ubuntu> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
    - Do not install `golang-go`: the ubuntu base already ships Go (`GO_VERSION` 1.27.4 in `apps/ubuntu/docker-bake.hcl`, which satisfies `go 1.26.5`), as `apps/hishtory-server` relies on. `curl` and `tar` are in the base.
    - `curl -fL https://github.com/schollz/cowyo/archive/refs/tags/v${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1`.

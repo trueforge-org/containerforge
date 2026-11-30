@@ -35,7 +35,7 @@ No `defaults/` (the config is created by homebridge on first start, so seeding i
 
 Final and build stage: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`.
 
-Draft proposed `python-node`. Not chosen: the homebridge runtime comes from the vendor `.deb`, and no Python code or Node build runs in this image. If the `.deb` depends on a system `node` that ubuntu does not supply, switch to `ghcr.io/trueforge-org/python:3.15.2`. Node presence in the `.deb` dependency tree: UNVERIFIED. Closest sibling: `apps/adguardhome-sync` (single binary on ubuntu, same `COPY --chmod` shape).
+Draft proposed `python`. Not chosen: the homebridge runtime comes from the vendor `.deb`, and no Python code or Node build runs in this image. If the `.deb` depends on a system `node` that ubuntu does not supply, switch to `ghcr.io/trueforge-org/python:3.15.2`. Node presence in the `.deb` dependency tree: UNVERIFIED. Closest sibling: `apps/adguardhome-sync` (single binary on ubuntu, same `COPY --chmod` shape).
 
 ## 4. Dockerfile
 

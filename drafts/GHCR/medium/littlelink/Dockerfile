@@ -1,5 +1,5 @@
 # Upstream: techno-tim/littlelink-server @ e7fa7db (Node standalone build, alpine/musl).
-# Adapted: glibc python-node base, source built in /tmp, runtime tree in /app, USER apps.
+# Adapted: glibc python base, source built in /tmp, runtime tree in /app, USER apps.
 
 FROM ghcr.io/trueforge-org/python:3.15.2
 

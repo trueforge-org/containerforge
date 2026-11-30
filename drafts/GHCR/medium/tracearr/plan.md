@@ -31,23 +31,23 @@ No `defaults/` or `etc/` unless the entrypoint's config seeding needs them (reas
 
 ## 3. Base image
 
-Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, the Node sibling used by `apps/budge`. The draft calls it the runtime image. Build stage: the same base (it has Node and npm). `apps/budge` is the closest sibling (python-node, node build inside the image, `USER apps`, `VOLUME /config`).
+Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`, the Node sibling used by `apps/budge`. The draft calls it the runtime image. Build stage: the same base (it has Node and npm). `apps/budge` is the closest sibling (python, node build inside the image, `USER apps`, `VOLUME /config`).
 
-Node version: the python-node base's Node version is UNVERIFIED. The upstream builder uses Node 26. If the base Node is older than the upstream `engines` requirement (package.json not fetched, UNVERIFIED), stop and ask whether to rebase on a Node 26 base, rather than shipping an unsupported Node.
+Node version: the python base's Node version is UNVERIFIED. The upstream builder uses Node 26. If the base Node is older than the upstream `engines` requirement (package.json not fetched, UNVERIFIED), stop and ask whether to rebase on a Node 26 base, rather than shipping an unsupported Node.
 
 ## 4. Dockerfile
 
-Two stages, both from the python-node base, digest pinned.
+Two stages, both from the python base, digest pinned.
 
 Build stage:
-1. `FROM <python-node> AS build`, `ARG VERSION`, `ARG PNPM_VERSION=12.20.0`, `USER root`.
+1. `FROM <python> AS build`, `ARG VERSION`, `ARG PNPM_VERSION=12.20.0`, `USER root`.
 2. `npm install -g pnpm@${PNPM_VERSION}` (matches upstream `packageManager`).
 3. `curl -fL https://github.com/connorgallopo/Tracearr/archive/refs/tags/v${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1`. The tag has a `v` prefix; the bake `VERSION` is `3.2.1`.
 4. `cd /tmp/src && pnpm install --frozen-lockfile && pnpm turbo run build --filter @tracearr/shared --filter @tracearr/server --filter @tracearr/web` (turbo filter syntax as used upstream; UNVERIFIED exact flags).
 5. Build the runtime tree in `/tmp/out`: upstream `dist` outputs of server, shared, web, emails, `migrations`, `assets/logo.png`, and the server and shared `package.json` files. Then `pnpm install --prod --frozen-lockfile --ignore-scripts --filter @tracearr/server...` in that tree (mirrors upstream runner step 7).
 
 Final stage:
-6. `FROM <python-node>`, `USER root`.
+6. `FROM <python>`, `USER root`.
 7. `apt-get install -y --no-install-recommends postgresql-client` (not in base; version pin UNVERIFIED against `VERSION`, check the base first). Clean `/var/lib/apt/lists/*`.
 8. `COPY --from=build /tmp/out/ /app/tracearr/` and `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/tracearr/LICENSE` (license file UNVERIFIED; see section 10).
 9. `ENV NODE_ENV=production IMAGE_CACHE_DIR=/config/tracearr/image-cache HOME=/config` (cache and backup dirs under `/config` per ContainerForge rules; `/tmp` for scratch).
@@ -138,15 +138,15 @@ filePaths:
 | Upstream runs `USER tracearr` UID/GID 1001 | `USER apps` (ContainerForge UID) |
 | `/entrypoint.sh` (upstream, copied in) | `start.sh` (ContainerForge), after reading the upstream entrypoint |
 | Tailscale and `tailscaled` in `/usr/sbin` | Not installed (see section 4) |
-| `apk upgrade` on Alpine | Not applicable (ubuntu/python-node base, pinned by digest) |
+| `apk upgrade` on Alpine | Not applicable (ubuntu/python base, pinned by digest) |
 | GeoLite2 DBs baked into the image | Not baked in; runtime download to `/config` or omit (section 4) |
 
 Draft security expectations reconciled: the chart runs non-root with the default 568 (matches the draft). `readOnlyRootFilesystem: false` in the chart; this image is read-only-rootfs compatible if every write goes to `/config` or `/tmp`. Chart `privileged: false`. No `hostNetwork`.
 
 ## 10. Risks, caveats and open questions
 
-- **Musl vs glibc**: upstream builds and runs on Alpine. The ContainerForge build must reproduce the build on the glibc python-node base. Native modules (if any) are UNVERIFIED. `copy-from` is `no` (draft agrees).
-- **Node version**: the upstream needs Node 26 (builder `node:26-alpine3.23`). The python-node base's Node version is UNVERIFIED; this could block the build (section 3).
+- **Musl vs glibc**: upstream builds and runs on Alpine. The ContainerForge build must reproduce the build on the glibc python base. Native modules (if any) are UNVERIFIED. `copy-from` is `no` (draft agrees).
+- **Node version**: the upstream needs Node 26 (builder `node:26-alpine3.23`). The python base's Node version is UNVERIFIED; this could block the build (section 3).
 - **pnpm version**: `PNPM_VERSION=12.20.0` must match `packageManager` in the repo's package.json (UNVERIFIED that it matches).
 - **Migrations**: upstream does not run them in the Dockerfile; the entrypoint does (presumed). Confirm from the upstream entrypoint.
 - **External services**: PostgreSQL and Valkey must exist and be reachable. Media server access (draft caveat) is needed for function, not for start.

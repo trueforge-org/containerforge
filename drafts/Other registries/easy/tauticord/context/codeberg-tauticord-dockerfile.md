@@ -4,7 +4,7 @@
 - https://codeberg.org/nwithan8/tauticord/raw/tag/6.2.0/Dockerfile (fetched 2026-11-27)
 
 ## Build
-- `FROM nwithan8/python-node-alpine:04152026_1` (Docker Hub image; Node.js 18.19 and Python 3.11.x on Alpine 3.19 per comment).
+- `FROM nwithan8/python-alpine:04152026_1` (Docker Hub image; Node.js 18.19 and Python 3.11.x on Alpine 3.19 per comment).
 - `WORKDIR /app`.
 - Python venv already in base image at `/app/venv`.
 - `COPY requirements.txt requirements.txt` then:

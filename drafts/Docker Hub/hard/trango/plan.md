@@ -33,7 +33,7 @@ apps/trango/
 
 ## 3. Base image
 
-Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` (Flask API in `/app/venv`, nginx from apt). Build stages: web stage `FROM ghcr.io/trueforge-org/python:3.15.2 AS web` (the React 16 / react-scripts 3.4.1 build) and C++ stage `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS ws` (g++, boost, openssl). Closest siblings: `apps/kasmvnc` (multi-stage with python-node + ubuntu build stages and nginx in /tmp), `apps/bazarr` (python final stage). Node version shipped in python-node: UNVERIFIED.
+Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` (Flask API in `/app/venv`, nginx from apt). Build stages: web stage `FROM ghcr.io/trueforge-org/python:3.15.2 AS web` (the React 16 / react-scripts 3.4.1 build) and C++ stage `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS ws` (g++, boost, openssl). Closest siblings: `apps/kasmvnc` (multi-stage with python + ubuntu build stages and nginx in /tmp), `apps/bazarr` (python final stage). Node version shipped in python: UNVERIFIED.
 
 ## 4. Dockerfile
 

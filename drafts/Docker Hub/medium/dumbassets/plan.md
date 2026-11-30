@@ -21,7 +21,7 @@ Facts read from `server.js` at tag v1.0.11:
 - Data directory is hard-coded: `DATA_DIR = path.join(__dirname, 'data')`. It holds `Assets.json`, `SubAssets.json`, `config.json`, and `Images/`, `Receipts/`, `Manuals/` (created at start via `ensureDirectoryExists`). Uploads are written there by multer. The upstream README's `/data/...` paths are wrong; the Docker example mounts `/app/data`.
 - Env vars read by the code: `PORT`, `DEBUG` (must equal `TRUE`), `NODE_ENV`, `BASE_URL`, `DEMO_MODE` (must equal `true`), `SITE_TITLE`, `CURRENCY_CODE`, `CURRENCY_LOCALE`, `TZ` (defaults to `America/Chicago` inside the app), `DUMBASSETS_PIN`, `SESSION_SECRET` (defaults to the insecure literal `your-secret-key`), `APPRISE_URL`. `ALLOWED_ORIGINS` is listed in the upstream `.env.example` and README (UNVERIFIED that the code reads it; it was not found in the grepped lines of `server.js`).
 - Notifications spawn the `apprise` binary from `PATH` (`src/services/notifications/appriseNotifier.js`).
-- `package.json` has no `engines`. Upstream image uses Node 20; the ContainerForge python-node base ships a newer Node (UNVERIFIED which; confirm with `node --version` in the build).
+- `package.json` has no `engines`. Upstream image uses Node 20; the ContainerForge python base ships a newer Node (UNVERIFIED which; confirm with `node --version` in the build).
 
 ## 2. Target layout
 
@@ -40,7 +40,7 @@ No `defaults/` (the app seeds its own JSON files). No `root/`. No `DOWNSTREAM_CH
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Node app plus a Python tool (Apprise), and python-node supplies both runtimes, as the draft says. Closest siblings: `apps/budge` (python-node, npm build into `/app`) and `apps/apprise-api` (Apprise in `/app/venv`). Follow `python-runtime.instructions.md`: Apprise goes into the bundled `/app/venv`, which is read-only at runtime.
+Node app plus a Python tool (Apprise), and python supplies both runtimes, as the draft says. Closest siblings: `apps/budge` (python, npm build into `/app`) and `apps/apprise-api` (Apprise in `/app/venv`). Follow `python-runtime.instructions.md`: Apprise goes into the bundled `/app/venv`, which is read-only at runtime.
 
 ## 4. Dockerfile
 

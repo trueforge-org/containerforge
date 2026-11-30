@@ -37,7 +37,7 @@ No `defaults/`, `etc/`, `health/`, `root/` needed. No `DOWNSTREAM_CHANGES.md` (n
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Fits because it is the ContainerForge Node runtime (Node 22/24 class is UNVERIFIED for this digest: check `node --version` in the base before the build). Closest sibling: `apps/thelounge` (Node app built with yarn on python-node, `USER apps`, `/config` volume, `EXPOSE`, `VOLUME /config`). The upstream image is `node:lts-slim`, so no Python is needed; python-node is chosen because the draft and the sibling pattern use it. Alternative if `python-node` is judged too heavy: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` with Node installed by apt (UNVERIFIED: no ubuntu-based Node sibling was confirmed here).
+Fits because it is the ContainerForge Node runtime (Node 22/24 class is UNVERIFIED for this digest: check `node --version` in the base before the build). Closest sibling: `apps/thelounge` (Node app built with yarn on python, `USER apps`, `/config` volume, `EXPOSE`, `VOLUME /config`). The upstream image is `node:lts-slim`, so no Python is needed; python is chosen because the draft and the sibling pattern use it. Alternative if `python` is judged too heavy: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` with Node installed by apt (UNVERIFIED: no ubuntu-based Node sibling was confirmed here).
 
 ## 4. Dockerfile
 
@@ -197,7 +197,7 @@ Security expectations from the draft, reconciled:
 - DECISION: version. `2026.10.1` (recommended) is a different release line from the chart's `5.5.0`. Moving to 2026.10.1 changes the data format and the config file layout. Confirm with the user before implementing.
 - UNVERIFIED: the upstream Dockerfile and entrypoint were read at commit `cbeb1b76`, not at the chosen tag. The `npm install`, `install:components`, `build` and `sed` steps must be re-read at the chosen tag.
 - Second origin (sandbox): CryptPad needs a separate origin for the sandbox (the draft says port 3001, inferred). It is not in the upstream Dockerfile. Serving both origins from one host weakens isolation and can break features. UNVERIFIED: how the sandbox origin is set in `config.js`/`infra.js` for the chosen version and whether a second port is needed. Until verified, `settings.yaml` lists 3000 only.
-- Node version: the base `python-node` Node version is UNVERIFIED against the CryptPad `engines` field.
+- Node version: the base `python` Node version is UNVERIFIED against the CryptPad `engines` field.
 - Build time: the frontend build is large. First build will be slow (inferred from the draft).
 - arm64: native npm modules UNVERIFIED. If an arm64 build fails for a native module, the failure is arch-specific and only then try arm64 separately (protocol step 2).
 - OnlyOffice: not supported in this plan (the entrypoint installer writes into the app folder). Document as unsupported in the PR.

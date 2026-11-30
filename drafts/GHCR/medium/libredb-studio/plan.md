@@ -33,7 +33,7 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Fits because the app is a Node runtime only. The draft names python-node as runtime, and it provides `/usr/bin/node` on glibc Ubuntu. Closest siblings: `apps/budge` (python-node, Node build plus `USER apps`, `/config` volume) and `apps/changedetection` (python-node, pinned tarball from GitHub releases with fallback to `v${VERSION}`). Node major shipped by `python-node:3.15.2` is UNVERIFIED here (the budge Dockerfile comment hints at Node 24).
+Fits because the app is a Node runtime only. The draft names python as runtime, and it provides `/usr/bin/node` on glibc Ubuntu. Closest siblings: `apps/budge` (python, Node build plus `USER apps`, `/config` volume) and `apps/changedetection` (python, pinned tarball from GitHub releases with fallback to `v${VERSION}`). Node major shipped by `python:3.15.2` is UNVERIFIED here (the budge Dockerfile comment hints at Node 24).
 
 ## 4. Dockerfile
 

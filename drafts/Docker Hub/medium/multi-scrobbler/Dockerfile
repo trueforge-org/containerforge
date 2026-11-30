@@ -1,4 +1,4 @@
-# UNVERIFIED: the python-node base must provide Node >=24.14.0 (upstream engine). Check before build.
+# UNVERIFIED: the python base must provide Node >=24.14.0 (upstream engine). Check before build.
 # UNVERIFIED: upstream paths below follow the Dockerfile at d164f568; re-check at tag ${VERSION}.
 
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build

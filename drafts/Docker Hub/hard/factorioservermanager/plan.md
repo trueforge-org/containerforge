@@ -1,7 +1,7 @@
 # factorioservermanager — implementation plan
 > Source: ./draft.md · Target: apps/factorioservermanager/ · Difficulty: hard · Role: main · Verified on 2026-11-24
 
-Corrections to the draft: FSM is a prebuilt Go binary (not Node), so the base is plain `ubuntu`, not `python-node`. The headless Factorio download is public and needs no account. The FSM binary is amd64-only, so the image is amd64-only.
+Corrections to the draft: FSM is a prebuilt Go binary (not Node), so the base is plain `ubuntu`, not `python`. The headless Factorio download is public and needs no account. The FSM binary is amd64-only, so the image is amd64-only.
 
 ## 1. Verified upstream facts
 

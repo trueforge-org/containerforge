@@ -32,15 +32,15 @@
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Fits because the app is Node and calls PlatformIO, a Python tool, so the python-node base covers both. The draft's choice is kept. Closest siblings: `apps/budge` (same python-node:3.15.2 digest) and `apps/changedetection` (python-node:3.14.8). UNVERIFIED: the Node major shipped in python-node:3.15.2; the upstream Dockerfile uses Node 22, so check it in the build and record it. If the base's Node is not 22, the `npm ci` step must still work, and the mismatch goes in section 10.
+Fits because the app is Node and calls PlatformIO, a Python tool, so the python base covers both. The draft's choice is kept. Closest siblings: `apps/budge` (same python:3.15.2 digest) and `apps/changedetection` (python:3.14.8). UNVERIFIED: the Node major shipped in python:3.15.2; the upstream Dockerfile uses Node 22, so check it in the build and record it. If the base's Node is not 22, the `npm ci` step must still work, and the mismatch goes in section 10.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `USER root`.
 2. Fetch the v14.0.3 source (tarball or git checkout at the tag). Verify against the tag's commit SHA `082abee9ea59cdc653fe107b086358e957670575` (section 1 checksum note).
 3. `npm ci` and `npm run build` in the build stage, with `npm` cache under `/tmp` (`ENV npm_config_cache=/tmp/npm`).
 4. Do not copy the upstream "remove frontend packages" hack unless the backend needs it. Instead run `npm prune --omit=dev` after the build, to keep the image small without deleting packages by name. UNVERIFIED that this keeps the server working; test it.
-5. Final stage `FROM <python-node>`, `USER root` for installs only:
+5. Final stage `FROM <python>`, `USER root` for installs only:
    - PlatformIO into a venv that is not under `/config`: a venv at `/app/venv-pio` is also valid at build time (read-only at runtime). This plan puts the venv in `/usr/local/lib/platformio-venv` and installs `pioarduino==6.2.0` and `uv` there. The pinned version comes from the upstream Dockerfile at the draft's commit, not re-checked at the v14.0.3 tag (UNVERIFIED).
    - `COPY --from=build` the built app into `/app/tasmocompiler/`.
    - License: `/usr/share/licenses/tasmocompiler/LICENSE`.
@@ -74,7 +74,7 @@ Fits because the app is Node and calls PlatformIO, a Python tool, so the python-
 - Schema header copied from the sibling (`apps/changedetection`).
 - `tcp` probe on `3000` (every port in settings.yaml needs a probe).
 - `http` probe on `/` on `3000` if the app returns 200 without setup (UNVERIFIED).
-- `timeoutSeconds` from the python-node sibling.
+- `timeoutSeconds` from the python sibling.
 - `filePaths`: the app entry file and the PlatformIO venv binary (`/usr/local/lib/platformio-venv/bin/pio`), so the toolchain install is covered.
 - No DB, so the narrowing exception does not apply. The first real firmware build needs internet and is not covered by the container test; note this in the PR.
 
@@ -89,7 +89,7 @@ Fits because the app is Node and calls PlatformIO, a Python tool, so the python-
 ## 10. Risks, caveats and open questions
 
 - UNVERIFIED: app-level env vars and config paths (server/app.js not read).
-- UNVERIFIED: Node version in python-node:3.15.2 versus Node 22 upstream.
+- UNVERIFIED: Node version in python:3.15.2 versus Node 22 upstream.
 - UNVERIFIED: arm64 PlatformIO toolchains.
 - UNVERIFIED: whether `npm prune --omit=dev` leaves the server working (the upstream frontend removal is a hack and may hide a dependency).
 - Caveat: `:latest` on the chart is rolling; v14.0.3 is pinned here. Divergence is possible and not checked.

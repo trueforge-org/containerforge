@@ -33,12 +33,12 @@ No `defaults/`, `etc/`, `health/`, `root/` needed. No `DOWNSTREAM_CHANGES.md` (n
 ## 3. Base image
 
 Final stage and build stage: `FROM ghcr.io/trueforge-org/python:3.15.2`.
-Reason: Next.js needs Node at runtime (`node server.js`), and `python-node` is the ContainerForge base that already ships Node. Closest sibling: `apps/changedetection` (python-node, node present, build step in the image). The `node:18-alpine` upstream is musl and cannot be reused on glibc Ubuntu.
-UNVERIFIED: the Node version inside `python-node:3.15.2`. The writer must run `node --version` in the base first. Next 13 requires Node 16.14 or newer. If the base Node is older than 18, stop and record the blocker in section 10.
+Reason: Next.js needs Node at runtime (`node server.js`), and `python` is the ContainerForge base that already ships Node. Closest sibling: `apps/changedetection` (python, node present, build step in the image). The `node:18-alpine` upstream is musl and cannot be reused on glibc Ubuntu.
+UNVERIFIED: the Node version inside `python:3.15.2`. The writer must run `node --version` in the base first. Next 13 requires Node 16.14 or newer. If the base Node is older than 18, stop and record the blocker in section 10.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
 2. Enable yarn 1.x pinned to the `packageManager` field: `npm install -g yarn@1.22.19` (UNVERIFIED that npm is present in the base; if missing, add it via `apt-get install nodejs npm` only if the base lacks them).
 3. `ENV NEXT_TELEMETRY_DISABLED=1 NODE_ENV=production YARN_CACHE_FOLDER=/tmp/yarn`. All caches in `/tmp`, never `/config`.
 4. `curl -fsL https://github.com/burhan-syed/troddit/archive/${VERSION}.tar.gz -o /tmp/troddit.tar.gz`, then `tar xf ... -C /app/troddit --strip-components=1`, then `rm /tmp/troddit.tar.gz`.
@@ -189,7 +189,7 @@ filePaths:
 
 - **No upstream tag or release.** Pinning a commit means Renovate opens a PR for every push to `main`. Precedent for a `git-refs` pin: `apps/tvheadend`. Alternative: pin the commit and disable updates until upstream tags a release.
 - **Stale upstream.** Last push 2025-07-28. Dependencies (Next 13, next-pwa, Clerk 4) may not build on Node 22+ or on current Ubuntu. Build failures are real and must be fixed in the Dockerfile, not by pinning old tools without a reason.
-- **Node version** in `python-node:3.15.2` is UNVERIFIED (section 3). Blocker if below 16.14.
+- **Node version** in `python:3.15.2` is UNVERIFIED (section 3). Blocker if below 16.14.
 - **Native modules**: UNVERIFIED which dependencies compile native code (`draft-js` and `hls.js` are pure JS, `@clerk` is JS). If a native build fails, install `build-essential` in the build stage only, and purge it afterwards.
 - **Reddit API**: the app needs Reddit API access; a changed Reddit policy breaks the client. This is a runtime risk, not a build risk.
 - **Security expectations (draft)**: the chart runs as root and sets `readOnlyRootFilesystem: false`. ContainerForge runs as `apps`, and the image is designed for `--read-only`. Confirm both at runtime; this is the expected deviation from the chart.

@@ -23,7 +23,7 @@
 
 ## 2. Target layout
 
-- `apps/double-take/Dockerfile` (multi-stage: build stage on the same base, runtime stage on python-node)
+- `apps/double-take/Dockerfile` (multi-stage: build stage on the same base, runtime stage on python)
 - `apps/double-take/docker-bake.hcl`
 - `apps/double-take/settings.yaml`
 - `apps/double-take/container-test.yaml`
@@ -34,14 +34,14 @@ No `root/`. No `DOWNSTREAM_CHANGES.md` (not a `FROM` base). The upstream `.build
 
 ## 3. Base image
 
-Runtime: `FROM ghcr.io/trueforge-org/python:3.15.2`. Node in the base is 24 (per `apps/budge` comment, UNVERIFIED for the exact version). The fork needs Node 16 for `better-sqlite3` and `canvas`. This is the main risk (section 10). Closest siblings: `apps/budge` (node on python-node), `apps/changedetection`. Build stage: a `FROM` of the same base, or of `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` if a node 16 toolchain is installed from a pinned source. Decide after the spike in section 10.
+Runtime: `FROM ghcr.io/trueforge-org/python:3.15.2`. Node in the base is 24 (per `apps/budge` comment, UNVERIFIED for the exact version). The fork needs Node 16 for `better-sqlite3` and `canvas`. This is the main risk (section 10). Closest siblings: `apps/budge` (node on python), `apps/changedetection`. Build stage: a `FROM` of the same base, or of `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` if a node 16 toolchain is installed from a pinned source. Decide after the spike in section 10.
 
 ## 4. Dockerfile
 
 1. Build stage A (recognizer): `FROM golang:1.20-buster AS recognizer` is out of ContainerForge's base set; the Go build goes in its own stage and is copied with `COPY --from=` (dockerfile rule). Build the fork's `recognizer` with dlib (`go-face`) as upstream does, `ARG TARGETARCH`. Pin Go to 1.20 (UNVERIFIED that it still builds on Debian bookworm/trixie).
 2. Build stage B (API and frontend): `ARG VERSION`, `USER root`. Fetch `https://github.com/skrashevich/double-take/archive/refs/tags/v${VERSION}.tar.gz` into `/tmp/src`. Install `build-essential`, `python3`, `libcairo2-dev`, `libpango1.0-dev`, `libjpeg-dev`, `libgif-dev`, `librsvg2-dev`, `ccache` only in this stage (exact list UNVERIFIED against `canvas`'s requirements).
 3. `npm install` in `/tmp/src/api` with Node 16 for `better-sqlite3` and `canvas` (native modules); the frontend is built with `bun` (or a pinned `npm`/`vite` build if `bun` is not in the base; UNVERIFIED which tool the fork needs).
-4. Final stage `FROM python-node`, `USER root`: `apt-get install -y --no-install-recommends libcairo2 libpango-1.0-0 libjpeg62-turbo libgif7 librsvg2-2` (runtime libs only; exact names UNVERIFIED on 26.04), copy the built `/double-take` tree with `COPY --from=`, the recognizer to `/usr/local/bin/recognizer`, and the models to `/opt/recognizer/models`.
+4. Final stage `FROM python`, `USER root`: `apt-get install -y --no-install-recommends libcairo2 libpango-1.0-0 libjpeg62-turbo libgif7 librsvg2-2` (runtime libs only; exact names UNVERIFIED on 26.04), copy the built `/double-take` tree with `COPY --from=`, the recognizer to `/usr/local/bin/recognizer`, and the models to `/opt/recognizer/models`.
 5. Models (`recognizer-models` stage) come from upstream's wget step; the source URL is in the fork's Dockerfile (lines 2–11, not fully reviewed; UNVERIFIED checksum).
 6. License: `install -D` of the fork's LICENSE to `/usr/share/licenses/double-take/LICENSE` (UNVERIFIED license file).
 7. `ENV NODE_ENV=production CONFIG_PATH=/config/storage/config` only after section 7 is confirmed; keep `/app` read-only.
@@ -162,14 +162,14 @@ Draft expectations reconciled: the chart runs as UID 0 with `readOnlyRootFilesys
 
 ## 10. Risks, caveats and open questions
 
-- Node 16 vs the python-node base (Node 24): `better-sqlite3` and `canvas` compile against Node 16 ABI. Running them on Node 24 is UNVERIFIED and may fail. A spike is needed: build with Node 16 in a build stage, then copy the built `node_modules` to the runtime stage. Rebuild on arm64 too (native modules).
+- Node 16 vs the python base (Node 24): `better-sqlite3` and `canvas` compile against Node 16 ABI. Running them on Node 24 is UNVERIFIED and may fail. A spike is needed: build with Node 16 in a build stage, then copy the built `node_modules` to the runtime stage. Rebuild on arm64 too (native modules).
 - `canvas` needs cairo and pango at build and runtime. arm64 may compile from source (draft caveat); build time can be long.
 - `go-face` needs dlib built from source; this is the largest build cost and the biggest failure risk. Pin the Go and dlib versions. UNVERIFIED that the fork's `recognizer` builds today on Debian bookworm.
 - The fork's latest release (`v1.13.11.8`, 2023) and the GHCR `latest` tag may not match the `v1.13.11` tag used by the chart. Confirm which build the chart runs before pinning.
 - Upstream binary `v1.13.2` is a source release from `jakowenko/double-take` (not a prebuilt binary, UNVERIFIED assets). Using it would change the app identity; the chart uses the fork.
 - Needs a camera or detector feed to produce any results (inferred). Container tests cover startup only.
 - Draft difficulty `medium` looks low: 4+ native builds plus Node 16 pinning. Consider `hard` if the spike fails.
-- Blockers: none confirmed, but Node 16 on the python-node base and dlib are unresolved. Not musl-only (upstream uses Debian images).
+- Blockers: none confirmed, but Node 16 on the python base and dlib are unresolved. Not musl-only (upstream uses Debian images).
 
 ## 11. Build and test steps
 

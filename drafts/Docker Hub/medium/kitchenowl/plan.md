@@ -44,7 +44,7 @@ Backend: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f
 
 Python version gap: upstream backend builds on Python 3.14, and the base here is 3.15.2. Compatibility of kitchenowl v0.8.1 with 3.15 is UNVERIFIED. Two options:
 - A: use the 3.15.2 base. Test the backend on it. Record the result.
-- B: use `ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, the pin `apps/changedetection` uses to stay on 3.14. The node part is unused, but the base is the only 3.14 ContainerForge base with a verified digest.
+- B: use `ghcr.io/trueforge-org/python:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, the pin `apps/changedetection` uses to stay on 3.14. The node part is unused, but the base is the only 3.14 ContainerForge base with a verified digest.
 Pick A first. Fall back to B only if the backend fails on 3.15.
 
 Web: `FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1` (same as `apps/it-tools` and `apps/nginx`). It replaces upstream `nginx-unprivileged:stable-alpine`, because the musl build cannot be copied to Ubuntu.

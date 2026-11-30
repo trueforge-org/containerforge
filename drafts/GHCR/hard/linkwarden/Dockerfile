@@ -1,4 +1,4 @@
-# UNVERIFIED (draft): the plan uses ubuntu, not python-node, because this app needs Node 22 and no Python.
+# UNVERIFIED (draft): the plan uses ubuntu, not python, because this app needs Node 22 and no Python.
 # Node 22 and Rust are installed in build stages. Upstream v2.17.0 uses rust:1.96 and node:22.23.4.
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS monolith

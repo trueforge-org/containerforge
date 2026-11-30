@@ -34,9 +34,9 @@ No `defaults/` (RSSHub has no required config files; it reads env). No `etc/`, `
 
 ## 3. Base image
 
-- Build and final stage: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. Node is already in this base (`NODE_VERSION` 26.13.1), so the upstream `node:26` requirement matches without `python-node`.
-- Do not use `ghcr.io/trueforge-org/python-node` unless node in that base is confirmed to be 26.x (UNVERIFIED: `budge` mentions Node 24 in its Dockerfile comment, so python-node may be older).
-- Closest siblings: `apps/changedetection`, `apps/budge` (node apps on ubuntu/python-node; `apps/budge` uses `npm` builds with `USER apps` and `/config`).
+- Build and final stage: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. Node is already in this base (`NODE_VERSION` 26.13.1), so the upstream `node:26` requirement matches without `python`.
+- Do not use `ghcr.io/trueforge-org/python` unless node in that base is confirmed to be 26.x (UNVERIFIED: `budge` mentions Node 24 in its Dockerfile comment, so python may be older).
+- Closest siblings: `apps/changedetection`, `apps/budge` (node apps on ubuntu/python; `apps/budge` uses `npm` builds with `USER apps` and `/config`).
 
 ## 4. Dockerfile
 
@@ -206,7 +206,7 @@ Security expectations (from draft, reconciled):
   - Draft's `amd64: yes` and `arm64: yes` are `compile` in fact (no assets). Corrected above.
   - Draft's version is older than the latest release. Corrected above.
   - Draft's license was not stated; now AGPL-3.0.
-  - Draft's `Node 26` base and `python-node` choice: ubuntu base has Node 26.13.1, so `python-node` is not needed.
+  - Draft's `Node 26` base and `python` choice: ubuntu base has Node 26.13.1, so `python` is not needed.
 - Unverified: pnpm pin value (`packageManager` field), `npm run start` script name, Redis URL env name, `/` returning 200, Chromium arm64 package availability, whether `git` is needed at runtime, `opt_dependencies` key name in settings schema.
 
 ## 11. Build and test steps

@@ -28,8 +28,8 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node app with a service manager and a streaming binary, so python-node covers the Node runtime.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node app with a service manager and a streaming binary, so python covers the Node runtime.
 
 ## Package requirements
 
@@ -37,7 +37,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: ffmpeg (inferred)
 - python/pip: none
-- node/npm: ring-mqtt npm app (interpreted), node runtime from python-node
+- node/npm: ring-mqtt npm app (interpreted), node runtime from python
 - other: go2rtc binary (streaming), s6-overlay, bashio
 
 ## Ports

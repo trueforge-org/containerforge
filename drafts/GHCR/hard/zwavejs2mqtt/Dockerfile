@@ -1,4 +1,4 @@
-# Base per plan.md (python-node kept for the Node runtime). UNVERIFIED: the repo base table lists ubuntu for Node-only apps.
+# Base per plan.md (python kept for the Node runtime). UNVERIFIED: the repo base table lists ubuntu for Node-only apps.
 FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION

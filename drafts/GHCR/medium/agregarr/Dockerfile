@@ -1,6 +1,6 @@
 
 # Build stage: upstream release has no binary assets, so the tag archive is built from source.
-# UNVERIFIED: the Node runtime here is 24 (python-node); upstream builds on Node 20.19.5. Prove it in the build run.
+# UNVERIFIED: the Node runtime here is 24 (python); upstream builds on Node 20.19.5. Prove it in the build run.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 ARG VERSION
 ARG COMMIT_TAG
@@ -44,7 +44,7 @@ USER root
 
 # UNVERIFIED: Chromium on Ubuntu is distributed differently (snap-based); a working browser package must be confirmed.
 # UNVERIFIED: ffmpeg, tini, fontconfig, tzdata and font package names on Ubuntu 26.04.
-# Base packages already present in python-node must not be re-installed (check first).
+# Base packages already present in python must not be re-installed (check first).
 RUN echo "*** Installing runtime dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \

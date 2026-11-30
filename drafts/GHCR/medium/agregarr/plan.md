@@ -31,17 +31,17 @@
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft says. The upstream runtime is Node 20.19.5; `python-node` ships Node 24 per the repo comment in `apps/budge`. Node 24 compatibility of this app is UNVERIFIED and must be proven by the build and run. Closest sibling: `apps/budge` (node app on python-node). Fallback: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` with the Node runtime added from a pinned source.
+`FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft says. The upstream runtime is Node 20.19.5; `python` ships Node 24 per the repo comment in `apps/budge`. Node 24 compatibility of this app is UNVERIFIED and must be proven by the build and run. Closest sibling: `apps/budge` (node app on python). Fallback: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` with the Node runtime added from a pinned source.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM <python-node> AS build`, `ARG VERSION`, `ARG COMMIT_TAG`, `USER root`.
+1. Build stage `FROM <python> AS build`, `ARG VERSION`, `ARG COMMIT_TAG`, `USER root`.
 2. Install build deps for the native modules that the upstream builder uses (from the glibc base, use `apt-get` for `build-essential`, `python3`, `libcairo2-dev`, `libpango1.0-dev`, `libjpeg-dev`, `libgif-dev`, `libpixman-1-dev`; exact package names and availability for Ubuntu 26.04 UNVERIFIED, pin per `apps/valkey` style if they are versioned).
 3. Source: `curl -fL https://github.com/agregarr/agregarr/archive/refs/tags/v${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1` (the tag is `v2.4.2`, so `VERSION` must be the bare `2.4.2` form, matching the bake value, or the URL must add `v`). Record the commit SHA for the tag in the PR (UNVERIFIED).
 4. `corepack enable` or `npm install -g yarn@<pinned>` (the upstream uses the Yarn version that the repo declares; check the lockfile format before pinning; UNVERIFIED which Yarn release the repo uses).
 5. `cd /tmp/src && yarn install --frozen-lockfile`, then `yarn build`, then `yarn install --production --ignore-scripts --prefer-offline`.
 6. Replicate the upstream prep: `rm -rf src server .next/cache`, `mkdir -p config && touch config/DOCKER`, `echo '{"commitTag":"..."}' > committag.json` (keep `COMMIT_TAG` as a build arg).
-7. Final stage `FROM <python-node>`. Install the runtime packages from the upstream list that the base lacks: `tzdata`, `tini`, `fontconfig`, `ffmpeg`, `python3` (check against the base first; `python3` and `ffmpeg` may already be present). Chromium: install from the Ubuntu archive (`chromium` or `chromium-browser`, UNVERIFIED package name on 26.04) and set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its path. Deno: the Alpine edge package has no direct Ubuntu equivalent; decide between the `deno` Ubuntu package or the official release binary with a pinned checksum (UNVERIFIED availability; this is an open risk, section 10).
+7. Final stage `FROM <python>`. Install the runtime packages from the upstream list that the base lacks: `tzdata`, `tini`, `fontconfig`, `ffmpeg`, `python3` (check against the base first; `python3` and `ffmpeg` may already be present). Chromium: install from the Ubuntu archive (`chromium` or `chromium-browser`, UNVERIFIED package name on 26.04) and set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its path. Deno: the Alpine edge package has no direct Ubuntu equivalent; decide between the `deno` Ubuntu package or the official release binary with a pinned checksum (UNVERIFIED availability; this is an open risk, section 10).
 8. Fonts: the upstream downloads about 25 Google Fonts and Fira Code. Keep the same set, fetched from pinned commits or the Google Fonts repository tag (UNVERIFIED pinning; prefer pinned URLs and record checksums).
 9. Fontconfig: write `/etc/fonts/conf.d/99-agregarr-custom-fonts.conf` pointing at `/app/config/fonts`. This is a read-only path (`/app`), so the custom-fonts dir must be `/config/fonts`, not `/app/config/fonts`. Adjust the conf path and `start.sh` to match (section 7).
 10. `yt-dlp`: download `yt-dlp` from its release, pinned by version (not `latest`), with its checksum from the release's `SHA2-256SUMS` (UNVERIFIED file name; check the release page). Set `chmod a+rx`.
@@ -193,7 +193,7 @@ Privileged: `no`. Extra persistence: none beyond `/config`.
 ## 10. Risks, caveats and open questions
 
 - **No release binary**: the `amd64`/`arm64` "yes" in the draft is a source build, not a download. Recorded so it is not mistaken for a prebuilt binary.
-- **Node 20 vs Node 24**: upstream builds on `node:20.19.5-alpine`; `python-node` ships Node 24. Native modules (`better-sqlite3` or `sharp` if used, and `node-gyp` deps) must build on Node 24 glibc. UNVERIFIED.
+- **Node 20 vs Node 24**: upstream builds on `node:20.19.5-alpine`; `python` ships Node 24. Native modules (`better-sqlite3` or `sharp` if used, and `node-gyp` deps) must build on Node 24 glibc. UNVERIFIED.
 - **Chromium and Deno on Ubuntu**: Alpine packages (`chromium`, `deno@edge`) have no direct Ubuntu equivalent in the Dockerfile. Check the Ubuntu 26.04 archive for `chromium` and `deno`; if Deno is only an Alpine edge package, the official Deno release binary with a pinned checksum is the fallback. This is the largest open risk and may block the build.
 - **yt-dlp unpinned**: the upstream downloads `latest`. The plan pins a version; the chosen version and checksum are UNVERIFIED in this run.
 - **Fonts from Google Fonts `main`**: upstream uses branch `main` URLs (not pinned). Pin commits or tags when writing the Dockerfile; checksums UNVERIFIED.

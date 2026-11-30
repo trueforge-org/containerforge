@@ -4,7 +4,7 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# UNVERIFIED: cloudcmd needs node >=22. Check the Node major in python-node with `node --version` on the built image.
+# UNVERIFIED: cloudcmd needs node >=22. Check the Node major in python with `node --version` on the built image.
 # npm verifies the registry integrity (sha512) of cloudcmd@${VERSION} on install.
 # UNVERIFIED: node-pty (terminal feature, off by default) may compile here if no prebuild exists for this arch.
 RUN mkdir -p /app/cloudcommander && \

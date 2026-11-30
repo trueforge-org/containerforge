@@ -28,7 +28,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Node backend with ffmpeg and python yt-dlp, so both python and node are needed.
 
 ## Package requirements
@@ -37,7 +37,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: ffmpeg
 - python/pip: yt-dlp
-- node/npm: npm deps from release zip (inferred); node runtime from python-node base
+- node/npm: npm deps from release zip (inferred); node runtime from python base
 - other: none
 
 ## Ports

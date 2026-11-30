@@ -21,7 +21,7 @@ Fetched 2026-11-26.
 - https://github.com/ninthwalker/slack-invite/ (trailing slash) and .../blob/master/Dockerfile: covered by the pinned raw Dockerfile.
 - https://github.com/ninthwalker/slack-invite/archive/${VERSION}.tar.gz: source archive download (skip rule). The pinned SHA is recorded in the repo summary.
 - https://<SLACK_URL>/api/users.admin.invite (plan.md): placeholder host (skip rule); the endpoint is described from routes/index.js.
-- ghcr.io/trueforge-org/python-node (named in plan.md and draft.md): image ref, not a web page (skip rule).
+- ghcr.io/trueforge-org/python (named in plan.md and draft.md): image ref, not a web page (skip rule).
 
 ## Fetch failures
 

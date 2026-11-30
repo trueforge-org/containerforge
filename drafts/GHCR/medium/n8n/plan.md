@@ -30,13 +30,13 @@ No `defaults/`, `etc/` or `health/` (n8n creates its own state). No `root/`. No 
 
 ## 3. Base image
 
-Runtime image is `ghcr.io/trueforge-org/python:3.15.2`, the same digest `apps/budge` uses. It provides Node, which the draft's reason depends on. Closest sibling: `apps/budge` (python-node). Node version inside the base is UNVERIFIED against n8n's `>=24.0.0`; check with `docker run --rm <base> node --version` before the build. If it is below 24, this is a blocker (section 10).
+Runtime image is `ghcr.io/trueforge-org/python:3.15.2`, the same digest `apps/budge` uses. It provides Node, which the draft's reason depends on. Closest sibling: `apps/budge` (python). Node version inside the base is UNVERIFIED against n8n's `>=24.0.0`; check with `docker run --rm <base> node --version` before the build. If it is below 24, this is a blocker (section 10).
 
-Build stage: use the same python-node base. Do not use the upstream Alpine image (musl does not run on glibc Ubuntu, and `copy-from` is therefore not used).
+Build stage: use the same python base. Do not use the upstream Alpine image (musl does not run on glibc Ubuntu, and `copy-from` is therefore not used).
 
 ## 4. Dockerfile
 
-1. Build stage `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e04... AS build`, `ARG VERSION`, `USER root`.
+1. Build stage `FROM ghcr.io/trueforge-org/python:3.15.2
 2. Install build tools for native modules only if the base lacks them: `apt-get install -y --no-install-recommends build-essential python3 make g++` (check first, the base may already have them; UNVERIFIED). Pin nothing from apt unless the package is kept in the final stage.
 3. `ENV npm_config_cache=/tmp/npm-cache HOME=/tmp/home` for the build (caches go to `/tmp`, never `/config` or `/app`).
 4. Install into a prefix under `/app`: `npm install -g --prefix /app/n8n n8n@${VERSION}` (or `npm install --prefix /app/n8n n8n@${VERSION}`). Use `--omit=dev` if the package lock allows it. Build-time writes to `/app` are fine; runtime writes are not.
@@ -160,7 +160,7 @@ Reconciling draft expectations: non-root `no` in the chart, but ContainerForge r
 
 - **Version mismatch (decision needed):** the draft's chart tag `3.3.0` is above the latest release `2.49.6`. Confirm the target version before the bake file is written. This plan uses `2.49.6`.
 - **License (decision needed):** the Sustainable Use License restricts offering the software to others beyond free non-commercial distribution. ContainerForge distributes images, so the maintainers must confirm this is acceptable before a PR. Not an SPDX license: the bake `LICENSE` label uses the name, not an SPDX id.
-- **Node version (blocker if unmet):** n8n needs Node `>=24.0.0`. The python-node base's Node version is UNVERIFIED. If it is lower, a Node-24 base or a separate Node install is needed, and that decision is open.
+- **Node version (blocker if unmet):** n8n needs Node `>=24.0.0`. The python base's Node version is UNVERIFIED. If it is lower, a Node-24 base or a separate Node install is needed, and that decision is open.
 - Large npm install with native modules: build needs RAM and time (draft, inferred). Build may be slow on arm64.
 - `N8N_ENCRYPTION_KEY` losing it makes stored credentials unreadable (draft, inferred): document it in the PR; never log it.
 - Env var names, data-folder variable, bin path and the release-tag prefix for renovate are all UNVERIFIED (section 1).

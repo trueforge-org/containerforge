@@ -33,17 +33,17 @@ No `defaults/`, `etc/`, `health/`, `root/`. `DOWNSTREAM_CHANGES.md` not needed (
 
 ## 3. Base image
 
-`ghcr.io/trueforge-org/python:3.15.2` for the build stage and the final stage. It provides Node.js on glibc, which the Node server needs. Closest sibling: `apps/budge` (python-node, node app). Python is not used by this app; the python rules do not apply.
+`ghcr.io/trueforge-org/python:3.15.2` for the build stage and the final stage. It provides Node.js on glibc, which the Node server needs. Closest sibling: `apps/budge` (python, node app). Python is not used by this app; the python rules do not apply.
 
-If the Node major version in `python-node` differs from upstream 24.x, record it in section 10 and check that `npm ci` works. Node version of this base: UNVERIFIED (not fetched; read it from the base's own build).
+If the Node major version in `python` differs from upstream 24.x, record it in section 10 and check that `npm ci` works. Node version of this base: UNVERIFIED (not fetched; read it from the base's own build).
 
 ## 4. Dockerfile
 
-1. `FROM <python-node> AS build`; `ARG VERSION`; `ARG TARGETARCH`; `USER root`.
+1. `FROM <python> AS build`; `ARG VERSION`; `ARG TARGETARCH`; `USER root`.
 2. `apt-get install -y --no-install-recommends build-essential python3` only if native modules need them and the base lacks them (check first, pin against `VERSION` if added). No gcompat (glibc build).
 3. Fetch and verify the source: `curl -fsSL -o /tmp/ri.tar.gz https://github.com/redis/RedisInsight/archive/refs/tags/${VERSION}.tar.gz`, then `echo "<sha256>  /tmp/ri.tar.gz" | sha256sum -c -` with the checksum computed in the build step and recorded here. Extract to `/tmp/src` with `--strip-components=1`.
 4. `cd /tmp/src`, then mirror the upstream steps: `npm ci --ignore-scripts && npx patch-package`; `npm ci --prefix redisinsight/api`; `npm run build:ui`; `npm run build:statics`; `npm run build:api`; `npm ci --prefix redisinsight/api --omit=dev`. Set `npm_config_cache=/tmp/npm`.
-5. Final stage `FROM <python-node>`; `USER root` only for `mkdir`/`chown`; `apt-get` only if needed.
+5. Final stage `FROM <python>`; `USER root` only for `mkdir`/`chown`; `apt-get` only if needed.
 6. Copy the built tree to `/app/redisinsight`: `redisinsight/api/dist`, `redisinsight/api/node_modules`, `redisinsight/ui/dist`, and `docker-entry.sh` (or a `start.sh`). Keep `/app` read-only at runtime.
 7. License: `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/redisinsight/LICENSE` (the upstream LICENSE file; verify SSPL text per section 1).
 8. `ENV NODE_ENV=production RI_SERVE_STATICS=true RI_BUILD_TYPE=DOCKER_ON_PREMISE RI_APP_FOLDER_ABSOLUTE_PATH=/config`. Do not set `RI_SEGMENT_WRITE_KEY`.
@@ -82,7 +82,7 @@ variable "SOURCE" {
 }
 ```
 
-`LICENSE` is `SSPL-1.0`, matching the LICENSE at the pinned tag (section 1). Then the four standard targets and the default group, copied from `apps/budge/docker-bake.hcl` (python-node precedent). Validate with `docker buildx bake --print`.
+`LICENSE` is `SSPL-1.0`, matching the LICENSE at the pinned tag (section 1). Then the four standard targets and the default group, copied from `apps/budge/docker-bake.hcl` (python precedent). Validate with `docker buildx bake --print`.
 
 ## 6. settings.yaml
 
@@ -149,7 +149,7 @@ Draft expectations reconciled: chart runs as UID 0 with `runAsNonRoot: false`. T
 ## 10. Risks, caveats and open questions
 
 - **Build cost:** the source build is heavy (three npm installs, native modules, UI and API builds). Expect a slow build in CI and high RAM use. The `npm ci` step may need more memory than the default runner.
-- **Node version:** upstream pins `node:24.22.2` (alpine). The `python-node` base version must match or be compatible; UNVERIFIED.
+- **Node version:** upstream pins `node:24.22.2` (alpine). The `python` base version must match or be compatible; UNVERIFIED.
 - **Musl vs glibc:** upstream `gcompat` shim is an alpine detail. Native modules are rebuilt on glibc; confirm they load (`node -e "require(...)"` in the build step).
 - **Telemetry:** `RI_SEGMENT_WRITE_KEY` is a build arg upstream. Leave it empty; do not bake a key.
 - **Auth:** the UI has no auth by default (upstream docs https://redis.io/docs/latest/operate/redisinsight/ not fetched: UNVERIFIED). Say so in the PR; users should put it behind a reverse proxy.

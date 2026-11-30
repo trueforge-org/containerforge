@@ -28,7 +28,7 @@
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
 - **Runtime image**: none (ubuntu alone is enough)
-- **Alternative runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Alternative runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Go server is the runtime process; the node UI is compiled in a build stage.
 
 ## Package requirements
@@ -64,7 +64,7 @@ Things to watch for beyond the security settings. `(inferred)` marks a guess; tr
 
 - caveat: The UI and server are both compiled from source at build time on both architectures, which makes builds slow (from the draft).
 - caveat: The first run asks for an admin account to be created in the UI, which is a manual step (inferred).
-- caveat: The Alternative runtime python-node base is listed in the draft, so the choice between it and ubuntu must be made before porting (from the draft).
+- caveat: The Alternative runtime python base is listed in the draft, so the choice between it and ubuntu must be made before porting (from the draft).
 
 ## Fields
 ### Chart / Role

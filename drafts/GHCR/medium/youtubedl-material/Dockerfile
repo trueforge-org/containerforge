@@ -15,7 +15,7 @@ ENV \
 RUN \
   echo "**** install runtime packages ****" && \
   apt-get update && \
-  # UNVERIFIED: check which of these the python-node base already provides before keeping them.
+  # UNVERIFIED: check which of these the python base already provides before keeping them.
   apt-get install -y --no-install-recommends \
     atomicparsley \
     ffmpeg \

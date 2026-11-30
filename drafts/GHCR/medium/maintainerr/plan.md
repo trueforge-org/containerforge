@@ -31,7 +31,7 @@ No `defaults/`, `etc/` or `health/` needed (the app creates its database and log
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` for both the build stage and the final stage. Node is required at build (yarn, turbo, node-canvas) and at runtime (`node dist/main`). The porter table maps "Node" to `ubuntu`, but ubuntu does not ship node; `python-node` is the only ContainerForge base with node, and it is what `apps/changedetection` and `apps/budge` use for node work. Node version inside the base is UNVERIFIED (budge's comment suggests Node 24). Upstream needs the node engine declared in its `package.json`: check with `node -v` in the base before the first build (section 11). Closest siblings: `apps/changedetection` (python-node, build deps, `USER apps`), `apps/adguardhome-sync` (single-binary pattern).
+`FROM ghcr.io/trueforge-org/python:3.15.2` for both the build stage and the final stage. Node is required at build (yarn, turbo, node-canvas) and at runtime (`node dist/main`). The porter table maps "Node" to `ubuntu`, but ubuntu does not ship node; `python` is the only ContainerForge base with node, and it is what `apps/changedetection` and `apps/budge` use for node work. Node version inside the base is UNVERIFIED (budge's comment suggests Node 24). Upstream needs the node engine declared in its `package.json`: check with `node -v` in the base before the first build (section 11). Closest siblings: `apps/changedetection` (python, build deps, `USER apps`), `apps/adguardhome-sync` (single-binary pattern).
 
 ## 4. Dockerfile
 
@@ -216,7 +216,7 @@ filePaths:
 - /start.sh
 ```
 
-- `/api/health/ready` returns 503 while the DB is not ready. The first boot runs migrations; keep the probe with `timeoutSeconds` long enough (180 is a guess; compare `apps/changedetection`, which is the closest python-node sibling, and adjust after the first run).
+- `/api/health/ready` returns 503 while the DB is not ready. The first boot runs migrations; keep the probe with `timeoutSeconds` long enough (180 is a guess; compare `apps/changedetection`, which is the closest python sibling, and adjust after the first run).
 - `tcp` and `http` run on the container itself. They show the server listens on 6246; they do not prove reachability from another container.
 - Tests run with no env vars and no secrets. Maintainerr needs none to start, so no `filePaths` entries for required-env code paths.
 - Do not remove or weaken the http probe to make a failing run pass.
@@ -238,8 +238,8 @@ Read-only rootfs check: after build, run with `--read-only --tmpfs /tmp` (sectio
 
 - Version: the draft and the chart use `3.32.0`; latest stable is `3.33.0` (published 2026-11-20, five days ago). The plan builds `3.33.0`. If the renovate minimum release age is set, use `3.32.0` instead and record the choice in the PR. Chart version alignment is a separate task.
 - Source build only: no release asset and no npm package (section 1). A full yarn/turbo build runs inside the container build, so the build is slow and needs a reliable network in CI.
-- Base is not musl: upstream `node:26.13.0-alpine` is replaced by `python-node` (glibc). `node-canvas` needs cairo/pango/pixman dev packages in the build stage; `sharp` ships prebuilt glibc binaries and should not need compilation (UNVERIFIED on arm64).
-- Node engine: the upstream build expects Node 26 (`node:26` base). The python-node base's Node version is UNVERIFIED; if it is older than the engine in `package.json`, the build fails and the plan is blocked (ask the base owner, do not install another node).
+- Base is not musl: upstream `node:26.13.0-alpine` is replaced by `python` (glibc). `node-canvas` needs cairo/pango/pixman dev packages in the build stage; `sharp` ships prebuilt glibc binaries and should not need compilation (UNVERIFIED on arm64).
+- Node engine: the upstream build expects Node 26 (`node:26` base). The python base's Node version is UNVERIFIED; if it is older than the engine in `package.json`, the build fails and the plan is blocked (ask the base owner, do not install another node).
 - Arm64: native modules (`node-canvas`, `sharp`) are built for arm64 in the build stage; not tested here. Say so in the PR.
 - Upstream app env vars beyond `UI_PORT`, `UI_HOSTNAME`, `BASE_PATH`, `DATA_DIR` are not confirmed on fetched pages (GitHub code search needs auth). Do not invent more; list only what the code reads after a source check in the build stage.
 - Draft caveats (not verified on fetched pages): Plex/Sonarr/Radarr credentials are entered in the UI; rules can delete media (dry-run first). Document both in the PR, not the image.
@@ -250,7 +250,7 @@ Read-only rootfs check: after build, run with `--read-only --tmpfs /tmp` (sectio
 Run from `/workspaces/containers/apps/maintainerr/` (copy the plan's files there first; the draft folder stays unchanged):
 
 1. `docker buildx bake --print` (must exit 0).
-2. Confirm node version and `TMPDIR` in the base: `docker run --rm ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e04... sh -c 'node -v; echo $TMPDIR'`.
+2. Confirm node version and `TMPDIR` in the base: `docker run --rm ghcr.io/trueforge-org/python:3.15.2@sha256:0e04... sh -c 'node -v; echo $TMPDIR'`.
 3. `docker buildx bake --set image-local.platform=linux/amd64 image-local` (expect 10-20 minutes for the yarn/turbo build).
 4. Probe: `docker run --rm -d --name maintainerr-probe --read-only --tmpfs /tmp -v maintainerr-probe-config:/config maintainerr:3.33.0`, then `docker logs -f maintainerr-probe`.
 5. Readiness signal: a line that the Nest app is listening on port 6246 (for example `listening on` / `Nest application successfully started`), with the process still running and no fatal error after the first 60 seconds. `/api/health/ready` returns 200 once migrations finish.

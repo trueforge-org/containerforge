@@ -37,7 +37,7 @@ No `defaults/`: the starter blog is baked at `/app/hexo-starter` during the buil
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`
 
-Why: the draft proposes `python-node`, but the ubuntu base already installs Node (`NODE_VERSION` 26.13.1 in `apps/ubuntu/docker-bake.hcl`, in `/usr/local`), npm, yarn and git (`hexo init` needs git). Python is not needed, so python-node is wasted size. Closest siblings: `apps/it-tools` (npm build on ubuntu), `apps/thelounge` (node app, `start.sh` with `exec`).
+Why: the draft proposes `python`, but the ubuntu base already installs Node (`NODE_VERSION` 26.13.1 in `apps/ubuntu/docker-bake.hcl`, in `/usr/local`), npm, yarn and git (`hexo init` needs git). Python is not needed, so python is wasted size. Closest siblings: `apps/it-tools` (npm build on ubuntu), `apps/thelounge` (node app, `start.sh` with `exec`).
 
 ## 4. Dockerfile
 
@@ -152,7 +152,7 @@ Draft security expectations: TrueCharts runs as UID 0 with `readOnlyRootFilesyst
 - Plugin install at start needs internet (draft caveat, now limited to when `HEXO_PLUGINS` is set). Native-compile plugins would need build tools that are not in the base; UNVERIFIED which plugins in the wild need them.
 - Draft port 4000 was inferred and is wrong for the reference image: use 8080.
 - Baked starter drifts: `hexo-starter` is cloned from its default branch at build time, so its content is not covered by the renovate `VERSION`. Accept, or pin a commit with a second `ARG` plus `git-refs` renovate annotation (open question for the maintainer).
-- Draft "python-node" base replaced by plain ubuntu (Node is in it). Confirm with the maintainer.
+- Draft "python" base replaced by plain ubuntu (Node is in it). Confirm with the maintainer.
 - UNVERIFIED: exact license file names inside the installed npm packages; check after `npm install`.
 - No blockers (not musl-only, no GPU, no privileged, arm64 works).
 

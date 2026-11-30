@@ -22,7 +22,7 @@
 | Entrypoint and health | Upstream `docker-entrypoint.sh`: removes `/tmp/.X99-lock`, exports `DISPLAY=:99`, starts `Xvfb :99 -nolisten unix` in the background, then `exec node /usr/src/app/ "$@"`. `src/healthcheck.js` requests `http://localhost:8080/health` and expects 200. |
 | Dependencies | none. |
 
-Difference from draft: the draft's "copy-from" reference (`maptiler/tileserver-gl:v5.7.0`) is not needed. The npm install is the source. The draft's base choice (python-node) is kept because it provides Node; confirm the Node major in the base meets `engines`.
+Difference from draft: the draft's "copy-from" reference (`maptiler/tileserver-gl:v5.7.0`) is not needed. The npm install is the source. The draft's base choice (python) is kept because it provides Node; confirm the Node major in the base meets `engines`.
 
 ## 2. Target layout
 
@@ -38,9 +38,9 @@ No `defaults/` or `etc/` (the app creates no seed file, and the map data is user
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Why: it provides Node (tileserver-gl is a Node package), and `apps/budge` uses the same base for an npm-built app. Closest sibling: `apps/budge` (npm install in `/app`, `USER apps`, `/config` volume), `apps/changedetection` (python-node with Playwright).
+Why: it provides Node (tileserver-gl is a Node package), and `apps/budge` uses the same base for an npm-built app. Closest sibling: `apps/budge` (npm install in `/app`, `USER apps`, `/config` volume), `apps/changedetection` (python with Playwright).
 
-UNVERIFIED: the Node major in `python-node:3.15.2`. Check `node -v` in the base. It must satisfy `^20.19.0 || ^22.13.0 || 24`. If it does not, use `ghcr.io/trueforge-org/ubuntu` and install Node 24 (as upstream does), and record the change in the PR.
+UNVERIFIED: the Node major in `python:3.15.2`. Check `node -v` in the base. It must satisfy `^20.19.0 || ^22.13.0 || 24`. If it does not, use `ghcr.io/trueforge-org/ubuntu` and install Node 24 (as upstream does), and record the change in the PR.
 
 ## 4. Dockerfile
 
@@ -170,7 +170,7 @@ Draft's security expectations: chart runs as UID 568, read-only rootfs true, not
 
 ## 10. Risks, caveats and open questions
 
-- Node version: the python-node base's Node major must meet `^20.19 || ^22.13 || 24` (UNVERIFIED, section 3). If it fails, switch to `ubuntu` and install Node 24.
+- Node version: the python base's Node major must meet `^20.19 || ^22.13 || 24` (UNVERIFIED, section 3). If it fails, switch to `ubuntu` and install Node 24.
 - `canvas` native module: prebuilt binaries cover most arches. If `npm install` builds from source and fails on arm64, add the build packages (section 4 step 2) only for that case.
 - Empty-`/config` start: no maps means the viewer and tile index are empty. Confirm the server stays up and the probe passes with no data.
 - CLI flags: verified from `src/main.js` (section 1); re-check with `--help` in the build (section 4 step 5).

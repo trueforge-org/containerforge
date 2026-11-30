@@ -49,10 +49,10 @@ FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c1
 Frontend and build stage (Node needed only to build `frontend/dist`):
 
 ```
-FROM ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.2
 ```
 
-Reasoning: the app needs Python >= 3.13 and the brief's 3.15.2 digest is risky for the pinned scientific/compiled wheels (psycopg binary, gevent, lxml, torch, pillow). 3.14.8 is already used by eight apps and by `apps/changedetection` for the same reason. Re-check wheels for cp315 first; if all exist, switch to the 3.15.2 digests from the brief. Upstream builds the frontend on Node 24: UNVERIFIED that the `python-node` base ships a compatible Node; check `node --version` in the stage and compare with `frontend/package.json` engines. Closest siblings: `apps/changedetection` (python-node, pip into `/app/venv`, long RUN), `apps/budge` (python-node with a built frontend), `apps/valkey` (dependency).
+Reasoning: the app needs Python >= 3.13 and the brief's 3.15.2 digest is risky for the pinned scientific/compiled wheels (psycopg binary, gevent, lxml, torch, pillow). 3.14.8 is already used by eight apps and by `apps/changedetection` for the same reason. Re-check wheels for cp315 first; if all exist, switch to the 3.15.2 digests from the brief. Upstream builds the frontend on Node 24: UNVERIFIED that the `python` base ships a compatible Node; check `node --version` in the stage and compare with `frontend/package.json` engines. Closest siblings: `apps/changedetection` (python, pip into `/app/venv`, long RUN), `apps/budge` (python with a built frontend), `apps/valkey` (dependency).
 
 ## 4. Dockerfile
 

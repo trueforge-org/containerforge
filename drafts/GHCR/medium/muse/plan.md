@@ -31,13 +31,13 @@ No `defaults/` (the bot creates its DB on first run via `migrate-and-start`). No
 
 ## 3. Base image
 
-Use `ghcr.io/trueforge-org/python:3.15.2` (brief). It covers both Python (pip for yt-dlp) and Node (muse). Closest sibling: `apps/changedetection` (python-node, `/app/venv`, `USER apps`, `COPY --chmod=0755 . /`).
+Use `ghcr.io/trueforge-org/python:3.15.2` (brief). It covers both Python (pip for yt-dlp) and Node (muse). Closest sibling: `apps/changedetection` (python, `/app/venv`, `USER apps`, `COPY --chmod=0755 . /`).
 
-Node version inside `python-node`: UNVERIFIED. Muse needs `>=22.12.0`. Check it in the build (`node --version`). If it is older, use `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` and install Node 22 from the official tarball, verified against `SHASUMS256.txt`. Decide in the build step, not at review.
+Node version inside `python`: UNVERIFIED. Muse needs `>=22.12.0`. Check it in the build (`node --version`). If it is older, use `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` and install Node 22 from the official tarball, verified against `SHASUMS256.txt`. Decide in the build step, not at review.
 
 ## 4. Dockerfile
 
-1. Build stage on the python-node base: `ARG VERSION`, `ARG YT_DLP_VERSION`, `ARG TARGETARCH`. `// renovate` annotations: `VERSION` github-releases; `YT_DLP_VERSION` pypi `depName=yt-dlp`.
+1. Build stage on the python base: `ARG VERSION`, `ARG YT_DLP_VERSION`, `ARG TARGETARCH`. `// renovate` annotations: `VERSION` github-releases; `YT_DLP_VERSION` pypi `depName=yt-dlp`.
 2. `USER root`, `apt-get install -y --no-install-recommends ffmpeg tini openssl ca-certificates python3-venv build-essential`, clean `/var/lib/apt/lists/*`. Do NOT reinstall what the base has (check python3, node, ca-certificates first). Pin apt versions only if the sibling pattern does (`apps/valkey`).
 3. yt-dlp in a venv under `/opt/yt-dlp`: `python3 -m venv /opt/yt-dlp && /opt/yt-dlp/bin/pip install --no-cache-dir "yt-dlp[default]==${YT_DLP_VERSION}"`, symlink `/usr/local/bin/yt-dlp`. Set `ENV MUSE_BUNDLED_YT_DLP_PATH=/opt/yt-dlp/bin/yt-dlp`.
 4. Source: the tarball `https://github.com/museofficial/muse/archive/refs/tags/${VERSION}.tar.gz` (`VERSION=v2.12.0`), extracted to `/tmp/src`. No checksum is published; record the sha256 of the tarball in the PR. Fallback: `git clone --branch ${VERSION}`.
@@ -196,7 +196,7 @@ Draft security expectations, reconciled: the chart runs as runAsUser 0 and readO
 - **Discord token and test (decision needed):** the bot needs `DISCORD_TOKEN` and exits without it. The test has no env, so the container exits and step 3 fails. Options: (a) start.sh stays up and logs the missing token (the process then never connects), (b) fail fast and document the exception. The protocol's DB exception does not cover this (no DB dependency), so the user must decide.
 - **yt-dlp churn:** playback breaks without yt-dlp updates. Pinning yt-dlp is needed for reproducible builds, but the image will go stale: renovate must bump `YT_DLP_VERSION` often.
 - **YouTube JS runtime:** yt-dlp needs a JS runtime for YouTube. The image uses the Node it has; confirm `yt-dlp-ejs` works on the chosen Node version.
-- **Node version:** `>=22.12.0` required; `python-node` version UNVERIFIED (section 3).
+- **Node version:** `>=22.12.0` required; `python` version UNVERIFIED (section 3).
 - **Tag form:** `v2.12.0` vs `2.12.0` (section 5).
 - **Prisma:** migrations run on every start (`migrate-and-start`); a rollback needs the DB under `/config` restored first.
 - **Upstream Docker Hub:** GHCR is canonical (README). Do not publish to Docker Hub.
@@ -228,5 +228,5 @@ docker rm -f muse-probe; docker volume rm muse-probe-config
 - Branch `feat/add-muse`, commit `feat(muse): add new container`, PR title the same, target `main`.
 - CLA: sign at https://cla-assistant.io/trueforge-org/containerforge (only the user can sign; the `license/cla` check shows status).
 - Notes section contains `🤖 This PR is AI generated.`; fill in `.github/PULL_REQUEST_TEMPLATE.md`, check only applicable boxes.
-- State what was not tested: a real Discord login, playback, YouTube extraction, arm64, the tarball checksum (none published), and whether `python-node` ships Node 22.12+.
+- State what was not tested: a real Discord login, playback, YouTube extraction, arm64, the tarball checksum (none published), and whether `python` ships Node 22.12+.
 - `docker buildx bake --print` passes; bake `VERSION` equals the Dockerfile `ARG VERSION`; no assertion weakened.

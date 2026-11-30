@@ -1,4 +1,4 @@
-# UNVERIFIED: the Node major in python-node:3.15.2 must be 24 or newer (upstream uses node:24-alpine)
+# UNVERIFIED: the Node major in python:3.15.2 must be 24 or newer (upstream uses node:24-alpine)
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION

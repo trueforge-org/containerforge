@@ -191,7 +191,7 @@ Security expectations from the draft (non-root: no; read-only rootfs: no; privil
 - No release or tag: every update is a new commit. The git-refs renovate precedent tracks `main`. Decide with the maintainers whether pinning a commit is acceptable (the repo has been idle since 2025-02-02; no release process exists).
 - Toolchain: the ubuntu 26.04 apt `cargo`/`rustc` version may be older than `Cargo.lock` or the crates require (UNVERIFIED). If so, use rustup with a pinned toolchain. Record the result.
 - wasm32 target and `wasm-pack` installation: see section 4 step 3 (UNVERIFIED path).
-- Node: the frontend needs Node LTS. Ubuntu apt Node may be older than `package.json` requires (UNVERIFIED `engines`). Check `package.json`; if needed, take Node from the `python-node` sibling's installation method (UNVERIFIED that it has Node, check `apps/changedetection`).
+- Node: the frontend needs Node LTS. Ubuntu apt Node may be older than `package.json` requires (UNVERIFIED `engines`). Check `package.json`; if needed, take Node from the `python` sibling's installation method (UNVERIFIED that it has Node, check `apps/changedetection`).
 - arm64: the upstream claim exists (README) but the arm64 build is not tested. The draft says arm64 is untested. Do not claim arm64 until a build succeeds.
 - Build cost: Rust release build with `lto = true` plus wasm-pack plus Vite is slow and RAM-heavy. Expect a long first build.
 - Persistence: without `SQLITE_URI`, documents expire in memory. With it, documents are snapshotted to `/config`. The chart's default is persistent; keep that default.

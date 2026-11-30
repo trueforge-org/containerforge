@@ -11,7 +11,7 @@
 | Source URL | https://codeberg.org/nwithan8/tauticord |
 | Download | Source archive at the tag (not fetched). Release page has no assets (`assets` list is empty, https://codeberg.org/api/v1/repos/nwithan8/tauticord/releases/latest). Plan builds from the tagged source. Archive URL `https://codeberg.org/nwithan8/tauticord/archive/6.2.0.tar.gz` is UNVERIFIED: not fetched. |
 | Checksum source | None published on the release. Pin by tag, and verify the archive checksum once it is fetched (UNVERIFIED: not computed). |
-| Upstream Dockerfile reviewed | https://codeberg.org/nwithan8/tauticord/raw/tag/6.2.0/Dockerfile. Single stage `nwithan8/python-node-alpine:04152026_1` (Alpine, musl). `WORKDIR /app`. Copies `requirements.txt`, runs `pip install` into `/app/venv` (with `LIBRARY_PATH=/lib:/usr/lib`), `COPY . .`, `VOLUME ["/config", "/logs"]`, `EXPOSE 8283`, `ENTRYPOINT ["sh", "entrypoint.sh"]`. No `USER` set. |
+| Upstream Dockerfile reviewed | https://codeberg.org/nwithan8/tauticord/raw/tag/6.2.0/Dockerfile. Single stage `nwithan8/python-alpine:04152026_1` (Alpine, musl). `WORKDIR /app`. Copies `requirements.txt`, runs `pip install` into `/app/venv` (with `LIBRARY_PATH=/lib:/usr/lib`), `COPY . .`, `VOLUME ["/config", "/logs"]`, `EXPOSE 8283`, `ENTRYPOINT ["sh", "entrypoint.sh"]`. No `USER` set. |
 | Ports | 8283 from upstream `EXPOSE`. The draft says `none`. Whether the app listens on 8283 is UNVERIFIED (`entrypoint.sh` and the app source were not fetched). |
 | Env vars (real) | UNVERIFIED: `entrypoint.sh` and app source not fetched. Upstream Dockerfile sets none. |
 | Python dependencies | From `requirements.txt` (tag 6.2.0, fetched via Codeberg API): `discord.py==2.5.*`, `asyncio~=3.4`, `tautulli==4.9.*,>=4.9.0.2180`, `confuse==2.0.1`, `PyYAML==6.0.*`, `objectrest~=2.0.0`, `psutil==5.9.8`, `emoji==2.11.1`, `Flask~=3.1.3`, `matplotlib==3.10.8`, `SQLAlchemy~=2.0.25`, `sqlalchemy-utils==0.41.1`, `pydantic>=2.10.0`, `typing-extensions`. |
@@ -31,7 +31,7 @@ No `defaults/` yet. Add `defaults/config.yaml` (seeded into `/config` only when 
 
 `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`
 
-Fits because the app is pure Python with pip requirements. The python base ships `/app/venv` (read-only at runtime, per the python runtime rules). The draft's alternative (ubuntu base) is not used: the python base already provides the interpreter and venv. The upstream Alpine (musl) image cannot be used as-is, so the glibc python base is the correct choice. Closest siblings: `apps/bazarr` (python, pip into the app), `apps/budge` and `apps/changedetection` (python-node, for patterns).
+Fits because the app is pure Python with pip requirements. The python base ships `/app/venv` (read-only at runtime, per the python runtime rules). The draft's alternative (ubuntu base) is not used: the python base already provides the interpreter and venv. The upstream Alpine (musl) image cannot be used as-is, so the glibc python base is the correct choice. Closest siblings: `apps/bazarr` (python, pip into the app), `apps/budge` and `apps/changedetection` (python, for patterns).
 
 ## 4. Dockerfile
 

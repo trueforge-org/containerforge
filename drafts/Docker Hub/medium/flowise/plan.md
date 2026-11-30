@@ -33,7 +33,7 @@ No `defaults/`, `etc/` or `health/` until the data path and env vars are verifie
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`
 
-Why this and not `python-node` (the draft's choice): the copilot porter table maps Node to `ghcr.io/trueforge-org/ubuntu`. The base already ships Node 26.13.1 (`NODE_VERSION` in `apps/ubuntu/docker-bake.hcl`). Upstream uses Node 24, so run against the base Node and check compatibility (UNVERIFIED).
+Why this and not `python` (the draft's choice): the copilot porter table maps Node to `ghcr.io/trueforge-org/ubuntu`. The base already ships Node 26.13.1 (`NODE_VERSION` in `apps/ubuntu/docker-bake.hcl`). Upstream uses Node 24, so run against the base Node and check compatibility (UNVERIFIED).
 
 Closest siblings: `apps/adguardhome-sync` for layout, `apps/budge` for a Node install inside the image (`npm install` in the build step, `npm cache clean`, `VOLUME /config`), `apps/postgresql` for the optional dependency.
 

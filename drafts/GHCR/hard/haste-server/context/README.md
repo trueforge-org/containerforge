@@ -23,10 +23,10 @@ Fetched 2026-11-26. Sources taken from draft.md and plan.md.
 | https://ghcr.io/k8s-at-home/haste-server | GHCR image reference, not a web page. Chart's digest is in truecharts-haste-server.md. |
 | https://ghcr.io/k8s-at-home/haste-server:latest | Image reference. |
 | https://api.github.com/repos/nzzane/haste-server/contents/Dockerfile | Same file as the raw Dockerfile above (API variant of a fetched source). |
-| https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu, apps/python-node | ContainerForge `apps/<base>` links. |
+| https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu, apps/python | ContainerForge `apps/<base>` links. |
 | https://github.com/trueforge-org/forgetool/... (container-settings.schema.json, container-test.schema.json) | forgetool schema URL. |
 | https://cla-assistant.io/trueforge-org/containerforge | CLA link. |
-| ghcr.io/trueforge-org/python-node:3.15.2@sha256:... | Image reference. |
+| ghcr.io/trueforge-org/python:3.15.2@sha256:... | Image reference. |
 | node:14.8.0-stretch | Upstream base image reference (fork Dockerfile FROM). |
 | docs/project-fireball.md, apps/kasm, apps/budge, apps/tvheadend, apps/adguardhome-sync | Repo-internal files, not web sources. |
 

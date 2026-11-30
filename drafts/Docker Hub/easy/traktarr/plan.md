@@ -31,7 +31,7 @@ No `defaults/` (the app generates its own default config). No `root/`. No `DOWNS
 ## 3. Base image
 `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`
 
-Pure Python app, base provides `/app/venv` (read-only at runtime, per the python-runtime rules). Closest sibling: `apps/bazarr` (zip/tarball into `/app`, pip install in the base venv). Fallback if 3.15 cannot run the old pins: an older python tag copied from another app's FROM line (for example the `python-node:3.14.8` pin used by `apps/changedetection`; a plain `python:3.14.x` tag must be checked to exist).
+Pure Python app, base provides `/app/venv` (read-only at runtime, per the python-runtime rules). Closest sibling: `apps/bazarr` (zip/tarball into `/app`, pip install in the base venv). Fallback if 3.15 cannot run the old pins: an older python tag copied from another app's FROM line (for example the `python:3.14.8` pin used by `apps/changedetection`; a plain `python:3.14.x` tag must be checked to exist).
 
 ## 4. Dockerfile
 1. `ARG VERSION`, `USER root`, `ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 HOME=/tmp TRAKTARR_CONFIG=/config/config.json TRAKTARR_CACHEFILE=/config/cache.db TRAKTARR_LOGFILE=/config/traktarr.log`. (The cache file is app state such as the blacklist/cache, so it stays in `/config`; pip caches go to `/tmp`.)

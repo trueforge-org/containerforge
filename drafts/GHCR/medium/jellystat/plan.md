@@ -33,18 +33,18 @@ No `defaults/`, `etc/`, `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.md`
 
 ## 3. Base image
 
-Runtime: `FROM ghcr.io/trueforge-org/python:3.15.2`. The draft chose this base. The copilot instructions map "Node" to `ghcr.io/trueforge-org/ubuntu`. A pure Node app would therefore normally use ubuntu. The python-node base already carries Node, and the deviation is recorded in section 10 as a decision for the user.
+Runtime: `FROM ghcr.io/trueforge-org/python:3.15.2`. The draft chose this base. The copilot instructions map "Node" to `ghcr.io/trueforge-org/ubuntu`. A pure Node app would therefore normally use ubuntu. The python base already carries Node, and the deviation is recorded in section 10 as a decision for the user.
 
-Build stage: the same `python-node` base (node and npm are already there), so `npm ci` and `npm run build` run with the pinned base.
+Build stage: the same `python` base (node and npm are already there), so `npm ci` and `npm run build` run with the pinned base.
 
-Closest siblings: `apps/changedetection` and `apps/budge` (both `FROM` python-node, which is a published base image, not an `apps/` folder). Whether either has a pure Node pattern is UNVERIFIED.
+Closest siblings: `apps/changedetection` and `apps/budge` (both `FROM` python, which is a published base image, not an `apps/` folder). Whether either has a pure Node pattern is UNVERIFIED.
 
 ## 4. Dockerfile
 
-1. Build stage: `FROM <python-node> AS build`, `ARG VERSION`, `ARG JELLYSTAT_SHA256`, `USER root`, `WORKDIR /tmp/src`.
+1. Build stage: `FROM <python> AS build`, `ARG VERSION`, `ARG JELLYSTAT_SHA256`, `USER root`, `WORKDIR /tmp/src`.
 2. `curl -fL -o /tmp/jellystat.tar.gz https://github.com/CyferShepard/Jellystat/archive/refs/tags/${VERSION}.tar.gz`, `echo "${JELLYSTAT_SHA256}  /tmp/jellystat.tar.gz" | sha256sum -c -`, `tar xzf ... --strip-components=1 -C /tmp/src`.
 3. `ENV NPM_CONFIG_CACHE=/tmp/npm-cache` (rule: caches go to `/tmp`). `npm ci` (lockfile present in the tarball; UNVERIFIED the tarball has `package-lock.json`, upstream uses `npm install`, so use `npm install` if no lockfile), then `npm run build`.
-4. Final stage: `FROM <python-node>`, `USER root`, `apt-get install -y --no-install-recommends wget` only if the healthcheck tool is needed (the probe is in `container-test.yaml` instead, so skip it), `clean apt lists`.
+4. Final stage: `FROM <python>`, `USER root`, `apt-get install -y --no-install-recommends wget` only if the healthcheck tool is needed (the probe is in `container-test.yaml` instead, so skip it), `clean apt lists`.
 5. `COPY --from=build /tmp/src /app`. Make the backend write path a symlink: `mkdir -p /app/backend && rm -rf /app/backend/backup-data && ln -s /config/backup-data /app/backend/backup-data`.
 6. `chown -R apps:apps /app` is not needed. `/app` stays read-only at runtime; the build puts files owned by root.
 7. `ENV TZ=Etc/UTC`.
@@ -57,7 +57,7 @@ USER apps
 COPY --chmod=0755 . /
 ```
 
-Set `CMD ["/start.sh"]` only if `start.sh` is the entry; the base `CMD` pattern: there is no `apps/python-node` folder, so check how `apps/budge/Dockerfile` (same base digest) handles `CMD` before setting.
+Set `CMD ["/start.sh"]` only if `start.sh` is the entry; the base `CMD` pattern: there is no `apps/python` folder, so check how `apps/budge/Dockerfile` (same base digest) handles `CMD` before setting.
 
 ## 5. docker-bake.hcl
 
@@ -193,7 +193,7 @@ The draft expected `runAsUser 0`, `readOnlyRootFilesystem false`, `privileged fa
 
 ## 10. Risks, caveats and open questions
 
-- Base choice: the draft uses `python-node`, while the copilot table maps pure Node to ubuntu. Decision for the user. The plan keeps `python-node` (already has node, matches the draft), and the deviation must be stated in the PR.
+- Base choice: the draft uses `python`, while the copilot table maps pure Node to ubuntu. Decision for the user. The plan keeps `python` (already has node, matches the draft), and the deviation must be stated in the PR.
 - Version pin: the draft's `latest` is replaced by `1.1.12`, which is verified to exist. Renovate tracks it going forward.
 - Lockfile: the upstream Dockerfile uses `npm install` (not `npm ci`), so whether a lockfile exists in the tarball is UNVERIFIED.
 - Postgres image: upstream compose uses `postgres:18.1`; ContainerForge's `postgresql` app version may differ. Check the app's `VERSION` before the PR.
@@ -223,5 +223,5 @@ Expected readiness signal: the Node server logs its listen line for port 3000 (U
 - Fill `.github/PULL_REQUEST_TEMPLATE.md`, keep its sections, check only what applies.
 - Notes section includes `🤖 This PR is AI generated.`
 - CLA: a signed Contributor License Agreement is required (https://cla-assistant.io/trueforge-org/containerforge). Only the user can sign it; the `license/cla` check shows status.
-- Untested to state honestly: the DB-connected functional path, the `python-node` vs ubuntu base choice, arm64, and the read-only run.
+- Untested to state honestly: the DB-connected functional path, the `python` vs ubuntu base choice, arm64, and the read-only run.
 - `docker buildx bake --print` passes; bake `VERSION` equals Dockerfile `ARG VERSION`; no assertion weakened.

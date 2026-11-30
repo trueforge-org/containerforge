@@ -25,7 +25,7 @@ Fetched 2026-11-26.
 | https://github.com/terafin/mqtt-venstar-bridge/archive/refs/heads/master.zip | direct archive download |
 | https://github.com/terafin/mqtt-venstar-bridge/archive/${VERSION}.tar.gz | archive download, placeholder |
 | https://github.com/terafin/mqtt-venstar-bridge/archive/ | archive download, incomplete |
-| ghcr.io/trueforge-org/python-node, ghcr.io/trueforge-org/ubuntu | ghcr image refs, not web pages |
+| ghcr.io/trueforge-org/python, ghcr.io/trueforge-org/ubuntu | ghcr image refs, not web pages |
 | docker.io/terafin/mqtt-venstar-bridge:latest | image ref, covered by the Docker Hub page above |
 
 Asset naming: source tarball pattern `https://github.com/terafin/mqtt-venstar-bridge/archive/<sha>.tar.gz` (not downloaded).

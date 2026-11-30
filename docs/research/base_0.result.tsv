@@ -33,8 +33,8 @@ Docker Hub/easy/gokapi/draft.md	ubuntu		Single Go binary from the release zip.
 Docker Hub/easy/guacamole/draft.md	ubuntu		guacd daemon installed from apt on the ubuntu base.
 Docker Hub/easy/guacd/draft.md	ubuntu		guacd daemon installed from apt on the ubuntu base.
 Docker Hub/easy/hassconfigurator/draft.md	python		Python web editor installed from PyPI with pip.
-Docker Hub/easy/hastebin/draft.md	python-node		Node server installed with npm, and the python-node base provides Node.js.
-Docker Hub/easy/hexo-blog/draft.md	python-node		Hexo static site tooling installed with npm, so only Node.js is needed.
+Docker Hub/easy/hastebin/draft.md	python		Node server installed with npm, and the python base provides Node.js.
+Docker Hub/easy/hexo-blog/draft.md	python		Hexo static site tooling installed with npm, so only Node.js is needed.
 Docker Hub/easy/homelablabelmaker/draft.md	nginx	ubuntu	Static label-maker files served by nginx.
 Docker Hub/easy/icloudpd/draft.md	python		Python CLI installed from PyPI with pip.
 Docker Hub/easy/import-ics/draft.md	python		Python web app installed with pip from requirements.txt.
@@ -57,12 +57,12 @@ Docker Hub/easy/picoshare/draft.md	ubuntu		Go binary from the release tarball.
 Docker Hub/easy/plex-auto-languages/draft.md	python		Python script installed from requirements with pip.
 Docker Hub/easy/plex-playlist-sync/draft.md	python		Python script installed from requirements with pip.
 Docker Hub/easy/plex-utills/draft.md	python	ubuntu	Python app installed with pip plus two apt packages, so the python base fits.
-Docker Hub/easy/posterr/draft.md	python-node		Node app installed with npm, so the python-node base provides the runtime.
+Docker Hub/easy/posterr/draft.md	python		Node app installed with npm, so the python base provides the runtime.
 Docker Hub/easy/ps3netsrv/draft.md	ubuntu		Prebuilt release binary on amd64 and a small C build on arm64, with no interpreter needed.
 Docker Hub/easy/quickshare/draft.md	ubuntu		Go binary from the release zip.
 Docker Hub/easy/radarrsync/draft.md	python		Python script with pip requirements, run as one process.
 Docker Hub/easy/radicale/draft.md	python		Pure Python CalDAV/CardDAV server installed with pip into a venv.
-Docker Hub/easy/rcon-webadmin/draft.md	python-node		Node web admin installed with npm, so the python-node base provides Node.js.
+Docker Hub/easy/rcon-webadmin/draft.md	python		Node web admin installed with npm, so the python base provides Node.js.
 Docker Hub/easy/redis/draft.md	ubuntu		redis-server installed from apt on the ubuntu base.
 Docker Hub/easy/reg/draft.md	ubuntu		Registry Go binary from the release tarball.
 Docker Hub/easy/restic-rest-server/draft.md	ubuntu		Go REST server from the release tarball.
@@ -72,7 +72,7 @@ Docker Hub/easy/s3sync/draft.md	python		Shell and pip wrapper that installs awsc
 Docker Hub/easy/satisfactory/draft.md	steamcmd		Dedicated server downloaded at runtime through SteamCMD.
 Docker Hub/easy/sheetable/draft.md	ubuntu		Go backend binary from the release tarball.
 Docker Hub/easy/shortipy/draft.md	python		Flask app installed with pip from requirements.txt.
-Docker Hub/easy/slack-invite/draft.md	python-node		Node app installed with npm, so only Node.js is needed.
+Docker Hub/easy/slack-invite/draft.md	python		Node app installed with npm, so only Node.js is needed.
 Docker Hub/easy/sqlite-web/draft.md	python		Flask web UI for SQLite installed with pip.
 Docker Hub/easy/sshwifty/draft.md	ubuntu		Go binary with embedded UI from the release tarball.
 Docker Hub/easy/storj-node/draft.md	ubuntu		Go storage node unpacked from the release zip.

@@ -36,7 +36,7 @@ No `defaults/`, `etc/`, `health/` or `root/`. No `DOWNSTREAM_CHANGES.md`: nothin
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
 ```
 
-The draft proposes `python-node`. That is not needed: there is no Python code. The repo table maps Node apps to `ghcr.io/trueforge-org/ubuntu`, and `apps/docusaurus` already runs `npm` on that base, so Node is expected to be present there. UNVERIFIED: the Node and npm versions in the ubuntu base, and whether `yarn` is present. If Node is missing or too old for `package.json`, switch to `ghcr.io/trueforge-org/python:3.15.2` (Node 24 per `apps/budge`), and say so in the PR.
+The draft proposes `python`. That is not needed: there is no Python code. The repo table maps Node apps to `ghcr.io/trueforge-org/ubuntu`, and `apps/docusaurus` already runs `npm` on that base, so Node is expected to be present there. UNVERIFIED: the Node and npm versions in the ubuntu base, and whether `yarn` is present. If Node is missing or too old for `package.json`, switch to `ghcr.io/trueforge-org/python:3.15.2` (Node 24 per `apps/budge`), and say so in the PR.
 
 Closest sibling: `apps/docusaurus` (ubuntu, Node tooling, `/tmp` caches, read-only-compatible).
 
@@ -220,7 +220,7 @@ Not privileged. No extra capabilities. No persistence. The chart needs no persis
   - (a) Accept build-time values: pass them as `ARG`s with defaults in the Dockerfile and `docker-bake.hcl`. Changing them means a rebuild. Simple, read-only compatible. Recommended.
   - (b) Keep them runtime: build at start into `/tmp`. Slow, memory-hungry, and the draft already flagged the start-time build as the problem.
   - Verify first: grep the lingva source for `process.env` and `NEXT_PUBLIC_` to see which values are read at runtime on the server. Choose after that. Do not guess.
-- **Node version.** UNVERIFIED that the ubuntu base's Node satisfies lingva's `engines` or `.nvmrc`. Check `package.json`, then `node --version` in the base. Fallback is `python-node` (section 3).
+- **Node version.** UNVERIFIED that the ubuntu base's Node satisfies lingva's `engines` or `.nvmrc`. Check `package.json`, then `node --version` in the base. Fallback is `python` (section 3).
 - **yarn.** UNVERIFIED how the repo pins yarn. `corepack enable` only works if `packageManager` is set.
 - **Upstream is stale.** Last code change 2023-08. Public lingva instances have gone offline (draft). Treat the image as unmaintained; say so in the PR.
 - **External dependency.** Translations call third-party endpoints. Without outbound access the app loads but translates nothing (draft). The test does not prove translation works.

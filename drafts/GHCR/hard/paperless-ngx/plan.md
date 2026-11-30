@@ -37,13 +37,13 @@ Never `root/`. `DOWNSTREAM_CHANGES.md` not applicable: this app is not a `FROM` 
 ## 3. Base image
 
 - Runtime: `ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` (digest copied from the brief). Fits a Django app on Python with `uv` available. Closest sibling: `apps/bazarr` (Python app, `uv pip install --requirement`, `USER apps`, `COPY --chmod=0755 . /`, `CMD [""]`).
-- Frontend build stage (only if the tarball lacks the frontend): `ghcr.io/trueforge-org/python:3.15.2`, used as `AS frontend`, then `COPY --from=frontend`. This keeps Node out of the runtime image. Node version in python-node: UNVERIFIED (upstream uses `node:24`).
+- Frontend build stage (only if the tarball lacks the frontend): `ghcr.io/trueforge-org/python:3.15.2`, used as `AS frontend`, then `COPY --from=frontend`. This keeps Node out of the runtime image. Node version in python: UNVERIFIED (upstream uses `node:24`).
 - Do not use `ghcr.io/trueforge-org/ubuntu` for the final stage: Python is needed and `python` already provides it.
 
 ## 4. Dockerfile
 
 1. `ARG VERSION`, `ARG TARGETARCH`. Pin `VERSION` to `3.5.1` in bake (see section 5).
-2. Frontend stage (conditional on section 1 check): `FROM python-node AS frontend`, `USER root`, copy the extracted source, `corepack enable`, `pnpm install --frozen-lockfile` in `src-ui`, then `./node_modules/.bin/ng build --configuration production`. Output goes to `documents/static/frontend/`. Set `ENV HOME=/tmp PNPM_HOME=/tmp/pnpm` so no cache is written to `/config`.
+2. Frontend stage (conditional on section 1 check): `FROM python AS frontend`, `USER root`, copy the extracted source, `corepack enable`, `pnpm install --frozen-lockfile` in `src-ui`, then `./node_modules/.bin/ng build --configuration production`. Output goes to `documents/static/frontend/`. Set `ENV HOME=/tmp PNPM_HOME=/tmp/pnpm` so no cache is written to `/config`.
 3. Runtime stage, `USER root` for installs only:
    - `apt-get update && apt-get install -y --no-install-recommends <upstream runtime list minus gosu>` (gosu is not needed, `USER apps` replaces the s6 drop). Pin nothing from apt here: the base is not pinned to an upstream apt version, but record the resolved versions in the PR. Remove `/var/lib/apt/lists/*`.
    - jbig2enc: download the `.deb` for `${TARGETARCH}` from the upstream builder release (URL UNVERIFIED: not fetched; confirm exact asset name `jbig2enc_0.30-*_${arch}.deb` on https://github.com/paperless-ngx/builder/releases before pinning). Verify its checksum (UNVERIFIED source) and `dpkg -i`.
@@ -208,7 +208,7 @@ http:
 ## 10. Risks, caveats and open questions
 
 - Heavy stack: web + Celery worker + consumer. Choose the process model in section 7 before building. Blocker until decided.
-- Frontend: the draft says the frontend is built at build time. Confirm from the tarball whether the built frontend is included (section 1). If not, the `python-node` build stage in section 3 is required.
+- Frontend: the draft says the frontend is built at build time. Confirm from the tarball whether the built frontend is included (section 1). If not, the `python` build stage in section 3 is required.
 - OCR packages (tesseract, ghostscript, poppler, unpaper) and first-run indexing are CPU and RAM heavy. Set expectations in the PR.
 - Gotenberg and Tika: no ContainerForge apps (`❌` in the draft). Office conversion is disabled without them. Not a blocker for the app, a limitation to state.
 - `PAPERLESS_DBENGINE`: SQLite default. Postgresql/MariaDB support is present upstream, but the app here will use SQLite unless `dependencies` is hard-wired.

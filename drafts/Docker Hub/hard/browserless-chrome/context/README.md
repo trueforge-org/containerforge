@@ -31,7 +31,7 @@ None. Not fetched in full: the Browserless docs home only gave navigation (no OS
 - Section 1 Version: `v2.64.3 (2026-11-23)` -> `v2.64.4 (2026-11-25)`; `Recommend 2.64.3` -> `Recommend 2.64.4`. Source: github-browserless-browserless.md (releases page lists v2.64.4 as Latest).
 - Section 1 License: "UNVERIFIED ... believed to be SSPL-1.0 or commercial" -> `SSPL-1.0 OR Browserless Commercial License`. Source: github-browserless-browserless.md (LICENSE, package.json).
 - Section 1 Download: "browsers installed via npm/playwright at build (UNVERIFIED exact script names)" -> `npm run install:browsers` (verified). Source: github-browserless-browserless.md (package.json scripts).
-- Section 3: "required Node major for 2.64.3 UNVERIFIED" -> Node `>=24` per package.json engines. Source: github-browserless-browserless.md. Note: the `python-node` base's Node major was NOT checked; still needs confirmation.
+- Section 3: "required Node major for 2.64.3 UNVERIFIED" -> Node `>=24` per package.json engines. Source: github-browserless-browserless.md. Note: the `python` base's Node major was NOT checked; still needs confirmation.
 - Section 5: VERSION `2.64.3` -> `2.64.4`; LICENSE "UNVERIFIED, likely SSPL-1.0" -> `SSPL-1.0` (dual with commercial). Source as above.
 - Section 7 step 3: `exec node build/index.js` -> `exec dumb-init -- node build/index.js`. Source: github-browserless-browserless.md (scripts/start.sh runs `dumb-init -- node build/index.js` and starts Xvfb when DISPLAY is unset).
 - Section 11: `browserless-chrome:2.64.3` -> `browserless-chrome:2.64.4` (all occurrences).

@@ -37,7 +37,7 @@ No `defaults/`: the `configs/` defaults come from the tarball and are seeded at 
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`.
 
-Deviation from the draft: the draft says `python-node`. The repo rule in `.github/agents/container-porter.agent.md` maps "Node" to `ubuntu`, and sibling Node-only apps (`apps/pairdrop`, `apps/it-tools`) use ubuntu. `python-node` is for images that need Python and Node. Dillinger has no Python step, so `ubuntu` is used. The ubuntu base already ships Node 26.13.1 and npm.
+Deviation from the draft: the draft says `python`. The repo rule in `.github/agents/container-porter.agent.md` maps "Node" to `ubuntu`, and sibling Node-only apps (`apps/pairdrop`, `apps/it-tools`) use ubuntu. `python` is for images that need Python and Node. Dillinger has no Python step, so `ubuntu` is used. The ubuntu base already ships Node 26.13.1 and npm.
 
 Closest sibling: `apps/pairdrop` (Node app on ubuntu, tarball + `npm ci --omit=dev`, `chown -R apps:apps /app`).
 
@@ -187,7 +187,7 @@ Security expectations (draft): non-root yes (`USER apps`), read-only-rootfs yes 
 - Node version: `engines.node` is `14.x.x`. Ubuntu base has Node 26.13.1. UNVERIFIED that v3.39.1 runs on Node 26. If it fails, record a blocker, do not pin a different Node silently.
 - Stale-looking releases API: GitHub `releases/latest` shows 3.5.1 (2016). Tags are current (v3.39.1). Renovate uses tags.
 - Frontend is built at image build time, so a new upstream version needs a full rebuild, not a runtime update (draft caveat, accepted).
-- Base image deviation: draft said `python-node`, plan uses `ubuntu` per the porter table (Node-only app). Record in the PR.
+- Base image deviation: draft said `python`, plan uses `ubuntu` per the porter table (Node-only app). Record in the PR.
 - Checksum: none published for the tarball, pinned by tag.
 - arm64: untested. Build amd64 only unless the failure is arm64-specific.
 - Blockers: none confirmed beyond the Node-version and Chromium questions above.
@@ -217,6 +217,6 @@ forgetool containers test --image dillinger:3.39.1 --config ./apps/dillinger/con
 - Commit and PR title: `feat(dillinger): add new container`.
 - Tell the user about the CLA: https://cla-assistant.io/trueforge-org/containerforge. Only the user can sign it. The `license/cla` check shows status.
 - PR description: fill `.github/PULL_REQUEST_TEMPLATE.md`, keep its sections and checkboxes, tick only what applies. Put `🤖 This PR is AI generated.` in the Notes section.
-- Call out in the PR: the base image deviation (`ubuntu` not `python-node`), PDF export disabled (Chromium), the tag-vs-release version source, and the Node 26 question.
+- Call out in the PR: the base image deviation (`ubuntu` not `python`), PDF export disabled (Chromium), the tag-vs-release version source, and the Node 26 question.
 - Untested, to state in the PR: arm64, PDF export, Node 26 runtime compatibility, and any step not run.
 - Do not check "Built container locally" unless `image-local` was built and the run passed.

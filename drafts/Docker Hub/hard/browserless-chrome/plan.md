@@ -20,7 +20,7 @@
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.15.2` as the draft states (provides node/npm; Node `>=24` per `package.json` `engines` (verified for 2.64.4)). If the Node version does not match, switch to `ghcr.io/trueforge-org/ubuntu` plus a Node install. Closest siblings: `apps/changedetection` (python-node plus playwright browsers), `apps/budge`.
+`FROM ghcr.io/trueforge-org/python:3.15.2` as the draft states (provides node/npm; Node `>=24` per `package.json` `engines` (verified for 2.64.4)). If the Node version does not match, switch to `ghcr.io/trueforge-org/ubuntu` plus a Node install. Closest siblings: `apps/changedetection` (python plus playwright browsers), `apps/budge`.
 
 ## 4. Dockerfile
 

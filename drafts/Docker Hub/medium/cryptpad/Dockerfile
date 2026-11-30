@@ -23,7 +23,7 @@ RUN echo "**** build cryptpad ****" && \
     npm_config_cache=/tmp/npm npm run build && \
     rm -rf /tmp/npm /tmp/*
 # UNVERIFIED: the upstream Dockerfile sets installMethod with a sed. Copy that step from the chosen tag before the first build.
-# UNVERIFIED: Node major in python-node against the CryptPad engines field.
+# UNVERIFIED: Node major in python against the CryptPad engines field.
 
 RUN echo "**** move config and data to /config ****" && \
     mkdir -p /config /usr/share/licenses/cryptpad && \

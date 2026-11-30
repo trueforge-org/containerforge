@@ -1,4 +1,4 @@
-# UNVERIFIED: python-node is used as the Node source (plan section 3 leaves the ubuntu Node version unpinned)
+# UNVERIFIED: python is used as the Node source (plan section 3 leaves the ubuntu Node version unpinned)
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 # build variables

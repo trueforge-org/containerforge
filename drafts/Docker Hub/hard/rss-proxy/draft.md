@@ -28,7 +28,7 @@
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
 - **Runtime image**: [java17](https://github.com/trueforge-org/containerforge/tree/main/apps/java17) (`ghcr.io/trueforge-org/java17`)
-- **Alternative runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Alternative runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Guess: a JVM server with a Node side and no Java version named, so java17 is used.
 
 ## Package requirements
@@ -37,7 +37,7 @@ Packages the Dockerfile will most likely need, inferred from this spec. `(inferr
 
 - apt: none
 - python/pip: none
-- node/npm: node runtime (inferred, from python-node alternative)
+- node/npm: node runtime (inferred, from python alternative)
 - other: feedless core JVM app (upstream image, damoeb/feedless), headless browser rendering (inferred), java17 base
 
 ## Ports

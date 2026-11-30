@@ -39,12 +39,12 @@ Build and runtime on the same base, so node is available in both stages:
 FROM ghcr.io/trueforge-org/python:3.15.2
 ```
 
-Upstream's runtime is distroless, which is not a ContainerForge base. The python-node base gives node and npm, and `apps/budge` shows a node build on it. `apps/python-node` does not exist in this repo, so the base's Node version cannot be read from a Dockerfile here; `apps/budge`'s comment says Node 24 (UNVERIFIED for this tag). The `python-node` base must provide Node `>=24.14.0`: NOT VERIFIED (node version of `python-node:3.15.2` not checked). If it is lower, the base has to change (use the `ubuntu` base plus a node install, or a newer python-node), and that is a blocker to raise with the user. Closest sibling: `apps/budge` (python-node, build with npm, `USER apps`, `WORKDIR`, `VOLUME /config`).
+Upstream's runtime is distroless, which is not a ContainerForge base. The python base gives node and npm, and `apps/budge` shows a node build on it. `apps/python` does not exist in this repo, so the base's Node version cannot be read from a Dockerfile here; `apps/budge`'s comment says Node 24 (UNVERIFIED for this tag). The `python` base must provide Node `>=24.14.0`: NOT VERIFIED (node version of `python:3.15.2` not checked). If it is lower, the base has to change (use the `ubuntu` base plus a node install, or a newer python), and that is a blocker to raise with the user. Closest sibling: `apps/budge` (python, build with npm, `USER apps`, `WORKDIR`, `VOLUME /config`).
 
 ## 4. Dockerfile
 
 1. `ARG VERSION`, `ARG TARGETARCH`, `ARG APP_BUILD_VERSION` (set to `${VERSION}`), `USER root` for the build.
-2. Build stage on the same base (`FROM <python-node> AS build`):
+2. Build stage on the same base (`FROM <python> AS build`):
    ```dockerfile
    ENV npm_config_cache=/tmp/npm CI=true NODE_ENV=development
    RUN mkdir -p /tmp/src && \
@@ -55,7 +55,7 @@ Upstream's runtime is distroless, which is not a ContainerForge base. The python
    RUN npm ci --omit=dev && npm cache clean --force
    ```
    Upstream scripts are kept by name, so the build matches upstream. Set `npm_config_cache` to `/tmp` (rules: caches never in `/config`). The `test:parallel` step can be run in the build stage, but it is optional; do not skip it silently (decide before implementing, UNVERIFIED test runtime).
-3. Final stage (`FROM <python-node>` again, `ARG VERSION` re-declared because ARGs do not cross stages): `COPY --from=build` the runtime artifacts to `/app`: `package.json`, `src/backend`, `src/core`, `node_modules`, `dist` (if produced by `build:parallel`, UNVERIFIED path), and `docsite/build` only if the app serves it (UNVERIFIED).
+3. Final stage (`FROM <python>` again, `ARG VERSION` re-declared because ARGs do not cross stages): `COPY --from=build` the runtime artifacts to `/app`: `package.json`, `src/backend`, `src/core`, `node_modules`, `dist` (if produced by `build:parallel`, UNVERIFIED path), and `docsite/build` only if the app serves it (UNVERIFIED).
 4. License: `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/multi-scrobbler/LICENSE`.
 5. `chown -R apps:apps /app` and `chmod -R 755 /app`, as in `apps/budge`.
 6. `ENV CONFIG_DIR=/config LOGS_DIR=/config/logs DATA_DIR=/config NODE_ENV=production IS_DOCKER=true COLORED_STD=true PORT=9078 TZ=Etc/UTC HOME=/config APP_VERSION=${VERSION}`.
@@ -209,8 +209,8 @@ Expectations reconciled with the draft: the chart forces UID 0 and `readOnlyRoot
 
 ## 10. Risks, caveats and open questions
 
-- Node version: `python-node:3.15.2` Node version NOT VERIFIED against the `>=24.14.0` engine. This is the main blocker.
-- Upstream builds on `node:24-trixie-slim`; the Ubuntu-based python-node may not match native addon builds (`sharp`, `classic-level`) on arm64 (UNVERIFIED).
+- Node version: `python:3.15.2` Node version NOT VERIFIED against the `>=24.14.0` engine. This is the main blocker.
+- Upstream builds on `node:24-trixie-slim`; the Ubuntu-based python may not match native addon builds (`sharp`, `classic-level`) on arm64 (UNVERIFIED).
 - The distroless upstream runs as UID 65532; the ContainerForge `apps` user is different. Check ownership of `/config` on a fresh volume (section 9).
 - Each source (Spotify, Last.fm, Plex, Jellyfin and others) needs its own account or token; the image starts without them.
 - `LOG_LEVEL` default unverified (section 6).

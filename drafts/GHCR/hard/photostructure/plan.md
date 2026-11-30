@@ -35,21 +35,21 @@ Never `root/`. No `DOWNSTREAM_CHANGES.md`: not a `FROM` base for another contain
 
 ## 3. Base image
 
-- Runtime: `ghcr.io/trueforge-org/python:3.15.2` (from the brief), as the draft states. Closest siblings: `apps/changedetection` and `apps/budge` (node-based python-node images).
-- Node version in python-node: UNVERIFIED. Upstream uses `node:24-trixie-slim`. The app needs a Node version it supports: check `engines` in the npm package (section 1 UNVERIFIED) before choosing.
-- Alternative: `ghcr.io/trueforge-org/ubuntu` plus a Node install. Not preferred: python-node already ships Node.
-- Builder stage for native modules: required, because `npm install` compiles native modules (upstream builder). Use the same `python-node` base as a build stage (`AS build`), install `build-essential` and `python3` there only, then `COPY --from=build` the `node_modules` tree. UNVERIFIED: whether python-node already has build tools.
+- Runtime: `ghcr.io/trueforge-org/python:3.15.2` (from the brief), as the draft states. Closest siblings: `apps/changedetection` and `apps/budge` (node-based python images).
+- Node version in python: UNVERIFIED. Upstream uses `node:24-trixie-slim`. The app needs a Node version it supports: check `engines` in the npm package (section 1 UNVERIFIED) before choosing.
+- Alternative: `ghcr.io/trueforge-org/ubuntu` plus a Node install. Not preferred: python already ships Node.
+- Builder stage for native modules: required, because `npm install` compiles native modules (upstream builder). Use the same `python` base as a build stage (`AS build`), install `build-essential` and `python3` there only, then `COPY --from=build` the `node_modules` tree. UNVERIFIED: whether python already has build tools.
 
 ## 4. Dockerfile
 
 1. `ARG VERSION`. `ARG TARGETARCH`.
-2. `FROM <python-node> AS build`, `USER root`, `WORKDIR /opt/photostructure`.
+2. `FROM <python> AS build`, `USER root`, `WORKDIR /opt/photostructure`.
    - `apt-get install -y --no-install-recommends build-essential python3` (only if not already in the base; check first).
    - `ENV npm_config_cache=/tmp/npm`.
    - `npm install --omit=dev --no-audit --no-fund photostructure@${VERSION}` into `/opt/photostructure`. Verify the registry `integrity` for `${VERSION}` against the value pinned in the Dockerfile (ARG or comment, section 1).
    - Remove build packages: `apt-get purge -y build-essential python3 && apt-get autoremove -y`.
-3. Final stage `FROM <python-node>`, `USER root` for installs only:
-   - `apt-get install -y --no-install-recommends libjpeg-turbo-progs locales-all perl procps ripgrep tini tzdata wget` (versions not pinned: none of these are `apps/valkey`-style pinned tools; record resolved versions in the PR). `tini` and `wget` are already in the base `ubuntu` image (`apps/ubuntu/Dockerfile`), so drop them from this install line unless the python-node image lacks them (UNVERIFIED). Skip `passwd`/`usermod` tooling: the base runs as `apps`. Remove `/var/lib/apt/lists/*`.
+3. Final stage `FROM <python>`, `USER root` for installs only:
+   - `apt-get install -y --no-install-recommends libjpeg-turbo-progs locales-all perl procps ripgrep tini tzdata wget` (versions not pinned: none of these are `apps/valkey`-style pinned tools; record resolved versions in the PR). `tini` and `wget` are already in the base `ubuntu` image (`apps/ubuntu/Dockerfile`), so drop them from this install line unless the python image lacks them (UNVERIFIED). Skip `passwd`/`usermod` tooling: the base runs as `apps`. Remove `/var/lib/apt/lists/*`.
    - `COPY --from=build --chown=root:root /opt/photostructure /opt/photostructure`.
    - `chmod -R 755 /opt/photostructure`.
    - License: `COPY` the npm package `LICENSE.md` to `/usr/share/licenses/photostructure/LICENSE.md`.
@@ -186,7 +186,7 @@ http:
 - FFmpeg install on first run: ~700 MB via Pixi/conda-forge at runtime, needs internet. Conflicts with a clean read-only startup unless the consent is kept out of the default path. Open point.
 - arm64: the image is published for arm64 (docs), but the npm package contents and helper binaries per arch were not checked. Do not claim arm64 is tested.
 - No authentication (docs): publish as `127.0.0.1` for local use. Document in the PR.
-- Node version: python-node Node version UNVERIFIED (section 3).
+- Node version: python Node version UNVERIFIED (section 3).
 - Upstream base `photostructure/base-tools-debian` is used only as a build stage in the upstream image. Not used here.
 - Blockers: license (above) and version (above) must be decided before implementation. Everything else is implementable once they are settled.
 

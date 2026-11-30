@@ -1,4 +1,4 @@
-# Build stage: compile the static site with node from the python-node base
+# Build stage: compile the static site with node from the python base
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
@@ -10,7 +10,7 @@ ENV HOME=/tmp \
     NPM_CONFIG_CACHE=/tmp/npm
 
 # VERSION is a commit SHA of ASKJR/quiz-game (the repo has no releases or tags)
-# UNVERIFIED: node in python-node may differ from the upstream node 12. If npm fails, check package.json engines. Do not pin an EOL node.
+# UNVERIFIED: node in python may differ from the upstream node 12. If npm fails, check package.json engines. Do not pin an EOL node.
 RUN set -eux; \
     curl -fsSL "https://github.com/ASKJR/quiz-game/archive/${VERSION}.tar.gz" | tar -xz -C /app --strip-components=1; \
     npm ci --no-audit --no-fund; \

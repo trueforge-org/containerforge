@@ -38,11 +38,11 @@ No `root/`. No `DOWNSTREAM_CHANGES.md` (not used as a `FROM` base).
 
 - Final stage: `ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1`. This is the sibling pattern in `apps/it-tools/Dockerfile`, which serves a Vite-built SPA from `/usr/share/nginx/html`.
 - Build stage: `ghcr.io/trueforge-org/python:3.15.2`, which provides node and npm. UNVERIFIED: the Node major version in that base must be checked against the `engines` field of upstream `package.json` (the upstream image uses Node 26).
-- Why: the draft's "Alternative runtime image" (`python-node`) is not needed for serving. nginx is the right runtime. `python-node` is only used for the build step.
+- Why: the draft's "Alternative runtime image" (`python`) is not needed for serving. nginx is the right runtime. `python` is only used for the build step.
 
 ## 4. Dockerfile
 
-1. Build stage `FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:... AS builder`, `ARG VERSION`, `ARG SIMPLE_MODE=true`, `USER root`.
+1. Build stage `FROM ghcr.io/trueforge-org/python:3.15.2
 2. Fetch the source at the tag: `ADD https://github.com/alam00000/bentopdf.git#${VERSION} /src` (same pattern as `apps/it-tools`), or `curl -fsSL .../archive/refs/tags/${VERSION}.tar.gz`. Prefer the tarball, since `ADD` of a git ref pulls the whole history.
 3. `ENV HUSKY=0 NODE_OPTIONS=--max-old-space-size=3072 SIMPLE_MODE=${SIMPLE_MODE} SITE_URL=https://www.bentopdf.com ALLOW_INDEXING=false`. Keep `npm config` retries from upstream.
 4. `npm ci` then `npm run build:with-docs`, run in `/src` with `HOME=/tmp` and npm cache at `/tmp/npm`. The build does not write into `/app`.
@@ -154,7 +154,7 @@ Run check: `docker run --read-only --tmpfs /tmp` must serve `/` with the empty `
 ## 10. Risks, caveats and open questions
 
 - Build from source vs the prebuilt zip: the zip has no checksum source. Building from the tag archive is preferred. Confirm that `SIMPLE_MODE=true` at build time gives the same output as `dist-simple-2.8.12.zip`.
-- Node version of `python-node` (see section 3). If its Node major is below what the upstream `package.json` requires, the build fails, and the fix is a different base for the build stage, not the runtime.
+- Node version of `python` (see section 3). If its Node major is below what the upstream `package.json` requires, the build fails, and the fix is a different base for the build stage, not the runtime.
 - `npm ci` plus Vite needs roughly 3 GB of RAM at build time.
 - The PDF tools run in the browser, so large files use the client's RAM and CPU (draft caveat, inferred). No container change needed.
 - Full variant (`dist-2.8.12.zip`) is not in scope. The chart uses the simple image.

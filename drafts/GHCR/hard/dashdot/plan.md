@@ -32,11 +32,11 @@
 
 Build stage and runtime stage both use `FROM ghcr.io/trueforge-org/python:3.15.2` (brief's current digest).
 
-Reason: the draft's runtime choice. Node.js is needed to build and run dashdot. Closest sibling: `apps/changedetection` (python-node base, Node build, `USER root` for installs, `USER apps` at the end).
+Reason: the draft's runtime choice. Node.js is needed to build and run dashdot. Closest sibling: `apps/changedetection` (python base, Node build, `USER root` for installs, `USER apps` at the end).
 
 Notes:
-- The **node version in python-node is UNVERIFIED**. dashdot's upstream build uses `node:20-alpine`, and the Yarn 4 release is vendored in `.yarn/releases`. Check `node --version` and whether `corepack`/`yarn` exists in the base before relying on it. If the base's Node is too old, stop and record it, rather than installing a second Node.
-- Do not use `ubuntu` alone: that would need a Node install from apt, which is not pinned. python-node is the draft's choice and already carries Node.
+- The **node version in python is UNVERIFIED**. dashdot's upstream build uses `node:20-alpine`, and the Yarn 4 release is vendored in `.yarn/releases`. Check `node --version` and whether `corepack`/`yarn` exists in the base before relying on it. If the base's Node is too old, stop and record it, rather than installing a second Node.
+- Do not use `ubuntu` alone: that would need a Node install from apt, which is not pinned. python is the draft's choice and already carries Node.
 
 ## 4. Dockerfile
 
@@ -206,7 +206,7 @@ Reconcile the draft's security expectations: confidence is high that the chart n
 
 - **Host stats need privilege (decision for the user)**: without `/proc`, `/sys` and host disks, the dashboard reports the container, not the host (draft caveat, confirmed in the server options). Rootless and read-only operation cannot give full host stats, so the user must accept the reduced view or the image is not a good fit.
 - **Speed test binary**: the Ookla CLI is a third-party binary with no checksum from upstream. Verify it, or ship with `DASHDOT_ACCEPT_OOKLA_EULA` unset and the speedtest feature off.
-- **Node in python-node**: version and yarn availability are UNVERIFIED (section 3).
+- **Node in python**: version and yarn availability are UNVERIFIED (section 3).
 - **Single-maintainer project**: check upstream pace before release (draft caveat). Last release 2026-03-03.
 - **Slow first build**: the Node build runs on the base (draft caveat).
 

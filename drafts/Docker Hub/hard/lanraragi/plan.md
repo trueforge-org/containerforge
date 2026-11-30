@@ -21,7 +21,7 @@
 
 ## 3. Base image
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`.
-Perl has no ContainerForge base; the draft's `python-node` alternative is not needed since Node is only a build tool, so use ubuntu with `nodejs npm` in the build stage only. Closest siblings: `apps/bookstack` (build-from-source app stack), `apps/valkey` (valkey packages).
+Perl has no ContainerForge base; the draft's `python` alternative is not needed since Node is only a build tool, so use ubuntu with `nodejs npm` in the build stage only. Closest siblings: `apps/bookstack` (build-from-source app stack), `apps/valkey` (valkey packages).
 
 ## 4. Dockerfile
 1. Build stage (ubuntu): `ARG VERSION`; apt `build-essential perl cpanminus libffi-dev libarchive-dev libssl-dev nodejs npm curl ca-certificates libvips-dev`; download the tarball, verify sha256, extract to `/build/lanraragi`.

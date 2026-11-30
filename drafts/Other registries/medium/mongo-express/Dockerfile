@@ -10,7 +10,7 @@ USER root
 # npm cache lives in /tmp, never /config or /app
 ENV npm_config_cache=/tmp/npm-cache
 
-# UNVERIFIED: the Node version in the python-node base must be >= 18.18 (npm engines).
+# UNVERIFIED: the Node version in the python base must be >= 18.18 (npm engines).
 # UNVERIFIED: the tarball ships LICENSE and no lockfile, so npm install is used instead of npm ci.
 RUN \
   echo "**** fetch mongo-express ${VERSION} from npm ****" && \

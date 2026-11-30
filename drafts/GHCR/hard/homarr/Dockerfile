@@ -3,7 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 ARG VERSION
 ARG TARGETARCH
 
-# UNVERIFIED: Node major in python-node must be 24 (upstream uses node:24).
+# UNVERIFIED: Node major in python must be 24 (upstream uses node:24).
 ENV \
     HOME=/config \
     NODE_ENV=production \

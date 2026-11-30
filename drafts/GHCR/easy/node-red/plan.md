@@ -35,10 +35,10 @@ Files in `apps/node-red/`:
 
 ## 3. Base image
 
-- Draft says runtime image `ghcr.io/trueforge-org/python-node`. The protocol table maps Node-only apps to `ghcr.io/trueforge-org/ubuntu`, and Node-RED needs no Python.
-- Decision needed: Node-RED needs Node 24 (the upstream base). The ContainerForge `ubuntu` base has no Node, so the build must install it. The only ContainerForge base in this repo that ships Node is `python-node` (used by `apps/budge` and `apps/changedetection`). Its Node version is UNVERIFIED as a pin; a comment in `apps/budge/Dockerfile` refers to "Node 24" on this base, which matches upstream's `node:24`. The `python-node` image has no `apps/python-node` folder in this repo, so the digest comes from `apps/budge/Dockerfile` (confirmed identical).
+- Draft says runtime image `ghcr.io/trueforge-org/python`. The protocol table maps Node-only apps to `ghcr.io/trueforge-org/ubuntu`, and Node-RED needs no Python.
+- Decision needed: Node-RED needs Node 24 (the upstream base). The ContainerForge `ubuntu` base has no Node, so the build must install it. The only ContainerForge base in this repo that ships Node is `python` (used by `apps/budge` and `apps/changedetection`). Its Node version is UNVERIFIED as a pin; a comment in `apps/budge/Dockerfile` refers to "Node 24" on this base, which matches upstream's `node:24`. The `python` image has no `apps/python` folder in this repo, so the digest comes from `apps/budge/Dockerfile` (confirmed identical).
 - Recommended: `FROM ghcr.io/trueforge-org/python:3.15.2` (the digest from the brief), since it is the existing Node base in the repo and avoids a second Node install. Record the Node version in the PR.
-- Closest sibling: `apps/budge` (python-node, npm install of an app, `USER root` for install then `apps`).
+- Closest sibling: `apps/budge` (python, npm install of an app, `USER root` for install then `apps`).
 
 ## 4. Dockerfile
 
@@ -123,7 +123,7 @@ filePaths:
 
 ## 10. Risks, caveats and open questions
 
-- **Base choice.** python-node versus ubuntu (section 3). Decide before writing the Dockerfile. Node version of python-node is UNVERIFIED.
+- **Base choice.** python versus ubuntu (section 3). Decide before writing the Dockerfile. Node version of python is UNVERIFIED.
 - **Userdir.** Node-RED's default user dir is `~/.node-red`, and upstream uses `/data`. Confirm the `--userDir` flag and that it works with the packaged install.
 - **Palette installs.** A read-only `/config` breaks palette installs (draft). Document in the PR that `/config` must be writable for this feature.
 - **No login.** The editor on 1880 is open by default. Document the reverse-proxy or `adminAuth` setting in the PR; do not enable auth by default without a decision.

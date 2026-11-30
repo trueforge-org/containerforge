@@ -22,7 +22,7 @@ Fetched 2026-11-26.
 | https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu | containerforge apps/<base> link |
 | https://github.com/SoulRaven80/wdosg/archive/refs/tags/v${VERSION#v}.tar.gz | placeholder archive download |
 | http://127.0.0.1:3001/ | localhost / 127.0.0.1 |
-| ghcr.io/trueforge-org/python-node, ghcr.io/trueforge-org/ubuntu | ghcr image refs, not web pages |
+| ghcr.io/trueforge-org/python, ghcr.io/trueforge-org/ubuntu | ghcr image refs, not web pages |
 | docker.io/soulraven1980/wdosg:latest | image ref, covered by the Docker Hub page |
 
 ## Fetch failures

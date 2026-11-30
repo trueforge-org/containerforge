@@ -18,7 +18,7 @@
 | Database | Docs show `DATABASE_CLIENT=postgres` (5432) or `mysql` (3306). The default project config uses SQLite when no DB env is set (UNVERIFIED for 5.63; check `config/database.*` of the scaffolded project). Chart: PostgreSQL via `DATABASE_*`. |
 | Data and writes | Project directory is `/srv/app` in the chart. Uploads: `public/uploads`. Docs also mention `/opt/app/public/uploads` (dev layout). Cache and build output locations for 5.63 are UNVERIFIED. |
 | Dependencies | `postgresql` (exists as `apps/postgresql`). Optional, not required: SQLite works without it. |
-| UNVERIFIED | (a) the `create-strapi` (or `strapi new`) flags for a non-interactive scaffold with no network DB; (b) which paths Strapi writes at runtime (`.strapi`, `.cache`, `dist`, `public/uploads`); (c) whether the package ships `ee/` code that changes the LICENSE field; (d) the Node major of the `python-node` base (section 3). |
+| UNVERIFIED | (a) the `create-strapi` (or `strapi new`) flags for a non-interactive scaffold with no network DB; (b) which paths Strapi writes at runtime (`.strapi`, `.cache`, `dist`, `public/uploads`); (c) whether the package ships `ee/` code that changes the LICENSE field; (d) the Node major of the `python` base (section 3). |
 
 ## 2. Target layout
 
@@ -190,7 +190,7 @@ Draft expectations reconciled: the chart runs as UID 0 with `readOnlyRootFilesys
 
 ## 10. Risks, caveats and open questions
 
-- Node 22 to 26 is required (`engines`). The `python-node` base major is UNVERIFIED. If it is below 22, the base cannot be used; the fallback (an ubuntu base with a pinned Node 22 install) is a larger decision that needs the user's approval.
+- Node 22 to 26 is required (`engines`). The `python` base major is UNVERIFIED. If it is below 22, the base cannot be used; the fallback (an ubuntu base with a pinned Node 22 install) is a larger decision that needs the user's approval.
 - The admin build runs at image build time (section 4). The draft said so, but the third-party upstream Dockerfile does not show a build step (UNVERIFIED for 5.63).
 - Image size and build time: the admin build is slow and the image is large.
 - PostgreSQL is optional; SQLite is the default. The chart enables PostgreSQL, so DB-backed config is a separate test case and not covered by this suite.

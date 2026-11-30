@@ -34,8 +34,8 @@ No `defaults/` (config comes from env). No `etc/`, `health/`, `root/`. No `DOWNS
 ## 3. Base image
 
 - Build and final stage: `ghcr.io/trueforge-org/python:3.15.2` (node sibling, as the draft says). Alternative: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` (has Node 26.13.1, no Python). Pick the ubuntu base if Python is not needed; this app is Node only.
-- Node version in `python-node` is UNVERIFIED: `apps/budge` comments say "Node 24" for its base, so check `node --version` in the base before building.
-- Closest siblings: `apps/budge` (Node app on `python-node`, `/config` for the SQLite DB via `start.sh`), `apps/changedetection` (node).
+- Node version in `python` is UNVERIFIED: `apps/budge` comments say "Node 24" for its base, so check `node --version` in the base before building.
+- Closest siblings: `apps/budge` (Node app on `python`, `/config` for the SQLite DB via `start.sh`), `apps/changedetection` (node).
 
 ## 4. Dockerfile
 
@@ -61,7 +61,7 @@ No `defaults/` (config comes from env). No `etc/`, `health/`, `root/`. No `DOWNS
    VOLUME /config
    WORKDIR /app
    ```
-   No `EXPOSE` (no ports). Upstream `ENTRYPOINT ["./start_bot.sh"]` is replaced by `start.sh` at `/`: do not set `ENTRYPOINT` or `CMD`, because the base entrypoint (`apps/ubuntu/entrypoint.sh`) runs `exec /start.sh` when present. This also applies if `python-node` keeps that entrypoint (UNVERIFIED).
+   No `EXPOSE` (no ports). Upstream `ENTRYPOINT ["./start_bot.sh"]` is replaced by `start.sh` at `/`: do not set `ENTRYPOINT` or `CMD`, because the base entrypoint (`apps/ubuntu/entrypoint.sh`) runs `exec /start.sh` when present. This also applies if `python` keeps that entrypoint (UNVERIFIED).
 
 ## 5. docker-bake.hcl
 

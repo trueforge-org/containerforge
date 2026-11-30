@@ -27,8 +27,8 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Node.js app that calls PlatformIO, a Python tool, so python-node covers both.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js app that calls PlatformIO, a Python tool, so python covers both.
 
 ## Package requirements
 

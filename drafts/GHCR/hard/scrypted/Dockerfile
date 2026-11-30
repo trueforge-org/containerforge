@@ -1,4 +1,4 @@
-# UNVERIFIED: base and digest taken from plan.md section 3 (python-node 3.15.2).
+# UNVERIFIED: base and digest taken from plan.md section 3 (python 3.15.2).
 # Confirm the image provides Node and npm at the expected major version before the first build.
 FROM ghcr.io/trueforge-org/python:3.15.2
 

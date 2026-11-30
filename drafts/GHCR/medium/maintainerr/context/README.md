@@ -31,10 +31,10 @@ Fetched 2026-11-26. Sources taken from draft.md and plan.md.
 | https://hub.docker.com/r/maintainerr/maintainerr | Linked from the docs home; not referenced by the draft or plan. Covered by the docs. |
 | https://api.github.com/repos/Maintainerr/Maintainerr/releases/latest, /license (plan.md) | API variants of pages covered by the release and repo pages. |
 | https://discord.maintainerr.info, features.maintainerr.info, status page | Community links, not needed for the build. |
-| https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu, apps/python-node, apps/changedetection | ContainerForge `apps/<base>` links. |
+| https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu, apps/python, apps/changedetection | ContainerForge `apps/<base>` links. |
 | https://github.com/trueforge-org/forgetool/... (container-settings.schema.json, container-test.schema.json) | forgetool schema URL. |
 | https://cla-assistant.io/trueforge-org/containerforge | CLA link. |
-| ghcr.io/trueforge-org/python-node:3.15.2@sha256:... | Image reference. |
+| ghcr.io/trueforge-org/python:3.15.2@sha256:... | Image reference. |
 | node:26.13.0-alpine | Upstream base image reference (Dockerfile FROM). |
 | docs/project-fireball.md, apps/changedetection, apps/budge, apps/adguardhome-sync | Repo-internal files, not web sources. |
 
@@ -43,4 +43,4 @@ Fetched 2026-11-26. Sources taken from draft.md and plan.md.
 - Release pages v3.33.0 and v3.32.0: pages loaded; the asset file names did not load ("Assets 2"). Plan.md's API check found no release assets.
 - https://registry.npmjs.org/maintainerr: HTTP 404. No npm package, which agrees with plan.md.
 - Docs sub-pages /configuration and /installation: loaded; no data directory path (SQLite file) or log path was stated.
-- The repo Node engine (`package.json` engines) was not shown on the repo page; the Node version in the python-node base remains UNVERIFIED.
+- The repo Node engine (`package.json` engines) was not shown on the repo page; the Node version in the python base remains UNVERIFIED.

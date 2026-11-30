@@ -13,7 +13,7 @@
 Self-hosted Markdown daily notes/tasks app. Quart (async) Python backend with alembic/SQLAlchemy, Vue client built with npm. README: "Current version: 1.0.0-beta.22".
 
 ## Install/build steps (upstream Dockerfile)
-- Stage 1 `FROM nikolaik/python-nodejs:python3.10-nodejs24 AS builder`
+- Stage 1 `FROM nikolaik/pythonjs:python3.10-nodejs24 AS builder`
   - apt: `build-essential libffi-dev`
   - `COPY . .`, `pip install --no-cache-dir -r requirements.txt`
   - `cd client && npm install --prefer-offline --no-audit --legacy-peer-deps`
@@ -81,7 +81,7 @@ Note: verify_env.py reads `API_SECRET_KEY`, `DATABASE_URI`, `DB_ENCRYPTION_KEY` 
 - amd64 listed on Docker Hub tag. Not stated in repo.
 
 ## Gotchas
-- Builder uses `nikolaik/python-nodejs:python3.10-nodejs24`; `npm install --legacy-peer-deps` with lock regeneration (Dockerfile comment).
+- Builder uses `nikolaik/pythonjs:python3.10-nodejs24`; `npm install --legacy-peer-deps` with lock regeneration (Dockerfile comment).
 - Runtime copies only the Python install dir `/usr/local/lib/python3.10/site-packages` and `/usr/local/bin`. Builder path is python3.10.
 - Frontend assets in `/app/dist`.
 - Upstream says `DB_ENCRYPTION_KEY` change makes data undecryptable.

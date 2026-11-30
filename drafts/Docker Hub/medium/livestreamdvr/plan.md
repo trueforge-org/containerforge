@@ -38,15 +38,15 @@ No `defaults/`: Twitch credentials are entered in the app, and the app creates i
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-- Fits because the server is Python (pipenv) and the client and tools are Node. `python-node` already provides both, plus `/app/venv`.
-- Closest sibling: `apps/changedetection` (python-node, venv in `/app/venv`, Node available).
-- Caveat: `apps/changedetection` pins `python-node:3.14.8` because a dependency (litellm) does not support 3.15. Check the upstream `Pipfile` `python_version` before accepting 3.15. Fallback: `ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, copied from that sibling.
+- Fits because the server is Python (pipenv) and the client and tools are Node. `python` already provides both, plus `/app/venv`.
+- Closest sibling: `apps/changedetection` (python, venv in `/app/venv`, Node available).
+- Caveat: `apps/changedetection` pins `python:3.14.8` because a dependency (litellm) does not support 3.15. Check the upstream `Pipfile` `python_version` before accepting 3.15. Fallback: `ghcr.io/trueforge-org/python:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca`, copied from that sibling.
 
 ## 4. Dockerfile
 
-Two stages, because the Node and Python builds are source builds: build stage, then `COPY --from=build` into the final `python-node` stage.
+Two stages, because the Node and Python builds are source builds: build stage, then `COPY --from=build` into the final `python` stage.
 
-1. Build stage: `FROM <python-node> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `ARG LIVESTREAMDVR_SHA256`, `USER root`.
+1. Build stage: `FROM <python> AS build`, `ARG VERSION`, `ARG TARGETARCH`, `ARG LIVESTREAMDVR_SHA256`, `USER root`.
 2. Fetch and verify the release zip:
    ```dockerfile
    RUN curl -fsSL -o /tmp/ldvr.zip \
@@ -63,7 +63,7 @@ Two stages, because the Node and Python builds are source builds: build stage, t
    ```
    `pipenv` itself must be installed first (`/app/venv/bin/pip install pipenv`), and the path of the Pipfile is UNVERIFIED. `streamlink` is listed in the draft as inferred only; confirm it in the Pipfile before adding it.
 5. TwitchDownloaderCLI, per `TARGETARCH`: download URL and checksum UNVERIFIED. Install to `/usr/local/bin/TwitchDownloaderCLI`, `chmod 0755`. Decide on the ttv-lol plugin after reading `docker/fetch-ttv-lol.sh`.
-6. Final stage: `FROM <python-node>` (same digest), then:
+6. Final stage: `FROM <python>` (same digest), then:
    ```dockerfile
    USER root
    RUN apt-get update && \
@@ -245,8 +245,8 @@ Draft security expectations, reconciled:
 
 - The release is from 2025-01-21, about 22 months old. Upstream `master` and `develop` have newer commits. Decide whether to keep this release or pin a newer `master` commit (then use `datasource=git-refs`, as `apps/fenrus` does).
 - The zip contents (built or source) are UNVERIFIED. This decides whether the Node build stage is needed.
-- Python version: `python-node:3.15.2` against the upstream `Pipfile` `python_version` is UNVERIFIED. See section 3 for the fallback.
-- Node version: upstream uses Node 20. The Node version in `python-node` is UNVERIFIED. Yarn availability is UNVERIFIED.
+- Python version: `python:3.15.2` against the upstream `Pipfile` `python_version` is UNVERIFIED. See section 3 for the fallback.
+- Node version: upstream uses Node 20. The Node version in `python` is UNVERIFIED. Yarn availability is UNVERIFIED.
 - TwitchDownloaderCLI and the ttv-lol plugin: per-arch URLs and checksums are UNVERIFIED. If there is no arm64 TwitchDownloaderCLI build, arm64 is blocked. The draft's "amd64: yes, arm64: yes" is not confirmed for this binary.
 - Runs as root upstream, so the app may write into its own folder. Read-only rootfs may fail. UNVERIFIED.
 - No database. Twitch credentials are needed for real use but not to start.

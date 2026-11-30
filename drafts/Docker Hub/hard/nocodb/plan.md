@@ -12,7 +12,7 @@
 | amd64 download | https://github.com/nocodb/nocodb/releases/download/2026.06.1/Noco-linux-x64 (382094806 bytes) |
 | arm64 download | https://github.com/nocodb/nocodb/releases/download/2026.06.1/Noco-linux-arm64 (366545735 bytes) |
 | Checksums | GitHub release asset digests: x64 `sha256:51e481c9bf84fd71d23740e321caa6d327fa54da3a570a02a733bfff4c1aa3c5`, arm64 `sha256:0bc6c238efbf1c0b0c55af1b5dcbbb1cc749ab1ecbff95f69bc46c18cd476090`. No separate checksum file. (For `0.301.5`: x64 `d374da2e...be957`, arm64 `eb7423c2...b1a`.) |
-| Binary type | ELF dynamically linked to glibc (`/lib64/ld-linux-x86-64.so.2` and `/lib/ld-linux-aarch64.so.1`, read from the first bytes). It is a self-contained packaged executable (370 MB), so no Node runtime is needed: `python-node` from the draft is unnecessary. Packaging details: UNVERIFIED. |
+| Binary type | ELF dynamically linked to glibc (`/lib64/ld-linux-x86-64.so.2` and `/lib/ld-linux-aarch64.so.1`, read from the first bytes). It is a self-contained packaged executable (370 MB), so no Node runtime is needed: `python` from the draft is unnecessary. Packaging details: UNVERIFIED. |
 | Upstream Dockerfile | None public (the draft says built in private CI). `docker-compose` samples under the repo were not retrievable at the tag (404). Image facts from the docs: in Docker the data dir is `/usr/app/data/`, default port 8080. |
 | Env vars (docs: self-hosting/environment-variables) | `NC_DB` (connection URL like `pg://host:5432?u=..&p=..&d=..`; if unset a local SQLite db is created in the root folder), `NC_DB_JSON` and `NC_DB_JSON_FILE` (knex JSON), `NC_AUTH_JWT_SECRET` (random if unset), `PORT` (default 8080), `NC_ADMIN_EMAIL` and `NC_ADMIN_PASSWORD` (min 8 chars, upper, number, special), `NC_APP_DATA_DIR` (metadata and app files; default is the working dir; legacy `NC_TOOL_DIR`), `NC_CACHE_REDIS_URL` (legacy `NC_REDIS_URL`), `NC_SITE_URL` (legacy `NC_PUBLIC_URL`), `NC_DISABLE_TELE`. |
 | Draft claims | Port 8080 matches `PORT` default. `/usr/app/data` extra persistence in the chart maps to `/config`. |
@@ -32,7 +32,7 @@ No `defaults/` (the app seeds its own SQLite). No `root/`. No `DOWNSTREAM_CHANGE
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The binary bundles its runtime, glibc is present on Ubuntu, so the draft's `python-node` is not required. Closest sibling: `apps/adguardhome-sync` (single prebuilt binary, per-arch URL).
+`FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The binary bundles its runtime, glibc is present on Ubuntu, so the draft's `python` is not required. Closest sibling: `apps/adguardhome-sync` (single prebuilt binary, per-arch URL).
 
 ## 4. Dockerfile
 

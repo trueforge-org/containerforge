@@ -40,7 +40,7 @@ Files in `apps/ztcuui-aio/`:
 
 - Draft proposes `ghcr.io/trueforge-org/python:3.15.2` with the ubuntu alternative.
 - Preferred: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`, because the zerotier daemon and Node are both needed and python is unused. Node is then installed from the release tarball or apt under root in a build stage.
-- Closest sibling: none confirmed (`apps/changedetection`, `apps/budge` use python-node). UNVERIFIED.
+- Closest sibling: none confirmed (`apps/changedetection`, `apps/budge` use python). UNVERIFIED.
 
 ## 4. Dockerfile
 

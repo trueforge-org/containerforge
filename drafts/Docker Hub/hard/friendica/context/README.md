@@ -25,7 +25,7 @@ Shared index (`/workspaces/containers/docs/context/INDEX.md`): no matches.
 | https://cla-assistant.io/trueforge-org/containerforge | CLA link, not a source |
 | https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu, apps/bookstack, apps/phpmyadmin, apps/mariadb, apps/valkey (plan.md) | containerforge apps links |
 | https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json | forgetool schema URL |
-| ghcr.io/trueforge-org/ubuntu, ghcr.io/trueforge-org/python-node etc. | ghcr image refs, not web pages |
+| ghcr.io/trueforge-org/ubuntu, ghcr.io/trueforge-org/python etc. | ghcr image refs, not web pages |
 | https://files.friendi.ca/friendica-all-in-one-${VERSION}.tar.gz (and .asc, `friendica-full`, `friendica-addons`) | direct archive downloads (recorded in github-friendica-docker.md; not downloaded) |
 | https://github.com/tianon/gosu/releases/download/... | direct binary download (upstream build only) |
 | keyserver.ubuntu.com, keys.openpgp.org | GPG key servers, not sources |

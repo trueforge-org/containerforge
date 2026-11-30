@@ -32,7 +32,7 @@ No `defaults/`: the connection file is optional. No `root/`. No `DOWNSTREAM_CHAN
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The draft proposes `python-node`, but the bundle needs **Node 12**, while that base ships a current Node; the old Node binary is installed separately under `/usr/local/lib/node12` (not `/app`) and used explicitly. Ubuntu base keeps the image small. The runtime for the bundle is glibc (Debian jessie), so it works on Ubuntu 26.04 for amd64. Closest sibling: `apps/kasmvnc` (copies node assets between stages); for prebuilt tarballs `apps/adguardhome-sync`.
+`FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. The draft proposes `python`, but the bundle needs **Node 12**, while that base ships a current Node; the old Node binary is installed separately under `/usr/local/lib/node12` (not `/app`) and used explicitly. Ubuntu base keeps the image small. The runtime for the bundle is glibc (Debian jessie), so it works on Ubuntu 26.04 for amd64. Closest sibling: `apps/kasmvnc` (copies node assets between stages); for prebuilt tarballs `apps/adguardhome-sync`.
 
 ## 4. Dockerfile
 

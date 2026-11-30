@@ -35,11 +35,11 @@ No `defaults/`, `etc/` or `health/` needed. No `root/`. No `DOWNSTREAM_CHANGES.m
 
 - Build stage: `ghcr.io/trueforge-org/python:3.15.2` (Node plus python3 for node-gyp, as the draft proposes; g++/make from apt).
 - Final stage: `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a` (already contains Node under `/usr/local`, plus curl, openssl is added only if missing).
-- Why: the repo table maps Node apps to ubuntu; the Nx build needs Python and a compiler, so only the builder uses python-node. Closest siblings: `apps/it-tools` (node builder stage, runtime stage), `apps/bookstack` (DB-backed web app).
+- Why: the repo table maps Node apps to ubuntu; the Nx build needs Python and a compiler, so only the builder uses python. Closest siblings: `apps/it-tools` (node builder stage, runtime stage), `apps/bookstack` (DB-backed web app).
 
 ## 4. Dockerfile
 
-1. `FROM <python-node> AS builder`, `ARG VERSION`, `USER root`, `ENV HOME=/tmp NX_DAEMON=false npm_config_cache=/tmp/npm`.
+1. `FROM <python> AS builder`, `ARG VERSION`, `USER root`, `ENV HOME=/tmp NX_DAEMON=false npm_config_cache=/tmp/npm`.
 2. `apt-get install -y --no-install-recommends g++ make git openssl` (python3 comes from the base; check before adding).
 3. Download and extract the tag tarball to `/src` with `curl -fsSL`, `tar xzf --strip-components=1`.
 4. `npm ci` then `npm run build:production`; then in `/src/dist/apps/api` copy `package-lock.json`, `.config`, `prisma`, original `package.json` and run `npm ci` and `npm run database:generate-typings`, mirroring upstream.

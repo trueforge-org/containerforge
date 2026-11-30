@@ -37,7 +37,7 @@ No `root/` (never used). No `DOWNSTREAM_CHANGES.md` (not a `FROM` base).
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Reason: the app needs Node for the backend and Python for yt-dlp, and the draft asks for `python-node`. Closest sibling: `apps/budge` (Node backend on python-node, `/config` writes, `start.sh` launches node).
+Reason: the app needs Node for the backend and Python for yt-dlp, and the draft asks for `python`. Closest sibling: `apps/budge` (Node backend on python, `/config` writes, `start.sh` launches node).
 
 ## 4. Dockerfile
 
@@ -49,7 +49,7 @@ Reason: the app needs Node for the backend and Python for yt-dlp, and the draft 
      echo "<sha256>  /tmp/ytdl.zip" | sha256sum -c -
    ```
    `<sha256>` is computed by us from the downloaded zip and must be checked into the Dockerfile. `VERSION` is `4.3.2`. The URL has a `v` prefix, so pass `VERSION` without the `v` and add it in the URL, or pass `v4.3.2` in `docker-bake.hcl` and strip it in the URL (pick one, and keep it the same in both files).
-3. apt, pinned or checked against the base: `ffmpeg`, `atomicparsley`, `unzip` (only if not in base; check first). Do not install packages already in `python-node`.
+3. apt, pinned or checked against the base: `ffmpeg`, `atomicparsley`, `unzip` (only if not in base; check first). Do not install packages already in `python`.
 4. Python: install `yt-dlp` and `pycryptodomex` into the base's venv. Check the base for `/app/venv` (UNVERIFIED in the base Dockerfile). If there is no venv, install with `pip install --no-cache-dir --break-system-packages` only if the base needs it, and record the choice. Use `PIP_CACHE_DIR=/tmp/pip`.
 5. Extract to `/app`: `unzip -q /tmp/ytdl.zip -d /tmp/ytdl && cp -a /tmp/ytdl/. /app/` (or the zip's own layout; check the zip contents first — UNVERIFIED).
 6. Install backend deps and build the frontend only if the zip does not already contain them (UNVERIFIED: whether the release zip ships `backend/public` and `node_modules`). If not, use `npm ci --omit=dev` with `npm_config_cache=/tmp/npm` (node version from base).

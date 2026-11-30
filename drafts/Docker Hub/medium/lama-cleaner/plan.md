@@ -37,7 +37,7 @@ No `defaults/`, `etc/` or `health/`: the app creates its own state under `/confi
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 ```
 
-It fits because the app is a pip package. The base already provides `/app/venv` (created by `python3 -m venv`), `PIP_NO_CACHE_DIR=1`, and `USER apps`. Closest siblings: `apps/changedetection` (python-node, installs into `/app/venv/bin/pip`) for the venv pattern, and `apps/bazarr` for the python base with a runtime-only tree. The `python-node` base is not needed: no Node code.
+It fits because the app is a pip package. The base already provides `/app/venv` (created by `python3 -m venv`), `PIP_NO_CACHE_DIR=1`, and `USER apps`. Closest siblings: `apps/changedetection` (python, installs into `/app/venv/bin/pip`) for the venv pattern, and `apps/bazarr` for the python base with a runtime-only tree. The `python` base is not needed: no Node code.
 
 ## 4. Dockerfile
 

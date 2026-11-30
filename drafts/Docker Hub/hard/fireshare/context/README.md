@@ -25,7 +25,7 @@ Fetched 2026-11-26.
 | https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu | containerforge apps/<base> link |
 | https://github.com/trueforge-org/containerforge/tree/main/apps/python | containerforge apps/<base> link |
 | http://127.0.0.1:5000, http://127.0.0.1:8080/ | localhost / loopback |
-| ghcr.io/trueforge-org/ubuntu, ghcr.io/trueforge-org/python, ghcr.io/trueforge-org/python-node (and :3.14.8@sha256 variant) | ghcr image refs, not web pages |
+| ghcr.io/trueforge-org/ubuntu, ghcr.io/trueforge-org/python, ghcr.io/trueforge-org/python (and :3.14.8@sha256 variant) | ghcr image refs, not web pages |
 
 ## Fetch failures
 

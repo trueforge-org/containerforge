@@ -37,7 +37,7 @@ No `defaults/`, `etc/` or `health/` (no seed files; the app keeps no config on d
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`.
 
-Deviation from the draft: the draft says `python-node`. The repo rule in `.github/agents/container-porter.agent.md` maps "Node" to `ubuntu`, and sibling Node-only apps (`apps/pairdrop`, `apps/it-tools`) use ubuntu. `python-node` is reserved for images that need both Python and Node. Clarkson has no Python step, so `ubuntu` is used. The ubuntu base already ships Node 26.13.1 and npm.
+Deviation from the draft: the draft says `python`. The repo rule in `.github/agents/container-porter.agent.md` maps "Node" to `ubuntu`, and sibling Node-only apps (`apps/pairdrop`, `apps/it-tools`) use ubuntu. `python` is reserved for images that need both Python and Node. Clarkson has no Python step, so `ubuntu` is used. The ubuntu base already ships Node 26.13.1 and npm.
 
 Closest sibling: `apps/pairdrop` (Node on ubuntu, tarball + `npm ci --omit=dev`, `chown -R apps:apps /app`).
 
@@ -203,7 +203,7 @@ Security expectations (draft): non-root yes (`USER apps`), read-only-rootfs yes 
 ## 10. Risks, caveats and open questions
 
 - Node version (top risk): the app dependency set is from 2020 (Angular build, node-sass era). Node 26 may not build it. If `npm install` or `ng build` fails for Node-version reasons, record it as a blocker. Do not change the dependency set or the Node version silently.
-- Base image deviation: draft said `python-node`, plan uses `ubuntu` per the porter table (Node-only app). Record in the PR.
+- Base image deviation: draft said `python`, plan uses `ubuntu` per the porter table (Node-only app). Record in the PR.
 - Java: flyway needs a JRE. Package name and version on ubuntu 26.04 are UNVERIFIED; check with `apt-cache policy openjdk-21-jre-headless` in the build.
 - Password on the command line: fixed by env vars (section 7), UNVERIFIED for the bundled flyway version.
 - MariaDB required: the container will not be useful without it, and the test has no DB (section 8 exception).
@@ -246,6 +246,6 @@ forgetool containers test --image clarkson:1.1.2 --config ./apps/clarkson/contai
 - Commit and PR title: `feat(clarkson): add new container`.
 - Tell the user about the CLA: https://cla-assistant.io/trueforge-org/containerforge. Only the user can sign it. The `license/cla` check shows status.
 - PR description: fill `.github/PULL_REQUEST_TEMPLATE.md`, keep its sections and checkboxes, tick only what applies. Put `🤖 This PR is AI generated.` in the Notes section.
-- Call out the base image deviation from the draft (`ubuntu` instead of `python-node`) and why.
+- Call out the base image deviation from the draft (`ubuntu` instead of `python`) and why.
 - Untested, to state in the PR: arm64, the Node 26 build, the DB-dependent functional path (narrowed test), and any step not run.
 - Do not check "Built container locally" unless `image-local` was built and the run passed.

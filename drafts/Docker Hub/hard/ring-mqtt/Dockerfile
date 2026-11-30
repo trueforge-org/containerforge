@@ -12,7 +12,7 @@ ENV \
   TMPDIR=/tmp \
   XDG_CACHE_HOME=/tmp/.cache
 
-# UNVERIFIED: Node major of the python-node base (upstream uses Node 22); check `node -v` and package.json engines in the first build.
+# UNVERIFIED: Node major of the python base (upstream uses Node 22); check `node -v` and package.json engines in the first build.
 # Upstream apk list is: tar xz git bash curl jq tzdata mosquitto-clients. Only jq, tzdata and mosquitto-clients are carried over here.
 # UNVERIFIED: no checksum is published for the source tarball or go2rtc assets; pin sha256 values once they are confirmed.
 RUN \

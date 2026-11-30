@@ -1,5 +1,5 @@
 
-# Frontend build (Node) and source fetch. Node comes from the python-node base, which is only used in this stage.
+# Frontend build (Node) and source fetch. Node comes from the python base, which is only used in this stage.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend
 
 ARG VERSION

@@ -33,7 +33,7 @@ No `defaults/`, `etc/`, `health/`, `root/`. No `DOWNSTREAM_CHANGES.md` (not a `F
 
 `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`
 
-Why: Python bridge installed with pip (draft says python runtime image). Load `python-runtime.instructions.md`: `/app/venv` is bundled by the base; treat it as read-only at runtime, install into it at build time as root. Closest siblings: `apps/bazarr` (python, release download, `/app/bin`), `apps/changedetection` (pip into `/app/venv/bin/pip`). Fallback if a pinned dep fails on 3.15: use the 3.14 pin as `apps/changedetection` does (`ghcr.io/trueforge-org/python-node:3.14.8@...` there; the plain `python:3.14.x` digest must be copied from a published tag, UNVERIFIED which exist).
+Why: Python bridge installed with pip (draft says python runtime image). Load `python-runtime.instructions.md`: `/app/venv` is bundled by the base; treat it as read-only at runtime, install into it at build time as root. Closest siblings: `apps/bazarr` (python, release download, `/app/bin`), `apps/changedetection` (pip into `/app/venv/bin/pip`). Fallback if a pinned dep fails on 3.15: use the 3.14 pin as `apps/changedetection` does (`ghcr.io/trueforge-org/python:3.14.8@...` there; the plain `python:3.14.x` digest must be copied from a published tag, UNVERIFIED which exist).
 
 ## 4. Dockerfile
 

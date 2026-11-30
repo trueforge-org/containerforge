@@ -1,6 +1,6 @@
 
 # Draft from plan.md section 4. Not built.
-# Base is python-node, which sibling budge builds on and which ships Node 24 (meets the >=20 engines
+# Base is python, which sibling budge builds on and which ships Node 24 (meets the >=20 engines
 # requirement). The upstream node:22-alpine (musl) image is not copied.
 
 FROM ghcr.io/trueforge-org/python:3.15.2

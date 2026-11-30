@@ -33,7 +33,7 @@ RUN \
     /tmp/*
 
 ############## runtime stage ##############
-# UNVERIFIED: python-node is used because it provides Node 24, which the .deb requires (nodejs >= 24). Plain ubuntu has no Node.
+# UNVERIFIED: python is used because it provides Node 24, which the .deb requires (nodejs >= 24). Plain ubuntu has no Node.
 FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION

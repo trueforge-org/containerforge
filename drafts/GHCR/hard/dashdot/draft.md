@@ -29,7 +29,7 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
+- **Runtime image**: `ghcr.io/trueforge-org/python`
 - **Reason**: Node.js server dashboard.
 
 ## Package requirements
@@ -65,7 +65,7 @@ Things to watch for beyond the security settings. `(inferred)` marks a guess; tr
 
 - caveat: the host stats only show the real host when the host /proc, /sys and disk paths are mounted; without those mounts the dashboard reports the container (inferred).
 - caveat: the project is a single-maintainer Node dashboard at v6.3.4, so its update pace and upstream status should be checked before relying on it.
-- caveat: the Node build runs on the python-node base, so the first image build is slower than the runtime start (inferred).
+- caveat: the Node build runs on the python base, so the first image build is slower than the runtime start (inferred).
 
 ## Fields
 ### Chart / Role

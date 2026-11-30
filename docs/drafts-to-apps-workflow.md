@@ -6,15 +6,14 @@ A plan for future Workflow runs that turn every draft under `drafts/` into a bui
 
 `drafts/<registry>/<difficulty>/<folder>/` holds 678 draft folders (199 `easy`, 232 `medium`, 244 `hard`, 3 `very-hard`). Each has `draft.md`, `plan.md`, `context/`, usually `urls.txt`, and (for 673 of them) first, untested container files written in an earlier pass. The workflow takes each draft through these steps:
 
-1. **Prepare** (once, before any batch): build the work list, settle every target name and clash.
+1. **Prepare** (once, before the first run): build the work list, settle every target name and clash.
 2. Open a draft PR and move the folder to `apps/<app>/`.
-3. Check `plan.md` against the `context/` folder and patch what is wrong.
-4. Update the container files to match the plan (Sonnet).
-5. Build, run and test the image, with a fix loop run by the script (Haiku reports, Sonnet fixes).
-6. Push as it goes. Check CI between containers, and mark the PR ready for review when CI is green.
-7. Clean up after itself, so that only the Ubuntu base image layers are left in Docker, without touching anything the devcontainer uses (see [Clean-up](#clean-up)).
+3. Update the container files to match the existing `plan.md` (Sonnet). The plans are used as they are: there is no plan-check stage.
+4. Build, run and test the image, with a fix loop run by the script (Haiku reports, Sonnet fixes).
+5. Push as it goes. Check CI between containers, and mark the PR ready for review when CI is green.
+6. Clean up after itself, so that only the Ubuntu base image layers are left in Docker, without touching anything the devcontainer uses (see [Clean-up](#clean-up)).
 
-The work runs as many small Workflow runs, one per [batch](#batches) of at most 5 containers, not one run for all 678.
+At most 5 containers are in progress at any time. As soon as one is finished, the next one from the work list is started (see [Rolling window](#rolling-window)).
 
 ## Rules that apply to every step
 
@@ -24,7 +23,7 @@ Ignore `porting/`. Never weaken a test assertion to make it pass. Never force-pu
 
 ## 1. Prepare: work list and order
 
-Prepare runs once, before the first batch, and its result is reviewed by the operator before any branch or PR is made. It may be a small Workflow run of its own or done by hand.
+Prepare runs once, before the first run, and its result is reviewed by the operator before any branch or PR is made. It may be a small Workflow run of its own or done by hand.
 
 Build the list from every folder that has a `plan.md`:
 
@@ -42,7 +41,7 @@ No draft builds `FROM` another draft. They only use existing images (`ubuntu`, `
 
 ### Settle every target before any setup
 
-The target name decides the branch (`port/<app>`), the folder and the PR title, so it must be final before setup. Prepare settles it for every row, not the plan stage:
+The target name decides the branch (`port/<app>`), the folder and the PR title, so it must be final before setup. Prepare settles it for every row:
 
 - **Several targets in one folder.** For example `jupyter` (7 images), the authentik outposts, and `kitchenowl` with `kitchenowl-web`. Each target gets its own row and its own PR. The first target's row gets the `git mv`. The other rows copy only the files they need from the draft folder.
 - **Target clashes.** Two drafts can name the same target (for example the gatus sidecar draft also targets `apps/gatus/`), or the target already exists in `apps/`. Pick a unique name (for example `<app>-<role>`) or mark the row `skipped` with the reason. Never overwrite an existing `apps/<app>/`.
@@ -51,38 +50,32 @@ Save the result to `drafts/worklist.tsv` with the columns `folder`, `difficulty`
 
 ### Already done
 
-At the start of every batch, skip a row when:
+Before a row enters the window, skip it when:
 
 - its `status` is already final (`ready`, `unfixable`, `timed-out` or `skipped`),
 - an open or merged PR already exists for `port/<target>` (record the PR number and carry on from its state),
 - `apps/<target>/` exists on `main` and the folder is gone from `drafts/`,
 - its draft folder has a `result.md` (see [Time limit](#time-limit)).
 
-With these checks, a batch that stopped part-way can be restarted, and the next batch never redoes work.
+With these checks, a run that stopped part-way can be restarted, and a new run never redoes work.
 
 ## 2. Models and their jobs
 
 | Stage | Model | Reads | Writes | Must not |
 | --- | --- | --- | --- | --- |
 | Setup | Haiku | the work-list row, the PR template | branch, worktree, `git mv`, draft PR | Change any file content |
-| Plan | Sonnet for `easy`, Opus for `medium` and up | `context/*`, [`docs/context/INDEX.md`](context/INDEX.md) for shared sources, the current `plan.md` and draft files, `draft.md` only if something is unclear | `plan.md` only, by targeted edits | Rewrite `plan.md` in full, edit any other file |
-| Implement | Sonnet | `plan.md`, a close sibling under `apps/` | `Dockerfile`, `docker-bake.hcl`, `settings.yaml`, `container-test.yaml`, `start.sh`, `defaults/`, `root/`, `etc/` and so on | Edit `draft.md` |
+| Implement | Sonnet | `plan.md`, `context/*` when the plan is unclear or wrong, a close sibling under `apps/` | `Dockerfile`, `docker-bake.hcl`, `settings.yaml`, `container-test.yaml`, `start.sh`, `defaults/`, `root/`, `etc/` and so on | Edit `draft.md` |
 | Build and test | Haiku (`agentType: 'haiku-triage'`), started by the script | the app folder | nothing | Fix anything |
 | Fix | Sonnet, a new agent for each round, started by the script | the Haiku summary, `git log` of the branch, the files it needs | the smallest fix inside `apps/<app>/` | Weaken a test |
 | CI check, clean-up, progress | Haiku | `gh` output, Docker state | PR state, `drafts/progress.md`, `result.md` | Fix anything |
 
 Every agent returns a small fixed-format result (the `schema` option), never free text or logs. Every agent that works on a container also returns `startedAt` and `endedAt` from `date +%s`, because the script itself cannot read the clock (see [Time limit](#time-limit)).
 
-### Plan: check and patch `plan.md`
-
-The plans were already written in an earlier pass (median 12 KB). Writing them out in full again would cost about 3 to 4k output tokens per draft. So the plan agent **checks and patches**: it checks every fact against the sources in `context/` and fixes only what is wrong, with targeted edits. It checks the version and renovate annotation, license, download and checksum source, base image (the current `ghcr.io/trueforge-org/...` digest), ports, environment variables, `/config` layout, dependencies, architectures, target file list, test assertions and readiness log line. Anything it cannot verify is marked `UNVERIFIED`, and open questions are listed at the end. It returns a short list of what it changed.
-
-`easy` drafts use Sonnet for this stage, and `medium`, `hard` and `very-hard` use Opus.
-
-
 ### Implement: update the files
 
 Sonnet brings every file except `draft.md` in line with `plan.md`, commits `feat(<app>): add container files` and pushes. It does not build or test. The script does that next.
+
+The plans are not checked by a separate stage. When `plan.md` is unclear, or contradicts `context/` or a sibling app, Sonnet follows the sources, does not edit `plan.md`, and notes the difference in the PR body.
 
 ### The fix loop, run by the script
 
@@ -104,12 +97,12 @@ The script runs the loop itself, so it can count rounds and time without trustin
 
 The workflow may give up on a container that takes too long, even before the round limit is reached.
 
-- **Budget:** 2 hours of active time per container by default (see the open questions). Active time is the sum of `endedAt - startedAt` of every agent that worked on that container: plan, implement, build and fix rounds, and CI fixes. Waiting in a queue or for CI does not count, so a container is not punished for the ones ahead of it or for a slow CI runner.
+- **Budget:** 2 hours of active time per container by default (see the open questions). Active time is the sum of `endedAt - startedAt` of every agent that worked on that container: setup, implement, build and fix rounds, and CI fixes. Waiting in a queue or for CI does not count, so a container is not punished for the ones ahead of it or for a slow CI runner.
 - **When it is checked:** by the script, before each round and before each CI fix. A step that is already running is not interrupted. The budget is checked when that step ends.
 - **When the budget is used up:**
   1. Stop work on the container and set its status to `timed-out`.
   2. Commit and push any finished work on `port/<app>`, as a `fix(<app>): wip <reason>` commit if it is mid-fix. Never leave work only in the worktree.
-  3. Write `result.md` in the container's original draft folder, `drafts/<registry>/<difficulty>/<folder>/result.md`, in the main checkout. Commit it to `main` together with `drafts/progress.md` at the end of the batch (see [Progress and reporting](#7-progress-and-reporting)), never on the `port/<app>` branch.
+  3. Write `result.md` in the container's original draft folder, `drafts/<registry>/<difficulty>/<folder>/result.md`, in the main checkout. Commit it to `main` together with `drafts/progress.md` (see [Progress and reporting](#7-progress-and-reporting)), never on the `port/<app>` branch.
   4. Add a timed-out note to the PR body with a link to that `result.md`. The PR stays a draft.
   5. The container is abandoned, so [clean-up](#clean-up) A runs.
 
@@ -146,17 +139,16 @@ Steps, in order, each one in that worktree:
    ```
 
    Fill the body from [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md) and keep all its sections. Check "🧰 New container/image", leave the test boxes empty, and put `🤖 This PR is AI generated.` in Notes, with the source draft path and difficulty. Return the PR number to the script.
-3. **Plan.** The plan agent patches `plan.md`. Commit `docs(<app>): update plan` and push.
-4. **Implement.** Sonnet updates the files. Commit `feat(<app>): add container files` and push.
-5. **Fix loop.** As described in [the fix loop](#the-fix-loop-run-by-the-script). When handing off in the middle of the loop is safer than holding changes, commit `fix(<app>): wip <reason>`.
-6. **Clean up the folder.** `draft.md`, `plan.md`, `context/` and `urls.txt` are not app files. By default, remove them in a commit `chore(<app>): remove draft notes` once the local loop is green. Put a short summary of the plan (version, sources, open questions) in the PR body. They stay in the git history. See the open questions below.
-7. **Update the PR body.** Check only the boxes that really apply ("Built container locally", "Ran container tests", "Checked container logs for errors"). Name anything that was not tested, such as arm64 or a database-dependent narrowed test.
-8. **Hand over to CI.** Set the row's status to `ci-pending` and move on to the next container. The worktree and the local image stay until the clean-up.
-9. **CI check** (see [CI checks between containers](#ci-checks-between-containers)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
+3. **Implement.** Sonnet updates the files. Commit `feat(<app>): add container files` and push.
+4. **Fix loop.** As described in [the fix loop](#the-fix-loop-run-by-the-script). When handing off in the middle of the loop is safer than holding changes, commit `fix(<app>): wip <reason>`.
+5. **Clean up the folder.** `draft.md`, `plan.md`, `context/` and `urls.txt` are not app files. By default, remove them in a commit `chore(<app>): remove draft notes` once the local loop is green. Put a short summary of the plan (version, sources, open questions) in the PR body. They stay in the git history. See the open questions below.
+6. **Update the PR body.** Check only the boxes that really apply ("Built container locally", "Ran container tests", "Checked container logs for errors"). Name anything that was not tested, such as arm64 or a database-dependent narrowed test.
+7. **Hand over to CI.** Set the row's status to `ci-pending` and move on to the next container. The worktree and the local image stay until the clean-up.
+8. **CI check** (see [CI checks](#ci-checks)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
    - **Real failure:** fetch `gh run view <run-id> --log-failed --job <job-id>` and have Haiku shorten it to the same summary format as a local round. The container goes to the front of the queue for fix rounds. These rounds count towards the 10-round limit and the time budget.
    - **Infra noise** (registry rate limit, runner lost, cache, attestation): run `gh run rerun <run-id> --failed` once, then treat a second failure as real.
-10. **Mark ready.** When all required checks are green, run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". [`.github/labels.yaml`](../.github/labels.yaml) has no "ready for review" label. If you also want a label, add it there first, then run `gh pr edit <pr> --add-label <label>`.
-11. **Finish.** Check that the clean-up left only Ubuntu layers and that the devcontainer is untouched, set the row's status to `ready`, and move on.
+9. **Mark ready.** When all required checks are green, run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". [`.github/labels.yaml`](../.github/labels.yaml) has no "ready for review" label. If you also want a label, add it there first, then run `gh pr edit <pr> --add-label <label>`.
+10. **Finish.** Check that the clean-up left only Ubuntu layers and that the devcontainer is untouched, set the row's status to `ready`, and move on.
 
 One PR changes exactly one `apps/<app>/` folder and the matching removal under `drafts/`. Never bundle apps.
 
@@ -223,33 +215,44 @@ The clean-up prunes the build cache that every build uses, so it only runs in th
 
 ## 4. Concurrency
 
-The Workflow engine runs at most `min(16, CPUs - 2)` agents at the same time. On the current devcontainer host (6 CPUs) that is **4**. It also has no lock primitive, so the script builds its own scheduling:
+The Workflow engine runs at most `min(16, CPUs - 2)` agents at the same time. On the current devcontainer host (6 CPUs) that is **4**. It also has no lock primitive, so the script builds its own scheduling.
 
-- **The serial build loop is the build lock.** One loop in the script handles one container at a time: implement, fix rounds, CI fix rounds, clean-ups. Because only this loop builds or cleans up, no two builds ever share the Docker daemon, as the protocol requires.
-- **Plan ahead.** While the loop works on container *n*, the script has already started setup and plan for containers *n+1* to *n+3*, each in its own worktree. 1 build agent plus 3 planning agents fill the 4 slots. A smaller `planAhead` is needed on a host with fewer CPUs.
-- **Order is kept.** The loop takes containers in `worklist.tsv` order. Only containers sent back by a CI failure jump to the front.
+### Rolling window
 
-### CI checks between containers
+**At most 5 containers are open at the same time.** A container is open from the moment its setup starts until it has a final status: `ready`, `unfixable`, `timed-out` or `skipped`. A `ci-pending` container is still open and keeps its slot.
 
-No agent sits and waits for CI. Waiting would hold one of the 4 agent slots for 20 minutes or more per PR. Instead:
+- **Refill:** as soon as a container gets a final status, its slot is free, and the next row of `worklist.tsv` enters the window right away. Its setup (worktree, `git mv`, draft PR) starts at once, next to whatever is building.
+- **Order is kept:** new rows always come from the top of the work list. If a row is skipped by the [already done](#already-done) checks, the next one takes the slot.
+- **Why 5:** it bounds the open draft PRs, worktrees and local images to 5, and a mistake in the prompts affects at most a few PRs before someone notices.
 
-- **Between two containers**, the loop starts one Haiku agent that checks every `ci-pending` PR once, with `gh pr checks <pr>` (no `--watch`), and returns one line per PR: `green`, `pending`, `real failure` or `infra noise`. The loop then handles each one: mark ready and clean-up B, re-run once, or queue fix rounds at the front.
-- **At the end of a batch**, while PRs are still `pending`, one Haiku agent polls them quietly: a shell loop that runs `gh pr checks` every 60 seconds and prints only the final state, for at most 45 minutes. It then returns the same one-line results, and the loop handles them. This poll runs once per batch.
-- PRs still pending after that stay `ci-pending` in the work list. The next batch checks them first.
+### The serial build loop is the build lock
 
-### Batches
+One loop in the script works on one open container at a time: implement, fix rounds, CI fix rounds and clean-ups. Because only this loop builds or cleans up, no two builds ever share the Docker daemon, as the protocol requires. Setup agents run next to it, because they do not use Docker.
 
-**A batch is at most 5 containers.** Each Workflow run handles one batch, passed in through `args`, for example `{ size: 5 }`. The run takes the next 5 open rows of `worklist.tsv` in order, plus any `ci-pending` rows from earlier batches.
+The loop picks its next container in this order:
 
-- **Why small:** every batch ends with a natural review point. The operator can look at 5 PRs, stop, adjust the plan or the prompts, and start the next batch. A mistake in the prompts costs at most 5 PRs.
-- **Agent limit:** a batch uses at most about 5 × (5 + 2 × 10 rounds) = 125 agents, far below the 1000-agent limit of a run, so the script does not need to count agents.
-- **Plan ahead:** with 5 containers, plan-ahead covers most of the batch while the first container builds. `planAhead` stays at 3.
-- **Number of runs:** 678 containers make about 136 batches. Builds run one at a time at about 15 to 30 minutes each, so all of them take roughly 7 to 14 days of running time in total. Start the next batch with a new run, by hand or with `/loop`.
-- **The first batch is the pilot:** the first 5 `easy` drafts. Check those PRs by hand before starting the second batch.
+1. a container sent back by a CI failure,
+2. the earliest open container that has not been built yet.
+
+### CI checks
+
+No agent sits and waits for CI while other work is possible. Waiting would hold one of the 4 agent slots for 20 minutes or more per PR. Instead:
+
+- **Between two containers**, the loop starts one Haiku agent that checks every `ci-pending` PR once, with `gh pr checks <pr>` (no `--watch`), and returns one line per PR: `green`, `pending`, `real failure` or `infra noise`. The loop then handles each one: mark ready and clean-up B (which frees the slot), re-run once, or queue fix rounds at the front.
+- **When there is nothing to build**, because every open container is `ci-pending`, one Haiku agent polls them quietly: a shell loop that runs `gh pr checks` every 60 seconds and prints only the final state. It returns as soon as any PR is green or has failed, or after at most 30 minutes, with the same one-line results. A freed slot is then refilled at once.
+
+### Length of a run
+
+A single Workflow run may start at most 1000 agents. A container takes about 4 agents (setup, implement, finish, clean-up) plus 2 per round (Haiku and Sonnet fix) plus its share of CI checks, so at most about 30 with all 10 rounds used.
+
+- The script counts the agents it has started. When fewer than 150 remain (5 open containers × 30), it stops refilling the window. It finishes the open containers, commits progress and returns, logging how far it got.
+- The next run continues from the work list. Open `ci-pending` containers of the previous run enter its window first.
+- Builds run one at a time at about 15 to 30 minutes each, so all 678 take roughly 7 to 14 days of running time, spread over several runs. Start each new run by hand or with `/loop`.
+- **Pilot:** the first run uses `args: { maxContainers: 5 }`, so it stops refilling after 5 containers. Check those PRs by hand before starting the full run.
 
 ## 5. Base images and downstream impact
 
-No draft is used as a `FROM` base by another draft (see [Prepare](#1-prepare-work-list-and-order)). If a plan agent finds one, it marks the row and the operator moves it ahead of its consumers. Write `apps/<app>/DOWNSTREAM_CHANGES.md` only when an existing app under `apps/` is affected, as `copilot-instructions.md` describes.
+No draft is used as a `FROM` base by another draft (see [Prepare](#1-prepare-work-list-and-order)). If the implement agent finds one, it marks the row and the operator moves it ahead of its consumers. Write `apps/<app>/DOWNSTREAM_CHANGES.md` only when an existing app under `apps/` is affected, as `copilot-instructions.md` describes.
 
 ## 6. Workflow script outline
 
@@ -258,57 +261,65 @@ Load the `workflow-authoring` skill before writing the real script. This is only
 ```js
 export const meta = {
   name: 'drafts-to-apps',
-  description: 'Port one batch of drafts to apps/<app>: plan, implement, test, open PRs, check CI',
+  description: 'Port drafts to apps/<app> in a rolling window of 5: implement, test, open PRs, check CI',
   phases: [
-    { title: 'Prepare' }, { title: 'Plan' }, { title: 'Build' }, { title: 'CI' }, { title: 'Report' },
+    { title: 'Prepare' }, { title: 'Setup' }, { title: 'Build' }, { title: 'CI' }, { title: 'Report' },
   ],
 }
 
-// args: { size = 5 (max 5), planAhead = 3, maxRounds = 10, budgetSeconds = 7200 }
+// args: { window = 5 (max 5), maxContainers = Infinity, maxRounds = 10, budgetSeconds = 7200 }
 // No Date.now(): every container agent returns { startedAt, endedAt } from `date +%s`,
 // and the script adds them up per container for the time budget.
+// The script counts agent() calls and stops refilling the window below 150 left.
+// No plan-check stage: plan.md is used as it is.
 //
-// Prepare (haiku): read drafts/worklist.tsv, apply the "already done" checks,
-//   return the next `size` open rows in order, plus the ci-pending rows of earlier batches.
-//   Check those ci-pending rows first.
+// Prepare (haiku): read drafts/worklist.tsv, apply the "already done" checks, return the
+//   open rows in order, with ci-pending rows from earlier runs first.
 //
-// Plan ahead (up to planAhead containers in front of the build loop):
-//   setup – haiku: worktree, git mv, commit, push, gh pr create --draft → { pr }
-//   plan  – sonnet (easy) or opus (medium+): patch plan.md, commit, push → { changes }
+// open = []                                   // at most `window` containers
+// refill(): while open.length < window and rows are left:
+//   take the next row; start setup right away (haiku, not awaited by the loop):
+//     worktree, git mv, commit, push, gh pr create --draft → { pr }
 //
-// Build loop, one container at a time (this loop is the build lock):
-//   implement – sonnet: update files, commit, push
-//   rounds    – up to maxRounds and budgetSeconds:
-//                 agent(..., { agentType: 'haiku-triage', schema: ROUND }) → summary
-//                 if green: break
-//                 agent(fix prompt with summary + git log, { model: 'sonnet' })
-//   finish    – sonnet: remove draft notes, update PR body; status ci-pending
-//   on unfixable / timed-out / error:
-//                 push wip; for timed-out write drafts/.../<folder>/result.md on main;
-//                 clean-up (A)
-//   between containers:
-//                 haiku: gh pr checks for every ci-pending PR (one pass, no --watch)
-//                   green       → gh pr ready, clean-up (B), status ready
-//                   real fail   → shorten log, put container at the front for fix rounds
-//                   infra noise → gh run rerun --failed once
+// Build loop (this loop is the build lock):
+//   refill()
+//   pick: a container sent back by CI first, else the earliest open one not built yet
+//   if one was picked:
+//     await its setup
+//     implement – sonnet: update files, commit, push
+//     rounds    – up to maxRounds and budgetSeconds:
+//                   agent(..., { agentType: 'haiku-triage', schema: ROUND }) → summary
+//                   if green: break
+//                   agent(fix prompt with summary + git log, { model: 'sonnet' })
+//     finish    – sonnet: remove draft notes, update PR body; status ci-pending
+//     on unfixable / timed-out / error:
+//                   push wip; for timed-out write drafts/.../<folder>/result.md on main;
+//                   clean-up (A); final status → slot is free
+//     CI check  – haiku: one gh pr checks pass over every ci-pending PR
+//   else (every open container is ci-pending):
+//     CI poll   – haiku: quiet poll, returns on the first change or after ≤30 min
+//   handle CI results:
+//     green       → gh pr ready, clean-up (B), status ready → slot is free
+//     real fail   → shorten log, send the container back for fix rounds
+//     infra noise → gh run rerun --failed once
+//   every 5 final statuses: haiku commits drafts/progress.md, worklist.tsv and any
+//     result.md to main
+//   stop when the work list is empty and no container is open
 //
-// End of batch: one quiet CI poll (≤45 min) for ci-pending PRs, handled as above;
-//   still pending → stays ci-pending for the next batch.
-//   haiku commits drafts/progress.md, worklist.tsv and any result.md to main.
 // Clean-up only ever removes the run's own objects (see the Clean-up section).
-// After the last batch: docker buildx rm drafts-to-apps.
+// After the last run: docker buildx rm drafts-to-apps.
 //
 // Each row returns { app, difficulty, pr, status, rounds, activeSeconds, notes }, where
 // status is 'ready' | 'ci-pending' | 'unfixable' | 'timed-out' | 'skipped'.
 // Report: write drafts/progress.md and return the summary table.
 ```
 
-Restart a stopped batch with `resumeFromRunId`. The [already done](#already-done) checks also make a new run safe.
+Restart a stopped run with `resumeFromRunId`. The [already done](#already-done) checks also make a new run safe.
 
 ## 7. Progress and reporting
 
-- Keep `drafts/progress.md` and the status columns of `drafts/worklist.tsv` up to date on `main` (one line per container: app, difficulty, PR URL, status, rounds, active time, last error). Commit them to `main` once at the end of each batch, so they never make a container PR touch two folders. Commit any new `result.md` files in the same commit. Only the build loop writes to the main checkout, so these commits never race.
-- At the end of each batch, report the totals per status and per difficulty, and list every `unfixable`, `timed-out`, `skipped` and still `ci-pending` container with its reason. For `timed-out` containers, link their `result.md`.
+- Keep `drafts/progress.md` and the status columns of `drafts/worklist.tsv` up to date on `main` (one line per container: app, difficulty, PR URL, status, rounds, active time, last error). Commit them to `main` after every 5 containers that reach a final status, and at the end of a run, so they never make a container PR touch two folders. Commit any new `result.md` files in the same commit. Only the build loop writes to the main checkout, so these commits never race.
+- At the end of each run, report the totals per status and per difficulty, and list every `unfixable`, `timed-out`, `skipped` and still `ci-pending` container with its reason. For `timed-out` containers, link their `result.md`.
 
 ## 8. Before you start
 
@@ -318,10 +329,10 @@ Restart a stopped batch with `resumeFromRunId`. The [already done](#already-done
 - The run shares the host's Docker daemon with the devcontainer, through the mounted socket. Before the first container:
   - Save a baseline of what already exists, so the [clean-up](#clean-up) never removes it: `docker images -aq`, `docker ps -aq` and `docker volume ls -q`, each to a file in the run's state folder (not under `apps/` or `drafts/`).
   - Make sure the Ubuntu base image is in the daemon, at the digest the apps use. If `ghcr.io/trueforge-org/ubuntu` is already there, leave it exactly as it is: it is a protected object, so do not re-pull, retag or update it. Only if it is missing, pull it once, for example `docker pull ghcr.io/trueforge-org/ubuntu:26.04@sha256:…`. From then on it is protected like the rest. App images share its layers, so those layers stay when an app image is removed.
-  - Create the run's own builder: `docker buildx create --name drafts-to-apps --driver docker-container`. Do not make it the default builder, so the devcontainer keeps using `default`. After the last batch, remove it with `docker buildx rm drafts-to-apps`.
-- Check the number of CPUs (`nproc`) and set `planAhead` to `min(16, CPUs - 2) - 1`.
+  - Create the run's own builder: `docker buildx create --name drafts-to-apps --driver docker-container`. Do not make it the default builder, so the devcontainer keeps using `default`. After the last run, remove it with `docker buildx rm drafts-to-apps`.
+- Check the number of CPUs (`nproc`). The engine runs at most `min(16, CPUs - 2)` agents at once, and the run needs at least 2 (one build agent and one setup or CI agent).
 - Tell the user about the Contributor License Agreement. They must sign it themselves at <https://cla-assistant.io/trueforge-org/containerforge>, and the `license/cla` check on each PR shows its status.
-- Cost: 678 drafts means about 678 PRs and CI runs, and roughly 7 to 12 agents per container: Haiku for setup, tests, CI checks and bookkeeping, Sonnet or Opus for the plan, Sonnet for implementing and fixing. The first batch of 5 `easy` drafts is the pilot. Check its PRs by hand before starting the second batch.
+- Cost: 678 drafts means about 678 PRs and CI runs, and roughly 7 to 12 agents per container: Haiku for setup, tests, CI checks and bookkeeping, Sonnet for implementing and fixing. The first run is a pilot of 5 `easy` drafts (see [Length of a run](#length-of-a-run)). Check its PRs by hand before starting the full run.
 - Starting the run is the user's approval to push branches and open PRs. Get that approval explicitly at the start.
 
 ## 9. Open questions for the operator
@@ -331,5 +342,4 @@ Restart a stopped batch with `resumeFromRunId`. The [already done](#already-done
 3. Should the number of open draft PRs be capped? Each `ci-pending` PR keeps its worktree and local image until CI is green.
 4. Should `unfixable` containers stay as draft PRs (default) or be closed, with the draft restored under `drafts/`?
 5. Is 2 hours of active time per container the right budget? Should it depend on difficulty, for example more time for `hard` and `very-hard`?
-6. Plan stage: is Sonnet good enough for `easy` drafts (default), or should Opus check every plan? Patching instead of a full rewrite is the default for both.
-7. Should the next batch start automatically (for example with `/loop`), or only after the operator has checked the previous one?
+6. After the pilot, should the run also pause for a manual check at fixed points (for example after every 50 finished containers), or run on until the work list is empty?

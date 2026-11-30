@@ -1,5 +1,5 @@
 
-# Frontend build. Upstream builds the frontend on node alpine. This stage uses the glibc python-node base instead.
+# Frontend build. Upstream builds the frontend on node alpine. This stage uses the glibc python base instead.
 # UNVERIFIED: the frontend source path (frontend/) and the build output folder (dist/).
 FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend-build
 

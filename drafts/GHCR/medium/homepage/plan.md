@@ -37,20 +37,20 @@ No `defaults/` unless the app needs seeded YAML (see section 7). No `root/`. No 
 ## 3. Base image
 
 - Build stage and final stage: `FROM ghcr.io/trueforge-org/python:3.15.2`. It is the existing node-capable base (budge and diskover use it), and budge's Dockerfile notes Node 24 on it. Node is needed at runtime for the Next.js standalone server, so the final stage needs node too.
-- Rejected: `ubuntu` plus a separate Node install. More work for no gain, and it would duplicate the python-node base's node.
-- Closest sibling: `apps/budge` (python-node, Node build of a web app, `USER apps`, `/config` volume).
-- UNVERIFIED: exact Node major in python-node; confirm with `node -v` in step 2 (must be Node 24 to match upstream).
+- Rejected: `ubuntu` plus a separate Node install. More work for no gain, and it would duplicate the python base's node.
+- Closest sibling: `apps/budge` (python, Node build of a web app, `USER apps`, `/config` volume).
+- UNVERIFIED: exact Node major in python; confirm with `node -v` in step 2 (must be Node 24 to match upstream).
 
 ## 4. Dockerfile
 
-1. Stage `builder` from the python-node digest above:
+1. Stage `builder` from the python digest above:
    - `ARG VERSION`, `USER root`.
    - `ENV NEXT_TELEMETRY_DISABLED=1`. Do not set `CI=true`: the upstream Dockerfile skips install and build when `CI` is `true` (it expects a prebuilt app).
    - Fetch the tag source: `curl -fL https://github.com/gethomepage/homepage/archive/refs/tags/${VERSION}.tar.gz | tar xz -C /src --strip-components=1`.
    - `corepack enable`, `corepack prepare pnpm@latest --activate` (or the pnpm version pinned by the repo's `packageManager` field; read it in step 2).
    - In `/src`: `pnpm install --frozen-lockfile`, `pnpm run build` (produces `.next/standalone` and `.next/static`).
    - Set upstream version metadata if the build reads it: the upstream Dockerfile declares `ARG BUILDTIME`, `VERSION` and `REVISION` (confirmed at v2.8.0); how the build consumes them is UNVERIFIED, so check before wiring them.
-2. Final stage from the same python-node digest:
+2. Final stage from the same python digest:
    - `USER root`.
    - `COPY --from=builder /src/.next/standalone /app`, `COPY --from=builder /src/.next/static /app/.next/static`, `COPY --from=builder /src/public /app/public`.
    - Build-time symlink (matches upstream's runtime symlink without a runtime write): `ln -s /config /app/config`.

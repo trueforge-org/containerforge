@@ -37,12 +37,12 @@ No `defaults/`, `etc/`, `health/`, `root/`. No `DOWNSTREAM_CHANGES.md` (not a FR
 ## 4. Dockerfile
 
 1. `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
-2. Build stage `FROM <python-node> AS build`:
+2. Build stage `FROM <python> AS build`:
    - `curl -fL https://github.com/Phalcode/gamevault-backend/archive/refs/tags/${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1` (no published checksum; record the tarball SHA-256 in the PR).
    - `ENV PNPM_HOME=/tmp/pnpm NPM_CONFIG_PREFIX=/tmp/npm-global PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true`. Use `npm i -g pnpm@<pinned to the upstream Dockerfile, 11>`.
    - `cd /tmp/src && pnpm install --frozen-lockfile && pnpm run build`.
    - `pnpm install --prod --frozen-lockfile` into a clean `prod` directory (or prune) so prod deps are separate from dev.
-3. Final stage `FROM <python-node>`:
+3. Final stage `FROM <python>`:
    - PostgreSQL client: check the base first; install `postgresql-client` only if the app needs `psql`/`pg_dump` and the base lacks it (pin version if from apt).
    - `mkdir -p /app/gamevault-backend && COPY --from=build /tmp/src/dist /app/gamevault-backend/dist` and the prod `node_modules`, `package.json`.
    - License: `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/gamevault-backend/LICENSE` .
@@ -142,7 +142,7 @@ Draft reconciled: draft says chart runs as UID 0 and `runAsNonRoot: false`. This
 
 - Needs human decision, license: the LICENSE file is CC-BY-NC-SA-4.0 (non-commercial), which may not allow redistribution as an image. Confirm before publishing.
 - BLOCKER, DB env names and upload path: not read from source. Read the config reference before writing `start.sh` and `settings.yaml`.
-- BLOCKER, node version: pnpm 11 vs `node:lts-slim`/`python-node` base. Check on the first build.
+- BLOCKER, node version: pnpm 11 vs `node:lts-slim`/`python` base. Check on the first build.
 - The chart's `/logs`, `/media` and `/games` mounts are named but not confirmed as used by the backend. Confirm which the backend writes.
 - A separate GameVault client is needed to browse the library. This image does not provide it (inferred).
 - The pnpm TypeScript build runs at image build time, so the first build is slow.

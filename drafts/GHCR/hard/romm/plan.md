@@ -41,7 +41,7 @@ Files under `apps/romm/`:
 ## 3. Base image
 
 - `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d` as the runtime (copy exactly from the brief). The python base already runs as `apps`, so no `USER` change is needed for the runtime.
-- Frontend build: a separate `node` build stage. Use `FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend-build`, as `apps/changedetection` and other node apps in this repo do (there is no `apps/python-node` folder). Do not run `npm` in the runtime stage.
+- Frontend build: a separate `node` build stage. Use `FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend-build`, as `apps/changedetection` and other node apps in this repo do (there is no `apps/python` folder). Do not run `npm` in the runtime stage.
 - The upstream `FROM python:...-alpine` and `nginx:...-alpine` are musl; they cannot be copied. The nginx binary is built from source in the upstream file with `ngx_http_zip_module`. Either reproduce that in a build stage on ubuntu or drop the zip module if not needed (`UNVERIFIED`).
 - Closest sibling: `apps/bazarr` (python backend), `apps/python` (base) and the python-runtime rules.
 - Base reuse: the ubuntu base is the foundation of python, so do not re-install packages `python` already has.
@@ -51,7 +51,7 @@ Files under `apps/romm/`:
 Step list:
 
 1. `ARG VERSION` (5.4.1), `ARG PIP_VERSION`, `ARG UV_VERSION`; `USER root` for installs.
-2. Frontend build stage: the node-capable `python-node` stage from section 3, `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build` from the 5.4.1 source tarball (`https://github.com/rommapp/romm/archive/refs/tags/5.4.1.tar.gz`). Verify the download against a pinned SHA256 (self-computed, since no upstream checksum is on the release).
+2. Frontend build stage: the node-capable `python` stage from section 3, `npm ci --ignore-scripts --no-audit --no-fund` and `npm run build` from the 5.4.1 source tarball (`https://github.com/rommapp/romm/archive/refs/tags/5.4.1.tar.gz`). Verify the download against a pinned SHA256 (self-computed, since no upstream checksum is on the release).
 3. Backend build stage: `uv sync --frozen --no-cache` into `/app/venv` (not `/src/.venv`). Store the venv under `/app/venv`, never write to it at runtime (python-runtime rule).
 4. APT packages, pinned where they matter and not already in the python base: `libmagic1`, `libarchive-tools`, `mariadb-client-core` or `libmariadb-dev` (check the sibling `bazarr`/`bookstack` for the set they install), `libpq5`, `tzdata`, `p7zip-full` (`7zip` on Alpine). `nodejs` is only needed if the rom_patcher runs at runtime (`UNVERIFIED`); otherwise build it in a build stage.
 5. Copy the backend source to `/app/backend`, frontend `dist` to `/app/frontend` (or nginx root), and the init scripts from `docker/init_scripts` into `/`.

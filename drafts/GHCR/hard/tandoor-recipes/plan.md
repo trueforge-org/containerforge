@@ -33,7 +33,7 @@ No `root/`. No `DOWNSTREAM_CHANGES.md` (not a FROM base).
 ## 3. Base image
 
 - Final stage: `FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d`. Upstream's Python 3.14 is Alpine; ContainerForge's python base is glibc on ubuntu, so the app builds against it. Python 3.15 is a deviation to note (check `requirements.txt` wheels for 3.15 first, UNVERIFIED).
-- Closest siblings: `apps/bazarr` (python app), `apps/changedetection` (python-node, nginx-adjacent), `apps/nextcloud-fpm` (nginx/fpm split).
+- Closest siblings: `apps/bazarr` (python app), `apps/changedetection` (python, nginx-adjacent), `apps/nextcloud-fpm` (nginx/fpm split).
 - nginx: apt on the python base (or on ubuntu if the base lacks it; check first).
 
 ## 4. Dockerfile

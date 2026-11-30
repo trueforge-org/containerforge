@@ -6,7 +6,7 @@
 - api.github.com repo/release endpoints returned 403 (see README).
 
 ## What it is
-- Upstream multi-stage Node image. Not a ContainerForge base; plan uses python-node.
+- Upstream multi-stage Node image. Not a ContainerForge base; plan uses python.
 
 ## Stages
 - Global: `ARG TARGETPLATFORM`.

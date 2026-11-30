@@ -33,7 +33,7 @@ No `defaults/`, `etc/` or `health/` needed: the app creates its own data on firs
 
 `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`
 
-Why this and not `python-node` (the draft's choice): the copilot porter table maps Node to `ghcr.io/trueforge-org/ubuntu`. The ubuntu base already installs Node from its own build (`NODE_VERSION` default `26.13.1` in `apps/ubuntu/docker-bake.hcl`), so `python-node` adds Python that flame does not use. Using ubuntu also keeps the Python-runtime rules out of scope.
+Why this and not `python` (the draft's choice): the copilot porter table maps Node to `ghcr.io/trueforge-org/ubuntu`. The ubuntu base already installs Node from its own build (`NODE_VERSION` default `26.13.1` in `apps/ubuntu/docker-bake.hcl`), so `python` adds Python that flame does not use. Using ubuntu also keeps the Python-runtime rules out of scope.
 
 Closest siblings: `apps/adguardhome-sync` (prebuilt download, `USER apps`, `COPY --chmod`) for layout; `apps/budge` (Node build in the image, `WORKDIR /config`, `EXPOSE`/`VOLUME`) for the Node install pattern.
 

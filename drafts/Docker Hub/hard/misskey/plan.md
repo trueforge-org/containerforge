@@ -12,7 +12,7 @@
 | Download | `https://github.com/misskey-dev/misskey/archive/refs/tags/2026.11.1.tar.gz` (same for both arches). No release binary, so it is a source build. No git submodules (no `.gitmodules`). |
 | Checksum | None published. Pin the sha256 of the tag tarball as an `ARG` (compute at implementation time). UNVERIFIED value. |
 | Upstream Dockerfile | Reviewed `2026.11.0/Dockerfile`: `node:26.13.1-trixie` build stages, `pnpm i --frozen-lockfile`, `pnpm build`, a target-arch stage for native modules, runtime `node:...-slim` with `ffmpeg tini curl libjemalloc2`, `HEALTHCHECK` through `healthcheck.sh`, `CMD ["node", "scripts/start.mjs", "--migrate"]`. |
-| Node and pnpm | `.node-version` is `26.13.1`. `packageManager` is `pnpm@12.17.0`. The `ghcr.io/trueforge-org/python-node` Node version is UNVERIFIED (budge's Dockerfile mentions Node 24). If it is older than 26, install the exact Node from `nodejs.org` or `corepack`, otherwise the build may fail. |
+| Node and pnpm | `.node-version` is `26.13.1`. `packageManager` is `pnpm@12.17.0`. The `ghcr.io/trueforge-org/python` Node version is UNVERIFIED (budge's Dockerfile mentions Node 24). If it is older than 26, install the exact Node from `nodejs.org` or `corepack`, otherwise the build may fail. |
 | Port | 3000/tcp (`port:` in the yml, or `PORT` env, from `packages/backend/src/config.ts`) |
 | Config | YAML. Path is `<rootDir>/.config/default.yml`, or `MISSKEY_CONFIG_YML` (resolved against that dir, so an absolute path like `/config/default.yml` works). Env fallbacks verified in `config.ts`: `MISSKEY_URL`, `DATABASE_DB`, `DATABASE_USER`, `DATABASE_PASSWORD`, `PORT`. The db host and port, and all redis settings (including the password), exist only in the yml. |
 | Data | Local drive files go to `<rootDir>/files` (`InternalStorageService.ts`). |
@@ -37,7 +37,7 @@ apps/misskey/
 
 ## 4. Dockerfile
 
-Stage `build` (python-node):
+Stage `build` (python):
 1. `ARG VERSION`, `ARG TARGETARCH`, `ARG SRC_SHA256`, `USER root`, `ENV NODE_ENV=production`.
 2. `apt-get install -y --no-install-recommends build-essential` (probably present, check), clean lists.
 3. Download the tag tarball, check `SRC_SHA256`, extract to `/app/misskey --strip-components=1`.
@@ -45,7 +45,7 @@ Stage `build` (python-node):
 5. `pnpm i --frozen-lockfile --aggregate-output && pnpm build`. Frontend build is RAM heavy (UNVERIFIED how much; plan for 4 GB or more of build memory).
 6. Prune: `rm -rf .git`, then `pnpm i --frozen-lockfile --prod` for backend only if it works with the workspace (UNVERIFIED), or copy the upstream pattern (separate target-arch stage that installs only `packages/backend` and the two small packages' deps). Prefer copying upstream's two-stage approach, since it is proven.
 
-Final stage (python-node):
+Final stage (python):
 - `USER root`; `apt-get install -y --no-install-recommends ffmpeg tini libjemalloc2` (skip what the base has) and `ln -s /usr/lib/$(uname -m)-linux-gnu/libjemalloc.so.2 /usr/local/lib/libjemalloc.so`.
 - `COPY --from=build --chown=apps:apps /app/misskey /app/misskey`.
 - Symlink writable paths to `/config`: `rm -rf /app/misskey/files && ln -s /config/files /app/misskey/files`. A symlink target that does not exist yet is fine, `start.sh` creates it.
@@ -145,7 +145,7 @@ The draft expects root (UID 0, readOnlyRootFilesystem false, fsGroup 33). Reject
 ## 10. Risks, caveats and open questions
 
 - Long and RAM-heavy build (frontend and `pnpm build` over many packages). arm64 builds under emulation may time out in CI.
-- UNVERIFIED: the Node version on `python-node` (needs 26.13.1 per `.node-version`), the pnpm 12.x install, and whether pruning dev dependencies works with the workspace.
+- UNVERIFIED: the Node version on `python` (needs 26.13.1 per `.node-version`), the pnpm 12.x install, and whether pruning dev dependencies works with the workspace.
 - A federation instance needs a public HTTPS domain, and `url` and `id` cannot change after first start.
 - A DB password on the environment is passed to the process, and the Redis password lands in `/config/default.yml` (mode 600).
 - The stub server adds a code path that only exists for tests and unconfigured starts. It is the same trade-off `apps/mastodon` made.

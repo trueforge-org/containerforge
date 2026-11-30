@@ -34,7 +34,7 @@
 ## 3. Base image
 
 - Final and build stages: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`.
-- Draft proposed `ghcr.io/trueforge-org/python-node` as the runtime image. That is a deviation: this app needs Node and no Python. The porter table maps Node-only apps to ubuntu, so the plan uses ubuntu, and Node 22 is added in the build stage. Decision for the user (section 10): switch to python-node only if it provides Node 22 and the tooling needed.
+- Draft proposed `ghcr.io/trueforge-org/python` as the runtime image. That is a deviation: this app needs Node and no Python. The porter table maps Node-only apps to ubuntu, so the plan uses ubuntu, and Node 22 is added in the build stage. Decision for the user (section 10): switch to python only if it provides Node 22 and the tooling needed.
 - Closest sibling: a Node/Next.js app in `apps/` (search `apps/*/Dockerfile` for `corepack` or `yarn` in the first build step; not done in this plan, UNVERIFIED pattern).
 
 ## 4. Dockerfile
@@ -181,7 +181,7 @@ Security expectations from the chart (draft): runs as root (`runAsUser 0`, `runA
 
 ## 10. Risks, caveats and open questions
 
-- Base-image deviation: draft uses `python-node`; plan uses ubuntu with Node 22 added. User decision needed (section 3).
+- Base-image deviation: draft uses `python`; plan uses ubuntu with Node 22 added. User decision needed (section 3).
 - Node 22 install method: not verified; the apt archive may not carry it. Needs a pinned source with checksum (UNVERIFIED).
 - DB and auth env names: unverified. Blocker until confirmed from docs.linkwarden.app. `settings.yaml` and `start.sh` depend on them.
 - PostgreSQL: must run before start. Prisma migrations run at start. The plan retries; a permanent DB failure should exit non-zero.

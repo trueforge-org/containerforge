@@ -13,7 +13,7 @@ RUN mkdir -p /tmp/src \
       | tar xz -C /tmp/src --strip-components=1
 
 # Same steps as the upstream builder stages.
-# UNVERIFIED: the Node major in python-node (upstream uses node:22). Confirm with `node --version` on the first build.
+# UNVERIFIED: the Node major in python (upstream uses node:22). Confirm with `node --version` on the first build.
 RUN cd /tmp/src/frontend \
  && npm ci \
  && npm run build \

@@ -16,4 +16,4 @@ Source URL(s) + fetch date:
 - Not present: USER, EXPOSE, VOLUME, CMD, HEALTHCHECK.
 
 ## Notes vs plan.md
-- Matches plan section 4 (frontend node stage, `:base` final stage, ENTRYPOINT). Plan uses `node` base via `python-node` (upstream uses `node:24`); plan calls this UNVERIFIED.
+- Matches plan section 4 (frontend node stage, `:base` final stage, ENTRYPOINT). Plan uses `node` base via `python` (upstream uses `node:24`); plan calls this UNVERIFIED.

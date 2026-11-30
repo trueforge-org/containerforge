@@ -27,8 +27,8 @@
 ## Base container
 
 - **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
-- **Runtime image**: `ghcr.io/trueforge-org/python-node`
-- **Reason**: Next.js Node 22 app built at image build time, so python-node provides node.
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Next.js Node 22 app built at image build time, so python provides node.
 
 ## Package requirements
 

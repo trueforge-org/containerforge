@@ -36,8 +36,8 @@ Files in `apps/zwavejs2mqtt/`:
 
 - `FROM ghcr.io/trueforge-org/python:3.15.2`, as the draft proposes.
 - Why: it provides Node for the prebuilt zip, and we keep the ubuntu-based runtime rules. The python part is unused.
-- Open question: the Node major on python-node must be at least the upstream's Node 24 runtime, which we do not reproduce. Confirm the node version in the base before the first build.
-- Closest sibling: any `python-node` app, such as `apps/changedetection` or `apps/budge`.
+- Open question: the Node major on python must be at least the upstream's Node 24 runtime, which we do not reproduce. Confirm the node version in the base before the first build.
+- Closest sibling: any `python` app, such as `apps/changedetection` or `apps/budge`.
 
 ## 4. Dockerfile
 
@@ -102,7 +102,7 @@ Do not run `chown -R` on `/app` if the zip already gives correct ownership. Chec
 - Store data: losing `/config/store` means re-pairing all Z-Wave devices. Document the backup requirement.
 - Upstream Dockerfile runs as root and uses alpine; our Ubuntu base differs. Test that the zip's binaries run on glibc (they are Node JS, so should be fine; verify native `@serialport` bindings are present in the zip).
 - Port 3000 (websocket) comes from the draft only (UNVERIFIED). The draft's `/usr/src/app/store` is the chart path; this image uses `STORE_DIR=/config/store` instead, so existing users must move their data.
-- Node version in `python-node` may not match Node 24 expectations of the zip. Verify at first run.
+- Node version in `python` may not match Node 24 expectations of the zip. Verify at first run.
 - Renovate config not checked.
 
 ## 11. Build and test steps

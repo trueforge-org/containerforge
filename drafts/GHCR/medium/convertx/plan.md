@@ -35,7 +35,7 @@
 
 - Final stage: `FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a`. Upstream uses debian:testing-slim, so ubuntu is a choice, not a copy. The draft calls ubuntu a guess; the reason for ubuntu is that every apt package in the list must be present on it (section 1).
 - Build stage: bun. `oven/bun:1.4.4-slim` (upstream) pinned with a renovate annotation, or a bun binary installed on the ubuntu build stage. `UNVERIFIED: whether bun 1.4.4 runs on ubuntu`.
-- Closest sibling: `apps/python` (apt-based ubuntu with a runtime) and `apps/changedetection` (node or python-node with apt packages). The draft suggests `python-node`; that base has python and node but not the converter set, so `ubuntu` is the better fit.
+- Closest sibling: `apps/python` (apt-based ubuntu with a runtime) and `apps/changedetection` (node or python with apt packages). The draft suggests `python`; that base has python and node but not the converter set, so `ubuntu` is the better fit.
 
 ## 4. Dockerfile
 

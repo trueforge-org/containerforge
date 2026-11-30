@@ -37,11 +37,11 @@ No `defaults/`, `etc/`, `health/`. No `root/`. No `DOWNSTREAM_CHANGES.md` (not a
 ## 4. Dockerfile
 
 1. `ARG VERSION`, `ARG TARGETARCH`, `USER root`.
-2. Build stage `FROM <python-node> AS build`:
+2. Build stage `FROM <python> AS build`:
    - `curl -fL https://github.com/a-sync/game-server-watcher/archive/refs/tags/v${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1` (checksum: verify the tarball extracts to commit `2010cd81...` via the tag, or compare the tarball SHA-256 recorded in the PR).
    - `cd /tmp/src && npm ci --include=dev && npm run build && npm prune --omit=dev`.
    - `ENV NPM_CONFIG_CACHE=/tmp/npm` for all npm calls. Do not write caches to `/config` or `/app`.
-3. Final stage `FROM <python-node>`:
+3. Final stage `FROM <python>`:
    - `mkdir -p /app/game-server-watcher && COPY --from=build /tmp/src /app/game-server-watcher` (copy `dist/`, `node_modules/`, `package.json`).
    - License: `COPY --from=build /tmp/src/LICENSE /usr/share/licenses/game-server-watcher/LICENSE`.
    - `apt-get` not needed (no OS packages; confirm the base already has `curl`).

@@ -31,15 +31,15 @@ No `defaults/`, `etc/`, `health/` needed (mealie creates its data on first start
 
 ## 3. Base image
 
-`FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232` for all stages (build and final). Reason: mealie `requires-python >=3.14,<3.15`, so the default `python:3.15.2` base cannot run it. This digest is the one already used by eight sibling apps in this repo (for example `apps/changedetection` uses the python-node variant of 3.14.8), so it is a repo-proven base, not a new one.
+`FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232` for all stages (build and final). Reason: mealie `requires-python >=3.14,<3.15`, so the default `python:3.15.2` base cannot run it. This digest is the one already used by eight sibling apps in this repo (for example `apps/changedetection` uses the python variant of 3.14.8), so it is a repo-proven base, not a new one.
 
-Frontend build: upstream uses `node:26`. Use the `ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca` base for a dedicated `frontend` build stage only (it already has node), then copy `dist` out. The final stage stays on the python 3.14.8 base. Node version in that base is UNVERIFIED (section 10). Closest siblings: `apps/changedetection` (python 3.14.8 + venv), `apps/bazarr` (python, venv), `apps/postgresql` (optional DB).
+Frontend build: upstream uses `node:26`. Use the `ghcr.io/trueforge-org/python:3.14.8@sha256:feb6e44439ea272f47b46a1511960f58af5df8056811c83973e2edec9b18afca` base for a dedicated `frontend` build stage only (it already has node), then copy `dist` out. The final stage stays on the python 3.14.8 base. Node version in that base is UNVERIFIED (section 10). Closest siblings: `apps/changedetection` (python 3.14.8 + venv), `apps/bazarr` (python, venv), `apps/postgresql` (optional DB).
 
 ## 4. Dockerfile
 
 Multi-stage, mirroring upstream but on ContainerForge bases.
 
-1. `FROM ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e4... AS frontend` (node stage). `ARG VERSION`, `ENV npm_config_cache=/tmp/npm`. `npm install --global pnpm@12.18.0` (`# renovate: datasource=npm depName=pnpm`). Fetch source: `curl -fsSL https://github.com/mealie-recipes/mealie/archive/refs/tags/v${VERSION}.tar.gz | tar xz -C /tmp/src --strip-components=1`. Then `cd /tmp/src/frontend && pnpm clean-install && pnpm generate`. Copy `mealie/repos/seed/resources/units/locales` into the same relative path as upstream (the lang files import it).
+1. `FROM ghcr.io/trueforge-org/python:3.15.2
 2. `FROM ghcr.io/trueforge-org/python:3.14.8@... AS build` (python). `ARG VERSION`, `USER root`. `apt-get install -y --no-install-recommends build-essential libpq-dev libwebp-dev libsasl2-dev libldap2-dev libssl-dev` (upstream venv-builder list, minus `ffmpeg`, `gnupg*`, which belong to the final stage; `curl` is in the base or add it). Check each against the base before adding (dockerfile rule).
 3. `ENV PIP_CACHE_DIR=/tmp/pip UV_CACHE_DIR=/tmp/uv UV_FROZEN=1 PIP_DISABLE_PIP_VERSION_CHECK=on`. `UV_FROZEN=1` installs from the committed `uv.lock` and never re-resolves (upstream comment).
 4. Install build tools: `pip install uv==0.13.7` (`# renovate: datasource=pypi depName=uv`).
@@ -247,7 +247,7 @@ Read-only rootfs check: run with `--read-only --tmpfs /tmp`. Any mealie write ou
 ## 10. Risks, caveats and open questions
 
 - Python version: `requires-python >=3.14,<3.15` forces `3.14.8`. The draft and the brief assume the 3.15.2 base. Record this in the PR and in DOWNSTREAM if mealie is later re-pinned to 3.15 (not required now).
-- Node in the `python-node:3.14.8` base is UNVERIFIED. The frontend needs node 26 upstream; if the base node is older, the frontend build fails. Confirm with `node -v` first (section 11). Do not install another node into the final image.
+- Node in the `python:3.14.8` base is UNVERIFIED. The frontend needs node 26 upstream; if the base node is older, the frontend build fails. Confirm with `node -v` first (section 11). Do not install another node into the final image.
 - `docker/setup_nltk_data.sh` (NLTK downloads at build time) was not fetched. Read it before running it: the build needs internet access, and a runtime download would break the read-only rule. If it downloads at runtime, move it to build and say so in the PR.
 - The draft says "first start downloads NLTK data": upstream installs it at build (Dockerfile line `RUN $MEALIE_HOME/setup_nltk_data.sh`). The draft caveat is therefore likely wrong; verify on first start.
 - `DB_ENGINE` default is `sqlite`. PostgreSQL is optional; the Postgres env names are confirmed in entry.sh, and the connection is not exercised by the test. Say so.
@@ -262,7 +262,7 @@ Read-only rootfs check: run with `--read-only --tmpfs /tmp`. Any mealie write ou
 Run from `/workspaces/containers/apps/mealie/` (copy the files there; the draft folder stays unchanged):
 
 1. `docker buildx bake --print` (must exit 0).
-2. Check base facts: `docker run --rm ghcr.io/trueforge-org/python-node:3.14.8@sha256:feb6e4... sh -c 'node -v; python3 -V'`, and `docker run --rm ghcr.io/trueforge-org/python:3.14.8@sha256:f099b7... python3 -V` (must print 3.14.x).
+2. Check base facts: `docker run --rm ghcr.io/trueforge-org/python:3.14.8@sha256:feb6e4... sh -c 'node -v; python3 -V'`, and `docker run --rm ghcr.io/trueforge-org/python:3.14.8@sha256:f099b7... python3 -V` (must print 3.14.x).
 3. `docker buildx bake --set image-local.platform=linux/amd64 image-local` (frontend build plus uv build; expect 10-20 minutes).
 4. Probe: `docker run --rm -d --name mealie-probe --read-only --tmpfs /tmp -v mealie-probe-config:/config mealie:3.31.0`, then `docker logs -f mealie-probe`.
 5. Readiness signal: uvicorn/mealie log line showing it serves on `0.0.0.0:9000` (or `Application startup complete`), process still running, no fatal errors or repeated tracebacks after the first minute. `curl -fsk http://127.0.0.1:9000/api/app/about` returns JSON from inside the container.

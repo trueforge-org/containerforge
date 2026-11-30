@@ -33,7 +33,7 @@ No `defaults/`, `etc/`, `health/`, `root/`. No `DOWNSTREAM_CHANGES.md` (not a `F
 
 `FROM ghcr.io/trueforge-org/python:3.15.2`
 
-Fits because uptime-kuma is a Node app and the python-node base provides `node` and `npm` (the draft's choice). Closest sibling: `apps/changedetection` (python-node base, `/app/<app>` source tree installed at build time, `apt` build deps purged after install, `USER apps`, `/config` WORKDIR and VOLUME). Node version provided by the base and the version uptime-kuma 2.5.12 needs: UNVERIFIED (check `node --version` in the build; if the base's Node is too old for 2.5.12, record it as a blocker).
+Fits because uptime-kuma is a Node app and the python base provides `node` and `npm` (the draft's choice). Closest sibling: `apps/changedetection` (python base, `/app/<app>` source tree installed at build time, `apt` build deps purged after install, `USER apps`, `/config` WORKDIR and VOLUME). Node version provided by the base and the version uptime-kuma 2.5.12 needs: UNVERIFIED (check `node --version` in the build; if the base's Node is too old for 2.5.12, record it as a blocker).
 
 ## 4. Dockerfile
 
@@ -164,7 +164,7 @@ Draft expectations reconciled:
 - The source tarball build is compiled per arch (native sqlite modules). arm64 is UNTESTED here.
 - The upstream healthcheck (`extra/healthcheck`, a Go binary) is not ported. Readiness is covered by the test's HTTP probe, not by the Docker HEALTHCHECK.
 - Network checks need outbound access; ICMP ping monitors need extra capabilities on some hosts (draft caveat, inferred; not changed here).
-- Blockers: the Node version of `python-node:3.15.2` against 2.5.12 is UNVERIFIED (see section 3). Not musl-only, no GPU, no privileged need.
+- Blockers: the Node version of `python:3.15.2` against 2.5.12 is UNVERIFIED (see section 3). Not musl-only, no GPU, no privileged need.
 
 ## 11. Build and test steps
 

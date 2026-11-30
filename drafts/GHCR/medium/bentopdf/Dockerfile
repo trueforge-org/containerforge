@@ -5,7 +5,7 @@ ARG VERSION
 ARG SIMPLE_MODE=true
 USER root
 
-# Node major in python-node is UNVERIFIED against upstream's node:26 build image.
+# Node major in python is UNVERIFIED against upstream's node:26 build image.
 ENV HUSKY=0 \
     NODE_OPTIONS=--max-old-space-size=3072 \
     SIMPLE_MODE=${SIMPLE_MODE} \
