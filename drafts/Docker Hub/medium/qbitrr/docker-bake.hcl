@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Feramance/qBitrr versioning=loose
-  default = "5.14.9-4"
+  default = "5.14.9-5"
 }
 
 variable "LICENSE" {
