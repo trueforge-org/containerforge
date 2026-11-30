@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=DIYgod/RSSHub versioning=loose
-  default = "v2026.11.30-8792.g218615c"
+  default = "v2026.11.30-8794.gaef3383"
 }
 
 variable "LICENSE" {
