@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "SUPERCRONIC_VERSION" {
   // renovate: datasource=github-releases depName=aptible/supercronic versioning=semver
-  default = "v0.2.51"
+  default = "v0.2.52"
 }
 
 // UNVERIFIED: upstream publishes no license. NOASSERTION until the maintainer confirms one.
