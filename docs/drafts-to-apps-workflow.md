@@ -21,6 +21,8 @@ Agents do not read the rules files again themselves. `CLAUDE.md` and `AGENTS.md`
 
 **Use Haiku wherever feasible.** Every stage that does not need real reasoning goes to a Haiku agent: setup, build and test runs, log summaries, CI checks and polling, clean-up, bookkeeping, progress files, `result.md`, PR body updates, and removing the draft notes. Sonnet is only for implementing the container files and for fixing failures, where judgement about the cause is needed. When in doubt, try Haiku first and escalate to Sonnet only if its result is wrong or it fails. Agents named in the table below keep their model unless this rule says otherwise.
 
+Do not copy `LICENSE`, `NOTICE`, README or other legal/documentation files into the images, and do not test for them in `container-test.yaml`, unless the container needs them to run. Upstream legal requirements are ignored. This is an operator decision and overrides the licence line in `dockerfile.instructions.md`. The `LICENSE` label in `docker-bake.hcl` stays.
+
 Ignore `porting/`. Never weaken a test assertion to make it pass. Never force-push and never amend a pushed commit.
 
 ## Current status
@@ -172,7 +174,7 @@ Steps, in order, each one in that worktree:
 8. **CI check** (see [CI checks](#ci-checks)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
    - **Real failure:** fetch `gh run view <run-id> --log-failed --job <job-id>` and have Haiku shorten it to the same summary format as a local round. The container goes to the front of the queue for fix rounds. These rounds count towards the 10-round limit and the time budget.
    - **Infra noise** (registry rate limit, runner lost, cache, attestation): run `gh run rerun <run-id> --failed` once, then treat a second failure as real.
-9. **Mark ready.** When all required checks are green, run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". [`.github/labels.yaml`](../.github/labels.yaml) has no "ready for review" label. If you also want a label, add it there first, then run `gh pr edit <pr> --add-label <label>`.
+9. **Mark ready.** When all required checks are green, run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". Then add the `automerge` label with `gh pr edit <pr> --add-label automerge` (create the label once with `gh label create automerge` if it does not exist). No "ready for review" label is used.
 10. **Finish.** Check that the clean-up left only Ubuntu layers and that the devcontainer is untouched, set the row's status to `ready`, and move on.
 
 One PR changes exactly one `apps/<app>/` folder and the matching removal under `drafts/`. Never bundle apps.
@@ -370,7 +372,7 @@ Decided by the operator:
 4. After the 5-container pilot, the run continues until the work list is empty, with no scheduled pauses.
 
 5. Target names follow the plan. Every row with a name conflict is excluded from the work list (36 rows, listed below). No `skipped` rows are written for them.
-6. `gh pr ready` is enough. No "ready for review" label is added.
+6. `gh pr ready` marks the PR ready for review, and the `automerge` label is added to it at the same time. No "ready for review" label is used.
 7. The CLA is signed, and pushing branches and opening the 5 pilot PRs is approved.
 
 Excluded because of name conflicts: `authentik-ldap`, `authentik-proxy`, `authentik-radius`, `geoipupdate` (authentik in two difficulty folders), `jupyter-all-spark`, `jupyter-datascience`, `jupyter-minimal`, `jupyter-pyspark`, `jupyter-r`, `jupyter-scipy`, `jupyter-tensorflow` (jupyter in two difficulty folders), `dispatcharr`, `gatus`, `humhub`, `lancache-monolithic`, `ollama`, `portainer`, `rsshub` (each in two drafts). Their draft folders stay in `drafts/` untouched.
