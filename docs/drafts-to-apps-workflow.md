@@ -4,7 +4,7 @@ A plan for future Workflow runs that turn every draft under `drafts/` into a bui
 
 ## Goal
 
-`drafts/<registry>/<difficulty>/<folder>/` holds 678 draft folders (199 `easy`, 232 `medium`, 244 `hard`, 3 `very-hard`). Each has `draft.md`, `plan.md`, `context/`, usually `urls.txt`, and (for 673 of them) first, untested container files written in an earlier pass. The workflow takes each draft through these steps:
+`drafts/<registry>/<difficulty>/<folder>/` holds 678 draft folders (662 rows are built, see Current status) (199 `easy`, 232 `medium`, 244 `hard`, 3 `very-hard`). Each has `draft.md`, `plan.md`, `context/`, usually `urls.txt`, and (for 673 of them) first, untested container files written in an earlier pass. The workflow takes each draft through these steps:
 
 1. **Prepare** (once, before the first run): build the work list, settle every target name and clash.
 2. Open a draft PR and move the folder to `apps/<app>/`.
@@ -32,13 +32,13 @@ Nothing has been run yet. Findings from the read-only check of the 678 plans:
 - 7 plans have a target that differs from their folder name, and 8 targets are named by more than one draft. One plan header reads literally `apps/<app>/` (authentik), so its target must be set by hand. Prepare settles these multi-target rows.
 - The environment has 6 CPUs (4 agent slots), Docker and `forgetool` work, and `gh` is not logged in.
 
-Before the pilot, the operator still has to:
+Operator decisions and prerequisites (status as of 2026-12-01):
 
-1. Run `gh auth login`.
-2. Review `drafts/worklist.tsv` once Prepare has written it.
-3. Sign the CLA.
-4. Explicitly approve pushing branches and opening PRs (the pilot opens 5 draft PRs).
-5. Answer the open questions in [section 9](#9-decisions-and-open-questions).
+1. `gh auth login`: done (logged in as Crow-Control).
+2. `drafts/worklist.tsv`: written by Prepare, 662 rows (196 easy, 227 medium, 236 hard, 3 very-hard), still to be committed to `main`.
+3. CLA: signed by the operator.
+4. Pushing branches and opening PRs: approved, starting with the 5-container pilot.
+5. Open questions: answered in [section 9](#9-decisions-and-open-questions).
 
 ## 1. Prepare: work list and order
 
@@ -64,7 +64,7 @@ No draft builds `FROM` another draft. They only use existing images (`ubuntu`, `
 The target name decides the branch (`port/<app>`), the folder and the PR title, so it must be final before setup. Prepare settles it for every row:
 
 - **Several targets in one folder.** For example `jupyter` (7 images), the authentik outposts, and `kitchenowl` with `kitchenowl-web`. Each target gets its own row and its own PR. The first target's row gets the `git mv`. The other rows copy only the files they need from the draft folder.
-- **Target clashes.** A clash exists only when the target already exists under `apps/` on `main`. Then pick a unique name (for example `<app>-<suffix>`) or mark the row `skipped` with the reason. Never overwrite an existing `apps/<app>/`. Drafts that merely share a target name with each other are not treated as a clash by Prepare.
+- **Target clashes.** Decided by the operator: every row whose target name is shared by more than one draft, or that already exists under `apps/` on `main`, is left out of `worklist.tsv` entirely (not even one of them is built). Never overwrite an existing `apps/<app>/`. Targets follow the name in `plan.md` (with `hassconfigurator` → `hass-configurator` and `freecad-desktop-g3` → `freecad`).
 
 Save the result to `drafts/worklist.tsv` with the columns `folder`, `difficulty`, `target`, `primary` (`yes` for the row that does the `git mv`), `status`, `pr`, `rounds`, `notes`. Commit it to `main`. The order is then fixed and can be reviewed.
 
@@ -369,7 +369,12 @@ Decided by the operator:
 3. The time budget depends on difficulty (see [Time limit](#time-limit)).
 4. After the 5-container pilot, the run continues until the work list is empty, with no scheduled pauses.
 
+5. Target names follow the plan. Every row with a name conflict is excluded from the work list (36 rows, listed below). No `skipped` rows are written for them.
+6. `gh pr ready` is enough. No "ready for review" label is added.
+7. The CLA is signed, and pushing branches and opening the 5 pilot PRs is approved.
+
+Excluded because of name conflicts: `authentik-ldap`, `authentik-proxy`, `authentik-radius`, `geoipupdate` (authentik in two difficulty folders), `jupyter-all-spark`, `jupyter-datascience`, `jupyter-minimal`, `jupyter-pyspark`, `jupyter-r`, `jupyter-scipy`, `jupyter-tensorflow` (jupyter in two difficulty folders), `dispatcharr`, `gatus`, `humhub`, `lancache-monolithic`, `ollama`, `portainer`, `rsshub` (each in two drafts). Their draft folders stay in `drafts/` untouched.
+
 Still open:
 
-1. Is `gh pr ready` enough, or should a "ready for review" label also be added to `labels.yaml` and applied?
-2. Should the number of open draft PRs be capped? Each `ci-pending` PR keeps its worktree and local image until CI is green.
+1. Should the number of open draft PRs be capped? Each `ci-pending` PR keeps its worktree and local image until CI is green.
