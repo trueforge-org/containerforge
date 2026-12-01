@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external postgresql; the test checks only the tcp and http probes on 3000 and 5003 and the app and license files.
 # UNVERIFIED: timeout is a guess; the probes run without a database, so verify startup in the run step
 timeoutSeconds: 180
 tcp:
