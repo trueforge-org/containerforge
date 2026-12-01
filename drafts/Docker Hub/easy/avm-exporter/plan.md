@@ -50,12 +50,9 @@ Pure Python, requires >=3.14, so the standard python base fits. Fallback if a de
 2. No apt packages (pure wheels; pyyaml has wheels, if not add `build-essential libyaml-dev` for that RUN and purge).
 3. ```dockerfile
    RUN /app/venv/bin/pip install --no-cache-dir "fritz-exporter==${VERSION}" \
-       && mkdir -p /usr/share/licenses/avm-exporter \
-       && curl -fsSL -o /usr/share/licenses/avm-exporter/LICENSE.md \
-            "https://raw.githubusercontent.com/pdreker/fritz_exporter/fritzexporter-v${VERSION}/LICENSE.md" \
        && chown -R apps:apps /app && chmod -R 755 /app && rm -rf /root/.cache /tmp/*
    ```
-   `LICENSE.md` exists at tag `fritzexporter-v4.0.3` (checked 2026-11-25). Do not use a shell heredoc inside the continued `RUN` line; it breaks the Dockerfile parser.
+   Operator decision: no LICENSE/NOTICE/README files are copied into the image (the `LICENSE` label in `docker-bake.hcl` stays). Do not use a shell heredoc inside the continued `RUN` line; it breaks the Dockerfile parser.
 4. `ENV FRITZ_LISTEN_ADDRESS=0.0.0.0` (as upstream; required because the app defaults to 127.0.0.1) and `ENV HOME=/config`.
 5. `USER apps`, `COPY --chmod=0755 . /`, `EXPOSE 9787`, `VOLUME /config`, `WORKDIR /config`. No ENTRYPOINT (base tini entrypoint runs `/start.sh`).
 
@@ -119,26 +116,23 @@ exec /app/venv/bin/python -m fritzexporter "$@"
 
 ## 8. container-test.yaml
 
-The test runs without env vars and the exporter exits with code 1 in that case (verified in `__main__.py`/`config.py`), so a `tcp`/`http` probe on 9787 cannot pass. Do not seed fake credentials to force it. Plan:
+Without credentials `start.sh` idles and serves a 503 on port 9787 (see section 10), so a plain tcp probe works:
 
 ```yaml
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
 timeoutSeconds: 120
-mainRunner:
-  enabled: false
+tcp:
+- port: '9787'
 
 runners:
 - entrypoint: test -f /app/venv/bin/python
 - entrypoint: test -f /defaults/config.example.yaml
-- entrypoint: test -f /usr/share/licenses/avm-exporter/LICENSE.md
 - entrypoint: /app/venv/bin/python -m fritzexporter --version
   expectedOutput: "4.0.3"
 ```
 
-No top-level `filePaths`: the forgetool schema says `mainRunner.enabled: false` skips all main-runner checks, including `filePaths`, so the file checks are runners. The `--version` output is the plain version (`print(__version__)`); confirm the string on the first build.
-
-(Same `mainRunner` + `runners` shape as `apps/bookstack/container-test.yaml`; `runners` syntax checked against the forgetool schema.) This is a deviation from "probe every port"; justify it in the PR. The port path is exercised by hand in section 11 with env vars set. `--version` exiting 0 is verified in `__main__.py`.
+The `--version` output is the plain version (`print(__version__)`); confirm the string on the first build. The metrics path is still exercised by hand in section 11 with env vars set.
 
 ## 9. Rootless and read-only-rootfs adaptations
 
@@ -149,7 +143,7 @@ No top-level `filePaths`: the forgetool schema says `mainRunner.enabled: false` 
 
 ## 10. Risks, caveats and open questions
 
-- **Decision needed (blocker):** the exporter exits 1 without credentials (verified). `container-test.instructions.md` says an image MUST still start without env vars, and the build protocol requires the container to stay running on an empty `/config`. A maintainer must either accept this exception, or have `start.sh` log the missing settings and idle (`exec sleep infinity`, as `apps/duckdns` does) when unconfigured. Until decided, sections 7 and 8 describe the exit-1 variant, which does not pass protocol step 3.
+- **Resolved:** the exporter exits 1 without credentials (verified). `start.sh` now logs the missing settings and, instead of exiting, serves a 503 on `FRITZ_PORT` (default 9787) so the container stays up and is probeable on an empty `/config`. Add credentials and restart to run the real exporter.
 - Needs a FRITZ!Box with TR-064 enabled and a dedicated user; password length max 32.
 - Config file must set `listen_address: 0.0.0.0` or the port is unreachable from other pods (verified in docs).
 - cp315 wheels for pyyaml/other deps: UNVERIFIED, fall back to python 3.14.8 base if needed.
@@ -181,6 +175,6 @@ Also test config-file mode with a file in the volume. Max 10 rounds, clean up sc
 - Branch `feat/add-avm-exporter`, commit and PR title `feat(avm-exporter): add new container`, target `main`.
 - Fill `.github/PULL_REQUEST_TEMPLATE.md`, tick "New container/image" and only the boxes that apply; `🤖 This PR is AI generated.` in Notes.
 - CLA notice for the user: https://cla-assistant.io/trueforge-org/containerforge (only the user can sign; check `license/cla`).
-- Notes: exits without credentials by design; test is runner-based for that reason; env-only supports one device.
-- Untested until run: arm64, cp315 wheels, exporter behaviour with an unreachable FRITZ!Box, license path in wheel, `/metrics` path.
+- Notes: the exporter itself exits without credentials, so `start.sh` idles with a 503 on 9787 when unconfigured; env-only supports one device.
+- Untested until run: arm64, cp315 wheels, exporter behaviour with an unreachable FRITZ!Box, `/metrics` path.
 - Checklist: app-scoped change, instructions read, VERSION aligned (4.0.3), rootless and read-only, empty `/config` works, `bake --print` run, no DOWNSTREAM file.
