@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external steamcmd; the test checks only that the steamcmd binary and the wine64 and Xvfb commands exist, not the game download.
 # UNVERIFIED: the test runs without env vars, so GAME_ID download and Wine start are not exercised here
 timeoutSeconds: 120
 mainRunner:
@@ -7,5 +8,7 @@ mainRunner:
 runners:
 - entrypoint: test -x /usr/games/steamcmd
 - entrypoint: sh -c "command -v wine64 && command -v Xvfb"
+  # command -v prints the path of each binary, so the output contains the name (not run).
+  expectedOutput: "wine64"
 filePaths:
 - /start.sh
