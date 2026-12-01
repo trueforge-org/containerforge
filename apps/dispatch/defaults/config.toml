@@ -1,39 +1,74 @@
-# Seeded to /config/config.toml on first start (only when missing).
-# Based on upstream khlieng/dispatch v0.7 config.default.toml, with port 8080 and HTTPS disabled.
-# UNVERIFIED: this is only the subset of upstream keys recorded in context. Replace it with the full
-# v0.7 config.default.toml (keeping the port and https changes) before the PR.
+# IP address to listen on, leave empty to listen on anything
 address = ""
 port = 8080
+# Hex encode the users IP and use it as the ident
 hexIP = false
 verify_certificates = true
 
+# Defaults for the client connect form
 [defaults]
 name = "freenode"
 host = "chat.freenode.net"
 port = 6697
-channels = ["#dispatch", "#go-nuts"]
+channels = [
+  "#dispatch",
+  "#go-nuts"
+]
 password = ""
 ssl = true
+# Only allow a nick to be filled in
 readonly = false
+# Show server and channel info when readonly is enabled
 show_details = false
 
 [https]
 enabled = false
 port = 443
+# Path to your cert and private key if you are not using
+# the Let's Encrypt integration
 cert = ""
 key = ""
 
+[letsencrypt]
+# Your domain or subdomain, if not set a certificate will be
+# fetched for whatever domain dispatch gets accessed through
+domain = ""
+# An email address lets you recover your accounts private key
+email = ""
+
+# Not implemented
+[auth]
+# Allow usage without being logged in, all channels and settings get
+# transferred when logging in or registering
+anonymous = true
+# Enable username/password login
+login = true
+# Enable username/password registration
+registration = true
+
+[auth.providers.github]
+key = ""
+secret = ""
+
+[auth.providers.facebook]
+key = ""
+secret = ""
+
+[auth.providers.google]
+key = ""
+secret = ""
+
+[auth.providers.twitter]
+key = ""
+secret = ""
+
+# Strict-Transport-Security
 [https.hsts]
 enabled = false
 max_age = 31536000
 include_subdomains = false
 preload = false
 
-[letsencrypt]
-domain = ""
-email = ""
-
-[auth]
-anonymous = true
-login = true
-registration = true
+# Add your own HTTP headers to the index page
+[headers]
+# X-Example = "Rainbows"

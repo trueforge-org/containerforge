@@ -7,20 +7,15 @@ USER root
 
 ENV HOME=/config
 
-# Static Go binary from the upstream release. The release checksums.txt is checked at build time.
+# Static Go binary from the upstream release. The release checksums.txt is verified at build time.
 RUN case "${TARGETARCH}" in amd64) ARCH=x64 ;; arm64) ARCH=arm64 ;; *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; esac && \
     VER="${VERSION#v}" && \
-    ARCHIVE="dispatch_${VER}_linux_${ARCH}.tar.gz" && \
-    cd /tmp && \
-    curl -fsSLO "https://github.com/khlieng/dispatch/releases/download/${VERSION}/${ARCHIVE}" && \
-    curl -fsSLO "https://github.com/khlieng/dispatch/releases/download/${VERSION}/checksums.txt" && \
-    grep " ${ARCHIVE}\$" checksums.txt | sha256sum -c - && \
-    tar xzf "${ARCHIVE}" -C /app dispatch && \
-    rm -f "${ARCHIVE}" checksums.txt && \
-    mkdir -p /usr/share/licenses/dispatch && \
-    curl -fsSL -o /usr/share/licenses/dispatch/LICENSE "https://raw.githubusercontent.com/khlieng/dispatch/${VERSION}/LICENSE" && \
+    curl -fsSL -o /tmp/dispatch.tar.gz "https://github.com/khlieng/dispatch/releases/download/${VERSION}/dispatch_${VER}_linux_${ARCH}.tar.gz" && \
+    curl -fsSL -o /tmp/checksums.txt "https://github.com/khlieng/dispatch/releases/download/${VERSION}/checksums.txt" && \
+    (cd /tmp && grep " dispatch_${VER}_linux_${ARCH}.tar.gz\$" checksums.txt | sed 's#  .*#  dispatch.tar.gz#' | sha256sum -c -) && \
+    tar xzf /tmp/dispatch.tar.gz -C /app dispatch && \
     chown -R apps:apps /app && chmod -R 755 /app && \
-    rm -rf /tmp/*
+    rm /tmp/dispatch.tar.gz /tmp/checksums.txt
 
 USER apps
 COPY --chmod=0755 . /
