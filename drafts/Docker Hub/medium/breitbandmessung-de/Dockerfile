@@ -7,7 +7,7 @@ ARG TARGETARCH
 # renovate: datasource=github-releases depName=aptible/supercronic versioning=semver
 ARG SUPERCRONIC_VERSION=0.2.52
 # renovate: datasource=npm depName=playwright
-ARG PLAYWRIGHT_VERSION=1.65.1
+ARG PLAYWRIGHT_VERSION=1.65.2
 
 ENV PLAYWRIGHT_BROWSERS_PATH=/app/browsers \
     PUPPETEER_SKIP_DOWNLOAD=1 \
