@@ -6,3 +6,8 @@ timeoutSeconds: 120
 filePaths:
 - /app/Quake3-UrT-Ded.x86_64
 - /start.sh
+
+runners:
+- entrypoint: /app/Quake3-UrT-Ded.x86_64 +quit
+  # UNVERIFIED: guessed expected output for the Quake3 dedicated binary with +quit; not run.
+  expectedOutput: "Quake"
