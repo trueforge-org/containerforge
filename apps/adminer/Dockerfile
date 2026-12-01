@@ -21,9 +21,9 @@ RUN \
   echo "**** install adminer ****" && \
   V="${VERSION#v}" && \
   mkdir -p /app/www /usr/share/licenses/adminer && \
-  curl -fsSL -o /app/www/index.php "https://github.com/vrana/adminer/releases/download/v${V}/adminer-${V}.php" && \
+  curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /app/www/index.php "https://github.com/vrana/adminer/releases/download/v${V}/adminer-${V}.php" && \
   grep -q "@version ${V}" /app/www/index.php && \
-  curl -fsSL -o /usr/share/licenses/adminer/LICENSE "https://raw.githubusercontent.com/vrana/adminer/v${V}/LICENSE" && \
+  curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -o /usr/share/licenses/adminer/LICENSE "https://raw.githubusercontent.com/vrana/adminer/v${V}/LICENSE" && \
   chown -R root:root /app && \
   chmod -R a+rX /app
 
