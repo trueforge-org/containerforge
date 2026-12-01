@@ -24,7 +24,7 @@ jobs:
         uses: hmarr/auto-approve-action@f0939ea97e9205ef24d872e76833fa908a770363 # v4.0.0
         if: github.actor == 'Crow-Control'
         with:
-          github-token: "${{ secrets.BOT_PAT }}"
+          github-token: "${{ secrets.BOT_TOKEN }}"
           review-message: "Auto approved automated PR"
           pull-request-number: ${{ github.event.workflow_run.pull_requests[0].number }}
 
