@@ -28,6 +28,9 @@ RUN echo "*** Installing arkmanager ${VERSION} ***" && \
   git clone --depth 1 --branch "v${VERSION}" https://github.com/arkmanager/ark-server-tools.git ast && \
   cd ast/tools && \
   ./install.sh apps && \
+  # The instance file install.sh writes sets arkserverroot=/home/apps/ARK and is sourced after /config/.arkmanager.cfg,
+  # so it overrides it. Empty it: every setting comes from /config/.arkmanager.cfg, built by start.sh.
+  : > /etc/arkmanager/instances/main.cfg && \
   mkdir -p /config && \
   chown -R apps:apps /config && \
   echo "*** Cleaning Up ***" && \
