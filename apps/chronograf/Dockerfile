@@ -23,10 +23,6 @@ RUN echo "*** Installing Chronograf ${VERSION} ***" && \
   install -D -m 0755 /tmp/chronograf/root/usr/bin/chronograf /app/chronograf && \
   mkdir -p /usr/share/chronograf && \
   cp -a /tmp/chronograf/root/usr/share/chronograf/. /usr/share/chronograf/ && \
-  mkdir -p /usr/share/licenses/chronograf && \
-  # The vendor deb ships no license file, so the upstream repo LICENSE is fetched at the tag.
-  curl -fsSL -o /usr/share/licenses/chronograf/LICENSE \
-    "https://raw.githubusercontent.com/influxdata/chronograf/${VERSION}/LICENSE" && \
   chown -R apps:apps /app && \
   chmod -R 755 /app && \
   rm -rf /tmp/chronograf "$GNUPGHOME"
