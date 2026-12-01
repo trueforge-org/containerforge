@@ -11,4 +11,3 @@ filePaths:
 - /usr/sbin/apache2
 - /usr/lib/apache2/modules/mod_dav_fs.so
 - /etc/apache-webdav/httpd.conf.template
-- /usr/share/licenses/apache-webdav/copyright
