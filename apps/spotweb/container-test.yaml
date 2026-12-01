@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external postgresql; the test checks only the app files, the php runner, and the install page on port 8080, not database-backed pages.
 timeoutSeconds: 180
 tcp:
 - port: '8080'
