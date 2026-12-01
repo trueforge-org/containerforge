@@ -79,7 +79,7 @@ RUN \
 
 # Final stage: the kasmvnc web desktop (Xvnc, openbox, nginx) plus MediaElch.
 # UNVERIFIED: no digest pinned for the kasmvnc image; add it with `docker buildx imagetools inspect` once it is published.
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:7e96ef6465ad32c153f71fdff80fa4e2cb8fdfce1ab79dd269f08c7647505275
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 # set version label
 ARG VERSION
