@@ -20,7 +20,7 @@ if [[ ! -f "${CONF}/apps/apps.yaml" && ! -f "${CONF}/apps/apps.toml" ]]; then
 fi
 
 # Apply env on every start. Values go through strenv()/env() so yq never parses them as a script.
-# UNVERIFIED: the yq binary is present in the python base (/usr/local/bin/yq).
+# yq (/usr/local/bin/yq) is installed by apps/ubuntu and inherited through apps/python.
 set_str() {
     local val="${!1:-}"
     [[ -z "${val}" ]] && return 0

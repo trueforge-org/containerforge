@@ -6,4 +6,3 @@ tcp:
 filePaths:
 - /app/venv/bin/appdaemon
 - /defaults/appdaemon.yaml
-- /usr/share/licenses/appdaemon/LICENSE.md
