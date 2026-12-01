@@ -17,7 +17,7 @@ variable "GO_VERSION" {
 
 variable "NODE_VERSION" {
   // renovate: datasource=docker depName=docker.io/library/node
-  default = "26.13.1"
+  default = "26.14.0"
 }
 
 variable "YARN_VERSION"{
