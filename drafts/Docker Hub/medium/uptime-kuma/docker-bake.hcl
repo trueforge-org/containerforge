@@ -7,7 +7,7 @@ variable "APP" {
 // 2.5.12 is the current stable line. The chart and the draft use 1.23.17 (end of line); the choice is pending the user.
 variable "VERSION" {
   // renovate: datasource=github-releases depName=louislam/uptime-kuma versioning=loose
-  default = "2.5.12"
+  default = "2.5.13"
 }
 
 variable "LICENSE" {
