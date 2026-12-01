@@ -16,6 +16,7 @@ fi
 
 if [ -z "${FRITZ_USERNAME:-}" ] || { [ -z "${FRITZ_PASSWORD:-}" ] && [ -z "${FRITZ_PASSWORD_FILE:-}" ]; }; then
   echo "No ${CONFIG_FILE} and no FRITZ_USERNAME/FRITZ_PASSWORD(_FILE): not configured, idling. See /config/config.example.yaml." >&2
+  echo "avm-exporter started in idle mode: container is ready, add credentials and restart to start the exporter on port 9787."
   exec sleep infinity
 fi
 
