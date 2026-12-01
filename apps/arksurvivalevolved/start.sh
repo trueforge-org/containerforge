@@ -83,7 +83,9 @@ mv "${CFG}.tmp" "${CFG}"
 
 # Install on first start, or update when requested. A failed install stops the script.
 if [ ! -f "${ARK_ROOT}/steamapps/appmanifest_${ARK_APPID}.acf" ]; then
+  echo "[arksurvivalevolved] First start: downloading the ARK server (multi-GB) with SteamCMD into ${ARK_ROOT}; this takes a while." >&2
   arkmanager install
+  echo "[arksurvivalevolved] ARK server install finished." >&2
 elif [ "${am_arkAutoUpdateOnStart:-false}" = "true" ]; then
   arkmanager update --force --no-autostart
 fi
