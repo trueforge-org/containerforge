@@ -8,3 +8,8 @@ filePaths:
 - /app/node_modules
 - /usr/share/licenses/retrobot/LICENSE
 - /start.sh
+
+runners:
+- entrypoint: node --version
+  # UNVERIFIED: guessed expected output for node --version (node prints a leading "v"); not run.
+  expectedOutput: "v"
