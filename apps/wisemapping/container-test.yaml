@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: postgresql is needed for production only; the test runs on embedded HSQLDB and checks only the health endpoint, the tcp port and the app files, not a postgresql connection.
 # UNVERIFIED: 180s is a starting value for Spring Boot plus embedded HSQLDB startup, tune after the first run
 timeoutSeconds: 180
 http:
