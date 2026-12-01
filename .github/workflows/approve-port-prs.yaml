@@ -52,11 +52,10 @@ jobs:
           echo "approve=true" >> "$GITHUB_OUTPUT"
           echo "pr=$pr" >> "$GITHUB_OUTPUT"
 
-      - name: Approve
+      - name: Approve PR
         if: steps.check.outputs.approve == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.OR_PAT }}
-          REPO: ${{ github.repository }}
-          PR: ${{ steps.check.outputs.pr }}
-        run: |
-          gh pr review "$PR" --repo "$REPO" --approve --body "Approved by the bot after the Pull Request checks passed."
+        uses: hmarr/auto-approve-action@f0939ea97e9205ef24d872e76833fa908a770363 # v4.0.0
+        with:
+          github-token: "${{ secrets.OR_PAT }}"
+          review-message: "Approved by the bot after the Pull Request checks passed."
+          pull-request-number: ${{ steps.check.outputs.pr }}
