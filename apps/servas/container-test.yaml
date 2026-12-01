@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external mariadb (optional, sqlite mode runs without it); the test checks only that the web port answers and the app files are present.
 timeoutSeconds: 180
 tcp:
 - port: '8080'
