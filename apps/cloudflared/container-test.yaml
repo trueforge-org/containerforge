@@ -9,4 +9,3 @@ runners:
 filePaths:
 - /app/cloudflared
 - /start.sh
-- /usr/share/licenses/cloudflared/LICENSE

@@ -17,11 +17,7 @@ RUN echo "*** Installing cloudflared ***" && \
   test -n "${expected}" && \
   echo "${expected}  /app/cloudflared" | sha256sum -c - && \
   chmod 0755 /app/cloudflared && \
-  chown -R apps:apps /app && \
-  echo "*** Adding license ***" && \
-  mkdir -p /usr/share/licenses/cloudflared && \
-  curl -fsSLo /usr/share/licenses/cloudflared/LICENSE \
-    "https://raw.githubusercontent.com/cloudflare/cloudflared/${VERSION}/LICENSE"
+  chown -R apps:apps /app
 
 USER apps
 COPY --chmod=0755 . /

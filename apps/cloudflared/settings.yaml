@@ -8,7 +8,7 @@ ports:
 env:
   - name: TUNNEL_TOKEN
     default: ""
-    required: false
+    required: false      # without it the container idles with a log message (see start.sh)
   - name: TUNNEL_TOKEN_FILE
     default: ""
     required: false
@@ -22,7 +22,7 @@ env:
     default: "auto"
     required: false
   - name: TUNNEL_EDGE_IP_VERSION
-    default: ""
+    default: ""        # unset: cloudflared uses its own default
     required: false
   - name: TZ
     default: "Etc/UTC"
