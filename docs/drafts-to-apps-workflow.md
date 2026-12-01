@@ -1,6 +1,6 @@
 # Drafts to apps: conversion workflow
 
-A plan for future Workflow runs that turn every draft under `drafts/` into a built, running and tested image under `apps/<app>/`, with one pull request per container. Nothing in this document has been run yet.
+A plan for future Workflow runs that turn every draft under `drafts/` into a built, running and tested image under `apps/<app>/`, with one pull request per container. The 5-container pilot has been run (see [Current status](#current-status)); the full rolling run has not.
 
 ## Goal
 
@@ -27,7 +27,16 @@ Ignore `porting/`. Never weaken a test assertion to make it pass. Never force-pu
 
 ## Current status
 
-Nothing has been run yet. Findings from the read-only check of the 678 plans:
+Pilot run (2026-12-01): `adminer`, `amcrest2mqtt`, `androiddebugbridge`, `anki-sync-server` and `answer` all went green locally and in CI and were marked ready (PRs #5264 to #5268), in about 25 minutes of wall time with all five building in parallel. Findings that changed the plan:
+
+- **Builds run in parallel**, each container with its own builder `drafts-to-apps-<app>` (not one shared builder). Clean-up removes only that builder.
+- **CI is polled continuously** next to the builds. The first pilot script polled only after all builds finished, and PRs waited 10 to 30 minutes for nothing.
+- Some sandbox quirks (GNU `tar` failing with `ENOSYS`) caused fix rounds. Fixes must not bake sandbox-only workarounds into the image.
+- Clean-up found images by label only. Images without the label, and stray containers started by test tools, can be left behind: also match `<app>:<version>`.
+- Progress files were pushed straight to `main` by an agent, which the workflow flagged as a CI bypass. Decide whether progress should go through a PR.
+- The rolling-window script is `drafts-to-apps-rolling.js` in the session's workflow scripts folder. It is not run yet.
+
+Findings from the read-only check of the 678 plans, before the pilot:
 
 - 199 `easy`, 232 `medium`, 244 `hard`, 3 `very-hard`. No target exists in `apps/` yet.
 - `Role:` is not used (see Prepare). 29 plans have no parseable `Role:` header, which does not matter.
@@ -86,9 +95,9 @@ With these checks, a run that stopped part-way can be restarted, and a new run n
 | Stage | Model | Reads | Writes | Must not |
 | --- | --- | --- | --- | --- |
 | Setup | Haiku | the work-list row, the PR template | branch, worktree, `git mv`, draft PR | Change any file content |
-| Implement | Sonnet | `plan.md`, `context/*` when the plan is unclear or wrong, a close sibling under `apps/` | `Dockerfile`, `docker-bake.hcl`, `settings.yaml`, `container-test.yaml`, `start.sh`, `defaults/`, `root/`, `etc/` and so on | Edit `draft.md` |
+| Implement | Haiku for `easy`, Sonnet for `medium`, `hard` and `very-hard` | `plan.md`, `context/*` when the plan is unclear or wrong, a close sibling under `apps/` | `Dockerfile`, `docker-bake.hcl`, `settings.yaml`, `container-test.yaml`, `start.sh`, `defaults/`, `root/`, `etc/` and so on | Edit `draft.md` |
 | Build and test | Haiku (`agentType: 'haiku-triage'`), started by the script | the app folder | nothing | Fix anything |
-| Fix | Sonnet (Haiku first where the fix is mechanical), a new agent for each round, started by the script | the Haiku summary, `git log` of the branch, the files it needs | the smallest fix inside `apps/<app>/` | Weaken a test |
+| Fix | Haiku for the first round (Sonnet if the implement step was Haiku), Sonnet from round 2, a new agent for each round, started by the script. A Haiku fix that is unsure says so and escalates | the Haiku summary, `git log` of the branch, the files it needs | the smallest fix inside `apps/<app>/` | Weaken a test |
 | CI check, clean-up, progress | Haiku | `gh` output, Docker state | PR state, `drafts/progress.md`, `result.md` | Fix anything |
 
 Every agent returns a small fixed-format result (the `schema` option), never free text or logs. Every agent that works on a container also returns `startedAt` and `endedAt` from `date +%s`, because the script itself cannot read the clock (see [Time limit](#time-limit)).
@@ -174,7 +183,7 @@ Steps, in order, each one in that worktree:
 8. **CI check** (see [CI checks](#ci-checks)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
    - **Real failure:** fetch `gh run view <run-id> --log-failed --job <job-id>` and have Haiku shorten it to the same summary format as a local round. The container goes to the front of the queue for fix rounds. These rounds count towards the 10-round limit and the time budget.
    - **Infra noise** (registry rate limit, runner lost, cache, attestation): run `gh run rerun <run-id> --failed` once, then treat a second failure as real.
-9. **Mark ready.** When all required checks are green, run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". Then add the existing `automerge` label with `gh pr edit <pr> --add-label automerge` (never create labels), and enable squash auto-merge with `gh pr merge <pr> --auto --squash` where the repo allows it. Never merge directly and never use `--admin`. No "ready for review" label is used.
+9. **Mark ready.** When all required checks are green, run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". Then add the existing `automerge` label with `gh pr edit <pr> --add-label automerge` (never create labels), and enable squash auto-merge with `gh pr merge <pr> --auto --squash` where the repo allows it. Never merge directly and never use `--admin`. No "ready for review" label is used. Approval is not done by the pipeline: the `Approve port PRs` workflow ([`.github/workflows/approve-port-prs.yaml`](../.github/workflows/approve-port-prs.yaml)) approves `port/*` PRs with the bot once the `Pull Request` checks pass, but only when the PR is not a draft, its head is the tested commit and it touches a single `apps/<app>/` folder.
 10. **Finish.** Check that the clean-up left only Ubuntu layers and that the devcontainer is untouched, set the row's status to `ready`, and move on.
 
 One PR changes exactly one `apps/<app>/` folder and the matching removal under `drafts/`. Never bundle apps.
@@ -376,6 +385,10 @@ Decided by the operator:
 7. The CLA is signed, and pushing branches and opening the 5 pilot PRs is approved.
 
 Excluded because of name conflicts: `authentik-ldap`, `authentik-proxy`, `authentik-radius`, `geoipupdate` (authentik in two difficulty folders), `jupyter-all-spark`, `jupyter-datascience`, `jupyter-minimal`, `jupyter-pyspark`, `jupyter-r`, `jupyter-scipy`, `jupyter-tensorflow` (jupyter in two difficulty folders), `dispatcharr`, `gatus`, `humhub`, `lancache-monolithic`, `ollama`, `portainer`, `rsshub` (each in two drafts). Their draft folders stay in `drafts/` untouched.
+
+8. Approval is done by the repo's own `Approve port PRs` workflow with the existing bot secret (`OR_PAT`), through the `hmarr/auto-approve-action` that `automerge.yaml` already uses. Agents never use a pasted token or approve PRs themselves. The workflow is on `main`.
+9. Easy drafts are implemented by Haiku, and the first fix round is Haiku (see section 2). If more than about 30% of easy containers need a Sonnet fallback, switch easy implement back to Sonnet.
+10. No `LICENSE`, `NOTICE` or other legal files are copied into images, and `dockerfile.instructions.md` no longer requires it.
 
 Still open:
 

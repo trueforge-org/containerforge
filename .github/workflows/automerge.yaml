@@ -21,7 +21,7 @@ jobs:
           pull-request-number: ${{ github.event.workflow_run.pull_requests[0].number }}
 
       - name: Automerge
-        if: github.actor == 'truecharts-admin'
+        if: github.actor == 'truecharts-admin' || github.actor == 'Crow-Control'
         uses: pascalgn/automerge-action@7961b8b5eec56cc088c140b56d864285eabd3f67 # v0.16.4
         env:
           GITHUB_TOKEN: "${{ secrets.BOT_TOKEN }}"
