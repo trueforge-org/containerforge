@@ -323,7 +323,7 @@ export const meta = {
   ],
 }
 
-// args: { window = 5 (max 5), maxContainers = Infinity, maxRounds = 10, budgetSeconds = by difficulty: easy 3600, medium 7200, hard 10800, very-hard 14400 }
+// args: { window = 12 (max 16), maxContainers = Infinity, maxRounds = 10, budgetSeconds = by difficulty: easy 3600, medium 7200, hard 10800, very-hard 14400 }
 // No Date.now(): every container agent returns { startedAt, endedAt } from `date +%s`,
 // and the script adds them up per container for the time budget.
 // The script counts agent() calls and stops refilling the window below `30 × window` agents left.
