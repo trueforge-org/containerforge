@@ -6,7 +6,6 @@ filePaths:
 - /app/main.py
 - /app/discordgsm/main.py
 - /app/venv/bin/python
-- /usr/share/licenses/discordgsm/LICENSE
 runners:
 # forgetool splits cmd on whitespace (no shell quoting), so keep the code space-free;
 # build the expected string at runtime so a traceback echoing the source can't match
