@@ -1,0 +1,62 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Approve port PRs
+
+# Approves pull requests from the drafts-to-apps pipeline (branches `port/*`) with the bot account
+# once the `Pull Request` workflow has passed on their latest commit and they are ready for review.
+# Guards: not a draft, only files under a single `apps/<app>/` folder, and the PR head is the
+# commit that was tested. Anything else is left for a human.
+
+on:
+  workflow_run:
+    workflows: ["Pull Request"]
+    types:
+      - completed
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  approve:
+    name: Approve
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'port/')
+    timeout-minutes: 10
+    runs-on:
+      group: default
+    steps:
+      - name: Check the pull request
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr list --repo "$REPO" --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -z "$pr" ]; then echo "No open PR for $BRANCH"; echo "approve=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+
+          info=$(gh pr view "$pr" --repo "$REPO" --json isDraft,headRefOid,files)
+          draft=$(jq -r '.isDraft' <<<"$info")
+          head=$(jq -r '.headRefOid' <<<"$info")
+          bad=$(jq -r '[.files[].path | select(test("^apps/[^/]+/") | not)] | length' <<<"$info")
+          apps=$(jq -r '[.files[].path | capture("^apps/(?<a>[^/]+)/").a] | unique | length' <<<"$info")
+
+          if [ "$draft" = "true" ]; then echo "PR #$pr is a draft"; echo "approve=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$head" != "$TESTED_SHA" ]; then echo "PR #$pr head $head was not the tested commit $TESTED_SHA"; echo "approve=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$bad" != "0" ] || [ "$apps" != "1" ]; then echo "PR #$pr touches files outside a single apps/<app>/ folder"; echo "approve=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+
+          echo "approve=true" >> "$GITHUB_OUTPUT"
+          echo "pr=$pr" >> "$GITHUB_OUTPUT"
+
+      - name: Approve
+        if: steps.check.outputs.approve == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.OR_PAT }}
+          REPO: ${{ github.repository }}
+          PR: ${{ steps.check.outputs.pr }}
+        run: |
+          gh pr review "$PR" --repo "$REPO" --approve --body "Approved by the bot after the Pull Request checks passed."
