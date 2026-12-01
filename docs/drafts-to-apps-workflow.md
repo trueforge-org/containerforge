@@ -13,7 +13,7 @@ A plan for future Workflow runs that turn every draft under `drafts/` into a bui
 5. Push as it goes. Check CI between containers, and mark the PR ready for review when CI is green.
 6. Clean up after itself, so that only the Ubuntu base image layers are left in Docker, without touching anything the devcontainer uses (see [Clean-up](#clean-up)).
 
-At most 5 containers are in progress at any time. As soon as one is finished, the next one from the work list is started (see [Rolling window](#rolling-window)).
+At most 12 containers are in progress at any time. As soon as one is finished, the next one from the work list is started (see [Rolling window](#rolling-window)).
 
 ## Rules that apply to every step
 
@@ -42,7 +42,7 @@ Findings from the read-only check of the 678 plans, before the pilot:
 - 199 `easy`, 232 `medium`, 244 `hard`, 3 `very-hard`. No target exists in `apps/` yet.
 - `Role:` is not used (see Prepare). 29 plans have no parseable `Role:` header, which does not matter.
 - 7 plans have a target that differs from their folder name, and 8 targets are named by more than one draft. One plan header reads literally `apps/<app>/` (authentik), so its target must be set by hand. Prepare settles these multi-target rows.
-- The environment has 6 CPUs (4 agent slots), Docker and `forgetool` work, and `gh` is not logged in.
+- The devcontainer sees 6 CPUs from the Docker Desktop VM (4 agent slots); the operator raises that to 12 in Docker Desktop (Settings, Resources), which makes it 10 agent slots. Docker work runs on the remote amd64 daemon.
 
 Operator decisions and prerequisites (status as of 2026-12-01):
 
@@ -271,15 +271,15 @@ The clean-up prunes the build cache that every build uses, so it only runs in th
 
 ## 4. Concurrency
 
-The Workflow engine runs at most `min(16, CPUs - 2)` agents at the same time. On the current devcontainer host (6 CPUs) that is **4**. It also has no lock primitive, so the script builds its own scheduling.
+The Workflow engine runs at most `min(16, CPUs - 2)` agents at the same time. With 6 CPUs that is **4**; with the 12 CPUs the operator sets in Docker Desktop it is **10**. The CPU count is the VM's allocation, not a devcontainer setting, and cannot be raised from inside the container. With a window of 12 and fewer agent slots, some containers wait for a slot. It also has no lock primitive, so the script builds its own scheduling.
 
 ### Rolling window
 
-**At most 5 containers are open at the same time.** A container is open from the moment its setup starts until it has a final status: `ready`, `unfixable`, `timed-out` or `skipped`. A `ci-pending` container is still open and keeps its slot.
+**At most 12 containers are open at the same time.** A container is open from the moment its setup starts until it has a final status: `ready`, `unfixable`, `timed-out` or `skipped`. A `ci-pending` container is still open and keeps its slot.
 
 - **Refill:** as soon as a container gets a final status, its slot is free, and the next row of `worklist.tsv` enters the window right away. Its setup (worktree, `git mv`, draft PR) starts at once, next to whatever is building.
 - **Order is kept:** new rows always come from the top of the work list. If a row is skipped by the [already done](#already-done) checks, the next one takes the slot.
-- **Why 5:** it bounds the open draft PRs, worktrees and local images to 5, and a mistake in the prompts affects at most a few PRs before someone notices.
+- **Why 12:** the remote daemon (32 CPUs) removed the Docker limit, so the window is set by the operator at 12. It bounds the open draft PRs, worktrees and images to 12. A prompt mistake can affect up to 12 PRs before someone notices, so check the first PRs by hand. The script takes `args.window` (default 12, at most 16).
 
 ### The serial build loop is the build lock
 
@@ -301,7 +301,7 @@ No agent sits and waits for CI while other work is possible. Waiting would hold 
 
 A single Workflow run may start at most 1000 agents. A container takes about 4 agents (setup, implement, finish, clean-up) plus 2 per round (Haiku and Sonnet fix) plus its share of CI checks, so at most about 30 with all 10 rounds used.
 
-- The script counts the agents it has started. When fewer than 150 remain (5 open containers × 30), it stops refilling the window. It finishes the open containers, commits progress and returns, logging how far it got.
+- The script counts the agents it has started. When fewer than `30 × window` remain (360 with 12 open containers), it stops refilling the window. It finishes the open containers, commits progress and returns, logging how far it got.
 - The next run continues from the work list. Open `ci-pending` containers of the previous run enter its window first.
 - Builds run one at a time at about 15 to 30 minutes each, so all 678 take roughly 7 to 14 days of running time, spread over several runs. Start each new run by hand or with `/loop`.
 - **Pilot:** the first run uses `args: { maxContainers: 5 }`, so it stops refilling after 5 containers. Check those PRs by hand before starting the full run.
@@ -317,7 +317,7 @@ Load the `workflow-authoring` skill before writing the real script. This is only
 ```js
 export const meta = {
   name: 'drafts-to-apps',
-  description: 'Port drafts to apps/<app> in a rolling window of 5: implement, test, open PRs, check CI',
+  description: 'Port drafts to apps/<app> in a rolling window of 12: implement, test, open PRs, check CI',
   phases: [
     { title: 'Prepare' }, { title: 'Setup' }, { title: 'Build' }, { title: 'CI' }, { title: 'Report' },
   ],
@@ -326,7 +326,7 @@ export const meta = {
 // args: { window = 5 (max 5), maxContainers = Infinity, maxRounds = 10, budgetSeconds = by difficulty: easy 3600, medium 7200, hard 10800, very-hard 14400 }
 // No Date.now(): every container agent returns { startedAt, endedAt } from `date +%s`,
 // and the script adds them up per container for the time budget.
-// The script counts agent() calls and stops refilling the window below 150 left.
+// The script counts agent() calls and stops refilling the window below `30 × window` agents left.
 // No plan-check stage: plan.md is used as it is.
 //
 // Prepare (haiku): read drafts/worklist.tsv, apply the "already done" checks, return the
@@ -386,7 +386,7 @@ Restart a stopped run with `resumeFromRunId`. The [already done](#already-done) 
   - Save a baseline of what already exists, so the [clean-up](#clean-up) never removes it: `docker images -aq`, `docker ps -aq` and `docker volume ls -q`, each to a file in the run's state folder (not under `apps/` or `drafts/`).
   - Make sure the Ubuntu base image is in the daemon, at the digest the apps use. If `ghcr.io/trueforge-org/ubuntu` is already there, leave it exactly as it is: it is a protected object, so do not re-pull, retag or update it. Only if it is missing, pull it once, for example `docker pull ghcr.io/trueforge-org/ubuntu:26.04@sha256:…`. From then on it is protected like the rest. App images share its layers, so those layers stay when an app image is removed.
   - Create the run's own builder: `docker buildx create --name drafts-to-apps --driver docker-container`. Do not make it the default builder, so the devcontainer keeps using `default`. After the last run, remove it with `docker buildx rm drafts-to-apps`.
-- Check the number of CPUs (`nproc`). The engine runs at most `min(16, CPUs - 2)` agents at once, and the run needs at least 2 (one build agent and one setup or CI agent).
+- Check the number of CPUs (`nproc`). The engine runs at most `min(16, CPUs - 2)` agents at once (set the VM to 12 CPUs for 10), and the run needs at least 2 (one build agent and one setup or CI agent).
 - Tell the user about the Contributor License Agreement. They must sign it themselves at <https://cla-assistant.io/trueforge-org/containerforge>, and the `license/cla` check on each PR shows its status.
 - Cost: 678 drafts means about 678 PRs and CI runs, and roughly 7 to 12 agents per container: Haiku for setup, tests, CI checks and bookkeeping, Sonnet for implementing and fixing. The first run is a pilot of 5 `easy` drafts (see [Length of a run](#length-of-a-run)). Check its PRs by hand before starting the full run.
 - Starting the run is the user's approval to push branches and open PRs. Get that approval explicitly at the start.
