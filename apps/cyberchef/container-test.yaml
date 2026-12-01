@@ -8,4 +8,3 @@ http:
   statusCode: 200
 filePaths:
 - /usr/share/nginx/html/index.html
-- /usr/share/licenses/cyberchef/LICENSE
