@@ -3,5 +3,9 @@
 # UNVERIFIED: forgetool may not support udp probes, so ports 27015 and 27016 (udp) have no probe here.
 # The first start downloads the server, which can take longer than a CI run.
 timeoutSeconds: 1200
+runners:
+- entrypoint: sh -c "command -v wine64 && command -v xvfb-run"
+  # command -v prints the path of each binary, so the output contains the name (not run).
+  expectedOutput: "wine64"
 filePaths:
 - /start.sh
