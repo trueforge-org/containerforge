@@ -29,8 +29,8 @@ RUN echo "*** Installing arkmanager ${VERSION} ***" && \
   git clone --depth 1 --branch "v${VERSION}" https://github.com/arkmanager/ark-server-tools.git ast && \
   cd ast/tools && \
   ./install.sh apps && \
-  mkdir -p /usr/share/licenses/arksurvivalevolved && \
-  cp /tmp/ast/LICENSE /usr/share/licenses/arksurvivalevolved/LICENSE && \
+  mkdir -p /config && \
+  chown -R apps:apps /config && \
   echo "*** Cleaning Up ***" && \
   rm -rf /tmp/*
 

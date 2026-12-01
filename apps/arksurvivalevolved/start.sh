@@ -50,6 +50,19 @@ if [ -z "${am_ark_ServerAdminPassword:-}" ]; then
   echo "[arksurvivalevolved] No admin password set: see /config/arkmanager/admin_password" >&2
 fi
 
+# Defaults for the am_* settings in settings.yaml. They are exported so the config loop below passes them on.
+am_serverMap="${am_serverMap:-TheIsland}"
+am_ark_SessionName="${am_ark_SessionName:-ARK Server}"
+am_ark_MaxPlayers="${am_ark_MaxPlayers:-70}"
+am_ark_Port="${am_ark_Port:-7777}"
+am_ark_QueryPort="${am_ark_QueryPort:-27015}"
+am_ark_RCONPort="${am_ark_RCONPort:-27020}"
+am_ark_AltSaveDirectoryName="${am_ark_AltSaveDirectoryName:-SavedArks}"
+am_ark_GameModIds="${am_ark_GameModIds:-}"
+am_arkAutoUpdateOnStart="${am_arkAutoUpdateOnStart:-false}"
+export am_serverMap am_ark_SessionName am_ark_MaxPlayers am_ark_Port am_ark_QueryPort am_ark_RCONPort \
+  am_ark_AltSaveDirectoryName am_ark_GameModIds am_arkAutoUpdateOnStart
+
 # Build the user config on every start. Umask keeps the password file private.
 (
   umask 077
