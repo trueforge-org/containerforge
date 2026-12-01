@@ -1,9 +1,9 @@
 folder	difficulty	target	primary	status	pr	rounds	notes
-drafts/Docker Hub/easy/adminer	easy	adminer	yes	todo		0	
-drafts/Docker Hub/easy/amcrest2mqtt	easy	amcrest2mqtt	yes	todo		0	
-drafts/Docker Hub/easy/androiddebugbridge	easy	androiddebugbridge	yes	todo		0	
-drafts/Docker Hub/easy/anki-sync-server	easy	anki-sync-server	yes	todo		0	
-drafts/Docker Hub/easy/answer	easy	answer	yes	todo		0	
+drafts/Docker Hub/easy/adminer	easy	adminer	yes	ready	5265	1	
+drafts/Docker Hub/easy/amcrest2mqtt	easy	amcrest2mqtt	yes	ready	5266	4	
+drafts/Docker Hub/easy/androiddebugbridge	easy	androiddebugbridge	yes	ready	5267	1	Clean-up problem: adminer and answer worktrees disappeared during clean-up, cause unknown; not restored
+drafts/Docker Hub/easy/anki-sync-server	easy	anki-sync-server	yes	ready	5264	1	
+drafts/Docker Hub/easy/answer	easy	answer	yes	ready	5268	3	
 drafts/Docker Hub/easy/apache-webdav	easy	apache-webdav	yes	todo		0	
 drafts/Docker Hub/easy/appdaemon	easy	appdaemon	yes	todo		0	
 drafts/Docker Hub/easy/arksurvivalevolved	easy	arksurvivalevolved	yes	todo		0	
