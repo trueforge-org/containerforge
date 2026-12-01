@@ -19,4 +19,4 @@ else
   export DDNSR53_ROUTE53_RECORDSSET_0_TTL="${DDNSR53_ROUTE53_RECORDSSET_0_TTL:-300}"
 fi
 
-exec /app/ddns-route53 "${args[@]}"
+exec /app/ddns-route53 ${args[@]+"${args[@]}"}

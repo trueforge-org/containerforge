@@ -22,7 +22,8 @@ RUN echo "*** Installing ddns-route53 ***" && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   rm -rf /tmp/ddns
 
-USER apps
 COPY --chmod=0755 . /
+
+USER apps
 
 VOLUME /config
