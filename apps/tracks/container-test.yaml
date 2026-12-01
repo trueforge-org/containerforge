@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+# narrowed: requires an external mariadb; the test checks only that port 3000 opens and the app files exist, not db:prepare.
 
 timeoutSeconds: 180
 # Narrowed: start.sh runs db:prepare, which needs the external mariadb. Without a database this probe
