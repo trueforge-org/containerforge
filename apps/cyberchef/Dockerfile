@@ -23,8 +23,9 @@ RUN set -eux; \
     find /usr/share/nginx/html -type f -exec chmod 644 {} +; \
     rm -f /tmp/cyberchef.zip
 
-USER apps
 COPY --chmod=0755 . /
 
 EXPOSE 8080
 VOLUME /config
+
+USER apps
