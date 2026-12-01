@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=bayang/jelu versioning=semver
-  default = "0.88.4"
+  default = "0.89.0"
 }
 
 variable "LICENSE" {
