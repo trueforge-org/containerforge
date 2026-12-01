@@ -31,9 +31,10 @@ Pilot run (2026-12-01): `adminer`, `amcrest2mqtt`, `androiddebugbridge`, `anki-s
 
 - **Builds run in parallel**, each container with its own builder `drafts-to-apps-<app>` (not one shared builder). Clean-up removes only that builder.
 - **CI is polled continuously** next to the builds. The first pilot script polled only after all builds finished, and PRs waited 10 to 30 minutes for nothing.
-- Some sandbox quirks (GNU `tar` failing with `ENOSYS`) caused fix rounds. Fixes must not bake sandbox-only workarounds into the image.
+- The `tar` `ENOSYS` errors came from building `linux/amd64` on this arm64 host under QEMU emulation. Local builds are now native, see [Local builds are native](#local-builds-are-native).
 - Clean-up found images by label only. Images without the label, and stray containers started by test tools, can be left behind: also match `<app>:<version>`.
 - Progress files were pushed straight to `main` by an agent, which the workflow flagged as a CI bypass. Decide whether progress should go through a PR.
+- First rolling run (60 easy rows): `apache-webdav` merged; `bitcoind` was abandoned as `unfixable` after 10 emulation-related rounds (PR #5276, to be reopened by the retest). `appdaemon`, `arksurvivalevolved`, `avm-exporter`, `chowdown`, `chronograf` and `cloudflared` were in progress and are re-run natively.
 - The rolling-window script is `drafts-to-apps-rolling.js` in the session's workflow scripts folder. It is not run yet.
 
 Findings from the read-only check of the 678 plans, before the pilot:
@@ -108,13 +109,22 @@ Sonnet brings every file except `draft.md` in line with `plan.md`, commits `feat
 
 The plans are not checked by a separate stage. When `plan.md` is unclear, or contradicts `context/` or a sibling app, Sonnet follows the sources, does not edit `plan.md`, and notes the difference in the PR body.
 
+### Local builds are native
+
+Images must build for **both** `linux/amd64` and `linux/arm64`, but local runs build and test **only the host's native platform** (arm64 here). CI builds and tests both architectures and is the gate for the other one. The pilot and the first rolling run built `linux/amd64` on this arm64 host, so every `RUN` step ran under QEMU emulation. Emulation does not implement every syscall, so `tar` failed with "Function not implemented" (`ENOSYS`) when extracting archives with xattrs, ACLs or timestamps. Agents worked around that in the images (Python `tarfile`, `--no-xattrs`, `--no-acls`, flattened archive paths), which was wrong: the original commands pass on native runners. Rules:
+
+- Local builds use `<native>` from `uname -m`. `ENOSYS` or "Function not implemented" on a native build is reported as an environment problem and is not worked around in the image.
+- Fix agents must not add emulation-only workarounds to an image.
+- Containers that ran under emulation are re-run with the `retest` stage: a Sonnet agent reverts fix commits that only dodge emulation errors, the round counter resets, and the native loop starts again. A closed PR is reopened and its `result.md` removed.
+- `amcrest2mqtt` (#5266) and `answer` (#5268) were merged with such workarounds. They need follow-up PRs that revert them and check the native arm64 build.
+
 ### The fix loop, run by the script
 
 The script runs the loop itself, so it can count rounds and time without trusting an agent's count. Each round:
 
 1. **Haiku** (`haiku-triage`) runs the protocol steps in order and stops at the first one that fails:
-   1. `docker buildx bake --print` in `apps/<app>/`
-   2. `docker buildx bake --builder drafts-to-apps --set image-local.platform=linux/amd64 --set image-local.labels.org.trueforge.drafts-to-apps=<app> image-local` (the builder and label are what the [clean-up](#clean-up) uses to find the run's objects)
+   1. `docker buildx bake --print` in `apps/<app>/`, which must declare both `linux/amd64` and `linux/arm64`, with the Dockerfile mapping `TARGETARCH` to the right download and checksum for each
+   2. `docker buildx bake --builder drafts-to-apps-<app> --set image-local.platform=<native> --set image-local.labels.org.trueforge.drafts-to-apps=<app> image-local`, where `<native>` is the host's own platform from `uname -m` (`linux/arm64` on this arm64 host). Never build a non-native platform locally (see [Local builds are native](#local-builds-are-native)). The builder and label are what the [clean-up](#clean-up) uses to find the run's objects)
    3. `docker run --read-only --tmpfs /tmp` with a new, empty `/config` volume, then a log check against the protocol's success criteria
    4. `forgetool containers test --image <image>:<version> --config ./apps/<app>/container-test.yaml`
 
@@ -178,7 +188,7 @@ Steps, in order, each one in that worktree:
 3. **Implement.** Sonnet updates the files. Commit `feat(<app>): add container files` and push.
 4. **Fix loop.** As described in [the fix loop](#the-fix-loop-run-by-the-script). When handing off in the middle of the loop is safer than holding changes, commit `fix(<app>): wip <reason>`.
 5. **Clean up the folder.** `draft.md`, `plan.md`, `context/` and `urls.txt` are not app files. Remove them in a commit `chore(<app>): remove draft notes` once the local loop is green. Put a short summary of the plan (version, sources, open questions) in the PR body. They stay in the git history.
-6. **Update the PR body.** Check only the boxes that really apply ("Built container locally", "Ran container tests", "Checked container logs for errors"). Name anything that was not tested, such as arm64 or a database-dependent narrowed test.
+6. **Update the PR body.** Check only the boxes that really apply ("Built container locally", "Ran container tests", "Checked container logs for errors"). Say that local tests ran only on the host's native platform, and that CI builds and tests both architectures. Name anything else that was not tested, such as a database-dependent narrowed test.
 7. **Hand over to CI.** Set the row's status to `ci-pending` and move on to the next container. The worktree and the local image stay until the clean-up.
 8. **CI check** (see [CI checks](#ci-checks)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
    - **Real failure:** fetch `gh run view <run-id> --log-failed --job <job-id>` and have Haiku shorten it to the same summary format as a local round. The container goes to the front of the queue for fix rounds. These rounds count towards the 10-round limit and the time budget.
