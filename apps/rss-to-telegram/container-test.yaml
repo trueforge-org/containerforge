@@ -4,6 +4,10 @@
 # start.sh exits at the TOKEN/CHATID guard when they are unset, so this suite
 # only checks files. The full run with a valkey sidecar is a manual protocol step.
 timeoutSeconds: 60
+runners:
+- entrypoint: sqlite3
+  cmd: -version
+  expectedOutput: "3."
 filePaths:
 - /app/dist/src/main.js
 - /usr/share/licenses/rss-to-telegram/LICENSE
