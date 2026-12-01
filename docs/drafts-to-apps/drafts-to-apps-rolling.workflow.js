@@ -232,7 +232,7 @@ async function run(c) {
 1. git fetch origin main && git worktree add ".worktrees/${c.app}" -b "port/${c.app}" origin/main
 2. In that worktree: ${c.primary === false ? `copy only the files this target needs from "${c.folder}" into apps/${c.app} (this is a non-primary target of a multi-target draft; do not git mv)` : `git mv "${c.folder}" "apps/${c.app}"`} (the folder name may contain spaces, quote it). Commit "feat(${c.app}): move draft to apps" and git push -u origin port/${c.app}. Change no file content.
 3. Write a PR body file outside the repo (/config/.claude/drafts-to-apps-state/${c.app}-body.md) from .github/PULL_REQUEST_TEMPLATE.md keeping all its sections and checkboxes. Check only "New container/image". Leave the test boxes empty. In Notes put "🤖 This PR is AI generated.", the source draft path ${c.folder} and difficulty ${c.difficulty}. End the body with: "🤖 Generated with [Claude Code](https://claude.com/claude-code)".
-4. gh pr create --draft --base main --head port/${c.app} --title "feat(${c.app}): add ${c.app} image" --body-file <that file>. Return the PR number.
+4. The PR MUST be a DRAFT (nothing in this task asks for ready for review at this point; only a later step marks it ready). gh pr create --draft --base main --head port/${c.app} --title "feat(${c.app}): add ${c.app} image" --body-file <that file>. Then confirm with gh pr view <pr> --json isDraft that it is a draft; if not, run gh pr ready <pr> --undo. Return the PR number.
 Do not edit any other file. Never force-push.`,
       { label: `setup:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: SETUP })
     if (!s || !s.ok) { c.status = 'skipped'; c.notes = (s && s.notes) || 'setup failed'; noteFinal(); return }
