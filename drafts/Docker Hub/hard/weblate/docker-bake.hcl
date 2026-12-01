@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=Weblate versioning=pep440
-  default = "2026.11.2"
+  default = "2026.12"
 }
 
 variable "LICENSE" {
