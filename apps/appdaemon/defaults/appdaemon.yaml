@@ -7,8 +7,8 @@ appdaemon:
   plugins:
     HASS:
       type: hass
-      ha_url:
-      token:
+      ha_url: http://homeassistant.local:8123
+      token: ""
       cert_verify: True
 http:
   url: http://0.0.0.0:5050
