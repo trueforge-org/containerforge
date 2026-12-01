@@ -143,6 +143,7 @@ runners:
 ## 10. Risks, caveats and open questions
 
 - amd64 only (draft caveat verified); `image-all` has one platform. Consider the repo CI behaviour for amd64-only apps (steamcmd precedent).
+- CI architecture check failed on `image-all` platforms (only `linux/amd64`, no `linux/arm64`). Local `docker buildx bake --print` exits 0 with the expected plan. Not changed: adding `linux/arm64` would build an image whose game binaries cannot run, and the Dockerfile's `libc6-i386` apt package is expected to be unavailable on arm64 (not verified). Open question for the maintainers: whether the repo's multi-arch rule in `.github/instructions/docker-bake.instructions.md` should exempt x86-only apps, as it does for `steamcmd`, `deluge` and `hytale`.
 - First start downloads the ARK server (very large, slow) and then needs 8 GB+ RAM per map (draft). Container tests and `docker run` probes must not wait for it; use a bounded probe (see section 11).
 - Unverified items to resolve by reading upstream during implementation: `install.sh` options, whether an instance config is needed, the `--version` exit code, RCON default port, arkmanager signal handling, whether `arkmanager` needs `lsof` and `perl-modules` at runtime, whether SteamCMD works with a copied-in tree under `/config/Steam` (works for `apps/steamcmd`).
 - Steam EULA/license for SteamCMD and ARK files; nothing proprietary is baked into the image.
