@@ -25,6 +25,7 @@ RUN \
   chown -R root:root /app && \
   rm -rf /tmp/*
 
+USER apps
 COPY --chmod=0755 . /
 
 EXPOSE 8080
