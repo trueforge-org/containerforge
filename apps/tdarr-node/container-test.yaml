@@ -2,6 +2,10 @@
 
 # narrowed: the node needs an external Tdarr server, and settings.yaml lists no ports, so only file checks run here.
 timeoutSeconds: 120
+runners:
+- entrypoint: /app/tdarr-node/Tdarr_Node --help
+  # UNVERIFIED: guessed expected output for Tdarr_Node --help (binary name and help flag not confirmed); not run.
+  expectedOutput: "Tdarr"
 filePaths:
 - /start.sh
 - /app/tdarr-node/Tdarr_Node # UNVERIFIED binary name, taken from the upstream self-test path
