@@ -20,7 +20,7 @@ if [[ ! -f "${CONF}/apps/apps.yaml" && ! -f "${CONF}/apps/apps.toml" ]]; then
 fi
 
 # Apply env on every start. Values go through strenv()/env() so yq never parses them as a script.
-# UNVERIFIED: the yq binary is present in the python base (/usr/local/bin/yq).
+# yq (/usr/local/bin/yq) is installed by apps/ubuntu and inherited through apps/python.
 set_str() {
     local val="${!1:-}"
     [[ -z "${val}" ]] && return 0
@@ -50,9 +50,13 @@ set_bool() {
 if [[ -f "${CONF}/appdaemon.toml" ]]; then
     echo "[appdaemon] appdaemon.toml found, env mapping skipped (edit the TOML file instead)"
 elif [[ -f "${CFG}" ]]; then
-    set_str HA_URL .appdaemon.plugins.HASS.ha_url
-    set_str TOKEN .appdaemon.plugins.HASS.token
-    set_bool HA_CERT_VERIFY .appdaemon.plugins.HASS.cert_verify
+    # The HASS plugin is only configured when HA_URL is set
+    if [[ -n "${HA_URL:-}" ]]; then
+        yq -i '.appdaemon.plugins.HASS.type = "hass"' "${CFG}"
+        set_str HA_URL .appdaemon.plugins.HASS.ha_url
+        set_str TOKEN .appdaemon.plugins.HASS.token
+        set_bool HA_CERT_VERIFY .appdaemon.plugins.HASS.cert_verify
+    fi
     set_str DASH_URL .http.url
     set_str TIMEZONE .appdaemon.time_zone
     set_num LATITUDE .appdaemon.latitude
