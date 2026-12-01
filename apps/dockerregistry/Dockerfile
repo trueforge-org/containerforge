@@ -17,13 +17,11 @@ RUN \
   curl -fsSL -o /tmp/registry.tar.gz.sha256 \
     "https://github.com/distribution/distribution/releases/download/${VERSION}/registry_${VERSION#v}_linux_${TARGETARCH}.tar.gz.sha256" && \
   echo "$(cat /tmp/registry.tar.gz.sha256)  /tmp/registry.tar.gz" | sha256sum -c - && \
-  tar xzf /tmp/registry.tar.gz -C /tmp registry LICENSE && \
+  tar xzf /tmp/registry.tar.gz -C /tmp registry && \
   install -m 0755 /tmp/registry /app/registry && \
-  mkdir -p /usr/share/licenses/dockerregistry && \
-  cp /tmp/LICENSE /usr/share/licenses/dockerregistry/LICENSE && \
   echo "**** cleanup ****" && \
   chown -R apps:apps /app && chmod -R 755 /app && \
-  rm -f /tmp/registry.tar.gz /tmp/registry.tar.gz.sha256 /tmp/registry /tmp/LICENSE
+  rm -f /tmp/registry.tar.gz /tmp/registry.tar.gz.sha256 /tmp/registry
 
 # copy local files
 USER apps
