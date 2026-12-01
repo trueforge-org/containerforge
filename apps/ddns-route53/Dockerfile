@@ -14,7 +14,7 @@ RUN echo "*** Installing ddns-route53 ***" && \
   curl -fsSLO "https://github.com/crazy-max/ddns-route53/releases/download/v${VERSION}/ddns-route53_${VERSION}_linux_${TARGETARCH}.tar.gz" && \
   curl -fsSLO "https://github.com/crazy-max/ddns-route53/releases/download/v${VERSION}/checksums.txt" && \
   grep " \*\?ddns-route53_${VERSION}_linux_${TARGETARCH}.tar.gz\$" checksums.txt > sha256.raw && \
-  sed 's/ \*/  /' sha256.raw > sha256.txt && \
+  sed -E 's/^([0-9a-f]{64}) +\*?/\1  /' sha256.raw > sha256.txt && \
   test -s sha256.txt && \
   sha256sum -c sha256.txt && \
   tar -xzf "ddns-route53_${VERSION}_linux_${TARGETARCH}.tar.gz" && \
