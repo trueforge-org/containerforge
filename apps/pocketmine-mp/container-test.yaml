@@ -8,3 +8,8 @@ filePaths:
 - /opt/pocketmine/PocketMine-MP.phar
 - /usr/local/bin/php
 - /usr/share/licenses/pocketmine-mp/LICENSE
+
+runners:
+- entrypoint: /usr/local/bin/php --version
+  # UNVERIFIED: guessed expected output for php --version; not run.
+  expectedOutput: "PHP "
