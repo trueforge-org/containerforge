@@ -19,13 +19,12 @@ RUN set -eux; \
   /app/venv/bin/pip install --no-cache-dir -r /app/requirements.txt; \
   rm -rf /app/data; \
   ln -s /config/data /app/data; \
-  mkdir -p /usr/share/licenses/discordgsm; \
-  cp /app/LICENSE /usr/share/licenses/discordgsm/LICENSE; \
   chown -R apps:apps /app; \
   chmod -R 755 /app; \
   rm -rf /tmp/* /root/.cache
 
-USER apps
 COPY --chmod=0755 . /
+
+USER apps
 
 VOLUME /config
