@@ -2,6 +2,10 @@
 
 # no listener: the headless watcher has no port, so only file checks and a running process are tested
 timeoutSeconds: 60
+runners:
+- entrypoint: /usr/bin/HandBrakeCLI --version
+  # UNVERIFIED: guessed expected output for HandBrakeCLI --version; not run.
+  expectedOutput: "HandBrake"
 filePaths:
 - /start.sh
 - /usr/bin/HandBrakeCLI
