@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 # NOTE: the TCP probe only passes once start.sh reaches the Phoenix listener, which needs postgresql.
+# narrowed: requires an external postgresql; the test checks only the binary and the port 13000 listener, which opens only once postgresql is reachable.
 timeoutSeconds: 240
 tcp:
 - port: '13000'
