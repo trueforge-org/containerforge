@@ -19,9 +19,9 @@ RUN \
   curl -fsSL -o "/tmp/${F}" "https://github.com/apache/answer/releases/download/v${V}/${F}" && \
   curl -fsSL -o /tmp/checksums.txt "https://github.com/apache/answer/releases/download/v${V}/checksums.txt" && \
   (cd /tmp && grep " ${F}\$" checksums.txt | sha256sum -c -) && \
-  tar xzf "/tmp/${F}" -C "${X}" --strip-components=1 --no-same-owner --no-same-permissions --no-xattrs --no-acls --no-selinux && \
+  tar xzf "/tmp/${F}" -C "${X}" --strip-components=1 --no-same-owner --no-same-permissions --no-xattrs --no-acls --no-selinux --transform 's#\(^\|/\)licenses/#\1licenses_#' && \
   install -m 0755 "${X}/answer" /app/answer && \
-  cp -r "${X}/LICENSE" "${X}/NOTICE" "${X}/licenses" /usr/share/licenses/answer/ && \
+  cp "${X}"/LICENSE "${X}"/NOTICE "${X}"/licenses_* /usr/share/licenses/answer/ && \
   chown -R root:root /app && \
   rm -rf "${X}" /tmp/*
 
