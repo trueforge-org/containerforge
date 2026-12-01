@@ -9,8 +9,8 @@ for v in AMCREST_HOST AMCREST_PASSWORD MQTT_USERNAME; do
   fi
 done
 if [ -n "${missing}" ]; then
-  echo "[amcrest2mqtt] ERROR: required environment variable(s) not set:${missing}" >&2
-  echo "[amcrest2mqtt] Waiting for configuration; the app is not started until they are set." >&2
+  echo "[amcrest2mqtt] Info: container started and idle, waiting for configuration."
+  echo "[amcrest2mqtt] Info: set these environment variable(s) to start the app:${missing}"
   # Stay alive instead of crash-looping; the app has no useful work without configuration.
   trap 'exit 0' TERM INT
   while true; do
