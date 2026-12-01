@@ -13,7 +13,10 @@ RUN echo "*** Installing ddns-route53 ***" && \
   cd /tmp/ddns && \
   curl -fsSLO "https://github.com/crazy-max/ddns-route53/releases/download/v${VERSION}/ddns-route53_${VERSION}_linux_${TARGETARCH}.tar.gz" && \
   curl -fsSLO "https://github.com/crazy-max/ddns-route53/releases/download/v${VERSION}/checksums.txt" && \
-  grep " \*\?ddns-route53_${VERSION}_linux_${TARGETARCH}.tar.gz\$" checksums.txt | sed 's/ \*/  /' | sha256sum -c - && \
+  grep " \*\?ddns-route53_${VERSION}_linux_${TARGETARCH}.tar.gz\$" checksums.txt > sha256.raw && \
+  sed 's/ \*/  /' sha256.raw > sha256.txt && \
+  test -s sha256.txt && \
+  sha256sum -c sha256.txt && \
   tar -xzf "ddns-route53_${VERSION}_linux_${TARGETARCH}.tar.gz" && \
   install -m 0755 ddns-route53 /app/ddns-route53 && \
   chown -R apps:apps /app && chmod -R 755 /app && \
