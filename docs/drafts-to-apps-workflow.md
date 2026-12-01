@@ -111,12 +111,22 @@ The plans are not checked by a separate stage. When `plan.md` is unclear, or con
 
 ### Local builds are native
 
-Images must build for **both** `linux/amd64` and `linux/arm64`, but local runs build and test **only the host's native platform** (arm64 here). CI builds and tests both architectures and is the gate for the other one. The pilot and the first rolling run built `linux/amd64` on this arm64 host, so every `RUN` step ran under QEMU emulation. Emulation does not implement every syscall, so `tar` failed with "Function not implemented" (`ENOSYS`) when extracting archives with xattrs, ACLs or timestamps. Agents worked around that in the images (Python `tarfile`, `--no-xattrs`, `--no-acls`, flattened archive paths), which was wrong: the original commands pass on native runners. Rules:
+Images must build for **both** `linux/amd64` and `linux/arm64`, but local runs build and test **only the Docker daemon's native platform**. The devcontainer is arm64, but builds run on a dedicated remote amd64 daemon (see [Remote Docker daemon](#remote-docker-daemon)), so the native platform is `linux/amd64` and arm64 is covered by CI. CI builds and tests both architectures and is the gate for the other one. The pilot and the first rolling run built `linux/amd64` on this arm64 host, so every `RUN` step ran under QEMU emulation. Emulation does not implement every syscall, so `tar` failed with "Function not implemented" (`ENOSYS`) when extracting archives with xattrs, ACLs or timestamps. Agents worked around that in the images (Python `tarfile`, `--no-xattrs`, `--no-acls`, flattened archive paths), which was wrong: the original commands pass on native runners. Rules:
 
-- Local builds use `<native>` from `uname -m`. `ENOSYS` or "Function not implemented" on a native build is reported as an environment problem and is not worked around in the image.
+- Local builds use `<native>` from `docker info --format '{{.Architecture}}'` of the daemon in use (`x86_64` is `linux/amd64`, `aarch64` is `linux/arm64`), never from the devcontainer's own `uname -m`. `ENOSYS` or "Function not implemented" on a native build is reported as an environment problem and is not worked around in the image.
 - Fix agents must not add emulation-only workarounds to an image.
 - Containers that ran under emulation are re-run with the `retest` stage: a Sonnet agent reverts fix commits that only dodge emulation errors, the round counter resets, and the native loop starts again. A closed PR is reopened and its `result.md` removed.
 - `amcrest2mqtt` (#5266) and `answer` (#5268) were merged with such workarounds. They need follow-up PRs that revert them and check the native arm64 build.
+
+### Remote Docker daemon
+
+All Docker work runs on a dedicated amd64 host over SSH, through a Docker context, and not on the devcontainer's daemon:
+
+- Host: `root@192.168.20.21:2222` (32 CPUs, amd64, empty daemon at the start). SSH alias `docker-remote`, context `remote` created with `docker context create remote --docker "host=ssh://docker-remote"`, and made the default with `docker context use remote`.
+- The SSH key is kept in `/config/.claude/ssh/`, which survives container rebuilds. After a rebuild run `/config/.claude/ssh/restore.sh`, then recreate the context. The public key must be in the host's `/root/.ssh/authorized_keys`.
+- The baseline of existing images, containers and volumes is saved in `/config/.claude/drafts-to-apps-state/` (persistent), and the Ubuntu base image `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295...` is pulled once on the remote daemon and protected like the rest.
+- Containers started there are not reachable on `localhost` of the devcontainer. The first container checks that `forgetool` works through the context. If it does not, only that step gets a local socket forward.
+- The clean-up still only removes the run's own objects. The remote daemon has no devcontainer on it, but the baseline rule stays.
 
 ### The fix loop, run by the script
 
@@ -372,7 +382,7 @@ Restart a stopped run with `resumeFromRunId`. The [already done](#already-done) 
 - Docker with buildx, `forgetool`, and `gh` logged in with push rights to the repository.
 - Run [Prepare](#1-prepare-work-list-and-order) and have the operator review `drafts/worklist.tsv`, in particular the clash and multi-target decisions.
 - Add `.worktrees/` to `.git/info/exclude` (local only, nothing to commit).
-- The run shares the host's Docker daemon with the devcontainer, through the mounted socket. Before the first container:
+- The run uses the remote Docker daemon through the `remote` context (see [Remote Docker daemon](#remote-docker-daemon)); the old plan of sharing the devcontainer's daemon through the mounted socket no longer applies. Before the first container:
   - Save a baseline of what already exists, so the [clean-up](#clean-up) never removes it: `docker images -aq`, `docker ps -aq` and `docker volume ls -q`, each to a file in the run's state folder (not under `apps/` or `drafts/`).
   - Make sure the Ubuntu base image is in the daemon, at the digest the apps use. If `ghcr.io/trueforge-org/ubuntu` is already there, leave it exactly as it is: it is a protected object, so do not re-pull, retag or update it. Only if it is missing, pull it once, for example `docker pull ghcr.io/trueforge-org/ubuntu:26.04@sha256:…`. From then on it is protected like the rest. App images share its layers, so those layers stay when an app image is removed.
   - Create the run's own builder: `docker buildx create --name drafts-to-apps --driver docker-container`. Do not make it the default builder, so the devcontainer keeps using `default`. After the last run, remove it with `docker buildx rm drafts-to-apps`.
