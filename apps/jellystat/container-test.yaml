@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external postgresql; the test checks only that the web server on port 3000 answers and the app files are present.
 # The suite runs without env vars and without a database. The probe checks the web server only.
 timeoutSeconds: 120
 tcp:
