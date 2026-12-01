@@ -158,7 +158,7 @@ Once CI for the current head is verified, a single Haiku agent does everything t
 
 1. Remove the draft notes (`draft.md`, `plan.md`, `context/`, `urls.txt`) and push one `chore(<app>): remove draft notes` commit. They are not app files, so the verified result still holds.
 2. Update the PR body (plan summary, and which boxes apply: when nothing ran locally, "Built container locally" and "Ran container tests" stay unchecked and the body says the tests were verified from the CI logs of both architectures).
-3. `gh pr ready`, add the `automerge` label and enable squash auto-merge.
+3. Add the `automerge` label first, then `gh pr ready`, then enable squash auto-merge. A PR must never be ready without the label, and the agent re-checks both before it returns.
 
 Then clean-up B runs and the slot is freed. Auto-merge waits for the checks of the notes commit, and the `Approve port PRs` workflow approves as before.
 
