@@ -142,9 +142,21 @@ All Docker work runs on a dedicated amd64 host over SSH, through a Docker contex
 4. Check the baseline in `/config/.claude/drafts-to-apps-state/` and that the Ubuntu base image is still on the remote.
 5. Relaunch the rolling script with the same rows. Rows with `stage: "retest"` run the re-test; `stage: "ci"` rows wait for CI; the already-done check skips rows with an open or merged PR. A stopped run cannot be resumed from a new session.
 
+### CI shortcut: green CI replaces local testing
+
+CI builds and tests both architectures, so a PR whose CI is green can skip the local loop, even when the local work is not finished (for example after a takeover of an existing PR). Before every local round, and again before a PR is marked ready, a Haiku agent (`haiku-triage`) checks the PR's CI for its **current head commit**:
+
+1. **Pending** (no checks yet, or a required check still running): carry on with the local round as usual.
+2. **Failed:** the first error lines and last 50 log lines become the summary for the next fix round.
+3. **Green:** the agent does not trust the green mark alone. It fetches the `Build <app>` job logs and checks, for both `linux/amd64` and `linux/arm64`, that the image was built, the container started and the `container-test.yaml` tests really ran with at least one passed case (no missing step, no `continue-on-error`). It returns `verified` (with one line of evidence per architecture) or `unverified` (what is missing).
+4. **Verified:** all further local testing is skipped. The script goes on to the finish step (draft notes removed, PR body updated), waits for CI on the resulting head, verifies it again the same way, then runs `gh pr ready`, adds the `automerge` label and enables squash auto-merge, followed by clean-up B.
+5. **Green but unverified:** treated as a real failure and sent to a fix round, so a test that never ran cannot be marked ready.
+
+The PR body must say that the tests were verified from the CI logs and not run locally when the local loop was skipped, and the "Built container locally" and "Ran container tests" boxes stay unchecked in that case.
+
 ### The fix loop, run by the script
 
-The script runs the loop itself, so it can count rounds and time without trusting an agent's count. Each round:
+The script runs the loop itself, so it can count rounds and time without trusting an agent's count. Each round starts with the [CI shortcut](#ci-shortcut-green-ci-replaces-local-testing) check, and goes on with the steps below only when CI is not already green and verified:
 
 1. **Haiku** (`haiku-triage`) runs the protocol steps in order and stops at the first one that fails:
    1. `docker buildx bake --print` in `apps/<app>/`, which must declare both `linux/amd64` and `linux/arm64`, with the Dockerfile mapping `TARGETARCH` to the right download and checksum for each
@@ -217,7 +229,7 @@ Steps, in order, each one in that worktree:
 8. **CI check** (see [CI checks](#ci-checks)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
    - **Real failure:** fetch `gh run view <run-id> --log-failed --job <job-id>` and have Haiku shorten it to the same summary format as a local round. The container goes to the front of the queue for fix rounds. These rounds count towards the 10-round limit and the time budget.
    - **Infra noise** (registry rate limit, runner lost, cache, attestation): run `gh run rerun <run-id> --failed` once, then treat a second failure as real.
-9. **Mark ready.** When all required checks are green, run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". Then add the existing `automerge` label with `gh pr edit <pr> --add-label automerge` (never create labels), and enable squash auto-merge with `gh pr merge <pr> --auto --squash` where the repo allows it. Never merge directly and never use `--admin`. No "ready for review" label is used. Approval is not done by the pipeline: the `Approve port PRs` workflow ([`.github/workflows/approve-port-prs.yaml`](../.github/workflows/approve-port-prs.yaml)) approves `port/*` PRs with the bot once the `Pull Request` checks pass, but only when the PR is not a draft, its head is the tested commit and it touches a single `apps/<app>/` folder.
+9. **Mark ready.** When all required checks are green and Haiku has verified from the logs that the tests ran and passed (see [CI shortcut](#ci-shortcut-green-ci-replaces-local-testing)), run `gh pr ready <pr>`, then run the [clean-up](#clean-up). This moves the PR from draft to "Ready for review". Then add the existing `automerge` label with `gh pr edit <pr> --add-label automerge` (never create labels), and enable squash auto-merge with `gh pr merge <pr> --auto --squash` where the repo allows it. Never merge directly and never use `--admin`. No "ready for review" label is used. Approval is not done by the pipeline: the `Approve port PRs` workflow ([`.github/workflows/approve-port-prs.yaml`](../.github/workflows/approve-port-prs.yaml)) approves `port/*` PRs with the bot once the `Pull Request` checks pass, but only when the PR is not a draft, its head is the tested commit and it touches a single `apps/<app>/` folder.
 10. **Finish.** Check that the clean-up left only Ubuntu layers and that the devcontainer is untouched, set the row's status to `ready`, and move on.
 
 One PR changes exactly one `apps/<app>/` folder and the matching removal under `drafts/`. Never bundle apps.

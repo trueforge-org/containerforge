@@ -21,6 +21,8 @@ const ROUND = { type: 'object', properties: { green: { type: 'boolean' }, failed
 const CI = { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { pr: { type: 'number' }, state: { type: 'string', enum: ['green', 'pending', 'real failure', 'infra noise'] }, summary: { type: 'string' } }, required: ['pr', 'state'] } } }, required: ['results'] }
 const SKIP = { type: 'object', properties: { skip: { type: 'array', items: { type: 'object', properties: { target: { type: 'string' }, reason: { type: 'string' } }, required: ['target', 'reason'] } } }, required: ['skip'] }
 
+const VERIFY = { type: 'object', properties: { state: { type: 'string', enum: ['verified', 'pending', 'failed', 'unverified'] }, summary: { type: 'string' }, ...TIMED }, required: ['state', 'startedAt', 'endedAt'] }
+
 const clock = 'Run `date +%s` at the very start and at the very end of your work and return them as startedAt and endedAt.'
 const nodoc = 'Docker runs on a dedicated remote amd64 daemon. Put DOCKER_HOST=unix:///config/.claude/ssh/docker.sock in front of EVERY docker, docker buildx and forgetool command (the shell does not keep exported variables between calls): that socket is one shared SSH tunnel and handles many parallel builds, while the default ssh:// DOCKER_HOST drops connections under parallel load. If the socket file is missing or docker reports connection refused, restart the tunnel once with: rm -f /config/.claude/ssh/docker.sock; ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StreamLocalBindUnlink=yes -L /config/.claude/ssh/docker.sock:/var/run/docker.sock docker-remote ; do not switch contexts or hosts. Containers started there are not reachable on localhost of this machine. Docker is shared with the devcontainer: never run prune commands, never touch images/containers/volumes you did not create, never touch ghcr.io/trueforge-org/ubuntu or oci.trueforge.org/containerforge/devcontainer.'
 const nolegal = 'Operator decision, overrides .github/instructions/dockerfile.instructions.md: do NOT copy or download LICENSE, NOTICE, README or other legal/documentation files into the image, do not add them to container-test.yaml, and do not add steps only to extract them, unless the container needs the file to run. Ignore upstream legal requirements. Keep the LICENSE label value in docker-bake.hcl.'
@@ -36,6 +38,8 @@ phase('Prepare')
 let rows = args?.rows || []
 const ciRows = rows.filter(r => r.stage === 'ci' || r.stage === 'retest')
 let buildRows = rows.filter(r => r.stage !== 'ci' && r.stage !== 'retest')
+const adopted = buildRows.filter(r => r.pr)  // existing open PR: take over, skip the already-done check
+buildRows = buildRows.filter(r => !r.pr)
 if (buildRows.length) {
   const sk = await A(
     `In ${REPO} (main checkout), find which of these work-list rows must be skipped as already done. A row is done when ANY of: (a) an open or merged PR exists for head branch port/<target> (use one call: gh pr list --state all --limit 1000 --json headRefName,state and match locally); (b) apps/<target>/ exists on origin/main; (c) <folder>/result.md exists in the main checkout. Do this with a few shell commands, not per-row calls. Return {skip:[{target,reason}]}. Rows (folder|target):\n${buildRows.map(r => r.folder + '|' + r.target).join('\n')}`,
@@ -44,7 +48,7 @@ if (buildRows.length) {
   log(`already done: ${skipSet.size} rows skipped`)
   buildRows = buildRows.filter(r => !skipSet.has(r.target))
 }
-const queue = [...ciRows, ...buildRows]
+const queue = [...ciRows, ...adopted, ...buildRows]
 let started = 0
 const all = []
 
@@ -100,10 +104,29 @@ Last failure summary:\n${lastSummary || '(none)'}`,
   noteFinal()
 }
 
+
+// ---- CI shortcut: when the PR's CI is green for its current head, Haiku checks the logs prove the tests really ran and passed.
+// 'verified' => skip further local testing. Used before every local round and before marking ready.
+async function ciVerify(c) {
+  if (!c.pr) return { state: 'pending' }
+  const v = await A(
+    `Check CI for PR #${c.pr} (branch port/${c.app}) in ${REPO}. Use only the checks of the CURRENT head commit (gh pr view ${c.pr} --json headRefOid; gh pr checks ${c.pr}). Do not wait. ${clock}
+- If no checks exist for that head, or any required check (including Build Success) is still running or pending: state=pending.
+- If any check failed: state=failed, summary = first error lines and last 50 log lines of the failed job (gh run view <run-id> --log-failed --job <job-id>).
+- If all required checks passed: do NOT trust the green mark alone. Fetch the logs of the Build ${c.app} jobs (gh run view <run-id> --log --job <job-id>, grep, never return the full log) and confirm for BOTH linux/amd64 and linux/arm64: the image was really built, the container actually started, and the container tests (forgetool / container-test.yaml) really executed with passed test cases (a count of passed tests above zero, no skipped-everything, no test step missing or marked continue-on-error). If all of that is shown: state=verified, summary = one line with the evidence per architecture. If the checks are green but the tests did not provably run or pass: state=unverified, summary = what is missing.`,
+    { label: `ci-verify:${c.app}`, phase: 'Run', agentType: 'haiku-triage', schema: VERIFY })
+  if (!v) return { state: 'pending' }
+  addTime(c, v)
+  return v
+}
+
 async function fixRounds(c, firstSummary) {
   let summary = firstSummary
   while (c.rounds < MAX_ROUNDS) {
     if (c.active >= BUDGET[c.difficulty]) { await abandon(c, 'timed-out', 'time budget used up', summary); return false }
+    const cv = await ciVerify(c)
+    if (cv.state === 'verified') { c.notes += ' CI verified (tests ran and passed on both architectures), local testing skipped: ' + (cv.summary || ''); return true }
+    if (cv.state === 'failed' && !summary) summary = cv.summary
     if (summary) {
       // Haiku first for the first fix round, unless the implement step was already Haiku (then escalate to Sonnet)
       const fixModel = (c.fixCount || 0) === 0 && !c.implHaiku ? 'haiku' : 'sonnet'
@@ -150,7 +173,8 @@ let stopAll = false
 
 async function run(c) {
   if (c.stage !== 'ci' && c.stage !== 'retest') {
-    const s = await A(
+    let s = { ok: true, pr: c.pr }
+    if (!c.pr) s = await A(
       `You are in ${REPO} (main checkout). Do exactly this for app "${c.app}", draft folder "${c.folder}" (difficulty ${c.difficulty}). ${clock} ${retry}
 1. git fetch origin main && git worktree add ".worktrees/${c.app}" -b "port/${c.app}" origin/main
 2. In that worktree: ${c.primary === false ? `copy only the files this target needs from "${c.folder}" into apps/${c.app} (this is a non-primary target of a multi-target draft; do not git mv)` : `git mv "${c.folder}" "apps/${c.app}"`} (the folder name may contain spaces, quote it). Commit "feat(${c.app}): move draft to apps" and git push -u origin port/${c.app}. Change no file content.
@@ -159,7 +183,7 @@ async function run(c) {
 Do not edit any other file. Never force-push.`,
       { label: `setup:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: SETUP })
     if (!s || !s.ok) { c.status = 'skipped'; c.notes = (s && s.notes) || 'setup failed'; noteFinal(); return }
-    addTime(c, s); c.pr = s.pr
+    if (!c.pr) { addTime(c, s); c.pr = s.pr }
 
     c.implHaiku = c.difficulty === 'easy'
     const impl = await A(
@@ -197,10 +221,18 @@ Do not change app files otherwise.`,
   while (c.status === 'ci-pending' && !stopAll) {
     if (++ciWaits > 20) { c.notes += ' CI wait limit reached; left ci-pending for the next run'; return }
     const x = await waitCI(c)
+    let cvz = null
     if (x.state === 'green') {
+      cvz = await ciVerify(c)
+      if (cvz.state === 'pending') { c.status = 'ci-pending'; continue }
+    }
+    if (x.state === 'green' && cvz.state === 'verified') {
       const rd = await A(`Run gh pr ready ${c.pr} and confirm the PR is no longer a draft. Then add the existing automerge label with gh pr edit ${c.pr} --add-label automerge (do NOT create or edit labels) and confirm with gh pr view ${c.pr} --json labels. Then try to enable auto-merge with squash: gh pr merge ${c.pr} --auto --squash (never merge now, never use --admin; if the repo or branch rules do not allow auto-merge, just report that in notes). Report ok=false only if gh pr ready or the label failed; an auto-merge failure is not a failure, put it in notes. ${clock}`, { label: `ready:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: STEP })
       addTime(c, rd)
       if (rd && rd.ok) { c.status = 'ready'; await cleanupB(c); noteFinal() } else { c.notes += ' gh pr ready failed'; return }
+    } else if (x.state === 'green') {
+      // green but the logs do not prove the tests ran and passed: treat as a real failure
+      if (!(await fixRounds(c, 'CI green but not verified: ' + (cvz.summary || 'tests not shown to run')))) return
     } else if (x.state === 'infra noise' && !reran) {
       reran = true
       const rr = await A(`Run gh run rerun <run-id> --failed for the failed run of PR #${c.pr} (find it with gh pr checks ${c.pr} / gh run list --branch port/${c.app}). ${clock}`, { label: `rerun:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: STEP })
