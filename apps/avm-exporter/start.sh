@@ -2,8 +2,7 @@
 set -euo pipefail
 
 # Config-file mode when a non-empty config exists; otherwise env mode (FRITZ_* vars).
-# OPEN DECISION (plan section 10): without credentials the exporter exits 1.
-# The protocol needs the image to start without env vars, so this is not settled yet.
+# Without credentials the exporter exits 1, so idle and log instead of crash-looping.
 CONFIG_FILE="${FRITZ_CONFIG_FILE:-/config/config.yaml}"
 
 if [ ! -f /config/config.example.yaml ]; then
@@ -16,7 +15,8 @@ if [ -s "${CONFIG_FILE}" ]; then
 fi
 
 if [ -z "${FRITZ_USERNAME:-}" ] || { [ -z "${FRITZ_PASSWORD:-}" ] && [ -z "${FRITZ_PASSWORD_FILE:-}" ]; }; then
-  echo "No ${CONFIG_FILE} and no FRITZ_USERNAME/FRITZ_PASSWORD(_FILE): the exporter will refuse to start." >&2
+  echo "No ${CONFIG_FILE} and no FRITZ_USERNAME/FRITZ_PASSWORD(_FILE): not configured, idling. See /config/config.example.yaml." >&2
+  exec sleep infinity
 fi
 
 exec /app/venv/bin/python -m fritzexporter "$@"
