@@ -9,3 +9,6 @@ filePaths:
 - /usr/local/bin/comchap
 - /usr/bin/ffmpeg
 - /usr/share/licenses/post-recording
+runners:
+- entrypoint: ffmpeg -version
+  expectedOutput: ffmpeg version
