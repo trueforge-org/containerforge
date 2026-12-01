@@ -2,6 +2,10 @@
 
 # UNVERIFIED: headless run mode; no tcp or http probe because the core opens no listener
 timeoutSeconds: 60
+runners:
+- entrypoint: /app/venv/bin/gpodder --version
+  # UNVERIFIED: guessed expected output for gpodder --version; not run.
+  expectedOutput: "3.11.5"
 filePaths:
 - /start.sh
 - /app/venv/bin/gpodder
