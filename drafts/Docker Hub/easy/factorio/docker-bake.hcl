@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=factoriotools/factorio versioning=semver
-  default = "2.1.25"
+  default = "2.1.26"
 }
 
 variable "LICENSE" {
