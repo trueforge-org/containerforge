@@ -8,12 +8,9 @@ ENV FRITZ_LISTEN_ADDRESS=0.0.0.0 \
 
 USER root
 
-# Pure Python wheel (no apt packages needed). LICENSE.md is taken from the upstream tag.
+# Pure Python wheel (no apt packages needed).
 RUN /app/venv/bin/pip install --no-cache-dir "fritz-exporter==${VERSION}" \
-    && mkdir -p /usr/share/licenses/avm-exporter \
-    && curl -fsSL -o /usr/share/licenses/avm-exporter/LICENSE.md \
-        "https://raw.githubusercontent.com/pdreker/fritz_exporter/fritzexporter-v${VERSION}/LICENSE.md" \
-    && chown -R root:root /app && chmod -R a+rX /app \
+    && chown -R root:root /app && chmod -R 755 /app \
     && rm -rf /root/.cache /tmp/*
 
 USER apps

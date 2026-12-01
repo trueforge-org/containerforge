@@ -10,7 +10,6 @@ mainRunner:
 runners:
 - entrypoint: test -f /app/venv/bin/python
 - entrypoint: test -f /defaults/config.example.yaml
-- entrypoint: test -f /usr/share/licenses/avm-exporter/LICENSE.md
 - entrypoint: /app/venv/bin/python -m fritzexporter --version
   # UNVERIFIED: plain version output; confirm on first build
   expectedOutput: "4.0.3"
