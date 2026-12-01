@@ -1,5 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+runners:
+- entrypoint: /usr/src/multus-cni/bin/multus-daemon --version
+  # UNVERIFIED: guessed expected output for multus-daemon --version (the flag is unconfirmed per plan.md); not run.
+  expectedOutput: "4.3.2"
 filePaths:
 - /usr/src/multus-cni/bin/multus-daemon
 - /usr/src/multus-cni/bin/multus-shim
