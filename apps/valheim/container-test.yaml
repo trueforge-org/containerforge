@@ -3,6 +3,10 @@
 # The server is downloaded from Steam on first start, so this needs Steam access and a long timeout.
 # UNVERIFIED: no tcp probe, because the game ports are UDP and a tcp probe does not test them.
 timeoutSeconds: 1800
+runners:
+- entrypoint: sh -c "command -v steamcmd"
+  # command -v prints the path /usr/local/bin/steamcmd, which is also listed in filePaths (not run).
+  expectedOutput: "steamcmd"
 filePaths:
 - /start.sh
 - /usr/share/licenses/valheim/LICENSE
