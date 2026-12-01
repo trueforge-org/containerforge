@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external postgresql and valkey; the test checks only the app files and that port 8080 accepts connections (the startup page), not the Weblate service itself.
 # Narrowed: Weblate needs PostgreSQL and Valkey. Without them, start.sh waits, and nginx keeps port 8080 open
 # and serves the startup page. The full functional test is a manual run (see plan section 11).
 timeoutSeconds: 300
