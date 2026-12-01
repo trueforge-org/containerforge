@@ -4,5 +4,7 @@ timeoutSeconds: 180
 # UNVERIFIED coverage gap: the 8800/udp port has no probe here (no UDP check is confirmed in the schema).
 runners:
 - entrypoint: /usr/bin/dotnet --list-runtimes
+  # UNVERIFIED: guessed expected output for dotnet --list-runtimes (aspnetcore-runtime-10.0 is installed); not run.
+  expectedOutput: "Microsoft.AspNetCore.App 10.0"
 filePaths:
 - /app/lmp
