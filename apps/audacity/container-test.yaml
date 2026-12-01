@@ -3,3 +3,7 @@
 filePaths:
 - /app/audacity/AppRun   # UNVERIFIED path for AppImage entry point in 4.0.2
 - /usr/share/licenses/audacity/
+runners:
+- entrypoint: ls
+  cmd: /usr/share/licenses/audacity/
+  expectedOutput: LICENSE.txt
