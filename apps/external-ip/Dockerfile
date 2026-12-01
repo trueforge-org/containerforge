@@ -18,11 +18,10 @@ RUN /app/venv/bin/pip install --no-cache-dir "apprise==${APPRISE_VERSION}"
 
 # Upstream shell libraries at the pinned commit. Our own start.sh replaces upstream scripts/start.sh.
 # Upstream publishes no checksum, so the full commit SHA in the URL is the integrity anchor.
-RUN mkdir -p /app/scripts /usr/share/licenses/external-ip && \
+RUN mkdir -p /app/scripts && \
     curl -fsSL -o /tmp/external-ip.tar.gz "https://github.com/xavier-hernandez/docker-external-ip/archive/${VERSION}.tar.gz" && \
     tar xzf /tmp/external-ip.tar.gz -C /tmp && \
     cp -r /tmp/docker-external-ip-*/scripts/lib /app/scripts/lib && \
-    cp /tmp/docker-external-ip-*/LICENSE /usr/share/licenses/external-ip/LICENSE && \
     sed -i 's/curl -s -k /curl -s /' /app/scripts/lib/ipv4.sh && \
     chown -R apps:apps /app/scripts && chmod -R 755 /app/scripts && \
     rm -rf /tmp/*

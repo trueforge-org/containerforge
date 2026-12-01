@@ -5,6 +5,5 @@ filePaths:
 - /app/scripts/lib/ipv4.sh
 - /app/scripts/lib/notify.sh
 - /app/venv/bin/apprise
-- /usr/share/licenses/external-ip/LICENSE
 runners:
 - entrypoint: test -x /usr/bin/dig
