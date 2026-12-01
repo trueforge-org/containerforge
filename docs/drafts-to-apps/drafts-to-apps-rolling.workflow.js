@@ -16,9 +16,10 @@ const AGENT_LIMIT = 1000, RESERVE = 30 * WINDOW
 
 const TIMED = { startedAt: { type: 'number' }, endedAt: { type: 'number' } }
 const SETUP = { type: 'object', properties: { ok: { type: 'boolean' }, pr: { type: 'number' }, notes: { type: 'string' }, ...TIMED }, required: ['ok', 'pr', 'startedAt', 'endedAt'] }
+const FIN = { type: 'object', properties: { ok: { type: 'boolean' }, ready: { type: 'boolean' }, notes: { type: 'string' }, ...TIMED }, required: ['ok', 'startedAt', 'endedAt'] }
 const STEP = { type: 'object', properties: { ok: { type: 'boolean' }, notes: { type: 'string' }, ...TIMED }, required: ['ok', 'startedAt', 'endedAt'] }
 const ROUND = { type: 'object', properties: { green: { type: 'boolean' }, failedStep: { type: 'string' }, command: { type: 'string' }, errorLines: { type: 'string' }, logTail: { type: 'string' }, ...TIMED }, required: ['green', 'startedAt', 'endedAt'] }
-const CI = { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { pr: { type: 'number' }, state: { type: 'string', enum: ['green', 'pending', 'real failure', 'infra noise'] }, summary: { type: 'string' } }, required: ['pr', 'state'] } } }, required: ['results'] }
+const CI = { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { pr: { type: 'number' }, state: { type: 'string', enum: ['green', 'pending', 'real failure', 'infra noise', 'unverified'] }, summary: { type: 'string' } }, required: ['pr', 'state'] } } }, required: ['results'] }
 const SKIP = { type: 'object', properties: { skip: { type: 'array', items: { type: 'object', properties: { target: { type: 'string' }, reason: { type: 'string' } }, required: ['target', 'reason'] } } }, required: ['skip'] }
 
 const VERIFY = { type: 'object', properties: { state: { type: 'string', enum: ['verified', 'pending', 'failed', 'unverified'] }, summary: { type: 'string' }, ...TIMED }, required: ['state', 'startedAt', 'endedAt'] }
@@ -68,7 +69,7 @@ async function poller() {
     polls++
     const pend = [...waiting]
     const res = await A(
-      `Check CI for PRs ${pend.map(c => '#' + c.pr).join(', ')}. For each PR consider ONLY the checks of its current head commit (gh pr view <pr> --json headRefOid; gh pr checks <pr>); if no checks exist yet for that head, it is pending. Poll quietly: every 60 seconds run gh pr checks for each (never --watch), print nothing until some PR changes to green (every required check has passed or is skipped, including Build Success) or has a failed check, or 8 minutes pass. Then return one result per PR: green | pending | real failure | infra noise. For a failure, run gh run view <run-id> --log-failed --job <job-id> and put only the first error lines and last 50 log lines in summary. Infra noise = registry rate limit, runner lost, cache, attestation. A pending license/cla check alone counts as pending.`,
+      `Check CI for PRs ${pend.map(c => '#' + c.pr).join(', ')}. For each PR consider ONLY the checks of its current head commit (gh pr view <pr> --json headRefOid; gh pr checks <pr>); if no checks exist yet for that head, it is pending. Poll quietly: every 60 seconds run gh pr checks for each (never --watch), print nothing until some PR changes to green (every required check has passed or is skipped, including Build Success) or has a failed check, or 8 minutes pass. Then return one result per PR: green | pending | real failure | infra noise. For a failure, run gh run view <run-id> --log-failed --job <job-id> and put only the first error lines and last 50 log lines in summary. Infra noise = registry rate limit, runner lost, cache, attestation. A pending license/cla check alone counts as pending. For a PR whose checks are all green do NOT trust the mark: read the Build <app> job logs (gh run view <run-id> --log --job <job-id>, grep, never return full logs) and confirm for BOTH linux/amd64 and linux/arm64 that the image was built, the container started and became ready, and the container-test.yaml checks (forgetool: readiness waits, tcp/http/file checks, runner tests) really executed and the Test step concluded success (forgetool prints no 'N passed' count, so do NOT require one; a skipped or missing test step, continue-on-error, or a Test job that did not run is NOT acceptable). Return green only when that is shown; if the checks are green but this is not shown return 'unverified' with what is missing.`,
       { label: `ci-poll#${polls}`, phase: 'Run', agentType: 'haiku-triage', schema: CI })
     if (!res) continue
     for (const x of res.results) {
@@ -89,7 +90,7 @@ async function watcher() {
     if (!work.length) { await new Promise(r => { wake2 = r }); continue }
     const snap = work.map(c => ({ c, e: c.epoch || 0 }))
     const res = await A(
-      `First run sleep 300. Then, for each of these PRs, check CI for the CURRENT head commit only (gh pr view <pr> --json headRefOid; gh pr checks <pr>); do not wait for pending checks. For a PR whose required checks (including Build Success) have all passed, do not trust the green mark: read the Build <app> job logs (gh run view <run-id> --log --job <job-id>, grep, never return full logs) and confirm for BOTH linux/amd64 and linux/arm64 that the image was built, the container started and the container-test.yaml tests really ran with at least one passed case. Return one result per PR: verified | pending | failed | unverified, with a one-line summary (evidence, or the first error lines). ${clock}
+      `First run sleep 300. Then, for each of these PRs, check CI for the CURRENT head commit only (gh pr view <pr> --json headRefOid; gh pr checks <pr>); do not wait for pending checks. For a PR whose required checks (including Build Success) have all passed, do not trust the green mark: read the Build <app> job logs (gh run view <run-id> --log --job <job-id>, grep, never return full logs) and confirm for BOTH linux/amd64 and linux/arm64 that the image was built, the container started and became ready, and the container-test.yaml checks (forgetool: readiness waits, tcp/http/file checks, runner tests) really executed and the Test step concluded success (forgetool prints no 'N passed' count, so do NOT require one; a skipped or missing test step, continue-on-error, or a Test job that did not run is NOT acceptable). Return one result per PR: verified | pending | failed | unverified, with a one-line summary (evidence, or the first error lines). ${clock}
 PRs (pr|app): ${snap.map(x => x.c.pr + '|' + x.c.app).join(', ')}`,
       { label: 'ci-watch', phase: 'Run', agentType: 'haiku-triage', schema: WATCH })
     if (!res) continue
@@ -140,7 +141,7 @@ async function ciVerify(c) {
     `Check CI for PR #${c.pr} (branch port/${c.app}) in ${REPO}. Use only the checks of the CURRENT head commit (gh pr view ${c.pr} --json headRefOid; gh pr checks ${c.pr}). Do not wait. ${clock}
 - If no checks exist for that head, or any required check (including Build Success) is still running or pending: state=pending.
 - If any check failed: state=failed, summary = first error lines and last 50 log lines of the failed job (gh run view <run-id> --log-failed --job <job-id>).
-- If all required checks passed: do NOT trust the green mark alone. Fetch the logs of the Build ${c.app} jobs (gh run view <run-id> --log --job <job-id>, grep, never return the full log) and confirm for BOTH linux/amd64 and linux/arm64: the image was really built, the container actually started, and the container tests (forgetool / container-test.yaml) really executed with passed test cases (a count of passed tests above zero, no skipped-everything, no test step missing or marked continue-on-error). If all of that is shown: state=verified, summary = one line with the evidence per architecture. If the checks are green but the tests did not provably run or pass: state=unverified, summary = what is missing.`,
+- If all required checks passed: do NOT trust the green mark alone. Fetch the logs of the Build ${c.app} jobs (gh run view <run-id> --log --job <job-id>, grep, never return the full log) and confirm for BOTH linux/amd64 and linux/arm64: the image was really built, the container actually started and became ready, and the container-test.yaml checks (forgetool: readiness waits, tcp/http/file checks, runner tests) really executed and the Test step concluded success (forgetool prints no 'N passed' count, so do NOT require one; a skipped or missing test step, continue-on-error, or a Test job that did not run is NOT acceptable). If all of that is shown: state=verified, summary = one line with the evidence per architecture. If the checks are green but the tests did not provably run or pass: state=unverified, summary = what is missing.`,
     { label: `ci-verify:${c.app}`, phase: 'Run', agentType: 'haiku-triage', schema: VERIFY })
   if (!v) return { state: 'pending' }
   addTime(c, v)
@@ -152,7 +153,7 @@ async function fixRounds(c, firstSummary) {
   while (c.rounds < MAX_ROUNDS) {
     if (c.active >= BUDGET[c.difficulty]) { await abandon(c, 'timed-out', 'time budget used up', summary); return false }
     const cv = await ciVerify(c)
-    if (cv.state === 'verified') { c.notes += ' CI verified (tests ran and passed on both architectures), local testing skipped: ' + (cv.summary || ''); return true }
+    if (cv.state === 'verified') { c.notes += ' CI verified (tests ran and passed on both architectures), local testing skipped: ' + (cv.summary || ''); c.skipLocal = true; c.ciOkSummary = cv.summary; return true }
     if (cv.state === 'failed' && !summary) summary = cv.summary
     if (summary) {
       // Haiku first for the first fix round, unless the implement step was already Haiku (then escalate to Sonnet)
@@ -180,7 +181,7 @@ Return green=true only if all pass. Otherwise failedStep, command, first error l
     const okP = new Promise(res => { c.onOk = () => res('ci'); if (c.ciOk) res('ci') })
     const first = await Promise.race([testP, okP])
     c.onOk = null
-    if (first === 'ci') { c.notes += ' CI verified by watcher during a local round, local test cancelled: ' + (c.ciOkSummary || ''); return true }
+    if (first === 'ci') { c.notes += ' CI verified by watcher during a local round, local test cancelled: ' + (c.ciOkSummary || ''); c.skipLocal = true; return true }
     const r = first
     if (!r) { summary = 'test agent died'; continue }
     addTime(c, r)
@@ -199,6 +200,21 @@ Then verify: no image with the label remains, ghcr.io/trueforge-org/ubuntu is st
     { label: `cleanup:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: STEP })
   addTime(c, r)
   if (r && !r.ok) { c.notes += ' CLEANUP PROBLEM: ' + r.notes; stopAll = true }
+}
+
+// ---- Final step, ONE agent, only after CI for the head is verified (tests ran and passed on both architectures):
+// remove the draft notes, push, update the PR body, mark ready, automerge label + auto-merge. The notes are not app files, so the verified result still holds; the PR is then done.
+async function finalize(c) {
+  const f = await A(
+    `Final step for PR #${c.pr} (worktree ${c.wt}, branch port/${c.app}, app ${c.app}). CI for the current head is ALREADY verified (image built, container started, tests ran and passed on linux/amd64 and linux/arm64): ${c.ciOkSummary || c.notes || ''}. Do it all in this one go, in order. ${clock} ${retry}
+1. In the worktree: git rm -r the draft notes inside apps/${c.app}/ (draft.md, plan.md, context/, urls.txt, whichever exist; read plan.md first or via git show for the summary). If any existed: commit "chore(${c.app}): remove draft notes" and git push (never force). If none exist, push nothing.
+2. Update the PR body (gh pr edit ${c.pr} --body-file ...): keep all template sections; add a short plan summary (version, sources, open questions); keep "🤖 This PR is AI generated." in Notes and the Claude Code line at the end. Say that the image and tests were verified from the CI logs of both architectures${c.skipLocal ? ' and were NOT run locally; leave "Built container locally" and "Ran container tests" unchecked' : '; check "Built container locally", "Ran container tests" and "Checked container logs for errors" (they passed locally on the host native platform only)'}. Implementer notes: ${c.implNotes || 'none'}.
+3. gh pr ready ${c.pr} and confirm it is no longer a draft. gh pr edit ${c.pr} --add-label automerge (the existing label, never create labels) and confirm. Try gh pr merge ${c.pr} --auto --squash (never merge now, never --admin; an auto-merge failure is only a note).
+Return ok=false only if the push, gh pr ready or the label failed. Change no other files.`,
+    { label: `finalize:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: STEP })
+  addTime(c, f)
+  if (f && f.ok) { c.status = 'ready'; await cleanupB(c); noteFinal(); return true }
+  c.notes += ' finalize failed: ' + ((f && f.notes) || ''); return false
 }
 
 let stopAll = false
@@ -220,15 +236,24 @@ async function run(c) {
 Do not edit any other file. Never force-push.`,
       { label: `setup:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: SETUP })
     if (!s || !s.ok) { c.status = 'skipped'; c.notes = (s && s.notes) || 'setup failed'; noteFinal(); return }
-    if (!c.pr) { addTime(c, s); c.pr = s.pr }
+    const newPr = !c.pr
+    if (newPr) { addTime(c, s); c.pr = s.pr }
+    if (newPr) {
+      // Stage zero: the move commit already carries the first-pass container files, so CI runs on them. Wait, verify, and skip everything else when it is green.
+      const z = await waitCI(c)
+      if (z.state === 'green') { c.skipLocal = true; c.notes += ' stage 0: CI green and verified on the first-pass files: ' + (z.summary || '') }
+      else if (z.state === 'real failure' || z.state === 'unverified') c.stage0 = z.summary || z.state
+    }
 
+    if (!c.skipLocal) {
     c.implHaiku = c.difficulty === 'easy'
     const impl = await A(
       `Implement container "${c.app}" in worktree ${c.wt} (branch port/${c.app}, PR #${c.pr}). ${clock}
-Bring every file under apps/${c.app}/ (except draft.md) in line with apps/${c.app}/plan.md: Dockerfile, docker-bake.hcl, settings.yaml, container-test.yaml, start.sh, defaults/ etc. Read apps/${c.app}/context/* only when the plan is unclear or wrong, plus a close sibling under apps/ named in the plan. Follow the matching .github/instructions rule files. Do NOT edit plan.md or draft.md. ${nolegal} Where the plan or the first-pass files copy license/legal files, remove those steps. If plan.md contradicts context or a sibling, follow the sources and note it in your result. The image MUST build for both linux/amd64 and linux/arm64: map TARGETARCH to the upstream asset names and use the checksum for each architecture, never hard-code one architecture. Local tests run only on the host's native architecture (arm64), CI builds and tests both. Do not build or run anything. If nothing needs changing, say so and commit nothing. If you are unsure about something in the plan, note it instead of guessing. Otherwise commit "feat(${c.app}): add container files" and git push (never force). ${retry} Notes: list any differences from the plan.`,
+Bring every file under apps/${c.app}/ (except draft.md) in line with apps/${c.app}/plan.md: Dockerfile, docker-bake.hcl, settings.yaml, container-test.yaml, start.sh, defaults/ etc. Read apps/${c.app}/context/* only when the plan is unclear or wrong, plus a close sibling under apps/ named in the plan. Follow the matching .github/instructions rule files. Do NOT edit plan.md or draft.md. ${nolegal} Where the plan or the first-pass files copy license/legal files, remove those steps. If plan.md contradicts context or a sibling, follow the sources and note it in your result. The image MUST build for both linux/amd64 and linux/arm64: map TARGETARCH to the upstream asset names and use the checksum for each architecture, never hard-code one architecture. Local tests run only on the host's native architecture (arm64), CI builds and tests both. Do not build or run anything. If nothing needs changing, say so and commit nothing. If you are unsure about something in the plan, note it instead of guessing. Otherwise commit "feat(${c.app}): add container files" and git push (never force). ${retry} Notes: list any differences from the plan.${c.stage0 ? ' CI already ran on the first-pass files and reported: ' + c.stage0 : ''}`,
       { label: `implement:${c.app}[${c.difficulty === 'easy' ? 'haiku' : 'sonnet'}]`, phase: 'Run', model: c.difficulty === 'easy' ? 'haiku' : 'sonnet', schema: STEP })
     if (!impl) { await abandon(c, 'unfixable', 'implement agent died', ''); return }
     addTime(c, impl); c.implNotes = impl.notes; c.epoch = (c.epoch || 0) + 1; c.ciOk = false
+    }
 
   }
   if (c.stage === 'retest' && !c.skipLocal) {
@@ -243,14 +268,9 @@ Bring every file under apps/${c.app}/ (except draft.md) in line with apps/${c.ap
   if (c.stage !== 'ci') {
     if (!c.skipLocal && !(await fixRounds(c, null))) return
 
-    const fin = await A(
-      `In worktree ${c.wt} (branch port/${c.app}, PR #${c.pr}). ${clock} ${retry}
-1. git rm -r the draft notes inside apps/${c.app}/: draft.md, plan.md, context/, urls.txt (whichever exist). Commit "chore(${c.app}): remove draft notes" and git push (never force).
-2. Update the PR body (gh pr edit ${c.pr} --body-file ...): keep all template sections; add a short plan summary (version, sources, open questions; read plan.md before removing it, or via git show HEAD~1:apps/${c.app}/plan.md); check ONLY "Built container locally", "Ran container tests", "Checked container logs for errors" (all passed locally on the host's native platform only; CI builds and tests both amd64 and arm64). Keep "🤖 This PR is AI generated." in Notes and the Claude Code line at the end. Implementer notes: ${c.implNotes || 'none'}.
-Do not change app files otherwise.`,
-      { label: `finish:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: STEP })
-    addTime(c, fin)
-    c.status = 'ci-pending'
+    // Verified shortcut: finalize right away. Otherwise wait for CI on the pushed head, then finalize.
+    if (c.skipLocal) { if (await finalize(c)) return }
+    else c.status = 'ci-pending'
   }
 
   // CI loop for this container
@@ -258,18 +278,14 @@ Do not change app files otherwise.`,
   while (c.status === 'ci-pending' && !stopAll) {
     if (++ciWaits > 20) { c.notes += ' CI wait limit reached; left ci-pending for the next run'; return }
     const x = await waitCI(c)
-    let cvz = null
+    const cvz = { summary: x.summary }
     if (x.state === 'green') {
-      cvz = await ciVerify(c)
-      if (cvz.state === 'pending') { c.status = 'ci-pending'; continue }
-    }
-    if (x.state === 'green' && cvz.state === 'verified') {
-      const rd = await A(`Run gh pr ready ${c.pr} and confirm the PR is no longer a draft. Then add the existing automerge label with gh pr edit ${c.pr} --add-label automerge (do NOT create or edit labels) and confirm with gh pr view ${c.pr} --json labels. Then try to enable auto-merge with squash: gh pr merge ${c.pr} --auto --squash (never merge now, never use --admin; if the repo or branch rules do not allow auto-merge, just report that in notes). Report ok=false only if gh pr ready or the label failed; an auto-merge failure is not a failure, put it in notes. ${clock}`, { label: `ready:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: STEP })
-      addTime(c, rd)
-      if (rd && rd.ok) { c.status = 'ready'; await cleanupB(c); noteFinal() } else { c.notes += ' gh pr ready failed'; return }
-    } else if (x.state === 'green') {
+      c.ciOkSummary = x.summary
+      if (!(await finalize(c))) return
+    } else if (x.state === 'unverified') {
       // green but the logs do not prove the tests ran and passed: treat as a real failure
       if (!(await fixRounds(c, 'CI green but not verified: ' + (cvz.summary || 'tests not shown to run')))) return
+      if (c.skipLocal) { if (!(await finalize(c))) return }
     } else if (x.state === 'infra noise' && !reran) {
       reran = true
       const rr = await A(`Run gh run rerun <run-id> --failed for the failed run of PR #${c.pr} (find it with gh pr checks ${c.pr} / gh run list --branch port/${c.app}). ${clock}`, { label: `rerun:${c.app}`, phase: 'Run', agentType: 'general-purpose', model: 'haiku', schema: STEP })
@@ -277,6 +293,7 @@ Do not change app files otherwise.`,
     } else {
       // real failure, or infra noise a second time
       if (!(await fixRounds(c, x.summary || 'CI failure'))) return
+      if (c.skipLocal) { if (!(await finalize(c))) return }
     }
   }
 }

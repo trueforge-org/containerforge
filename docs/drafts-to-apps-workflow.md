@@ -10,6 +10,7 @@ The workflow script, the helper that builds its arguments and the Docker restore
 
 1. **Prepare** (once, before the first run): build the work list, settle every target name and clash.
 2. Open a draft PR and move the folder to `apps/<app>/`.
+   - **Stage zero:** wait for the CI of that first PR, read it with Haiku, and when it built, ran and passed its tests, finish the PR at once (see [Stage zero and existing PRs](#stage-zero-and-existing-prs)). Steps 3 and 4 only happen when it did not.
 3. Update the container files to match the existing `plan.md` (Sonnet). The plans are used as they are: there is no plan-check stage.
 4. Build, run and test the image, with a fix loop run by the script (Haiku reports, Sonnet fixes).
 5. Push as it goes. Check CI between containers, and mark the PR ready for review when CI is green.
@@ -142,14 +143,31 @@ All Docker work runs on a dedicated amd64 host over SSH, through a Docker contex
 4. Check the baseline in `/config/.claude/drafts-to-apps-state/` and that the Ubuntu base image is still on the remote.
 5. Relaunch the rolling script with the same rows. Rows with `stage: "retest"` run the re-test; `stage: "ci"` rows wait for CI; the already-done check skips rows with an open or merged PR. A stopped run cannot be resumed from a new session.
 
+### Stage zero and existing PRs
+
+CI is always read **first**, before any agent edits, builds or tests anything:
+
+- **New PR (stage zero).** The `git mv` commit already carries the first-pass container files, so CI runs on them as soon as the draft PR exists. The script waits for that CI (the shared poller, not a sleeping agent), a Haiku agent reads the results and verifies them (see below). If the image built, the container ran and the tests passed on both architectures, the container goes straight to the [final step](#final-step-one-go). If CI failed, or is green but not verified, the Haiku summary is handed to the implement agent, and the normal flow starts.
+- **Existing PR (takeover, retest, restart).** The first thing that happens to a row with a PR is the same Haiku read of its CI for the current head. A verified PR skips setup, implement, retest-prep and the whole local loop and goes to the final step.
+
+### Final step: one go
+
+Once CI for the current head is verified, a single Haiku agent does everything that is left, in one go, and afterwards the PR is **done** (no further CI wait, no follow-up round):
+
+1. Remove the draft notes (`draft.md`, `plan.md`, `context/`, `urls.txt`) and push one `chore(<app>): remove draft notes` commit. They are not app files, so the verified result still holds.
+2. Update the PR body (plan summary, and which boxes apply: when nothing ran locally, "Built container locally" and "Ran container tests" stay unchecked and the body says the tests were verified from the CI logs of both architectures).
+3. `gh pr ready`, add the `automerge` label and enable squash auto-merge.
+
+Then clean-up B runs and the slot is freed. Auto-merge waits for the checks of the notes commit, and the `Approve port PRs` workflow approves as before.
+
 ### CI shortcut: green CI replaces local testing
 
 CI builds and tests both architectures, so a PR whose CI is green can skip the local loop, even when the local work is not finished (for example after a takeover of an existing PR). The check runs first of all for every container with an existing PR (a verified PR skips setup, implement, retest-prep and the local loop entirely), before every local round, and again before a PR is marked ready; a Haiku agent (`haiku-triage`) then checks the PR's CI for its **current head commit**:
 
 1. **Pending** (no checks yet, or a required check still running): carry on with the local round as usual.
 2. **Failed:** the first error lines and last 50 log lines become the summary for the next fix round.
-3. **Green:** the agent does not trust the green mark alone. It fetches the `Build <app>` job logs and checks, for both `linux/amd64` and `linux/arm64`, that the image was built, the container started and the `container-test.yaml` tests really ran with at least one passed case (no missing step, no `continue-on-error`). It returns `verified` (with one line of evidence per architecture) or `unverified` (what is missing).
-4. **Verified:** all further local testing is skipped. The script goes on to the finish step (draft notes removed, PR body updated), waits for CI on the resulting head, verifies it again the same way, then runs `gh pr ready`, adds the `automerge` label and enables squash auto-merge, followed by clean-up B.
+3. **Green:** the agent does not trust the green mark alone. It fetches the `Build <app>` job logs and checks, for both `linux/amd64` and `linux/arm64`, that the image was built, the container started and the `container-test.yaml` tests really ran: the `container-test.yaml` checks (readiness waits, tcp/http/file checks, runner tests) executed and the Test step concluded success. `forgetool` prints no "N passed" count, so none is required; a skipped or missing Test step, `continue-on-error` or a Test job that did not run is not acceptable. It returns `verified` (with one line of evidence per architecture) or `unverified` (what is missing).
+4. **Verified:** all further local testing is skipped and the script runs the [final step](#final-step-one-go) at once. The shared CI poller verifies the logs itself, so a green result it reports is already verified.
 5. **Green but unverified:** treated as a real failure and sent to a fix round, so a test that never ran cannot be marked ready.
 6. **Intermittent watch:** besides those checkpoints, a watcher agent (`haiku-triage`) runs every 5 minutes over all containers that are still in local work (implement, retest-prep, fix, build and test) and applies the same verification to their PRs. When one is verified, the shortcut is taken at the next step boundary, and a running local build and test round is cancelled. A new push (implement, retest-prep or fix) invalidates an earlier verification, so a verdict for an older head is ignored.
 
@@ -224,7 +242,7 @@ Steps, in order, each one in that worktree:
    Fill the body from [`.github/PULL_REQUEST_TEMPLATE.md`](../.github/PULL_REQUEST_TEMPLATE.md) and keep all its sections. Check "🧰 New container/image", leave the test boxes empty, and put `🤖 This PR is AI generated.` in Notes, with the source draft path and difficulty. Return the PR number to the script.
 3. **Implement.** Sonnet updates the files. Commit `feat(<app>): add container files` and push.
 4. **Fix loop.** As described in [the fix loop](#the-fix-loop-run-by-the-script). When handing off in the middle of the loop is safer than holding changes, commit `fix(<app>): wip <reason>`.
-5. **Clean up the folder.** `draft.md`, `plan.md`, `context/` and `urls.txt` are not app files. Remove them in a commit `chore(<app>): remove draft notes` once the local loop is green. Put a short summary of the plan (version, sources, open questions) in the PR body. They stay in the git history.
+5. **Clean up the folder.** `draft.md`, `plan.md`, `context/` and `urls.txt` are not app files. They are removed in the [final step](#final-step-one-go), together with marking the PR ready, once CI is verified, and not earlier. The plan summary goes in the PR body. They stay in the git history.
 6. **Update the PR body.** Check only the boxes that really apply ("Built container locally", "Ran container tests", "Checked container logs for errors"). Say that local tests ran only on the host's native platform, and that CI builds and tests both architectures. Name anything else that was not tested, such as a database-dependent narrowed test.
 7. **Hand over to CI.** Set the row's status to `ci-pending` and move on to the next container. The worktree and the local image stay until the clean-up.
 8. **CI check** (see [CI checks](#ci-checks)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
