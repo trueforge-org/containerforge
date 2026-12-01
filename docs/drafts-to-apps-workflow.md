@@ -145,7 +145,7 @@ All Docker work runs on a dedicated amd64 host over SSH, through a Docker contex
 
 ### Stage zero and existing PRs
 
-Only the required checks count (`Build Success` and the Build, Test and Validate jobs it depends on). `GitGuardian Security Checks` and `license/cla` are ignored: GitGuardian is not required and can stay `in progress` for a long time, and it made the first runs treat green PRs as pending.
+Every check counts except `GitGuardian Security Checks` and `license/cla`, which are ignored (GitGuardian is not required and can stay `in progress` for a long time, which made the first runs treat green PRs as pending). In particular `Build Success`, every Build and Test job and `Validate container-test.yaml` (the container-test lint) must be green. A failed lint is a real failure that goes to a fix round, even though `Build Success` does not depend on it.
 
 CI is always read **first**, before any agent edits, builds or tests anything:
 
