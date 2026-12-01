@@ -12,4 +12,6 @@ filePaths:
 - /scripts/encode.sh
 runners:
 - entrypoint: ffmpeg -version
+  # UNVERIFIED: guessed expected output for ffmpeg -version; not run.
+  expectedOutput: "ffmpeg version"
 - entrypoint: mkvmerge --version
