@@ -2,10 +2,11 @@
 
 # No port is opened (settings.yaml lists none). A real run needs AWS credentials and a hosted zone,
 # which the test cannot supply, so start.sh takes the idle path.
-# UNVERIFIED: the exact --version output. Add expectedOutput after the first real run.
+# UNVERIFIED: the exact --help text. The usage line is expected to name the binary (kong CLI).
 runners:
 - entrypoint: /app/ddns-route53
-  cmd: --version
+  cmd: --help
+  expectedOutput: ddns-route53
 filePaths:
 - /app/ddns-route53
 - /start.sh
