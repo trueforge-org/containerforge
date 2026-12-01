@@ -50,9 +50,13 @@ set_bool() {
 if [[ -f "${CONF}/appdaemon.toml" ]]; then
     echo "[appdaemon] appdaemon.toml found, env mapping skipped (edit the TOML file instead)"
 elif [[ -f "${CFG}" ]]; then
-    set_str HA_URL .appdaemon.plugins.HASS.ha_url
-    set_str TOKEN .appdaemon.plugins.HASS.token
-    set_bool HA_CERT_VERIFY .appdaemon.plugins.HASS.cert_verify
+    # The HASS plugin is only configured when HA_URL is set
+    if [[ -n "${HA_URL:-}" ]]; then
+        yq -i '.appdaemon.plugins.HASS.type = "hass"' "${CFG}"
+        set_str HA_URL .appdaemon.plugins.HASS.ha_url
+        set_str TOKEN .appdaemon.plugins.HASS.token
+        set_bool HA_CERT_VERIFY .appdaemon.plugins.HASS.cert_verify
+    fi
     set_str DASH_URL .http.url
     set_str TIMEZONE .appdaemon.time_zone
     set_num LATITUDE .appdaemon.latitude
