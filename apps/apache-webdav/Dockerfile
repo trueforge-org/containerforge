@@ -14,18 +14,22 @@ RUN test "${PACKAGE_VERSION%%-*}" = "${VERSION}" && \
     apt-get install -y --no-install-recommends \
         "apache2=${PACKAGE_VERSION}" \
     && apt-get purge -y --auto-remove \
-    && mkdir -p /usr/share/licenses/apache-webdav \
-    && cp /usr/share/doc/apache2/copyright /usr/share/licenses/apache-webdav/copyright \
     && test -f /usr/lib/apache2/modules/mod_dav_fs.so \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# Shared data directory, owned by the runtime user
-RUN install -d -o 568 -g 568 /data
-
 USER apps
+
+ENV AUTH_TYPE=Basic \
+    LOCATION=/ \
+    PUMASK=0022 \
+    REALM=WebDAV \
+    SERVER_NAMES=localhost
+
 COPY --chmod=0755 . /
 
 WORKDIR /config
 EXPOSE 8080
 VOLUME /config
 VOLUME /data
+
+CMD ["/start.sh"]

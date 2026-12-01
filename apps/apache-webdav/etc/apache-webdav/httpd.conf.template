@@ -33,8 +33,8 @@ TypesConfig /etc/mime.types
 
 # Logs go to the container's stdout and stderr
 ErrorLog /proc/self/fd/2
-LogFormat "%h %l %u %t \"%r\" %>s %b" common
-CustomLog /proc/self/fd/1 common
+LogFormat "%h %l %u %t \"%r\" %>s %b \"%{Referer}i\" \"%{User-Agent}i\"" combined
+CustomLog /proc/self/fd/1 combined
 
 HostnameLookups Off
 ServerTokens Prod
