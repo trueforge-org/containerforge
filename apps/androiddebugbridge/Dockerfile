@@ -19,7 +19,6 @@ RUN echo "*** Installing adb ***" && \
   apt-get install -y --no-install-recommends adb && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: LICENSE at the v1.1.0 tag was not fetched. MIT is taken from the script header and the Docker Hub page.
 RUN echo "*** Installing androidtv-connect ***" && \
   mkdir -p /app /usr/share/licenses/androiddebugbridge && \
   curl -fsSL -o /app/androidtv-connect.sh \
