@@ -9,3 +9,8 @@ filePaths:
 - /opt/yt-dlp/bin/yt-dlp
 - /usr/bin/ffmpeg
 - /usr/share/licenses/muse/LICENSE
+
+runners:
+- entrypoint: /usr/bin/ffmpeg -version
+  # UNVERIFIED: guessed expected output for ffmpeg -version; not run.
+  expectedOutput: "ffmpeg version"
