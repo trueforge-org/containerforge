@@ -12,7 +12,7 @@ variable "VERSION" {
 
 variable "PACKAGE_VERSION" {
   // NOTE: Ubuntu 26.04 package revision, bumped by hand together with VERSION.
-  default = "2.4.66-2ubuntu2.7"
+  default = "2.4.66-2ubuntu2.9"
 }
 
 variable "LICENSE" {
