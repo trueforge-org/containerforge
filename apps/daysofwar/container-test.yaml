@@ -6,3 +6,8 @@ filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
 - /usr/local/bin/steamcmd-base.sh
+
+runners:
+- entrypoint: ls
+  cmd: /start.sh
+  expectedOutput: /start.sh
