@@ -3,6 +3,10 @@
 # Startup path only: the first real start downloads the server through SteamCMD,
 # so this covers the scripts and binaries, not gameplay. UDP ports are not probed.
 timeoutSeconds: 600
+runners:
+- entrypoint: /usr/bin/wine --version
+  # UNVERIFIED: guessed expected output for wine --version (Wine prints wine-<version>); not run.
+  expectedOutput: "wine-"
 filePaths:
 - /start.sh
 - /usr/games/steamcmd
