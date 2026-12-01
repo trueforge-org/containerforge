@@ -25,8 +25,6 @@ RUN set -eux; \
     grep " ${FILE}\$" SHA256SUMS | sha256sum -c -; \
     tar -xzf "${FILE}" -C /app --strip-components=1; \
     rm -f /app/bin/bitcoin-qt /app/bin/test_bitcoin*; \
-    mkdir -p /usr/share/licenses/bitcoind; \
-    curl -fsSL -o /usr/share/licenses/bitcoind/COPYING "https://raw.githubusercontent.com/bitcoin/bitcoin/v${VERSION}/COPYING"; \
     chown -R apps:apps /app; \
     chmod -R 755 /app; \
     rm -rf /tmp/*

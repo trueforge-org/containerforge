@@ -1,9 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-timeoutSeconds: 180
+timeoutSeconds: 120
 tcp:
-- port: '5050'
+- port: '5000'
+http:
+- port: '5000'
+  path: /v2/
+  statusCode: 200
 filePaths:
-- /app/venv/bin/appdaemon
-- /defaults/appdaemon.yaml
-- /usr/share/licenses/appdaemon/LICENSE.md
+- /app/registry

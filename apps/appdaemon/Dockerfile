@@ -11,9 +11,6 @@ USER root
 # UNVERIFIED: cp314 wheels exist for every dependency; add build tools here if a source build appears.
 RUN set -eux; \
     /app/venv/bin/pip install --no-cache-dir "appdaemon==${VERSION}"; \
-    mkdir -p /usr/share/licenses/appdaemon; \
-    curl -fsSLo /usr/share/licenses/appdaemon/LICENSE.md \
-        "https://raw.githubusercontent.com/AppDaemon/appdaemon/${VERSION}/LICENSE.md"; \
     chown -R root:root /app; \
     chmod -R 755 /app; \
     rm -rf /root/.cache /tmp/*
