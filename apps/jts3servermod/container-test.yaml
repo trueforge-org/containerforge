@@ -1,6 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
 timeoutSeconds: 120
+runners:
+- entrypoint: head -n 1 /start.sh
+  expectedOutput: '#!/usr/bin/env bash'
 filePaths:
 - /app/jts3servermod/JTS3ServerMod.jar
 - /defaults/jts3servermod-config
