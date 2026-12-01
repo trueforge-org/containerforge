@@ -23,7 +23,8 @@ RUN set -eux; \
   chmod -R 755 /app; \
   rm -rf /tmp/* /root/.cache
 
-USER apps
 COPY --chmod=0755 . /
+
+USER apps
 
 VOLUME /config

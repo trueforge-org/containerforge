@@ -40,4 +40,4 @@ volumes:
   - path: /config
     required: true
 opt_dependencies:
-  - name: postgresql
+  - name: postgresql   # only when DB_CONNECTION=pgsql
