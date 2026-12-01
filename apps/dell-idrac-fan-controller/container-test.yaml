@@ -7,3 +7,6 @@ filePaths:
 - /usr/share/licenses/dell-idrac-fan-controller/LICENSE
 runners:
 - entrypoint: test -x /app/supervisor.sh
+- entrypoint: ls
+  cmd: /app/supervisor.sh
+  expectedOutput: /app/supervisor.sh
