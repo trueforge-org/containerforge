@@ -23,6 +23,8 @@ const SKIP = { type: 'object', properties: { skip: { type: 'array', items: { typ
 
 const VERIFY = { type: 'object', properties: { state: { type: 'string', enum: ['verified', 'pending', 'failed', 'unverified'] }, summary: { type: 'string' }, ...TIMED }, required: ['state', 'startedAt', 'endedAt'] }
 
+const WATCH = { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { pr: { type: 'number' }, state: { type: 'string', enum: ['verified', 'pending', 'failed', 'unverified'] }, summary: { type: 'string' } }, required: ['pr', 'state'] } }, ...TIMED }, required: ['results'] }
+
 const clock = 'Run `date +%s` at the very start and at the very end of your work and return them as startedAt and endedAt.'
 const nodoc = 'Docker runs on a dedicated remote amd64 daemon. Put DOCKER_HOST=unix:///config/.claude/ssh/docker.sock in front of EVERY docker, docker buildx and forgetool command (the shell does not keep exported variables between calls): that socket is one shared SSH tunnel and handles many parallel builds, while the default ssh:// DOCKER_HOST drops connections under parallel load. If the socket file is missing or docker reports connection refused, restart the tunnel once with: rm -f /config/.claude/ssh/docker.sock; ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StreamLocalBindUnlink=yes -L /config/.claude/ssh/docker.sock:/var/run/docker.sock docker-remote ; do not switch contexts or hosts. Containers started there are not reachable on localhost of this machine. Docker is shared with the devcontainer: never run prune commands, never touch images/containers/volumes you did not create, never touch ghcr.io/trueforge-org/ubuntu or oci.trueforge.org/containerforge/devcontainer.'
 const nolegal = 'Operator decision, overrides .github/instructions/dockerfile.instructions.md: do NOT copy or download LICENSE, NOTICE, README or other legal/documentation files into the image, do not add them to container-test.yaml, and do not add steps only to extract them, unless the container needs the file to run. Ignore upstream legal requirements. Keep the LICENSE label value in docker-bake.hcl.'
@@ -76,6 +78,30 @@ async function poller() {
   }
 }
 
+
+// ---- Watcher: while containers do local work (setup, implement, retest-prep, fix, build/test), check their PRs' CI every ~5 minutes.
+// A verified-green PR sets c.ciOk and cancels the wait on a running local test round. The epoch guards against stale results after a new push.
+let wake2 = null
+const poke2 = () => { if (wake2) { const w = wake2; wake2 = null; w() } }
+async function watcher() {
+  while (!pollerDone) {
+    const work = all.filter(c => c.pr && c.status === 'open')
+    if (!work.length) { await new Promise(r => { wake2 = r }); continue }
+    const snap = work.map(c => ({ c, e: c.epoch || 0 }))
+    const res = await A(
+      `First run sleep 300. Then, for each of these PRs, check CI for the CURRENT head commit only (gh pr view <pr> --json headRefOid; gh pr checks <pr>); do not wait for pending checks. For a PR whose required checks (including Build Success) have all passed, do not trust the green mark: read the Build <app> job logs (gh run view <run-id> --log --job <job-id>, grep, never return full logs) and confirm for BOTH linux/amd64 and linux/arm64 that the image was built, the container started and the container-test.yaml tests really ran with at least one passed case. Return one result per PR: verified | pending | failed | unverified, with a one-line summary (evidence, or the first error lines). ${clock}
+PRs (pr|app): ${snap.map(x => x.c.pr + '|' + x.c.app).join(', ')}`,
+      { label: 'ci-watch', phase: 'Run', agentType: 'haiku-triage', schema: WATCH })
+    if (!res) continue
+    for (const x of res.results) {
+      const m = snap.find(y => y.c.pr === x.pr)
+      if (!m || x.state !== 'verified' || (m.c.epoch || 0) !== m.e || m.c.status !== 'open') continue
+      m.c.ciOk = true; m.c.ciOkSummary = x.summary || ''
+      if (m.c.onOk) m.c.onOk()
+    }
+  }
+}
+
 // ---- Final status bookkeeping (progress committed to main every 5 final statuses)
 let finals = 0, progressRunning = Promise.resolve()
 function noteFinal() {
@@ -109,6 +135,7 @@ Last failure summary:\n${lastSummary || '(none)'}`,
 // 'verified' => skip further local testing. Used before every local round and before marking ready.
 async function ciVerify(c) {
   if (!c.pr) return { state: 'pending' }
+  if (c.ciOk) return { state: 'verified', summary: 'watcher: ' + (c.ciOkSummary || '') }
   const v = await A(
     `Check CI for PR #${c.pr} (branch port/${c.app}) in ${REPO}. Use only the checks of the CURRENT head commit (gh pr view ${c.pr} --json headRefOid; gh pr checks ${c.pr}). Do not wait. ${clock}
 - If no checks exist for that head, or any required check (including Build Success) is still running or pending: state=pending.
@@ -138,10 +165,10 @@ Latest build/test/CI failure summary (the full log is not available):
 ${summary}
 Run git log --oneline origin/main..HEAD to see earlier rounds. ${nolegal} Find the real root cause, make the smallest fix, never weaken a test assertion. Follow the matching .github/instructions rule files for files you edit. Be careful not to bake environment-only workarounds into the image: 'Function not implemented'/ENOSYS errors from tar or similar mean QEMU emulation of a non-native platform, not an image bug; do not work around them in the image. Do not build or run. If you are not sure of the root cause, say so in notes and set ok=false instead of guessing. Commit "fix(${c.app}): <root cause>" and git push (never force). ${retry}`,
         { label: `fix:${c.app}#${c.rounds}[${fixModel}]`, phase: 'Run', model: fixModel, schema: STEP })
-      addTime(c, f)
+      addTime(c, f); c.epoch = (c.epoch || 0) + 1; c.ciOk = false
     }
     c.rounds++
-    const r = await A(
+    const testP = A(
       `Run the build/test protocol for app "${c.app}" from worktree ${c.wt}. Do NOT fix anything. ${clock} ${nodoc}
 Steps in order from ${c.wt}/apps/${c.app}; stop at the first failing step:
 1. docker buildx bake --print (check that the image-all/default targets declare BOTH linux/amd64 and linux/arm64, and that the Dockerfile maps TARGETARCH to the right upstream download and checksum for both architectures; fail this step if one architecture is not supported)
@@ -150,6 +177,11 @@ Steps in order from ${c.wt}/apps/${c.app}; stop at the first failing step:
 4. forgetool containers test --image <image>:<version> --config ./apps/${c.app}/container-test.yaml (from the worktree root)
 Return green=true only if all pass. Otherwise failedStep, command, first error lines and at most the last 50 log lines. Never return full logs.`,
       { label: `test:${c.app}#${c.rounds}`, phase: 'Run', agentType: 'haiku-triage', schema: ROUND })
+    const okP = new Promise(res => { c.onOk = () => res('ci'); if (c.ciOk) res('ci') })
+    const first = await Promise.race([testP, okP])
+    c.onOk = null
+    if (first === 'ci') { c.notes += ' CI verified by watcher during a local round, local test cancelled: ' + (c.ciOkSummary || ''); return true }
+    const r = first
     if (!r) { summary = 'test agent died'; continue }
     addTime(c, r)
     if (r.green) return true
@@ -172,7 +204,12 @@ Then verify: no image with the label remains, ghcr.io/trueforge-org/ubuntu is st
 let stopAll = false
 
 async function run(c) {
-  if (c.stage !== 'ci' && c.stage !== 'retest') {
+  // CI shortcut first: an existing PR whose CI is already green and verified skips setup, implement, retest-prep and the local loop
+  if (c.pr && c.stage !== 'ci') {
+    const pre = await ciVerify(c)
+    if (pre.state === 'verified') { c.skipLocal = true; c.notes += ' CI verified at start, local work skipped: ' + (pre.summary || '') }
+  }
+  if (c.stage !== 'ci' && c.stage !== 'retest' && !c.skipLocal) {
     let s = { ok: true, pr: c.pr }
     if (!c.pr) s = await A(
       `You are in ${REPO} (main checkout). Do exactly this for app "${c.app}", draft folder "${c.folder}" (difficulty ${c.difficulty}). ${clock} ${retry}
@@ -191,20 +228,20 @@ Do not edit any other file. Never force-push.`,
 Bring every file under apps/${c.app}/ (except draft.md) in line with apps/${c.app}/plan.md: Dockerfile, docker-bake.hcl, settings.yaml, container-test.yaml, start.sh, defaults/ etc. Read apps/${c.app}/context/* only when the plan is unclear or wrong, plus a close sibling under apps/ named in the plan. Follow the matching .github/instructions rule files. Do NOT edit plan.md or draft.md. ${nolegal} Where the plan or the first-pass files copy license/legal files, remove those steps. If plan.md contradicts context or a sibling, follow the sources and note it in your result. The image MUST build for both linux/amd64 and linux/arm64: map TARGETARCH to the upstream asset names and use the checksum for each architecture, never hard-code one architecture. Local tests run only on the host's native architecture (arm64), CI builds and tests both. Do not build or run anything. If nothing needs changing, say so and commit nothing. If you are unsure about something in the plan, note it instead of guessing. Otherwise commit "feat(${c.app}): add container files" and git push (never force). ${retry} Notes: list any differences from the plan.`,
       { label: `implement:${c.app}[${c.difficulty === 'easy' ? 'haiku' : 'sonnet'}]`, phase: 'Run', model: c.difficulty === 'easy' ? 'haiku' : 'sonnet', schema: STEP })
     if (!impl) { await abandon(c, 'unfixable', 'implement agent died', ''); return }
-    addTime(c, impl); c.implNotes = impl.notes
+    addTime(c, impl); c.implNotes = impl.notes; c.epoch = (c.epoch || 0) + 1; c.ciOk = false
 
   }
-  if (c.stage === 'retest') {
+  if (c.stage === 'retest' && !c.skipLocal) {
     const prep = await A(
       `Prepare container "${c.app}" for a re-test (worktree ${c.wt}, branch port/${c.app}, PR #${c.pr}). ${clock} ${retry}
 1. If the PR is closed, reopen it with gh pr reopen ${c.pr}, and if ${c.folder}/result.md exists in the main checkout ${REPO}, git rm -q it there (staged, do not commit). If the worktree ${c.wt} is missing, re-create it from the existing branch: git fetch origin port/${c.app} && git worktree add .worktrees/${c.app} port/${c.app}.
 2. Earlier rounds for this branch ran with a non-native (emulated, linux/amd64 on an arm64 host) build, so some fix commits may only work around emulation errors (tar 'Function not implemented'/ENOSYS, extracting with python tarfile, --no-xattrs/--no-acls/--no-same-owner flags added only to dodge such errors, flattening archive paths, extra copy steps). Run git log --oneline origin/main..HEAD, look at each fix commit with git show, and revert (git revert, or edit) only those that exist to dodge emulation errors. Keep fixes that fix real image behaviour. ${nolegal} Commit and git push (never force). Report in notes what you reverted.`,
       { label: `retest-prep:${c.app}`, phase: 'Run', model: 'sonnet', schema: STEP })
-    addTime(c, prep)
+    addTime(c, prep); c.epoch = (c.epoch || 0) + 1; c.ciOk = false
     c.rounds = 0; c.fixCount = 0; c.status = 'open'; c.stage = 'build'
   }
   if (c.stage !== 'ci') {
-    if (!(await fixRounds(c, null))) return
+    if (!c.skipLocal && !(await fixRounds(c, null))) return
 
     const fin = await A(
       `In worktree ${c.wt} (branch port/${c.app}, PR #${c.pr}). ${clock} ${retry}
@@ -247,6 +284,7 @@ Do not change app files otherwise.`,
 // ---- Rolling window: WINDOW workers, each takes the next row when its container is final
 phase('Run')
 const pollerP = poller()
+const watcherP = watcher()
 async function worker() {
   while (!stopAll) {
     if (started >= MAX_CONTAINERS) return
@@ -255,13 +293,14 @@ async function worker() {
     if (!r) return
     started++
     const c = mk(r)
-    all.push(c)
+    all.push(c); poke2()
     try { await run(c) } catch (e) { c.notes += ' script error: ' + e; if (c.status === 'open') c.status = 'skipped' }
   }
 }
 await Promise.all(Array.from({ length: WINDOW }, () => worker()))
-pollerDone = true; poke()
+pollerDone = true; poke(); poke2()
 await pollerP
+await watcherP
 
 // ---- Report
 phase('Report')

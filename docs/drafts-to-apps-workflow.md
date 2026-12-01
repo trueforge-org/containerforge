@@ -144,13 +144,14 @@ All Docker work runs on a dedicated amd64 host over SSH, through a Docker contex
 
 ### CI shortcut: green CI replaces local testing
 
-CI builds and tests both architectures, so a PR whose CI is green can skip the local loop, even when the local work is not finished (for example after a takeover of an existing PR). Before every local round, and again before a PR is marked ready, a Haiku agent (`haiku-triage`) checks the PR's CI for its **current head commit**:
+CI builds and tests both architectures, so a PR whose CI is green can skip the local loop, even when the local work is not finished (for example after a takeover of an existing PR). The check runs first of all for every container with an existing PR (a verified PR skips setup, implement, retest-prep and the local loop entirely), before every local round, and again before a PR is marked ready; a Haiku agent (`haiku-triage`) then checks the PR's CI for its **current head commit**:
 
 1. **Pending** (no checks yet, or a required check still running): carry on with the local round as usual.
 2. **Failed:** the first error lines and last 50 log lines become the summary for the next fix round.
 3. **Green:** the agent does not trust the green mark alone. It fetches the `Build <app>` job logs and checks, for both `linux/amd64` and `linux/arm64`, that the image was built, the container started and the `container-test.yaml` tests really ran with at least one passed case (no missing step, no `continue-on-error`). It returns `verified` (with one line of evidence per architecture) or `unverified` (what is missing).
 4. **Verified:** all further local testing is skipped. The script goes on to the finish step (draft notes removed, PR body updated), waits for CI on the resulting head, verifies it again the same way, then runs `gh pr ready`, adds the `automerge` label and enables squash auto-merge, followed by clean-up B.
 5. **Green but unverified:** treated as a real failure and sent to a fix round, so a test that never ran cannot be marked ready.
+6. **Intermittent watch:** besides those checkpoints, a watcher agent (`haiku-triage`) runs every 5 minutes over all containers that are still in local work (implement, retest-prep, fix, build and test) and applies the same verification to their PRs. When one is verified, the shortcut is taken at the next step boundary, and a running local build and test round is cancelled. A new push (implement, retest-prep or fix) invalidates an earlier verification, so a verdict for an older head is ignored.
 
 The PR body must say that the tests were verified from the CI logs and not run locally when the local loop was skipped, and the "Built container locally" and "Ran container tests" boxes stay unchecked in that case.
 
