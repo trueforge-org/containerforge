@@ -6,6 +6,6 @@ tcp:
 http:
 - port: '5000'
   path: /v2/
+  statusCode: 200
 filePaths:
 - /app/registry
-- /usr/share/licenses/dockerregistry/LICENSE
