@@ -145,6 +145,8 @@ All Docker work runs on a dedicated amd64 host over SSH, through a Docker contex
 
 ### Stage zero and existing PRs
 
+Only the required checks count (`Build Success` and the Build, Test and Validate jobs it depends on). `GitGuardian Security Checks` and `license/cla` are ignored: GitGuardian is not required and can stay `in progress` for a long time, and it made the first runs treat green PRs as pending.
+
 CI is always read **first**, before any agent edits, builds or tests anything:
 
 - **New PR (stage zero).** The `git mv` commit already carries the first-pass container files, so CI runs on them as soon as the draft PR exists. The script waits for that CI (the shared poller, not a sleeping agent), a Haiku agent reads the results and verifies them (see below). If the image built, the container ran and the tests passed on both architectures, the container goes straight to the [final step](#final-step-one-go). If CI failed, or is green but not verified, the Haiku summary is handed to the implement agent, and the normal flow starts.
