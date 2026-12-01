@@ -35,7 +35,8 @@ Pilot run (2026-12-01): `adminer`, `amcrest2mqtt`, `androiddebugbridge`, `anki-s
 - Clean-up found images by label only. Images without the label, and stray containers started by test tools, can be left behind: also match `<app>:<version>`.
 - Progress files were pushed straight to `main` by an agent, which the workflow flagged as a CI bypass. Decide whether progress should go through a PR.
 - First rolling run (60 easy rows): `apache-webdav` merged; `bitcoind` was abandoned as `unfixable` after 10 emulation-related rounds (PR #5276, to be reopened by the retest). `appdaemon`, `arksurvivalevolved`, `avm-exporter`, `chowdown`, `chronograf` and `cloudflared` were in progress and are re-run natively.
-- The rolling-window script is `drafts-to-apps-rolling.js` in the session's workflow scripts folder. It is not run yet.
+- The rolling-window script is `drafts-to-apps-rolling.js` in the session's workflow scripts folder. It was relaunched on 2026-12-01 with window 12, the remote amd64 daemon and the tunnel, with `appdaemon`, `arksurvivalevolved`, `avm-exporter`, `bitcoind` (PR #5276 reopened), `chowdown`, `chronograf` and `cloudflared` as retests, followed by the remaining easy rows from `cyberchef`.
+- The harness can end a session (rebuilding the container and stopping the run) and the permission classifier can block a launch with a transient error; both mean the run has to be relaunched by hand.
 
 Findings from the read-only check of the 678 plans, before the pilot:
 
@@ -128,6 +129,16 @@ All Docker work runs on a dedicated amd64 host over SSH, through a Docker contex
 - **All Docker commands go through one SSH tunnel** to a local Unix socket: `ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -L /config/.claude/ssh/docker.sock:/var/run/docker.sock docker-remote`, and every `docker`, `docker buildx` and `forgetool` command is prefixed with `DOCKER_HOST=unix:///config/.claude/ssh/docker.sock`. The default `ssh://` `DOCKER_HOST` opens a new SSH connection per command, and the host's sshd (`MaxStartups 10:30:100`, `MaxSessions 10`) dropped 1 of 12 simultaneous connections in a test. Forwarded channels have no such limit: 40 parallel `docker version`, 12 parallel container runs and 12 parallel `buildx` calls all passed through the tunnel. The tunnel dies with the container, so restart it after a rebuild.
 - Containers started there are not reachable on `localhost` of the devcontainer. The first container checks that `forgetool` works through the context. If it does not, only that step gets a local socket forward.
 - The clean-up still only removes the run's own objects. The remote daemon has no devcontainer on it, but the baseline rule stays.
+- **Capacity check of the remote host** (2026-12-01): 32 CPUs, 123 GB of memory with about 113 GB shown as used and about 7 GB available, no swap, and a ZFS-like 8.4 TB `/var/lib/docker`. The used memory is probably filesystem cache that gives way under pressure, but this is unconfirmed. Watch for out-of-memory kills with 12 parallel builds. If builds die unexpectedly, lower `args.window`. The host's sshd allows `MaxSessions 10` and `MaxStartups 10:30:100`, which is why the tunnel is used.
+- **Parallel limit in practice:** the Docker side accepts 12 parallel builds. The real limit is the engine's agent cap, `min(16, CPUs - 2)`: 4 with 6 CPUs, 10 with 12. A window of 12 with fewer agent slots means containers wait for a slot.
+
+#### Restart checklist after a container rebuild
+
+1. `sh /config/.claude/ssh/restore.sh`: restores the SSH config, key link and `known_hosts`, and restarts the tunnel (a read-only `known_hosts` error is harmless).
+2. Check `DOCKER_HOST=unix:///config/.claude/ssh/docker.sock docker info` shows `x86_64` and 32 CPUs.
+3. `gh auth status`; log in again if needed.
+4. Check the baseline in `/config/.claude/drafts-to-apps-state/` and that the Ubuntu base image is still on the remote.
+5. Relaunch the rolling script with the same rows. Rows with `stage: "retest"` run the re-test; `stage: "ci"` rows wait for CI; the already-done check skips rows with an open or merged PR. A stopped run cannot be resumed from a new session.
 
 ### The fix loop, run by the script
 
