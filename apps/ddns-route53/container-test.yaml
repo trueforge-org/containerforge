@@ -6,6 +6,8 @@
 runners:
 - entrypoint: /app/ddns-route53
   cmd: --version
+  # UNVERIFIED: guessed expected output for ddns-route53 --version (version 2.16.1 from docker-bake VERSION); not run.
+  expectedOutput: "2.16.1"
 filePaths:
 - /app/ddns-route53
 - /start.sh
