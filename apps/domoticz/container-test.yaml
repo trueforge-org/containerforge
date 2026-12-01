@@ -9,4 +9,3 @@ http:
 filePaths:
 - /app/domoticz
 - /app/www
-- /usr/share/licenses/domoticz/License.txt

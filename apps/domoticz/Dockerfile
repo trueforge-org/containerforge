@@ -15,8 +15,7 @@ RUN echo "*** Installing runtime libraries ***" && \
     libcurl3t64-gnutls \
     libmosquitto1 \
     libsqlite3-0 \
-    libusb-0.1-4 \
-    zlib1g && \
+    libusb-0.1-4 && \
   rm -rf /var/lib/apt/lists/*
 
 RUN echo "*** Installing Domoticz ***" && \
@@ -31,8 +30,6 @@ RUN echo "*** Installing Domoticz ***" && \
     "https://github.com/domoticz/domoticz/releases/download/${VERSION}/domoticz_linux_${arch}.tgz.sha256sum" && \
   echo "$(awk '{print $1}' /tmp/domoticz.tgz.sha256sum)  /tmp/domoticz.tgz" | sha256sum -c - && \
   tar xzf /tmp/domoticz.tgz -C /app/ && \
-  mkdir -p /usr/share/licenses/domoticz && \
-  cp /app/License.txt /usr/share/licenses/domoticz/License.txt && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   rm -f /tmp/domoticz.tgz /tmp/domoticz.tgz.sha256sum
 
