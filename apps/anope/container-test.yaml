@@ -6,3 +6,8 @@ filePaths:
 - /usr/bin/anope # UNVERIFIED path of the apt binary
 - /defaults/services.conf
 - /usr/share/licenses/anope/copyright
+
+runners:
+- entrypoint: ls
+  cmd: /defaults/services.conf
+  expectedOutput: /defaults/services.conf
