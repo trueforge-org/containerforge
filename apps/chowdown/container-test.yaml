@@ -5,4 +5,3 @@ http:
   path: /
 filePaths:
 - /usr/share/nginx/html/index.html
-- /usr/share/licenses/chowdown/LICENSE

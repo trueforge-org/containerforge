@@ -27,7 +27,6 @@ FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab2
 USER root
 
 COPY --from=builder --chown=568:568 /tmp/site/ /usr/share/nginx/html/
-COPY --from=builder --chown=568:568 /tmp/src/LICENSE /usr/share/licenses/chowdown/LICENSE
 
 USER apps
 COPY --chmod=0755 . /
