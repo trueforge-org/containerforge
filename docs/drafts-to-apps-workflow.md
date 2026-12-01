@@ -2,6 +2,8 @@
 
 A plan for future Workflow runs that turn every draft under `drafts/` into a built, running and tested image under `apps/<app>/`, with one pull request per container. The 5-container pilot has been run (see [Current status](#current-status)); the full rolling run has not.
 
+The workflow script, the helper that builds its arguments and the Docker restore script are in [`drafts-to-apps/`](drafts-to-apps/README.md).
+
 ## Goal
 
 `drafts/<registry>/<difficulty>/<folder>/` holds 678 draft folders (662 rows are built, see Current status) (199 `easy`, 232 `medium`, 244 `hard`, 3 `very-hard`). Each has `draft.md`, `plan.md`, `context/`, usually `urls.txt`, and (for 673 of them) first, untested container files written in an earlier pass. The workflow takes each draft through these steps:
