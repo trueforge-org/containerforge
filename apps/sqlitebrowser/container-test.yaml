@@ -4,3 +4,7 @@ timeoutSeconds: 120
 filePaths:
 - /usr/local/bin/sqlitebrowser
 - /usr/share/licenses/sqlitebrowser/
+runners:
+- entrypoint: ls
+  cmd: /usr/local/bin/sqlitebrowser
+  expectedOutput: /usr/local/bin/sqlitebrowser
