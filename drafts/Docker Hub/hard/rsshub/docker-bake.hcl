@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=DIYgod/RSSHub versioning=loose
-  default = "v2026.12.1-8800.g466c764"
+  default = "v2026.12.1-8801.g12d4d38"
 }
 
 // UNVERIFIED: AGPL-3.0 per the RSSHub repository, not re-checked for this tag.
