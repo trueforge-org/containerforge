@@ -4,3 +4,9 @@
 # The executable bit (0755) is set in the Dockerfile; filePaths only checks existence.
 filePaths:
 - /app/recyclarr/recyclarr
+
+# UNVERIFIED: guessed expected output for recyclarr --version; not run.
+runners:
+- entrypoint: /app/recyclarr/recyclarr
+  cmd: --version
+  expectedOutput: 8.8.1
