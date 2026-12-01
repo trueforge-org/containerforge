@@ -9,4 +9,3 @@ runners:
 filePaths:
 - /app/ddns-route53
 - /start.sh
-- /usr/share/licenses/ddns-route53/LICENSE
