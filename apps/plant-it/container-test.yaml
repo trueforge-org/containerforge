@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external mariadb and valkey; the test checks only that the web ports answer and the image files are present.
 timeoutSeconds: 180
 tcp:
 - port: '3000'
