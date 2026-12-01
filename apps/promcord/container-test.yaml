@@ -3,6 +3,7 @@
 timeoutSeconds: 120
 runners:
 - entrypoint: java --version
+  expectedOutput: openjdk 17
 filePaths:
 - /app/promcord/promcord.jar
 - /usr/share/licenses/promcord/LICENSE
