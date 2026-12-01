@@ -1,4 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+# narrowed: requires an external postgresql; the test checks only the web installer on 8080 and the files, not a configured site.
 
 timeoutSeconds: 240
 tcp:
