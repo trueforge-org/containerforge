@@ -4,10 +4,11 @@ export const meta = {
   phases: [{ title: 'Prepare' }, { title: 'Run' }, { title: 'Report' }],
 }
 
-// args: { rows: [{folder,difficulty,target,primary,stage?,pr?,rounds?,active?}], window=5, maxContainers=Infinity, maxRounds=10 }
+// args: { rows: [{folder,difficulty,target,primary,stage?,pr?,rounds?,active?}], window=12 (fixed), maxContainers=Infinity, maxRounds=10 }
 // rows with stage:'ci' are earlier containers already waiting for CI; they go first and skip setup/build.
 
-const WINDOW = Math.min(args?.window || 12, 16)
+const WINDOW = 12            // at most 12 open containers
+const MAX_AGENTS = 12        // at most 12 agents running at the same time (enforced here by a semaphore)
 const MAX_ROUNDS = args?.maxRounds || 10
 const MAX_CONTAINERS = args?.maxContainers || Infinity
 const BUDGET = { easy: 3600, medium: 7200, hard: 10800, 'very-hard': 14400 }
@@ -27,12 +28,16 @@ const VERIFY = { type: 'object', properties: { state: { type: 'string', enum: ['
 const WATCH = { type: 'object', properties: { results: { type: 'array', items: { type: 'object', properties: { pr: { type: 'number' }, state: { type: 'string', enum: ['verified', 'pending', 'failed', 'unverified'] }, summary: { type: 'string' } }, required: ['pr', 'state'] } }, ...TIMED }, required: ['results'] }
 
 const clock = 'Run `date +%s` at the very start and at the very end of your work and return them as startedAt and endedAt.'
-const nodoc = 'Docker runs on a dedicated remote amd64 daemon. Put DOCKER_HOST=unix:///config/.claude/ssh/docker.sock in front of EVERY docker, docker buildx and forgetool command (the shell does not keep exported variables between calls): that socket is one shared SSH tunnel and handles many parallel builds, while the default ssh:// DOCKER_HOST drops connections under parallel load. If the socket file is missing or docker reports connection refused, restart the tunnel once with: rm -f /config/.claude/ssh/docker.sock; ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StreamLocalBindUnlink=yes -L /config/.claude/ssh/docker.sock:/var/run/docker.sock docker-remote ; do not switch contexts or hosts. Containers started there are not reachable on localhost of this machine. Docker is shared with the devcontainer: never run prune commands, never touch images/containers/volumes you did not create, never touch ghcr.io/trueforge-org/ubuntu or oci.trueforge.org/containerforge/devcontainer.'
+const nodoc = 'Docker runs on a dedicated remote amd64 daemon. Put DOCKER_HOST=unix:///tmp/docker-remote.sock in front of EVERY docker, docker buildx and forgetool command (the shell does not keep exported variables between calls): that socket is one shared SSH tunnel and handles many parallel builds, while the default ssh:// DOCKER_HOST drops connections under parallel load. If the socket file is missing or docker reports connection refused, restart the tunnel once with: rm -f /tmp/docker-remote.sock; ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -o ServerAliveCountMax=6 -o StreamLocalBindUnlink=yes -L /tmp/docker-remote.sock:/var/run/docker.sock docker-remote ; do not switch contexts or hosts. Containers started there are not reachable on localhost of this machine. Docker is shared with the devcontainer: never run prune commands, never touch images/containers/volumes you did not create, never touch ghcr.io/trueforge-org/ubuntu or oci.trueforge.org/containerforge/devcontainer.'
 const nolegal = 'Operator decision, overrides .github/instructions/dockerfile.instructions.md: do NOT copy or download LICENSE, NOTICE, README or other legal/documentation files into the image, do not add them to container-test.yaml, and do not add steps only to extract them, unless the container needs the file to run. Ignore upstream legal requirements. Keep the LICENSE label value in docker-bake.hcl.'
 const retry = 'If a git command fails on a lock or a non-fast-forward, wait a few seconds and retry (git pull --rebase for pushes on main); never force-push.'
 
 let agents = 0
-const A = (p, o) => { agents++; return agent(p, o) }
+let running = 0
+const slotWaiters = []
+const acquire = () => running < MAX_AGENTS ? (running++, Promise.resolve()) : new Promise(res => slotWaiters.push(res))
+const release = () => { const w = slotWaiters.shift(); if (w) w(); else running-- }
+const A = async (p, o) => { agents++; await acquire(); try { return await agent(p, o) } finally { release() } }
 const addTime = (c, r) => { if (r && r.startedAt && r.endedAt) c.active += Math.max(0, r.endedAt - r.startedAt) }
 const summaryOf = r => `failedStep: ${r.failedStep}\ncommand: ${r.command}\nerrors:\n${r.errorLines}\nlogTail:\n${r.logTail}`
 

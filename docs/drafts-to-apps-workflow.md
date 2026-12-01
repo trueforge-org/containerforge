@@ -46,7 +46,7 @@ Findings from the read-only check of the 678 plans, before the pilot:
 - 199 `easy`, 232 `medium`, 244 `hard`, 3 `very-hard`. No target exists in `apps/` yet.
 - `Role:` is not used (see Prepare). 29 plans have no parseable `Role:` header, which does not matter.
 - 7 plans have a target that differs from their folder name, and 8 targets are named by more than one draft. One plan header reads literally `apps/<app>/` (authentik), so its target must be set by hand. Prepare settles these multi-target rows.
-- The devcontainer sees 6 CPUs from the Docker Desktop VM (4 agent slots); the operator raises that to 12 in Docker Desktop (Settings, Resources), which makes it 10 agent slots. Docker work runs on the remote amd64 daemon.
+- Docker work runs on the remote amd64 daemon. The run uses at most 12 open containers and at most 12 agents at the same time.
 
 Operator decisions and prerequisites (status as of 2026-12-01):
 
@@ -129,16 +129,16 @@ All Docker work runs on a dedicated amd64 host over SSH, through a Docker contex
 - Host: `root@192.168.20.21:2222` (32 CPUs, amd64, empty daemon at the start). SSH alias `docker-remote`, context `remote` created with `docker context create remote --docker "host=ssh://docker-remote"`, and made the default with `docker context use remote`.
 - The SSH key is kept in `/config/.claude/ssh/`, which survives container rebuilds. After a rebuild run `/config/.claude/ssh/restore.sh`, then recreate the context. The public key must be in the host's `/root/.ssh/authorized_keys`.
 - The baseline of existing images, containers and volumes is saved in `/config/.claude/drafts-to-apps-state/` (persistent), and the Ubuntu base image `ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295...` is pulled once on the remote daemon and protected like the rest.
-- **All Docker commands go through one SSH tunnel** to a local Unix socket: `ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -L /config/.claude/ssh/docker.sock:/var/run/docker.sock docker-remote`, and every `docker`, `docker buildx` and `forgetool` command is prefixed with `DOCKER_HOST=unix:///config/.claude/ssh/docker.sock`. The default `ssh://` `DOCKER_HOST` opens a new SSH connection per command, and the host's sshd (`MaxStartups 10:30:100`, `MaxSessions 10`) dropped 1 of 12 simultaneous connections in a test. Forwarded channels have no such limit: 40 parallel `docker version`, 12 parallel container runs and 12 parallel `buildx` calls all passed through the tunnel. The tunnel dies with the container, so restart it after a rebuild.
+- **All Docker commands go through one SSH tunnel** to a local Unix socket: `ssh -f -N -o ExitOnForwardFailure=yes -o ServerAliveInterval=20 -L /tmp/docker-remote.sock:/var/run/docker.sock docker-remote`, and every `docker`, `docker buildx` and `forgetool` command is prefixed with `DOCKER_HOST=unix:///tmp/docker-remote.sock`. The default `ssh://` `DOCKER_HOST` opens a new SSH connection per command, and the host's sshd (`MaxStartups 10:30:100`, `MaxSessions 10`) dropped 1 of 12 simultaneous connections in a test. Forwarded channels have no such limit: 40 parallel `docker version`, 12 parallel container runs and 12 parallel `buildx` calls all passed through the tunnel. The tunnel dies with the container, so restart it after a rebuild.
 - Containers started there are not reachable on `localhost` of the devcontainer. The first container checks that `forgetool` works through the context. If it does not, only that step gets a local socket forward.
 - The clean-up still only removes the run's own objects. The remote daemon has no devcontainer on it, but the baseline rule stays.
 - **Capacity check of the remote host** (2026-12-01): 32 CPUs, 123 GB of memory with about 113 GB shown as used and about 7 GB available, no swap, and a ZFS-like 8.4 TB `/var/lib/docker`. The used memory is probably filesystem cache that gives way under pressure, but this is unconfirmed. Watch for out-of-memory kills with 12 parallel builds. If builds die unexpectedly, lower `args.window`. The host's sshd allows `MaxSessions 10` and `MaxStartups 10:30:100`, which is why the tunnel is used.
-- **Parallel limit in practice:** the Docker side accepts 12 parallel builds. The real limit is the engine's agent cap, `min(16, CPUs - 2)`: 4 with 6 CPUs, 10 with 12. A window of 12 with fewer agent slots means containers wait for a slot.
+- **Parallel limit:** the Docker side accepts 12 parallel builds. The run is limited to 12 open containers and 12 agents running at the same time.
 
 #### Restart checklist after a container rebuild
 
 1. `sh /config/.claude/ssh/restore.sh`: restores the SSH config, key link and `known_hosts`, and restarts the tunnel (a read-only `known_hosts` error is harmless).
-2. Check `DOCKER_HOST=unix:///config/.claude/ssh/docker.sock docker info` shows `x86_64` and 32 CPUs.
+2. Check `DOCKER_HOST=unix:///tmp/docker-remote.sock docker info` shows `x86_64` and 32 CPUs.
 3. `gh auth status`; log in again if needed.
 4. Check the baseline in `/config/.claude/drafts-to-apps-state/` and that the Ubuntu base image is still on the remote.
 5. Relaunch the rolling script with the same rows. Rows with `stage: "retest"` run the re-test; `stage: "ci"` rows wait for CI; the already-done check skips rows with an open or merged PR. A stopped run cannot be resumed from a new session.
@@ -318,7 +318,7 @@ The clean-up prunes the build cache that every build uses, so it only runs in th
 
 ## 4. Concurrency
 
-The Workflow engine runs at most `min(16, CPUs - 2)` agents at the same time. With 6 CPUs that is **4**; with the 12 CPUs the operator sets in Docker Desktop it is **10**. The CPU count is the VM's allocation, not a devcontainer setting, and cannot be raised from inside the container. With a window of 12 and fewer agent slots, some containers wait for a slot. It also has no lock primitive, so the script builds its own scheduling.
+At most 12 containers are open and at most 12 agents run at the same time. The script enforces the agent limit itself with a semaphore around every agent call (`MAX_AGENTS = 12`). The engine has no lock primitive, so the script builds its own scheduling.
 
 ### Rolling window
 
@@ -326,7 +326,7 @@ The Workflow engine runs at most `min(16, CPUs - 2)` agents at the same time. Wi
 
 - **Refill:** as soon as a container gets a final status, its slot is free, and the next row of `worklist.tsv` enters the window right away. Its setup (worktree, `git mv`, draft PR) starts at once, next to whatever is building.
 - **Order is kept:** new rows always come from the top of the work list. If a row is skipped by the [already done](#already-done) checks, the next one takes the slot.
-- **Why 12:** the remote daemon (32 CPUs) removed the Docker limit, so the window is set by the operator at 12. It bounds the open draft PRs, worktrees and images to 12. A prompt mistake can affect up to 12 PRs before someone notices, so check the first PRs by hand. The script takes `args.window` (default 12, at most 16).
+- **Why 12:** the remote daemon (32 CPUs) removed the Docker limit, so the window is set by the operator at 12. It bounds the open draft PRs, worktrees and images to 12. A prompt mistake can affect up to 12 PRs before someone notices, so check the first PRs by hand. The window is fixed at 12 in the script.
 
 ### The serial build loop is the build lock
 
@@ -339,7 +339,7 @@ The loop picks its next container in this order:
 
 ### CI checks
 
-No agent sits and waits for CI while other work is possible. Waiting would hold one of the 4 agent slots for 20 minutes or more per PR. Instead:
+No agent sits and waits for CI while other work is possible. Waiting would hold one of the 12 agent slots for 20 minutes or more per PR. Instead:
 
 - **Between two containers**, the loop starts one Haiku agent that checks every `ci-pending` PR once, with `gh pr checks <pr>` (no `--watch`), and returns one line per PR: `green`, `pending`, `real failure` or `infra noise`. The loop then handles each one: mark ready and clean-up B (which frees the slot), re-run once, or queue fix rounds at the front.
 - **When there is nothing to build**, because every open container is `ci-pending`, one Haiku agent polls them quietly: a shell loop that runs `gh pr checks` every 60 seconds and prints only the final state. It returns as soon as any PR is green or has failed, or after at most 30 minutes, with the same one-line results. A freed slot is then refilled at once.
@@ -370,7 +370,7 @@ export const meta = {
   ],
 }
 
-// args: { window = 12 (max 16), maxContainers = Infinity, maxRounds = 10, budgetSeconds = by difficulty: easy 3600, medium 7200, hard 10800, very-hard 14400 }
+// args: { window = 12 (fixed), maxContainers = Infinity, maxRounds = 10, budgetSeconds = by difficulty: easy 3600, medium 7200, hard 10800, very-hard 14400 }
 // No Date.now(): every container agent returns { startedAt, endedAt } from `date +%s`,
 // and the script adds them up per container for the time budget.
 // The script counts agent() calls and stops refilling the window below `30 × window` agents left.
@@ -433,7 +433,7 @@ Restart a stopped run with `resumeFromRunId`. The [already done](#already-done) 
   - Save a baseline of what already exists, so the [clean-up](#clean-up) never removes it: `docker images -aq`, `docker ps -aq` and `docker volume ls -q`, each to a file in the run's state folder (not under `apps/` or `drafts/`).
   - Make sure the Ubuntu base image is in the daemon, at the digest the apps use. If `ghcr.io/trueforge-org/ubuntu` is already there, leave it exactly as it is: it is a protected object, so do not re-pull, retag or update it. Only if it is missing, pull it once, for example `docker pull ghcr.io/trueforge-org/ubuntu:26.04@sha256:…`. From then on it is protected like the rest. App images share its layers, so those layers stay when an app image is removed.
   - Create the run's own builder: `docker buildx create --name drafts-to-apps --driver docker-container`. Do not make it the default builder, so the devcontainer keeps using `default`. After the last run, remove it with `docker buildx rm drafts-to-apps`.
-- Check the number of CPUs (`nproc`). The engine runs at most `min(16, CPUs - 2)` agents at once (set the VM to 12 CPUs for 10), and the run needs at least 2 (one build agent and one setup or CI agent).
+- The run needs 12 free agent slots (`MAX_AGENTS = 12`, set in the script).
 - Tell the user about the Contributor License Agreement. They must sign it themselves at <https://cla-assistant.io/trueforge-org/containerforge>, and the `license/cla` check on each PR shows its status.
 - Cost: 678 drafts means about 678 PRs and CI runs, and roughly 7 to 12 agents per container: Haiku for setup, tests, CI checks and bookkeeping, Sonnet for implementing and fixing. The first run is a pilot of 5 `easy` drafts (see [Length of a run](#length-of-a-run)). Check its PRs by hand before starting the full run.
 - Starting the run is the user's approval to push branches and open PRs. Get that approval explicitly at the start.
