@@ -171,6 +171,8 @@ docker rm -f bitcoind-probe; docker volume rm bitcoind-probe-config
 forgetool containers test --image bitcoind:32.1 --config ./apps/bitcoind/container-test.yaml
 ```
 
+Last run (forgetool v4.1.1): steps 1 to 3 passed (bake print, amd64 build, `--read-only --tmpfs /tmp` probe with empty `/config` stayed up and healthy, log shows "Bitcoin Core version v32.1.0" and "Binding RPC on 127.0.0.1 port 8332"). Step 4 did not produce a test result: forgetool resolved `bitcoind:32.1` against the default socket (`unix:///var/run/docker.sock`), where the image is absent, while the build was on the `remote` docker context. This is an environment issue, not an image defect. The forgetool run must target the daemon that holds the image (for example `DOCKER_HOST` set to the remote daemon) before the test can pass.
+
 Also run once with `BITCOIN_RPCALLOWIP` set and connect from a second container. Optionally build `image-all` arm64 (`--set image-all.platform=linux/arm64`) to prove the aarch64 tarball and checksum line. Max 10 rounds; clean up scratch resources.
 
 ## 12. PR checklist
