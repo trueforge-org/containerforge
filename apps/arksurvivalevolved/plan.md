@@ -50,7 +50,6 @@ FROM ghcr.io/trueforge-org/steamcmd:<tag>@sha256:<digest>
    RUN set -eux; cd /tmp; \
        git clone --depth 1 --branch "v${VERSION}" https://github.com/arkmanager/ark-server-tools.git ast; \
        cd ast/tools && ./install.sh apps ; \
-       mkdir -p /usr/share/licenses/arksurvivalevolved && cp /tmp/ast/LICENSE /usr/share/licenses/arksurvivalevolved/LICENSE; \
        rm -rf /tmp/*
    ```
    `install.sh` takes `{<user>|--me}` and refuses `--me` as root (context: github-arkmanager-ark-server-tools.md), so the Dockerfile runs `./install.sh apps` (the `apps` user exists in the base); defaults install to `/usr/local/bin` and `/etc/arkmanager`, no sudoers or cron. Read `tools/install.sh` of tag v1.6.69 first and choose options so that: binaries land in `/usr/local/bin` (`arkmanager`), libexec/data under `/usr/local`, the default config goes to `/etc/arkmanager/arkmanager.cfg` and **no** sudoers/cron/systemd service is installed (upstream `install.sh` normally requires a target user and may write to `/etc/sudoers.d` or init scripts; skip or delete those). If `install.sh` cannot be driven non-interactively, copy the files by hand following its `install` commands.
@@ -118,8 +117,8 @@ mainRunner:
   enabled: false
 
 runners:
-- entrypoint: ls /usr/local/bin/arkmanager /usr/local/share/steamcmd/steamcmd.sh /defaults/arkmanager.cfg /start.sh /usr/share/licenses/arksurvivalevolved/LICENSE
-  expectedOutput: /usr/share/licenses/arksurvivalevolved/LICENSE
+- entrypoint: ls /usr/local/bin/arkmanager /usr/local/share/steamcmd/steamcmd.sh /defaults/arkmanager.cfg /start.sh
+  expectedOutput: /usr/local/bin/arkmanager
 - entrypoint: arkmanager --version
   expectedOutput: "Version:"
 ```
