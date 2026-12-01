@@ -1,7 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# No tcp probes. The game ports are UDP and the tcp check cannot test UDP.
+# The game ports 26900 and 26901 are UDP and the tcp check cannot test UDP, so they have no probe.
+# UNVERIFIED: 8081 and 8080 are tcp ports from the draft and the TrueCharts values; they are not confirmed to open.
 # The full server install needs internet access and is not run here (plan.md section 8).
+tcp:
+- port: '8081'
+- port: '8080'
 filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
