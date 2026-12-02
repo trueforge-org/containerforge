@@ -8,7 +8,6 @@ ARG VERSION
 USER root
 
 # UNVERIFIED: openjdk-25-jdk-headless and nodejs (Node 24 is needed by booklore-ui) are not confirmed in the Ubuntu 26.04 archive.
-# UNVERIFIED: gradle 9.3.1 is not in the Ubuntu archive. Use the repo's gradle wrapper if booklore-api ships one.
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -43,7 +42,9 @@ RUN sed -i "s/version: 'development'/version: '${VERSION#v}'/" \
       /src/booklore-api/src/main/resources/application.yaml
 
 WORKDIR /src/booklore-api
-RUN gradle clean build -x test --no-daemon --parallel && \
+# booklore-api ships its Gradle wrapper (gradlew, pinned to Gradle 9.7.1). Gradle is not installed in the base image.
+RUN chmod 0755 ./gradlew && \
+    ./gradlew clean build -x test --no-daemon --parallel && \
     mkdir -p /build && \
     cp build/libs/booklore-api-0.0.1-SNAPSHOT.jar /build/app.jar
 
