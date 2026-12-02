@@ -47,7 +47,7 @@ RUN \
   curl -fL -o \
     /tmp/helpers/mc-image-helper.tgz.sha256 \
     "https://github.com/itzg/mc-image-helper/releases/download/${MC_HELPER_VERSION}/mc-image-helper-${MC_HELPER_VERSION}.tgz.sha256" && \
-  (cd /tmp/helpers && sed "s|mc-image-helper-${MC_HELPER_VERSION}.tgz|mc-image-helper.tgz|" mc-image-helper.tgz.sha256 | sha256sum -c -) && \
+  (cd /tmp/helpers && echo "$(awk '{print $1}' mc-image-helper.tgz.sha256)  mc-image-helper.tgz" | sha256sum -c -) && \
   # UNVERIFIED: archive layout (bin/ path) to be confirmed on first build.
   tar -C \
     /usr/share -zxf /tmp/helpers/mc-image-helper.tgz && \
