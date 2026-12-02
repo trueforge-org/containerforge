@@ -9,7 +9,7 @@ USER root
 # UNVERIFIED: Redis apt repository URL, keyring path, sources line and package names come from the plan.
 # Confirm them against the official Redis install docs before merge.
 # hadolint ignore=DL3008,DL3015
-RUN test "${PACKAGE_VERSION%%-*}" = "${VERSION}" && \
+RUN upstream="${PACKAGE_VERSION#*:}" && test "${upstream%%-*}" = "${VERSION}" && \
     apt-get update && \
     apt-get install -y --no-install-recommends ca-certificates curl gnupg && \
     curl -fsSL https://packages.redis.io/gpg | gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg && \

@@ -9,9 +9,9 @@ variable "VERSION" {
   default = "8.12.0"
 }
 
-// UNVERIFIED: placeholder. Replace with the exact package string from `apt-cache policy redis-server` at build time.
+// Exact apt package version from packages.redis.io (resolute, amd64 and arm64). Includes the "6:" epoch.
 variable "PACKAGE_VERSION" {
-  default = "8.12.0-UNVERIFIED"
+  default = "6:8.12.0-1rl1~resolute1"
 }
 
 // UNVERIFIED: Redis 8 is tri-licensed (RSALv2/SSPLv1/AGPLv3). AGPL-3.0 is the planning choice; confirm before merge.
