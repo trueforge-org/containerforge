@@ -46,6 +46,7 @@ RUN \
     echo "**** install makemkv-bin ****" && \
     tar -xzf "makemkv-bin-${VERSION}.tar.gz" && \
     cd "makemkv-bin-${VERSION}" && \
+    mkdir -p tmp && touch tmp/eula_accepted && \
     make DESTDIR=/out PREFIX=/opt/makemkv install
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
