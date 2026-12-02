@@ -17,11 +17,7 @@ RUN set -eux; \
   echo "$(cut -d' ' -f1 /tmp/tika-server.jar.sha512)  /app/bin/tika-server.jar" | sha512sum -c -; \
   rm -f /tmp/tika-server.jar.sha512
 
-# UNVERIFIED: the license path in the repo at this tag. Confirm during the build.
 RUN set -eux; \
-  mkdir -p /usr/share/licenses/tika; \
-  curl -fsSL -o /usr/share/licenses/tika/LICENSE.txt \
-    "https://raw.githubusercontent.com/apache/tika/${VERSION}/LICENSE.txt"; \
   chmod -R 755 /app /tika-extras; \
   rm -rf /tmp/*
 
