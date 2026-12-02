@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
 timeoutSeconds: 120
+tcp:
+- port: '1337'
 # narrowed: requires external mongodb; full functional test not feasible in single-container suite
 # The suite runs without env, so start.sh exits at the required-secret check and no port probe can pass here.
 filePaths:
