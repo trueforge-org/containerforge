@@ -7,11 +7,17 @@ USER root
 
 # UNVERIFIED: zerotier-one needs /dev/net/tun and CAP_NET_ADMIN; rootless apps cannot run it (see plan section 9)
 RUN \
+  echo "**** add zerotier apt repository ****" && \
+  curl -fsSL -o /usr/share/keyrings/zerotier-archive-keyring.asc \
+    "https://raw.githubusercontent.com/zerotier/ZeroTierOne/master/doc/contact%40zerotier.com.gpg" && \
+  echo "bc3e1dc91a891aab76d730c3683b3b93515fe52cda4f83980c8694fa782fba3c  /usr/share/keyrings/zerotier-archive-keyring.asc" | sha256sum -c - && \
+  echo "deb [signed-by=/usr/share/keyrings/zerotier-archive-keyring.asc] https://download.zerotier.com/debian/resolute resolute main" \
+    > /etc/apt/sources.list.d/zerotier.list && \
   echo "**** install runtime packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     zstd \
-    zerotier-one && \
+    zerotier-one=1.16.2 && \
   echo "**** fetch ztncui-aio release ****" && \
   case "${TARGETARCH}" in \
     amd64) arch="x86_64" ;; \
