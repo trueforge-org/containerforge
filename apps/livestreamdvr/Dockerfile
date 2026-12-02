@@ -3,7 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 ARG TARGETARCH
-# No upstream checksum is published. Compute sha256 of the release zip once and pin it in docker-bake.hcl. Until then the build fails.
+# No upstream checksum is published. The sha256 of the release zip is pinned in docker-bake.hcl.
 ARG LIVESTREAMDVR_SHA256
 ARG TD_VERSION
 USER root
