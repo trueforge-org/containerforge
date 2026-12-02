@@ -12,7 +12,6 @@ RUN \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     git && \
-  npm install -g yarn@1 && \
   echo "**** fetch source code ****" && \
   mkdir -p /tmp/src && \
   curl -fL \
