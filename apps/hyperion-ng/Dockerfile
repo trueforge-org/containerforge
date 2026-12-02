@@ -22,12 +22,8 @@ RUN echo "*** Installing Hyperion ${VERSION} ***" && \
     "https://github.com/hyperion-project/hyperion.ng/releases/download/${VERSION}/Hyperion-${VERSION}-Linux-${TARGETARCH}.tar.gz" && \
   echo "${SHA256}  /tmp/hyperion.tar.gz" | sha256sum -c - && \
   mkdir -p /app/hyperion && \
-  # UNVERIFIED: archive layout; inspect with `tar tzf` and add --strip-components if needed
   tar xzf /tmp/hyperion.tar.gz -C /app/hyperion && \
   ln -sf /app/hyperion/bin/hyperiond /usr/local/bin/hyperiond && \
-  # UNVERIFIED: LICENSE location inside the tarball
-  install -d /usr/share/licenses/hyperion-ng && \
-  cp /app/hyperion/LICENSE* /usr/share/licenses/hyperion-ng/ && \
   echo "*** Cleaning Up ***" && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   rm -f /tmp/hyperion.tar.gz
