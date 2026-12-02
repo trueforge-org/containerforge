@@ -22,12 +22,6 @@ RUN \
     /tmp/traccar.zip -d \
     /app/traccar && \
   chmod -R 0755 /app/traccar && \
-  echo "**** fetch license ****" && \
-  mkdir -p \
-    /usr/share/licenses/traccar && \
-  curl -fL -o \
-    /usr/share/licenses/traccar/LICENSE \
-    "https://raw.githubusercontent.com/traccar/traccar/v${VERSION}/LICENSE" && \
   echo "**** cleanup ****" && \
   rm -rf \
     /tmp/* \
