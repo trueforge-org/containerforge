@@ -13,7 +13,7 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # The build runs in /tmp, so only the standalone output and static files reach /app.
 # UNVERIFIED: Node 24+ is required and the base's node major is not confirmed.
 RUN echo "*** Installing littlelink ***" && \
-  npm install -g yarn@1.22.22 && \
+  npm install -g --force yarn@1.22.22 && \
   mkdir -p /tmp/littlelink /app && \
   curl -fsSL -o /tmp/littlelink.tar.gz \
     "https://github.com/techno-tim/littlelink-server/archive/${VERSION}.tar.gz" && \
