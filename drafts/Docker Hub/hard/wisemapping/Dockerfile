@@ -1,7 +1,7 @@
 # Backend (Spring Boot, Java 27) and frontend (React, Node 24) are built from two repos.
 # Source tarballs are fetched with ADD and unpacked with tar, since ADD does not extract remote archives.
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS backend-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS backend-build
 ARG BACKEND_REF
 ARG TARGETARCH
 USER root
@@ -43,7 +43,7 @@ RUN APP_CONFIG_TYPE=file:prod yarn build --concurrency 1
 # Leave a <base> placeholder for the nginx sub_filter
 RUN sed -i -E 's|<base [^>]*>||; s|<head>|<head><base>|' packages/webapp/dist/index.html
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 ARG TARGETARCH
 USER root
 # nginx is not in the base image. Unpinned, so record the installed version in the PR.
