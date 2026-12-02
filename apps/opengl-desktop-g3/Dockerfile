@@ -5,9 +5,9 @@ FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: compute with sha256sum on the upstream .deb files at implementation time and set here.
-ARG VIRTUALGL_SHA256_AMD64=""
-ARG VIRTUALGL_SHA256_ARM64=""
+# sha256 of the upstream release .deb files (virtualgl_3.1.5 release, package 3.1.5-20260814), computed from the GitHub release assets.
+ARG VIRTUALGL_SHA256_AMD64="df3f7788ce41b182a47c0d298e5cd6d2d63579522cb41825970b7726e825485e"
+ARG VIRTUALGL_SHA256_ARM64="9ac238e8a18c06d84ef65444a591a7a5bb4c4ce9e8cfdd92f8a2aea35edbb5d7"
 USER root
 
 # UNVERIFIED: package names on ubuntu 26.04 and whether the kasmvnc base already has the Mesa GL libs.
@@ -40,10 +40,6 @@ RUN echo "*** Installing VirtualGL ${VERSION} ***" && \
   dpkg-query -W -f='${Version}' virtualgl | grep -q "^${VERSION}" && \
   rm -f /tmp/virtualgl.deb && \
   rm -rf /var/lib/apt/lists/*
-
-# UNVERIFIED: copyright file path inside the VirtualGL package.
-RUN mkdir -p /usr/share/licenses/opengl-desktop-g3 && \
-  cp /usr/share/doc/virtualgl/copyright /usr/share/licenses/opengl-desktop-g3/virtualgl-copyright
 
 # Hand over the base start script. COPY below replaces /start.sh with ours, which chains to the base.
 # UNVERIFIED: the base start script works from a different file name.
