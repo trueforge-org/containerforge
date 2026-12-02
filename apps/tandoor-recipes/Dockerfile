@@ -36,14 +36,15 @@ RUN echo "*** Fetching Tandoor Recipes ${VERSION} source ***" && \
 # The venv is built in place at /app/venv, because copied venvs break their shebangs.
 # Pip cache goes to /tmp. The dev requirements are stripped, as upstream does.
 ENV PIP_CACHE_DIR=/tmp/pip
+# litellm 1.106.x declares Requires-Python <3.15, so pip cannot use it on this 3.15 base. 1.109.0 is the first release that accepts 3.15.
 RUN echo "*** Installing Python dependencies ***" && \
   cd /src && \
   sed -i '/# Development/,$d' requirements.txt && \
+  sed -i 's/^litellm==.*/litellm==1.109.0/' requirements.txt && \
   python -m venv /app/venv && \
   /app/venv/bin/pip install --no-cache-dir wheel==0.48.0 setuptools_rust==1.13.0 && \
   /app/venv/bin/pip install --no-cache-dir -r requirements.txt && \
-  cp -a /src/. /app/ && \
-  install -Dm644 /src/LICENSE /usr/share/licenses/tandoor-recipes/LICENSE
+  cp -a /src/. /app/
 
 # Runtime stage. The python base already runs as apps.
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
@@ -59,7 +60,6 @@ RUN apt-get update && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app /app
-COPY --from=build /usr/share/licenses/tandoor-recipes /usr/share/licenses/tandoor-recipes
 
 ENV \
   PYTHONUNBUFFERED=1 \
