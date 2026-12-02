@@ -1,7 +1,7 @@
 
 # Replaces the archived ix-ai/smtp image with Debian Exim packaged by Ubuntu.
 # UNVERIFIED: the Exim daemon must run as a non-root user with the -C config below (PoC required, plan section 9).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 # set version label
 ARG VERSION
