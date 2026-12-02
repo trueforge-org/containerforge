@@ -6,7 +6,7 @@ tcp:
 - port: '8080'
 filePaths:
 - /start.sh
-- /app/seafile-server
+- /app/seafile-server/seafile/bin/seaf-server
 - /app/venv/bin/python
 - /app/venv/bin/gunicorn
 - /defaults/nginx.conf
