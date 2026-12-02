@@ -4,9 +4,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: no upstream checksum is published. Compute on the first verified download and pin here (self-computed).
-ARG SHA256_AMD64=""
-ARG SHA256_ARM64=""
+# No upstream checksum is published for these zips. Self-computed from the 1.1.16 release assets.
+ARG SHA256_AMD64="0565c41affe6c3f409b0bddfaf5a24ccbf3f64f5f8e3fec250b69a0d5f6bdbcf"
+ARG SHA256_ARM64="6a4ae3c5ca257a4278ded72fd17eb2ca4eeb0356a5425e63a3e7fcb0ec6c155c"
 
 USER root
 
