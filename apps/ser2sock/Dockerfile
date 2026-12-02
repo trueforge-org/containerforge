@@ -13,16 +13,19 @@ RUN apt-get update && \
         build-essential autoconf automake libtool pkg-config libssl-dev && \
     rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: make DESTDIR=/out install places the binary under /usr/local/bin and the license under /out.
+# Upstream Makefile.am sets ser2sockdir=. so `make install` writes the binary to $(DESTDIR)., not $(DESTDIR)$(bindir).
+# The binary is therefore installed explicitly below instead of via `make install`.
 RUN curl -fsSL -o /tmp/ser2sock.tar.gz "https://github.com/nutechsoftware/ser2sock/archive/refs/tags/v${VERSION}.tar.gz" && \
     mkdir /tmp/src && \
     tar xzf /tmp/ser2sock.tar.gz -C /tmp/src --strip-components=1 && \
     rm /tmp/ser2sock.tar.gz && \
     cd /tmp/src && \
+    sed -i 's/^void show_help();\r$/void show_help(const char *appName);\r/' ser2sock.c && \
+    grep -q 'void show_help(const char \*appName);' ser2sock.c && \
     autoreconf -f -i && \
     ./configure --prefix=/usr/local && \
     make && \
-    make DESTDIR=/out install && \
+    install -D -m 0755 ser2sock /out/usr/local/bin/ser2sock && \
     install -D -m 0644 /tmp/src/COPYING /out/usr/share/licenses/ser2sock/COPYING
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
