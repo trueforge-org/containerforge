@@ -38,7 +38,8 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends nodejs npm make g++ && \
     rm -rf /var/lib/apt/lists/*
 ENV HOME=/tmp \
-    npm_config_cache=/tmp/npm
+    npm_config_cache=/tmp/npm \
+    NODE_OPTIONS=--openssl-legacy-provider
 
 COPY --from=source /src/ui /src/ui
 WORKDIR /src/ui
