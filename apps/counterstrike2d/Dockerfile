@@ -3,9 +3,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 # set version label
 ARG VERSION
-# UNVERIFIED: SHA256 of cs2d_dedicated_linux.zip. Fill in after one manual download and a cross-check
-# against the vendor hash on https://www.cs2d.com/download.php. The build fails while this is empty.
-ARG CS2D_SHA256=""
+# SHA256 of cs2d_dedicated_linux.zip, cross-checked against the vendor hash published at
+# https://www.cs2d.com/hash.php?f=cs2d_dedicated_linux.zip&algo=sha256
+ARG CS2D_SHA256="a1b39e1f0aaca1903dc150dd9dfbfe67fcae67a264de56c3de1a7ba3b20ca7b0"
 ARG TARGETARCH
 USER root
 
