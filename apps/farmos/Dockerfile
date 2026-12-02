@@ -27,7 +27,6 @@ RUN echo "*** Installing PHP, nginx and build tools ***" && \
     php8.5-gd \
     php8.5-intl \
     php8.5-mbstring \
-    php8.5-opcache \
     php8.5-pgsql \
     php8.5-xml \
     php8.5-zip \
