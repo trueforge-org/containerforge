@@ -5,6 +5,8 @@ ARG VERSION
 ARG TARGETARCH
 # Next 12 crashes on the base image's Node 26 (bundled jsonwebtoken fails at build time), so build and run on Node 16, the line upstream builds with.
 ARG NODE_VERSION=16.20.2
+# Upstream ships a Yarn classic (v1) lockfile; the Node tarball does not include yarn.
+ARG YARN_VERSION=1.22.22
 USER root
 
 ENV NEXT_TELEMETRY_DISABLED=1 \
@@ -26,6 +28,8 @@ RUN \
   cd /src && \
   export PATH="/usr/local/node16/bin:${PATH}" && \
   node --version && \
+  npm install -g --no-audit --no-fund "yarn@${YARN_VERSION}" && \
+  yarn --version && \
   yarn install --frozen-lockfile && \
   yarn build && \
   yarn install --production --frozen-lockfile && \
