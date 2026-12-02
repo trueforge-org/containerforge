@@ -4,3 +4,11 @@
 # The Pushover send path needs tokens and is not exercised here; it is run manually per the build and test protocol.
 filePaths:
 - /start.sh
+
+# The non-numeric PING_INTERVAL guard in start.sh exits 1 before any ping runs.
+runners:
+- env:
+    PING_INTERVAL: "abc"
+  entrypoint: /start.sh
+  expectedOutput: "PING_INTERVAL, PING_TIMEOUT and PING_RETRY must be whole seconds"
+  exitCode: 1
