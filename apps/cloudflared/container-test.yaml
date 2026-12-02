@@ -2,6 +2,9 @@
 
 # Port 20241 (metrics) only opens once a tunnel runs, which needs a real TUNNEL_TOKEN.
 # The test runs without env vars, so that path is checked by hand (see plan section 11).
+tcp:
+- port: "20241"
+
 runners:
 - entrypoint: /app/cloudflared --version
   # UNVERIFIED: expected text is "cloudflared version 2026.11.2 ..."; confirm on first run.
