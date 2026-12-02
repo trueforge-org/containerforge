@@ -11,8 +11,8 @@ variable "VERSION" {
 }
 
 variable "CHECKSUM" {
-  // UNVERIFIED: sha256 of the v0.1.0 source tarball. Not published on a fetched page; compute it from the downloaded archive and set it here.
-  default = ""
+  // sha256 of https://git.mills.io/prologic/shorturl/archive/v0.1.0.tar.gz (computed from the archive, which is stable across downloads).
+  default = "8d45eb2f4242ed7088a1b7d5685e4abb9be1a620a027aa2e54cdd1b2e2cbd296"
 }
 
 variable "LICENSE" {

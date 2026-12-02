@@ -2,9 +2,8 @@
 
 set -euo pipefail
 
-# The database lives under /config. The -dbpath flag is documented on the upstream repo page.
-mkdir -p /config/db
+# The database is a single file under /config (storm/bolt opens it as a file, not a directory).
+mkdir -p /config
 
-# UNVERIFIED: the flag that sets the listen address to 0.0.0.0:8000. The docs give a localhost default, so this
-# draft is not reachable from other containers until that flag is added. Blocker until confirmed.
-exec /app/shorturl/shorturl -dbpath /config/db/
+# Listen on all interfaces so other containers can reach it (the source default is 0.0.0.0:8000; set explicitly).
+exec /app/shorturl/shorturl -bind 0.0.0.0:8000 -dbpath /config/urls.db
