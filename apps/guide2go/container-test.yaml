@@ -4,9 +4,11 @@ timeoutSeconds: 120
 mainRunner:
   enabled: false
 runners:
+  # UNVERIFIED: guessed expected output for guide2go -h; assumes the Go flag package prints "Usage of" on -h. Not run.
   - entrypoint: /app/guide2go
     cmd: -h
     exitCode: 0
+    expectedOutput: Usage of
 filePaths:
   - /app/guide2go
   - /defaults/guide2go.yaml
