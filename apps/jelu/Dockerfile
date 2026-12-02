@@ -16,7 +16,7 @@ USER root
 RUN mkdir -p /app /usr/share/licenses/jelu \
  && curl -fsSL -o /app/jelu.jar \
       "https://github.com/bayang/jelu/releases/download/v${VERSION}/jelu-${VERSION}.jar" \
- && echo "824446732a02f2c6296c3278c3664e6973f2612b9fd5228a3f7c63ffb533276e  /app/jelu.jar" | sha256sum -c - \
+ && echo "ed86dd43e0ec7bdd500d7eac357da98e5c45f123d64d135635f9bae29faf200c  /app/jelu.jar" | sha256sum -c - \
  && curl -fsSL -o /usr/share/licenses/jelu/LICENSE \
       "https://raw.githubusercontent.com/bayang/jelu/v${VERSION}/LICENSE" \
  && chown -R root:root /app /usr/share/licenses/jelu \
