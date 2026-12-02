@@ -1,6 +1,5 @@
 
-# UNVERIFIED: the Node major in the python base; check `node --version` in the build
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS build
 
 ARG VERSION
 USER root
@@ -16,12 +15,13 @@ RUN \
   tar xzf /tmp/wifi-card.tar.gz -C /tmp/src --strip-components=1 && \
   echo "**** build frontend ****" && \
   cd /tmp/src && \
+  npm install -g --force corepack@0.36.0 && \
   corepack enable && \
   yarn install --immutable && \
   yarn prettier --check ./src && \
   yarn build && \
   echo "**** cleanup ****" && \
-  yarn cache clean || true && \
+  (yarn cache clean || true) && \
   rm -rf \
     /tmp/wifi-card.tar.gz
 
@@ -33,7 +33,6 @@ USER root
 
 # static build output, read-only for apps
 COPY --from=build /tmp/src/dist/ /usr/share/nginx/html/
-COPY --from=build /tmp/src/LICENSE /usr/share/licenses/wifi-card/LICENSE
 
 # add local files
 USER apps
