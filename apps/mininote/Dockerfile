@@ -25,7 +25,7 @@ RUN echo "*** Installing mininote ***" && \
 # UNVERIFIED: build steps follow upstream Dockerfile (yarn in /app, then webapp build)
 RUN echo "*** Building mininote ***" && \
   cd /app/mininote && \
-  npm install -g corepack@${COREPACK_VERSION} && \
+  npm install -g --force corepack@${COREPACK_VERSION} && \
   corepack enable && \
   yarn set version stable && \
   yarn && \
