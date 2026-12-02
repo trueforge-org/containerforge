@@ -21,7 +21,7 @@ RUN \
   mkdir -p /tmp/amule-extract && \
   tar -xzf /tmp/amule.tar.gz -C /tmp/amule-extract && \
   echo "**** install binaries ****" && \
-  for bin in amuled amuleweb amulecmd; do \
+  for bin in amuled amuleapi amulecmd; do \
     found="$(find /tmp/amule-extract -type f -name "${bin}" | head -n 1)"; \
     test -n "${found}"; \
     install -m 0755 "${found}" "/usr/local/bin/${bin}"; \

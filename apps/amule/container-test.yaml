@@ -9,5 +9,5 @@ tcp:
 filePaths:
 - /start.sh
 - /usr/local/bin/amuled
-- /usr/local/bin/amuleweb
+- /usr/local/bin/amuleapi
 - /usr/share/licenses/amule/COPYING
