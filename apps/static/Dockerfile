@@ -18,7 +18,7 @@ RUN apt-get update \
 RUN git clone --depth 1 --branch "${VERSION}" https://git.mills.io/prologic/static.git /tmp/static \
  && mkdir -p /app/static \
  && cd /tmp/static \
- && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /app/static/static ./cmd/static \
+ && CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /app/static/static . \
  && rm -rf /tmp/static
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
