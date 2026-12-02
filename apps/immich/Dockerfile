@@ -7,7 +7,6 @@ ARG TARGETARCH
 USER root
 
 ENV \
-  COREPACK_HOME=/tmp/corepack \
   PNPM_HOME=/tmp/pnpm-store \
   SHARP_FORCE_GLOBAL_LIBVIPS=true
 
@@ -36,9 +35,10 @@ WORKDIR /tmp/immich
 # UNVERIFIED: sdk and plugin-sdk filter names, the web build output path and the cli layout must be confirmed
 # against the v3.4.2 workspace. Build order follows upstream: sdk, server, web, cli.
 RUN echo "*** Building Immich ***" && \
-  corepack enable pnpm && \
+  npm install -g pnpm@12.15.0 && \
   pnpm install --frozen-lockfile && \
   pnpm --filter @immich/sdk build && \
+  pnpm --filter @immich/plugin-sdk build && \
   pnpm --filter immich build && \
   pnpm --filter immich --prod deploy /output/app/immich/server && \
   pnpm --filter immich-web build && \
