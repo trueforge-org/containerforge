@@ -38,15 +38,19 @@ RUN set -eux; \
         ca-certificates \
         curl \
         g++ \
-        libboost-system-dev \
+        libboost1.90-dev \
         libssl-dev; \
     curl -fsSL "https://github.com/trango-io/trango-self-hosted/archive/${VERSION}.tar.gz" \
         | tar xz --strip-components=1 -C /src; \
+    # UNVERIFIED: Boost 1.90 rejects the asio::executor return type of get_socket_executor. Let the compiler deduce it.
+    sed -i 's/asio::executor get_socket_executor(/auto get_socket_executor(/' \
+        /src/discoveryserver/lib/SimpleWebSocketServer/asio_compatibility.hpp; \
+    grep -q '^  auto get_socket_executor(' /src/discoveryserver/lib/SimpleWebSocketServer/asio_compatibility.hpp; \
     cd /src/discoveryserver/src; \
     mkdir -p /out; \
     g++ main.cpp WebSocketMainWS.cpp WebSocketWS.cpp \
         -I ../lib/SimpleWebSocketServer/ \
-        -lboost_system -lssl -lcrypto -lpthread \
+        -lssl -lcrypto -lpthread \
         -o /out/WebSocketWS; \
     # UNVERIFIED: config.ini location. The binary reads it from its working directory.
     cp config.ini /out/config.ini; \
@@ -58,11 +62,11 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 ARG VERSION
 USER root
 
-# UNVERIFIED package names for 26.04 (boost version, libssl). Check with ldd /app/bin/WebSocketWS.
+# Boost.System is header-only since Boost 1.69, so no boost runtime package is needed on 26.04.
+# UNVERIFIED: check with ldd /app/bin/WebSocketWS that no libboost_* shared object is required.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-        libboost-system1.90.0 \
         libssl3t64 \
         nginx \
         openssl; \
