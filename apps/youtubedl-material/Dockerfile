@@ -45,7 +45,11 @@ RUN \
     pycryptodomex && \
   echo "**** install node dependencies ****" && \
   cd /app && \
-  npm install --omit=dev && \
+  npm install --omit=dev --ignore-scripts && \
+  echo "**** point youtube-dl lib at yt-dlp (its postinstall binary download fails upstream) ****" && \
+  mkdir -p /app/node_modules/youtube-dl/bin && \
+  ln -s /app/venv/bin/yt-dlp /app/node_modules/youtube-dl/bin/youtube-dl && \
+  echo '{"exec":"youtube-dl"}' > /app/node_modules/youtube-dl/bin/details && \
   echo "**** link data paths into /config (targets are created in start.sh) ****" && \
   for d in appdata users subscriptions audio video; do \
     rm -rf /app/$d && \
