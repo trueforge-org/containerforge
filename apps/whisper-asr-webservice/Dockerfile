@@ -40,8 +40,6 @@ RUN \
   cd /app && \
   VIRTUAL_ENV=/app/venv PATH="/app/venv/bin:${PATH}" \
     POETRY_VIRTUALENVS_CREATE=false /tmp/poetry/bin/poetry install --extras cpu && \
-  echo "**** install license ****" && \
-  install -D /app/LICENSE /usr/share/licenses/whisper-asr-webservice/LICENSE && \
   echo "**** cleanup ****" && \
   chown -R root:root /app && \
   chmod -R 755 /app && \
