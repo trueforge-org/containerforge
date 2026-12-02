@@ -6,3 +6,8 @@ filePaths:
 - /usr/local/bin/steamcmd
 - /usr/local/share/steamcmd/steamcmd.sh
 - /usr/local/share/steamcmd/steamcmd-init.sh
+
+# The app has no ports. The shebang check reads the start.sh file as it is shipped; it does not run it.
+runners:
+- entrypoint: head -n 1 /start.sh
+  expectedOutput: '#!/usr/bin/env bash'
