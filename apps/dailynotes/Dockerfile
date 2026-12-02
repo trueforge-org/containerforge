@@ -17,9 +17,16 @@ RUN echo "*** Installing DailyNotes ${VERSION} ***" && \
   rm -f /tmp/dailynotes.tar.gz
 
 # Python dependencies go into the bundled venv (read-only at runtime).
+# psycopg2-binary has no cp315 wheel yet, so pip builds it from source and needs pg_config from libpq-dev.
+# Only libpq-dev is purged; libpq5 stays because the built module links against it.
 # UNVERIFIED: run.sh needs flask and gunicorn, which are not in requirements.txt; pin them at the build round.
-RUN /app/venv/bin/pip install -U --no-cache-dir -r /app/requirements.txt && \
-  /app/venv/bin/pip install -U --no-cache-dir flask gunicorn
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends libpq-dev && \
+  /app/venv/bin/pip install -U --no-cache-dir -r /app/requirements.txt && \
+  /app/venv/bin/pip install -U --no-cache-dir flask gunicorn && \
+  apt-get purge -y libpq-dev && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/* /tmp/*
 
 # Client build; npm cache goes to /tmp, never /config
 RUN (cd /app/client && \
