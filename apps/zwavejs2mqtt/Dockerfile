@@ -12,11 +12,11 @@ ENV \
   HOME=/config \
   NODE_ENV=production
 
-# UNVERIFIED: zip layout and LICENSE path are not inspected yet. unzip is installed only if the base lacks it.
+# The release zips contain no LICENSE file (checked for v11.27.0), so no legal file is copied into the image. unzip is installed only if the base lacks it.
 RUN set -eu; \
   case "$TARGETARCH" in \
-    amd64) zip_name="zwave-js-ui-v${VERSION}-linux.zip"; zip_sha="${ZWAVEJS_SHA256_AMD64}" ;; \
-    arm64) zip_name="zwave-js-ui-v${VERSION}-linux-arm64.zip"; zip_sha="${ZWAVEJS_SHA256_ARM64}" ;; \
+    amd64) zip_name="zwave-js-ui-v${VERSION}-linux.zip"; zip_sha="${ZWAVEJS_SHA256_AMD64}"; bin_src="zwave-js-ui-linux" ;; \
+    arm64) zip_name="zwave-js-ui-v${VERSION}-linux-arm64.zip"; zip_sha="${ZWAVEJS_SHA256_ARM64}"; bin_src="zwave-js-ui" ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac; \
   if ! command -v unzip >/dev/null 2>&1; then \
@@ -30,7 +30,9 @@ RUN set -eu; \
   echo "${zip_sha}  /tmp/zwave-js-ui.zip" | sha256sum -c -; \
   mkdir -p /app/zwave-js-ui; \
   unzip -q /tmp/zwave-js-ui.zip -d /app/zwave-js-ui; \
-  install -D -m0644 /app/zwave-js-ui/LICENSE /usr/share/licenses/zwavejs2mqtt/LICENSE; \
+  if [ "${bin_src}" != "zwave-js-ui" ]; then \
+    mv "/app/zwave-js-ui/${bin_src}" /app/zwave-js-ui/zwave-js-ui; \
+  fi; \
   rm -f /tmp/zwave-js-ui.zip
 
 USER apps
