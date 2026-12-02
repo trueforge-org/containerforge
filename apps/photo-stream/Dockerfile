@@ -13,6 +13,7 @@ RUN echo "**** install ruby and build tools ****" && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
         build-essential \
+        bundler \
         git \
         libvips-dev \
         ruby-full && \
