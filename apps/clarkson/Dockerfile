@@ -17,7 +17,7 @@ RUN set -eux; \
   cd /app/clarkson; \
   chmod +x ./flyway/flyway; \
   npm install --ignore-scripts; \
-  ./node_modules/@angular/cli/bin/ng build --prod; \
+  NODE_OPTIONS=--openssl-legacy-provider ./node_modules/@angular/cli/bin/ng build --prod; \
   npm run prune-angular2; \
   npm prune --omit=dev; \
   rm -rf /tmp/*
