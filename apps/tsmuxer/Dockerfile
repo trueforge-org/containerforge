@@ -4,9 +4,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: SHA-256 of tsMuxer-${VERSION}-linux.zip. Not published upstream. Compute it from a trusted
-# download and fill it in before the build. The build fails until it is set.
-ARG SHA256_TSMUXER_AMD64=""
+# SHA-256 of tsMuxer-${VERSION}-linux.zip. Upstream publishes no checksum, so this was computed locally
+# from the GitHub release asset for 2.7.0. Update it together with VERSION.
+ARG SHA256_TSMUXER_AMD64="ceaaa181ab70e201685b1e45260d337d1cbdb0aba1408d4fbc47e232a7e4c987"
 USER root
 
 RUN case "${TARGETARCH}" in amd64) ;; *) echo "tsmuxer: no upstream build for ${TARGETARCH}" >&2; exit 1 ;; esac
