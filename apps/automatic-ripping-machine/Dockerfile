@@ -43,6 +43,9 @@ RUN \
   tar xzf \
     /tmp/arm-dependencies.tar.gz -C \
     /app/arm/arm-dependencies --strip-components=1 && \
+  # ARM pins greenlet==3.1.1, which does not compile on Python 3.15 (base image); 3.5.6 ships cp315 wheels.
+  sed -i 's/^greenlet==3\.1\.1$/greenlet==3.5.6/' /app/arm/arm-dependencies/requirements.txt && \
+  grep -qx 'greenlet==3.5.6' /app/arm/arm-dependencies/requirements.txt && \
   echo "**** python venv (read-only at runtime) ****" && \
   python3 -m venv /app/venv-arm && \
   PIP_CACHE_DIR=/tmp/pip /app/venv-arm/bin/pip install --no-cache-dir -r /app/arm/requirements.txt && \
