@@ -300,7 +300,7 @@ jobs:
     needs:
       - plan
       - build
-    if: ${{ needs.plan.outputs.fork != 'true' && needs.plan.outputs.promote-digest == '' }}
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
     outputs:
       digest: ${{ steps.digest.outputs.digest }}
     steps:
