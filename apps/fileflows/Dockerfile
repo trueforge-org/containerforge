@@ -5,8 +5,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 # set version label
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the tarball seen on 2026-11-24 for 26.11.1.8831. The vendor URL is not versioned, so bump with VERSION.
-ARG FILEFLOWS_SHA256=44d76c2da29d6705b35953a46109deaca74d615b036deea1afdc5ad898134f42
+# sha256 of the tarball served at the vendor URL on 2026-12-02 (FileFlows.Server 26.11.2.8881). The vendor URL is not versioned, so re-pin when the build fails on sha256sum.
+ARG FILEFLOWS_SHA256=7d2281c2ace91831e4a6eb78e793efc79e758462fa6f7f9f01ce6bf368d0edf1
 USER root
 
 RUN \
