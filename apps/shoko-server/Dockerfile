@@ -18,17 +18,18 @@ RUN echo "*** Installing Shoko CLI ***" && \
   curl -fL -o /tmp/shoko.zip \
     "https://github.com/ShokoAnime/ShokoServer/releases/download/v${VERSION}/Shoko.CLI_Framework_any-x64.zip" && \
   echo "${SHOKO_SHA256}  /tmp/shoko.zip" | sha256sum -c - && \
-  mkdir -p /output/app/shoko-server && \
-  unzip -q /tmp/shoko.zip -d /output/app/shoko-server && \
+  mkdir -p /output/app/shoko-server /tmp/shoko-extract && \
+  unzip -q /tmp/shoko.zip -d /tmp/shoko-extract && \
+  cp -a /tmp/shoko-extract/publish/. /output/app/shoko-server/ && \
   test -f /output/app/shoko-server/Shoko.CLI && \
   chmod +x /output/app/shoko-server/Shoko.CLI && \
-  rm /tmp/shoko.zip
+  rm -rf /tmp/shoko.zip /tmp/shoko-extract
 
 RUN echo "*** Installing Shoko-WebUI ***" && \
   curl -fL -o /tmp/webui.zip "${WEBUI_URL}" && \
   echo "${WEBUI_SHA256}  /tmp/webui.zip" | sha256sum -c - && \
   mkdir -p /output/app/shoko-server/webui && \
-  unzip -q /tmp/webui.zip -d /output/app/shoko-server/webui && \
+  unzip -q -o /tmp/webui.zip -d /output/app/shoko-server/webui && \
   rm /tmp/webui.zip
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
@@ -49,12 +50,10 @@ ENV \
   DOTNET_EnableDiagnostics=0 \
   PATH=/app/dotnet:${PATH}
 
-# UNVERIFIED: librhash0 is needed at runtime only if the CLI loads librhash (upstream installs librhash-dev).
 RUN echo "*** Installing runtime dependencies ***" && \
   apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
-    librhash0 \
     mediainfo && \
   rm -rf /var/lib/apt/lists/*
 
