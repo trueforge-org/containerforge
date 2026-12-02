@@ -34,8 +34,6 @@ RUN set -eux; \
     mv /app/openhab/conf /defaults/conf; \
     rm -rf /app/openhab/addons; \
     ln -s /config/addons /app/openhab/addons; \
-    mkdir -p /usr/share/licenses/openhab; \
-    cp /app/openhab/LICENSE /usr/share/licenses/openhab/; \
     chown -R root:root /app/openhab /defaults; \
     chmod -R 755 /app/openhab /defaults; \
     rm -rf /tmp/openhab
