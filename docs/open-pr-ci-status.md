@@ -11,10 +11,10 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Verified | 20 |
 | success - Weak | 33 |
 | closed (duplicate) | 1 |
-| retry  | 42 |
+| retry  | 45 |
 | failed - build | 162 |
 | failed - lint | 34 |
-| failed - plan | 3 |
+| failed - plan | 0 |
 | success - pending log review | 0 |
 | failed - run/test | 221 |
 | still going | 0 |
@@ -343,7 +343,7 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5279 | feat(cloudflared): add cloudflared image | failed - lint | none |
 | #5273 | feat(arksurvivalevolved): add arksurvivalevolved image | failed - lint | none |
 | #5953 | feat(ersatztv): add ersatztv image | success - Issue | Failing: Build Success, Build ersatztv / Build (linux/amd64), Build ersatztv / Build (linux/arm64), Build ersatztv / Gate |
-| #5952 | feat(cloud9): add cloud9 image | failed - plan | Failing: Build Success, Build cloud9 / Gate, Build cloud9 / Plan |
+| #5952 | feat(cloud9): add cloud9 image | retry | Plan failed on the old head: the draft files had been moved to apps/cloud9/, which has no Dockerfile. Pushed f88f72af7 (drafts restored from main; apps/cloud9 matches main drafts). |
 | #5949 | feat(pinry): add pinry image | failed - build | Failing: Build Success, Build pinry / Build (linux/amd64), Build pinry / Build (linux/arm64), Build pinry / Gate |
 | #5947 | feat(invidious): add invidious image | failed - run/test | Failing: Build Success, Build invidious / Build (linux/amd64), Build invidious / Build (linux/arm64), Build invidious / Gate |
 | #5944 | feat(xwiki): add xwiki image | failed - run/test | Failing: Build Success, Build xwiki / Build (linux/amd64), Build xwiki / Build (linux/arm64), Build xwiki / Gate |
@@ -575,7 +575,7 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5401 | feat(backrest): add backrest image | failed - build | Failing: Build Success, Build backrest / Build (linux/amd64), Build backrest / Build (linux/arm64), Build backrest / Gate |
 | #5387 | feat(alienswarm-reactivedrop): add alienswarm-reactivedrop image | failed - build | Failing: Build Success, Build alienswarm-reactivedrop / Build (linux/amd64), Build alienswarm-reactivedrop / Gate |
 | #5386 | feat(alienswarm): add alienswarm image | failed - build | Failing: Build Success, Build alienswarm / Build (linux/amd64), Build alienswarm / Gate |
-| #5384 | feat(pixapop): add pixapop image | failed - plan | Failing: Build Success, Build pixapop / Gate, Build pixapop / Plan |
+| #5384 | feat(pixapop): add pixapop image | retry | Plan failed on the old head: the draft files had been moved to apps/pixapop/, which has no Dockerfile. Pushed 244ac5bac (drafts restored) and 3a98e02aa (apps/pixapop matches main drafts, drafts unchanged). |
 | #5383 | feat(nntp2nntp): add nntp2nntp image | failed - build | Failing: Build Success, Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate |
 | #5377 | feat(wdosg): add wdosg image | failed - build | Failing: Build Success, Build wdosg / Build (linux/amd64), Build wdosg / Build (linux/arm64), Build wdosg / Gate |
 | #5337 | feat(ntfy): add ntfy image | failed - build | Failing: Build Success, Build ntfy / Build (linux/amd64), Build ntfy / Build (linux/arm64), Build ntfy / Gate |
@@ -588,7 +588,7 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5250 | feat(deps): update norwoodj/helm-docs v1.14.2 → v1.15.1 | failed - build | Failing: Build Success, Build devcontainer / Build (linux/amd64), Build devcontainer / Gate |
 | #5249 | feat(deps): update node.js 26.13.1 → 26.14.0 | failed - build | Failing: Build Success, Build ubuntu / Build (linux/arm64), Build ubuntu / Gate |
 | #4828 | fix(deps): update mastodon/mastodon v4.7.5 → v4.7.6 | failed - build | Failing: Build Success, Build mastodon / Build (linux/amd64), Build mastodon / Build (linux/arm64) |
-| #4466 | feat(deps): update stashapp/stash v0.31.1 → v0.32.0 | failed - plan | Failing: Build Success, Build stash / Plan |
+| #4466 | feat(deps): update stashapp/stash v0.31.1 → v0.32.0 | retry (rebased on main, CI re-triggered) | Failing: Build Success, Build stash / Plan |
 
 ## failed - build
 
