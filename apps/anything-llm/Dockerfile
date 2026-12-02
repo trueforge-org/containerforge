@@ -12,13 +12,13 @@ RUN \
   python3 --version
 
 # UNVERIFIED: whether python already ships build-essential and python3-dev. Remove these if it does.
+# yarn is not installed here: the base already provides it at /usr/local/bin/yarn (apps/ubuntu), and a global npm install collides with it (EEXIST).
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     build-essential \
     python3-dev && \
-  npm install --global yarn@1.22.19 && \
   rm -rf /var/lib/apt/lists/*
 
 # no checksum is published for the source archive (UNVERIFIED), so the download is pinned by tag only
