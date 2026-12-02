@@ -25,8 +25,7 @@ RUN curl -fsSL -o /tmp/ser2sock.tar.gz "https://github.com/nutechsoftware/ser2so
     autoreconf -f -i && \
     ./configure --prefix=/usr/local && \
     make && \
-    install -D -m 0755 ser2sock /out/usr/local/bin/ser2sock && \
-    install -D -m 0644 /tmp/src/COPYING /out/usr/share/licenses/ser2sock/COPYING
+    install -D -m 0755 ser2sock /out/usr/local/bin/ser2sock
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
@@ -38,7 +37,6 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /out/usr/local/bin/ser2sock /usr/local/bin/ser2sock
-COPY --from=build /out/usr/share/licenses/ser2sock /usr/share/licenses/ser2sock
 
 ENV HOME=/config \
     LISTENER_PORT=10000 \
