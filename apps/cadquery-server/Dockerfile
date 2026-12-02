@@ -23,10 +23,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libsm6 \
   && rm -rf /var/lib/apt/lists/*
 
+# jupyter-cadquery 3.5.2 ships metadata uv cannot parse (cadquery==master), so it is capped below that release.
 RUN pip install uv \
   && uv python install 3.10 \
   && uv venv --python 3.10 /app/cq-venv \
-  && uv pip install --python /app/cq-venv/bin/python "cadquery-server[cadquery]==${VERSION}" \
+  && uv pip install --python /app/cq-venv/bin/python "cadquery-server[cadquery]==${VERSION}" "jupyter-cadquery<3.5.2" \
   && pip uninstall --yes uv \
   && rm -rf /root/.cache /tmp/* \
   && chown -R root:root /app/cq-venv && chmod -R 755 /app/cq-venv
