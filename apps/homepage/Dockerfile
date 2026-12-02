@@ -1,7 +1,7 @@
 
 # Build stage: Next.js standalone build from the tagged source.
-# Upstream builds on node:24-slim and runs on node:24-alpine. Both stages here use the python base (Node 24 expected, UNVERIFIED: confirm with node -v).
-FROM ghcr.io/trueforge-org/python:3.15.2 AS builder
+# Both stages use the ubuntu base, which ships Node.js (the python base has no node or corepack).
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS builder
 
 # set version label
 ARG VERSION
@@ -19,6 +19,7 @@ RUN \
   rm -f /tmp/homepage.tar.gz && \
   echo "**** install and build ****" && \
   cd /src && \
+  npm install -g --force corepack@latest && \
   corepack enable && \
   corepack prepare pnpm@latest --activate && \
   pnpm install --frozen-lockfile && \
@@ -26,7 +27,7 @@ RUN \
   rm -rf /tmp/* $HOME/.cache
 
 # final stage
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
 
 USER root
 
