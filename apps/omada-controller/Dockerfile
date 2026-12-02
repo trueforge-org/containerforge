@@ -46,6 +46,7 @@ RUN set -eux; \
     echo "**** link runtime paths to /config and /tmp (the image filesystem is read-only at runtime) ****"; \
     ln -s /config/data /app/omada/data; \
     ln -s /config/logs /app/omada/logs; \
+    ln -s /config/properties /app/omada/properties; \
     ln -s /tmp/omada-work /app/omada/work; \
     chmod 755 /app/omada/bin/*; \
     chown -R root:root /app; \
