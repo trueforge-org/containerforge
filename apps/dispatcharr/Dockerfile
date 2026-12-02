@@ -1,6 +1,6 @@
 # frontend build stage: upstream builds the frontend with node 24
 # UNVERIFIED: the python base must ship a Node version compatible with frontend/package.json.
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend
 
 ARG VERSION
 USER root
