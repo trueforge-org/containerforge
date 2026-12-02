@@ -23,8 +23,9 @@ RUN echo "*** Installing .NET SDK ${DOTNET_CHANNEL} ***" && \
   tar xzf /tmp/feedcord.tar.gz -C /tmp/src --strip-components=1 && \
   echo "*** Building FeedCord ***" && \
   cd /tmp/src/FeedCord && \
+  /tmp/dotnet-sdk/dotnet restore FeedCord.csproj -p:TargetFramework=net9.0 && \
   /tmp/dotnet-sdk/dotnet publish FeedCord.csproj -c Release \
-    -p:TargetFramework=net9.0 -o /tmp/publish
+    -p:TargetFramework=net9.0 --no-restore -o /tmp/publish
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
