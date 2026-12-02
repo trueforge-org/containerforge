@@ -48,7 +48,9 @@ RUN echo "*** Creating Mixpost app ${APP_VERSION} with package ${VERSION} ***" &
   ln -s /config/storage/logs storage/logs && \
   ln -s /tmp/storage-framework storage/framework && \
   ln -s /tmp/bootstrap-cache bootstrap/cache && \
+  # Laravel's storage:link (run by vendor:publish above) may already have created public/storage. Replace it.
   # UNVERIFIED: Laravel public disk link. Created at build time because /app is read-only at runtime.
+  rm -rf public/storage && \
   ln -s /config/storage/app/public public/storage && \
   echo "*** Installing licenses ***" && \
   mkdir -p /usr/share/licenses/mixpost && \
