@@ -4,6 +4,5 @@ timeoutSeconds: 180
 tcp:
 - port: '8091'
 filePaths:
-- /app/zwave-js-ui/server/bin/www
-- /usr/share/licenses/zwavejs2mqtt/LICENSE
+- /app/zwave-js-ui/zwave-js-ui
 - /start.sh
