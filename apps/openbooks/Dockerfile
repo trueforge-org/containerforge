@@ -7,7 +7,7 @@ USER root
 # Go and Node come from the ubuntu base (/usr/local/go, /usr/local/bin/node).
 # Built from the v${VERSION} tag for both amd64 and arm64: the upstream release has no arm64 binary.
 # UNVERIFIED: the web build (server/app) with a current Node is not yet tested; upstream used node:16 (EOL).
-# UNVERIFIED: the web asset location that the Go build embeds is assumed; confirm in the probe build.
+# The web app lives at server/app in the tarball; server/routes.go embeds app/dist from there.
 ENV GOCACHE=/tmp/go-build \
     GOMODCACHE=/tmp/go-mod \
     npm_config_cache=/tmp/npm-cache \
@@ -18,7 +18,7 @@ RUN echo "*** Building OpenBooks ***" && \
     curl -fL "https://github.com/evan-buss/openbooks/archive/refs/tags/v${VERSION}.tar.gz" | \
         tar xz -C /tmp/src --strip-components=1 && \
     cp /tmp/src/LICENSE /out/licenses/LICENSE && \
-    cd /tmp/src/web/server/app && \
+    cd /tmp/src/server/app && \
     npm ci && \
     npm run build && \
     cd /tmp/src && \
