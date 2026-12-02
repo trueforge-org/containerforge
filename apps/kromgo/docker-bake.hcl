@@ -10,13 +10,15 @@ variable "VERSION" {
 }
 
 variable "PNPM_VERSION" {
-  // UNVERIFIED: take the value from upstream Dockerfile ARG PNPM_VERSION, then add a renovate annotation
-  default = ""
+  // renovate: datasource=npm depName=pnpm versioning=semver
+  // Pinned upstream in .mise/config.toml (pnpm = "12.18.0") for kromgo 0.16.4.
+  default = "12.18.0"
 }
 
 variable "KROMGO_SHA256" {
-  // UNVERIFIED: sha256 of https://github.com/home-operations/kromgo/archive/refs/tags/<VERSION>.tar.gz, computed once
-  default = ""
+  // sha256 of https://github.com/home-operations/kromgo/archive/refs/tags/0.16.4.tar.gz
+  // No checksum is published upstream; computed from the tag tarball.
+  default = "e2f5e2db6a5d174cb3b7d305da5d55d88f5ccf95f914b0b324a5a0deb32aecf3"
 }
 
 variable "LICENSE" {

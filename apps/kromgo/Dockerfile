@@ -2,9 +2,9 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS builder
 
 ARG VERSION
-# UNVERIFIED: sha256 of the tag tarball, computed once by the maintainer. No checksum is published upstream.
+# sha256 of the tag tarball. No checksum is published upstream; computed from the 0.16.4 tarball.
 ARG KROMGO_SHA256
-# UNVERIFIED: pnpm version, take it from the upstream Dockerfile ARG PNPM_VERSION.
+# pnpm version, pinned upstream in .mise/config.toml.
 ARG PNPM_VERSION
 USER root
 
