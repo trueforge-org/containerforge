@@ -20,6 +20,7 @@ RUN apt-get update && \
         git \
         gnupg \
         golang \
+        libfido2-dev \
         libsecret-1-dev \
         make && \
     rm -rf /var/lib/apt/lists/*
@@ -59,6 +60,7 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         gnupg \
+        libfido2-1 \
         libsecret-1-0 \
         pass \
         socat && \
