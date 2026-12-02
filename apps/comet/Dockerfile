@@ -7,11 +7,13 @@ ARG COMET_SHA256=480258af7348ac3af29d8c5bba49bf04cbf1f89e7ba2db3a4dbab24299768c3
 ARG UV_VERSION=0.11.32
 USER root
 
-# UNVERIFIED: gcc and libc6-dev are needed only if a dependency compiles on arm64. Rust is not installed.
+# lxml (pulled in by mediaflow-proxy) has no prebuilt wheel for this build, so it compiles against libxml2/libxslt headers.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         gcc \
         libc6-dev \
+        libxml2-dev \
+        libxslt1-dev \
         make && \
     rm -rf /var/lib/apt/lists/*
 
@@ -39,6 +41,13 @@ USER root
 
 COPY --from=build /app/comet /app/comet
 COPY --from=build /usr/share/licenses/comet /usr/share/licenses/comet
+
+# Shared libraries the compiled lxml extension links against at runtime.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        libxml2-16 \
+        libxslt1.1 && \
+    rm -rf /var/lib/apt/lists/*
 
 # Data paths in comet are relative to the working directory (/app/comet), so data/ points at the persistent /config.
 # UNVERIFIED: jemalloc (LD_PRELOAD in upstream) is not added; the python base may not ship libjemalloc.
