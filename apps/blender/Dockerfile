@@ -20,14 +20,14 @@ RUN apt-get update \
       libegl1 \
  && apt-get clean
 
-# amd64: upstream tarball, checked against the combined sha256 file (only valid for 5.0.1).
+# amd64: upstream tarball, checked against the upstream sha256 for VERSION (5.3.0).
 # arm64: Ubuntu archive package (no official arm64 tarball).
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64) \
         curl -fL -o /tmp/blender.tar.xz \
           "https://download.blender.org/release/Blender${VERSION%.*}/blender-${VERSION}-linux-x64.tar.xz"; \
-        echo "8019580ee1b7262e505f4196a00237ccf743c88d205b38d34201510676e60b09  /tmp/blender.tar.xz" | sha256sum -c -; \
+        echo "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  /tmp/blender.tar.xz" | sha256sum -c -; \
         mkdir -p /app/blender; \
         tar xf /tmp/blender.tar.xz -C /app/blender --strip-components=1; \
         chmod -R 755 /app/blender; \
