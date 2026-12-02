@@ -11,7 +11,14 @@ ENV YARN_CACHE_FOLDER=/tmp/yarn \
 
 # UNVERIFIED: the ubuntu base ships Node and yarn; vue-cli 4 / webpack 4 need the legacy OpenSSL provider on modern Node.
 # UNVERIFIED: whether that flag still works on the Node in the base. Fallback: an older Node stage.
-RUN mkdir -p /build/chronos && \
+# node-gyp (yarn install) needs a `python` executable and a C/C++ toolchain for native modules.
+# hadolint ignore=DL3008
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        python3 \
+        python-is-python3 && \
+    mkdir -p /build/chronos && \
     curl -fsSL "https://github.com/simse/chronos/archive/refs/tags/${VERSION}.tar.gz" | tar xz -C /build/chronos --strip-components=1 && \
     cd /build/chronos/chronos-ui && \
     yarn install && \
