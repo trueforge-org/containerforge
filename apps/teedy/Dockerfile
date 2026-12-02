@@ -43,11 +43,6 @@ RUN set -eux; \
     cd /app; \
     java -jar /opt/jetty/start.jar --add-modules=server,http,ee11-webapp,ee11-deploy
 
-# UNVERIFIED: the LICENSE file name on the upstream tag.
-RUN set -eux; \
-    mkdir -p /usr/share/licenses/teedy; \
-    curl -fsSL -o /usr/share/licenses/teedy/LICENSE "https://raw.githubusercontent.com/sismics/docs/v${VERSION}/LICENSE"
-
 RUN set -eux; \
     chown -R root:root /app /opt/jetty; \
     chmod -R 755 /app /opt/jetty

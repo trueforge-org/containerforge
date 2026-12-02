@@ -9,4 +9,3 @@ http:
 filePaths:
   - /app/webapps/docs.war
   - /app/webapps/docs.xml
-  - /usr/share/licenses/teedy/LICENSE
