@@ -5,7 +5,8 @@ ARG VERSION
 USER root
 
 ENV GOPATH=/tmp/go \
-    GOCACHE=/tmp/gocache
+    GOCACHE=/tmp/gocache \
+    CGO_LDFLAGS_ALLOW="-l:.*"
 
 # UNVERIFIED: these are Debian trixie -dev package names; confirm the Ubuntu 26.04 names (t64 suffixes) with apt-cache policy.
 RUN \
@@ -59,6 +60,7 @@ RUN \
   apt-get install -y --no-install-recommends \
     ffmpeg \
     libbrotli1 \
+    libgomp1 \
     poppler-utils && \
   rm -rf /var/lib/apt/lists/*
 
