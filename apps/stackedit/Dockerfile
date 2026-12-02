@@ -10,6 +10,7 @@ WORKDIR /tmp/src
 # UNVERIFIED: Webpack 2 may need NODE_OPTIONS=--openssl-legacy-provider, or an older Node in this stage, on the base's Node.
 # UNVERIFIED: the upstream v4 editor bundle (npm pack stackedit@4.3.22) may be needed. Check whether the v5 dist references it.
 RUN curl -fsSL "https://github.com/benweet/stackedit/archive/refs/tags/v${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1 && \
+    git config --global url."https://github.com/".insteadOf "ssh://git@github.com/" && \
     npm install --unsafe-perm && \
     NODE_ENV=production npm run build
 
