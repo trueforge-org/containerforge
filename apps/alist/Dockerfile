@@ -19,17 +19,17 @@ RUN echo "*** Installing aria2 (optional helper, enabled at runtime with ENABLE_
 # Only md5 is published upstream, so this checks for corruption, not tampering (see plan section 10)
 RUN echo "*** Installing alist ${VERSION} ***" && \
   mkdir -p /app /usr/share/licenses/alist && \
-  curl -fsSL -o /tmp/alist.tar.gz \
+  curl -fsSL -o /tmp/alist-linux-${TARGETARCH}.tar.gz \
     "https://github.com/AlistGo/alist/releases/download/v${VERSION}/alist-linux-${TARGETARCH}.tar.gz" && \
   curl -fsSL -o /tmp/md5.txt \
     "https://github.com/AlistGo/alist/releases/download/v${VERSION}/md5.txt" && \
   (cd /tmp && grep " ./alist-linux-${TARGETARCH}.tar.gz$" md5.txt | sed 's#\./##' | md5sum -c -) && \
-  tar xzf /tmp/alist.tar.gz -C /app alist && \
+  tar xzf /tmp/alist-linux-${TARGETARCH}.tar.gz -C /app alist && \
   curl -fsSL -o /usr/share/licenses/alist/LICENSE \
     "https://raw.githubusercontent.com/AlistGo/alist/v${VERSION}/LICENSE" && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
-  rm -f /tmp/alist.tar.gz /tmp/md5.txt
+  rm -f /tmp/alist-linux-${TARGETARCH}.tar.gz /tmp/md5.txt
 
 USER apps
 COPY --chmod=0755 . /
