@@ -26,7 +26,7 @@ RUN \
     /tmp/root/usr/share/etherpad/settings.json.dist \
     /app/etherpad/settings.json.dist && \
   install -D -m 0644 \
-    /tmp/root/usr/share/doc/etherpad/copyright \
+    /app/etherpad/LICENSE \
     /usr/share/licenses/etherpad/LICENSE && \
   echo "**** cleanup ****" && \
   rm -rf \
