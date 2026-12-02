@@ -16,6 +16,7 @@ RUN \
     "https://github.com/FoxxMD/multi-scrobbler/archive/refs/tags/${VERSION}.tar.gz" && \
   tar xzf /tmp/multi-scrobbler.tar.gz -C /tmp/src --strip-components=1 && \
   echo "**** install and build ****" && \
+  npm install -g concurrently@10.0.7 && \
   cd /tmp/src && \
   npm run install:parallel && \
   NODE_ENV=production npm run build:parallel && \
