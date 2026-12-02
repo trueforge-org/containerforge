@@ -37,7 +37,7 @@ RUN \
   tar xzf /tmp/anonaddy.tar.gz -C /build --strip-components=1 && \
   echo "**** install PHP and frontend dependencies ****" && \
   cd /build && \
-  COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts && \
+  COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts --ignore-platform-req=php && \
   npm ci --ignore-scripts --no-audit --no-fund --cache /tmp/npm && \
   npm run production && \
   rm -rf node_modules && \
