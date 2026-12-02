@@ -11,8 +11,8 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Verified | 20 |
 | success - Weak | 33 |
 | closed (duplicate) | 4 |
-| retry  | 76 |
-| failed - build | 159 |
+| retry  | 174 |
+| failed - build | 18 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | success - pending log review | 0 |
@@ -188,145 +188,145 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5622 | feat(nano-wallet): add nano-wallet image | success - Verified | node-sass swapped for sass 1.32.13; webpack run with openssl legacy provider |
 | #5644 | feat(docker-hub-rss): add docker-hub-rss image | success - Weak | removed global yarn install that collides with base image yarn |
 | #5601 | feat(troddit): add troddit image | failed - run/test | removed global yarn install that collides with base image yarn |
-| #5931 | feat(valheim): add valheim image | failed - build | added a command -v runner for steamcmd with expectedOutput "steamcmd" |
+| #5931 | feat(valheim): add valheim image | retry | Fix pushed (e64b75a47): The build failed at the FROM line: ghcr.io/trueforge-org/steamcmd:20180105-5build1 is not published in GHCR ("failed to resolve source metadata ... Build not verified; CI needs to re-run. |
 | #5930 | feat(v-rising): add v-rising image | failed - run/test | added a command -v runner (wine64 and xvfb-run) with expectedOutput "wine64" |
-| #5926 | feat(theforest): add theforest image | failed - build | added a command -v runner (wine and Xvfb) with expectedOutput "wine" |
-| #5925 | feat(tdarr-node): add tdarr-node image | failed - build | added a --help runner with expectedOutput "Tdarr" |
-| #5918 | feat(spegel): add spegel image | failed - build | added a --help runner with expectedOutput "Usage:" |
-| #5917 | feat(sonsoftheforest): add sonsoftheforest image | failed - build | added expectedOutput "wine64" to the command -v runner; added "# narrowed:" comment naming steamcmd |
+| #5926 | feat(theforest): add theforest image | retry | Fix pushed (e1da3261b): The build failed with "failed to solve: ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found" at the FROM line in apps/theforest/Dockerfile. Build not verified; CI needs to re-run. |
+| #5925 | feat(tdarr-node): add tdarr-node image | failed - build | Not fixed (failed): The build fails at the node-zip download step: `curl -fL` returns 404 for `.../dev/versions/${VERSION}/${TDARR_ARCH}/Tdarr_Node_${DATE}.zip`, because ... |
+| #5918 | feat(spegel): add spegel image | retry | Fix pushed (cfc3bdc94): The amd64 build failed at the Dockerfile's sha256sum check: the release tarball spegel_0.8.2_linux_amd64.tar.gz did not match the pinned hash, because... Build not verified; CI needs to re-run. |
+| #5917 | feat(sonsoftheforest): add sonsoftheforest image | retry | Fix pushed (405b519f4): The build failed at Dockerfile line 2: `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1` returned "not found" from the registry, so buildx stoppe... Build not verified; CI needs to re-run. |
 | #5899 | feat(pixark): add pixark image | failed - run/test | added a wine --version runner with expectedOutput "wine-" |
 | #5890 | feat(multus-cni): add multus-cni image | failed - run/test | added a multus-daemon --version runner with expectedOutput "4.3.2" |
 | #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | failed - run/test | added expectedOutput "Microsoft.AspNetCore.App 10.0" to the dotnet --list-runtimes runner |
 | #5880 | feat(jdownloader2): add jdownloader2 image | failed - run/test | added tcp probe on port 3129 (settings declares it tcp) |
 | #5875 | feat(handbrake): add handbrake image | success - Weak | added a --version runner with expectedOutput "HandBrake" |
-| #5873 | feat(gpodder): add gpodder image | failed - build | added a --version runner with expectedOutput "3.11.5" |
-| #5867 | feat(filebot): add filebot image | failed - build | added a -version runner with expectedOutput "5.3.0" |
+| #5873 | feat(gpodder): add gpodder image | retry | Fix pushed (bf4c2f0e7): The Build gpodder (amd64 and arm64) job failed at the pip install of gpodder 3.11.5 in apps/gpodder/Dockerfile. Build not verified; CI needs to re-run. |
+| #5867 | feat(filebot): add filebot image | retry | Fix pushed (cc7e88256): The amd64 and arm64 builds failed at RUN step 2 in apps/filebot/Dockerfile: `sha256sum -c` reported "no properly formatted checksum lines found" becau... Build not verified; CI needs to re-run. |
 | #5862 | feat(czkawka): add czkawka image | failed - run/test | added expectedOutput "Usage:" to the --help runner |
-| #5861 | feat(chevereto): add chevereto image | failed - build | added "# narrowed:" comment naming the mariadb dependency |
-| #5852 | feat(sqlitebrowser): add sqlitebrowser image | failed - build | added runners section: ls /usr/local/bin/sqlitebrowser with expectedOutput of that path |
+| #5861 | feat(chevereto): add chevereto image | retry | Fix pushed (bff59e78b): The Build chevereto (amd64/arm64) job failed at `sha256sum -c -` in apps/chevereto/Dockerfile because `ARG SHA256_CHEVERETO=""` was empty, so the chec... Build not verified; CI needs to re-run. |
+| #5852 | feat(sqlitebrowser): add sqlitebrowser image | retry | Fix pushed (4ad81fc40): The amd64 build failed at the AppImage step with "sha256sum: no properly formatted checksum lines found" because ARG APPIMAGE_SHA256 is empty (the Doc... Build not verified; CI needs to re-run. |
 | #5851 | feat(remmina): add remmina image | failed - run/test | added runners section: ls of /usr/share/licenses/remmina/ with expectedOutput LICENSE |
-| #5840 | feat(audacity): add audacity image | failed - build | added runners section: ls of /usr/share/licenses/audacity/ with expectedOutput LICENSE.txt |
-| #5839 | feat(zoneminder): add zoneminder image | failed - build | added lowercase '# narrowed:' line naming mariadb above existing comment |
-| #5838 | feat(zilean): add zilean image | failed - build | added lowercase '# narrowed:' line naming postgresql above existing capitalised comment |
+| #5840 | feat(audacity): add audacity image | retry | Fix pushed (21368b572): The Build (amd64 and arm64) failed at the Dockerfile RUN step: `cp /app/audacity/usr/share/doc/audacity/LICENSE.txt ...` returned "No such file or dir... Build not verified; CI needs to re-run. |
+| #5839 | feat(zoneminder): add zoneminder image | failed - build | Not fixed (failed): The build fails at the apt repository step (RUN [2/3], amd64 and arm64) with "ZM_REPO_KEY_URL is UNVERIFIED, set it before building", exit 1. |
+| #5838 | feat(zilean): add zilean image | retry | Fix pushed (4366d3c9a): The amd64 and arm64 builds failed in the pip step. Build not verified; CI needs to re-run. |
 | #5834 | feat(wisemapping): add wisemapping image | failed - run/test | added '# narrowed:' comment naming postgresql (test uses embedded HSQLDB) |
-| #5832 | feat(weblate): add weblate image | failed - build | added '# narrowed:' line naming postgresql and valkey above existing '# Narrowed:' comment |
+| #5832 | feat(weblate): add weblate image | retry | Fix pushed (dd84c43ef): The Build weblate / Build jobs failed in the runtime stage of apps/weblate/Dockerfile: apt-get reported "Package 'libxml2' has no installation candida... Build not verified; CI needs to re-run. |
 | #5819 | feat(spotweb): add spotweb image | success - Verified | added '# narrowed:' comment naming postgresql dependency |
 | #5809 | feat(ring-mqtt): add ring-mqtt image | failed - run/test | added '# narrowed:' comment naming mosquitto dependency |
-| #5804 | feat(post-recording): add post-recording image | failed - build | added runners section with ffmpeg -version runner, expectedOutput 'ffmpeg version' |
+| #5804 | feat(post-recording): add post-recording image | retry | Fix pushed (fe0c82282): The failing build check (amd64 and arm64 "Build post-recording / Build") stopped in the runtime stage's apt install: "Unable to locate package ccextra... Build not verified; CI needs to re-run. |
 | #5799 | feat(phoronix-test-suite): add phoronix-test-suite image | success - Weak | added expectedOutput 'PHP' to php --version runner |
-| #5795 | feat(outline): add outline image | failed - build | added '# narrowed:' comment naming postgresql and valkey |
-| #5790 | feat(onlyoffice-document-server): add onlyoffice-document-server image | failed - build | added '# narrowed:' comment naming postgresql and valkey |
-| #5787 | feat(observium): add observium image | failed - build | added '# narrowed:' comment naming mariadb dependency |
+| #5795 | feat(outline): add outline image | retry | Fix pushed (10ebc7d11): The Build outline job failed at builder stage 5/5 in apps/outline/Dockerfile: `npm install -g corepack` returned EEXIST for /usr/local/bin/yarn, which... Build not verified; CI needs to re-run. |
+| #5790 | feat(onlyoffice-document-server): add onlyoffice-document-server image | retry | Fix pushed (4746f005d): Both build jobs (amd64 and arm64) failed with "ONLYOFFICE_SHA256 not pinned for <arch>" because the docker-bake.hcl defaults for ONLYOFFICE_SHA256_AMD... Build not verified; CI needs to re-run. |
+| #5787 | feat(observium): add observium image | retry | Fix pushed (017d2dbda): The real build error on run 46754638805 (head 592aa9924) was apt-get exit 100 in the "install runtime packages" RUN step: "E: Unable to locate package... Build not verified; CI needs to re-run. |
 | #5784 | feat(nosqlclient): add nosqlclient image | failed - run/test | added '# narrowed:' comment naming mongodb dependency |
 | #5774 | feat(llalon-github-backup): add llalon-github-backup image | success - Weak | added expectedOutput 'git version' to git --version runner |
-| #5765 | feat(intel-gpu-plugin): add intel-gpu-plugin image | failed - build | added runner: /app/intel_gpu_device_plugin -h with expectedOutput |
+| #5765 | feat(intel-gpu-plugin): add intel-gpu-plugin image | retry | Fix pushed (f0c180ba4): The linux/arm64 build failed with "GOARCH=arm64 does not support -spectre=index" because the Dockerfile's go build passed -gcflags/-asmflags "all=-spe... Build not verified; CI needs to re-run. |
 | #5756 | feat(friendica): add friendica image | failed - run/test | added narrowed note at top (mariadb) |
-| #5751 | feat(firezone): add firezone image | failed - build | added narrowed note at top (postgresql) |
+| #5751 | feat(firezone): add firezone image | retry | Fix pushed (d1082dcfe): The failing build (Build firezone, amd64 and arm64) stopped in the builder stage's "build release" RUN with "/bin/sh: 1: yarn: not found" (exit 127) a... Build not verified; CI needs to re-run. |
 | #5746 | feat(ffmpeg-mkvdts2ac3): add ffmpeg-mkvdts2ac3 image | success - Weak | added expectedOutput to ffmpeg -version runner |
-| #5744 | feat(farmos): add farmos image | failed - build | added narrowed note at top (postgresql) |
+| #5744 | feat(farmos): add farmos image | retry | Fix pushed (4e8e41f23): The amd64 and arm64 build jobs failed at the apt-get install step in apps/farmos/Dockerfile with "E: Unable to locate package php8.5-opcache" (exit co... Build not verified; CI needs to re-run. |
 | #5704 | feat(xonotic): add xonotic image | failed - run/test | added runners entry: xonotic dedicated binary +quit |
-| #5700 | feat(urban-terror): add urban-terror image | failed - build | added runners entry: Quake3 dedicated binary +quit |
-| #5698 | feat(tt-rss): add tt-rss image | failed - build | added narrowed comment at top |
-| #5697 | feat(tracks): add tracks image | failed - build | added narrowed comment at top |
-| #5682 | feat(retrobot): add retrobot image | failed - build | added runners entry: node --version |
-| #5679 | feat(pocketmine-mp): add pocketmine-mp image | failed - build | added runners entry: /usr/local/bin/php --version |
-| #5674 | feat(muse): add muse image | failed - build | added runners entry: /usr/bin/ffmpeg -version |
-| #5663 | feat(leaf2mqtt): add leaf2mqtt image | failed - build | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
-| #5658 | feat(jts3servermod): add jts3servermod image | failed - build | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
+| #5700 | feat(urban-terror): add urban-terror image | failed - build | Not fixed (failed): The build fails at Dockerfile step [4/5] (line 27) because docker-bake.hcl still has the placeholder SHA256 "UNVERIFIED-COMPUTE-SHA256", so sha256sum ... |
+| #5698 | feat(tt-rss): add tt-rss image | retry | Fix pushed (49e963732): The amd64 and arm64 builds failed at step [2/6] with "E: Unable to locate package php8.5-sodium" (apt exit code 100), and the Gate job then failed on ... Build not verified; CI needs to re-run. |
+| #5697 | feat(tracks): add tracks image | retry | Fix pushed (36db62e5d): The amd64 and arm64 build failed at `npm install -g yarn` in apps/tracks/Dockerfile with `npm error EEXIST: file already exists /usr/local/bin/yarnpkg... Build not verified; CI needs to re-run. |
+| #5682 | feat(retrobot): add retrobot image | retry | Fix pushed (606b65559): Both Build retrobot jobs (amd64 and arm64) failed at the final RUN step with "cp: cannot stat '/app/LICENSE'", because the upstream rossimo/retrobot a... Build not verified; CI needs to re-run. |
+| #5679 | feat(pocketmine-mp): add pocketmine-mp image | retry | Fix pushed (3cb4d1a63): The build-php stage failed with exit 127 because ./compile.sh was missing at /tmp/pocketmine/build/php. Build not verified; CI needs to re-run. |
+| #5674 | feat(muse): add muse image | retry | Fix pushed (ee85b814f): The amd64 and arm64 builds failed in the "fetch source code" step: `npm install -g yarn@1.22.22` returned EEXIST because /usr/local/bin/yarn already e... Build not verified; CI needs to re-run. |
+| #5663 | feat(leaf2mqtt): add leaf2mqtt image | retry | Fix pushed (b850e0b8e): The amd64 build failed in builder stage 3/6 with curl 404 on the Dart SDK URL, because DART_SDK_VERSION was empty in docker-bake.hcl. Build not verified; CI needs to re-run. |
+| #5658 | feat(jts3servermod): add jts3servermod image | retry | Fix pushed (88b2bd1fe): The amd64 and arm64 builds failed at Dockerfile step [2/4] with "ZIP_SHA256 must be set", because ARG ZIP_SHA256 defaulted to an empty string and the ... Build not verified; CI needs to re-run. |
 | #5657 | feat(jellystat): add jellystat image | failed - run/test | added narrowed comment for the postgresql dependency |
-| #5656 | feat(humhub): add humhub image | failed - build | added "# narrowed:" comment for the mariadb dependency (existing "DB-dependency narrowing:" wording does not match the lint key) |
+| #5656 | feat(humhub): add humhub image | retry | Fix pushed (f98f45f1a): The amd64 and arm64 build failed at the builder stage's `composer install` (run 46756115140, step [build 4/4]): "Your lock file does not contain a com... Build not verified; CI needs to re-run. |
 | #5649 | feat(gamevault-backend): add gamevault-backend image | failed - run/test | added narrowed comment for the postgresql dependency |
-| #5642 | feat(counterstrike2d): add counterstrike2d image | failed - build | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
+| #5642 | feat(counterstrike2d): add counterstrike2d image | retry | Fix pushed (8b9b1678c): The Build (linux/amd64) step failed at Dockerfile line 22: `sha256sum -c -` reported "no properly formatted checksum lines found" because CS2D_SHA256 ... Build not verified; CI needs to re-run. |
 | #5619 | feat(fleet): add fleet image | failed - run/test | added tcp probe on port 8080 (covers port-no-probe and the trivial-only finding) |
 | #5595 | feat(st-reborn-server): add st-reborn-server image | success - Weak | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
-| #5589 | feat(servas): add servas image | failed - build | added narrowed comment for the optional mariadb dependency |
-| #5582 | feat(rss-to-telegram): add rss-to-telegram image | failed - build | added runner "sqlite3 -version" with expectedOutput "3." (sqlite3 CLI is installed in the runtime stage) |
-| #5579 | feat(red-discordbot): add red-discordbot image | failed - build | added runner "pip show Red-DiscordBot" with expectedOutput "Name: Red-DiscordBot" |
-| #5575 | feat(prpdf): add prpdf image | failed - build | moved timeoutSeconds from the http probe to the top level (schema error fix, same value 120) |
-| #5574 | feat(protonmail-bridge): add protonmail-bridge image | failed - build | added gpg --version runner with expectedOutput "gpg (GnuPG)" |
-| #5573 | feat(promcord): add promcord image | failed - build | added expectedOutput "openjdk 17" to the java --version runner |
+| #5589 | feat(servas): add servas image | retry | Fix pushed (68c71ee1a): Build failed on both amd64 and arm64 in the final stage with "E: Unable to locate package php8.5-opcache" (apt exit 100). Build not verified; CI needs to re-run. |
+| #5582 | feat(rss-to-telegram): add rss-to-telegram image | retry | Fix pushed (9e1ed4673): The amd64 and arm64 Build jobs failed in the Dockerfile's `npm ci` step (Dockerfile line 19–21). Build not verified; CI needs to re-run. |
+| #5579 | feat(red-discordbot): add red-discordbot image | retry | Fix pushed (5b5969fd8): Rebased on main (no conflicts); CPython 3.11.15 build fix kept. Build not verified; CI needs to re-run. |
+| #5575 | feat(prpdf): add prpdf image | retry | Fix pushed (82dbae2ee): Build error on both amd64 and arm64 was `E: Unable to locate package jbig2enc` (apt exit 100) in apps/prpdf/Dockerfile, because jbig2enc is not in the... Build not verified; CI needs to re-run. |
+| #5574 | feat(protonmail-bridge): add protonmail-bridge image | retry | Fix pushed (f016c3d1b): The arm64 build (the only failed build job; amd64 passed) failed in the source build stage: `make proton-bridge` could not find libfido2 via pkg-confi... Build not verified; CI needs to re-run. |
+| #5573 | feat(promcord): add promcord image | failed - build | Not fixed (failed): Real build error (run 46754028310, head c05f71975, Build promcord linux/amd64 and arm64): the Dockerfile's `mvn -B -DskipTests package` fails with Dep... |
 | #5569 | feat(plant-it): add plant-it image | failed - run/test | added narrowed comment for mariadb and valkey dependencies |
-| #5564 | feat(peppermint): add peppermint image | failed - build | added narrowed comment (postgresql dependency; test checks tcp and http on 3000 and 5003 and file paths) |
-| #5555 | feat(nitter): add nitter image | failed - build | added narrowed comment at top (valkey dependency; test checks tcp and http on 8080 and file paths) |
+| #5564 | feat(peppermint): add peppermint image | retry | Fix pushed (9bb988a53): The build failed in the API stage of apps/peppermint/Dockerfile: `npm install` in apps/api hit ERESOLVE because react-spinners@0.11.0 peers react@^16 ... Build not verified; CI needs to re-run. |
+| #5555 | feat(nitter): add nitter image | retry | Fix pushed (826263592): The build failed because libpcre3 and libpcre3-dev no longer exist in the Ubuntu 26.04 archive ("E: Unable to locate package libpcre3" in the runtime ... Build not verified; CI needs to re-run. |
 | #5531 | feat(iyuuplus): add iyuuplus image | success - Weak | added narrowed comment (mariadb dependency; test checks tcp 8787 and file paths) |
 | #5528 | feat(hetzner-ddns): add hetzner-ddns image | success - Verified | added runner /start.sh with exitCode 1 and expectedOutput for the missing-ZONE_NAME message |
 | #5527 | feat(guide2go): add guide2go image | success - Weak | added expectedOutput to existing -h runner |
-| #5522 | feat(gaseous-server): add gaseous-server image | failed - build | added narrowed comment (mariadb dependency; test checks tcp and health on 5198 and file paths) |
-| #5515 | feat(feedcord): add feedcord image | failed - build | added expectedOutput to existing runner /app/dotnet/dotnet --info |
+| #5522 | feat(gaseous-server): add gaseous-server image | retry | Fix pushed (5732d1f37): Both Build (amd64 and arm64) jobs failed at the source-download step: `sha256sum -c -` received an empty checksum because `ARG SOURCE_SHA256` in apps/... Build not verified; CI needs to re-run. |
+| #5515 | feat(feedcord): add feedcord image | retry | Fix pushed (451ad876f): The amd64 build failed at the FeedCord .NET publish step with NETSDK1005: the restore computed assets for net7.0 only, because the -p:TargetFramework=... Build not verified; CI needs to re-run. |
 | #5496 | feat(breitbandmessung-de): add breitbandmessung-de image | incomplete | added runner: entrypoint /usr/local/bin/supercronic, cmd -version, expectedOutput 0.2.52 |
 | #5480 | feat(storm): add storm image | failed - run/test | added a narrowed comment at the top of the test (deluge dependency; test checks tcp 8221 and binary/license files) |
-| #5470 | feat(sdtd): add sdtd image | failed - build | added tcp block with probes for 8081 (first tcp port) and 8080 (both port-no-probe); rewrote the stale no-tcp-probes comment |
+| #5470 | feat(sdtd): add sdtd image | retry | Fix pushed (ae82ea343): The Build sdtd job failed at `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1` with "not found". Build not verified; CI needs to re-run. |
 | #5467 | feat(recyclarr): add recyclarr image | failed - run/test | added runners block with one entry (entrypoint /app/recyclarr/recyclarr, cmd --version, expectedOutput 8.8.1); no runner existed before |
-| #5461 | feat(plexanisync): add plexanisync image | failed - build | added runner entrypoint /app/venv/bin/python cmd --version expectedOutput 'Python 3.15.2' (kept existing test -x runner) |
-| #5433 | feat(googlephotossync): add googlephotossync image | failed - build | added runners entry: cmd --version, expectedOutput '3.2.5' |
-| #5424 | feat(dontstarvetogether): add dontstarvetogether image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, no ports) |
+| #5461 | feat(plexanisync): add plexanisync image | retry | Fix pushed (d1d3ced17): The amd64 and arm64 build failed at the pip install step: rpds-py==0.30.0 has no CPython 3.15 wheel, so pip compiled it from source, and PyO3 0.27.2 r... Build not verified; CI needs to re-run. |
+| #5433 | feat(googlephotossync): add googlephotossync image | retry | Fix pushed (8b67eced8): The build failed at the pip install step in apps/googlephotossync/Dockerfile: pip rejected /tmp/gphotos_sync.whl with "Invalid wheel filename (wrong n... Build not verified; CI needs to re-run. |
+| #5424 | feat(dontstarvetogether): add dontstarvetogether image | retry | Fix pushed (66ba936e5): The failing check was the Build (linux/amd64) job: buildx bake could not resolve FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1 ("not found"). Build not verified; CI needs to re-run. |
 | #5423 | feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image | failed - run/test | added ls runner with expectedOutput /app/supervisor.sh (trivial-only, no ports); existing test -x runner left unchanged |
-| #5420 | feat(dayz): add dayz image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5419 | feat(daysofwar): add daysofwar image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5410 | feat(conanexiles): add conanexiles image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5409 | feat(colonysurvival): add colonysurvival image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only port) |
-| #5408 | feat(citadel-forgedwithfire): add citadel-forgedwithfire image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5406 | feat(chivalry-medievalwarfare): add chivalry-medievalwarfare image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5402 | feat(barotrauma): add barotrauma image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5400 | feat(avorion): add avorion image | failed - build | added ls runner with expectedOutput /scripts/avorion-start.sh (trivial-only, no ports) |
-| #5395 | feat(assettocorsa): add assettocorsa image | failed - build | added ls runner with expectedOutput /usr/local/share/steamcmd/steamcmd.sh (trivial-only, no ports) |
-| #5394 | feat(arma3exilemod): add arma3exilemod image | failed - build | added narrowed comment (mariadb); added ls runner with expectedOutput /defaults/server.cfg |
-| #5393 | feat(arma3): add arma3 image | failed - build | added ls runner with expectedOutput /defaults/server.cfg (trivial-only, udp-only ports, no tcp probe added) |
+| #5420 | feat(dayz): add dayz image | retry | Fix pushed (e7fc19fec): The Build dayz check failed at "FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1": not found. Build not verified; CI needs to re-run. |
+| #5419 | feat(daysofwar): add daysofwar image | retry | Fix pushed (e91053c87): The build failed at FROM: ghcr.io/trueforge-org/steamcmd:20180105-5build1 returns not found (manifest 404). Build not verified; CI needs to re-run. |
+| #5410 | feat(conanexiles): add conanexiles image | retry | Fix pushed (da156d9db): The Build conanexiles job failed at `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1`: "failed to solve: ... Build not verified; CI needs to re-run. |
+| #5409 | feat(colonysurvival): add colonysurvival image | retry | Fix pushed (948918b3a): The build failed at Dockerfile line 3 with "ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found". Build not verified; CI needs to re-run. |
+| #5408 | feat(citadel-forgedwithfire): add citadel-forgedwithfire image | retry | Fix pushed (b5f2f2d56): Build failed at the first Dockerfile step: `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found`. Build not verified; CI needs to re-run. |
+| #5406 | feat(chivalry-medievalwarfare): add chivalry-medievalwarfare image | retry | Fix pushed (e45b95c3f): The Build (linux/amd64) job failed at bake with "FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found". Build not verified; CI needs to re-run. |
+| #5402 | feat(barotrauma): add barotrauma image | retry | Fix pushed (7bf26595c): The build failed at FROM resolution: `ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found` (the registry returns 404 for that tag; `20180105.0.... Build not verified; CI needs to re-run. |
+| #5400 | feat(avorion): add avorion image | retry | Fix pushed (f5e380829): The Build avorion job failed in buildx bake with "failed to solve: ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found". Build not verified; CI needs to re-run. |
+| #5395 | feat(assettocorsa): add assettocorsa image | retry | Fix pushed (0af6f6c59): The Build (linux/amd64) job failed at base-image resolution: `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found`. Build not verified; CI needs to re-run. |
+| #5394 | feat(arma3exilemod): add arma3exilemod image | retry | Fix pushed (003ab6959): The build failed at the Dockerfile FROM line: ghcr.io/trueforge-org/steamcmd:20180105-5build1 is not in GHCR (manifest returns 404), so buildx could n... Build not verified; CI needs to re-run. |
+| #5393 | feat(arma3): add arma3 image | retry | Fix pushed (36a625f5d): The build failed at the Dockerfile's base pull: `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found`. Build not verified; CI needs to re-run. |
 | #5390 | feat(anope): add anope image | failed - run/test | added ls runner with expectedOutput /defaults/services.conf (trivial-only, no tcp port) |
 | #5369 | feat(tvhproxy): add tvhproxy image | success - Verified | narrowed comment for tvheadend dependency |
 | #5310 | feat(ddns-route53): add ddns-route53 image | success - Weak | added expectedOutput "2.16.1" to the --version runner |
 | #5291 | feat(ddns-route53): add ddns-route53 image | closed (duplicate of #5310) | added expectedOutput "2.16.1" to the --version runner |
-| #5951 | feat(minecraft-proxy): add minecraft-proxy image | failed - build | none |
-| #5896 | feat(paperless-ngx): add paperless-ngx image | failed - build | none |
+| #5951 | feat(minecraft-proxy): add minecraft-proxy image | retry | Fix pushed (f8783da0e): Build (amd64 and arm64) failed in the Dockerfile helper-tools RUN step with "sha256sum: 'standard input': no properly formatted checksum lines found". Build not verified; CI needs to re-run. |
+| #5896 | feat(paperless-ngx): add paperless-ngx image | retry | Fix pushed (cb3075636): The Build paperless-ngx (amd64 and arm64) jobs failed at the runtime apt-get install with "E: Package 'libxml2' has no installation candidate" on the ... Build not verified; CI needs to re-run. |
 | #5893 | feat(neverwinternights-ee): add neverwinternights-ee image | retry | Lint fixed in 2b73baf69 (runner start.sh server binary error). Runtime not verified. |
-| #5884 | feat(linkwarden): add linkwarden image | failed - build | none |
+| #5884 | feat(linkwarden): add linkwarden image | retry | Fix pushed (ecad2b2ca): The amd64 and arm64 builds failed in the app-stage RUN (`yarn workspaces focus ... Build not verified; CI needs to re-run. |
 | #5853 | feat(affine): add affine image | retry | Lint fixed in 25186a8c1 (tcp 3010; probably skipped with mainRunner disabled). Stale comment remains. |
 | #5846 | feat(doublecommander): add doublecommander image | retry | Lint fixed in 10d08f570 (tcp 3000; may fail at run/test, display stack unverified). |
-| #5802 | feat(piaware): add piaware image | failed - build | none |
+| #5802 | feat(piaware): add piaware image | retry | Fix pushed (19f899d14): The failing amd64/arm64 build step was `RUN cd /src/piaware && make && make DESTDIR=/out install` (Dockerfile:54-56). Build not verified; CI needs to re-run. |
 | #5773 | feat(lemur-cfssl): add lemur-cfssl image | retry | Lint fixed in ecf98852d (tcp 8000; expected to fail at run/test, no LEMUR_DATABASE_URI). |
 | #5758 | feat(ghostfolio): add ghostfolio image | retry | Lint fixed in 6a46e670e (tcp 3333; probably skipped with mainRunner disabled). Narrowed comment lowercased. |
-| #5727 | feat(cannery): add cannery image | failed - build | none |
-| #5723 | feat(baserow): add baserow image | failed - build | none |
-| #5717 | feat(anonaddy): add anonaddy image | failed - build | added lowercase narrowed line at top |
-| #5714 | feat(volsync): add volsync image | failed - build | none |
+| #5727 | feat(cannery): add cannery image | retry | Fix pushed (042cf974f): Rebased on main (no conflicts); drafts moved to apps/cannery. Build not verified; CI needs to re-run. |
+| #5723 | feat(baserow): add baserow image | retry | Fix pushed (27c1d0ddc): Build failed in the build stage with "/bin/bash: line 1: uv: command not found" (exit 127) at "uv venv", on amd64 and arm64. Build not verified; CI needs to re-run. |
+| #5717 | feat(anonaddy): add anonaddy image | retry | Fix pushed (591cd272a): The amd64 and arm64 build failed in the build stage: composer install reported that the locked phpspreadsheet 1.30.7 (and maatwebsite/excel 3.1.70) re... Build not verified; CI needs to re-run. |
+| #5714 | feat(volsync): add volsync image | retry | Fix pushed (19a01c120): The "Build volsync" job failed at Dockerfile line 33 (rclone stage, build 5/9): `test "$(git -C /src/rclone rev-parse HEAD)" = "${RCLONE_GIT_HASH}"` f... Build not verified; CI needs to re-run. |
 | #5673 | feat(minecraft-java): add minecraft-java image | retry | Lint fixed in 9353469a6 (tcp 25565; expected to fail at run/test, no EULA). Stale comment remains. |
-| #5672 | feat(minecraft-bedrock): add minecraft-bedrock image | failed - build | none |
+| #5672 | feat(minecraft-bedrock): add minecraft-bedrock image | retry | Fix pushed (e9546559e): Build failed at the "fetch helper binaries" RUN step in apps/minecraft-bedrock/Dockerfile: the bake defaults for SET_PROPERTY_SHA256, MC_SERVER_RUNNER... Build not verified; CI needs to re-run. |
 | #5641 | feat(corekeeper): add corekeeper image | retry | Lint fixed in 2f189c73f (runner start.sh STEAM_PASSWORD error). Runtime not verified. |
-| #5634 | feat(bookorbit): add bookorbit image | failed - build | none |
-| #5633 | feat(booklore): add booklore image | failed - build | none |
-| #5560 | feat(owi2plex): add owi2plex image | failed - build | none |
+| #5634 | feat(bookorbit): add bookorbit image | retry | Fix pushed (7ab7fc318): The Build bookorbit (amd64 and arm64) failed at the bake step with "failed to compute cache key ... Build not verified; CI needs to re-run. |
+| #5633 | feat(booklore): add booklore image | retry | Fix pushed (4f8bdd86f): The builder stage failed at Dockerfile line 46 with "gradle: command not found" (exit 127), because the Ubuntu base image has no Gradle. Build not verified; CI needs to re-run. |
+| #5560 | feat(owi2plex): add owi2plex image | retry | Fix pushed (b75d4969c): Two checks failed on head 8b518ccd. Build not verified; CI needs to re-run. |
 | #5554 | feat(nightscout): add nightscout image | retry | Lint fixed in 3421a0aed (tcp 1337; expected to fail at run/test, no mongo). Stale comment remains. |
 | #5544 | feat(mattermost): add mattermost image | retry | Lint fixed in a739e733a (narrowed postgresql comment). Narrowing preconditions UNVERIFIED. added narrowed comment (postgresql dependency; test checks tcp and ping on 8065 and file paths) |
 | #5490 | feat(tauticord): add tauticord image | retry | Lint fixed in dfb561027 (runner python imports, expectedOutput imports-ok; weak). Runtime not verified. |
-| #5485 | feat(unturned): add unturned image | failed - build | none |
-| #5481 | feat(survivethenights): add survivethenights image | failed - build | added runners block: entrypoint /scripts/survivethenights-start.sh with expectedOutput of its fail-first error line (STEAM_APP_IDS unset) |
-| #5479 | feat(stationeers): add stationeers image | failed - build | none |
-| #5474 | feat(slskd): add slskd image | failed - build | none |
-| #5469 | feat(rust): add rust image | failed - build | none |
-| #5464 | feat(postscriptum): add postscriptum image | failed - build | none |
+| #5485 | feat(unturned): add unturned image | retry | Fix pushed (594c99470): The Build unturned job failed at buildx bake with "ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found" from the Dockerfile FROM line. Build not verified; CI needs to re-run. |
+| #5481 | feat(survivethenights): add survivethenights image | retry | Fix pushed (a48089375): Build failed because the base was unresolved: `FROM ghcr.io/trueforge-org/steamcmd:UNVERIFIED` (VERSION placeholder in docker-bake.hcl and Dockerfile)... Build not verified; CI needs to re-run. |
+| #5479 | feat(stationeers): add stationeers image | retry | Fix pushed (a2d16c578): The "Build stationeers / Build (linux/amd64)" check failed with "ERROR: failed to solve: ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found". Build not verified; CI needs to re-run. |
+| #5474 | feat(slskd): add slskd image | retry | Fix pushed (c9d524ac9): The Build slskd check failed on both amd64 and arm64 at Dockerfile fetch stage with "missing SHA256 for amd64" because SHA256_X64 and SHA256_ARM64 wer... Build not verified; CI needs to re-run. |
+| #5469 | feat(rust): add rust image | retry | Fix pushed (6d09d9e81): The Build rust job failed at `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found`. Build not verified; CI needs to re-run. |
+| #5464 | feat(postscriptum): add postscriptum image | retry | Fix pushed (329a8dc85): The Build postscriptum (linux/amd64) job failed at bake's metadata load with "ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found", because tha... Build not verified; CI needs to re-run. |
 | #5460 | feat(pavlovvr): add pavlovvr image | retry | Lint fixed in 37bec7bfd (runner head -n 1 start.sh, file check only; weak). Runtime not verified. |
-| #5459 | feat(palworld): add palworld image | failed - build | none |
+| #5459 | feat(palworld): add palworld image | retry | Fix pushed (f403921a8): The "Build palworld / Build (linux/amd64)" job failed at bake with `ERROR: failed to solve: ghcr.io/trueforge-org/steamcmd:20180105-5build1: ... Build not verified; CI needs to re-run. |
 | #5457 | feat(onlinecheckyourserver): add onlinecheckyourserver image | retry | Lint fixed in 0fb18b6c9 (runner start.sh PING_INTERVAL error). Runtime not verified. |
-| #5453 | feat(necesse): add necesse image | failed - build | none |
+| #5453 | feat(necesse): add necesse image | retry | Fix pushed (062edf481): The Build necesse job failed at `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1` with "not found": that tag is not published on GHCR (manifest r... Build not verified; CI needs to re-run. |
 | #5452 | feat(nebula-sync): add nebula-sync image | retry | Lint fixed in 87888805a (runner start.sh PRIMARY error). Runtime not verified. |
 | #5449 | feat(mordhau): add mordhau image | retry | Lint fixed in 759cd56d5 (runner start.sh whitespace error). Runtime not verified. |
 | #5447 | feat(miniflux): add miniflux image | retry | Lint fixed in 751771782 (tcp 8080; may fail without DB). |
-| #5444 | feat(memories-of-mars): add memories-of-mars image | failed - build | none |
+| #5444 | feat(memories-of-mars): add memories-of-mars image | retry | Fix pushed (8201a0cc6): The Build (linux/amd64) job failed at "failed to solve: ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found". Build not verified; CI needs to re-run. |
 | #5443 | feat(longvinter): add longvinter image | retry | Lint fixed in c3acebdc3 (runner start.sh expected error). Runtime not verified. |
-| #5441 | feat(left4dead): add left4dead image | failed - build | none |
+| #5441 | feat(left4dead): add left4dead image | retry | Fix pushed (0daa26761): The build failed at FROM resolution: ghcr.io/trueforge-org/steamcmd:20180105-5build1 returns "manifest unknown" (not published). Build not verified; CI needs to re-run. |
 | #5440 | feat(lastoasis): add lastoasis image | retry | Lint fixed in 3c91f541a (runner start.sh GAME_ID=not-a-number). Runtime not verified. |
-| #5437 | feat(insurgencysandstorm): add insurgencysandstorm image | failed - build | none |
-| #5436 | feat(hurtworld): add hurtworld image | failed - build | none |
-| #5434 | feat(halflife2deathmatch): add halflife2deathmatch image | failed - build | none |
+| #5437 | feat(insurgencysandstorm): add insurgencysandstorm image | retry | Fix pushed (8832797e8): The Build job fails at bake because apps/insurgencysandstorm/Dockerfile uses FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1, which the registry ... Build not verified; CI needs to re-run. |
+| #5436 | feat(hurtworld): add hurtworld image | retry | Fix pushed (cd7e2d105): Build error: `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1` failed with "not found". Build not verified; CI needs to re-run. |
+| #5434 | feat(halflife2deathmatch): add halflife2deathmatch image | failed - build | Not fixed (failed): The failing check is "Build halflife2deathmatch / Build (linux/amd64)" on head 85c6f8f6. |
 | #5430 | feat(gitea): add gitea image | retry | Lint fixed in 64674357c (tcp 2222; may fail if SSH not enabled). Push retried after transient rejection. |
 | #5429 | feat(gatus): add gatus image | retry | Lint fixed in 3e657cc64 (runner gatus-sidecar --help). Runtime not verified. |
-| #5425 | feat(fistfuloffrags): add fistfuloffrags image | failed - build | none |
-| #5414 | feat(cssource): add cssource image | failed - build | none |
-| #5413 | feat(csgo): add csgo image | failed - build | none |
-| #5412 | feat(cs2): add cs2 image | failed - build | none |
+| #5425 | feat(fistfuloffrags): add fistfuloffrags image | retry | Fix pushed (01731b6cf): The Build fistfuloffrags job failed at "load metadata for ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found" (apps/fistfuloffrags/Dockerfile ... Build not verified; CI needs to re-run. |
+| #5414 | feat(cssource): add cssource image | retry | Fix pushed (62ea4840c): The build failed at FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1 with "not found" because that tag is not published; GHCR only has the normali... Build not verified; CI needs to re-run. |
+| #5413 | feat(csgo): add csgo image | retry | Fix pushed (45964eca7): The failing "Build csgo / Build (linux/amd64)" job stopped at bake with `ERROR: failed to solve: ghcr.io/trueforge-org/steamcmd:20180105-5build1: not ... Build not verified; CI needs to re-run. |
+| #5412 | feat(cs2): add cs2 image | retry | Fix pushed (a6b7e896a): The Build cs2 job failed at bake with "failed to solve: ghcr.io/trueforge-org/steamcmd:20180105-5build1: not found". Build not verified; CI needs to re-run. |
 | #5403 | feat(bitmagnet): add bitmagnet image | retry | Lint fixed in fdfc5144a (tcp 3334, narrowed postgresql). Tcp probe may fail without DB. Runtime not verified. added tcp probe on 3334 (settings tcp, docs and chart confirm tcp); added narrowed comment (postgresql) |
-| #5389 | feat(amule): add amule image | failed - build | none |
-| #5388 | feat(americasarmy-pg): add americasarmy-pg image | failed - build | none |
+| #5389 | feat(amule): add amule image | retry | Fix pushed (1af9cab5c): The build failed because the aMule 3.2.0 static tarball (checked against the pinned sha256) ships amuleapi and has no amuleweb binary. Build not verified; CI needs to re-run. |
+| #5388 | feat(americasarmy-pg): add americasarmy-pg image | retry | Fix pushed (6fbedf1f5): The Build (linux/amd64) job failed at base resolve: `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1` returns "not found" (manifest unknown from ... Build not verified; CI needs to re-run. |
 | #5372 | feat(venstar2mqtt): add venstar2mqtt image | retry | Lint fixed in e3b5e4fed (runner node require hajl, expectedOutput hajl-ok; weak). Runtime not verified. |
 | #5360 | feat(storj-node): add storj-node image | retry | Lint fixed in 4ca4f89f0 (tcp 28967, 14002; expected to fail at run/test, no identity). |
 | #5354 | feat(satisfactory): add satisfactory image | retry | Lint fixed in bd1a0d57b (tcp 7777, 8888; likely fail at run/test during SteamCMD download). |
@@ -337,17 +337,17 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5319 | feat(godaddy-ddns): add godaddy-ddns image | retry | Lint fixed in 183090318 (same as 5304). Runtime not verified. |
 | #5313 | feat(external-ip): add external-ip image | closed (duplicate of #5297; also copies a LICENSE file) | Lint fixed in ee1ab9bbb (same as 5297). Runtime not verified. |
 | #5309 | feat(cloudflared): add cloudflared image | closed (duplicate of #5279; also copies a LICENSE file) | Still failing lint: port-no-probe 20241 (same as 5279). |
-| #5308 | feat(arksurvivalevolved): add arksurvivalevolved image | failed - build | none |
+| #5308 | feat(arksurvivalevolved): add arksurvivalevolved image | retry | Fix pushed (e947814 (): The failing "Build (linux/amd64)" check stopped at `FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1`: "not found", so the base image is not publi... Build not verified; CI needs to re-run. |
 | #5304 | feat(godaddy-ddns): add godaddy-ddns image | closed (duplicate of #5319) | Lint fixed in 7bc826d8b (runner timeout 5 /start.sh, exit 124). Runtime not verified. |
 | #5297 | feat(external-ip): add external-ip image | retry | Lint fixed in 9e8f27411 (runner timeout 5 /start.sh, exit 124). Runtime not verified. |
 | #5279 | feat(cloudflared): add cloudflared image | retry | Lint fixed in b45282a04 (tcp 20241; expected to fail at run/test, no TUNNEL_TOKEN). |
 | #5273 | feat(arksurvivalevolved): add arksurvivalevolved image | retry | Lint fixed in cbb9ec0f7 (tcp 27020; mainRunner disabled so probe is skipped). Stale comments may remain. |
 | #5953 | feat(ersatztv): add ersatztv image | success - Issue | Failing: Build Success, Build ersatztv / Build (linux/amd64), Build ersatztv / Build (linux/arm64), Build ersatztv / Gate |
 | #5952 | feat(cloud9): add cloud9 image | retry | Plan failed on the old head: the draft files had been moved to apps/cloud9/, which has no Dockerfile. Pushed f88f72af7 (drafts restored from main; apps/cloud9 matches main drafts). |
-| #5949 | feat(pinry): add pinry image | failed - build | Failing: Build Success, Build pinry / Build (linux/amd64), Build pinry / Build (linux/arm64), Build pinry / Gate |
+| #5949 | feat(pinry): add pinry image | retry | Fix pushed (bff7c0f4e): The amd64 build failed in the final RUN step of apps/pinry/Dockerfile: `pip install legacy-cgi==2.6.4 --hash=sha256:...` returned "no such option: --h... Build not verified; CI needs to re-run. |
 | #5947 | feat(invidious): add invidious image | failed - run/test | Failing: Build Success, Build invidious / Build (linux/amd64), Build invidious / Build (linux/arm64), Build invidious / Gate |
 | #5944 | feat(xwiki): add xwiki image | failed - run/test | Failing: Build Success, Build xwiki / Build (linux/amd64), Build xwiki / Build (linux/arm64), Build xwiki / Gate |
-| #5940 | feat(blender): add blender image | failed - build | Failing: Build Success, Build blender / Build (linux/amd64), Build blender / Gate |
+| #5940 | feat(blender): add blender image | failed - build | Not fixed (no-change-needed): The failing check is "Build blender / Build (linux/amd64)" (run 46889323180, head 3833d151). |
 | #5939 | feat(zwavejs2mqtt): add zwavejs2mqtt image | success - Weak | Failing: Build Success, Build zwavejs2mqtt / Build (linux/amd64), Build zwavejs2mqtt / Build (linux/arm64), Build zwavejs2mqtt / Gate |
 | #5938 | feat(ztcuui-aio): add ztcuui-aio image | failed - run/test | Failing: Build Success, Build ztcuui-aio / Build (linux/amd64), Build ztcuui-aio / Build (linux/arm64), Build ztcuui-aio / Gate |
 | #5936 | feat(yacreaderlibraryserver): add yacreaderlibraryserver image | success - Verified | Failing: Build Success, Build yacreaderlibraryserver / Build (linux/amd64), Build yacreaderlibraryserver / Build (linux/arm64), Build yacreaderlibraryserver / Gate |
@@ -362,7 +362,7 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5915 | feat(shoko-server): add shoko-server image | success - Issue | Failing: Build Success, Build shoko-server / Build (linux/amd64), Build shoko-server / Gate |
 | #5914 | feat(shlink): add shlink image | success - Verified | Failing: Build Success, Build shlink / Build (linux/amd64), Build shlink / Build (linux/arm64), Build shlink / Gate |
 | #5913 | feat(shaarli): add shaarli image | failed - run/test | Failing: Build Success, Build shaarli / Build (linux/amd64), Build shaarli / Build (linux/arm64), Build shaarli / Gate |
-| #5912 | feat(sd-webui): add sd-webui image | failed - build | Failing: Build Success, Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate |
+| #5912 | feat(sd-webui): add sd-webui image | retry | Fix pushed (4e9f57091): Both amd64 and arm64 builds failed at `pip install -r requirements_versions.txt` with "Failed to build 'Pillow'" (KeyError '__version__'). Build not verified; CI needs to re-run. |
 | #5911 | feat(scrypted): add scrypted image | failed - run/test | Failing: Build Success, Build scrypted / Build (linux/amd64), Build scrypted / Build (linux/arm64), Build scrypted / Gate |
 | #5909 | feat(rustdesk): add rustdesk image | success - Weak | Failing: Build Success, Build rustdesk / Build (linux/amd64), Build rustdesk / Build (linux/arm64), Build rustdesk / Gate |
 | #5907 | feat(rstudio): add rstudio image | failed - run/test | Failing: Build Success, Build rstudio / Build (linux/arm64), Build rstudio / Gate |
@@ -372,13 +372,13 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5898 | feat(pihole): add pihole image | incomplete | Failing: Build Success, Build pihole / Build (linux/amd64), Build pihole / Build (linux/arm64), Build pihole / Gate |
 | #5894 | feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image | failed - run/test | Failing: Build Success, Build nvidia-gpu-exporter / Build (linux/amd64), Build nvidia-gpu-exporter / Build (linux/arm64), Build nvidia-gpu-exporter / Gate |
 | #5892 | feat(netdata): add netdata image | success - Verified | Failing: Build Success, Build netdata / Build (linux/amd64), Build netdata / Build (linux/arm64), Build netdata / Gate |
-| #5891 | feat(neko): add neko image | failed - build | Failing: Build Success, Build neko / Build (linux/amd64), Build neko / Build (linux/arm64), Build neko / Gate |
+| #5891 | feat(neko): add neko image | failed - build | Not fixed (failed): Both Build neko jobs (amd64 and arm64) fail at Dockerfile step [3/4]: the download https://github.com/m1k1o/neko/releases/download/v3.2.0/neko-3.2.0-l... |
 | #5889 | feat(mkvtoolnix): add mkvtoolnix image | success - Weak | Failing: Build Success, Build mkvtoolnix / Build (linux/amd64), Build mkvtoolnix / Gate |
-| #5888 | feat(mkvcleaver): add mkvcleaver image | failed - build | Failing: Build Success, Build mkvcleaver / Build (linux/amd64), Build mkvcleaver / Gate |
-| #5886 | feat(mediainfo): add mediainfo image | failed - build | Failing: Build Success, Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate |
+| #5888 | feat(mkvcleaver): add mkvcleaver image | failed - build | Not fixed (failed): The real build error is in the Dockerfile RUN step 3/4: curl: (22) The requested URL returned error: 403 when fetching MKVCleaver.exe from https://blo... |
+| #5886 | feat(mediainfo): add mediainfo image | retry | Fix pushed (4e0876cb6): The failing build was the ZenLib CMake configure step in apps/mediainfo/Dockerfile: "Compatibility with CMake < 3.5 has been removed", so configure ex... Build not verified; CI needs to re-run. |
 | #5885 | feat(makemkv): add makemkv image | success - Issue | Failing: Build Success, Build makemkv / Build (linux/amd64), Build makemkv / Gate |
 | #5883 | feat(kubernetes-reflector): add kubernetes-reflector image | failed - run/test | Failing: Build Success, Build kubernetes-reflector / Build (linux/amd64), Build kubernetes-reflector / Build (linux/arm64), Build kubernetes-reflector / Gate |
-| #5882 | feat(krusader): add krusader image | failed - build | Failing: Build Success, Build krusader / Build (linux/amd64), Build krusader / Build (linux/arm64), Build krusader / Gate |
+| #5882 | feat(krusader): add krusader image | failed - build | Not fixed (no-change-needed): The failing check is "Build krusader / Build (linux/arm64)" on head 1bdf9935f, run 46888844811. |
 | #5879 | feat(immich): add immich image | failed - run/test | Failing: Build Success, Build immich / Build (linux/amd64), Build immich / Build (linux/arm64), Build immich / Gate |
 | #5877 | feat(homarr): add homarr image | failed - run/test | Failing: Build Success, Build homarr / Build (linux/amd64), Build homarr / Build (linux/arm64), Build homarr / Gate |
 | #5866 | feat(electrum): add electrum image | success - Weak | Failing: Build Success, Build electrum / Build (linux/amd64), Build electrum / Build (linux/arm64), Build electrum / Gate |
@@ -386,12 +386,12 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5863 | feat(dashdot): add dashdot image | success - Issue | Failing: Build Success, Build dashdot / Build (linux/amd64), Build dashdot / Build (linux/arm64), Build dashdot / Gate |
 | #5860 | feat(borg-server): add borg-server image | success - Weak | Failing: Build Success, Build borg-server / Build (linux/amd64), Build borg-server / Build (linux/arm64), Build borg-server / Gate |
 | #5858 | feat(backuppc): add backuppc image | failed - run/test | Failing: Build Success, Build backuppc / Build (linux/amd64), Build backuppc / Build (linux/arm64), Build backuppc / Gate |
-| #5857 | feat(avidemux): add avidemux image | failed - build | Failing: Build Success, Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate |
+| #5857 | feat(avidemux): add avidemux image | failed - build | Not fixed (failed): The Build avidemux (linux/amd64 and linux/arm64) jobs fail deterministically at the RUN apt-get install step of apps/avidemux/Dockerfile with "E: Unab... |
 | #5856 | feat(archivebox): add archivebox image | failed - run/test | Failing: Build Success, Build archivebox / Build (linux/amd64), Build archivebox / Build (linux/arm64), Build archivebox / Gate |
 | #5854 | feat(anything-llm): add anything-llm image | failed - run/test | Failing: Build Success, Build anything-llm / Build (linux/amd64), Build anything-llm / Build (linux/arm64), Build anything-llm / Gate |
-| #5850 | feat(orcaslicer): add orcaslicer image | failed - build | Failing: Build Success, Build orcaslicer / Build (linux/amd64), Build orcaslicer / Build (linux/arm64), Build orcaslicer / Gate |
+| #5850 | feat(orcaslicer): add orcaslicer image | retry | Fix pushed (cb04133ae): The amd64 and arm64 build failed at Dockerfile step [2/4] when curl fetched the LICENSE from raw.githubusercontent.com at tag v2.5.3 and got HTTP 404 ... Build not verified; CI needs to re-run. |
 | #5849 | feat(mysql-workbench): add mysql-workbench image | failed - run/test | Failing: Build Success, Build mysql-workbench / Build (linux/amd64), Build mysql-workbench / Gate |
-| #5845 | feat(digikam): add digikam image | failed - build | Failing: Build Success, Build digikam / Build (linux/amd64), Build digikam / Gate |
+| #5845 | feat(digikam): add digikam image | retry | Fix pushed (94e0b1d98): The Build digikam job failed at the Dockerfile RUN step for digiKam 9.2.0: after the AppImage extracted, the "Installing license" step found no COPYIN... Build not verified; CI needs to re-run. |
 | #5843 | feat(chromium): add chromium image | success - Weak | Failing: Build Success, Build chromium / Build (linux/amd64), Build chromium / Build (linux/arm64), Build chromium / Gate |
 | #5842 | feat(calibre): add calibre image | no checks | Failing: Build Success, Build calibre / Build (linux/amd64), Build calibre / Build (linux/arm64), Build calibre / Gate |
 | #5841 | feat(boinc): add boinc image | no checks | Failing: Build Success, Build boinc / Build (linux/amd64), Build boinc / Build (linux/arm64), Build boinc / Gate |
@@ -416,9 +416,9 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5801 | feat(phpldapadmin): add phpldapadmin image | failed - run/test | Failing: Build Success, Build phpldapadmin / Build (linux/amd64), Build phpldapadmin / Gate |
 | #5800 | feat(photoview): add photoview image | no checks | Failing: Build Success, Build photoview / Build (linux/amd64), Build photoview / Build (linux/arm64), Build photoview / Gate |
 | #5798 | feat(passwordpusher): add passwordpusher image | failed - run/test | Failing: Build Success, Build passwordpusher / Build (linux/amd64), Build passwordpusher / Build (linux/arm64), Build passwordpusher / Gate |
-| #5797 | feat(papermerge): add papermerge image | failed - build | Failing: Build Success, Build papermerge / Build (linux/amd64), Build papermerge / Build (linux/arm64), Build papermerge / Gate |
+| #5797 | feat(papermerge): add papermerge image | retry | Fix pushed (0058cdf5c): The Build papermerge job (amd64 and arm64) failed in both UI stages with "npm error EEXIST: file already exists /usr/local/bin/yarn" on "npm install -... Build not verified; CI needs to re-run. |
 | #5796 | feat(gotenberg): add gotenberg image | success - Verified | Failing: Build Success, Build gotenberg / Build (linux/amd64), Build gotenberg / Build (linux/arm64), Build gotenberg / Gate |
-| #5794 | feat(openwebrxplus): add openwebrxplus image | failed - build | Failing: Build Success, Build openwebrxplus / Build (linux/amd64), Build openwebrxplus / Build (linux/arm64), Build openwebrxplus / Gate |
+| #5794 | feat(openwebrxplus): add openwebrxplus image | failed - build | Not fixed (failed): The build fails on both amd64 and arm64 in the apt-get install step (Dockerfile:32): python3-csdr 0.18.45 depends on python3 (<< 3.13), but the ghcr.i... |
 | #5792 | feat(opengl-desktop-g3): add opengl-desktop-g3 image | success - Weak | Failing: Build Success, Build opengl-desktop-g3 / Build (linux/amd64), Build opengl-desktop-g3 / Build (linux/arm64), Build opengl-desktop-g3 / Gate |
 | #5789 | feat(omada-controller): add omada-controller image | failed - run/test | Failing: Build Success, Build omada-controller / Build (linux/amd64), Build omada-controller / Build (linux/arm64), Build omada-controller / Gate |
 | #5786 | feat(obs-ndi): add obs-ndi image | success - Verified | Failing: Build Success, Build obs-ndi / Build (linux/amd64), Build obs-ndi / Gate |
@@ -445,33 +445,33 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5741 | feat(ecodms): add ecodms image | no checks | Failing: Build Success, Build ecodms / Gate, Build ecodms / Plan |
 | #5738 | feat(docuseal): add docuseal image | failed - run/test | Failing: Build Success, Build docuseal / Build (linux/amd64), Build docuseal / Build (linux/arm64), Build docuseal / Gate |
 | #5736 | feat(docker): add docker image | no checks | Failing: Build Success, Build docker / Build (linux/amd64), Build docker / Build (linux/arm64), Build docker / Gate |
-| #5733 | feat(damselfly): add damselfly image | failed - build | Failing: Build Success, Build damselfly / Build (linux/amd64), Build damselfly / Build (linux/arm64), Build damselfly / Gate |
-| #5730 | feat(codeproject-ai-server): add codeproject-ai-server image | failed - build | Failing: Build Success, Build codeproject-ai-server / Build (linux/amd64), Build codeproject-ai-server / Build (linux/arm64), Build codeproject-ai-server / Gate |
-| #5729 | feat(clamav): add clamav image | failed - build | Failing: Build Success, Build clamav / Build (linux/amd64), Build clamav / Build (linux/arm64), Build clamav / Gate |
+| #5733 | feat(damselfly): add damselfly image | failed - build | Not fixed (failed): The only failing check is "Build damselfly / Build (linux/arm64)" (run 46919235876, head ed5e440e7). |
+| #5730 | feat(codeproject-ai-server): add codeproject-ai-server image | retry | Fix pushed (8a145094a): The amd64 and arm64 Build jobs failed at the "Installing CodeProject.AI Server" Dockerfile step: `sha256sum: 'standard input': no properly formatted c... Build not verified; CI needs to re-run. |
+| #5729 | feat(clamav): add clamav image | failed - build | Not fixed (failed): The Build clamav (linux/amd64 and linux/arm64) jobs fail in run 46931710130 at the "Installing ClamAV" RUN step with "sha256sum: 'standard input': no ... |
 | #5726 | feat(bwapp): add bwapp image | failed - run/test | Failing: Build Success, Build bwapp / Build (linux/amd64), Build bwapp / Build (linux/arm64), Build bwapp / Gate |
 | #5725 | feat(browserless-chrome): add browserless-chrome image | failed - run/test | Failing: Build Success, Build browserless-chrome / Build (linux/arm64), Build browserless-chrome / Gate |
-| #5724 | feat(bitcoinwalletgui): add bitcoinwalletgui image | failed - build | Failing: Build Success, Build bitcoinwalletgui / Build (linux/amd64), Build bitcoinwalletgui / Build (linux/arm64), Build bitcoinwalletgui / Gate |
-| #5720 | feat(automatic-ripping-machine): add automatic-ripping-machine image | failed - build | Failing: Build Success, Build automatic-ripping-machine / Build (linux/amd64), Build automatic-ripping-machine / Build (linux/arm64), Build automatic-ripping-machine / Gate |
+| #5724 | feat(bitcoinwalletgui): add bitcoinwalletgui image | retry | Fix pushed (f3d14216b): Both Build (amd64 and arm64) jobs failed at the Bitcoin Core install step with "cp: cannot stat '/app/COPYING'". Build not verified; CI needs to re-run. |
+| #5720 | feat(automatic-ripping-machine): add automatic-ripping-machine image | retry | Fix pushed (3017899b9): Build failed on both amd64 and arm64 in the "install runtime packages" RUN step: pip could not build greenlet==3.1.1 (pinned in ARM's arm-dependencies... Build not verified; CI needs to re-run. |
 | #5716 | feat(alist): add alist image | success - Weak | Failing: Build Success, Build alist / Build (linux/amd64), Build alist / Build (linux/arm64), Build alist / Gate |
 | #5715 | feat(acestream): add acestream image | failed - run/test | Failing: Build Success, Build acestream / Build (linux/amd64), Build acestream / Gate |
 | #5710 | feat(send): add send image | success - Weak | Failing: Build Success, Build send / Build (linux/amd64), Build send / Build (linux/arm64), Build send / Gate |
 | #5709 | feat(mongo-express): add mongo-express image | success - Weak | Failing: Build Success, Build mongo-express / Build (linux/amd64), Build mongo-express / Build (linux/arm64), Build mongo-express / Gate |
 | #5708 | feat(external-dns): add external-dns image | failed - run/test | Failing: Build Success, Build external-dns / Build (linux/amd64), Build external-dns / Build (linux/arm64), Build external-dns / Gate |
 | #5707 | feat(crafty-4): add crafty-4 image | failed - run/test | Failing: Build Success, Build crafty-4 / Build (linux/amd64), Build crafty-4 / Build (linux/arm64), Build crafty-4 / Gate |
-| #5706 | feat(archiveteam-warrior): add archiveteam-warrior image | failed - build | Failing: Build Success, Build archiveteam-warrior / Build (linux/amd64), Build archiveteam-warrior / Build (linux/arm64), Build archiveteam-warrior / Gate |
-| #5705 | feat(youtubedl-material): add youtubedl-material image | failed - build | Failing: Build Success, Build youtubedl-material / Build (linux/amd64), Build youtubedl-material / Build (linux/arm64), Build youtubedl-material / Gate |
+| #5706 | feat(archiveteam-warrior): add archiveteam-warrior image | failed - build | Not fixed (failed): Build error on both amd64 and arm64 (run 46931124017, head ad16c690): the Dockerfile RUN step does `pip install /app/warrior-code2`, which fails with ... |
+| #5705 | feat(youtubedl-material): add youtubedl-material image | retry | Fix pushed (5244c8de2): The build failed in `npm install --omit=dev` at the youtube-dl postinstall (`node ./scripts/download.js`). Build not verified; CI needs to re-run. |
 | #5703 | feat(wizarr): add wizarr image | failed - run/test | Failing: Build Success, Build wizarr / Build (linux/amd64), Build wizarr / Build (linux/arm64), Build wizarr / Gate |
 | #5701 | feat(vaultwarden): add vaultwarden image | failed - run/test | Failing: Build Success, Build vaultwarden / Build (linux/arm64), Build vaultwarden / Gate |
-| #5699 | feat(twtxt): add twtxt image | failed - build | Failing: Build Success, Build twtxt / Build (linux/amd64), Build twtxt / Build (linux/arm64), Build twtxt / Gate |
+| #5699 | feat(twtxt): add twtxt image | failed - build | Not fixed (failed): Build twtxt (linux/arm64, run 46930514676 on head 3cffaa9a1) fails at Dockerfile stage build 2/4: `curl -fsSL .../github.com/prologic/twtxt/archive/re... |
 | #5695 | feat(terraria-tshock): add terraria-tshock image | failed - run/test | Failing: Build Success, Build terraria-tshock / Build (linux/amd64), Build terraria-tshock / Build (linux/arm64), Build terraria-tshock / Gate |
 | #5692 | feat(static): add static image | success - Weak | Failing: Build Success, Build static / Build (linux/amd64), Build static / Build (linux/arm64), Build static / Gate |
 | #5689 | feat(socials): add socials image | success - Verified | Failing: Build Success, Build socials / Build (linux/amd64), Build socials / Build (linux/arm64), Build socials / Gate |
 | #5688 | feat(smtp-relay): add smtp-relay image | failed - run/test | Failing: Build Success, Build smtp-relay / Build (linux/amd64), Build smtp-relay / Build (linux/arm64), Build smtp-relay / Gate |
-| #5686 | feat(shorturl): add shorturl image | failed - build | Failing: Build Success, Build shorturl / Build (linux/amd64), Build shorturl / Build (linux/arm64), Build shorturl / Gate |
+| #5686 | feat(shorturl): add shorturl image | retry | Fix pushed (0f4dacb3c): The failing check was the Build (amd64 and arm64) step. Build not verified; CI needs to re-run. |
 | #5684 | feat(rss-bridge): add rss-bridge image | no checks | Failing: Build Success, Build rss-bridge / Build (linux/amd64), Build rss-bridge / Build (linux/arm64), Build rss-bridge / Gate |
-| #5683 | feat(reubah): add reubah image | failed - build | Failing: Build Success, Build reubah / Build (linux/amd64), Build reubah / Build (linux/arm64), Build reubah / Gate |
+| #5683 | feat(reubah): add reubah image | retry | Fix pushed (147ba1536): The Build (linux/amd64 and arm64) job failed in the build stage: the pinned strukturag/libheif v1.16.2 Go binding does not compile under the golang:1.... Build not verified; CI needs to re-run. |
 | #5677 | feat(openbooks): add openbooks image | failed - run/test | Failing: Build Success, Build openbooks / Build (linux/amd64), Build openbooks / Build (linux/arm64), Build openbooks / Gate |
-| #5675 | feat(n8n): add n8n image | failed - build | Failing: Build Success, Build n8n / Build (linux/amd64), Build n8n / Build (linux/arm64), Build n8n / Gate |
+| #5675 | feat(n8n): add n8n image | retry | Fix pushed (9fd112234): Both amd64 and arm64 n8n builds failed in the same RUN step: npm install of @confluentinc/kafka-javascript builds its bundled librdkafka statically, a... Build not verified; CI needs to re-run. |
 | #5668 | feat(mealie): add mealie image | failed - run/test | Failing: Build Success, Build mealie / Build (linux/amd64), Build mealie / Build (linux/arm64), Build mealie / Gate |
 | #5667 | feat(maintainerr): add maintainerr image | failed - run/test | Failing: Build Success, Build maintainerr / Build (linux/amd64), Build maintainerr / Build (linux/arm64), Build maintainerr / Gate |
 | #5666 | feat(littlelink): add littlelink image | failed - run/test | Failing: Build Success, Build littlelink / Build (linux/amd64), Build littlelink / Build (linux/arm64), Build littlelink / Gate |
@@ -481,42 +481,42 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5659 | feat(kanboard): add kanboard image | failed - run/test | Failing: Build Success, Build kanboard / Build (linux/amd64), Build kanboard / Build (linux/arm64), Build kanboard / Gate |
 | #5654 | feat(homepage): add homepage image | failed - run/test | Failing: Build Success, Build homepage / Build (linux/amd64), Build homepage / Build (linux/arm64), Build homepage / Gate |
 | #5653 | feat(headlamp): add headlamp image | success - Issue | Failing: Build Success, Build headlamp / Build (linux/amd64), Build headlamp / Build (linux/arm64), Build headlamp / Gate |
-| #5651 | feat(hammond): add hammond image | failed - build | Failing: Build Success, Build hammond / Build (linux/amd64), Build hammond / Build (linux/arm64), Build hammond / Gate |
+| #5651 | feat(hammond): add hammond image | retry | Fix pushed (c6351a2cb): The failed build was the uibuild stage (Dockerfile line 45, `npm install && npm run build`). Build not verified; CI needs to re-run. |
 | #5646 | feat(etherpad): add etherpad image | failed - run/test | Failing: Build Success, Build etherpad / Build (linux/amd64), Build etherpad / Build (linux/arm64), Build etherpad / Gate |
-| #5645 | feat(double-take): add double-take image | failed - build | Failing: Build Success, Build double-take / Build (linux/amd64), Build double-take / Build (linux/arm64), Build double-take / Gate |
-| #5643 | feat(dashy): add dashy image | failed - build | Failing: Build Success, Build dashy / Build (linux/amd64), Build dashy / Build (linux/arm64), Build dashy / Gate |
-| #5637 | feat(comet): add comet image | failed - build | Failing: Build Success, Build comet / Build (linux/amd64), Build comet / Build (linux/arm64), Build comet / Gate |
+| #5645 | feat(double-take): add double-take image | retry | Fix pushed (288b249cf): The build failed in the frontend stage: `bun install --frozen-lockfile` (apps/double-take/Dockerfile line 70) rejected the upstream lockfile because p... Build not verified; CI needs to re-run. |
+| #5643 | feat(dashy): add dashy image | retry | Fix pushed (b9467c1fb): The dashy build stage failed with "corepack: command not found" (exit 127) at `corepack enable` in apps/dashy/Dockerfile. Build not verified; CI needs to re-run. |
+| #5637 | feat(comet): add comet image | retry | Fix pushed (a65d369): The amd64 and arm64 build of apps/comet failed because lxml 6.1.1 had no prebuilt wheel and was compiled from source without libxml2/libxslt developme... Build not verified; CI needs to re-run. |
 | #5635 | feat(bytestash): add bytestash image | success - Verified | Failing: Build Success, Build bytestash / Build (linux/amd64), Build bytestash / Build (linux/arm64), Build bytestash / Gate |
 | #5630 | feat(aurral): add aurral image | failed - run/test | Failing: Build Success, Build aurral / Build (linux/amd64), Build aurral / Build (linux/arm64), Build aurral / Gate |
-| #5627 | feat(agregarr): add agregarr image | failed - build | Failing: Build Success, Build agregarr / Build (linux/amd64), Build agregarr / Build (linux/arm64), Build agregarr / Gate |
+| #5627 | feat(agregarr): add agregarr image | retry | Fix pushed (6f099dcee): The "Build agregarr / Build (linux/amd64)" check failed in the Dockerfile build stage at `npm install -g corepack@0.34.7` with `npm error code EEXIST ... Build not verified; CI needs to re-run. |
 | #5624 | feat(photoshow): add photoshow image | failed - run/test | Failing: Build Success, Build photoshow / Build (linux/amd64), Build photoshow / Build (linux/arm64), Build photoshow / Gate |
 | #5620 | feat(headphones): add headphones image | failed - run/test | Failing: Build Success, Build headphones / Build (linux/amd64), Build headphones / Build (linux/arm64), Build headphones / Gate, Labeler |
 | #5618 | feat(embystat): add embystat image | success - Verified | Failing: Build Success, Build embystat / Build (linux/amd64), Build embystat / Build (linux/arm64), Build embystat / Gate, Labeler |
-| #5616 | feat(clarkson): add clarkson image | failed - build | Failing: Build Success, Build clarkson / Build (linux/amd64), Build clarkson / Build (linux/arm64), Build clarkson / Gate |
+| #5616 | feat(clarkson): add clarkson image | retry | Fix pushed (0ec1792ae): The Build (linux/amd64 and linux/arm64) jobs failed in the build stage at `ng build --prod`. Build not verified; CI needs to re-run. |
 | #5615 | feat(booksonic-air): add booksonic-air image | failed - run/test | Failing: Build Success, Build booksonic-air / Build (linux/amd64), Build booksonic-air / Build (linux/arm64), Build booksonic-air / Gate |
 | #5614 | feat(z80pack): add z80pack image | success - Verified | Failing: Build Success, Build z80pack / Build (linux/amd64), Build z80pack / Build (linux/arm64), Build z80pack / Gate |
 | #5612 | feat(yacy): add yacy image | success - Issue | Failing: Build Success, Build yacy / Build (linux/amd64), Build yacy / Build (linux/arm64), Build yacy / Gate |
 | #5611 | feat(wordpress): add wordpress image | failed - run/test | Failing: Build Success, Build wordpress / Build (linux/amd64), Build wordpress / Build (linux/arm64), Build wordpress / Gate |
 | #5610 | feat(wifi-card): add wifi-card image | success - Verified | Failing: Build Success, Build wifi-card / Build (linux/amd64), Build wifi-card / Build (linux/arm64), Build wifi-card / Gate |
-| #5609 | feat(whisper-asr-webservice): add whisper-asr-webservice image | failed - build | Failing: Build Success, Build whisper-asr-webservice / Build (linux/amd64), Build whisper-asr-webservice / Build (linux/arm64), Build whisper-asr-webservice / Gate |
+| #5609 | feat(whisper-asr-webservice): add whisper-asr-webservice image | retry | Fix pushed (ec47172cf): The Build (amd64 and arm64) failed at the RUN step: poetry install succeeded, then `install -D /app/LICENSE` failed with "cannot stat '/app/LICENSE'" ... Build not verified; CI needs to re-run. |
 | #5607 | feat(vertex): add vertex image | no checks | Failing: Build Success, Build vertex / Build (linux/amd64), Build vertex / Build (linux/arm64), Build vertex / Gate |
 | #5604 | feat(universal-media-server): add universal-media-server image | failed - run/test | Failing: Build Success, Build universal-media-server / Build (linux/amd64), Build universal-media-server / Build (linux/arm64), Build universal-media-server / Gate |
 | #5602 | feat(tubearchivist-redisjson): add tubearchivist-redisjson image | success - Weak | Failing: Build Success, Build tubearchivist-redisjson / Build (linux/amd64), Build tubearchivist-redisjson / Build (linux/arm64), Build tubearchivist-redisjson / Gate |
 | #5600 | feat(traccar): add traccar image | incomplete | Failing: Build Success, Build traccar / Build (linux/amd64), Build traccar / Build (linux/arm64), Build traccar / Gate |
-| #5599 | feat(tileserver-gl): add tileserver-gl image | failed - build | Failing: Build Success, Build tileserver-gl / Build (linux/amd64), Build tileserver-gl / Build (linux/arm64), Build tileserver-gl / Gate |
+| #5599 | feat(tileserver-gl): add tileserver-gl image | retry | Fix pushed (1ed9a619a): The amd64 and arm64 build failed in npm install: node-pre-gyp ran under the base image's Node 26 (/usr/local/bin/node) and got a 404 for the ABI 147 p... Build not verified; CI needs to re-run. |
 | #5598 | feat(teedy): add teedy image | success - Verified | Failing: Build Success, Build teedy / Build (linux/amd64), Build teedy / Build (linux/arm64), Build teedy / Gate |
-| #5594 | feat(snippet-box): add snippet-box image | failed - build | Failing: Build Success, Build snippet-box / Build (linux/amd64), Build snippet-box / Build (linux/arm64), Build snippet-box / Gate |
-| #5591 | feat(signal-cli-rest-api): add signal-cli-rest-api image | failed - build | Failing: Build Success, Build signal-cli-rest-api / Build (linux/amd64), Build signal-cli-rest-api / Build (linux/arm64), Build signal-cli-rest-api / Gate |
+| #5594 | feat(snippet-box): add snippet-box image | retry | Fix pushed (9bdb4f48d): The Build snippet-box jobs (amd64 and arm64) failed in the client build: node-sass 6 (from the pinned upstream client/package.json, "^6.0.1") could no... Build not verified; CI needs to re-run. |
+| #5591 | feat(signal-cli-rest-api): add signal-cli-rest-api image | retry | Fix pushed (37e1ad3f2): Build failed in the signal-cli JVM tarball step on both amd64 and arm64: "install: cannot stat '/app/signal-cli-0.14.8/LICENSE'", because the tarball ... Build not verified; CI needs to re-run. |
 | #5590 | feat(shapeshifter-obfuscator): add shapeshifter-obfuscator image | failed - run/test | Failing: Build Success, Build shapeshifter-obfuscator / Build (linux/amd64), Build shapeshifter-obfuscator / Build (linux/arm64), Build shapeshifter-obfuscator / Gate |
-| #5588 | feat(serpbear): add serpbear image | failed - build | Failing: Build Success, Build serpbear / Build (linux/amd64), Build serpbear / Build (linux/arm64), Build serpbear / Gate |
-| #5586 | feat(seedsync): add seedsync image | failed - build | Failing: Build Success, Build seedsync / Build (linux/amd64), Build seedsync / Gate |
+| #5588 | feat(serpbear): add serpbear image | retry | Fix pushed (8d7229c05): The amd64 and arm64 builds failed at `npm run build` ("Collecting page data"): `TypeError: Cannot read properties of undefined (reading 'prototype')` ... Build not verified; CI needs to re-run. |
+| #5586 | feat(seedsync): add seedsync image | retry | Fix pushed (8f106169d): The Build seedsync job failed in the Dockerfile's .deb download RUN step: `sha256sum -c` reported "no properly formatted checksum lines found" because... Build not verified; CI needs to re-run. |
 | #5583 | feat(rsshub): add rsshub image | success - Weak | Failing: Build Success, Build rsshub / Build (linux/amd64), Build rsshub / Gate |
-| #5581 | feat(remotely): add remotely image | failed - build | Failing: Build Success, Build remotely / Build (linux/amd64), Build remotely / Build (linux/arm64), Build remotely / Gate |
+| #5581 | feat(remotely): add remotely image | retry | Fix pushed (664829901): The failing check was "Build remotely / Build (linux/arm64)". Build not verified; CI needs to re-run. |
 | #5577 | feat(qbitrr): add qbitrr image | failed - run/test | Failing: Build Success, Build qbitrr / Build (linux/amd64), Build qbitrr / Build (linux/arm64), Build qbitrr / Gate |
 | #5576 | feat(pwm): add pwm image | failed - run/test | Failing: Build Success, Build pwm / Build (linux/amd64), Build pwm / Build (linux/arm64), Build pwm / Gate |
-| #5572 | feat(pretend-youre-xyzzy): add pretend-youre-xyzzy image | failed - build | Failing: Build Success, Build pretend-youre-xyzzy / Build (linux/amd64), Build pretend-youre-xyzzy / Build (linux/arm64), Build pretend-youre-xyzzy / Gate |
+| #5572 | feat(pretend-youre-xyzzy): add pretend-youre-xyzzy image | retry | Fix pushed (e197d3fbc): The failing check was "Build pretend-youre-xyzzy / Build (linux/amd64)": the Maven compile RUN in apps/pretend-youre-xyzzy/Dockerfile (line 36) exited... Build not verified; CI needs to re-run. |
 | #5571 | feat(portainer): add portainer image | success - Weak | Failing: Build Success, Build portainer / Build (linux/arm64), Build portainer / Gate |
-| #5566 | feat(photo-stream): add photo-stream image | failed - build | Failing: Build Success, Build photo-stream / Build (linux/amd64), Build photo-stream / Build (linux/arm64), Build photo-stream / Gate |
+| #5566 | feat(photo-stream): add photo-stream image | retry | Fix pushed (165183b78): The failing check is the Dockerfile build stage (both amd64 and arm64 "Build photo-stream" jobs). Build not verified; CI needs to re-run. |
 | #5563 | feat(peanut): add peanut image | failed - run/test | Failing: Build Success, Build peanut / Build (linux/amd64), Build peanut / Build (linux/arm64), Build peanut / Gate |
 | #5562 | feat(pasta): add pasta image | failed - run/test | Failing: Build Success, Build pasta / Build (linux/amd64), Build pasta / Build (linux/arm64), Build pasta / Gate |
 | #5561 | feat(tika): add tika image | success - Weak | Failing: Build Success, Build tika / Build (linux/amd64), Build tika / Build (linux/arm64), Build tika / Gate |
@@ -526,65 +526,65 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5553 | feat(myspeed): add myspeed image | no checks | Failing: Build Success, Build myspeed / Build (linux/amd64), Build myspeed / Build (linux/arm64), Build myspeed / Gate |
 | #5551 | feat(multi-scrobbler): add multi-scrobbler image | failed - run/test | Failing: Build Success, Build multi-scrobbler / Build (linux/amd64), Build multi-scrobbler / Build (linux/arm64), Build multi-scrobbler / Gate |
 | #5549 | feat(modsecurity-crs): add modsecurity-crs image | failed - run/test | Failing: Build Success, Build modsecurity-crs / Build (linux/amd64), Build modsecurity-crs / Build (linux/arm64), Build modsecurity-crs / Gate |
-| #5548 | feat(mininote): add mininote image | failed - build | Failing: Build Success, Build mininote / Build (linux/amd64), Build mininote / Build (linux/arm64), Build mininote / Gate |
+| #5548 | feat(mininote): add mininote image | retry | Fix pushed (a43a294f2): The Build mininote job failed at Dockerfile step 3 (`RUN npm install -g corepack@0.36.0`) with `npm error EEXIST: File exists: /usr/local/bin/yarn`, b... Build not verified; CI needs to re-run. |
 | #5547 | feat(metatube): add metatube image | failed - run/test | Failing: Build Success, Build metatube / Build (linux/amd64), Build metatube / Build (linux/arm64), Build metatube / Gate |
 | #5543 | feat(maloja): add maloja image | failed - run/test | Failing: Build Success, Build maloja / Build (linux/amd64), Build maloja / Build (linux/arm64), Build maloja / Gate |
-| #5542 | feat(mailpile): add mailpile image | failed - build | Failing: Build Success, Build mailpile / Build (linux/amd64), Build mailpile / Build (linux/arm64), Build mailpile / Gate |
+| #5542 | feat(mailpile): add mailpile image | retry | Fix pushed (42a755ab7): The amd64 and arm64 builds failed while pip built the pyDNS 2.3.6 sdist. Build not verified; CI needs to re-run. |
 | #5541 | feat(lyrion-music-server): add lyrion-music-server image | no checks | Failing: Build Success, Build lyrion-music-server / Build (linux/amd64), Build lyrion-music-server / Gate |
-| #5540 | feat(livestreamdvr): add livestreamdvr image | failed - build | Failing: Build Success, Build livestreamdvr / Build (linux/amd64), Build livestreamdvr / Build (linux/arm64), Build livestreamdvr / Gate |
-| #5539 | feat(lingva): add lingva image | failed - build | Failing: Build Success, Build lingva / Build (linux/amd64), Build lingva / Build (linux/arm64), Build lingva / Gate |
+| #5540 | feat(livestreamdvr): add livestreamdvr image | retry | Fix pushed (36363901e): The "Build livestreamdvr (amd64/arm64)" jobs failed at Dockerfile line 36 (build stage 4/5): `pipenv requirements --dev=false` exits 2 with "pipenv re... Build not verified; CI needs to re-run. |
+| #5539 | feat(lingva): add lingva image | retry | Fix pushed (0433c94c1): The Build lingva jobs (amd64 and arm64) failed at Dockerfile step [2/4]: `npm install -g yarn@1.22.22` returned EEXIST for /usr/local/bin/yarn, becaus... Build not verified; CI needs to re-run. |
 | #5538 | feat(libreddit): add libreddit image | success - Verified | Failing: Build Success, Build libreddit / Build (linux/arm64), Build libreddit / Gate |
-| #5537 | feat(lama-cleaner): add lama-cleaner image | failed - build | Failing: Build Success, Build lama-cleaner / Build (linux/amd64), Build lama-cleaner / Build (linux/arm64), Build lama-cleaner / Gate |
-| #5534 | feat(joplin-server): add joplin-server image | failed - build | Failing: Build Success, Build joplin-server / Build (linux/amd64), Build joplin-server / Build (linux/arm64), Build joplin-server / Gate |
+| #5537 | feat(lama-cleaner): add lama-cleaner image | failed - build | Not fixed (failed): Build fails on both amd64 and arm64 (run 46928096821, head d34886aef) at the `pip install "IOPaint==1.6.0"` step: pip has no cp315 wheel for the pinne... |
+| #5534 | feat(joplin-server): add joplin-server image | retry | Fix pushed (24eb357a4): The Build (amd64 and arm64) failed at Dockerfile stage [build 4/5] with "npm error EEXIST: file already exists /usr/local/bin/yarnpkg" during `npm ins... Build not verified; CI needs to re-run. |
 | #5532 | feat(jelu): add jelu image | success - Issue | Failing: Build Success, Build jelu / Build (linux/amd64), Build jelu / Build (linux/arm64), Build jelu / Gate |
 | #5526 | feat(guacamole): add guacamole image | failed - run/test | Failing: Build Success, Build guacamole / Build (linux/amd64), Build guacamole / Build (linux/arm64), Build guacamole / Gate |
 | #5525 | feat(grafana): add grafana image | success - Issue | Failing: Build Success, Build grafana / Build (linux/amd64), Build grafana / Build (linux/arm64), Build grafana / Gate |
-| #5523 | feat(go-playground): add go-playground image | failed - build | Failing: Build Success, Build go-playground / Build (linux/amd64), Build go-playground / Build (linux/arm64), Build go-playground / Gate |
+| #5523 | feat(go-playground): add go-playground image | retry | Fix pushed (2633917a0): The Build (amd64 and arm64) jobs failed in the UI stage at `yarn install`: package.json pins yarn@4.12.0 via "packageManager", but the base image only... Build not verified; CI needs to re-run. |
 | #5521 | feat(gaps): add gaps image | no checks | Failing: Build Success, Build gaps / Build (linux/amd64), Build gaps / Build (linux/arm64), Build gaps / Gate |
 | #5520 | feat(fotosho): add fotosho image | no checks | Failing: Build Success, Build fotosho / Build (linux/amd64), Build fotosho / Build (linux/arm64), Build fotosho / Gate |
 | #5519 | feat(flowise): add flowise image | no checks | Failing: Build Success, Build flowise / Build (linux/amd64), Build flowise / Build (linux/arm64), Build flowise / Gate |
 | #5518 | feat(flame): add flame image | failed - run/test | Failing: Build Success, Build flame / Build (linux/arm64), Build flame / Gate |
-| #5517 | feat(filestash): add filestash image | failed - build | Failing: Build Success, Build filestash / Build (linux/amd64), Build filestash / Build (linux/arm64), Build filestash / Gate |
+| #5517 | feat(filestash): add filestash image | failed - build | Not fixed (no-change-needed): The failing check is "Build filestash / Build (linux/amd64)" (run 46924583681, head f90556fb). |
 | #5516 | feat(fenrus): add fenrus image | failed - run/test | Failing: Build Success, Build fenrus / Build (linux/amd64), Build fenrus / Build (linux/arm64), Build fenrus / Gate |
 | #5514 | feat(fastcom-mqtt): add fastcom-mqtt image | failed - run/test | Failing: Build Success, Build fastcom-mqtt / Build (linux/amd64), Build fastcom-mqtt / Gate |
 | #5512 | feat(etesync): add etesync image | failed - run/test | Failing: Build Success, Build etesync / Build (linux/amd64), Build etesync / Build (linux/arm64), Build etesync / Gate |
 | #5508 | feat(dashmachine): add dashmachine image | failed - run/test | Failing: Build Success, Build dashmachine / Build (linux/amd64), Build dashmachine / Build (linux/arm64), Build dashmachine / Gate |
-| #5507 | feat(dailynotes): add dailynotes image | failed - build | Failing: Build Success, Build dailynotes / Build (linux/amd64), Build dailynotes / Build (linux/arm64), Build dailynotes / Gate |
+| #5507 | feat(dailynotes): add dailynotes image | retry | Fix pushed (b1e5e6498): The build failed in the pip install step: psycopg2-binary==2.9.10 (pulled in from upstream requirements.txt) has no cp315 wheel, so pip compiled it fr... Build not verified; CI needs to re-run. |
 | #5505 | feat(cryptofolio): add cryptofolio image | failed - run/test | Failing: Build Success, Build cryptofolio / Build (linux/amd64), Build cryptofolio / Build (linux/arm64), Build cryptofolio / Gate |
-| #5504 | feat(crypto-exchanges-gateway): add crypto-exchanges-gateway image | failed - build | Failing: Build Success, Build crypto-exchanges-gateway / Build (linux/amd64), Build crypto-exchanges-gateway / Build (linux/arm64), Build crypto-exchanges-gateway / Gate |
+| #5504 | feat(crypto-exchanges-gateway): add crypto-exchanges-gateway image | retry | Fix pushed (9df771e8a): The Build (linux/amd64 and arm64) check failed in the UI step of the Dockerfile: `npm install` in ui/ could not compile node-sass 6 (node-gyp "Complet... Build not verified; CI needs to re-run. |
 | #5502 | feat(cloudreve): add cloudreve image | success - Verified | Failing: Build Success, Build cloudreve / Build (linux/arm64), Build cloudreve / Gate |
 | #5500 | feat(ciao): add ciao image | success - Verified | Failing: Build Success, Build ciao / Build (linux/amd64), Build ciao / Build (linux/arm64), Build ciao / Gate |
-| #5499 | feat(chronos): add chronos image | failed - build | Failing: Build Success, Build chronos / Build (linux/amd64), Build chronos / Build (linux/arm64), Build chronos / Gate |
-| #5498 | feat(cadquery-server): add cadquery-server image | failed - build | Failing: Build Success, Build cadquery-server / Build (linux/amd64), Build cadquery-server / Build (linux/arm64), Build cadquery-server / Gate |
-| #5492 | feat(airdcpp-webclient): add airdcpp-webclient image | failed - build | Failing: Build Success, Build airdcpp-webclient / Build (linux/amd64), Build airdcpp-webclient / Build (linux/arm64), Build airdcpp-webclient / Gate |
+| #5499 | feat(chronos): add chronos image | retry | Fix pushed (e8e8d3d6c): The Build chronos (amd64 and arm64) job failed in the ui stage at `yarn install`: node-gyp threw `Can't find Python executable "python"` because the u... Build not verified; CI needs to re-run. |
+| #5498 | feat(cadquery-server): add cadquery-server image | retry | Fix pushed (b7924c191): Both Build (linux/amd64 and linux/arm64) jobs failed at the `uv pip install "cadquery-server[cadquery]==0.4.1"` step with "No solution found when reso... Build not verified; CI needs to re-run. |
+| #5492 | feat(airdcpp-webclient): add airdcpp-webclient image | retry | Fix pushed (db7ce2cb1): The failing check was Build (linux/arm64), the source compile of airdcpp-webclient 2.14.0 at CMake configure: "find_package(websocketpp) could not fin... Build not verified; CI needs to re-run. |
 | #5487 | feat(whoogle): add whoogle image | success - Verified | Failing: Build Success, Build whoogle / Build (linux/amd64), Build whoogle / Build (linux/arm64), Build whoogle / Gate |
 | #5483 | feat(timetagger): add timetagger image | success - Weak | Failing: Build Success, Build timetagger / Build (linux/amd64), Build timetagger / Build (linux/arm64), Build timetagger / Gate |
 | #5476 | feat(solidping): add solidping image | success - Verified | Failing: Build Success, Build solidping / Build (linux/amd64), Build solidping / Build (linux/arm64), Build solidping / Gate |
-| #5473 | feat(shlink-web-client): add shlink-web-client image | failed - build | Failing: Build Success, Build shlink-web-client / Build (linux/amd64), Build shlink-web-client / Build (linux/arm64), Build shlink-web-client / Gate |
+| #5473 | feat(shlink-web-client): add shlink-web-client image | retry | Fix pushed (5f008943f): The fetch stage ran `sha256sum -c` with an empty SHA256 build arg (apps/shlink-web-client/docker-bake.hcl default ""), which fails with "no properly f... Build not verified; CI needs to re-run. |
 | #5466 | feat(pvk-ii): add pvk-ii image | no checks | Failing: Build Success, Build pvk-ii / Build (linux/amd64), Build pvk-ii / Gate |
-| #5462 | feat(plextraktsync): add plextraktsync image | failed - build | Failing: Build Success, Build plextraktsync / Build (linux/amd64), Build plextraktsync / Build (linux/arm64), Build plextraktsync / Gate |
-| #5458 | feat(openttd): add openttd image | failed - build | Failing: Build Success, Build openttd / Build (linux/amd64), Build openttd / Build (linux/arm64), Build openttd / Gate |
-| #5439 | feat(kms): add kms image | failed - build | Failing: Build Success, Build kms / Build (linux/amd64), Build kms / Build (linux/arm64), Build kms / Gate |
+| #5462 | feat(plextraktsync): add plextraktsync image | retry | Fix pushed (d685c829d): The Build (amd64/arm64) job failed at the plextraktsync RUN step with "ERROR: Pipe to stdout was broken" from `pip show plextraktsync / grep -qx "Vers... Build not verified; CI needs to re-run. |
+| #5458 | feat(openttd): add openttd image | retry | Fix pushed (683bdfd17): Pushed a one-line bake fix for PR #5458, which removes the arm64 platform that cannot build. Build not verified; CI needs to re-run. |
+| #5439 | feat(kms): add kms image | retry | Fix pushed (9c17405b8): The Build kms job failed at Dockerfile step [3/6] with "ERROR: SHA256 build arg is required", because docker-bake.hcl left the SHA256 variable empty (... Build not verified; CI needs to re-run. |
 | #5428 | feat(garrysmod): add garrysmod image | failed - run/test | Failing: Build Success, Build garrysmod / Build (linux/amd64), Build garrysmod / Gate |
-| #5427 | feat(fossil): add fossil image | failed - build | Failing: Build Success, Build fossil / Build (linux/amd64), Build fossil / Gate |
-| #5418 | feat(dayofdefeatsource): add dayofdefeatsource image | failed - build | Failing: Build Success, Build dayofdefeatsource / Build (linux/amd64), Build dayofdefeatsource / Gate |
-| #5417 | feat(ctfd): add ctfd image | failed - build | Failing: Build Success, Build ctfd / Build (linux/amd64), Build ctfd / Build (linux/arm64), Build ctfd / Gate |
+| #5427 | feat(fossil): add fossil image | failed - build | Not fixed (failed): The failing check is "Build fossil / Build (linux/amd64)" (run 46727728430, head bfd046f2b). |
+| #5418 | feat(dayofdefeatsource): add dayofdefeatsource image | retry | Fix pushed (a5af6c70e): Build failed at the Dockerfile FROM: ghcr.io/trueforge-org/steamcmd:20180105-5build1 not found (failed to resolve source metadata). Build not verified; CI needs to re-run. |
+| #5417 | feat(ctfd): add ctfd image | retry | Fix pushed (325ae5859): The build failed at the CTFd pip install step on the python:3.15.2 base. Build not verified; CI needs to re-run. |
 | #5411 | feat(craftopia): add craftopia image | failed - run/test | Failing: Build Success, Build craftopia / Build (linux/amd64), Build craftopia / Gate |
-| #5407 | feat(chroma): add chroma image | failed - build | Failing: Build Success, Build chroma / Build (linux/amd64), Build chroma / Build (linux/arm64), Build chroma / Gate |
-| #5405 | feat(calendarr): add calendarr image | failed - build | Failing: Build Success, Build calendarr / Build (linux/amd64), Build calendarr / Build (linux/arm64), Build calendarr / Gate |
-| #5401 | feat(backrest): add backrest image | failed - build | Failing: Build Success, Build backrest / Build (linux/amd64), Build backrest / Build (linux/arm64), Build backrest / Gate |
-| #5387 | feat(alienswarm-reactivedrop): add alienswarm-reactivedrop image | failed - build | Failing: Build Success, Build alienswarm-reactivedrop / Build (linux/amd64), Build alienswarm-reactivedrop / Gate |
-| #5386 | feat(alienswarm): add alienswarm image | failed - build | Failing: Build Success, Build alienswarm / Build (linux/amd64), Build alienswarm / Gate |
+| #5407 | feat(chroma): add chroma image | retry | Fix pushed (c21f932f6): The amd64 and arm64 builds failed in pip install of chromadb==1.5.9 because its dependency onnxruntime>=1.14.1 has no wheel for the base image's Pytho... Build not verified; CI needs to re-run. |
+| #5405 | feat(calendarr): add calendarr image | retry | Fix pushed (d56fb80eb): The Build calendarr (amd64 and arm64) failure was "CALENDARR_SHA256: unbound variable" in the Dockerfile's RUN step. Build not verified; CI needs to re-run. |
+| #5401 | feat(backrest): add backrest image | retry | Fix pushed (ed2cd71d4): The amd64 and arm64 Build jobs failed in apps/backrest/Dockerfile at the restic step with "bzip2: command not found" (exit 127). Build not verified; CI needs to re-run. |
+| #5387 | feat(alienswarm-reactivedrop): add alienswarm-reactivedrop image | retry | Fix pushed (0ef843478): The build failed at metadata resolution of the FROM line `ghcr.io/trueforge-org/steamcmd:20180105-5build1` ("not found"). Build not verified; CI needs to re-run. |
+| #5386 | feat(alienswarm): add alienswarm image | retry | Fix pushed (6ea04a076): The Build alienswarm job failed at the Dockerfile FROM line: ghcr.io/trueforge-org/steamcmd:20180105-5build1 returns "not found" on GHCR, and the Gate... Build not verified; CI needs to re-run. |
 | #5384 | feat(pixapop): add pixapop image | retry | Plan failed on the old head: the draft files had been moved to apps/pixapop/, which has no Dockerfile. Pushed 244ac5bac (drafts restored) and 3a98e02aa (apps/pixapop matches main drafts, drafts unchanged). |
-| #5383 | feat(nntp2nntp): add nntp2nntp image | failed - build | Failing: Build Success, Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate |
-| #5377 | feat(wdosg): add wdosg image | failed - build | Failing: Build Success, Build wdosg / Build (linux/amd64), Build wdosg / Build (linux/arm64), Build wdosg / Gate |
-| #5337 | feat(ntfy): add ntfy image | failed - build | Failing: Build Success, Build ntfy / Build (linux/amd64), Build ntfy / Build (linux/arm64), Build ntfy / Gate |
-| #5334 | feat(crane): add crane image | failed - build | Failing: Build Success, Build crane / Build (linux/amd64), Build crane / Build (linux/arm64), Build crane / Gate |
-| #5326 | feat(import-ics): add import-ics image | failed - build | Failing: Build Success, Build import-ics / Build (linux/amd64), Build import-ics / Build (linux/arm64), Build import-ics / Gate |
-| #5321 | feat(guacd): add guacd image | failed - build | Failing: Build Success, Build guacd / Build (linux/amd64), Build guacd / Build (linux/arm64), Build guacd / Gate |
-| #5315 | feat(filebrowser): add filebrowser image | failed - build | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
-| #5311 | feat(dispatcharr): add dispatcharr image | failed - build | Failing: Build Success, Build dispatcharr / Build (linux/amd64), Build dispatcharr / Build (linux/arm64), Build dispatcharr / Gate |
-| #5299 | feat(filebrowser): add filebrowser image | failed - build | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
+| #5383 | feat(nntp2nntp): add nntp2nntp image | retry | Fix pushed (4d61ac912): The Build (amd64 and arm64) job failed at Dockerfile line 10-14: `cp "/tmp/nntp2nntp/nntp2nntp-0.3/LICENSE"` returned "cannot stat ... Build not verified; CI needs to re-run. |
+| #5377 | feat(wdosg): add wdosg image | retry | Fix pushed (4200656a8): The arm64 and amd64 image builds failed in `npm ci` because sqlite3@5 bundles node-gyp 8.x, whose gyp imports `distutils`. Build not verified; CI needs to re-run. |
+| #5337 | feat(ntfy): add ntfy image | retry | Fix pushed (39039ba46): The Build ntfy job failed in the "Installing ntfy" RUN step of apps/ntfy/Dockerfile: the release tarball was downloaded to /tmp/ntfy.tar.gz, but the c... Build not verified; CI needs to re-run. |
+| #5334 | feat(crane): add crane image | retry | Fix pushed (6db7e5f63): The build failed in the "install crane" RUN step on both amd64 and arm64: `sha256sum -c` looked for go-containerregistry_Linux_<arch>.tar.gz in /tmp, ... Build not verified; CI needs to re-run. |
+| #5326 | feat(import-ics): add import-ics image | retry | Fix pushed (c1cc590b9): The amd64 and arm64 builds failed at the supercronic install step in apps/import-ics/Dockerfile. Build not verified; CI needs to re-run. |
+| #5321 | feat(guacd): add guacd image | retry | Fix pushed (ecaec6dc8): The amd64 build failed in the libguac compile step: "'_XOPEN_SOURCE' redefined [-Werror]" (config.h defines 700, glibc features.h already defines 800)... Build not verified; CI needs to re-run. |
+| #5315 | feat(filebrowser): add filebrowser image | retry | Fix pushed (f44ad7e19): The build failed at the RUN step in apps/filebrowser/Dockerfile (both amd64 and arm64): the release tarball was saved as /tmp/fb.tar.gz, but the check... Build not verified; CI needs to re-run. |
+| #5311 | feat(dispatcharr): add dispatcharr image | retry | Fix pushed (8c0f452a4): The Build dispatcharr (amd64 and arm64) jobs failed with "ERROR: failed to solve: frontend: failed to resolve source metadata for docker.io/library/fr... Build not verified; CI needs to re-run. |
+| #5299 | feat(filebrowser): add filebrowser image | retry | Fix pushed (00048ec1f): The build failed on both amd64 and arm64 at the release checksum step: the tarball was downloaded to /tmp/fb.tar.gz, but the upstream checksum line na... Build not verified; CI needs to re-run. |
 | #4466 | feat(deps): update stashapp/stash v0.31.1 → v0.32.0 | retry (rebased on main, CI re-triggered) | Failing: Build Success, Build stash / Plan |
 
 ## failed - build
