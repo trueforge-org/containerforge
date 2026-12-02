@@ -31,9 +31,9 @@ RUN \
   unzip -q \
     /tmp/ytdl.zip -d \
     /tmp/ytdl && \
-  # UNVERIFIED: zip layout not inspected; this assumes the app root sits at the top of the archive.
+  # The release zip wraps everything in a single youtubedl-material/ directory.
   cp -a \
-    /tmp/ytdl/. \
+    /tmp/ytdl/youtubedl-material/. \
     /app/ && \
   echo "**** install python packages (yt-dlp, pycryptodomex) ****" && \
   python3 -m venv /app/venv && \
@@ -44,19 +44,17 @@ RUN \
     yt-dlp \
     pycryptodomex && \
   echo "**** install node dependencies ****" && \
-  # UNVERIFIED: skip if the release zip already ships node_modules and public/.
   cd /app && \
-  npm install --omit=dev && \
+  npm install --omit=dev --ignore-scripts && \
+  echo "**** point youtube-dl lib at yt-dlp (its postinstall binary download fails upstream) ****" && \
+  mkdir -p /app/node_modules/youtube-dl/bin && \
+  ln -s /app/venv/bin/yt-dlp /app/node_modules/youtube-dl/bin/youtube-dl && \
+  echo '{"exec":"youtube-dl"}' > /app/node_modules/youtube-dl/bin/details && \
   echo "**** link data paths into /config (targets are created in start.sh) ****" && \
   for d in appdata users subscriptions audio video; do \
     rm -rf /app/$d && \
     ln -s /config/$d /app/$d; \
   done && \
-  echo "**** install license ****" && \
-  # UNVERIFIED: license path inside the zip; upstream backend/package.json declares MIT.
-  if [ -f /tmp/ytdl/LICENSE ]; then \
-    install -D -m 0644 /tmp/ytdl/LICENSE /usr/share/licenses/youtubedl-material/LICENSE; \
-  fi && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
   apt-get clean && \

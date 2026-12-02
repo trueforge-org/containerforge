@@ -8,4 +8,5 @@ http:
   path: /
 filePaths:
 - /usr/bin/ffmpeg
-# UNVERIFIED: add /app/<entry file> and /app/venv/bin/yt-dlp once the zip layout and entry file are confirmed.
+- /app/app.js
+- /app/venv/bin/yt-dlp

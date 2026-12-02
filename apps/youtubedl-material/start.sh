@@ -12,6 +12,6 @@ mkdir -p \
 
 cd /app
 
-# UNVERIFIED: entry file (app.js) is not confirmed. Upstream `npm start` runs pm2-runtime, which is dropped here
-# so that node is PID 1 under exec. Confirm the entry in the v4.3.2 zip before the first build.
+# Upstream `npm start` runs pm2-runtime (pm2.config.js, script ./app.js); it is dropped here
+# so that node is PID 1 under exec.
 exec node app.js
