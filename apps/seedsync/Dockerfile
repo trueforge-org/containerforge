@@ -2,8 +2,8 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: sha256 of the amd64 .deb, computed locally on first fetch (no upstream checksum is published).
-ARG SEEDSYNC_DEB_SHA256=UNVERIFIED
+# sha256 of the amd64 .deb. Upstream publishes no checksum, so this was computed from the v0.8.6 release asset (14344966 bytes).
+ARG SEEDSYNC_DEB_SHA256=e6908237b7ff1cdeb1a6deb66baa54b74fb3107ee1e1147bc31dbd3376eea12a
 
 ENV HOME=/tmp
 USER root
