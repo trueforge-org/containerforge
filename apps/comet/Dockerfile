@@ -26,7 +26,7 @@ RUN curl -fsSL -o /tmp/comet.tar.gz "https://github.com/g0ldyy/comet/archive/ref
 RUN UV_CACHE_DIR=/tmp/uv-cache \
     UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT=/app/comet/.venv \
-    uv sync --frozen --no-install-project --project /tmp/src && \
+    uv sync --frozen --no-install-project --project /tmp/src --python python3 && \
     mkdir -p /app/comet /usr/share/licenses/comet && \
     cp -r /tmp/src/comet /app/comet/comet && \
     cp /tmp/src/LICENSE /usr/share/licenses/comet/LICENSE && \
