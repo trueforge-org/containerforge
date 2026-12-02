@@ -5,9 +5,9 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
+  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // The game version is not pinned: SteamCMD downloads the current dedicated server at start.
-  default = "20180105-5build1"
+  default = "20180105.0.0"
 }
 
 variable "LICENSE" {
