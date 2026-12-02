@@ -1,7 +1,7 @@
 # Nginx frontend only. The PHP-FPM half (upstream humhub-phponly, port 9000) is a separate container.
 # See plan section 10: this folder is the nginx sidecar, option (a).
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION=1.19.5
 
