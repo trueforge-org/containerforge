@@ -12,7 +12,7 @@ variable "VERSION" {
 
 variable "FILEFLOWS_SHA256" {
   // bump together with VERSION: the vendor download URL is not versioned
-  default = "44d76c2da29d6705b35953a46109deaca74d615b036deea1afdc5ad898134f42"
+  default = "7d2281c2ace91831e4a6eb78e793efc79e758462fa6f7f9f01ce6bf368d0edf1"
 }
 
 variable "LICENSE" {
