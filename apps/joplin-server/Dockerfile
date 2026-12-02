@@ -27,8 +27,8 @@ RUN echo "*** Fetching Joplin Server ${VERSION} source ***" && \
 # The ubuntu base's Node (26.x) no longer bundles Corepack, and its Yarn 1 symlinks would shadow Yarn 4.
 RUN echo "*** Installing dependencies ***" && \
   cd /tmp/joplin && \
-  npm install -g corepack@0.36.0 && \
   rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
+  npm install -g corepack@0.36.0 && \
   corepack enable && \
   yarn config set cacheFolder /tmp/yarn-cache && \
   yarn install --inline-builds && \
