@@ -19,9 +19,10 @@ RUN set -eux; \
     test "$(git -C /src/shapeshifter-dispatcher rev-parse HEAD)" = "401e1869e211f3dfbf627cd5e4d327ad3f91ea67"
 
 # UNVERIFIED: main package assumed at the repo root, as the upstream Dockerfile builds it (go build && go install).
+# Tag v3.0.1 ships no go.sum, so -mod=mod lets go add the missing checksums for the pinned go.mod versions (verified via GOSUMDB).
 RUN set -eux; \
     cd /src/shapeshifter-dispatcher; \
-    CGO_ENABLED=0 GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" \
+    GOFLAGS=-mod=mod CGO_ENABLED=0 GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" \
         -o /out/shapeshifter-dispatcher .; \
     rm -rf /tmp/go-cache /tmp/go
 
