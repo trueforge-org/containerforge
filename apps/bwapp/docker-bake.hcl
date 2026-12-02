@@ -10,8 +10,8 @@ variable "VERSION" {
 }
 
 variable "BWAPP_SHA256" {
-  // UNVERIFIED: sha256 of bWAPPv2.2.zip, computed at implementation time (SourceForge shows none)
-  default = ""
+  // sha256 of bWAPPv2.2.zip (15053995 bytes), computed from the SourceForge download (SourceForge publishes none)
+  default = "7302d76b37f70e58894605707160c9d0376ad5ac8c51e893a9abdb85f561f18c"
 }
 
 variable "LICENSE" {
