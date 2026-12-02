@@ -79,7 +79,7 @@ RUN \
     libqt6svg6 \
     libqt6dbus6 \
     libgl1-mesa-dri \
-    fonts-roboto-mono && \
+    fonts-dejavu-core && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=mediainfo-build /opt/mediainfo/ /opt/mediainfo/
