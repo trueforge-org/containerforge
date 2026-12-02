@@ -67,8 +67,8 @@ RUN apt-get update && \
         libpangocairo-1.0-0 \
         libpq5 \
         libsasl2-2 \
-        libxml2 \
-        libxmlsec1-openssl \
+        libxml2-16 \
+        libxmlsec1-openssl1 \
         libxslt1.1 \
         nginx \
         openssh-client \
