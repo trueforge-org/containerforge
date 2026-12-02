@@ -9,4 +9,3 @@ http:
   path: /health
 filePaths:
 - /app/linkding/manage.py
-- /usr/share/licenses/linkding/LICENSE
