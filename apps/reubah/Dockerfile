@@ -63,7 +63,7 @@ RUN \
     libheif1 \
     libreoffice \
     libwebp7 \
-    libx265-199 && \
+    libx265-215 && \
   apt-get clean && \
   rm -rf \
     /tmp/* \
