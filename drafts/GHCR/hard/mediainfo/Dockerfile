@@ -1,6 +1,6 @@
 # UNVERIFIED (initial draft): source build follows the plan. CMake flags, Qt6 and VNC
 # package names on ubuntu 26.04, install paths and licence file names are not checked yet.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS mediainfo-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS mediainfo-build
 
 ARG VERSION
 ARG MEDIAINFOLIB_VERSION
@@ -61,7 +61,7 @@ RUN \
   cp /tmp/src/MediaInfo-${VERSION}/LICENSE /opt/mediainfo/share/licenses/mediainfo/LICENSE-MediaInfo
 
 # UNVERIFIED: runtime package names for ubuntu 26.04 (Qt6, tinyxml2, Mesa, fonts, Xvfb and x11vnc).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 USER root
 
