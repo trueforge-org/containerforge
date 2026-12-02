@@ -8,10 +8,9 @@ USER root
 
 # UNVERIFIED: GitHub archive directory name (nntp2nntp-<tag>) and the Python 3 compatibility of the dependencies
 RUN set -eux; \
-    mkdir -p /tmp/nntp2nntp /usr/share/licenses/nntp2nntp; \
+    mkdir -p /tmp/nntp2nntp; \
     curl -fsSL -o /tmp/nntp2nntp/src.tar.gz "https://github.com/linuxserver/nntp2nntp/archive/${VERSION}.tar.gz"; \
     tar -xzf /tmp/nntp2nntp/src.tar.gz -C /tmp/nntp2nntp; \
-    cp "/tmp/nntp2nntp/nntp2nntp-${VERSION}/LICENSE" /usr/share/licenses/nntp2nntp/; \
     /app/venv/bin/python -m pip install --no-cache-dir /tmp/nntp2nntp/src.tar.gz service_identity; \
     rm -rf /tmp/*
 
