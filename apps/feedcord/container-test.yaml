@@ -2,7 +2,9 @@
 
 timeoutSeconds: 120
 runners:
+# UNVERIFIED: guessed expected output for dotnet --info; the runtime is the 9.0 channel from the Dockerfile. Not run.
 - entrypoint: /app/dotnet/dotnet --info
+  expectedOutput: Microsoft.NETCore.App 9.0
 filePaths:
 - /app/feedcord/FeedCord.dll
 - /app/dotnet/dotnet
