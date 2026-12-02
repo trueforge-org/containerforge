@@ -6,7 +6,12 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=agusalex/Notarius versioning=loose
-  default = "1.1"
+  default = "1.1-2"
+}
+
+variable "TOMCAT_VERSION" {
+  // renovate: datasource=maven depName=org.apache.tomcat:tomcat versioning=loose
+  default = "9.0.124"
 }
 
 variable "LICENSE" {
@@ -25,6 +30,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    TOMCAT_VERSION = "${TOMCAT_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
