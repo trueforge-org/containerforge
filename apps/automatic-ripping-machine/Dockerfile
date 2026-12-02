@@ -34,6 +34,15 @@ RUN \
   tar xzf \
     /tmp/arm.tar.gz -C \
     /app/arm --strip-components=1 && \
+  # arm-dependencies is a git submodule (not in the tag tarball); requirements.txt includes it.
+  # Pinned to the commit recorded for tag 2.25.0 in ARM's .gitmodules; update together with VERSION.
+  curl -fsSL -o \
+    /tmp/arm-dependencies.tar.gz \
+    "https://github.com/automatic-ripping-machine/arm-dependencies/archive/6434891c8cbc8c351a4b7b4198043a67246a4672.tar.gz" && \
+  mkdir -p /app/arm/arm-dependencies && \
+  tar xzf \
+    /tmp/arm-dependencies.tar.gz -C \
+    /app/arm/arm-dependencies --strip-components=1 && \
   echo "**** python venv (read-only at runtime) ****" && \
   python3 -m venv /app/venv-arm && \
   PIP_CACHE_DIR=/tmp/pip /app/venv-arm/bin/pip install --no-cache-dir -r /app/arm/requirements.txt && \
