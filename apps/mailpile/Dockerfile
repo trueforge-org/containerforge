@@ -20,6 +20,7 @@ RUN apt-get update \
     && mkdir -p /tmp/src \
     && tar -xzf /tmp/mailpile.tar.gz -C /tmp/src --strip-components=1 \
     && rm -f /tmp/mailpile.tar.gz \
+    && sed -i 's/^pyDNS$/py3dns==4.0.2/' /tmp/src/requirements.txt \
     && /app/venv/bin/pip install --no-cache-dir -r /tmp/src/requirements.txt \
     && mkdir -p /usr/share/licenses/mailpile \
     && cp /tmp/src/COPYING.md /usr/share/licenses/mailpile/COPYING.md \

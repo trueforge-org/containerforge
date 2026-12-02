@@ -9,9 +9,9 @@ variable "VERSION" {
   default = "1.0.0rc6"
 }
 
-// UNVERIFIED: compute from the downloaded tarball on the first build and pin here.
+// sha256 of the GitHub tag archive for VERSION. Upstream publishes no checksum, so this is computed from the archive.
 variable "MAILPILE_SHA256" {
-  default = "UNVERIFIED"
+  default = "db4ee7d43b049fe8ffbd99225e9be7c9d66258bb7d30636c3361de1f2a08e0e0"
 }
 
 // UNVERIFIED: AGPLv3 per the upstream repo (COPYING.md); confirm -only or -or-later.
