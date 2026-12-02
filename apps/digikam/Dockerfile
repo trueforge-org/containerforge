@@ -21,10 +21,6 @@ RUN echo "*** Installing digiKam ***" && \
   cd /tmp && \
   ./digikam.appimage --appimage-extract && \
   mv /tmp/squashfs-root /app/digikam && \
-  echo "*** Installing license ***" && \
-  LIC="$(find /app/digikam -maxdepth 3 \( -iname 'COPYING*' -o -iname 'LICENSE*' \) | head -n 1)" && \
-  test -n "$LIC" && \
-  install -Dm644 "$LIC" /usr/share/licenses/digikam/LICENSE && \
   echo "*** Cleaning Up ***" && \
   rm -f /tmp/digikam.appimage /tmp/digikam.appimage.sig && \
   chown -R apps:apps /app/digikam && chmod -R 755 /app/digikam
