@@ -10,4 +10,3 @@ http:
   path: /
 filePaths:
 - /app/yacy_search_server/startYACY.sh
-- /usr/share/licenses/yacy/LICENSE
