@@ -5,6 +5,7 @@ timeoutSeconds: 180
 # so port 8000 is not probed here. Full functional test is run by hand (see plan section 11).
 tcp:
 - port: '8888'
+- port: '8000'
 filePaths:
 - /usr/local/bin/cfssl
 - /usr/local/bin/cfssljson
