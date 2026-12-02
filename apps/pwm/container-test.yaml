@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/tomcat/webapps/ROOT
 - /app/tomcat/bin/catalina.sh
-- /usr/share/licenses/pwm/LICENSE
