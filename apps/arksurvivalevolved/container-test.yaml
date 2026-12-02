@@ -6,6 +6,9 @@ timeoutSeconds: 240
 mainRunner:
   enabled: false
 
+tcp:
+- port: "27020"
+
 runners:
 - entrypoint: ls /usr/local/bin/arkmanager /usr/local/share/steamcmd/steamcmd.sh /defaults/arkmanager.cfg /start.sh
   expectedOutput: /usr/local/bin/arkmanager
