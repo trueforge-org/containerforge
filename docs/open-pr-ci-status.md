@@ -10,10 +10,10 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Issue | 31 |
 | success - Verified | 20 |
 | success - Weak | 33 |
-| closed (duplicate) | 1 |
-| retry  | 45 |
+| closed (duplicate) | 4 |
+| retry  | 76 |
 | failed - build | 162 |
-| failed - lint | 34 |
+| failed - lint | 0 |
 | failed - plan | 0 |
 | success - pending log review | 0 |
 | failed - run/test | 221 |
@@ -278,70 +278,70 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5291 | feat(ddns-route53): add ddns-route53 image | closed (duplicate of #5310) | added expectedOutput "2.16.1" to the --version runner |
 | #5951 | feat(minecraft-proxy): add minecraft-proxy image | failed - build | none |
 | #5896 | feat(paperless-ngx): add paperless-ngx image | failed - build | none |
-| #5893 | feat(neverwinternights-ee): add neverwinternights-ee image | failed - lint | none |
+| #5893 | feat(neverwinternights-ee): add neverwinternights-ee image | retry | Lint fixed in 2b73baf69 (runner start.sh server binary error). Runtime not verified. |
 | #5884 | feat(linkwarden): add linkwarden image | failed - build | none |
-| #5853 | feat(affine): add affine image | failed - lint | none |
-| #5846 | feat(doublecommander): add doublecommander image | failed - lint | none |
+| #5853 | feat(affine): add affine image | retry | Lint fixed in 25186a8c1 (tcp 3010; probably skipped with mainRunner disabled). Stale comment remains. |
+| #5846 | feat(doublecommander): add doublecommander image | retry | Lint fixed in 10d08f570 (tcp 3000; may fail at run/test, display stack unverified). |
 | #5802 | feat(piaware): add piaware image | failed - build | none |
-| #5773 | feat(lemur-cfssl): add lemur-cfssl image | failed - lint | none |
-| #5758 | feat(ghostfolio): add ghostfolio image | failed - lint | none |
+| #5773 | feat(lemur-cfssl): add lemur-cfssl image | retry | Lint fixed in ecf98852d (tcp 8000; expected to fail at run/test, no LEMUR_DATABASE_URI). |
+| #5758 | feat(ghostfolio): add ghostfolio image | retry | Lint fixed in 6a46e670e (tcp 3333; probably skipped with mainRunner disabled). Narrowed comment lowercased. |
 | #5727 | feat(cannery): add cannery image | failed - build | none |
 | #5723 | feat(baserow): add baserow image | failed - build | none |
 | #5717 | feat(anonaddy): add anonaddy image | failed - build | added lowercase narrowed line at top |
 | #5714 | feat(volsync): add volsync image | failed - build | none |
-| #5673 | feat(minecraft-java): add minecraft-java image | failed - lint | none |
+| #5673 | feat(minecraft-java): add minecraft-java image | retry | Lint fixed in 9353469a6 (tcp 25565; expected to fail at run/test, no EULA). Stale comment remains. |
 | #5672 | feat(minecraft-bedrock): add minecraft-bedrock image | failed - build | none |
-| #5641 | feat(corekeeper): add corekeeper image | failed - lint | none |
+| #5641 | feat(corekeeper): add corekeeper image | retry | Lint fixed in 2f189c73f (runner start.sh STEAM_PASSWORD error). Runtime not verified. |
 | #5634 | feat(bookorbit): add bookorbit image | failed - build | none |
 | #5633 | feat(booklore): add booklore image | failed - build | none |
 | #5560 | feat(owi2plex): add owi2plex image | failed - build | none |
-| #5554 | feat(nightscout): add nightscout image | failed - lint | none |
-| #5544 | feat(mattermost): add mattermost image | failed - lint | added narrowed comment (postgresql dependency; test checks tcp and ping on 8065 and file paths) |
-| #5490 | feat(tauticord): add tauticord image | failed - lint | none |
+| #5554 | feat(nightscout): add nightscout image | retry | Lint fixed in 3421a0aed (tcp 1337; expected to fail at run/test, no mongo). Stale comment remains. |
+| #5544 | feat(mattermost): add mattermost image | retry | Lint fixed in a739e733a (narrowed postgresql comment). Narrowing preconditions UNVERIFIED. added narrowed comment (postgresql dependency; test checks tcp and ping on 8065 and file paths) |
+| #5490 | feat(tauticord): add tauticord image | retry | Lint fixed in dfb561027 (runner python imports, expectedOutput imports-ok; weak). Runtime not verified. |
 | #5485 | feat(unturned): add unturned image | failed - build | none |
 | #5481 | feat(survivethenights): add survivethenights image | failed - build | added runners block: entrypoint /scripts/survivethenights-start.sh with expectedOutput of its fail-first error line (STEAM_APP_IDS unset) |
 | #5479 | feat(stationeers): add stationeers image | failed - build | none |
 | #5474 | feat(slskd): add slskd image | failed - build | none |
 | #5469 | feat(rust): add rust image | failed - build | none |
 | #5464 | feat(postscriptum): add postscriptum image | failed - build | none |
-| #5460 | feat(pavlovvr): add pavlovvr image | failed - lint | none |
+| #5460 | feat(pavlovvr): add pavlovvr image | retry | Lint fixed in 37bec7bfd (runner head -n 1 start.sh, file check only; weak). Runtime not verified. |
 | #5459 | feat(palworld): add palworld image | failed - build | none |
-| #5457 | feat(onlinecheckyourserver): add onlinecheckyourserver image | failed - lint | none |
+| #5457 | feat(onlinecheckyourserver): add onlinecheckyourserver image | retry | Lint fixed in 0fb18b6c9 (runner start.sh PING_INTERVAL error). Runtime not verified. |
 | #5453 | feat(necesse): add necesse image | failed - build | none |
-| #5452 | feat(nebula-sync): add nebula-sync image | failed - lint | none |
-| #5449 | feat(mordhau): add mordhau image | failed - lint | none |
-| #5447 | feat(miniflux): add miniflux image | failed - lint | none |
+| #5452 | feat(nebula-sync): add nebula-sync image | retry | Lint fixed in 87888805a (runner start.sh PRIMARY error). Runtime not verified. |
+| #5449 | feat(mordhau): add mordhau image | retry | Lint fixed in 759cd56d5 (runner start.sh whitespace error). Runtime not verified. |
+| #5447 | feat(miniflux): add miniflux image | retry | Lint fixed in 751771782 (tcp 8080; may fail without DB). |
 | #5444 | feat(memories-of-mars): add memories-of-mars image | failed - build | none |
-| #5443 | feat(longvinter): add longvinter image | failed - lint | none |
+| #5443 | feat(longvinter): add longvinter image | retry | Lint fixed in c3acebdc3 (runner start.sh expected error). Runtime not verified. |
 | #5441 | feat(left4dead): add left4dead image | failed - build | none |
-| #5440 | feat(lastoasis): add lastoasis image | failed - lint | none |
+| #5440 | feat(lastoasis): add lastoasis image | retry | Lint fixed in 3c91f541a (runner start.sh GAME_ID=not-a-number). Runtime not verified. |
 | #5437 | feat(insurgencysandstorm): add insurgencysandstorm image | failed - build | none |
 | #5436 | feat(hurtworld): add hurtworld image | failed - build | none |
 | #5434 | feat(halflife2deathmatch): add halflife2deathmatch image | failed - build | none |
-| #5430 | feat(gitea): add gitea image | failed - lint | none |
-| #5429 | feat(gatus): add gatus image | failed - lint | none |
+| #5430 | feat(gitea): add gitea image | retry | Lint fixed in 64674357c (tcp 2222; may fail if SSH not enabled). Push retried after transient rejection. |
+| #5429 | feat(gatus): add gatus image | retry | Lint fixed in 3e657cc64 (runner gatus-sidecar --help). Runtime not verified. |
 | #5425 | feat(fistfuloffrags): add fistfuloffrags image | failed - build | none |
 | #5414 | feat(cssource): add cssource image | failed - build | none |
 | #5413 | feat(csgo): add csgo image | failed - build | none |
 | #5412 | feat(cs2): add cs2 image | failed - build | none |
-| #5403 | feat(bitmagnet): add bitmagnet image | failed - lint | added tcp probe on 3334 (settings tcp, docs and chart confirm tcp); added narrowed comment (postgresql) |
+| #5403 | feat(bitmagnet): add bitmagnet image | retry | Lint fixed in fdfc5144a (tcp 3334, narrowed postgresql). Tcp probe may fail without DB. Runtime not verified. added tcp probe on 3334 (settings tcp, docs and chart confirm tcp); added narrowed comment (postgresql) |
 | #5389 | feat(amule): add amule image | failed - build | none |
 | #5388 | feat(americasarmy-pg): add americasarmy-pg image | failed - build | none |
-| #5372 | feat(venstar2mqtt): add venstar2mqtt image | failed - lint | none |
-| #5360 | feat(storj-node): add storj-node image | failed - lint | none |
-| #5354 | feat(satisfactory): add satisfactory image | failed - lint | none |
-| #5353 | feat(s3sync): add s3sync image | failed - lint | none |
-| #5352 | feat(s3backup): add s3backup image | failed - lint | none |
-| #5347 | feat(radarrsync): add radarrsync image | failed - lint | none |
-| #5341 | feat(plex-auto-languages): add plex-auto-languages image | failed - lint | none |
-| #5319 | feat(godaddy-ddns): add godaddy-ddns image | failed - lint | none |
-| #5313 | feat(external-ip): add external-ip image | failed - lint | none |
-| #5309 | feat(cloudflared): add cloudflared image | failed - lint | none |
+| #5372 | feat(venstar2mqtt): add venstar2mqtt image | retry | Lint fixed in e3b5e4fed (runner node require hajl, expectedOutput hajl-ok; weak). Runtime not verified. |
+| #5360 | feat(storj-node): add storj-node image | retry | Lint fixed in 4ca4f89f0 (tcp 28967, 14002; expected to fail at run/test, no identity). |
+| #5354 | feat(satisfactory): add satisfactory image | retry | Lint fixed in bd1a0d57b (tcp 7777, 8888; likely fail at run/test during SteamCMD download). |
+| #5353 | feat(s3sync): add s3sync image | retry | Lint fixed in e5edefb42 (runner imports awscli, expectedOutput awscli-ok; weak). Runtime not verified. |
+| #5352 | feat(s3backup): add s3backup image | retry | Lint fixed in 8f29d3279 (healthCommands s3cmd --version, exit 0; weak). |
+| #5347 | feat(radarrsync): add radarrsync image | retry | Lint fixed in 01763fe88 (runner imports requests, expectedOutput requests-ok; weak). Runtime not verified. |
+| #5341 | feat(plex-auto-languages): add plex-auto-languages image | retry | Lint fixed in 0460a1992 (mainRunner.env dummy PLEX_URL/PLEX_TOKEN, tcp 9880). Runtime not verified. |
+| #5319 | feat(godaddy-ddns): add godaddy-ddns image | retry | Lint fixed in 183090318 (same as 5304). Runtime not verified. |
+| #5313 | feat(external-ip): add external-ip image | closed (duplicate of #5297; also copies a LICENSE file) | Lint fixed in ee1ab9bbb (same as 5297). Runtime not verified. |
+| #5309 | feat(cloudflared): add cloudflared image | closed (duplicate of #5279; also copies a LICENSE file) | Still failing lint: port-no-probe 20241 (same as 5279). |
 | #5308 | feat(arksurvivalevolved): add arksurvivalevolved image | failed - build | none |
-| #5304 | feat(godaddy-ddns): add godaddy-ddns image | failed - lint | none |
-| #5297 | feat(external-ip): add external-ip image | failed - lint | none |
-| #5279 | feat(cloudflared): add cloudflared image | failed - lint | none |
-| #5273 | feat(arksurvivalevolved): add arksurvivalevolved image | failed - lint | none |
+| #5304 | feat(godaddy-ddns): add godaddy-ddns image | closed (duplicate of #5319) | Lint fixed in 7bc826d8b (runner timeout 5 /start.sh, exit 124). Runtime not verified. |
+| #5297 | feat(external-ip): add external-ip image | retry | Lint fixed in 9e8f27411 (runner timeout 5 /start.sh, exit 124). Runtime not verified. |
+| #5279 | feat(cloudflared): add cloudflared image | retry | Lint fixed in b45282a04 (tcp 20241; expected to fail at run/test, no TUNNEL_TOKEN). |
+| #5273 | feat(arksurvivalevolved): add arksurvivalevolved image | retry | Lint fixed in cbb9ec0f7 (tcp 27020; mainRunner disabled so probe is skipped). Stale comments may remain. |
 | #5953 | feat(ersatztv): add ersatztv image | success - Issue | Failing: Build Success, Build ersatztv / Build (linux/amd64), Build ersatztv / Build (linux/arm64), Build ersatztv / Gate |
 | #5952 | feat(cloud9): add cloud9 image | retry | Plan failed on the old head: the draft files had been moved to apps/cloud9/, which has no Dockerfile. Pushed f88f72af7 (drafts restored from main; apps/cloud9 matches main drafts). |
 | #5949 | feat(pinry): add pinry image | failed - build | Failing: Build Success, Build pinry / Build (linux/amd64), Build pinry / Build (linux/arm64), Build pinry / Gate |
