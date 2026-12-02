@@ -22,9 +22,7 @@ RUN command -v yarn >/dev/null 2>&1 || npm install -g yarn; \
 # The bot writes its data under /app/data (README: /retrobot/data). Link it into /config at build time,
 # so the runtime never writes to /app. start.sh creates the target.
 # UNVERIFIED: the data path is documented in the README (volume mount), not confirmed in the source code.
-RUN mkdir -p /usr/share/licenses/retrobot && \
-    cp /app/LICENSE /usr/share/licenses/retrobot/LICENSE && \
-    ln -s /config/data /app/data && \
+RUN ln -s /config/data /app/data && \
     chown -R root:root /app && \
     chmod -R 755 /app && \
     rm -rf /tmp/* /var/tmp/*
