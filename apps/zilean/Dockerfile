@@ -44,10 +44,13 @@ COPY --from=build /src/requirements.txt /tmp/requirements.txt
 # UNVERIFIED: the libpython shared library package name for Ubuntu 26.04 and the pinned pip packages (loguru, rich, rank-torrent-name) install.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
+        build-essential \
         python3 \
+        python3-dev \
         python3-pip \
         libpython3-stdlib && \
     pip3 install --no-cache-dir --break-system-packages --target /app/python -r /tmp/requirements.txt && \
+    apt-get purge -y --auto-remove build-essential python3-dev && \
     python3 -c 'import os, sysconfig, sys; sys.exit(0 if os.path.isfile(os.path.join(sysconfig.get_config_var("LIBDIR"), sysconfig.get_config_var("INSTSONAME"))) else 1)' && \
     rm -rf /app/data && ln -s /config /app/data && \
     mkdir -p /usr/share/licenses/zilean && \
