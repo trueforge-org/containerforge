@@ -21,8 +21,8 @@ RUN echo "*** Installing Qt runtime libraries ***" && \
     libxkbcommon-x11-0 && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: the tarball layout (bin/, share/ and COPYING after --strip-components=1) is not confirmed for 32.x.
 # Checksum: the line for this tarball is checked against the upstream SHA256SUMS file.
+# The 32.1 tarball has no COPYING file, and license copies are not shipped in images, so none is extracted.
 RUN echo "*** Installing Bitcoin Core ${VERSION} ***" && \
   case "${TARGETARCH}" in \
     amd64) BTC_ARCH="x86_64-linux-gnu" ;; \
@@ -36,8 +36,6 @@ RUN echo "*** Installing Bitcoin Core ${VERSION} ***" && \
   curl -fsSL -o SHA256SUMS "https://bitcoincore.org/bin/bitcoin-core-${VERSION}/SHA256SUMS" && \
   grep -F "${TARBALL}" SHA256SUMS | sha256sum -c - && \
   tar xzf "${TARBALL}" --strip-components=1 -C /app && \
-  mkdir -p /usr/share/licenses/bitcoinwalletgui && \
-  cp /app/COPYING /usr/share/licenses/bitcoinwalletgui/COPYING && \
   cd / && \
   rm -rf /tmp/btc && \
   chown -R apps:apps /app

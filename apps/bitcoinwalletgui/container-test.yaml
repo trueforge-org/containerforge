@@ -7,7 +7,6 @@ tcp:
 filePaths:
 - /app/bin/bitcoin-qt
 - /app/bin/bitcoind
-- /usr/share/licenses/bitcoinwalletgui/COPYING
 runners:
 # UNVERIFIED: bitcoin-qt may not ship for aarch64. If it does not, arm64 is blocked.
 - entrypoint: /app/bin/bitcoin-cli --version
