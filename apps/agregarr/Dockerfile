@@ -11,6 +11,8 @@ RUN echo "*** Installing build dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     build-essential \
+    nodejs \
+    npm \
     python3 \
     libcairo2-dev \
     libpango1.0-dev \
@@ -29,6 +31,7 @@ RUN echo "*** Fetching Agregarr source ***" && \
 WORKDIR /tmp/src
 # Yarn release is taken from the repo's packageManager field via corepack (UNVERIFIED for this tag).
 RUN echo "*** Building Agregarr ***" && \
+  npm install -g corepack@0.34.7 && \
   corepack enable && \
   CYPRESS_INSTALL_BINARY=0 yarn install --frozen-lockfile --network-timeout 1000000 && \
   yarn build && \
