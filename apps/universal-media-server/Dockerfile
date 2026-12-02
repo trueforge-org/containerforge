@@ -24,26 +24,25 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/* \
  \
  # download the UMS release tarball for this architecture
- # UNVERIFIED: tarball internal layout (top-level folder, jar name); no checksum is published for this release
+ # the tarball wraps all files in a ums-${VERSION}/ folder (same for amd64 and arm64); no checksum is published for this release
  && case "${TARGETARCH}" in \
       amd64) arch=x86_64 ;; \
       arm64) arch=arm64 ;; \
       *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
- && mkdir -p /app/ums /tmp/ums-src \
+ && mkdir -p /app/ums \
  && curl -fsSL -o /tmp/ums.tgz \
       "https://github.com/UniversalMediaServer/UniversalMediaServer/releases/download/${VERSION}/UMS-Linux-${VERSION}-${arch}.tgz" \
- && tar -xzf /tmp/ums.tgz -C /tmp/ums-src \
- && cp -a /tmp/ums-src/. /app/ums/ \
- && rm -rf /tmp/ums.tgz /tmp/ums-src \
+ && tar -xzf /tmp/ums.tgz -C /app/ums --strip-components=1 \
+ && rm -f /tmp/ums.tgz \
  \
- # license: ship the upstream LICENSE with the software
+ # license: ship the upstream LICENSE.txt with the software
  && install -d /usr/share/licenses/universal-media-server \
- && if [ -f /app/ums/LICENSE ]; then \
-      cp /app/ums/LICENSE /usr/share/licenses/universal-media-server/LICENSE; \
+ && if [ -f /app/ums/LICENSE.txt ]; then \
+      cp /app/ums/LICENSE.txt /usr/share/licenses/universal-media-server/LICENSE; \
     else \
       curl -fsSL -o /usr/share/licenses/universal-media-server/LICENSE \
-        "https://raw.githubusercontent.com/UniversalMediaServer/UniversalMediaServer/${VERSION}/LICENSE"; \
+        "https://raw.githubusercontent.com/UniversalMediaServer/UniversalMediaServer/${VERSION}/LICENSE.txt"; \
     fi \
  \
  # permissions: /app stays read-only at runtime
