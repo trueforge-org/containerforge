@@ -21,7 +21,6 @@ RUN echo "**** install runtime packages ****" && \
     php8.5-intl \
     php8.5-mbstring \
     php8.5-pgsql \
-    php8.5-sodium \
     php8.5-xml \
     php8.5-zip && \
   rm -rf /var/lib/apt/lists/*
