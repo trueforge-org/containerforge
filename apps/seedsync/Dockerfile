@@ -9,12 +9,12 @@ ENV HOME=/tmp
 USER root
 
 # Only packages missing from the base (verify with dpkg -l on the first build).
-# UNVERIFIED: p7zip-rar availability on the Ubuntu base.
+# Ubuntu resolute (26.04) ships p7zip as 7zip (provides p7zip-full) and the RAR codec as 7zip-rar (multiverse).
 RUN apt-get update && apt-get install -y --no-install-recommends \
         lftp \
         openssh-client \
-        p7zip-full \
-        p7zip-rar \
+        7zip \
+        7zip-rar \
         bzip2 \
         curl \
         libnss-wrapper \
