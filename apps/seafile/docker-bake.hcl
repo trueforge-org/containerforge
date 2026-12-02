@@ -39,10 +39,10 @@ target "image-local" {
   tags = ["${APP}:${VERSION}"]
 }
 
+// amd64 only: seafileltd/seafile-mc:14.0.11 publishes no linux/arm64 manifest, and the server binaries copied from it are x86_64.
 target "image-all" {
   inherits = ["image"]
   platforms = [
-    "linux/amd64",
-    "linux/arm64"
+    "linux/amd64"
   ]
 }

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # Source stage: the upstream server tree from the official image, same version as VERSION.
-# UNVERIFIED: pin this stage by digest (docker buildx imagetools inspect seafileltd/seafile-mc:14.0.11).
+# Pinned to the amd64 manifest of the 14.0.11 index; the index has no linux/arm64 entry, so this image is amd64 only (see docker-bake.hcl).
 # renovate: datasource=docker depName=seafileltd/seafile-mc versioning=semver
 FROM docker.io/seafileltd/seafile-mc:14.0.11@sha256:7b809052450067bb5c508600409db261d3d498971b77c8ecd647ccaf079323f3 AS source
 
