@@ -24,7 +24,7 @@ RUN \
   echo "**** install (postinst must not start services during build) ****" && \
   printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d && \
   chmod 0755 /usr/sbin/policy-rc.d && \
-  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/kerio-connect.deb && \
+  KERIO_CONNECT_NOT_RUN=yes DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/kerio-connect.deb && \
   rm -f /usr/sbin/policy-rc.d /tmp/kerio-connect.deb && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
