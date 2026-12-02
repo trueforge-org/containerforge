@@ -31,6 +31,35 @@ RUN echo "*** Installing pdfium ***" && \
   find /tmp/pdfium -iname 'LICENSE*' -exec install -m 0644 {} /out/licenses/ \; && \
   rm -rf /tmp/pdfium /tmp/pdfium.zip
 
+# Ubuntu 26.04 only packages Ruby 3.3, but the upstream Gemfile pins ruby 4.0.10, so Ruby is built from the upstream source.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS ruby
+
+ARG RUBY_VERSION=4.0.10
+ARG RUBY_SHA256=b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1
+USER root
+
+RUN echo "*** Building Ruby ${RUBY_VERSION} ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    build-essential \
+    ca-certificates \
+    curl \
+    libffi-dev \
+    libssl-dev \
+    libyaml-dev \
+    zlib1g-dev && \
+  rm -rf /var/lib/apt/lists/* && \
+  curl -fsSL -o /tmp/ruby.tar.gz "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-${RUBY_VERSION}.tar.gz" && \
+  echo "${RUBY_SHA256}  /tmp/ruby.tar.gz" | sha256sum -c - && \
+  mkdir -p /tmp/ruby-src && \
+  tar xzf /tmp/ruby.tar.gz -C /tmp/ruby-src --strip-components=1 && \
+  cd /tmp/ruby-src && \
+  ./configure --prefix=/opt/ruby --disable-install-doc --disable-install-rdoc && \
+  make -j"$(nproc)" && \
+  make install && \
+  cd / && \
+  rm -rf /tmp/ruby.tar.gz /tmp/ruby-src
+
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION
@@ -41,7 +70,10 @@ ENV \
   NODE_ENV=production \
   BUNDLE_WITHOUT=development:test \
   BUNDLE_PATH=/app/vendor/bundle \
-  BUNDLE_APP_CONFIG=/tmp/bundle
+  BUNDLE_APP_CONFIG=/tmp/bundle \
+  PATH=/opt/ruby/bin:${PATH}
+
+COPY --from=ruby /opt/ruby /opt/ruby
 
 RUN echo "*** Installing build dependencies ***" && \
   apt-get update && \
@@ -54,8 +86,6 @@ RUN echo "*** Installing build dependencies ***" && \
     libvips-dev \
     libyaml-dev \
     nodejs \
-    ruby \
-    ruby-dev \
     yarnpkg && \
   rm -rf /var/lib/apt/lists/*
 
@@ -90,7 +120,10 @@ ENV \
   OPENSSL_CONF=/etc/openssl_legacy.cnf \
   VIPS_MAX_COORD=17000 \
   VIPS_BLOCK_UNTRUSTED=1 \
-  MALLOC_CONF=dirty_decay_ms:1000,narenas:2,background_thread:true
+  MALLOC_CONF=dirty_decay_ms:1000,narenas:2,background_thread:true \
+  PATH=/opt/ruby/bin:${PATH}
+
+COPY --from=ruby /opt/ruby /opt/ruby
 
 # UNVERIFIED: runtime packages. onnxruntime (libonnxruntime.so.1) is not packaged here yet and must be provided before the app can run.
 RUN echo "*** Installing runtime dependencies ***" && \
@@ -100,12 +133,14 @@ RUN echo "*** Installing runtime dependencies ***" && \
     fontconfig \
     fonts-crosextra-carlito \
     fonts-liberation \
+    libffi8 \
     libjemalloc2 \
     libleptonica6 \
     libpq5 \
+    libssl3t64 \
     libvips42t64 \
     libyaml-0-2 \
-    ruby && \
+    zlib1g && \
   rm -rf /var/lib/apt/lists/*
 
 # Upstream expects the legacy OpenSSL providers; content is from upstream's Alpine setup and UNVERIFIED for Ubuntu.
