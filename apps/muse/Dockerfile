@@ -15,7 +15,7 @@ RUN \
 
 RUN \
   echo "**** fetch source code ****" && \
-  npm install -g yarn@1.22.22 && \
+  npm install -g --force yarn@1.22.22 && \
   mkdir -p /tmp/src && \
   curl -fL -o /tmp/muse-src.tar.gz \
     "https://github.com/museofficial/muse/archive/refs/tags/${VERSION}.tar.gz" && \
