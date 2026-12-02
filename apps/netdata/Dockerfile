@@ -24,9 +24,9 @@ RUN \
     "https://github.com/netdata/netdata/releases/download/${VERSION}/netdata-${NETDATA_ARCH}-latest.gz.run" && \
   echo "${NETDATA_SHA256}  /tmp/netdata.gz.run" | sha256sum -c - && \
   chmod +x /tmp/netdata.gz.run && \
-  # UNVERIFIED: installer flags and install prefix for v2.13.0. Check `--help` in the first build round and set the target to /app/netdata.
-  /tmp/netdata.gz.run --accept --target /app/netdata && \
-  chown -R apps:apps /app/netdata && chmod -R 755 /app/netdata && \
+  # Extract the payload only. The installer refuses to run with --target/--keep, and the payload is hard-wired to the /opt/netdata prefix (wrappers and shebangs), so it cannot be relocated to /app.
+  /tmp/netdata.gz.run --accept --noexec --target /opt/netdata && \
+  chown -R apps:apps /opt/netdata && chmod -R 755 /opt/netdata && \
   echo "**** cleanup ****" && \
   rm -f /tmp/netdata.gz.run
 # UNVERIFIED: GPL-3.0 licence file from the installed tree; copy it to /usr/share/licenses/netdata/ once the path is confirmed.
