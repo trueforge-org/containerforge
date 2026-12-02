@@ -3,3 +3,8 @@
 filePaths:
 - /start.sh
 - /app/nebula-sync
+
+runners:
+- entrypoint: /start.sh
+  expectedOutput: "ERROR: set PRIMARY (url|password) or PRIMARY_FILE"
+  exitCode: 1
