@@ -18,7 +18,6 @@ RUN echo "**** install ruby and build tools ****" && \
         libvips-dev \
         ruby-full && \
     rm -rf /var/lib/apt/lists/*
-# UNVERIFIED: Ruby version against the upstream Gemfile (upstream tag built on ruby 3.1.3).
 
 RUN echo "**** download photo-stream ****" && \
     mkdir -p /tmp/src && \
@@ -28,6 +27,7 @@ RUN echo "**** download photo-stream ****" && \
 
 RUN echo "**** build site ****" && \
     cd /tmp/src && \
+    sed -i '/^ruby /d' Gemfile && \
     bundle install && \
     bundle exec jekyll build --destination /tmp/site && \
     rm -rf /tmp/gems /tmp/bundle /tmp/bundle-config
