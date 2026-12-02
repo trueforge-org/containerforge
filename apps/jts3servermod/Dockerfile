@@ -5,9 +5,9 @@ FROM ghcr.io/trueforge-org/java8:8@sha256:c3b5d515a5f2658b61680bbaff4cbb4a91b386
 
 # VERSION is the wrapper image tag (label only). The vendor zip is unversioned.
 ARG VERSION
-# UNVERIFIED: SHA-256 of the vendor zip. Not published upstream. Record it after one
-# download. The build stops while this is empty.
-ARG ZIP_SHA256=""
+# SHA-256 of the vendor zip (not published upstream). Recorded from one download on 2026-12-02.
+# Re-verify if the vendor zip changes. The build stops while this is empty.
+ARG ZIP_SHA256="4ec9c7825605f721dfc372047314ae5fb2e75f60688fb862be5841d0aa60f567"
 USER root
 
 ENV JTS3_JAVA_ARGS=-Xmx256M \
