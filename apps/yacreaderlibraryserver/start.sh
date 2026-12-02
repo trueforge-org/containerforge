@@ -4,5 +4,5 @@
 mkdir -p /config
 cd /config || exit 1
 
-# UNVERIFIED: the arguments that start the web server. Check the upstream wrapper's service run script before the first run.
-exec /app/bin/YACReaderLibraryServer
+# The server needs a command. "start" runs the server in the foreground (see --help in the CI log).
+exec /app/bin/YACReaderLibraryServer start
