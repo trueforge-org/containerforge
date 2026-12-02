@@ -9,7 +9,7 @@ USER root
 
 # amd64: release binary verified against the published .sha256
 # arm64: built from the tag with cargo
-# UNVERIFIED: arm64 cargo and rustc versions from Ubuntu 26.04, and whether the tag ships Cargo.lock (--locked needs it)
+# UNVERIFIED: arm64 cargo and rustc versions from Ubuntu 26.04
 # UNVERIFIED: the amd64 release asset is static (upstream builds a musl target); confirm with file/ldd
 # UNVERIFIED: the LICENSE path at the tag
 RUN echo "*** Installing libreddit ${VERSION} (${TARGETARCH}) ***" && \
@@ -28,7 +28,9 @@ RUN echo "*** Installing libreddit ${VERSION} (${TARGETARCH}) ***" && \
       mkdir -p /tmp/src && \
       curl -fsSL "https://github.com/libreddit/libreddit/archive/refs/tags/${VERSION}.tar.gz" \
         | tar xz -C /tmp/src --strip-components=1 && \
-      (cd /tmp/src && cargo build --release --locked) && \
+      (cd /tmp/src && \
+        sed -i "/^name = \"libreddit\"\$/{n;s/^version = .*/version = \"${VERSION#v}\"/}" Cargo.lock && \
+        cargo build --release --locked) && \
       install -m 0755 /tmp/src/target/release/libreddit /app/libreddit/libreddit ;; \
     *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
   esac && \
