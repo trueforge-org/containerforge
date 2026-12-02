@@ -10,4 +10,3 @@ http:
 filePaths:
 - /start.sh
 - /app/venv/bin/python
-- /usr/share/licenses/timetagger/LICENSE

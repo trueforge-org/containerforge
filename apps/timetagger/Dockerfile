@@ -17,14 +17,6 @@ RUN echo "*** Installing TimeTagger ***" && \
     uvicorn \
     uvloop \
     httptools && \
-  mkdir -p /usr/share/licenses/timetagger && \
-  LICENSE_FILE="$(find /app/venv -path '*timetagger*' -iname 'LICENSE*' -print -quit)" && \
-  if [ -n "${LICENSE_FILE}" ]; then \
-    cp "${LICENSE_FILE}" /usr/share/licenses/timetagger/LICENSE; \
-  else \
-    curl -fsSL -o /usr/share/licenses/timetagger/LICENSE \
-      "https://raw.githubusercontent.com/almarklein/timetagger/v${VERSION}/LICENSE"; \
-  fi && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
   rm -rf /root/.cache /tmp/* /var/lib/apt/lists/*
