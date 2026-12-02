@@ -1,15 +1,13 @@
 # Open PR CI status
 
-Status update: all 116 PRs from `success - Verified` and `success - Weak` are now merged. They are listed under `merged`.
-
 Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based on the check runs and status contexts attached to each PR's head commit. Successful PRs were then checked against their Test job logs and the app's `container-test.yaml`.
 
 | Status | Count |
 | --- | --- |
-| merged | 116 |
+| merged | 193 |
 | success - Issue | 33 |
-| success - Verified | 35 |
-| success - Weak | 43 |
+| success - Verified | 0 |
+| success - Weak | 0 |
 | closed (duplicate) | 4 |
 | retry  | 54 |
 | failed - build | 67 |
@@ -149,6 +147,83 @@ All PRs below were squash-merged after their CI status was checked. Previous ver
 | #5934 | watchyourlan | Weak | Port and files only. arp-scan discovery untested (UNVERIFIED comment says it may need host networking). |
 | #5935 | xteve | Weak | Proves port open and files exist only. UNVERIFIED port comment still in config. |
 | #5948 | suistartpage | Verified | Static nginx page; no body match, so a default page would also pass. Files checked. |
+| #5299 | filebrowser | Verified | Live GET /health returns 200 on amd64 and arm64; admin password printed to the ephemeral CI log (not a real secret, flagged). |
+| #5315 | filebrowser | Verified | Same config as 5299: live GET /health returns 200 on both arches; randomly generated admin password printed in the ephemeral CI log (not a real secret, flagged). |
+| #5369 | tvhproxy | Verified | Live GET /discover.json returns 200 on amd64 and arm64; tvheadend tuner path not tested (config says narrowed). |
+| #5401 | backrest | Verified | Live GET / returns 200 and TCP 9898 is open on both arches; app warns bundled restic 0.20.0 is newer than tested 0.19.1 (not asserted). |
+| #5476 | solidping | Verified | Live GET /api/mgmt/health returns 200; flag: generated first-login admin password is printed to the public CI log (throwaway instance). |
+| #5483 | timetagger | Verified | GET / on 8080 returns 200 on both arches; the UNVERIFIED comment on the response is stale. |
+| #5487 | whoogle | Verified | GET /healthz on 5000 returns 200 on both arches. |
+| #5500 | ciao | Verified | GET / on 3000 returns 200 with Puma listening on both arches. |
+| #5502 | cloudreve | Verified | GET / on 5212 returns 200 on both arches. |
+| #5538 | libreddit | Verified | HTTP 200 on /settings plus port and file checks pass on amd64 and arm64; the config notes content is not loaded. |
+| #5561 | tika | Verified | GET /tika returns 200 on amd64 and arm64; the UNVERIFIED comment in the config is stale and the run confirms it. |
+| #5571 | portainer | Verified | GET /api/status returns 200 on both arches; the app warns that this endpoint is deprecated, and the setup token printed to the CI log belongs to an ephemeral container (flagged, not exposed). |
+| #5583 | rsshub | Verified | GET / returns 200 on both arches; the UNVERIFIED comment is stale. |
+| #5598 | teedy | Verified | GET / returns 200 without PostgreSQL on both arches, with no app errors logged. |
+| #5605 | unmanic | Verified | GET / returns 200 on both arches; the UNVERIFIED comment is stale. |
+| #5610 | wifi-card | Verified | GET / returns 200 from nginx serving index.html on both arches; static page check. |
+| #5612 | yacy | Verified | GET / returns 200 on 8090 on both arches; the seed-list fetch failures in the log are CI network errors, not an app defect. |
+| #5614 | z80pack | Verified | GET / returns 200 on port 4200 on both arches, plus file checks. |
+| #5618 | embystat | Verified | GET / returns 200 on port 6555 on both arches; the XML key-encryptor warning is benign. |
+| #5622 | nano-wallet | Verified | GET / returns 200 on both arches; static UI check, no app errors. |
+| #5635 | bytestash | Verified | GET / returns 200 on port 5000 on both arches; the generated JWT secret is stored on disk, not printed. |
+| #5637 | comet | Verified | GET / returns 200 on port 8000 on both arches; the randomly generated admin password printed to the CI log is for an ephemeral container (flagged, not exposed). |
+| #5644 | docker-hub-rss | Verified | HTTP /info 200 on the app; stale UNVERIFIED comment ignored |
+| #5675 | n8n | Verified | GET /healthz returns 200 on both arches with binary and license file checks; no app errors in the log. |
+| #5689 | socials | Verified | GET / returns 200 on both arches with file checks; the app logs show it listening. |
+| #5692 | static | Verified | HTTP GET / 200 on the static server; stale UNVERIFIED comment ignored |
+| #5716 | alist | Verified | HTTP GET / 200 on the real app; placeholder comment is about timeout/config, ignored |
+| #5730 | codeproject-ai-server | Verified | GET / expects 200 and passes on both arches; the app logs show the server running with no errors. |
+| #5796 | gotenberg | Verified | Live API /health returns 200 on both amd64 and arm64; Gotenberg started and reported its version. |
+| #5889 | mkvtoolnix | Verified | HTTP GET / 200 on 5800 plus TCP 5800/5900 and binary file checks passed; X11VNC without a password is an app warning, not a test failure. |
+| #5892 | netdata | Verified | HTTP GET /api/v1/info 200 on 19999 passed on both arches; a benign unclaimed-cloud error is logged and ignored. |
+| #5905 | rflood | Verified | HTTP GET / 200 confirmed in the app log and the --help runner passed; the runner is help-only, so function is only partly shown. |
+| #5914 | shlink | Verified | HTTP GET /rest/health 200 on the app's own health endpoint passed on both arches. |
+| #5915 | shoko-server | Verified | HTTP GET /api/v3/Init/Status 200 on 8111 passed; the UNVERIFIED note covers timeoutSeconds only. |
+| #5936 | yacreaderlibraryserver | Verified | HTTP GET /v2/version 200 on 8080 passed on both arches. |
+| #5273 | arksurvivalevolved | Weak | File presence and arkmanager --version only; tcp 27020 is configured but skipped because the main runner is disabled. |
+| #5310 | ddns-route53 | Weak | File presence (including LICENSE), health green and --version output only; no DNS update run. |
+| #5326 | import-ics | Weak | Health commands only (python import of caldav/requests and pgrep supercronic); the ICS import job never runs. |
+| #5334 | crane | Weak | crane --help output and LICENSE file check only; no registry operation exercised. |
+| #5352 | s3backup | Weak | s3cmd --version exit 0 and file presence only; sync needs credentials and is untested. |
+| #5394 | arma3exilemod | Weak | ls of /defaults/server.cfg and file checks only; ExileMod and mariadb paths untested, UDP not probed. |
+| #5402 | barotrauma | Weak | File presence and ls of /start.sh only; server download and UDP ports not checked. |
+| #5406 | chivalry-medievalwarfare | Weak | File presence and ls of /start.sh only; UDP game ports have no probe. |
+| #5408 | citadel-forgedwithfire | Weak | File presence and ls of /start.sh only; a runner WARN raises timeoutSeconds 120 to 180. |
+| #5410 | conanexiles | Weak | Only file-exists checks and ls /start.sh; no game process or UDP port is checked. |
+| #5419 | daysofwar | Weak | Only file-exists checks and ls /start.sh; no game process or UDP port is checked. |
+| #5420 | dayz | Weak | Only file-exists checks and ls /start.sh; no game process or UDP port is checked. |
+| #5424 | dontstarvetogether | Weak | Only file-exists checks and ls /start.sh; no ports or game process are checked. |
+| #5485 | unturned | Weak | Only file checks and test -x on steamcmd; no game port or server process is checked. |
+| #5515 | feedcord | Weak | Only dotnet --info runtime string is matched; the app is not run and its 0-configs output is not checked. |
+| #5527 | guide2go | Weak | Only guide2go -h usage text is checked; mainRunner is disabled, so no real run. |
+| #5528 | hetzner-ddns | Weak | Checks binary presence, bash -n and the missing ZONE_NAME error; no DDNS update path is exercised. |
+| #5531 | iyuuplus | Weak | Only TCP 8787 is probed plus file checks; no HTTP request reaches the webman app. |
+| #5532 | jelu | Weak | Only a TCP port wait, two file checks and the docker healthcheck run; no HTTP request, so the app's function is not exercised. |
+| #5595 | st-reborn-server | Weak | Only file-exists checks and a shebang match on head -n 1 /start.sh pass; the server is never probed over TCP, HTTP or UDP, and the UNVERIFIED path comments remain. |
+| #5602 | tubearchivist-redisjson | Weak | Only TCP 6379 open and the redis binaries existing are checked; no PING or redis-cli command is run. |
+| #5710 | send | Weak | TCP port 1443 and one file check only; no HTTP or app-level request on either arch. |
+| #5724 | bitcoinwalletgui | Weak | ports and files plus bitcoin-cli --version only; app not exercised |
+| #5746 | ffmpeg-mkvdts2ac3 | Weak | ffmpeg -version expectedOutput matched, but version-only; directory watcher not exercised |
+| #5753 | flextv | Weak | TCP 8080 and file check only; the config notes the HTTP probe was not added. |
+| #5755 | freecad-desktop-g3 | Weak | TCP 3000/3001 and file checks only; no application-level request. |
+| #5759 | grafana-image-renderer | Weak | TCP 8081 and file checks only; config admits a real render is not tested. |
+| #5765 | intel-gpu-plugin | Weak | only -h help output and a file test; help-only runner |
+| #5774 | llalon-github-backup | Weak | git --version and an import check; import only |
+| #5779 | mixpost | Weak | Logs say "APP_URL and DB_PASSWORD must be set, serving a setup page"; checks are port, binary and file only. |
+| #5786 | obs-ndi | Weak | HTTP 200 on KasmVNC desktop is real, but logs say NDI runtime not installed (EULA gated) and NDI output is not exercised. |
+| #5792 | opengl-desktop-g3 | Weak | Only TCP 3000/3001 and file checks; no HTTP or app-level request. |
+| #5799 | phoronix-test-suite | Weak | php --version asserts PHP; version runner has no output match |
+| #5813 | seafile | Weak | TCP 8080 open while logs show "waiting for database mariadb:3306"; no app function is tested. |
+| #5819 | spotweb | Weak | Only the install wizard /install.php returns 200 (plus php --version); DB-backed pages not tested. |
+| #5829 | trango | Weak | Only TCP 8080/8443 and file checks; the Flask API is never requested. |
+| #5843 | chromium | Weak | Only TCP 3000/3001 and file checks; no browser or HTTP request made. |
+| #5860 | borg-server | Weak | Only TCP 2222 and file checks; the borg binary is never run. |
+| #5875 | handbrake | Weak | --version runner with expectedOutput; version-only, app not exercised (same as other version runners) |
+| #5909 | rustdesk | Weak | TCP port-open checks only; stale UNVERIFIED comment ignored |
+| #5932 | vintage-story | Weak | Only TCP 42420 listening and start.sh file checks ran; no game-protocol request was made. |
+| #5939 | zwavejs2mqtt | Weak | Only TCP 8091 and file checks passed; the app logs that the Z-Wave driver is not initialised, so function is not shown. |
 
 ## success - Issue
 
@@ -643,98 +718,6 @@ Failing Validate container-test.yaml, or another lint step. Where a PR also fail
 - #5311 feat(dispatcharr): add dispatcharr image — failing: Build dispatcharr / Test (linux/amd64), Build dispatcharr / Test (linux/arm64), Build dispatcharr / Gate
 - #5297 feat(external-ip): add external-ip image — failing: Build external-ip / Test (linux/arm64), Build external-ip / Gate
 - #4466 feat(deps): update stashapp/stash v0.31.1 → v0.32.0 — failing: Build stash / Test (linux/arm64), Build stash / Gate
-
-## success - Verified
-
-Log review of the 90 PRs that finished with no failures. Verified means a real HTTP, health or app-output check passed on the live app.
-
-| PR | App | Notes |
-| --- | --- | --- |
-| #5299 | filebrowser | Live GET /health returns 200 on amd64 and arm64; admin password printed to the ephemeral CI log (not a real secret, flagged). |
-| #5315 | filebrowser | Same config as 5299: live GET /health returns 200 on both arches; randomly generated admin password printed in the ephemeral CI log (not a real secret, flagged). |
-| #5369 | tvhproxy | Live GET /discover.json returns 200 on amd64 and arm64; tvheadend tuner path not tested (config says narrowed). |
-| #5401 | backrest | Live GET / returns 200 and TCP 9898 is open on both arches; app warns bundled restic 0.20.0 is newer than tested 0.19.1 (not asserted). |
-| #5476 | solidping | Live GET /api/mgmt/health returns 200; flag: generated first-login admin password is printed to the public CI log (throwaway instance). |
-| #5483 | timetagger | GET / on 8080 returns 200 on both arches; the UNVERIFIED comment on the response is stale. |
-| #5487 | whoogle | GET /healthz on 5000 returns 200 on both arches. |
-| #5500 | ciao | GET / on 3000 returns 200 with Puma listening on both arches. |
-| #5502 | cloudreve | GET / on 5212 returns 200 on both arches. |
-| #5538 | libreddit | HTTP 200 on /settings plus port and file checks pass on amd64 and arm64; the config notes content is not loaded. |
-| #5561 | tika | GET /tika returns 200 on amd64 and arm64; the UNVERIFIED comment in the config is stale and the run confirms it. |
-| #5571 | portainer | GET /api/status returns 200 on both arches; the app warns that this endpoint is deprecated, and the setup token printed to the CI log belongs to an ephemeral container (flagged, not exposed). |
-| #5583 | rsshub | GET / returns 200 on both arches; the UNVERIFIED comment is stale. |
-| #5598 | teedy | GET / returns 200 without PostgreSQL on both arches, with no app errors logged. |
-| #5605 | unmanic | GET / returns 200 on both arches; the UNVERIFIED comment is stale. |
-| #5610 | wifi-card | GET / returns 200 from nginx serving index.html on both arches; static page check. |
-| #5612 | yacy | GET / returns 200 on 8090 on both arches; the seed-list fetch failures in the log are CI network errors, not an app defect. |
-| #5614 | z80pack | GET / returns 200 on port 4200 on both arches, plus file checks. |
-| #5618 | embystat | GET / returns 200 on port 6555 on both arches; the XML key-encryptor warning is benign. |
-| #5622 | nano-wallet | GET / returns 200 on both arches; static UI check, no app errors. |
-| #5635 | bytestash | GET / returns 200 on port 5000 on both arches; the generated JWT secret is stored on disk, not printed. |
-| #5637 | comet | GET / returns 200 on port 8000 on both arches; the randomly generated admin password printed to the CI log is for an ephemeral container (flagged, not exposed). |
-| #5644 | docker-hub-rss | HTTP /info 200 on the app; stale UNVERIFIED comment ignored |
-| #5675 | n8n | GET /healthz returns 200 on both arches with binary and license file checks; no app errors in the log. |
-| #5689 | socials | GET / returns 200 on both arches with file checks; the app logs show it listening. |
-| #5692 | static | HTTP GET / 200 on the static server; stale UNVERIFIED comment ignored |
-| #5716 | alist | HTTP GET / 200 on the real app; placeholder comment is about timeout/config, ignored |
-| #5730 | codeproject-ai-server | GET / expects 200 and passes on both arches; the app logs show the server running with no errors. |
-| #5796 | gotenberg | Live API /health returns 200 on both amd64 and arm64; Gotenberg started and reported its version. |
-| #5889 | mkvtoolnix | HTTP GET / 200 on 5800 plus TCP 5800/5900 and binary file checks passed; X11VNC without a password is an app warning, not a test failure. |
-| #5892 | netdata | HTTP GET /api/v1/info 200 on 19999 passed on both arches; a benign unclaimed-cloud error is logged and ignored. |
-| #5905 | rflood | HTTP GET / 200 confirmed in the app log and the --help runner passed; the runner is help-only, so function is only partly shown. |
-| #5914 | shlink | HTTP GET /rest/health 200 on the app's own health endpoint passed on both arches. |
-| #5915 | shoko-server | HTTP GET /api/v3/Init/Status 200 on 8111 passed; the UNVERIFIED note covers timeoutSeconds only. |
-| #5936 | yacreaderlibraryserver | HTTP GET /v2/version 200 on 8080 passed on both arches. |
-
-## success - Weak
-
-Log review found the tests pass but only prove a port, file, import or version. The app itself is not exercised.
-
-| PR | App | Notes |
-| --- | --- | --- |
-| #5273 | arksurvivalevolved | File presence and arkmanager --version only; tcp 27020 is configured but skipped because the main runner is disabled. |
-| #5291 | ddns-route53 | File presence, health green and --version output only; no DNS update run, and the version UNVERIFIED comment is stale. |
-| #5310 | ddns-route53 | File presence (including LICENSE), health green and --version output only; no DNS update run. |
-| #5326 | import-ics | Health commands only (python import of caldav/requests and pgrep supercronic); the ICS import job never runs. |
-| #5334 | crane | crane --help output and LICENSE file check only; no registry operation exercised. |
-| #5352 | s3backup | s3cmd --version exit 0 and file presence only; sync needs credentials and is untested. |
-| #5394 | arma3exilemod | ls of /defaults/server.cfg and file checks only; ExileMod and mariadb paths untested, UDP not probed. |
-| #5402 | barotrauma | File presence and ls of /start.sh only; server download and UDP ports not checked. |
-| #5406 | chivalry-medievalwarfare | File presence and ls of /start.sh only; UDP game ports have no probe. |
-| #5408 | citadel-forgedwithfire | File presence and ls of /start.sh only; a runner WARN raises timeoutSeconds 120 to 180. |
-| #5410 | conanexiles | Only file-exists checks and ls /start.sh; no game process or UDP port is checked. |
-| #5419 | daysofwar | Only file-exists checks and ls /start.sh; no game process or UDP port is checked. |
-| #5420 | dayz | Only file-exists checks and ls /start.sh; no game process or UDP port is checked. |
-| #5424 | dontstarvetogether | Only file-exists checks and ls /start.sh; no ports or game process are checked. |
-| #5485 | unturned | Only file checks and test -x on steamcmd; no game port or server process is checked. |
-| #5515 | feedcord | Only dotnet --info runtime string is matched; the app is not run and its 0-configs output is not checked. |
-| #5527 | guide2go | Only guide2go -h usage text is checked; mainRunner is disabled, so no real run. |
-| #5528 | hetzner-ddns | Checks binary presence, bash -n and the missing ZONE_NAME error; no DDNS update path is exercised. |
-| #5531 | iyuuplus | Only TCP 8787 is probed plus file checks; no HTTP request reaches the webman app. |
-| #5532 | jelu | Only a TCP port wait, two file checks and the docker healthcheck run; no HTTP request, so the app's function is not exercised. |
-| #5595 | st-reborn-server | Only file-exists checks and a shebang match on head -n 1 /start.sh pass; the server is never probed over TCP, HTTP or UDP, and the UNVERIFIED path comments remain. |
-| #5602 | tubearchivist-redisjson | Only TCP 6379 open and the redis binaries existing are checked; no PING or redis-cli command is run. |
-| #5710 | send | TCP port 1443 and one file check only; no HTTP or app-level request on either arch. |
-| #5724 | bitcoinwalletgui | ports and files plus bitcoin-cli --version only; app not exercised |
-| #5746 | ffmpeg-mkvdts2ac3 | ffmpeg -version expectedOutput matched, but version-only; directory watcher not exercised |
-| #5753 | flextv | TCP 8080 and file check only; the config notes the HTTP probe was not added. |
-| #5755 | freecad-desktop-g3 | TCP 3000/3001 and file checks only; no application-level request. |
-| #5759 | grafana-image-renderer | TCP 8081 and file checks only; config admits a real render is not tested. |
-| #5765 | intel-gpu-plugin | only -h help output and a file test; help-only runner |
-| #5774 | llalon-github-backup | git --version and an import check; import only |
-| #5779 | mixpost | Logs say "APP_URL and DB_PASSWORD must be set, serving a setup page"; checks are port, binary and file only. |
-| #5786 | obs-ndi | HTTP 200 on KasmVNC desktop is real, but logs say NDI runtime not installed (EULA gated) and NDI output is not exercised. |
-| #5792 | opengl-desktop-g3 | Only TCP 3000/3001 and file checks; no HTTP or app-level request. |
-| #5799 | phoronix-test-suite | php --version asserts PHP; version runner has no output match |
-| #5813 | seafile | TCP 8080 open while logs show "waiting for database mariadb:3306"; no app function is tested. |
-| #5819 | spotweb | Only the install wizard /install.php returns 200 (plus php --version); DB-backed pages not tested. |
-| #5829 | trango | Only TCP 8080/8443 and file checks; the Flask API is never requested. |
-| #5843 | chromium | Only TCP 3000/3001 and file checks; no browser or HTTP request made. |
-| #5860 | borg-server | Only TCP 2222 and file checks; the borg binary is never run. |
-| #5875 | handbrake | --version runner with expectedOutput; version-only, app not exercised (same as other version runners) |
-| #5909 | rustdesk | TCP port-open checks only; stale UNVERIFIED comment ignored |
-| #5932 | vintage-story | Only TCP 42420 listening and start.sh file checks ran; no game-protocol request was made. |
-| #5939 | zwavejs2mqtt | Only TCP 8091 and file checks passed; the app logs that the Z-Wave driver is not initialised, so function is not shown. |
 
 ## Still going
 
