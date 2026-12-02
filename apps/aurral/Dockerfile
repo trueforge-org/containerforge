@@ -10,8 +10,7 @@ ENV HOME=/tmp \
     XDG_CACHE_HOME=/tmp \
     TMPDIR=/tmp \
     npm_config_cache=/tmp/npm \
-    PNPM_HOME=/tmp/pnpm \
-    COREPACK_HOME=/tmp/corepack
+    PNPM_HOME=/tmp/pnpm
 
 # Source archive. UNVERIFIED: curl must exist in the base image.
 FROM node-base AS source
@@ -21,7 +20,7 @@ RUN mkdir -p /src \
     && curl -fL "https://github.com/lklynet/aurral/archive/refs/tags/v${VERSION}.tar.gz" \
         | tar xz -C /src --strip-components=1
 
-# Frontend build. pnpm version comes from the repo packageManager field via corepack (UNVERIFIED).
+# Frontend build. pnpm is pinned to the repo packageManager field (v3.2.0). Node 25+ no longer bundles corepack, so npm installs it.
 FROM source AS frontend
 ARG APP_VERSION
 ARG GITHUB_REPO=lklynet/aurral
@@ -30,14 +29,14 @@ ENV VITE_APP_VERSION=${APP_VERSION} \
     VITE_GITHUB_REPO=${GITHUB_REPO} \
     VITE_RELEASE_CHANNEL=${RELEASE_CHANNEL}
 WORKDIR /src
-RUN corepack enable \
+RUN npm install -g pnpm@12.24.0 \
     && pnpm install --frozen-lockfile --filter aurral-frontend \
     && pnpm --filter aurral-frontend run build
 
 # Production backend dependencies. UNVERIFIED: upstream uses the vite-plus (vp) CLI; this uses pnpm.
 FROM source AS backend-deps
 WORKDIR /src
-RUN corepack enable \
+RUN npm install -g pnpm@12.24.0 \
     && pnpm install --frozen-lockfile --prod --filter aurral --filter aurral-backend \
     && cd backend \
     && node -e "require('sharp')"
