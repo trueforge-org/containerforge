@@ -7,9 +7,12 @@ USER root
 
 ENV NODE_ENV=production
 
-# Node 22 from the Ubuntu archive. The python base ships Node 26, which is outside the
-# tileserver-gl engines range and has no @maplibre/maplibre-gl-native prebuilt (ABI 147 returns 404).
+# Node 22 from the Ubuntu archive. The base image also ships Node 26 in /usr/local/bin, which is
+# outside the tileserver-gl engines range and has no @maplibre/maplibre-gl-native prebuilt (ABI 147 returns 404).
 # maplibre-native publishes prebuilts for ABI 127 (Node 22) and 137 (Node 24) only.
+# /usr/bin goes first on PATH so node and npm resolve to the Ubuntu Node 22 install.
+ENV PATH=/usr/bin:${PATH}
+
 # Runtime libraries for server-side rendering.
 RUN set -eux; \
     apt-get update; \
