@@ -23,7 +23,7 @@ RUN \
   tar xzf /tmp/peppermint.tar.gz -C /app/peppermint --strip-components=1 && \
   echo "**** build api ****" && \
   cd /app/peppermint/apps/api && \
-  npm install && \
+  npm install --legacy-peer-deps && \
   npx prisma generate && \
   npm run build && \
   echo "**** build client ****" && \
