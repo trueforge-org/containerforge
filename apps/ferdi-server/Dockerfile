@@ -1,10 +1,12 @@
 # hadolint ignore=DL3007
 # UNVERIFIED: the upstream Dockerfile builds on alpine (musl). This draft builds on glibc, so the native sqlite3 module is rebuilt here.
-# UNVERIFIED: the exact node version in the base. engines.node is 24.22.1 in the tag, so run `node -v` once.
+# The python base ships Node v26, but the tag pins engines.node exactly, and Adonis refuses to build on any other version.
+# The exact Node from the tag's engines.node is therefore installed in both stages under /opt/node.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 ARG SOURCE_SHA256
+ARG TARGETARCH
 
 USER root
 WORKDIR /app
@@ -24,6 +26,21 @@ RUN curl -fsSL "https://github.com/ferdium/ferdium-server/archive/refs/tags/v${V
     mkdir -p /app/ferdi-server && \
     tar xzf /tmp/ferdium-server.tar.gz --strip-components=1 -C /app/ferdi-server && \
     rm -f /tmp/ferdium-server.tar.gz
+
+# Node version from the tag's package.json (engines.node), so it follows VERSION. Read with python3 before any node exists.
+# The tarball is checked against the SHASUMS256.txt that nodejs.org publishes for that version.
+RUN set -eux; \
+    node_version="$(python3 -c 'import json; print(json.load(open("/app/ferdi-server/package.json"))["engines"]["node"])')"; \
+    case "${node_version}" in ""|*[!0-9.]*) echo "unexpected engines.node: ${node_version}" >&2; exit 1 ;; esac; \
+    case "${TARGETARCH}" in amd64) node_arch=x64 ;; arm64) node_arch=arm64 ;; *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; esac; \
+    cd /tmp; \
+    curl -fsSLO "https://nodejs.org/dist/v${node_version}/node-v${node_version}-linux-${node_arch}.tar.gz"; \
+    curl -fsSLO "https://nodejs.org/dist/v${node_version}/SHASUMS256.txt"; \
+    grep " node-v${node_version}-linux-${node_arch}.tar.gz\$" SHASUMS256.txt | sha256sum -c -; \
+    mkdir -p /opt/node; \
+    tar xzf "node-v${node_version}-linux-${node_arch}.tar.gz" -C /opt/node --strip-components=1 --no-same-owner; \
+    rm -f /tmp/node-v*.tar.gz /tmp/SHASUMS256.txt
+ENV PATH=/opt/node/bin:${PATH}
 
 # Caches go to /tmp, never to /config or /app.
 ENV HOME=/tmp \
@@ -62,6 +79,9 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         libsqlite3-0 \
     && rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /opt/node /opt/node
+ENV PATH=/opt/node/bin:${PATH}
 
 # UNVERIFIED: @adonisjs/cli is unpinned, as in upstream. The version is installed globally here.
 RUN npm_config_cache=/tmp/npm npm i -g @adonisjs/cli && \
