@@ -19,6 +19,8 @@ RUN \
     ca-certificates \
     curl \
     pkg-config \
+    libarchive-dev \
+    libb2-dev \
     libssl-dev \
     libxml2-dev \
     nettle-dev && \
@@ -67,6 +69,8 @@ RUN \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     ca-certificates \
+    libarchive13t64 \
+    libb2-1 \
     libssl3 \
     libxml2-dev \
     libnettle8t64 && \
