@@ -11,12 +11,13 @@ RUN apt-get update && \
 
 RUN git clone --depth 1 --branch "${VERSION}" https://github.com/bbernhard/signal-cli-rest-api /src
 
-WORKDIR /src
+# The Go module (go.mod, main.go) lives in src/ of the upstream repo, not at its root
+WORKDIR /src/src
 # UNVERIFIED: upstream fetches libsignal_jni.so per arch from bbernhard/libsignal-client-builds (v0.102.1), plus swag docs.
 # The exact asset URLs and checksums are not in the plan. This is the blocking step; do not ship without it.
 RUN go install github.com/swaggo/swag/cmd/swag@v1.16.4 && \
   mkdir -p /out && \
-  go build -o /out/signal-cli-rest-api .
+  go build -o /out/signal-cli-rest-api main.go
 
 # Final stage: JRE for the signal-cli JVM child process
 FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:3db5983d5bd504865ac842efb282bcbdbd286adbc116fc18645ec3c433eba44a
