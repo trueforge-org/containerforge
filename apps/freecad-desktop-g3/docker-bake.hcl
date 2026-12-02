@@ -9,13 +9,13 @@ variable "VERSION" {
   default = "1.1.4"
 }
 
-// UNVERIFIED: the sha256 values of the AppImage files of this version (published next to each AppImage). Set them before the first build; the build fails while they are empty.
+// sha256 of the AppImage files of VERSION, from the FreeCAD_<VERSION>-Linux-<arch>-py311.AppImage-SHA256.txt files published with the release. Update together with VERSION.
 variable "FREECAD_SHA256_AMD64" {
-  default = ""
+  default = "f6dc6ba676e5ac96a565ebc8d657232f94c6158e85b4352141bd1a46f6b43434"
 }
 
 variable "FREECAD_SHA256_ARM64" {
-  default = ""
+  default = "675d1a4295b2183e0e1d816a4b5557dcb63aeced4e60aaa28d6c3686f4c71dc9"
 }
 
 // UNVERIFIED: FreeCAD is documented as LGPL-2.0-or-later; confirm from the release.
