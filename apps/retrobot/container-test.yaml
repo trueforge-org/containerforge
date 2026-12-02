@@ -6,7 +6,6 @@ timeoutSeconds: 120
 filePaths:
 - /app/package.json
 - /app/node_modules
-- /usr/share/licenses/retrobot/LICENSE
 - /start.sh
 
 runners:
