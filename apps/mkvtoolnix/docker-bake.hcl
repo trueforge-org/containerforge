@@ -6,13 +6,13 @@ variable "APP" {
 
 variable "VERSION" {
   // NOTE: the MKVToolNix version the apt package provides, not the jlesage wrapper tag.
-  // UNVERIFIED: placeholder. Renovate datasource not confirmed (no apt tracker in this repo).
-  default = "UNVERIFIED"
+  // Renovate datasource not confirmed (no apt tracker in this repo).
+  default = "104.0"
 }
 
 variable "PACKAGE_VERSION" {
-  // UNVERIFIED: placeholder. Full apt version string from apt-cache policy mkvtoolnix on resolute.
-  default = "UNVERIFIED"
+  // Full apt version string of mkvtoolnix on resolute (amd64 and arm64), from the repo Packages index at mkvtoolnix.download/ubuntu/dists/resolute/main.
+  default = "104.0-0~ubuntu2604bunkus01"
 }
 
 variable "LICENSE" {
