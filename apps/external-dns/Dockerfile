@@ -27,7 +27,6 @@ RUN \
   GOOS=linux GOARCH="${TARGETARCH}" go build -trimpath \
     -ldflags="-s -w -X sigs.k8s.io/external-dns/pkg/version.Version=${VERSION}" \
     -o /tmp/external-dns-bin . && \
-  install -Dm0644 /tmp/external-dns/LICENSE /usr/share/licenses/external-dns/LICENSE && \
   rm -rf \
     /tmp/external-dns \
     /tmp/external-dns-src.tar.gz \
@@ -43,9 +42,8 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# add external-dns binary and licence
+# add external-dns binary
 COPY --from=buildstage --chmod=0755 /tmp/external-dns-bin /app/external-dns
-COPY --from=buildstage /usr/share/licenses/external-dns /usr/share/licenses/external-dns
 
 # add local files
 USER apps
