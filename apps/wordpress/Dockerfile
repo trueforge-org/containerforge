@@ -27,7 +27,6 @@ RUN \
     php8.5-intl \
     php8.5-mbstring \
     php8.5-mysql \
-    php8.5-opcache \
     php8.5-xml \
     php8.5-zip \
     unzip && \
