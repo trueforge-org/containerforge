@@ -5,13 +5,11 @@ ARG VERSION=5.44.3
 USER root
 
 RUN apt-get update \
- && apt-get install -y --no-install-recommends ca-certificates curl \
+ && apt-get install -y --no-install-recommends ca-certificates curl git \
  && rm -rf /var/lib/apt/lists/* \
- && mkdir -p /tmp/pocketmine \
- && curl -fsSL -o /tmp/pocketmine.tar.gz \
-      "https://github.com/pmmp/PocketMine-MP/archive/refs/tags/${VERSION}.tar.gz" \
- && tar xzf /tmp/pocketmine.tar.gz -C /tmp/pocketmine --strip-components=1 \
- && rm -f /tmp/pocketmine.tar.gz \
+ # build/php is a git submodule (pmmp/php-build-scripts) that the GitHub tag tarball omits, so clone the tag with submodules.
+ && git clone --depth 1 --branch "${VERSION}" --recurse-submodules \
+      https://github.com/pmmp/PocketMine-MP.git /tmp/pocketmine \
  # UNVERIFIED: no sha256 recorded yet. The release API gives a digest for this asset; add sha256sum -c before shipping.
  && curl -fsSL -o /tmp/pocketmine/PocketMine-MP.phar \
       "https://github.com/pmmp/PocketMine-MP/releases/download/${VERSION}/PocketMine-MP.phar"
