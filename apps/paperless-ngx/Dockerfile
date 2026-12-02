@@ -88,7 +88,7 @@ RUN set -eux; \
         unpaper \
         pngquant \
         jbig2dec \
-        libxml2 \
+        libxml2-16 \
         libxslt1.1 \
         qpdf \
         file \
