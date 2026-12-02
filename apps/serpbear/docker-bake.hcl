@@ -9,9 +9,8 @@ variable "VERSION" {
   default = "3.1.2"
 }
 
-// UNVERIFIED: sha256 of https://github.com/towfiqi/serpbear/archive/refs/tags/v3.1.2.tar.gz (not computed yet). Fill in before building.
 variable "SERPBEAR_SHA256" {
-  default = ""
+  default = "f359a79d7a35a6aae65ae8c1092a7e5da09b5a78edb76948aa8135f652bbd16c"
 }
 
 variable "LICENSE" {

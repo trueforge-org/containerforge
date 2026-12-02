@@ -1,7 +1,6 @@
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
-# UNVERIFIED: no upstream checksum is published. Compute sha256 of the tag archive once and pin it in docker-bake.hcl. Until then the build fails.
 ARG SERPBEAR_SHA256
 USER root
 
@@ -50,7 +49,6 @@ COPY --from=build /build/serpbear/email /app/email
 COPY --from=build /build/serpbear/database /app/database
 COPY --from=build /build/serpbear/.sequelizerc /app/.sequelizerc
 COPY --from=build /build/serpbear/entrypoint.sh /app/entrypoint.sh
-COPY --from=build /build/serpbear/LICENSE /usr/share/licenses/serpbear/LICENSE
 
 # Runtime npm packages, pinned to the versions the upstream Dockerfile installs.
 # The upstream image runs `npx sequelize-cli` and `npx concurrently` from /app.
