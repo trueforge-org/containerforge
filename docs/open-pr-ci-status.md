@@ -8,9 +8,12 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | --- | --- |
 | merged | 116 |
 | success - Issue | 21 |
-| retry | 407 |
-| failed - build | 0 |
-| failed - run/test | 119 |
+| retry  | 42 |
+| failed - build | 162 |
+| failed - lint | 34 |
+| failed - plan | 3 |
+| success - pending log review | 64 |
+| failed - run/test | 221 |
 | still going | 0 |
 
 ## Verification method
@@ -176,413 +179,413 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 
 | PR | App | Result | Notes |
 | --- | --- | --- | --- |
-| #5608 | feat(wekan): add wekan image | pushed (build fix) | ln -s changed to ln -sf so the bundled Node replaces the base image node |
-| #5605 | feat(unmanic): add unmanic image | pushed (build fix) | LICENSE taken from the verified wheel; sdist metadata step removed |
-| #5640 | feat(convos): add convos image | pushed (build fix) | cpanm replaced with packaged 1.7048; install judged by its output line |
-| #5622 | feat(nano-wallet): add nano-wallet image | pushed (build fix) | node-sass swapped for sass 1.32.13; webpack run with openssl legacy provider |
-| #5644 | feat(docker-hub-rss): add docker-hub-rss image | pushed (build fix) | removed global yarn install that collides with base image yarn |
-| #5601 | feat(troddit): add troddit image | pushed (build fix) | removed global yarn install that collides with base image yarn |
-| #5931 | feat(valheim): add valheim image | pushed | added a command -v runner for steamcmd with expectedOutput "steamcmd" |
-| #5930 | feat(v-rising): add v-rising image | pushed (guessed value) | added a command -v runner (wine64 and xvfb-run) with expectedOutput "wine64" |
-| #5926 | feat(theforest): add theforest image | pushed (guessed value) | added a command -v runner (wine and Xvfb) with expectedOutput "wine" |
-| #5925 | feat(tdarr-node): add tdarr-node image | pushed (guessed value) | added a --help runner with expectedOutput "Tdarr" |
-| #5918 | feat(spegel): add spegel image | pushed (guessed value) | added a --help runner with expectedOutput "Usage:" |
-| #5917 | feat(sonsoftheforest): add sonsoftheforest image | pushed (guessed value) | added expectedOutput "wine64" to the command -v runner; added "# narrowed:" comment naming steamcmd |
-| #5899 | feat(pixark): add pixark image | pushed (guessed value) | added a wine --version runner with expectedOutput "wine-" |
-| #5890 | feat(multus-cni): add multus-cni image | pushed (guessed value) | added a multus-daemon --version runner with expectedOutput "4.3.2" |
-| #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | pushed (guessed value) | added expectedOutput "Microsoft.AspNetCore.App 10.0" to the dotnet --list-runtimes runner |
-| #5880 | feat(jdownloader2): add jdownloader2 image | pushed | added tcp probe on port 3129 (settings declares it tcp) |
-| #5875 | feat(handbrake): add handbrake image | pushed (guessed value) | added a --version runner with expectedOutput "HandBrake" |
-| #5873 | feat(gpodder): add gpodder image | pushed (guessed value) | added a --version runner with expectedOutput "3.11.5" |
-| #5867 | feat(filebot): add filebot image | pushed (guessed value) | added a -version runner with expectedOutput "5.3.0" |
-| #5862 | feat(czkawka): add czkawka image | pushed (guessed value) | added expectedOutput "Usage:" to the --help runner |
-| #5861 | feat(chevereto): add chevereto image | pushed | added "# narrowed:" comment naming the mariadb dependency |
-| #5852 | feat(sqlitebrowser): add sqlitebrowser image | pushed (guessed value) | added runners section: ls /usr/local/bin/sqlitebrowser with expectedOutput of that path |
-| #5851 | feat(remmina): add remmina image | pushed (guessed value) | added runners section: ls of /usr/share/licenses/remmina/ with expectedOutput LICENSE |
-| #5840 | feat(audacity): add audacity image | pushed (guessed value) | added runners section: ls of /usr/share/licenses/audacity/ with expectedOutput LICENSE.txt |
-| #5839 | feat(zoneminder): add zoneminder image | pushed | added lowercase '# narrowed:' line naming mariadb above existing comment |
-| #5838 | feat(zilean): add zilean image | pushed | added lowercase '# narrowed:' line naming postgresql above existing capitalised comment |
-| #5834 | feat(wisemapping): add wisemapping image | pushed | added '# narrowed:' comment naming postgresql (test uses embedded HSQLDB) |
-| #5832 | feat(weblate): add weblate image | pushed | added '# narrowed:' line naming postgresql and valkey above existing '# Narrowed:' comment |
-| #5819 | feat(spotweb): add spotweb image | pushed | added '# narrowed:' comment naming postgresql dependency |
-| #5809 | feat(ring-mqtt): add ring-mqtt image | pushed | added '# narrowed:' comment naming mosquitto dependency |
-| #5804 | feat(post-recording): add post-recording image | pushed (guessed value) | added runners section with ffmpeg -version runner, expectedOutput 'ffmpeg version' |
-| #5799 | feat(phoronix-test-suite): add phoronix-test-suite image | pushed (guessed value) | added expectedOutput 'PHP' to php --version runner |
-| #5795 | feat(outline): add outline image | pushed | added '# narrowed:' comment naming postgresql and valkey |
-| #5790 | feat(onlyoffice-document-server): add onlyoffice-document-server image | pushed | added '# narrowed:' comment naming postgresql and valkey |
-| #5787 | feat(observium): add observium image | pushed | added '# narrowed:' comment naming mariadb dependency |
-| #5784 | feat(nosqlclient): add nosqlclient image | pushed | added '# narrowed:' comment naming mongodb dependency |
-| #5774 | feat(llalon-github-backup): add llalon-github-backup image | pushed | added expectedOutput 'git version' to git --version runner |
-| #5765 | feat(intel-gpu-plugin): add intel-gpu-plugin image | pushed (guessed value) | added runner: /app/intel_gpu_device_plugin -h with expectedOutput |
-| #5756 | feat(friendica): add friendica image | pushed | added narrowed note at top (mariadb) |
-| #5751 | feat(firezone): add firezone image | pushed | added narrowed note at top (postgresql) |
-| #5746 | feat(ffmpeg-mkvdts2ac3): add ffmpeg-mkvdts2ac3 image | pushed (guessed value) | added expectedOutput to ffmpeg -version runner |
-| #5744 | feat(farmos): add farmos image | pushed | added narrowed note at top (postgresql) |
-| #5704 | feat(xonotic): add xonotic image | pushed (guessed value) | added runners entry: xonotic dedicated binary +quit |
-| #5700 | feat(urban-terror): add urban-terror image | pushed (guessed value) | added runners entry: Quake3 dedicated binary +quit |
-| #5698 | feat(tt-rss): add tt-rss image | pushed | added narrowed comment at top |
-| #5697 | feat(tracks): add tracks image | pushed | added narrowed comment at top |
-| #5682 | feat(retrobot): add retrobot image | pushed (guessed value) | added runners entry: node --version |
-| #5679 | feat(pocketmine-mp): add pocketmine-mp image | pushed (guessed value) | added runners entry: /usr/local/bin/php --version |
-| #5674 | feat(muse): add muse image | pushed (guessed value) | added runners entry: /usr/bin/ffmpeg -version |
-| #5663 | feat(leaf2mqtt): add leaf2mqtt image | pushed | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
-| #5658 | feat(jts3servermod): add jts3servermod image | pushed | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
-| #5657 | feat(jellystat): add jellystat image | pushed | added narrowed comment for the postgresql dependency |
-| #5656 | feat(humhub): add humhub image | pushed | added "# narrowed:" comment for the mariadb dependency (existing "DB-dependency narrowing:" wording does not match the lint key) |
-| #5649 | feat(gamevault-backend): add gamevault-backend image | pushed | added narrowed comment for the postgresql dependency |
-| #5642 | feat(counterstrike2d): add counterstrike2d image | pushed | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
-| #5619 | feat(fleet): add fleet image | pushed | added tcp probe on port 8080 (covers port-no-probe and the trivial-only finding) |
-| #5595 | feat(st-reborn-server): add st-reborn-server image | pushed | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
-| #5589 | feat(servas): add servas image | pushed | added narrowed comment for the optional mariadb dependency |
-| #5582 | feat(rss-to-telegram): add rss-to-telegram image | pushed (guessed value) | added runner "sqlite3 -version" with expectedOutput "3." (sqlite3 CLI is installed in the runtime stage) |
-| #5579 | feat(red-discordbot): add red-discordbot image | pushed (guessed value) | added runner "pip show Red-DiscordBot" with expectedOutput "Name: Red-DiscordBot" |
-| #5575 | feat(prpdf): add prpdf image | pushed | moved timeoutSeconds from the http probe to the top level (schema error fix, same value 120) |
-| #5574 | feat(protonmail-bridge): add protonmail-bridge image | pushed (guessed value) | added gpg --version runner with expectedOutput "gpg (GnuPG)" |
-| #5573 | feat(promcord): add promcord image | pushed (guessed value) | added expectedOutput "openjdk 17" to the java --version runner |
-| #5569 | feat(plant-it): add plant-it image | pushed | added narrowed comment for mariadb and valkey dependencies |
-| #5564 | feat(peppermint): add peppermint image | pushed | added narrowed comment (postgresql dependency; test checks tcp and http on 3000 and 5003 and file paths) |
-| #5555 | feat(nitter): add nitter image | pushed | added narrowed comment at top (valkey dependency; test checks tcp and http on 8080 and file paths) |
-| #5531 | feat(iyuuplus): add iyuuplus image | pushed | added narrowed comment (mariadb dependency; test checks tcp 8787 and file paths) |
-| #5528 | feat(hetzner-ddns): add hetzner-ddns image | pushed | added runner /start.sh with exitCode 1 and expectedOutput for the missing-ZONE_NAME message |
-| #5527 | feat(guide2go): add guide2go image | pushed (guessed value) | added expectedOutput to existing -h runner |
-| #5522 | feat(gaseous-server): add gaseous-server image | pushed | added narrowed comment (mariadb dependency; test checks tcp and health on 5198 and file paths) |
-| #5515 | feat(feedcord): add feedcord image | pushed (guessed value) | added expectedOutput to existing runner /app/dotnet/dotnet --info |
-| #5496 | feat(breitbandmessung-de): add breitbandmessung-de image | pushed (guessed value) | added runner: entrypoint /usr/local/bin/supercronic, cmd -version, expectedOutput 0.2.52 |
-| #5480 | feat(storm): add storm image | pushed | added a narrowed comment at the top of the test (deluge dependency; test checks tcp 8221 and binary/license files) |
-| #5470 | feat(sdtd): add sdtd image | pushed | added tcp block with probes for 8081 (first tcp port) and 8080 (both port-no-probe); rewrote the stale no-tcp-probes comment |
-| #5467 | feat(recyclarr): add recyclarr image | pushed (guessed value) | added runners block with one entry (entrypoint /app/recyclarr/recyclarr, cmd --version, expectedOutput 8.8.1); no runner existed before |
-| #5461 | feat(plexanisync): add plexanisync image | pushed (guessed value) | added runner entrypoint /app/venv/bin/python cmd --version expectedOutput 'Python 3.15.2' (kept existing test -x runner) |
-| #5433 | feat(googlephotossync): add googlephotossync image | pushed (guessed value) | added runners entry: cmd --version, expectedOutput '3.2.5' |
-| #5424 | feat(dontstarvetogether): add dontstarvetogether image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, no ports) |
-| #5423 | feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image | pushed | added ls runner with expectedOutput /app/supervisor.sh (trivial-only, no ports); existing test -x runner left unchanged |
-| #5420 | feat(dayz): add dayz image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5419 | feat(daysofwar): add daysofwar image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5410 | feat(conanexiles): add conanexiles image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5409 | feat(colonysurvival): add colonysurvival image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, udp-only port) |
-| #5408 | feat(citadel-forgedwithfire): add citadel-forgedwithfire image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5406 | feat(chivalry-medievalwarfare): add chivalry-medievalwarfare image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5402 | feat(barotrauma): add barotrauma image | pushed | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
-| #5400 | feat(avorion): add avorion image | pushed | added ls runner with expectedOutput /scripts/avorion-start.sh (trivial-only, no ports) |
-| #5395 | feat(assettocorsa): add assettocorsa image | pushed | added ls runner with expectedOutput /usr/local/share/steamcmd/steamcmd.sh (trivial-only, no ports) |
-| #5394 | feat(arma3exilemod): add arma3exilemod image | pushed | added narrowed comment (mariadb); added ls runner with expectedOutput /defaults/server.cfg |
-| #5393 | feat(arma3): add arma3 image | pushed | added ls runner with expectedOutput /defaults/server.cfg (trivial-only, udp-only ports, no tcp probe added) |
-| #5390 | feat(anope): add anope image | pushed | added ls runner with expectedOutput /defaults/services.conf (trivial-only, no tcp port) |
-| #5369 | feat(tvhproxy): add tvhproxy image | pushed | narrowed comment for tvheadend dependency |
-| #5310 | feat(ddns-route53): add ddns-route53 image | pushed (guessed value) | added expectedOutput "2.16.1" to the --version runner |
-| #5291 | feat(ddns-route53): add ddns-route53 image | pushed (guessed value) | added expectedOutput "2.16.1" to the --version runner |
-| #5951 | feat(minecraft-proxy): add minecraft-proxy image | not pushed | none |
-| #5896 | feat(paperless-ngx): add paperless-ngx image | not pushed | none |
-| #5893 | feat(neverwinternights-ee): add neverwinternights-ee image | not pushed | none |
-| #5884 | feat(linkwarden): add linkwarden image | not pushed | none |
-| #5853 | feat(affine): add affine image | not pushed | none |
-| #5846 | feat(doublecommander): add doublecommander image | not pushed | none |
-| #5802 | feat(piaware): add piaware image | not pushed | none |
-| #5773 | feat(lemur-cfssl): add lemur-cfssl image | not pushed | none |
-| #5758 | feat(ghostfolio): add ghostfolio image | not pushed | none |
-| #5727 | feat(cannery): add cannery image | not pushed | none |
-| #5723 | feat(baserow): add baserow image | not pushed | none |
-| #5717 | feat(anonaddy): add anonaddy image | committed locally, push rejected | added lowercase narrowed line at top |
-| #5714 | feat(volsync): add volsync image | not pushed | none |
-| #5673 | feat(minecraft-java): add minecraft-java image | not pushed | none |
-| #5672 | feat(minecraft-bedrock): add minecraft-bedrock image | not pushed | none |
-| #5641 | feat(corekeeper): add corekeeper image | committed locally, push rejected | none |
-| #5634 | feat(bookorbit): add bookorbit image | not pushed | none |
-| #5633 | feat(booklore): add booklore image | not pushed | none |
-| #5560 | feat(owi2plex): add owi2plex image | not pushed | none |
-| #5554 | feat(nightscout): add nightscout image | not pushed | none |
-| #5544 | feat(mattermost): add mattermost image | committed locally, push rejected | added narrowed comment (postgresql dependency; test checks tcp and ping on 8065 and file paths) |
-| #5490 | feat(tauticord): add tauticord image | not pushed | none |
-| #5485 | feat(unturned): add unturned image | not pushed | none |
-| #5481 | feat(survivethenights): add survivethenights image | committed locally, push rejected | added runners block: entrypoint /scripts/survivethenights-start.sh with expectedOutput of its fail-first error line (STEAM_APP_IDS unset) |
-| #5479 | feat(stationeers): add stationeers image | not pushed | none |
-| #5474 | feat(slskd): add slskd image | not pushed | none |
-| #5469 | feat(rust): add rust image | not pushed | none |
-| #5464 | feat(postscriptum): add postscriptum image | not pushed | none |
-| #5460 | feat(pavlovvr): add pavlovvr image | not pushed | none |
-| #5459 | feat(palworld): add palworld image | not pushed | none |
-| #5457 | feat(onlinecheckyourserver): add onlinecheckyourserver image | not pushed | none |
-| #5453 | feat(necesse): add necesse image | not pushed | none |
-| #5452 | feat(nebula-sync): add nebula-sync image | not pushed | none |
-| #5449 | feat(mordhau): add mordhau image | not pushed | none |
-| #5447 | feat(miniflux): add miniflux image | not pushed | none |
-| #5444 | feat(memories-of-mars): add memories-of-mars image | not pushed | none |
-| #5443 | feat(longvinter): add longvinter image | not pushed | none |
-| #5441 | feat(left4dead): add left4dead image | not pushed | none |
-| #5440 | feat(lastoasis): add lastoasis image | not pushed | none |
-| #5437 | feat(insurgencysandstorm): add insurgencysandstorm image | not pushed | none |
-| #5436 | feat(hurtworld): add hurtworld image | not pushed | none |
-| #5434 | feat(halflife2deathmatch): add halflife2deathmatch image | not pushed | none |
-| #5430 | feat(gitea): add gitea image | not pushed | none |
-| #5429 | feat(gatus): add gatus image | not pushed | none |
-| #5425 | feat(fistfuloffrags): add fistfuloffrags image | not pushed | none |
-| #5414 | feat(cssource): add cssource image | not pushed | none |
-| #5413 | feat(csgo): add csgo image | not pushed | none |
-| #5412 | feat(cs2): add cs2 image | not pushed | none |
-| #5403 | feat(bitmagnet): add bitmagnet image | committed locally, push rejected | added tcp probe on 3334 (settings tcp, docs and chart confirm tcp); added narrowed comment (postgresql) |
-| #5389 | feat(amule): add amule image | not pushed | none |
-| #5388 | feat(americasarmy-pg): add americasarmy-pg image | not pushed | none |
-| #5372 | feat(venstar2mqtt): add venstar2mqtt image | not pushed | none |
-| #5360 | feat(storj-node): add storj-node image | not pushed | none |
-| #5354 | feat(satisfactory): add satisfactory image | not pushed | none |
-| #5353 | feat(s3sync): add s3sync image | not pushed | none |
-| #5352 | feat(s3backup): add s3backup image | not pushed | none |
-| #5347 | feat(radarrsync): add radarrsync image | not pushed | none |
-| #5341 | feat(plex-auto-languages): add plex-auto-languages image | not pushed | none |
-| #5319 | feat(godaddy-ddns): add godaddy-ddns image | not pushed | none |
-| #5313 | feat(external-ip): add external-ip image | not pushed | none |
-| #5309 | feat(cloudflared): add cloudflared image | not pushed | none |
-| #5308 | feat(arksurvivalevolved): add arksurvivalevolved image | not pushed | none |
-| #5304 | feat(godaddy-ddns): add godaddy-ddns image | not pushed | none |
-| #5297 | feat(external-ip): add external-ip image | not pushed | none |
-| #5279 | feat(cloudflared): add cloudflared image | not pushed | none |
-| #5273 | feat(arksurvivalevolved): add arksurvivalevolved image | not pushed | none |
-| #5953 | feat(ersatztv): add ersatztv image | build failing | Failing: Build Success, Build ersatztv / Build (linux/amd64), Build ersatztv / Build (linux/arm64), Build ersatztv / Gate |
-| #5952 | feat(cloud9): add cloud9 image | build failing | Failing: Build Success, Build cloud9 / Gate, Build cloud9 / Plan |
-| #5949 | feat(pinry): add pinry image | build failing | Failing: Build Success, Build pinry / Build (linux/amd64), Build pinry / Build (linux/arm64), Build pinry / Gate |
-| #5947 | feat(invidious): add invidious image | build failing | Failing: Build Success, Build invidious / Build (linux/amd64), Build invidious / Build (linux/arm64), Build invidious / Gate |
-| #5944 | feat(xwiki): add xwiki image | build failing | Failing: Build Success, Build xwiki / Build (linux/amd64), Build xwiki / Build (linux/arm64), Build xwiki / Gate |
-| #5940 | feat(blender): add blender image | build failing | Failing: Build Success, Build blender / Build (linux/amd64), Build blender / Gate |
-| #5939 | feat(zwavejs2mqtt): add zwavejs2mqtt image | build failing | Failing: Build Success, Build zwavejs2mqtt / Build (linux/amd64), Build zwavejs2mqtt / Build (linux/arm64), Build zwavejs2mqtt / Gate |
-| #5938 | feat(ztcuui-aio): add ztcuui-aio image | build failing | Failing: Build Success, Build ztcuui-aio / Build (linux/amd64), Build ztcuui-aio / Build (linux/arm64), Build ztcuui-aio / Gate |
-| #5936 | feat(yacreaderlibraryserver): add yacreaderlibraryserver image | build failing | Failing: Build Success, Build yacreaderlibraryserver / Build (linux/amd64), Build yacreaderlibraryserver / Build (linux/arm64), Build yacreaderlibraryserver / Gate |
-| #5933 | feat(wallos): add wallos image | build failing | Failing: Build Success, Build wallos / Build (linux/amd64), Build wallos / Build (linux/arm64), Build wallos / Gate |
-| #5932 | feat(vintage-story): add vintage-story image | build failing | Failing: Build Success, Build vintage-story / Build (linux/amd64), Build vintage-story / Gate |
-| #5929 | feat(tubesync): add tubesync image | build failing | Failing: Build Success, Build tubesync / Build (linux/amd64), Build tubesync / Build (linux/arm64), Build tubesync / Gate |
-| #5928 | feat(tsmuxer): add tsmuxer image | build failing | Failing: Build Success, Build tsmuxer / Build (linux/amd64), Build tsmuxer / Gate |
-| #5924 | feat(tdarr): add tdarr image | build failing | Failing: Build Success, Build tdarr / Build (linux/amd64), Build tdarr / Build (linux/arm64), Build tdarr / Gate |
-| #5922 | feat(tasmoadmin): add tasmoadmin image | build failing | Failing: Build Success, Build tasmoadmin / Build (linux/amd64), Build tasmoadmin / Build (linux/arm64), Build tasmoadmin / Gate |
-| #5921 | feat(tandoor-recipes): add tandoor-recipes image | build failing | Failing: Build Success, Build tandoor-recipes / Build (linux/amd64), Build tandoor-recipes / Build (linux/arm64), Build tandoor-recipes / Gate |
-| #5920 | feat(streammaster): add streammaster image | build failing | Failing: Build Success, Build streammaster / Build (linux/amd64), Build streammaster / Build (linux/arm64), Build streammaster / Gate |
-| #5915 | feat(shoko-server): add shoko-server image | build failing | Failing: Build Success, Build shoko-server / Build (linux/amd64), Build shoko-server / Gate |
-| #5914 | feat(shlink): add shlink image | build failing | Failing: Build Success, Build shlink / Build (linux/amd64), Build shlink / Build (linux/arm64), Build shlink / Gate |
-| #5913 | feat(shaarli): add shaarli image | build failing | Failing: Build Success, Build shaarli / Build (linux/amd64), Build shaarli / Build (linux/arm64), Build shaarli / Gate |
-| #5912 | feat(sd-webui): add sd-webui image | build failing | Failing: Build Success, Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate |
-| #5911 | feat(scrypted): add scrypted image | build failing | Failing: Build Success, Build scrypted / Build (linux/amd64), Build scrypted / Build (linux/arm64), Build scrypted / Gate |
-| #5909 | feat(rustdesk): add rustdesk image | build failing | Failing: Build Success, Build rustdesk / Build (linux/amd64), Build rustdesk / Build (linux/arm64), Build rustdesk / Gate |
-| #5907 | feat(rstudio): add rstudio image | build failing | Failing: Build Success, Build rstudio / Build (linux/arm64), Build rstudio / Gate |
-| #5906 | feat(romm): add romm image | build failing | Failing: Build Success, Build romm / Build (linux/amd64), Build romm / Build (linux/arm64), Build romm / Gate |
-| #5905 | feat(rflood): add rflood image | build failing | Failing: Build Success, Build rflood / Build (linux/amd64), Build rflood / Gate |
-| #5902 | feat(qwantify): add qwantify image | build failing | Failing: Build Success, Build qwantify / Gate, Build qwantify / Plan |
-| #5898 | feat(pihole): add pihole image | build failing | Failing: Build Success, Build pihole / Build (linux/amd64), Build pihole / Build (linux/arm64), Build pihole / Gate |
-| #5894 | feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image | build failing | Failing: Build Success, Build nvidia-gpu-exporter / Build (linux/amd64), Build nvidia-gpu-exporter / Build (linux/arm64), Build nvidia-gpu-exporter / Gate |
-| #5892 | feat(netdata): add netdata image | build failing | Failing: Build Success, Build netdata / Build (linux/amd64), Build netdata / Build (linux/arm64), Build netdata / Gate |
-| #5891 | feat(neko): add neko image | build failing | Failing: Build Success, Build neko / Build (linux/amd64), Build neko / Build (linux/arm64), Build neko / Gate |
-| #5889 | feat(mkvtoolnix): add mkvtoolnix image | build failing | Failing: Build Success, Build mkvtoolnix / Build (linux/amd64), Build mkvtoolnix / Gate |
-| #5888 | feat(mkvcleaver): add mkvcleaver image | build failing | Failing: Build Success, Build mkvcleaver / Build (linux/amd64), Build mkvcleaver / Gate |
-| #5886 | feat(mediainfo): add mediainfo image | build failing | Failing: Build Success, Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate |
-| #5885 | feat(makemkv): add makemkv image | build failing | Failing: Build Success, Build makemkv / Build (linux/amd64), Build makemkv / Gate |
-| #5883 | feat(kubernetes-reflector): add kubernetes-reflector image | build failing | Failing: Build Success, Build kubernetes-reflector / Build (linux/amd64), Build kubernetes-reflector / Build (linux/arm64), Build kubernetes-reflector / Gate |
-| #5882 | feat(krusader): add krusader image | build failing | Failing: Build Success, Build krusader / Build (linux/amd64), Build krusader / Build (linux/arm64), Build krusader / Gate |
-| #5879 | feat(immich): add immich image | build failing | Failing: Build Success, Build immich / Build (linux/amd64), Build immich / Build (linux/arm64), Build immich / Gate |
-| #5877 | feat(homarr): add homarr image | build failing | Failing: Build Success, Build homarr / Build (linux/amd64), Build homarr / Build (linux/arm64), Build homarr / Gate |
-| #5866 | feat(electrum): add electrum image | build failing | Failing: Build Success, Build electrum / Build (linux/amd64), Build electrum / Build (linux/arm64), Build electrum / Gate |
-| #5865 | feat(deconz): add deconz image | build failing | Failing: Build Success, Build deconz / Build (linux/amd64), Build deconz / Build (linux/arm64), Build deconz / Gate |
-| #5863 | feat(dashdot): add dashdot image | build failing | Failing: Build Success, Build dashdot / Build (linux/amd64), Build dashdot / Build (linux/arm64), Build dashdot / Gate |
-| #5860 | feat(borg-server): add borg-server image | build failing | Failing: Build Success, Build borg-server / Build (linux/amd64), Build borg-server / Build (linux/arm64), Build borg-server / Gate |
-| #5858 | feat(backuppc): add backuppc image | build failing | Failing: Build Success, Build backuppc / Build (linux/amd64), Build backuppc / Build (linux/arm64), Build backuppc / Gate |
-| #5857 | feat(avidemux): add avidemux image | build failing | Failing: Build Success, Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate |
-| #5856 | feat(archivebox): add archivebox image | build failing | Failing: Build Success, Build archivebox / Build (linux/amd64), Build archivebox / Build (linux/arm64), Build archivebox / Gate |
-| #5854 | feat(anything-llm): add anything-llm image | build failing | Failing: Build Success, Build anything-llm / Build (linux/amd64), Build anything-llm / Build (linux/arm64), Build anything-llm / Gate |
-| #5850 | feat(orcaslicer): add orcaslicer image | build failing | Failing: Build Success, Build orcaslicer / Build (linux/amd64), Build orcaslicer / Build (linux/arm64), Build orcaslicer / Gate |
-| #5849 | feat(mysql-workbench): add mysql-workbench image | build failing | Failing: Build Success, Build mysql-workbench / Build (linux/amd64), Build mysql-workbench / Gate |
-| #5845 | feat(digikam): add digikam image | build failing | Failing: Build Success, Build digikam / Build (linux/amd64), Build digikam / Gate |
-| #5843 | feat(chromium): add chromium image | build failing | Failing: Build Success, Build chromium / Build (linux/amd64), Build chromium / Build (linux/arm64), Build chromium / Gate |
-| #5842 | feat(calibre): add calibre image | build failing | Failing: Build Success, Build calibre / Build (linux/amd64), Build calibre / Build (linux/arm64), Build calibre / Gate |
-| #5841 | feat(boinc): add boinc image | build failing | Failing: Build Success, Build boinc / Build (linux/amd64), Build boinc / Build (linux/arm64), Build boinc / Gate |
-| #5835 | feat(xen-orchestra): add xen-orchestra image | build failing | Failing: Build Success, Build xen-orchestra / Build (linux/amd64), Build xen-orchestra / Build (linux/arm64), Build xen-orchestra / Gate |
-| #5833 | feat(website-shot): add website-shot image | build failing | Failing: Build Success, Build website-shot / Build (linux/amd64), Build website-shot / Build (linux/arm64), Build website-shot / Gate |
-| #5829 | feat(trango): add trango image | build failing | Failing: Build Success, Build trango / Build (linux/amd64), Build trango / Build (linux/arm64), Build trango / Gate |
-| #5823 | feat(tanoshi): add tanoshi image | build failing | Failing: Build Success, Build tanoshi / Build (linux/amd64), Build tanoshi / Build (linux/arm64), Build tanoshi / Gate |
-| #5821 | feat(standardnotes-web): add standardnotes-web image | build failing | Failing: Build Success, Build standardnotes-web / Build (linux/amd64), Build standardnotes-web / Build (linux/arm64), Build standardnotes-web / Gate |
-| #5820 | feat(stackedit): add stackedit image | build failing | Failing: Build Success, Build stackedit / Build (linux/amd64), Build stackedit / Build (linux/arm64), Build stackedit / Gate |
-| #5818 | feat(splunk): add splunk image | build failing | Failing: Build Success, Build splunk / Build (linux/amd64), Build splunk / Gate |
-| #5817 | feat(spaceengineers): add spaceengineers image | build failing | Failing: Build Success, Build spaceengineers / Build (linux/amd64), Build spaceengineers / Gate |
-| #5815 | feat(slink): add slink image | build failing | Failing: Build Success, Build slink / Build (linux/amd64), Build slink / Build (linux/arm64), Build slink / Gate |
-| #5814 | feat(ser2sock): add ser2sock image | build failing | Failing: Build Success, Build ser2sock / Build (linux/amd64), Build ser2sock / Build (linux/arm64), Build ser2sock / Gate |
-| #5813 | feat(seafile): add seafile image | build failing | Failing: Build Success, Build seafile / Build (linux/arm64), Build seafile / Gate |
-| #5812 | feat(rss-proxy): add rss-proxy image | build failing | Failing: Build Success, Build rss-proxy / Build (linux/amd64), Build rss-proxy / Build (linux/arm64), Build rss-proxy / Gate |
-| #5811 | feat(root): add root image | build failing | Failing: Build Success, Build root / Build (linux/amd64), Build root / Gate |
-| #5810 | feat(rmlint): add rmlint image | build failing | Failing: Build Success, Build rmlint / Build (linux/amd64), Build rmlint / Build (linux/arm64), Build rmlint / Gate |
-| #5808 | feat(reaparr): add reaparr image | build failing | Failing: Build Success, Build reaparr / Build (linux/amd64), Build reaparr / Build (linux/arm64), Build reaparr / Gate |
-| #5806 | feat(prusaslicer-novnc): add prusaslicer-novnc image | build failing | Failing: Build Success, Build prusaslicer-novnc / Build (linux/amd64), Build prusaslicer-novnc / Build (linux/arm64), Build prusaslicer-novnc / Gate |
-| #5805 | feat(proxmox-backup-server): add proxmox-backup-server image | build failing | Failing: Build Success, Build proxmox-backup-server / Build (linux/amd64), Build proxmox-backup-server / Build (linux/arm64), Build proxmox-backup-server / Gate |
-| #5803 | feat(plausible): add plausible image | build failing | Failing: Build Success, Build plausible / Build (linux/amd64), Build plausible / Build (linux/arm64), Build plausible / Gate |
-| #5801 | feat(phpldapadmin): add phpldapadmin image | build failing | Failing: Build Success, Build phpldapadmin / Build (linux/amd64), Build phpldapadmin / Gate |
-| #5800 | feat(photoview): add photoview image | build failing | Failing: Build Success, Build photoview / Build (linux/amd64), Build photoview / Build (linux/arm64), Build photoview / Gate |
-| #5798 | feat(passwordpusher): add passwordpusher image | build failing | Failing: Build Success, Build passwordpusher / Build (linux/amd64), Build passwordpusher / Build (linux/arm64), Build passwordpusher / Gate |
-| #5797 | feat(papermerge): add papermerge image | build failing | Failing: Build Success, Build papermerge / Build (linux/amd64), Build papermerge / Build (linux/arm64), Build papermerge / Gate |
-| #5796 | feat(gotenberg): add gotenberg image | build failing | Failing: Build Success, Build gotenberg / Build (linux/amd64), Build gotenberg / Build (linux/arm64), Build gotenberg / Gate |
-| #5794 | feat(openwebrxplus): add openwebrxplus image | build failing | Failing: Build Success, Build openwebrxplus / Build (linux/amd64), Build openwebrxplus / Build (linux/arm64), Build openwebrxplus / Gate |
-| #5792 | feat(opengl-desktop-g3): add opengl-desktop-g3 image | build failing | Failing: Build Success, Build opengl-desktop-g3 / Build (linux/amd64), Build opengl-desktop-g3 / Build (linux/arm64), Build opengl-desktop-g3 / Gate |
-| #5789 | feat(omada-controller): add omada-controller image | build failing | Failing: Build Success, Build omada-controller / Build (linux/amd64), Build omada-controller / Build (linux/arm64), Build omada-controller / Gate |
-| #5786 | feat(obs-ndi): add obs-ndi image | build failing | Failing: Build Success, Build obs-ndi / Build (linux/amd64), Build obs-ndi / Gate |
-| #5785 | feat(notea): add notea image | build failing | Failing: Build Success, Build notea / Build (linux/amd64), Build notea / Build (linux/arm64), Build notea / Gate |
-| #5782 | feat(nginx-proxy-manager): add nginx-proxy-manager image | build failing | Failing: Build Success, Build nginx-proxy-manager / Build (linux/amd64), Build nginx-proxy-manager / Build (linux/arm64), Build nginx-proxy-manager / Gate |
-| #5780 | feat(nextpvr): add nextpvr image | build failing | Failing: Build Success, Build nextpvr / Build (linux/amd64), Build nextpvr / Gate |
-| #5779 | feat(mixpost): add mixpost image | build failing | Failing: Build Success, Build mixpost / Build (linux/amd64), Build mixpost / Build (linux/arm64), Build mixpost / Gate |
-| #5778 | feat(misskey): add misskey image | build failing | Failing: Build Success, Build misskey / Build (linux/amd64), Build misskey / Build (linux/arm64), Build misskey / Gate |
-| #5777 | feat(mediagoblin): add mediagoblin image | build failing | Failing: Build Success, Build mediagoblin / Build (linux/amd64), Build mediagoblin / Build (linux/arm64), Build mediagoblin / Gate |
-| #5776 | feat(mediaelch): add mediaelch image | build failing | Failing: Build Success, Build mediaelch / Build (linux/amd64), Build mediaelch / Build (linux/arm64), Build mediaelch / Gate |
-| #5772 | feat(lanraragi): add lanraragi image | build failing | Failing: Build Success, Build lanraragi / Build (linux/amd64), Build lanraragi / Build (linux/arm64), Build lanraragi / Gate |
-| #5770 | feat(lancache-dns): add lancache-dns image | build failing | Failing: Build Success, Build lancache-dns / Build (linux/amd64), Build lancache-dns / Build (linux/arm64), Build lancache-dns / Gate |
-| #5768 | feat(kerio-connect): add kerio-connect image | build failing | Failing: Build Success, Build kerio-connect / Build (linux/amd64), Build kerio-connect / Gate |
-| #5767 | feat(ispy-agent-dvr): add ispy-agent-dvr image | build failing | Failing: Build Success, Build ispy-agent-dvr / Build (linux/amd64), Build ispy-agent-dvr / Build (linux/arm64), Build ispy-agent-dvr / Gate |
-| #5763 | feat(hyperion-ng): add hyperion-ng image | build failing | Failing: Build Success, Build hyperion-ng / Build (linux/amd64), Build hyperion-ng / Build (linux/arm64), Build hyperion-ng / Gate |
-| #5761 | feat(h5ai): add h5ai image | build failing | Failing: Build Success, Build h5ai / Build (linux/amd64), Build h5ai / Build (linux/arm64), Build h5ai / Gate |
-| #5759 | feat(grafana-image-renderer): add grafana-image-renderer image | build failing | Failing: Build Success, Build grafana-image-renderer / Build (linux/amd64), Build grafana-image-renderer / Build (linux/arm64), Build grafana-image-renderer / Gate |
-| #5755 | feat(freecad-desktop-g3): add freecad-desktop-g3 image | build failing | Failing: Build Success, Build freecad-desktop-g3 / Build (linux/amd64), Build freecad-desktop-g3 / Build (linux/arm64), Build freecad-desktop-g3 / Gate |
-| #5753 | feat(flextv): add flextv image | build failing | Failing: Build Success, Build flextv / Build (linux/amd64), Build flextv / Build (linux/arm64), Build flextv / Gate |
-| #5748 | feat(fileshelter): add fileshelter image | build failing | Failing: Build Success, Build fileshelter / Build (linux/amd64), Build fileshelter / Build (linux/arm64), Build fileshelter / Gate |
-| #5747 | feat(fileflows): add fileflows image | build failing | Failing: Build Success, Build fileflows / Build (linux/amd64), Build fileflows / Build (linux/arm64), Build fileflows / Gate |
-| #5745 | feat(ferdi-server): add ferdi-server image | build failing | Failing: Build Success, Build ferdi-server / Build (linux/amd64), Build ferdi-server / Build (linux/arm64), Build ferdi-server / Gate |
-| #5742 | feat(fabulinus): add fabulinus image | build failing | Failing: Build Success, Build fabulinus / Gate, Build fabulinus / Plan |
-| #5741 | feat(ecodms): add ecodms image | build failing | Failing: Build Success, Build ecodms / Gate, Build ecodms / Plan |
-| #5738 | feat(docuseal): add docuseal image | build failing | Failing: Build Success, Build docuseal / Build (linux/amd64), Build docuseal / Build (linux/arm64), Build docuseal / Gate |
-| #5736 | feat(docker): add docker image | build failing | Failing: Build Success, Build docker / Build (linux/amd64), Build docker / Build (linux/arm64), Build docker / Gate |
-| #5733 | feat(damselfly): add damselfly image | build failing | Failing: Build Success, Build damselfly / Build (linux/amd64), Build damselfly / Build (linux/arm64), Build damselfly / Gate |
-| #5730 | feat(codeproject-ai-server): add codeproject-ai-server image | build failing | Failing: Build Success, Build codeproject-ai-server / Build (linux/amd64), Build codeproject-ai-server / Build (linux/arm64), Build codeproject-ai-server / Gate |
-| #5729 | feat(clamav): add clamav image | build failing | Failing: Build Success, Build clamav / Build (linux/amd64), Build clamav / Build (linux/arm64), Build clamav / Gate |
-| #5726 | feat(bwapp): add bwapp image | build failing | Failing: Build Success, Build bwapp / Build (linux/amd64), Build bwapp / Build (linux/arm64), Build bwapp / Gate |
-| #5725 | feat(browserless-chrome): add browserless-chrome image | build failing | Failing: Build Success, Build browserless-chrome / Build (linux/arm64), Build browserless-chrome / Gate |
-| #5724 | feat(bitcoinwalletgui): add bitcoinwalletgui image | build failing | Failing: Build Success, Build bitcoinwalletgui / Build (linux/amd64), Build bitcoinwalletgui / Build (linux/arm64), Build bitcoinwalletgui / Gate |
-| #5720 | feat(automatic-ripping-machine): add automatic-ripping-machine image | build failing | Failing: Build Success, Build automatic-ripping-machine / Build (linux/amd64), Build automatic-ripping-machine / Build (linux/arm64), Build automatic-ripping-machine / Gate |
-| #5716 | feat(alist): add alist image | build failing | Failing: Build Success, Build alist / Build (linux/amd64), Build alist / Build (linux/arm64), Build alist / Gate |
-| #5715 | feat(acestream): add acestream image | build failing | Failing: Build Success, Build acestream / Build (linux/amd64), Build acestream / Gate |
-| #5710 | feat(send): add send image | build failing | Failing: Build Success, Build send / Build (linux/amd64), Build send / Build (linux/arm64), Build send / Gate |
-| #5709 | feat(mongo-express): add mongo-express image | build failing | Failing: Build Success, Build mongo-express / Build (linux/amd64), Build mongo-express / Build (linux/arm64), Build mongo-express / Gate |
-| #5708 | feat(external-dns): add external-dns image | build failing | Failing: Build Success, Build external-dns / Build (linux/amd64), Build external-dns / Build (linux/arm64), Build external-dns / Gate |
-| #5707 | feat(crafty-4): add crafty-4 image | build failing | Failing: Build Success, Build crafty-4 / Build (linux/amd64), Build crafty-4 / Build (linux/arm64), Build crafty-4 / Gate |
-| #5706 | feat(archiveteam-warrior): add archiveteam-warrior image | build failing | Failing: Build Success, Build archiveteam-warrior / Build (linux/amd64), Build archiveteam-warrior / Build (linux/arm64), Build archiveteam-warrior / Gate |
-| #5705 | feat(youtubedl-material): add youtubedl-material image | build failing | Failing: Build Success, Build youtubedl-material / Build (linux/amd64), Build youtubedl-material / Build (linux/arm64), Build youtubedl-material / Gate |
-| #5703 | feat(wizarr): add wizarr image | build failing | Failing: Build Success, Build wizarr / Build (linux/amd64), Build wizarr / Build (linux/arm64), Build wizarr / Gate |
-| #5701 | feat(vaultwarden): add vaultwarden image | build failing | Failing: Build Success, Build vaultwarden / Build (linux/arm64), Build vaultwarden / Gate |
-| #5699 | feat(twtxt): add twtxt image | build failing | Failing: Build Success, Build twtxt / Build (linux/amd64), Build twtxt / Build (linux/arm64), Build twtxt / Gate |
-| #5695 | feat(terraria-tshock): add terraria-tshock image | build failing | Failing: Build Success, Build terraria-tshock / Build (linux/amd64), Build terraria-tshock / Build (linux/arm64), Build terraria-tshock / Gate |
-| #5692 | feat(static): add static image | build failing | Failing: Build Success, Build static / Build (linux/amd64), Build static / Build (linux/arm64), Build static / Gate |
-| #5689 | feat(socials): add socials image | build failing | Failing: Build Success, Build socials / Build (linux/amd64), Build socials / Build (linux/arm64), Build socials / Gate |
-| #5688 | feat(smtp-relay): add smtp-relay image | build failing | Failing: Build Success, Build smtp-relay / Build (linux/amd64), Build smtp-relay / Build (linux/arm64), Build smtp-relay / Gate |
-| #5686 | feat(shorturl): add shorturl image | build failing | Failing: Build Success, Build shorturl / Build (linux/amd64), Build shorturl / Build (linux/arm64), Build shorturl / Gate |
-| #5684 | feat(rss-bridge): add rss-bridge image | build failing | Failing: Build Success, Build rss-bridge / Build (linux/amd64), Build rss-bridge / Build (linux/arm64), Build rss-bridge / Gate |
-| #5683 | feat(reubah): add reubah image | build failing | Failing: Build Success, Build reubah / Build (linux/amd64), Build reubah / Build (linux/arm64), Build reubah / Gate |
-| #5677 | feat(openbooks): add openbooks image | build failing | Failing: Build Success, Build openbooks / Build (linux/amd64), Build openbooks / Build (linux/arm64), Build openbooks / Gate |
-| #5675 | feat(n8n): add n8n image | build failing | Failing: Build Success, Build n8n / Build (linux/amd64), Build n8n / Build (linux/arm64), Build n8n / Gate |
-| #5668 | feat(mealie): add mealie image | build failing | Failing: Build Success, Build mealie / Build (linux/amd64), Build mealie / Build (linux/arm64), Build mealie / Gate |
-| #5667 | feat(maintainerr): add maintainerr image | build failing | Failing: Build Success, Build maintainerr / Build (linux/amd64), Build maintainerr / Build (linux/arm64), Build maintainerr / Gate |
-| #5666 | feat(littlelink): add littlelink image | build failing | Failing: Build Success, Build littlelink / Build (linux/amd64), Build littlelink / Build (linux/arm64), Build littlelink / Gate |
-| #5665 | feat(linkding): add linkding image | build failing | Failing: Build Success, Build linkding / Build (linux/amd64), Build linkding / Build (linux/arm64), Build linkding / Gate |
-| #5662 | feat(kubelet-csr-approver): add kubelet-csr-approver image | build failing | Failing: Build Success, Build kubelet-csr-approver / Build (linux/amd64), Build kubelet-csr-approver / Gate |
-| #5661 | feat(kromgo): add kromgo image | build failing | Failing: Build Success, Build kromgo / Build (linux/amd64), Build kromgo / Build (linux/arm64), Build kromgo / Gate |
-| #5659 | feat(kanboard): add kanboard image | build failing | Failing: Build Success, Build kanboard / Build (linux/amd64), Build kanboard / Build (linux/arm64), Build kanboard / Gate |
-| #5654 | feat(homepage): add homepage image | build failing | Failing: Build Success, Build homepage / Build (linux/amd64), Build homepage / Build (linux/arm64), Build homepage / Gate |
-| #5653 | feat(headlamp): add headlamp image | build failing | Failing: Build Success, Build headlamp / Build (linux/amd64), Build headlamp / Build (linux/arm64), Build headlamp / Gate |
-| #5651 | feat(hammond): add hammond image | build failing | Failing: Build Success, Build hammond / Build (linux/amd64), Build hammond / Build (linux/arm64), Build hammond / Gate |
-| #5646 | feat(etherpad): add etherpad image | build failing | Failing: Build Success, Build etherpad / Build (linux/amd64), Build etherpad / Build (linux/arm64), Build etherpad / Gate |
-| #5645 | feat(double-take): add double-take image | build failing | Failing: Build Success, Build double-take / Build (linux/amd64), Build double-take / Build (linux/arm64), Build double-take / Gate |
-| #5643 | feat(dashy): add dashy image | build failing | Failing: Build Success, Build dashy / Build (linux/amd64), Build dashy / Build (linux/arm64), Build dashy / Gate |
-| #5637 | feat(comet): add comet image | build failing | Failing: Build Success, Build comet / Build (linux/amd64), Build comet / Build (linux/arm64), Build comet / Gate |
-| #5635 | feat(bytestash): add bytestash image | build failing | Failing: Build Success, Build bytestash / Build (linux/amd64), Build bytestash / Build (linux/arm64), Build bytestash / Gate |
-| #5630 | feat(aurral): add aurral image | build failing | Failing: Build Success, Build aurral / Build (linux/amd64), Build aurral / Build (linux/arm64), Build aurral / Gate |
-| #5627 | feat(agregarr): add agregarr image | build failing | Failing: Build Success, Build agregarr / Build (linux/amd64), Build agregarr / Build (linux/arm64), Build agregarr / Gate |
-| #5624 | feat(photoshow): add photoshow image | build failing | Failing: Build Success, Build photoshow / Build (linux/amd64), Build photoshow / Build (linux/arm64), Build photoshow / Gate |
-| #5620 | feat(headphones): add headphones image | build failing | Failing: Build Success, Build headphones / Build (linux/amd64), Build headphones / Build (linux/arm64), Build headphones / Gate, Labeler |
-| #5618 | feat(embystat): add embystat image | build failing | Failing: Build Success, Build embystat / Build (linux/amd64), Build embystat / Build (linux/arm64), Build embystat / Gate, Labeler |
-| #5616 | feat(clarkson): add clarkson image | build failing | Failing: Build Success, Build clarkson / Build (linux/amd64), Build clarkson / Build (linux/arm64), Build clarkson / Gate |
-| #5615 | feat(booksonic-air): add booksonic-air image | build failing | Failing: Build Success, Build booksonic-air / Build (linux/amd64), Build booksonic-air / Build (linux/arm64), Build booksonic-air / Gate |
-| #5614 | feat(z80pack): add z80pack image | build failing | Failing: Build Success, Build z80pack / Build (linux/amd64), Build z80pack / Build (linux/arm64), Build z80pack / Gate |
-| #5612 | feat(yacy): add yacy image | build failing | Failing: Build Success, Build yacy / Build (linux/amd64), Build yacy / Build (linux/arm64), Build yacy / Gate |
-| #5611 | feat(wordpress): add wordpress image | build failing | Failing: Build Success, Build wordpress / Build (linux/amd64), Build wordpress / Build (linux/arm64), Build wordpress / Gate |
-| #5610 | feat(wifi-card): add wifi-card image | build failing | Failing: Build Success, Build wifi-card / Build (linux/amd64), Build wifi-card / Build (linux/arm64), Build wifi-card / Gate |
-| #5609 | feat(whisper-asr-webservice): add whisper-asr-webservice image | build failing | Failing: Build Success, Build whisper-asr-webservice / Build (linux/amd64), Build whisper-asr-webservice / Build (linux/arm64), Build whisper-asr-webservice / Gate |
-| #5607 | feat(vertex): add vertex image | build failing | Failing: Build Success, Build vertex / Build (linux/amd64), Build vertex / Build (linux/arm64), Build vertex / Gate |
-| #5604 | feat(universal-media-server): add universal-media-server image | build failing | Failing: Build Success, Build universal-media-server / Build (linux/amd64), Build universal-media-server / Build (linux/arm64), Build universal-media-server / Gate |
-| #5602 | feat(tubearchivist-redisjson): add tubearchivist-redisjson image | build failing | Failing: Build Success, Build tubearchivist-redisjson / Build (linux/amd64), Build tubearchivist-redisjson / Build (linux/arm64), Build tubearchivist-redisjson / Gate |
-| #5600 | feat(traccar): add traccar image | build failing | Failing: Build Success, Build traccar / Build (linux/amd64), Build traccar / Build (linux/arm64), Build traccar / Gate |
-| #5599 | feat(tileserver-gl): add tileserver-gl image | build failing | Failing: Build Success, Build tileserver-gl / Build (linux/amd64), Build tileserver-gl / Build (linux/arm64), Build tileserver-gl / Gate |
-| #5598 | feat(teedy): add teedy image | build failing | Failing: Build Success, Build teedy / Build (linux/amd64), Build teedy / Build (linux/arm64), Build teedy / Gate |
-| #5594 | feat(snippet-box): add snippet-box image | build failing | Failing: Build Success, Build snippet-box / Build (linux/amd64), Build snippet-box / Build (linux/arm64), Build snippet-box / Gate |
-| #5591 | feat(signal-cli-rest-api): add signal-cli-rest-api image | build failing | Failing: Build Success, Build signal-cli-rest-api / Build (linux/amd64), Build signal-cli-rest-api / Build (linux/arm64), Build signal-cli-rest-api / Gate |
-| #5590 | feat(shapeshifter-obfuscator): add shapeshifter-obfuscator image | build failing | Failing: Build Success, Build shapeshifter-obfuscator / Build (linux/amd64), Build shapeshifter-obfuscator / Build (linux/arm64), Build shapeshifter-obfuscator / Gate |
-| #5588 | feat(serpbear): add serpbear image | build failing | Failing: Build Success, Build serpbear / Build (linux/amd64), Build serpbear / Build (linux/arm64), Build serpbear / Gate |
-| #5586 | feat(seedsync): add seedsync image | build failing | Failing: Build Success, Build seedsync / Build (linux/amd64), Build seedsync / Gate |
-| #5583 | feat(rsshub): add rsshub image | build failing | Failing: Build Success, Build rsshub / Build (linux/amd64), Build rsshub / Gate |
-| #5581 | feat(remotely): add remotely image | build failing | Failing: Build Success, Build remotely / Build (linux/amd64), Build remotely / Build (linux/arm64), Build remotely / Gate |
-| #5577 | feat(qbitrr): add qbitrr image | build failing | Failing: Build Success, Build qbitrr / Build (linux/amd64), Build qbitrr / Build (linux/arm64), Build qbitrr / Gate |
-| #5576 | feat(pwm): add pwm image | build failing | Failing: Build Success, Build pwm / Build (linux/amd64), Build pwm / Build (linux/arm64), Build pwm / Gate |
-| #5572 | feat(pretend-youre-xyzzy): add pretend-youre-xyzzy image | build failing | Failing: Build Success, Build pretend-youre-xyzzy / Build (linux/amd64), Build pretend-youre-xyzzy / Build (linux/arm64), Build pretend-youre-xyzzy / Gate |
-| #5571 | feat(portainer): add portainer image | build failing | Failing: Build Success, Build portainer / Build (linux/arm64), Build portainer / Gate |
-| #5566 | feat(photo-stream): add photo-stream image | build failing | Failing: Build Success, Build photo-stream / Build (linux/amd64), Build photo-stream / Build (linux/arm64), Build photo-stream / Gate |
-| #5563 | feat(peanut): add peanut image | build failing | Failing: Build Success, Build peanut / Build (linux/amd64), Build peanut / Build (linux/arm64), Build peanut / Gate |
-| #5562 | feat(pasta): add pasta image | build failing | Failing: Build Success, Build pasta / Build (linux/amd64), Build pasta / Build (linux/arm64), Build pasta / Gate |
-| #5561 | feat(tika): add tika image | build failing | Failing: Build Success, Build tika / Build (linux/amd64), Build tika / Build (linux/arm64), Build tika / Gate |
-| #5558 | feat(openhab): add openhab image | build failing | Failing: Build Success, Build openhab / Build (linux/amd64), Build openhab / Build (linux/arm64), Build openhab / Gate |
-| #5557 | feat(ollama): add ollama image | build failing | Failing: Build Success, Build ollama / Build (linux/amd64), Build ollama / Build (linux/arm64), Build ollama / Gate |
-| #5556 | feat(notarius): add notarius image | build failing | Failing: Build Success, Build notarius / Build (linux/amd64), Build notarius / Build (linux/arm64), Build notarius / Gate |
-| #5553 | feat(myspeed): add myspeed image | build failing | Failing: Build Success, Build myspeed / Build (linux/amd64), Build myspeed / Build (linux/arm64), Build myspeed / Gate |
-| #5551 | feat(multi-scrobbler): add multi-scrobbler image | build failing | Failing: Build Success, Build multi-scrobbler / Build (linux/amd64), Build multi-scrobbler / Build (linux/arm64), Build multi-scrobbler / Gate |
-| #5549 | feat(modsecurity-crs): add modsecurity-crs image | build failing | Failing: Build Success, Build modsecurity-crs / Build (linux/amd64), Build modsecurity-crs / Build (linux/arm64), Build modsecurity-crs / Gate |
-| #5548 | feat(mininote): add mininote image | build failing | Failing: Build Success, Build mininote / Build (linux/amd64), Build mininote / Build (linux/arm64), Build mininote / Gate |
-| #5547 | feat(metatube): add metatube image | build failing | Failing: Build Success, Build metatube / Build (linux/amd64), Build metatube / Build (linux/arm64), Build metatube / Gate |
-| #5543 | feat(maloja): add maloja image | build failing | Failing: Build Success, Build maloja / Build (linux/amd64), Build maloja / Build (linux/arm64), Build maloja / Gate |
-| #5542 | feat(mailpile): add mailpile image | build failing | Failing: Build Success, Build mailpile / Build (linux/amd64), Build mailpile / Build (linux/arm64), Build mailpile / Gate |
-| #5541 | feat(lyrion-music-server): add lyrion-music-server image | build failing | Failing: Build Success, Build lyrion-music-server / Build (linux/amd64), Build lyrion-music-server / Gate |
-| #5540 | feat(livestreamdvr): add livestreamdvr image | build failing | Failing: Build Success, Build livestreamdvr / Build (linux/amd64), Build livestreamdvr / Build (linux/arm64), Build livestreamdvr / Gate |
-| #5539 | feat(lingva): add lingva image | build failing | Failing: Build Success, Build lingva / Build (linux/amd64), Build lingva / Build (linux/arm64), Build lingva / Gate |
-| #5538 | feat(libreddit): add libreddit image | build failing | Failing: Build Success, Build libreddit / Build (linux/arm64), Build libreddit / Gate |
-| #5537 | feat(lama-cleaner): add lama-cleaner image | build failing | Failing: Build Success, Build lama-cleaner / Build (linux/amd64), Build lama-cleaner / Build (linux/arm64), Build lama-cleaner / Gate |
-| #5534 | feat(joplin-server): add joplin-server image | build failing | Failing: Build Success, Build joplin-server / Build (linux/amd64), Build joplin-server / Build (linux/arm64), Build joplin-server / Gate |
-| #5532 | feat(jelu): add jelu image | build failing | Failing: Build Success, Build jelu / Build (linux/amd64), Build jelu / Build (linux/arm64), Build jelu / Gate |
-| #5526 | feat(guacamole): add guacamole image | build failing | Failing: Build Success, Build guacamole / Build (linux/amd64), Build guacamole / Build (linux/arm64), Build guacamole / Gate |
-| #5525 | feat(grafana): add grafana image | build failing | Failing: Build Success, Build grafana / Build (linux/amd64), Build grafana / Build (linux/arm64), Build grafana / Gate |
-| #5523 | feat(go-playground): add go-playground image | build failing | Failing: Build Success, Build go-playground / Build (linux/amd64), Build go-playground / Build (linux/arm64), Build go-playground / Gate |
-| #5521 | feat(gaps): add gaps image | build failing | Failing: Build Success, Build gaps / Build (linux/amd64), Build gaps / Build (linux/arm64), Build gaps / Gate |
-| #5520 | feat(fotosho): add fotosho image | build failing | Failing: Build Success, Build fotosho / Build (linux/amd64), Build fotosho / Build (linux/arm64), Build fotosho / Gate |
-| #5519 | feat(flowise): add flowise image | build failing | Failing: Build Success, Build flowise / Build (linux/amd64), Build flowise / Build (linux/arm64), Build flowise / Gate |
-| #5518 | feat(flame): add flame image | build failing | Failing: Build Success, Build flame / Build (linux/arm64), Build flame / Gate |
-| #5517 | feat(filestash): add filestash image | build failing | Failing: Build Success, Build filestash / Build (linux/amd64), Build filestash / Build (linux/arm64), Build filestash / Gate |
-| #5516 | feat(fenrus): add fenrus image | build failing | Failing: Build Success, Build fenrus / Build (linux/amd64), Build fenrus / Build (linux/arm64), Build fenrus / Gate |
-| #5514 | feat(fastcom-mqtt): add fastcom-mqtt image | build failing | Failing: Build Success, Build fastcom-mqtt / Build (linux/amd64), Build fastcom-mqtt / Gate |
-| #5512 | feat(etesync): add etesync image | build failing | Failing: Build Success, Build etesync / Build (linux/amd64), Build etesync / Build (linux/arm64), Build etesync / Gate |
-| #5508 | feat(dashmachine): add dashmachine image | build failing | Failing: Build Success, Build dashmachine / Build (linux/amd64), Build dashmachine / Build (linux/arm64), Build dashmachine / Gate |
-| #5507 | feat(dailynotes): add dailynotes image | build failing | Failing: Build Success, Build dailynotes / Build (linux/amd64), Build dailynotes / Build (linux/arm64), Build dailynotes / Gate |
-| #5505 | feat(cryptofolio): add cryptofolio image | build failing | Failing: Build Success, Build cryptofolio / Build (linux/amd64), Build cryptofolio / Build (linux/arm64), Build cryptofolio / Gate |
-| #5504 | feat(crypto-exchanges-gateway): add crypto-exchanges-gateway image | build failing | Failing: Build Success, Build crypto-exchanges-gateway / Build (linux/amd64), Build crypto-exchanges-gateway / Build (linux/arm64), Build crypto-exchanges-gateway / Gate |
-| #5502 | feat(cloudreve): add cloudreve image | build failing | Failing: Build Success, Build cloudreve / Build (linux/arm64), Build cloudreve / Gate |
-| #5500 | feat(ciao): add ciao image | build failing | Failing: Build Success, Build ciao / Build (linux/amd64), Build ciao / Build (linux/arm64), Build ciao / Gate |
-| #5499 | feat(chronos): add chronos image | build failing | Failing: Build Success, Build chronos / Build (linux/amd64), Build chronos / Build (linux/arm64), Build chronos / Gate |
-| #5498 | feat(cadquery-server): add cadquery-server image | build failing | Failing: Build Success, Build cadquery-server / Build (linux/amd64), Build cadquery-server / Build (linux/arm64), Build cadquery-server / Gate |
-| #5492 | feat(airdcpp-webclient): add airdcpp-webclient image | build failing | Failing: Build Success, Build airdcpp-webclient / Build (linux/amd64), Build airdcpp-webclient / Build (linux/arm64), Build airdcpp-webclient / Gate |
-| #5487 | feat(whoogle): add whoogle image | build failing | Failing: Build Success, Build whoogle / Build (linux/amd64), Build whoogle / Build (linux/arm64), Build whoogle / Gate |
-| #5483 | feat(timetagger): add timetagger image | build failing | Failing: Build Success, Build timetagger / Build (linux/amd64), Build timetagger / Build (linux/arm64), Build timetagger / Gate |
-| #5476 | feat(solidping): add solidping image | build failing | Failing: Build Success, Build solidping / Build (linux/amd64), Build solidping / Build (linux/arm64), Build solidping / Gate |
-| #5473 | feat(shlink-web-client): add shlink-web-client image | build failing | Failing: Build Success, Build shlink-web-client / Build (linux/amd64), Build shlink-web-client / Build (linux/arm64), Build shlink-web-client / Gate |
-| #5466 | feat(pvk-ii): add pvk-ii image | build failing | Failing: Build Success, Build pvk-ii / Build (linux/amd64), Build pvk-ii / Gate |
-| #5462 | feat(plextraktsync): add plextraktsync image | build failing | Failing: Build Success, Build plextraktsync / Build (linux/amd64), Build plextraktsync / Build (linux/arm64), Build plextraktsync / Gate |
-| #5458 | feat(openttd): add openttd image | build failing | Failing: Build Success, Build openttd / Build (linux/amd64), Build openttd / Build (linux/arm64), Build openttd / Gate |
-| #5439 | feat(kms): add kms image | build failing | Failing: Build Success, Build kms / Build (linux/amd64), Build kms / Build (linux/arm64), Build kms / Gate |
-| #5428 | feat(garrysmod): add garrysmod image | build failing | Failing: Build Success, Build garrysmod / Build (linux/amd64), Build garrysmod / Gate |
-| #5427 | feat(fossil): add fossil image | build failing | Failing: Build Success, Build fossil / Build (linux/amd64), Build fossil / Gate |
-| #5418 | feat(dayofdefeatsource): add dayofdefeatsource image | build failing | Failing: Build Success, Build dayofdefeatsource / Build (linux/amd64), Build dayofdefeatsource / Gate |
-| #5417 | feat(ctfd): add ctfd image | build failing | Failing: Build Success, Build ctfd / Build (linux/amd64), Build ctfd / Build (linux/arm64), Build ctfd / Gate |
-| #5411 | feat(craftopia): add craftopia image | build failing | Failing: Build Success, Build craftopia / Build (linux/amd64), Build craftopia / Gate |
-| #5407 | feat(chroma): add chroma image | build failing | Failing: Build Success, Build chroma / Build (linux/amd64), Build chroma / Build (linux/arm64), Build chroma / Gate |
-| #5405 | feat(calendarr): add calendarr image | build failing | Failing: Build Success, Build calendarr / Build (linux/amd64), Build calendarr / Build (linux/arm64), Build calendarr / Gate |
-| #5401 | feat(backrest): add backrest image | build failing | Failing: Build Success, Build backrest / Build (linux/amd64), Build backrest / Build (linux/arm64), Build backrest / Gate |
-| #5387 | feat(alienswarm-reactivedrop): add alienswarm-reactivedrop image | build failing | Failing: Build Success, Build alienswarm-reactivedrop / Build (linux/amd64), Build alienswarm-reactivedrop / Gate |
-| #5386 | feat(alienswarm): add alienswarm image | build failing | Failing: Build Success, Build alienswarm / Build (linux/amd64), Build alienswarm / Gate |
-| #5384 | feat(pixapop): add pixapop image | build failing | Failing: Build Success, Build pixapop / Gate, Build pixapop / Plan |
-| #5383 | feat(nntp2nntp): add nntp2nntp image | build failing | Failing: Build Success, Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate |
-| #5377 | feat(wdosg): add wdosg image | build failing | Failing: Build Success, Build wdosg / Build (linux/amd64), Build wdosg / Build (linux/arm64), Build wdosg / Gate |
-| #5337 | feat(ntfy): add ntfy image | build failing | Failing: Build Success, Build ntfy / Build (linux/amd64), Build ntfy / Build (linux/arm64), Build ntfy / Gate |
-| #5334 | feat(crane): add crane image | build failing | Failing: Build Success, Build crane / Build (linux/amd64), Build crane / Build (linux/arm64), Build crane / Gate |
-| #5326 | feat(import-ics): add import-ics image | build failing | Failing: Build Success, Build import-ics / Build (linux/amd64), Build import-ics / Build (linux/arm64), Build import-ics / Gate |
-| #5321 | feat(guacd): add guacd image | build failing | Failing: Build Success, Build guacd / Build (linux/amd64), Build guacd / Build (linux/arm64), Build guacd / Gate |
-| #5315 | feat(filebrowser): add filebrowser image | build failing | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
-| #5311 | feat(dispatcharr): add dispatcharr image | build failing | Failing: Build Success, Build dispatcharr / Build (linux/amd64), Build dispatcharr / Build (linux/arm64), Build dispatcharr / Gate |
-| #5299 | feat(filebrowser): add filebrowser image | build failing | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
-| #5250 | feat(deps): update norwoodj/helm-docs v1.14.2 → v1.15.1 | build failing | Failing: Build Success, Build devcontainer / Build (linux/amd64), Build devcontainer / Gate |
-| #5249 | feat(deps): update node.js 26.13.1 → 26.14.0 | build failing | Failing: Build Success, Build ubuntu / Build (linux/arm64), Build ubuntu / Gate |
-| #4828 | fix(deps): update mastodon/mastodon v4.7.5 → v4.7.6 | build failing | Failing: Build Success, Build mastodon / Build (linux/amd64), Build mastodon / Build (linux/arm64) |
-| #4466 | feat(deps): update stashapp/stash v0.31.1 → v0.32.0 | build failing | Failing: Build Success, Build stash / Plan |
+| #5608 | feat(wekan): add wekan image | incomplete | ln -s changed to ln -sf so the bundled Node replaces the base image node |
+| #5605 | feat(unmanic): add unmanic image | success - pending log review | LICENSE taken from the verified wheel; sdist metadata step removed |
+| #5640 | feat(convos): add convos image | incomplete | cpanm replaced with packaged 1.7048; install judged by its output line |
+| #5622 | feat(nano-wallet): add nano-wallet image | success - pending log review | node-sass swapped for sass 1.32.13; webpack run with openssl legacy provider |
+| #5644 | feat(docker-hub-rss): add docker-hub-rss image | success - pending log review | removed global yarn install that collides with base image yarn |
+| #5601 | feat(troddit): add troddit image | failed - run/test | removed global yarn install that collides with base image yarn |
+| #5931 | feat(valheim): add valheim image | failed - build | added a command -v runner for steamcmd with expectedOutput "steamcmd" |
+| #5930 | feat(v-rising): add v-rising image | failed - run/test | added a command -v runner (wine64 and xvfb-run) with expectedOutput "wine64" |
+| #5926 | feat(theforest): add theforest image | failed - build | added a command -v runner (wine and Xvfb) with expectedOutput "wine" |
+| #5925 | feat(tdarr-node): add tdarr-node image | failed - build | added a --help runner with expectedOutput "Tdarr" |
+| #5918 | feat(spegel): add spegel image | failed - build | added a --help runner with expectedOutput "Usage:" |
+| #5917 | feat(sonsoftheforest): add sonsoftheforest image | failed - build | added expectedOutput "wine64" to the command -v runner; added "# narrowed:" comment naming steamcmd |
+| #5899 | feat(pixark): add pixark image | failed - run/test | added a wine --version runner with expectedOutput "wine-" |
+| #5890 | feat(multus-cni): add multus-cni image | failed - run/test | added a multus-daemon --version runner with expectedOutput "4.3.2" |
+| #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | failed - run/test | added expectedOutput "Microsoft.AspNetCore.App 10.0" to the dotnet --list-runtimes runner |
+| #5880 | feat(jdownloader2): add jdownloader2 image | failed - run/test | added tcp probe on port 3129 (settings declares it tcp) |
+| #5875 | feat(handbrake): add handbrake image | success - pending log review | added a --version runner with expectedOutput "HandBrake" |
+| #5873 | feat(gpodder): add gpodder image | failed - build | added a --version runner with expectedOutput "3.11.5" |
+| #5867 | feat(filebot): add filebot image | failed - build | added a -version runner with expectedOutput "5.3.0" |
+| #5862 | feat(czkawka): add czkawka image | failed - run/test | added expectedOutput "Usage:" to the --help runner |
+| #5861 | feat(chevereto): add chevereto image | failed - build | added "# narrowed:" comment naming the mariadb dependency |
+| #5852 | feat(sqlitebrowser): add sqlitebrowser image | failed - build | added runners section: ls /usr/local/bin/sqlitebrowser with expectedOutput of that path |
+| #5851 | feat(remmina): add remmina image | failed - run/test | added runners section: ls of /usr/share/licenses/remmina/ with expectedOutput LICENSE |
+| #5840 | feat(audacity): add audacity image | failed - build | added runners section: ls of /usr/share/licenses/audacity/ with expectedOutput LICENSE.txt |
+| #5839 | feat(zoneminder): add zoneminder image | failed - build | added lowercase '# narrowed:' line naming mariadb above existing comment |
+| #5838 | feat(zilean): add zilean image | failed - build | added lowercase '# narrowed:' line naming postgresql above existing capitalised comment |
+| #5834 | feat(wisemapping): add wisemapping image | failed - run/test | added '# narrowed:' comment naming postgresql (test uses embedded HSQLDB) |
+| #5832 | feat(weblate): add weblate image | failed - build | added '# narrowed:' line naming postgresql and valkey above existing '# Narrowed:' comment |
+| #5819 | feat(spotweb): add spotweb image | success - pending log review | added '# narrowed:' comment naming postgresql dependency |
+| #5809 | feat(ring-mqtt): add ring-mqtt image | failed - run/test | added '# narrowed:' comment naming mosquitto dependency |
+| #5804 | feat(post-recording): add post-recording image | failed - build | added runners section with ffmpeg -version runner, expectedOutput 'ffmpeg version' |
+| #5799 | feat(phoronix-test-suite): add phoronix-test-suite image | success - pending log review | added expectedOutput 'PHP' to php --version runner |
+| #5795 | feat(outline): add outline image | failed - build | added '# narrowed:' comment naming postgresql and valkey |
+| #5790 | feat(onlyoffice-document-server): add onlyoffice-document-server image | failed - build | added '# narrowed:' comment naming postgresql and valkey |
+| #5787 | feat(observium): add observium image | failed - build | added '# narrowed:' comment naming mariadb dependency |
+| #5784 | feat(nosqlclient): add nosqlclient image | failed - run/test | added '# narrowed:' comment naming mongodb dependency |
+| #5774 | feat(llalon-github-backup): add llalon-github-backup image | success - pending log review | added expectedOutput 'git version' to git --version runner |
+| #5765 | feat(intel-gpu-plugin): add intel-gpu-plugin image | failed - build | added runner: /app/intel_gpu_device_plugin -h with expectedOutput |
+| #5756 | feat(friendica): add friendica image | failed - run/test | added narrowed note at top (mariadb) |
+| #5751 | feat(firezone): add firezone image | failed - build | added narrowed note at top (postgresql) |
+| #5746 | feat(ffmpeg-mkvdts2ac3): add ffmpeg-mkvdts2ac3 image | success - pending log review | added expectedOutput to ffmpeg -version runner |
+| #5744 | feat(farmos): add farmos image | failed - build | added narrowed note at top (postgresql) |
+| #5704 | feat(xonotic): add xonotic image | failed - run/test | added runners entry: xonotic dedicated binary +quit |
+| #5700 | feat(urban-terror): add urban-terror image | failed - build | added runners entry: Quake3 dedicated binary +quit |
+| #5698 | feat(tt-rss): add tt-rss image | failed - build | added narrowed comment at top |
+| #5697 | feat(tracks): add tracks image | failed - build | added narrowed comment at top |
+| #5682 | feat(retrobot): add retrobot image | failed - build | added runners entry: node --version |
+| #5679 | feat(pocketmine-mp): add pocketmine-mp image | failed - build | added runners entry: /usr/local/bin/php --version |
+| #5674 | feat(muse): add muse image | failed - build | added runners entry: /usr/bin/ffmpeg -version |
+| #5663 | feat(leaf2mqtt): add leaf2mqtt image | failed - build | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
+| #5658 | feat(jts3servermod): add jts3servermod image | failed - build | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
+| #5657 | feat(jellystat): add jellystat image | failed - run/test | added narrowed comment for the postgresql dependency |
+| #5656 | feat(humhub): add humhub image | failed - build | added "# narrowed:" comment for the mariadb dependency (existing "DB-dependency narrowing:" wording does not match the lint key) |
+| #5649 | feat(gamevault-backend): add gamevault-backend image | failed - run/test | added narrowed comment for the postgresql dependency |
+| #5642 | feat(counterstrike2d): add counterstrike2d image | failed - build | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
+| #5619 | feat(fleet): add fleet image | failed - run/test | added tcp probe on port 8080 (covers port-no-probe and the trivial-only finding) |
+| #5595 | feat(st-reborn-server): add st-reborn-server image | success - pending log review | added runner "head -n 1 /start.sh" with expectedOutput "#!/usr/bin/env bash" |
+| #5589 | feat(servas): add servas image | failed - build | added narrowed comment for the optional mariadb dependency |
+| #5582 | feat(rss-to-telegram): add rss-to-telegram image | failed - build | added runner "sqlite3 -version" with expectedOutput "3." (sqlite3 CLI is installed in the runtime stage) |
+| #5579 | feat(red-discordbot): add red-discordbot image | failed - build | added runner "pip show Red-DiscordBot" with expectedOutput "Name: Red-DiscordBot" |
+| #5575 | feat(prpdf): add prpdf image | failed - build | moved timeoutSeconds from the http probe to the top level (schema error fix, same value 120) |
+| #5574 | feat(protonmail-bridge): add protonmail-bridge image | failed - build | added gpg --version runner with expectedOutput "gpg (GnuPG)" |
+| #5573 | feat(promcord): add promcord image | failed - build | added expectedOutput "openjdk 17" to the java --version runner |
+| #5569 | feat(plant-it): add plant-it image | failed - run/test | added narrowed comment for mariadb and valkey dependencies |
+| #5564 | feat(peppermint): add peppermint image | failed - build | added narrowed comment (postgresql dependency; test checks tcp and http on 3000 and 5003 and file paths) |
+| #5555 | feat(nitter): add nitter image | failed - build | added narrowed comment at top (valkey dependency; test checks tcp and http on 8080 and file paths) |
+| #5531 | feat(iyuuplus): add iyuuplus image | success - pending log review | added narrowed comment (mariadb dependency; test checks tcp 8787 and file paths) |
+| #5528 | feat(hetzner-ddns): add hetzner-ddns image | success - pending log review | added runner /start.sh with exitCode 1 and expectedOutput for the missing-ZONE_NAME message |
+| #5527 | feat(guide2go): add guide2go image | success - pending log review | added expectedOutput to existing -h runner |
+| #5522 | feat(gaseous-server): add gaseous-server image | failed - build | added narrowed comment (mariadb dependency; test checks tcp and health on 5198 and file paths) |
+| #5515 | feat(feedcord): add feedcord image | failed - build | added expectedOutput to existing runner /app/dotnet/dotnet --info |
+| #5496 | feat(breitbandmessung-de): add breitbandmessung-de image | incomplete | added runner: entrypoint /usr/local/bin/supercronic, cmd -version, expectedOutput 0.2.52 |
+| #5480 | feat(storm): add storm image | failed - run/test | added a narrowed comment at the top of the test (deluge dependency; test checks tcp 8221 and binary/license files) |
+| #5470 | feat(sdtd): add sdtd image | failed - build | added tcp block with probes for 8081 (first tcp port) and 8080 (both port-no-probe); rewrote the stale no-tcp-probes comment |
+| #5467 | feat(recyclarr): add recyclarr image | failed - run/test | added runners block with one entry (entrypoint /app/recyclarr/recyclarr, cmd --version, expectedOutput 8.8.1); no runner existed before |
+| #5461 | feat(plexanisync): add plexanisync image | failed - build | added runner entrypoint /app/venv/bin/python cmd --version expectedOutput 'Python 3.15.2' (kept existing test -x runner) |
+| #5433 | feat(googlephotossync): add googlephotossync image | failed - build | added runners entry: cmd --version, expectedOutput '3.2.5' |
+| #5424 | feat(dontstarvetogether): add dontstarvetogether image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, no ports) |
+| #5423 | feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image | failed - run/test | added ls runner with expectedOutput /app/supervisor.sh (trivial-only, no ports); existing test -x runner left unchanged |
+| #5420 | feat(dayz): add dayz image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
+| #5419 | feat(daysofwar): add daysofwar image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
+| #5410 | feat(conanexiles): add conanexiles image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
+| #5409 | feat(colonysurvival): add colonysurvival image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only port) |
+| #5408 | feat(citadel-forgedwithfire): add citadel-forgedwithfire image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
+| #5406 | feat(chivalry-medievalwarfare): add chivalry-medievalwarfare image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
+| #5402 | feat(barotrauma): add barotrauma image | failed - build | added ls runner with expectedOutput /start.sh (trivial-only, udp-only ports) |
+| #5400 | feat(avorion): add avorion image | failed - build | added ls runner with expectedOutput /scripts/avorion-start.sh (trivial-only, no ports) |
+| #5395 | feat(assettocorsa): add assettocorsa image | failed - build | added ls runner with expectedOutput /usr/local/share/steamcmd/steamcmd.sh (trivial-only, no ports) |
+| #5394 | feat(arma3exilemod): add arma3exilemod image | failed - build | added narrowed comment (mariadb); added ls runner with expectedOutput /defaults/server.cfg |
+| #5393 | feat(arma3): add arma3 image | failed - build | added ls runner with expectedOutput /defaults/server.cfg (trivial-only, udp-only ports, no tcp probe added) |
+| #5390 | feat(anope): add anope image | failed - run/test | added ls runner with expectedOutput /defaults/services.conf (trivial-only, no tcp port) |
+| #5369 | feat(tvhproxy): add tvhproxy image | success - pending log review | narrowed comment for tvheadend dependency |
+| #5310 | feat(ddns-route53): add ddns-route53 image | success - pending log review | added expectedOutput "2.16.1" to the --version runner |
+| #5291 | feat(ddns-route53): add ddns-route53 image | success - pending log review | added expectedOutput "2.16.1" to the --version runner |
+| #5951 | feat(minecraft-proxy): add minecraft-proxy image | failed - build | none |
+| #5896 | feat(paperless-ngx): add paperless-ngx image | failed - build | none |
+| #5893 | feat(neverwinternights-ee): add neverwinternights-ee image | failed - lint | none |
+| #5884 | feat(linkwarden): add linkwarden image | failed - build | none |
+| #5853 | feat(affine): add affine image | failed - lint | none |
+| #5846 | feat(doublecommander): add doublecommander image | failed - lint | none |
+| #5802 | feat(piaware): add piaware image | failed - build | none |
+| #5773 | feat(lemur-cfssl): add lemur-cfssl image | failed - lint | none |
+| #5758 | feat(ghostfolio): add ghostfolio image | failed - lint | none |
+| #5727 | feat(cannery): add cannery image | failed - build | none |
+| #5723 | feat(baserow): add baserow image | failed - build | none |
+| #5717 | feat(anonaddy): add anonaddy image | failed - build | added lowercase narrowed line at top |
+| #5714 | feat(volsync): add volsync image | failed - build | none |
+| #5673 | feat(minecraft-java): add minecraft-java image | failed - lint | none |
+| #5672 | feat(minecraft-bedrock): add minecraft-bedrock image | failed - build | none |
+| #5641 | feat(corekeeper): add corekeeper image | failed - lint | none |
+| #5634 | feat(bookorbit): add bookorbit image | failed - build | none |
+| #5633 | feat(booklore): add booklore image | failed - build | none |
+| #5560 | feat(owi2plex): add owi2plex image | failed - build | none |
+| #5554 | feat(nightscout): add nightscout image | failed - lint | none |
+| #5544 | feat(mattermost): add mattermost image | failed - lint | added narrowed comment (postgresql dependency; test checks tcp and ping on 8065 and file paths) |
+| #5490 | feat(tauticord): add tauticord image | failed - lint | none |
+| #5485 | feat(unturned): add unturned image | failed - build | none |
+| #5481 | feat(survivethenights): add survivethenights image | failed - build | added runners block: entrypoint /scripts/survivethenights-start.sh with expectedOutput of its fail-first error line (STEAM_APP_IDS unset) |
+| #5479 | feat(stationeers): add stationeers image | failed - build | none |
+| #5474 | feat(slskd): add slskd image | failed - build | none |
+| #5469 | feat(rust): add rust image | failed - build | none |
+| #5464 | feat(postscriptum): add postscriptum image | failed - build | none |
+| #5460 | feat(pavlovvr): add pavlovvr image | failed - lint | none |
+| #5459 | feat(palworld): add palworld image | failed - build | none |
+| #5457 | feat(onlinecheckyourserver): add onlinecheckyourserver image | failed - lint | none |
+| #5453 | feat(necesse): add necesse image | failed - build | none |
+| #5452 | feat(nebula-sync): add nebula-sync image | failed - lint | none |
+| #5449 | feat(mordhau): add mordhau image | failed - lint | none |
+| #5447 | feat(miniflux): add miniflux image | failed - lint | none |
+| #5444 | feat(memories-of-mars): add memories-of-mars image | failed - build | none |
+| #5443 | feat(longvinter): add longvinter image | failed - lint | none |
+| #5441 | feat(left4dead): add left4dead image | failed - build | none |
+| #5440 | feat(lastoasis): add lastoasis image | failed - lint | none |
+| #5437 | feat(insurgencysandstorm): add insurgencysandstorm image | failed - build | none |
+| #5436 | feat(hurtworld): add hurtworld image | failed - build | none |
+| #5434 | feat(halflife2deathmatch): add halflife2deathmatch image | failed - build | none |
+| #5430 | feat(gitea): add gitea image | failed - lint | none |
+| #5429 | feat(gatus): add gatus image | failed - lint | none |
+| #5425 | feat(fistfuloffrags): add fistfuloffrags image | failed - build | none |
+| #5414 | feat(cssource): add cssource image | failed - build | none |
+| #5413 | feat(csgo): add csgo image | failed - build | none |
+| #5412 | feat(cs2): add cs2 image | failed - build | none |
+| #5403 | feat(bitmagnet): add bitmagnet image | failed - lint | added tcp probe on 3334 (settings tcp, docs and chart confirm tcp); added narrowed comment (postgresql) |
+| #5389 | feat(amule): add amule image | failed - build | none |
+| #5388 | feat(americasarmy-pg): add americasarmy-pg image | failed - build | none |
+| #5372 | feat(venstar2mqtt): add venstar2mqtt image | failed - lint | none |
+| #5360 | feat(storj-node): add storj-node image | failed - lint | none |
+| #5354 | feat(satisfactory): add satisfactory image | failed - lint | none |
+| #5353 | feat(s3sync): add s3sync image | failed - lint | none |
+| #5352 | feat(s3backup): add s3backup image | failed - lint | none |
+| #5347 | feat(radarrsync): add radarrsync image | failed - lint | none |
+| #5341 | feat(plex-auto-languages): add plex-auto-languages image | failed - lint | none |
+| #5319 | feat(godaddy-ddns): add godaddy-ddns image | failed - lint | none |
+| #5313 | feat(external-ip): add external-ip image | failed - lint | none |
+| #5309 | feat(cloudflared): add cloudflared image | failed - lint | none |
+| #5308 | feat(arksurvivalevolved): add arksurvivalevolved image | failed - build | none |
+| #5304 | feat(godaddy-ddns): add godaddy-ddns image | failed - lint | none |
+| #5297 | feat(external-ip): add external-ip image | failed - lint | none |
+| #5279 | feat(cloudflared): add cloudflared image | failed - lint | none |
+| #5273 | feat(arksurvivalevolved): add arksurvivalevolved image | failed - lint | none |
+| #5953 | feat(ersatztv): add ersatztv image | success - pending log review | Failing: Build Success, Build ersatztv / Build (linux/amd64), Build ersatztv / Build (linux/arm64), Build ersatztv / Gate |
+| #5952 | feat(cloud9): add cloud9 image | failed - plan | Failing: Build Success, Build cloud9 / Gate, Build cloud9 / Plan |
+| #5949 | feat(pinry): add pinry image | failed - build | Failing: Build Success, Build pinry / Build (linux/amd64), Build pinry / Build (linux/arm64), Build pinry / Gate |
+| #5947 | feat(invidious): add invidious image | failed - run/test | Failing: Build Success, Build invidious / Build (linux/amd64), Build invidious / Build (linux/arm64), Build invidious / Gate |
+| #5944 | feat(xwiki): add xwiki image | failed - run/test | Failing: Build Success, Build xwiki / Build (linux/amd64), Build xwiki / Build (linux/arm64), Build xwiki / Gate |
+| #5940 | feat(blender): add blender image | failed - build | Failing: Build Success, Build blender / Build (linux/amd64), Build blender / Gate |
+| #5939 | feat(zwavejs2mqtt): add zwavejs2mqtt image | success - pending log review | Failing: Build Success, Build zwavejs2mqtt / Build (linux/amd64), Build zwavejs2mqtt / Build (linux/arm64), Build zwavejs2mqtt / Gate |
+| #5938 | feat(ztcuui-aio): add ztcuui-aio image | failed - run/test | Failing: Build Success, Build ztcuui-aio / Build (linux/amd64), Build ztcuui-aio / Build (linux/arm64), Build ztcuui-aio / Gate |
+| #5936 | feat(yacreaderlibraryserver): add yacreaderlibraryserver image | success - pending log review | Failing: Build Success, Build yacreaderlibraryserver / Build (linux/amd64), Build yacreaderlibraryserver / Build (linux/arm64), Build yacreaderlibraryserver / Gate |
+| #5933 | feat(wallos): add wallos image | failed - run/test | Failing: Build Success, Build wallos / Build (linux/amd64), Build wallos / Build (linux/arm64), Build wallos / Gate |
+| #5932 | feat(vintage-story): add vintage-story image | success - pending log review | Failing: Build Success, Build vintage-story / Build (linux/amd64), Build vintage-story / Gate |
+| #5929 | feat(tubesync): add tubesync image | failed - run/test | Failing: Build Success, Build tubesync / Build (linux/amd64), Build tubesync / Build (linux/arm64), Build tubesync / Gate |
+| #5928 | feat(tsmuxer): add tsmuxer image | failed - run/test | Failing: Build Success, Build tsmuxer / Build (linux/amd64), Build tsmuxer / Gate |
+| #5924 | feat(tdarr): add tdarr image | failed - run/test | Failing: Build Success, Build tdarr / Build (linux/amd64), Build tdarr / Build (linux/arm64), Build tdarr / Gate |
+| #5922 | feat(tasmoadmin): add tasmoadmin image | failed - run/test | Failing: Build Success, Build tasmoadmin / Build (linux/amd64), Build tasmoadmin / Build (linux/arm64), Build tasmoadmin / Gate |
+| #5921 | feat(tandoor-recipes): add tandoor-recipes image | success - pending log review | Failing: Build Success, Build tandoor-recipes / Build (linux/amd64), Build tandoor-recipes / Build (linux/arm64), Build tandoor-recipes / Gate |
+| #5920 | feat(streammaster): add streammaster image | failed - run/test | Failing: Build Success, Build streammaster / Build (linux/amd64), Build streammaster / Build (linux/arm64), Build streammaster / Gate |
+| #5915 | feat(shoko-server): add shoko-server image | success - pending log review | Failing: Build Success, Build shoko-server / Build (linux/amd64), Build shoko-server / Gate |
+| #5914 | feat(shlink): add shlink image | success - pending log review | Failing: Build Success, Build shlink / Build (linux/amd64), Build shlink / Build (linux/arm64), Build shlink / Gate |
+| #5913 | feat(shaarli): add shaarli image | failed - run/test | Failing: Build Success, Build shaarli / Build (linux/amd64), Build shaarli / Build (linux/arm64), Build shaarli / Gate |
+| #5912 | feat(sd-webui): add sd-webui image | failed - build | Failing: Build Success, Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate |
+| #5911 | feat(scrypted): add scrypted image | failed - run/test | Failing: Build Success, Build scrypted / Build (linux/amd64), Build scrypted / Build (linux/arm64), Build scrypted / Gate |
+| #5909 | feat(rustdesk): add rustdesk image | success - pending log review | Failing: Build Success, Build rustdesk / Build (linux/amd64), Build rustdesk / Build (linux/arm64), Build rustdesk / Gate |
+| #5907 | feat(rstudio): add rstudio image | failed - run/test | Failing: Build Success, Build rstudio / Build (linux/arm64), Build rstudio / Gate |
+| #5906 | feat(romm): add romm image | failed - run/test | Failing: Build Success, Build romm / Build (linux/amd64), Build romm / Build (linux/arm64), Build romm / Gate |
+| #5905 | feat(rflood): add rflood image | success - pending log review | Failing: Build Success, Build rflood / Build (linux/amd64), Build rflood / Gate |
+| #5902 | feat(qwantify): add qwantify image | no checks | Failing: Build Success, Build qwantify / Gate, Build qwantify / Plan |
+| #5898 | feat(pihole): add pihole image | incomplete | Failing: Build Success, Build pihole / Build (linux/amd64), Build pihole / Build (linux/arm64), Build pihole / Gate |
+| #5894 | feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image | failed - run/test | Failing: Build Success, Build nvidia-gpu-exporter / Build (linux/amd64), Build nvidia-gpu-exporter / Build (linux/arm64), Build nvidia-gpu-exporter / Gate |
+| #5892 | feat(netdata): add netdata image | success - pending log review | Failing: Build Success, Build netdata / Build (linux/amd64), Build netdata / Build (linux/arm64), Build netdata / Gate |
+| #5891 | feat(neko): add neko image | failed - build | Failing: Build Success, Build neko / Build (linux/amd64), Build neko / Build (linux/arm64), Build neko / Gate |
+| #5889 | feat(mkvtoolnix): add mkvtoolnix image | success - pending log review | Failing: Build Success, Build mkvtoolnix / Build (linux/amd64), Build mkvtoolnix / Gate |
+| #5888 | feat(mkvcleaver): add mkvcleaver image | failed - build | Failing: Build Success, Build mkvcleaver / Build (linux/amd64), Build mkvcleaver / Gate |
+| #5886 | feat(mediainfo): add mediainfo image | failed - build | Failing: Build Success, Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate |
+| #5885 | feat(makemkv): add makemkv image | success - pending log review | Failing: Build Success, Build makemkv / Build (linux/amd64), Build makemkv / Gate |
+| #5883 | feat(kubernetes-reflector): add kubernetes-reflector image | failed - run/test | Failing: Build Success, Build kubernetes-reflector / Build (linux/amd64), Build kubernetes-reflector / Build (linux/arm64), Build kubernetes-reflector / Gate |
+| #5882 | feat(krusader): add krusader image | failed - build | Failing: Build Success, Build krusader / Build (linux/amd64), Build krusader / Build (linux/arm64), Build krusader / Gate |
+| #5879 | feat(immich): add immich image | failed - run/test | Failing: Build Success, Build immich / Build (linux/amd64), Build immich / Build (linux/arm64), Build immich / Gate |
+| #5877 | feat(homarr): add homarr image | failed - run/test | Failing: Build Success, Build homarr / Build (linux/amd64), Build homarr / Build (linux/arm64), Build homarr / Gate |
+| #5866 | feat(electrum): add electrum image | success - pending log review | Failing: Build Success, Build electrum / Build (linux/amd64), Build electrum / Build (linux/arm64), Build electrum / Gate |
+| #5865 | feat(deconz): add deconz image | failed - run/test | Failing: Build Success, Build deconz / Build (linux/amd64), Build deconz / Build (linux/arm64), Build deconz / Gate |
+| #5863 | feat(dashdot): add dashdot image | success - pending log review | Failing: Build Success, Build dashdot / Build (linux/amd64), Build dashdot / Build (linux/arm64), Build dashdot / Gate |
+| #5860 | feat(borg-server): add borg-server image | success - pending log review | Failing: Build Success, Build borg-server / Build (linux/amd64), Build borg-server / Build (linux/arm64), Build borg-server / Gate |
+| #5858 | feat(backuppc): add backuppc image | failed - run/test | Failing: Build Success, Build backuppc / Build (linux/amd64), Build backuppc / Build (linux/arm64), Build backuppc / Gate |
+| #5857 | feat(avidemux): add avidemux image | failed - build | Failing: Build Success, Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate |
+| #5856 | feat(archivebox): add archivebox image | failed - run/test | Failing: Build Success, Build archivebox / Build (linux/amd64), Build archivebox / Build (linux/arm64), Build archivebox / Gate |
+| #5854 | feat(anything-llm): add anything-llm image | failed - run/test | Failing: Build Success, Build anything-llm / Build (linux/amd64), Build anything-llm / Build (linux/arm64), Build anything-llm / Gate |
+| #5850 | feat(orcaslicer): add orcaslicer image | failed - build | Failing: Build Success, Build orcaslicer / Build (linux/amd64), Build orcaslicer / Build (linux/arm64), Build orcaslicer / Gate |
+| #5849 | feat(mysql-workbench): add mysql-workbench image | failed - run/test | Failing: Build Success, Build mysql-workbench / Build (linux/amd64), Build mysql-workbench / Gate |
+| #5845 | feat(digikam): add digikam image | failed - build | Failing: Build Success, Build digikam / Build (linux/amd64), Build digikam / Gate |
+| #5843 | feat(chromium): add chromium image | success - pending log review | Failing: Build Success, Build chromium / Build (linux/amd64), Build chromium / Build (linux/arm64), Build chromium / Gate |
+| #5842 | feat(calibre): add calibre image | no checks | Failing: Build Success, Build calibre / Build (linux/amd64), Build calibre / Build (linux/arm64), Build calibre / Gate |
+| #5841 | feat(boinc): add boinc image | no checks | Failing: Build Success, Build boinc / Build (linux/amd64), Build boinc / Build (linux/arm64), Build boinc / Gate |
+| #5835 | feat(xen-orchestra): add xen-orchestra image | failed - run/test | Failing: Build Success, Build xen-orchestra / Build (linux/amd64), Build xen-orchestra / Build (linux/arm64), Build xen-orchestra / Gate |
+| #5833 | feat(website-shot): add website-shot image | no checks | Failing: Build Success, Build website-shot / Build (linux/amd64), Build website-shot / Build (linux/arm64), Build website-shot / Gate |
+| #5829 | feat(trango): add trango image | success - pending log review | Failing: Build Success, Build trango / Build (linux/amd64), Build trango / Build (linux/arm64), Build trango / Gate |
+| #5823 | feat(tanoshi): add tanoshi image | no checks | Failing: Build Success, Build tanoshi / Build (linux/amd64), Build tanoshi / Build (linux/arm64), Build tanoshi / Gate |
+| #5821 | feat(standardnotes-web): add standardnotes-web image | no checks | Failing: Build Success, Build standardnotes-web / Build (linux/amd64), Build standardnotes-web / Build (linux/arm64), Build standardnotes-web / Gate |
+| #5820 | feat(stackedit): add stackedit image | no checks | Failing: Build Success, Build stackedit / Build (linux/amd64), Build stackedit / Build (linux/arm64), Build stackedit / Gate |
+| #5818 | feat(splunk): add splunk image | failed - run/test | Failing: Build Success, Build splunk / Build (linux/amd64), Build splunk / Gate |
+| #5817 | feat(spaceengineers): add spaceengineers image | failed - run/test | Failing: Build Success, Build spaceengineers / Build (linux/amd64), Build spaceengineers / Gate |
+| #5815 | feat(slink): add slink image | failed - run/test | Failing: Build Success, Build slink / Build (linux/amd64), Build slink / Build (linux/arm64), Build slink / Gate |
+| #5814 | feat(ser2sock): add ser2sock image | no checks | Failing: Build Success, Build ser2sock / Build (linux/amd64), Build ser2sock / Build (linux/arm64), Build ser2sock / Gate |
+| #5813 | feat(seafile): add seafile image | success - pending log review | Failing: Build Success, Build seafile / Build (linux/arm64), Build seafile / Gate |
+| #5812 | feat(rss-proxy): add rss-proxy image | no checks | Failing: Build Success, Build rss-proxy / Build (linux/amd64), Build rss-proxy / Build (linux/arm64), Build rss-proxy / Gate |
+| #5811 | feat(root): add root image | failed - run/test | Failing: Build Success, Build root / Build (linux/amd64), Build root / Gate |
+| #5810 | feat(rmlint): add rmlint image | no checks | Failing: Build Success, Build rmlint / Build (linux/amd64), Build rmlint / Build (linux/arm64), Build rmlint / Gate |
+| #5808 | feat(reaparr): add reaparr image | failed - run/test | Failing: Build Success, Build reaparr / Build (linux/amd64), Build reaparr / Build (linux/arm64), Build reaparr / Gate |
+| #5806 | feat(prusaslicer-novnc): add prusaslicer-novnc image | failed - run/test | Failing: Build Success, Build prusaslicer-novnc / Build (linux/amd64), Build prusaslicer-novnc / Build (linux/arm64), Build prusaslicer-novnc / Gate |
+| #5805 | feat(proxmox-backup-server): add proxmox-backup-server image | failed - run/test | Failing: Build Success, Build proxmox-backup-server / Build (linux/amd64), Build proxmox-backup-server / Build (linux/arm64), Build proxmox-backup-server / Gate |
+| #5803 | feat(plausible): add plausible image | no checks | Failing: Build Success, Build plausible / Build (linux/amd64), Build plausible / Build (linux/arm64), Build plausible / Gate |
+| #5801 | feat(phpldapadmin): add phpldapadmin image | failed - run/test | Failing: Build Success, Build phpldapadmin / Build (linux/amd64), Build phpldapadmin / Gate |
+| #5800 | feat(photoview): add photoview image | no checks | Failing: Build Success, Build photoview / Build (linux/amd64), Build photoview / Build (linux/arm64), Build photoview / Gate |
+| #5798 | feat(passwordpusher): add passwordpusher image | failed - run/test | Failing: Build Success, Build passwordpusher / Build (linux/amd64), Build passwordpusher / Build (linux/arm64), Build passwordpusher / Gate |
+| #5797 | feat(papermerge): add papermerge image | failed - build | Failing: Build Success, Build papermerge / Build (linux/amd64), Build papermerge / Build (linux/arm64), Build papermerge / Gate |
+| #5796 | feat(gotenberg): add gotenberg image | success - pending log review | Failing: Build Success, Build gotenberg / Build (linux/amd64), Build gotenberg / Build (linux/arm64), Build gotenberg / Gate |
+| #5794 | feat(openwebrxplus): add openwebrxplus image | failed - build | Failing: Build Success, Build openwebrxplus / Build (linux/amd64), Build openwebrxplus / Build (linux/arm64), Build openwebrxplus / Gate |
+| #5792 | feat(opengl-desktop-g3): add opengl-desktop-g3 image | success - pending log review | Failing: Build Success, Build opengl-desktop-g3 / Build (linux/amd64), Build opengl-desktop-g3 / Build (linux/arm64), Build opengl-desktop-g3 / Gate |
+| #5789 | feat(omada-controller): add omada-controller image | failed - run/test | Failing: Build Success, Build omada-controller / Build (linux/amd64), Build omada-controller / Build (linux/arm64), Build omada-controller / Gate |
+| #5786 | feat(obs-ndi): add obs-ndi image | success - pending log review | Failing: Build Success, Build obs-ndi / Build (linux/amd64), Build obs-ndi / Gate |
+| #5785 | feat(notea): add notea image | no checks | Failing: Build Success, Build notea / Build (linux/amd64), Build notea / Build (linux/arm64), Build notea / Gate |
+| #5782 | feat(nginx-proxy-manager): add nginx-proxy-manager image | failed - run/test | Failing: Build Success, Build nginx-proxy-manager / Build (linux/amd64), Build nginx-proxy-manager / Build (linux/arm64), Build nginx-proxy-manager / Gate |
+| #5780 | feat(nextpvr): add nextpvr image | no checks | Failing: Build Success, Build nextpvr / Build (linux/amd64), Build nextpvr / Gate |
+| #5779 | feat(mixpost): add mixpost image | incomplete | Failing: Build Success, Build mixpost / Build (linux/amd64), Build mixpost / Build (linux/arm64), Build mixpost / Gate |
+| #5778 | feat(misskey): add misskey image | no checks | Failing: Build Success, Build misskey / Build (linux/amd64), Build misskey / Build (linux/arm64), Build misskey / Gate |
+| #5777 | feat(mediagoblin): add mediagoblin image | no checks | Failing: Build Success, Build mediagoblin / Build (linux/amd64), Build mediagoblin / Build (linux/arm64), Build mediagoblin / Gate |
+| #5776 | feat(mediaelch): add mediaelch image | no checks | Failing: Build Success, Build mediaelch / Build (linux/amd64), Build mediaelch / Build (linux/arm64), Build mediaelch / Gate |
+| #5772 | feat(lanraragi): add lanraragi image | no checks | Failing: Build Success, Build lanraragi / Build (linux/amd64), Build lanraragi / Build (linux/arm64), Build lanraragi / Gate |
+| #5770 | feat(lancache-dns): add lancache-dns image | no checks | Failing: Build Success, Build lancache-dns / Build (linux/amd64), Build lancache-dns / Build (linux/arm64), Build lancache-dns / Gate |
+| #5768 | feat(kerio-connect): add kerio-connect image | no checks | Failing: Build Success, Build kerio-connect / Build (linux/amd64), Build kerio-connect / Gate |
+| #5767 | feat(ispy-agent-dvr): add ispy-agent-dvr image | no checks | Failing: Build Success, Build ispy-agent-dvr / Build (linux/amd64), Build ispy-agent-dvr / Build (linux/arm64), Build ispy-agent-dvr / Gate |
+| #5763 | feat(hyperion-ng): add hyperion-ng image | no checks | Failing: Build Success, Build hyperion-ng / Build (linux/amd64), Build hyperion-ng / Build (linux/arm64), Build hyperion-ng / Gate |
+| #5761 | feat(h5ai): add h5ai image | no checks | Failing: Build Success, Build h5ai / Build (linux/amd64), Build h5ai / Build (linux/arm64), Build h5ai / Gate |
+| #5759 | feat(grafana-image-renderer): add grafana-image-renderer image | success - pending log review | Failing: Build Success, Build grafana-image-renderer / Build (linux/amd64), Build grafana-image-renderer / Build (linux/arm64), Build grafana-image-renderer / Gate |
+| #5755 | feat(freecad-desktop-g3): add freecad-desktop-g3 image | success - pending log review | Failing: Build Success, Build freecad-desktop-g3 / Build (linux/amd64), Build freecad-desktop-g3 / Build (linux/arm64), Build freecad-desktop-g3 / Gate |
+| #5753 | feat(flextv): add flextv image | success - pending log review | Failing: Build Success, Build flextv / Build (linux/amd64), Build flextv / Build (linux/arm64), Build flextv / Gate |
+| #5748 | feat(fileshelter): add fileshelter image | no checks | Failing: Build Success, Build fileshelter / Build (linux/amd64), Build fileshelter / Build (linux/arm64), Build fileshelter / Gate |
+| #5747 | feat(fileflows): add fileflows image | failed - run/test | Failing: Build Success, Build fileflows / Build (linux/amd64), Build fileflows / Build (linux/arm64), Build fileflows / Gate |
+| #5745 | feat(ferdi-server): add ferdi-server image | failed - run/test | Failing: Build Success, Build ferdi-server / Build (linux/amd64), Build ferdi-server / Build (linux/arm64), Build ferdi-server / Gate |
+| #5742 | feat(fabulinus): add fabulinus image | no checks | Failing: Build Success, Build fabulinus / Gate, Build fabulinus / Plan |
+| #5741 | feat(ecodms): add ecodms image | no checks | Failing: Build Success, Build ecodms / Gate, Build ecodms / Plan |
+| #5738 | feat(docuseal): add docuseal image | failed - run/test | Failing: Build Success, Build docuseal / Build (linux/amd64), Build docuseal / Build (linux/arm64), Build docuseal / Gate |
+| #5736 | feat(docker): add docker image | no checks | Failing: Build Success, Build docker / Build (linux/amd64), Build docker / Build (linux/arm64), Build docker / Gate |
+| #5733 | feat(damselfly): add damselfly image | failed - build | Failing: Build Success, Build damselfly / Build (linux/amd64), Build damselfly / Build (linux/arm64), Build damselfly / Gate |
+| #5730 | feat(codeproject-ai-server): add codeproject-ai-server image | failed - build | Failing: Build Success, Build codeproject-ai-server / Build (linux/amd64), Build codeproject-ai-server / Build (linux/arm64), Build codeproject-ai-server / Gate |
+| #5729 | feat(clamav): add clamav image | failed - build | Failing: Build Success, Build clamav / Build (linux/amd64), Build clamav / Build (linux/arm64), Build clamav / Gate |
+| #5726 | feat(bwapp): add bwapp image | failed - run/test | Failing: Build Success, Build bwapp / Build (linux/amd64), Build bwapp / Build (linux/arm64), Build bwapp / Gate |
+| #5725 | feat(browserless-chrome): add browserless-chrome image | failed - run/test | Failing: Build Success, Build browserless-chrome / Build (linux/arm64), Build browserless-chrome / Gate |
+| #5724 | feat(bitcoinwalletgui): add bitcoinwalletgui image | failed - build | Failing: Build Success, Build bitcoinwalletgui / Build (linux/amd64), Build bitcoinwalletgui / Build (linux/arm64), Build bitcoinwalletgui / Gate |
+| #5720 | feat(automatic-ripping-machine): add automatic-ripping-machine image | failed - build | Failing: Build Success, Build automatic-ripping-machine / Build (linux/amd64), Build automatic-ripping-machine / Build (linux/arm64), Build automatic-ripping-machine / Gate |
+| #5716 | feat(alist): add alist image | success - pending log review | Failing: Build Success, Build alist / Build (linux/amd64), Build alist / Build (linux/arm64), Build alist / Gate |
+| #5715 | feat(acestream): add acestream image | failed - run/test | Failing: Build Success, Build acestream / Build (linux/amd64), Build acestream / Gate |
+| #5710 | feat(send): add send image | success - pending log review | Failing: Build Success, Build send / Build (linux/amd64), Build send / Build (linux/arm64), Build send / Gate |
+| #5709 | feat(mongo-express): add mongo-express image | success - pending log review | Failing: Build Success, Build mongo-express / Build (linux/amd64), Build mongo-express / Build (linux/arm64), Build mongo-express / Gate |
+| #5708 | feat(external-dns): add external-dns image | failed - run/test | Failing: Build Success, Build external-dns / Build (linux/amd64), Build external-dns / Build (linux/arm64), Build external-dns / Gate |
+| #5707 | feat(crafty-4): add crafty-4 image | failed - run/test | Failing: Build Success, Build crafty-4 / Build (linux/amd64), Build crafty-4 / Build (linux/arm64), Build crafty-4 / Gate |
+| #5706 | feat(archiveteam-warrior): add archiveteam-warrior image | failed - build | Failing: Build Success, Build archiveteam-warrior / Build (linux/amd64), Build archiveteam-warrior / Build (linux/arm64), Build archiveteam-warrior / Gate |
+| #5705 | feat(youtubedl-material): add youtubedl-material image | failed - build | Failing: Build Success, Build youtubedl-material / Build (linux/amd64), Build youtubedl-material / Build (linux/arm64), Build youtubedl-material / Gate |
+| #5703 | feat(wizarr): add wizarr image | failed - run/test | Failing: Build Success, Build wizarr / Build (linux/amd64), Build wizarr / Build (linux/arm64), Build wizarr / Gate |
+| #5701 | feat(vaultwarden): add vaultwarden image | failed - run/test | Failing: Build Success, Build vaultwarden / Build (linux/arm64), Build vaultwarden / Gate |
+| #5699 | feat(twtxt): add twtxt image | failed - build | Failing: Build Success, Build twtxt / Build (linux/amd64), Build twtxt / Build (linux/arm64), Build twtxt / Gate |
+| #5695 | feat(terraria-tshock): add terraria-tshock image | failed - run/test | Failing: Build Success, Build terraria-tshock / Build (linux/amd64), Build terraria-tshock / Build (linux/arm64), Build terraria-tshock / Gate |
+| #5692 | feat(static): add static image | success - pending log review | Failing: Build Success, Build static / Build (linux/amd64), Build static / Build (linux/arm64), Build static / Gate |
+| #5689 | feat(socials): add socials image | success - pending log review | Failing: Build Success, Build socials / Build (linux/amd64), Build socials / Build (linux/arm64), Build socials / Gate |
+| #5688 | feat(smtp-relay): add smtp-relay image | failed - run/test | Failing: Build Success, Build smtp-relay / Build (linux/amd64), Build smtp-relay / Build (linux/arm64), Build smtp-relay / Gate |
+| #5686 | feat(shorturl): add shorturl image | failed - build | Failing: Build Success, Build shorturl / Build (linux/amd64), Build shorturl / Build (linux/arm64), Build shorturl / Gate |
+| #5684 | feat(rss-bridge): add rss-bridge image | no checks | Failing: Build Success, Build rss-bridge / Build (linux/amd64), Build rss-bridge / Build (linux/arm64), Build rss-bridge / Gate |
+| #5683 | feat(reubah): add reubah image | failed - build | Failing: Build Success, Build reubah / Build (linux/amd64), Build reubah / Build (linux/arm64), Build reubah / Gate |
+| #5677 | feat(openbooks): add openbooks image | failed - run/test | Failing: Build Success, Build openbooks / Build (linux/amd64), Build openbooks / Build (linux/arm64), Build openbooks / Gate |
+| #5675 | feat(n8n): add n8n image | failed - build | Failing: Build Success, Build n8n / Build (linux/amd64), Build n8n / Build (linux/arm64), Build n8n / Gate |
+| #5668 | feat(mealie): add mealie image | failed - run/test | Failing: Build Success, Build mealie / Build (linux/amd64), Build mealie / Build (linux/arm64), Build mealie / Gate |
+| #5667 | feat(maintainerr): add maintainerr image | failed - run/test | Failing: Build Success, Build maintainerr / Build (linux/amd64), Build maintainerr / Build (linux/arm64), Build maintainerr / Gate |
+| #5666 | feat(littlelink): add littlelink image | failed - run/test | Failing: Build Success, Build littlelink / Build (linux/amd64), Build littlelink / Build (linux/arm64), Build littlelink / Gate |
+| #5665 | feat(linkding): add linkding image | success - pending log review | Failing: Build Success, Build linkding / Build (linux/amd64), Build linkding / Build (linux/arm64), Build linkding / Gate |
+| #5662 | feat(kubelet-csr-approver): add kubelet-csr-approver image | failed - run/test | Failing: Build Success, Build kubelet-csr-approver / Build (linux/amd64), Build kubelet-csr-approver / Gate |
+| #5661 | feat(kromgo): add kromgo image | failed - run/test | Failing: Build Success, Build kromgo / Build (linux/amd64), Build kromgo / Build (linux/arm64), Build kromgo / Gate |
+| #5659 | feat(kanboard): add kanboard image | failed - run/test | Failing: Build Success, Build kanboard / Build (linux/amd64), Build kanboard / Build (linux/arm64), Build kanboard / Gate |
+| #5654 | feat(homepage): add homepage image | failed - run/test | Failing: Build Success, Build homepage / Build (linux/amd64), Build homepage / Build (linux/arm64), Build homepage / Gate |
+| #5653 | feat(headlamp): add headlamp image | success - pending log review | Failing: Build Success, Build headlamp / Build (linux/amd64), Build headlamp / Build (linux/arm64), Build headlamp / Gate |
+| #5651 | feat(hammond): add hammond image | failed - build | Failing: Build Success, Build hammond / Build (linux/amd64), Build hammond / Build (linux/arm64), Build hammond / Gate |
+| #5646 | feat(etherpad): add etherpad image | failed - run/test | Failing: Build Success, Build etherpad / Build (linux/amd64), Build etherpad / Build (linux/arm64), Build etherpad / Gate |
+| #5645 | feat(double-take): add double-take image | failed - build | Failing: Build Success, Build double-take / Build (linux/amd64), Build double-take / Build (linux/arm64), Build double-take / Gate |
+| #5643 | feat(dashy): add dashy image | failed - build | Failing: Build Success, Build dashy / Build (linux/amd64), Build dashy / Build (linux/arm64), Build dashy / Gate |
+| #5637 | feat(comet): add comet image | failed - build | Failing: Build Success, Build comet / Build (linux/amd64), Build comet / Build (linux/arm64), Build comet / Gate |
+| #5635 | feat(bytestash): add bytestash image | success - pending log review | Failing: Build Success, Build bytestash / Build (linux/amd64), Build bytestash / Build (linux/arm64), Build bytestash / Gate |
+| #5630 | feat(aurral): add aurral image | failed - run/test | Failing: Build Success, Build aurral / Build (linux/amd64), Build aurral / Build (linux/arm64), Build aurral / Gate |
+| #5627 | feat(agregarr): add agregarr image | failed - build | Failing: Build Success, Build agregarr / Build (linux/amd64), Build agregarr / Build (linux/arm64), Build agregarr / Gate |
+| #5624 | feat(photoshow): add photoshow image | failed - run/test | Failing: Build Success, Build photoshow / Build (linux/amd64), Build photoshow / Build (linux/arm64), Build photoshow / Gate |
+| #5620 | feat(headphones): add headphones image | failed - run/test | Failing: Build Success, Build headphones / Build (linux/amd64), Build headphones / Build (linux/arm64), Build headphones / Gate, Labeler |
+| #5618 | feat(embystat): add embystat image | success - pending log review | Failing: Build Success, Build embystat / Build (linux/amd64), Build embystat / Build (linux/arm64), Build embystat / Gate, Labeler |
+| #5616 | feat(clarkson): add clarkson image | failed - build | Failing: Build Success, Build clarkson / Build (linux/amd64), Build clarkson / Build (linux/arm64), Build clarkson / Gate |
+| #5615 | feat(booksonic-air): add booksonic-air image | failed - run/test | Failing: Build Success, Build booksonic-air / Build (linux/amd64), Build booksonic-air / Build (linux/arm64), Build booksonic-air / Gate |
+| #5614 | feat(z80pack): add z80pack image | success - pending log review | Failing: Build Success, Build z80pack / Build (linux/amd64), Build z80pack / Build (linux/arm64), Build z80pack / Gate |
+| #5612 | feat(yacy): add yacy image | success - pending log review | Failing: Build Success, Build yacy / Build (linux/amd64), Build yacy / Build (linux/arm64), Build yacy / Gate |
+| #5611 | feat(wordpress): add wordpress image | failed - run/test | Failing: Build Success, Build wordpress / Build (linux/amd64), Build wordpress / Build (linux/arm64), Build wordpress / Gate |
+| #5610 | feat(wifi-card): add wifi-card image | success - pending log review | Failing: Build Success, Build wifi-card / Build (linux/amd64), Build wifi-card / Build (linux/arm64), Build wifi-card / Gate |
+| #5609 | feat(whisper-asr-webservice): add whisper-asr-webservice image | failed - build | Failing: Build Success, Build whisper-asr-webservice / Build (linux/amd64), Build whisper-asr-webservice / Build (linux/arm64), Build whisper-asr-webservice / Gate |
+| #5607 | feat(vertex): add vertex image | no checks | Failing: Build Success, Build vertex / Build (linux/amd64), Build vertex / Build (linux/arm64), Build vertex / Gate |
+| #5604 | feat(universal-media-server): add universal-media-server image | failed - run/test | Failing: Build Success, Build universal-media-server / Build (linux/amd64), Build universal-media-server / Build (linux/arm64), Build universal-media-server / Gate |
+| #5602 | feat(tubearchivist-redisjson): add tubearchivist-redisjson image | success - pending log review | Failing: Build Success, Build tubearchivist-redisjson / Build (linux/amd64), Build tubearchivist-redisjson / Build (linux/arm64), Build tubearchivist-redisjson / Gate |
+| #5600 | feat(traccar): add traccar image | incomplete | Failing: Build Success, Build traccar / Build (linux/amd64), Build traccar / Build (linux/arm64), Build traccar / Gate |
+| #5599 | feat(tileserver-gl): add tileserver-gl image | failed - build | Failing: Build Success, Build tileserver-gl / Build (linux/amd64), Build tileserver-gl / Build (linux/arm64), Build tileserver-gl / Gate |
+| #5598 | feat(teedy): add teedy image | success - pending log review | Failing: Build Success, Build teedy / Build (linux/amd64), Build teedy / Build (linux/arm64), Build teedy / Gate |
+| #5594 | feat(snippet-box): add snippet-box image | failed - build | Failing: Build Success, Build snippet-box / Build (linux/amd64), Build snippet-box / Build (linux/arm64), Build snippet-box / Gate |
+| #5591 | feat(signal-cli-rest-api): add signal-cli-rest-api image | failed - build | Failing: Build Success, Build signal-cli-rest-api / Build (linux/amd64), Build signal-cli-rest-api / Build (linux/arm64), Build signal-cli-rest-api / Gate |
+| #5590 | feat(shapeshifter-obfuscator): add shapeshifter-obfuscator image | failed - run/test | Failing: Build Success, Build shapeshifter-obfuscator / Build (linux/amd64), Build shapeshifter-obfuscator / Build (linux/arm64), Build shapeshifter-obfuscator / Gate |
+| #5588 | feat(serpbear): add serpbear image | failed - build | Failing: Build Success, Build serpbear / Build (linux/amd64), Build serpbear / Build (linux/arm64), Build serpbear / Gate |
+| #5586 | feat(seedsync): add seedsync image | failed - build | Failing: Build Success, Build seedsync / Build (linux/amd64), Build seedsync / Gate |
+| #5583 | feat(rsshub): add rsshub image | success - pending log review | Failing: Build Success, Build rsshub / Build (linux/amd64), Build rsshub / Gate |
+| #5581 | feat(remotely): add remotely image | failed - build | Failing: Build Success, Build remotely / Build (linux/amd64), Build remotely / Build (linux/arm64), Build remotely / Gate |
+| #5577 | feat(qbitrr): add qbitrr image | failed - run/test | Failing: Build Success, Build qbitrr / Build (linux/amd64), Build qbitrr / Build (linux/arm64), Build qbitrr / Gate |
+| #5576 | feat(pwm): add pwm image | failed - run/test | Failing: Build Success, Build pwm / Build (linux/amd64), Build pwm / Build (linux/arm64), Build pwm / Gate |
+| #5572 | feat(pretend-youre-xyzzy): add pretend-youre-xyzzy image | failed - build | Failing: Build Success, Build pretend-youre-xyzzy / Build (linux/amd64), Build pretend-youre-xyzzy / Build (linux/arm64), Build pretend-youre-xyzzy / Gate |
+| #5571 | feat(portainer): add portainer image | success - pending log review | Failing: Build Success, Build portainer / Build (linux/arm64), Build portainer / Gate |
+| #5566 | feat(photo-stream): add photo-stream image | failed - build | Failing: Build Success, Build photo-stream / Build (linux/amd64), Build photo-stream / Build (linux/arm64), Build photo-stream / Gate |
+| #5563 | feat(peanut): add peanut image | failed - run/test | Failing: Build Success, Build peanut / Build (linux/amd64), Build peanut / Build (linux/arm64), Build peanut / Gate |
+| #5562 | feat(pasta): add pasta image | failed - run/test | Failing: Build Success, Build pasta / Build (linux/amd64), Build pasta / Build (linux/arm64), Build pasta / Gate |
+| #5561 | feat(tika): add tika image | success - pending log review | Failing: Build Success, Build tika / Build (linux/amd64), Build tika / Build (linux/arm64), Build tika / Gate |
+| #5558 | feat(openhab): add openhab image | failed - run/test | Failing: Build Success, Build openhab / Build (linux/amd64), Build openhab / Build (linux/arm64), Build openhab / Gate |
+| #5557 | feat(ollama): add ollama image | failed - run/test | Failing: Build Success, Build ollama / Build (linux/amd64), Build ollama / Build (linux/arm64), Build ollama / Gate |
+| #5556 | feat(notarius): add notarius image | no checks | Failing: Build Success, Build notarius / Build (linux/amd64), Build notarius / Build (linux/arm64), Build notarius / Gate |
+| #5553 | feat(myspeed): add myspeed image | no checks | Failing: Build Success, Build myspeed / Build (linux/amd64), Build myspeed / Build (linux/arm64), Build myspeed / Gate |
+| #5551 | feat(multi-scrobbler): add multi-scrobbler image | failed - run/test | Failing: Build Success, Build multi-scrobbler / Build (linux/amd64), Build multi-scrobbler / Build (linux/arm64), Build multi-scrobbler / Gate |
+| #5549 | feat(modsecurity-crs): add modsecurity-crs image | failed - run/test | Failing: Build Success, Build modsecurity-crs / Build (linux/amd64), Build modsecurity-crs / Build (linux/arm64), Build modsecurity-crs / Gate |
+| #5548 | feat(mininote): add mininote image | failed - build | Failing: Build Success, Build mininote / Build (linux/amd64), Build mininote / Build (linux/arm64), Build mininote / Gate |
+| #5547 | feat(metatube): add metatube image | failed - run/test | Failing: Build Success, Build metatube / Build (linux/amd64), Build metatube / Build (linux/arm64), Build metatube / Gate |
+| #5543 | feat(maloja): add maloja image | failed - run/test | Failing: Build Success, Build maloja / Build (linux/amd64), Build maloja / Build (linux/arm64), Build maloja / Gate |
+| #5542 | feat(mailpile): add mailpile image | failed - build | Failing: Build Success, Build mailpile / Build (linux/amd64), Build mailpile / Build (linux/arm64), Build mailpile / Gate |
+| #5541 | feat(lyrion-music-server): add lyrion-music-server image | no checks | Failing: Build Success, Build lyrion-music-server / Build (linux/amd64), Build lyrion-music-server / Gate |
+| #5540 | feat(livestreamdvr): add livestreamdvr image | failed - build | Failing: Build Success, Build livestreamdvr / Build (linux/amd64), Build livestreamdvr / Build (linux/arm64), Build livestreamdvr / Gate |
+| #5539 | feat(lingva): add lingva image | failed - build | Failing: Build Success, Build lingva / Build (linux/amd64), Build lingva / Build (linux/arm64), Build lingva / Gate |
+| #5538 | feat(libreddit): add libreddit image | success - pending log review | Failing: Build Success, Build libreddit / Build (linux/arm64), Build libreddit / Gate |
+| #5537 | feat(lama-cleaner): add lama-cleaner image | failed - build | Failing: Build Success, Build lama-cleaner / Build (linux/amd64), Build lama-cleaner / Build (linux/arm64), Build lama-cleaner / Gate |
+| #5534 | feat(joplin-server): add joplin-server image | failed - build | Failing: Build Success, Build joplin-server / Build (linux/amd64), Build joplin-server / Build (linux/arm64), Build joplin-server / Gate |
+| #5532 | feat(jelu): add jelu image | success - pending log review | Failing: Build Success, Build jelu / Build (linux/amd64), Build jelu / Build (linux/arm64), Build jelu / Gate |
+| #5526 | feat(guacamole): add guacamole image | failed - run/test | Failing: Build Success, Build guacamole / Build (linux/amd64), Build guacamole / Build (linux/arm64), Build guacamole / Gate |
+| #5525 | feat(grafana): add grafana image | success - pending log review | Failing: Build Success, Build grafana / Build (linux/amd64), Build grafana / Build (linux/arm64), Build grafana / Gate |
+| #5523 | feat(go-playground): add go-playground image | failed - build | Failing: Build Success, Build go-playground / Build (linux/amd64), Build go-playground / Build (linux/arm64), Build go-playground / Gate |
+| #5521 | feat(gaps): add gaps image | no checks | Failing: Build Success, Build gaps / Build (linux/amd64), Build gaps / Build (linux/arm64), Build gaps / Gate |
+| #5520 | feat(fotosho): add fotosho image | no checks | Failing: Build Success, Build fotosho / Build (linux/amd64), Build fotosho / Build (linux/arm64), Build fotosho / Gate |
+| #5519 | feat(flowise): add flowise image | no checks | Failing: Build Success, Build flowise / Build (linux/amd64), Build flowise / Build (linux/arm64), Build flowise / Gate |
+| #5518 | feat(flame): add flame image | failed - run/test | Failing: Build Success, Build flame / Build (linux/arm64), Build flame / Gate |
+| #5517 | feat(filestash): add filestash image | failed - build | Failing: Build Success, Build filestash / Build (linux/amd64), Build filestash / Build (linux/arm64), Build filestash / Gate |
+| #5516 | feat(fenrus): add fenrus image | failed - run/test | Failing: Build Success, Build fenrus / Build (linux/amd64), Build fenrus / Build (linux/arm64), Build fenrus / Gate |
+| #5514 | feat(fastcom-mqtt): add fastcom-mqtt image | failed - run/test | Failing: Build Success, Build fastcom-mqtt / Build (linux/amd64), Build fastcom-mqtt / Gate |
+| #5512 | feat(etesync): add etesync image | failed - run/test | Failing: Build Success, Build etesync / Build (linux/amd64), Build etesync / Build (linux/arm64), Build etesync / Gate |
+| #5508 | feat(dashmachine): add dashmachine image | failed - run/test | Failing: Build Success, Build dashmachine / Build (linux/amd64), Build dashmachine / Build (linux/arm64), Build dashmachine / Gate |
+| #5507 | feat(dailynotes): add dailynotes image | failed - build | Failing: Build Success, Build dailynotes / Build (linux/amd64), Build dailynotes / Build (linux/arm64), Build dailynotes / Gate |
+| #5505 | feat(cryptofolio): add cryptofolio image | failed - run/test | Failing: Build Success, Build cryptofolio / Build (linux/amd64), Build cryptofolio / Build (linux/arm64), Build cryptofolio / Gate |
+| #5504 | feat(crypto-exchanges-gateway): add crypto-exchanges-gateway image | failed - build | Failing: Build Success, Build crypto-exchanges-gateway / Build (linux/amd64), Build crypto-exchanges-gateway / Build (linux/arm64), Build crypto-exchanges-gateway / Gate |
+| #5502 | feat(cloudreve): add cloudreve image | success - pending log review | Failing: Build Success, Build cloudreve / Build (linux/arm64), Build cloudreve / Gate |
+| #5500 | feat(ciao): add ciao image | success - pending log review | Failing: Build Success, Build ciao / Build (linux/amd64), Build ciao / Build (linux/arm64), Build ciao / Gate |
+| #5499 | feat(chronos): add chronos image | failed - build | Failing: Build Success, Build chronos / Build (linux/amd64), Build chronos / Build (linux/arm64), Build chronos / Gate |
+| #5498 | feat(cadquery-server): add cadquery-server image | failed - build | Failing: Build Success, Build cadquery-server / Build (linux/amd64), Build cadquery-server / Build (linux/arm64), Build cadquery-server / Gate |
+| #5492 | feat(airdcpp-webclient): add airdcpp-webclient image | failed - build | Failing: Build Success, Build airdcpp-webclient / Build (linux/amd64), Build airdcpp-webclient / Build (linux/arm64), Build airdcpp-webclient / Gate |
+| #5487 | feat(whoogle): add whoogle image | success - pending log review | Failing: Build Success, Build whoogle / Build (linux/amd64), Build whoogle / Build (linux/arm64), Build whoogle / Gate |
+| #5483 | feat(timetagger): add timetagger image | success - pending log review | Failing: Build Success, Build timetagger / Build (linux/amd64), Build timetagger / Build (linux/arm64), Build timetagger / Gate |
+| #5476 | feat(solidping): add solidping image | success - pending log review | Failing: Build Success, Build solidping / Build (linux/amd64), Build solidping / Build (linux/arm64), Build solidping / Gate |
+| #5473 | feat(shlink-web-client): add shlink-web-client image | failed - build | Failing: Build Success, Build shlink-web-client / Build (linux/amd64), Build shlink-web-client / Build (linux/arm64), Build shlink-web-client / Gate |
+| #5466 | feat(pvk-ii): add pvk-ii image | no checks | Failing: Build Success, Build pvk-ii / Build (linux/amd64), Build pvk-ii / Gate |
+| #5462 | feat(plextraktsync): add plextraktsync image | failed - build | Failing: Build Success, Build plextraktsync / Build (linux/amd64), Build plextraktsync / Build (linux/arm64), Build plextraktsync / Gate |
+| #5458 | feat(openttd): add openttd image | failed - build | Failing: Build Success, Build openttd / Build (linux/amd64), Build openttd / Build (linux/arm64), Build openttd / Gate |
+| #5439 | feat(kms): add kms image | failed - build | Failing: Build Success, Build kms / Build (linux/amd64), Build kms / Build (linux/arm64), Build kms / Gate |
+| #5428 | feat(garrysmod): add garrysmod image | failed - run/test | Failing: Build Success, Build garrysmod / Build (linux/amd64), Build garrysmod / Gate |
+| #5427 | feat(fossil): add fossil image | failed - build | Failing: Build Success, Build fossil / Build (linux/amd64), Build fossil / Gate |
+| #5418 | feat(dayofdefeatsource): add dayofdefeatsource image | failed - build | Failing: Build Success, Build dayofdefeatsource / Build (linux/amd64), Build dayofdefeatsource / Gate |
+| #5417 | feat(ctfd): add ctfd image | failed - build | Failing: Build Success, Build ctfd / Build (linux/amd64), Build ctfd / Build (linux/arm64), Build ctfd / Gate |
+| #5411 | feat(craftopia): add craftopia image | failed - run/test | Failing: Build Success, Build craftopia / Build (linux/amd64), Build craftopia / Gate |
+| #5407 | feat(chroma): add chroma image | failed - build | Failing: Build Success, Build chroma / Build (linux/amd64), Build chroma / Build (linux/arm64), Build chroma / Gate |
+| #5405 | feat(calendarr): add calendarr image | failed - build | Failing: Build Success, Build calendarr / Build (linux/amd64), Build calendarr / Build (linux/arm64), Build calendarr / Gate |
+| #5401 | feat(backrest): add backrest image | failed - build | Failing: Build Success, Build backrest / Build (linux/amd64), Build backrest / Build (linux/arm64), Build backrest / Gate |
+| #5387 | feat(alienswarm-reactivedrop): add alienswarm-reactivedrop image | failed - build | Failing: Build Success, Build alienswarm-reactivedrop / Build (linux/amd64), Build alienswarm-reactivedrop / Gate |
+| #5386 | feat(alienswarm): add alienswarm image | failed - build | Failing: Build Success, Build alienswarm / Build (linux/amd64), Build alienswarm / Gate |
+| #5384 | feat(pixapop): add pixapop image | failed - plan | Failing: Build Success, Build pixapop / Gate, Build pixapop / Plan |
+| #5383 | feat(nntp2nntp): add nntp2nntp image | failed - build | Failing: Build Success, Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate |
+| #5377 | feat(wdosg): add wdosg image | failed - build | Failing: Build Success, Build wdosg / Build (linux/amd64), Build wdosg / Build (linux/arm64), Build wdosg / Gate |
+| #5337 | feat(ntfy): add ntfy image | failed - build | Failing: Build Success, Build ntfy / Build (linux/amd64), Build ntfy / Build (linux/arm64), Build ntfy / Gate |
+| #5334 | feat(crane): add crane image | failed - build | Failing: Build Success, Build crane / Build (linux/amd64), Build crane / Build (linux/arm64), Build crane / Gate |
+| #5326 | feat(import-ics): add import-ics image | failed - build | Failing: Build Success, Build import-ics / Build (linux/amd64), Build import-ics / Build (linux/arm64), Build import-ics / Gate |
+| #5321 | feat(guacd): add guacd image | failed - build | Failing: Build Success, Build guacd / Build (linux/amd64), Build guacd / Build (linux/arm64), Build guacd / Gate |
+| #5315 | feat(filebrowser): add filebrowser image | failed - build | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
+| #5311 | feat(dispatcharr): add dispatcharr image | failed - build | Failing: Build Success, Build dispatcharr / Build (linux/amd64), Build dispatcharr / Build (linux/arm64), Build dispatcharr / Gate |
+| #5299 | feat(filebrowser): add filebrowser image | failed - build | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
+| #5250 | feat(deps): update norwoodj/helm-docs v1.14.2 → v1.15.1 | failed - build | Failing: Build Success, Build devcontainer / Build (linux/amd64), Build devcontainer / Gate |
+| #5249 | feat(deps): update node.js 26.13.1 → 26.14.0 | failed - build | Failing: Build Success, Build ubuntu / Build (linux/arm64), Build ubuntu / Gate |
+| #4828 | fix(deps): update mastodon/mastodon v4.7.5 → v4.7.6 | failed - build | Failing: Build Success, Build mastodon / Build (linux/amd64), Build mastodon / Build (linux/arm64) |
+| #4466 | feat(deps): update stashapp/stash v0.31.1 → v0.32.0 | failed - plan | Failing: Build Success, Build stash / Plan |
 
 ## failed - build
 
