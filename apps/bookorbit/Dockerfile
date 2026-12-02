@@ -98,9 +98,9 @@ COPY --from=server-builder /deploy /app
 COPY --from=client-builder /src/client/dist /app/public
 # UNVERIFIED: source path of the client locales in the upstream tree.
 COPY --from=client-builder /src/client/src/locales /app/locales
-# UNVERIFIED: these three paths are relative to the repository root, as the upstream COPY lines read.
-COPY --from=source /src/bin/kepubify /app/bin/kepubify
-COPY --from=source /src/vendor/foliate /app/vendor/foliate
+# kepubify and foliate live under server/ in the v3.11.0 tarball (server/bin/kepubify, server/vendor/foliate).
+COPY --from=source /src/server/bin/kepubify /app/bin/kepubify
+COPY --from=source /src/server/vendor/foliate /app/vendor/foliate
 COPY --from=source /src/koreader-plugin/bookorbit.koplugin /app/koreader-plugin/bookorbit.koplugin
 COPY --from=source /src/LICENSE /src/NOTICE /src/ADDITIONAL_TERMS.md /app/
 
