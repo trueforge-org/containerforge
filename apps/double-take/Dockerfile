@@ -67,7 +67,8 @@ RUN mkdir -p /src && \
     tar xzf /tmp/src.tgz -C /src --strip-components=1 && \
     rm -f /tmp/src.tgz
 WORKDIR /src/frontend
-RUN bun install --frozen-lockfile && bun run -b build
+# Upstream bun.lockb is stale (ace-builds 1.32.3 in lockfile, 1.32.5 in package.json), so --frozen-lockfile fails.
+RUN bun install && bun run -b build
 
 # Final runtime stage.
 FROM ghcr.io/trueforge-org/python:3.15.2
