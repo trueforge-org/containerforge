@@ -17,7 +17,11 @@ RUN \
     torch torchvision \
     --index-url https://download.pytorch.org/whl/cpu && \
   echo "**** install IOPaint ${VERSION} ****" && \
-  /app/venv/bin/pip install --no-cache-dir "IOPaint==${VERSION}" && \
+  # IOPaint pins Pillow==9.5.0, which has no wheel for this Python and fails to build from source,
+  # so install IOPaint without deps and its other requirements with a current Pillow.
+  /app/venv/bin/pip install --no-cache-dir --no-deps "IOPaint==${VERSION}" && \
+  /app/venv/bin/python -c 'import importlib.metadata as m, re; print("\n".join(r for r in (m.requires("IOPaint") or []) if "extra ==" not in r and not re.match(r"(?i)pillow\b", r)))' > /tmp/iopaint-requirements.txt && \
+  /app/venv/bin/pip install --no-cache-dir -r /tmp/iopaint-requirements.txt "Pillow>=10" && \
   echo "**** license ****" && \
   # UNVERIFIED: the wheel ships LICENSE in its dist-info; if not, fetch it from the upstream tag
   install -d /usr/share/licenses/lama-cleaner && \
