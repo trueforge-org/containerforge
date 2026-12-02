@@ -6,9 +6,8 @@ ARG VERSION
 ARG TARGETARCH
 ARG BACKUPPC_XS_VERSION=0.62
 ARG RSYNC_BPC_COMMIT=1ad3f70
-# UNVERIFIED: SHA256 of BackupPC-${VERSION}.tar.gz. The release has no checksum file, so compute it once by hand and record it here.
-# The build fails while this is empty.
-ARG BACKUPPC_SHA256=""
+# SHA256 of BackupPC-${VERSION}.tar.gz. The upstream release publishes no checksum, so this was computed from the 4.4.0 release tarball (657309 bytes).
+ARG BACKUPPC_SHA256="8bc04cd513d47629508bd2fd6f455ced38316974913638e971f44e37786c6365"
 USER root
 
 # environment variables.
