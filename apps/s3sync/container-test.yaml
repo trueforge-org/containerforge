@@ -4,3 +4,9 @@
 filePaths:
 - /app/venv/bin/aws
 - /start.sh
+# forgetool splits cmd on whitespace (no shell quoting), so keep the code space-free;
+# build the expected string at runtime so a traceback echoing the source can't match
+runners:
+- entrypoint: /app/venv/bin/python
+  cmd: "-c __import__('awscli.clidriver');print('awscli'+'-ok')"
+  expectedOutput: awscli-ok
