@@ -22,11 +22,17 @@ RUN echo "*** Building Intel GPU device plugin ***" && \
     /tmp/intel-gpu-plugin.tar.gz -C \
     /build/src --strip-components=1 && \
   cd /build/src/cmd/gpu_plugin && \
-  go build \
-    -ldflags "-w -s" \
-    -gcflags "all=-spectre=all" \
-    -asmflags "all=-spectre=all" \
-    -o /out/intel_gpu_device_plugin . && \
+  if [ "${TARGETARCH}" = "amd64" ]; then \
+    go build \
+      -ldflags "-w -s" \
+      -gcflags "all=-spectre=all" \
+      -asmflags "all=-spectre=all" \
+      -o /out/intel_gpu_device_plugin . ; \
+  else \
+    go build \
+      -ldflags "-w -s" \
+      -o /out/intel_gpu_device_plugin . ; \
+  fi && \
   mkdir -p /out/licenses/intel-gpu-plugin && \
   cp /build/src/LICENSE /out/licenses/intel-gpu-plugin/LICENSE && \
   if [ -d /build/src/licenses/gpu_plugin ]; then \
