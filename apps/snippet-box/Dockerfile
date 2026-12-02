@@ -10,8 +10,8 @@ ENV NODE_ENV=production \
 
 USER root
 
-# Build tools for the native Node modules (sqlite3, node-sass). Removed again at the end of this layer.
-# UNVERIFIED: the Node major in this base must be compatible with node-sass and sqlite3. Check `node -v` and the build.
+# Build tools for the native Node modules (sqlite3). Removed again at the end of this layer.
+# node-sass 6 cannot build on the Node major in this base, so the client uses Dart Sass (`sass`) instead.
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -31,6 +31,8 @@ RUN mkdir -p /app/snippet-box \
     && rm -f /tmp/snippet-box.tar.gz \
     && cd /app/snippet-box \
     && npm install --include=dev \
+    && sed -i 's/"node-sass": "\^6\.0\.1"/"sass": "1.32.13"/' client/package.json \
+    && grep -q '"sass": "1.32.13"' client/package.json \
     && npm install --prefix=client --include=dev \
     && npm run build \
     && npm prune --omit=dev \
