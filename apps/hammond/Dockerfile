@@ -33,8 +33,9 @@ RUN mkdir -p /out && \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS uibuild
 
 USER root
+# make and g++ are needed because npm builds the native deasync module with node-gyp.
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends nodejs npm && \
+    apt-get install -y --no-install-recommends nodejs npm make g++ && \
     rm -rf /var/lib/apt/lists/*
 ENV HOME=/tmp \
     npm_config_cache=/tmp/npm
