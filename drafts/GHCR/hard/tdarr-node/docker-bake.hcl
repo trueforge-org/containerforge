@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=HaveAGitGat/Tdarr versioning=loose
-  default = "3.10.00"
+  default = "3.11.00"
 }
 
 variable "DATE" {
