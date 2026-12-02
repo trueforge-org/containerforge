@@ -20,11 +20,10 @@ RUN set -eux; \
     tar -xzf "/tmp/dashy-${VERSION}.tar.gz" -C /tmp/src --strip-components=1; \
     rm -f "/tmp/dashy-${VERSION}.tar.gz" "/tmp/dashy-${VERSION}.tar.gz.sha256"
 
-# UNVERIFIED: the tarball holds source (not a prebuilt dist/), and yarn is present in the base
-# (if not, corepack enable is the fallback)
+# The tarball holds source (not a prebuilt dist/). yarn 1.22.22 (upstream packageManager) comes from the
+# ubuntu base. corepack is not used: Node 25+ no longer bundles it, so `corepack enable` fails with exit 127.
 RUN set -eux; \
     cd /tmp/src; \
-    corepack enable; \
     yarn install --frozen-lockfile --network-timeout 600000; \
     yarn build
 
