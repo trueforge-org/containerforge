@@ -29,6 +29,9 @@ env:
   - name: CACHE_DRIVER
     default: "file"
     required: false
+  - name: SESSION_DRIVER
+    default: "file"
+    required: false
   - name: TZ
     default: "Etc/UTC"
     required: false
