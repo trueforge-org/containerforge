@@ -31,10 +31,11 @@ RUN echo "*** Installing Bitcoin Core ${VERSION} ***" && \
   esac && \
   mkdir -p /app /tmp/btc && \
   cd /tmp/btc && \
-  curl -fsSL -o bitcoin.tar.gz "https://bitcoincore.org/bin/bitcoin-core-${VERSION}/bitcoin-${VERSION}-${BTC_ARCH}.tar.gz" && \
+  TARBALL="bitcoin-${VERSION}-${BTC_ARCH}.tar.gz" && \
+  curl -fsSL -o "${TARBALL}" "https://bitcoincore.org/bin/bitcoin-core-${VERSION}/${TARBALL}" && \
   curl -fsSL -o SHA256SUMS "https://bitcoincore.org/bin/bitcoin-core-${VERSION}/SHA256SUMS" && \
-  grep -F "bitcoin-${VERSION}-${BTC_ARCH}.tar.gz" SHA256SUMS | sha256sum -c - && \
-  tar xzf bitcoin.tar.gz --strip-components=1 -C /app && \
+  grep -F "${TARBALL}" SHA256SUMS | sha256sum -c - && \
+  tar xzf "${TARBALL}" --strip-components=1 -C /app && \
   mkdir -p /usr/share/licenses/bitcoinwalletgui && \
   cp /app/COPYING /usr/share/licenses/bitcoinwalletgui/COPYING && \
   cd / && \
