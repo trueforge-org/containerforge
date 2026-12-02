@@ -1,5 +1,5 @@
-# UNVERIFIED: golang:1.22 tag and digest are not pinned yet; 1.22 matches the upstream builder
-FROM golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
+# golang 1.22 matches the upstream go.mod (go 1.22.1); golang 1.27 cgo rejects the pinned libheif v1.16.2 binding
+FROM golang:1.22-bookworm@sha256:3d699e4d15d0f8f13c9195c0632a16702b8cbdece2955af1c23b37ae5d55a253 AS build
 
 # build variables
 ARG VERSION
