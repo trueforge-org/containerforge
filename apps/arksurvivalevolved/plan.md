@@ -50,7 +50,6 @@ FROM ghcr.io/trueforge-org/steamcmd:<tag>@sha256:<digest>
    RUN set -eux; cd /tmp; \
        git clone --depth 1 --branch "v${VERSION}" https://github.com/arkmanager/ark-server-tools.git ast; \
        cd ast/tools && ./install.sh apps ; \
-       mkdir -p /usr/share/licenses/arksurvivalevolved && cp /tmp/ast/LICENSE /usr/share/licenses/arksurvivalevolved/LICENSE; \
        rm -rf /tmp/*
    ```
    `install.sh` takes `{<user>|--me}` and refuses `--me` as root (context: github-arkmanager-ark-server-tools.md), so the Dockerfile runs `./install.sh apps` (the `apps` user exists in the base); defaults install to `/usr/local/bin` and `/etc/arkmanager`, no sudoers or cron. Read `tools/install.sh` of tag v1.6.69 first and choose options so that: binaries land in `/usr/local/bin` (`arkmanager`), libexec/data under `/usr/local`, the default config goes to `/etc/arkmanager/arkmanager.cfg` and **no** sudoers/cron/systemd service is installed (upstream `install.sh` normally requires a target user and may write to `/etc/sudoers.d` or init scripts; skip or delete those). If `install.sh` cannot be driven non-interactively, copy the files by hand following its `install` commands.
@@ -118,8 +117,8 @@ mainRunner:
   enabled: false
 
 runners:
-- entrypoint: ls /usr/local/bin/arkmanager /usr/local/share/steamcmd/steamcmd.sh /defaults/arkmanager.cfg /start.sh /usr/share/licenses/arksurvivalevolved/LICENSE
-  expectedOutput: /usr/share/licenses/arksurvivalevolved/LICENSE
+- entrypoint: ls /usr/local/bin/arkmanager /usr/local/share/steamcmd/steamcmd.sh /defaults/arkmanager.cfg /start.sh
+  expectedOutput: /usr/local/bin/arkmanager
 - entrypoint: arkmanager --version
   expectedOutput: "Version:"
 ```
@@ -144,6 +143,7 @@ runners:
 ## 10. Risks, caveats and open questions
 
 - amd64 only (draft caveat verified); `image-all` has one platform. Consider the repo CI behaviour for amd64-only apps (steamcmd precedent).
+- CI architecture check failed on `image-all` platforms (only `linux/amd64`, no `linux/arm64`). Local `docker buildx bake --print` exits 0 with the expected plan. Not changed: adding `linux/arm64` would build an image whose game binaries cannot run, and the Dockerfile's `libc6-i386` apt package is expected to be unavailable on arm64 (not verified). Open question for the maintainers: whether the repo's multi-arch rule in `.github/instructions/docker-bake.instructions.md` should exempt x86-only apps, as it does for `steamcmd`, `deluge` and `hytale`.
 - First start downloads the ARK server (very large, slow) and then needs 8 GB+ RAM per map (draft). Container tests and `docker run` probes must not wait for it; use a bounded probe (see section 11).
 - Unverified items to resolve by reading upstream during implementation: `install.sh` options, whether an instance config is needed, the `--version` exit code, RCON default port, arkmanager signal handling, whether `arkmanager` needs `lsof` and `perl-modules` at runtime, whether SteamCMD works with a copied-in tree under `/config/Steam` (works for `apps/steamcmd`).
 - Steam EULA/license for SteamCMD and ARK files; nothing proprietary is baked into the image.

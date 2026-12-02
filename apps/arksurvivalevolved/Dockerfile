@@ -1,5 +1,4 @@
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
-# UNVERIFIED: no digest pinned yet. Run `docker buildx imagetools inspect` on this tag and add @sha256 before merging.
+FROM ghcr.io/trueforge-org/steamcmd:20180105@sha256:cc4726c133e71f2936e8d31000cb55d810e76d3c3ab47e0044e8ac12c1cbb1ff
 
 ARG VERSION
 
@@ -29,8 +28,11 @@ RUN echo "*** Installing arkmanager ${VERSION} ***" && \
   git clone --depth 1 --branch "v${VERSION}" https://github.com/arkmanager/ark-server-tools.git ast && \
   cd ast/tools && \
   ./install.sh apps && \
-  mkdir -p /usr/share/licenses/arksurvivalevolved && \
-  cp /tmp/ast/LICENSE /usr/share/licenses/arksurvivalevolved/LICENSE && \
+  # The instance file install.sh writes sets arkserverroot=/home/apps/ARK and is sourced after /config/.arkmanager.cfg,
+  # so it overrides it. Empty it: every setting comes from /config/.arkmanager.cfg, built by start.sh.
+  : > /etc/arkmanager/instances/main.cfg && \
+  mkdir -p /config && \
+  chown -R apps:apps /config && \
   echo "*** Cleaning Up ***" && \
   rm -rf /tmp/*
 
