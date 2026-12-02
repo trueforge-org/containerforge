@@ -9,7 +9,8 @@ ARG AUTH_SERVER_VERSION
 USER root
 ENV HOME=/tmp
 
-# Node 26 comes with the ubuntu base (upstream uses Node 20/25); yarn is pinned through corepack.
+# Node 26 comes with the ubuntu base (upstream uses Node 20/25). Node 25+ no longer bundles corepack,
+# so it is installed from npm at a pinned version; yarn is pinned through corepack.
 RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends ca-certificates curl && \
@@ -23,6 +24,7 @@ RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
 
 RUN echo "*** Building core UI ***" && \
   cd /src/core/frontend && \
+  npm install -g corepack@0.36.0 && \
   corepack enable && \
   yarn set version 4.9.2 && \
   yarn install --immutable && \
@@ -30,6 +32,7 @@ RUN echo "*** Building core UI ***" && \
 
 RUN echo "*** Building auth-server UI ***" && \
   cd /src/auth/ui2 && \
+  npm install -g corepack@0.36.0 && \
   corepack enable && \
   yarn install && \
   yarn build
