@@ -16,7 +16,7 @@ RUN \
   mkdir -p /tmp/go-playground && \
   curl -fL -o \
     /tmp/src.tar.gz \
-    "https://github.com/x1unix/go-playground/archive/refs/tags/${VERSION}.tar.gz" && \
+    "https://github.com/x1unix/go-playground/archive/refs/tags/v${VERSION}.tar.gz" && \
   tar xzf \
     /tmp/src.tar.gz -C \
     /tmp/go-playground --strip-components=1
