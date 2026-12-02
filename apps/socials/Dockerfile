@@ -14,7 +14,6 @@ ENV PORT=7574 \
 # The source is pinned by commit SHA (no releases or tags upstream).
 # UNVERIFIED: yarn.lock is committed upstream, so --frozen-lockfile can be used.
 RUN echo "*** Installing socials ***" && \
-  npm install -g yarn@1.22.22 && \
   mkdir -p /app/socials /defaults && \
   curl -fsSL -o /tmp/socials.tar.gz \
     "https://github.com/diamkil/socials/archive/${VERSION}.tar.gz" && \
