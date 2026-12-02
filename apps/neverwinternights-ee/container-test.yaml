@@ -2,5 +2,9 @@
 
 # Narrowed draft: only the start script is checked. A UDP probe on 5121 and a server binary check are added once the server is packaged (plan section 8).
 timeoutSeconds: 60
+runners:
+- entrypoint: /start.sh
+  expectedOutput: "server binary not packaged in this draft"
+  exitCode: 1
 filePaths:
 - /start.sh
