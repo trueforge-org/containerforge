@@ -6,8 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/advplyr/fotosho currentValue=master
-  // BLOCKED: placeholder until a master commit SHA is resolved (no tags or releases upstream)
-  default = "UNRESOLVED_MASTER_COMMIT_SHA"
+  default = "3ae906a24d1417a491e3734f6077ccb37788b746"
 }
 
 variable "LICENSE" {
