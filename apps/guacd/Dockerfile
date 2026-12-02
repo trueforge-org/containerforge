@@ -22,9 +22,11 @@ RUN set -eux; \
   tar xzf /tmp/gs.tgz -C /tmp
 
 # --disable-guaclog as upstream does. --disable-guacenc also drops the ffmpeg dependency.
+# libguac hard-codes -Werror, and config.h's _XOPEN_SOURCE 700 is redefined by glibc's features.h
+# (800) on resolute. CFLAGS is placed after the per-target -Werror, so -Wno-error keeps it a warning.
 RUN set -eux; \
   cd "/tmp/guacamole-server-${VERSION}"; \
-  ./configure --prefix=/usr/local --disable-guaclog --disable-guacenc; \
+  ./configure --prefix=/usr/local --disable-guaclog --disable-guacenc CFLAGS="-g -O2 -Wno-error"; \
   make -j"$(nproc)"; \
   make install DESTDIR=/target; \
   install -D -m 0644 LICENSE /target/usr/share/licenses/guacd/LICENSE; \
