@@ -9,4 +9,3 @@ http:
   path: /tika
 filePaths:
 - /app/bin/tika-server.jar
-- /usr/share/licenses/tika/LICENSE.txt
