@@ -1,7 +1,8 @@
 FROM ghcr.io/trueforge-org/python:3.15.2
 
-# UNVERIFIED: the Node version in this base must be >= 22.12.0 (upstream README)
+# The base ships Node 26 (ubuntu base NODE_VERSION), which no longer bundles corepack, so it is installed here.
 ARG VERSION
+ARG COREPACK_VERSION
 ARG TARGETARCH
 ARG base_url=/
 USER root
@@ -24,6 +25,7 @@ RUN echo "*** Installing mininote ***" && \
 # UNVERIFIED: build steps follow upstream Dockerfile (yarn in /app, then webapp build)
 RUN echo "*** Building mininote ***" && \
   cd /app/mininote && \
+  npm install -g corepack@${COREPACK_VERSION} && \
   corepack enable && \
   yarn set version stable && \
   yarn && \

@@ -10,6 +10,11 @@ variable "VERSION" {
   default = "e9d24b5"
 }
 
+variable "COREPACK_VERSION" {
+  // renovate: datasource=npm depName=corepack
+  default = "0.36.0"
+}
+
 variable "LICENSE" {
   default = "MIT"
 }
@@ -26,6 +31,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    COREPACK_VERSION = "${COREPACK_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
