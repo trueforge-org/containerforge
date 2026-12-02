@@ -5,4 +5,5 @@ click==7.1.2
 requests==2.34.2
 lxml==4.9.4
 future==0.18.3
-pyyaml==5.4.1
+# pyyaml 5.4.1 has no wheel for this Python and its sdist fails to build (build_ext has no cython_sources). 6.0.3 is the first 6.x release that builds here (UNVERIFIED: not built).
+pyyaml==6.0.3

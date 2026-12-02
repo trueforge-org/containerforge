@@ -3,6 +3,16 @@
 timeoutSeconds: 180
 # No tcp or http probes: the image exposes no ports.
 # UNVERIFIED: /app/venv/bin/owi2plex is the expected console script name.
+# Runner: the Python package must import from the venv. No port, so no tcp or http probe.
+# UNVERIFIED: the import name "owi2plex" is assumed from the PyPI package name.
+runners:
+- entrypoint: /app/venv/bin/python
+  cmd: "-c __import__('owi2plex');print('import'+'-ok')"
+  expectedOutput: import-ok
+
+mainRunner:
+  enabled: false
+
 filePaths:
 - /app/venv/bin/owi2plex
 - /usr/local/bin/supercronic
