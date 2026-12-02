@@ -3,8 +3,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: build dependencies for makemkv-oss (Qt5 GUI, zlib, expat, openssl).
-# Confirm against the tarball's own build files, since upstream /build/build.sh was not read.
+# Build dependencies for makemkv-oss, taken from its configure script (ffmpeg libavcodec/libavutil,
+# Qt5 Core/Gui/Widgets, zlib, openssl, expat). Qt5DBus headers come from qtbase5-dev, not a separate package.
 RUN \
     echo "**** install build deps ****" && \
     apt-get update && \
@@ -12,6 +12,8 @@ RUN \
         build-essential \
         ca-certificates \
         curl \
+        libavcodec-dev \
+        libavutil-dev \
         libexpat1-dev \
         libssl-dev \
         pkg-config \
@@ -30,14 +32,15 @@ RUN \
     curl -fsSL -o makemkv-sha.txt "https://www.makemkv.com/download/makemkv-sha-${VERSION}.txt" && \
     grep -E "makemkv-(bin|oss)-${VERSION}\.tar\.gz" makemkv-sha.txt | sha256sum -c -
 
-# UNVERIFIED: build steps. The OSS part must be built on glibc ubuntu, not the upstream musl alpine stage.
-# The exact make targets and the vendor EULA acceptance step must be read from the tarballs.
+# makemkv-oss is an autotools tree: configure, then make, then install. The prefix must be set on
+# configure (the Makefile reads it from there, not from a PREFIX= argument to make).
 RUN \
     echo "**** build makemkv-oss ****" && \
     tar -xzf "makemkv-oss-${VERSION}.tar.gz" && \
     cd "makemkv-oss-${VERSION}" && \
-    make -f makefile.linux && \
-    make -f makefile.linux DESTDIR=/out PREFIX=/opt/makemkv install
+    ./configure --prefix=/opt/makemkv && \
+    make && \
+    make DESTDIR=/out install
 
 RUN \
     echo "**** install makemkv-bin ****" && \
