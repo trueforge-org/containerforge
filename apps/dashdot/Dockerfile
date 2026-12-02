@@ -6,10 +6,10 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: no upstream checksums. Compute on the first verified download and pin here (self-computed).
-ARG SHA256_SOURCE=""
-ARG SHA256_OOKLA_AMD64=""
-ARG SHA256_OOKLA_ARM64=""
+# Self-computed from the v6.3.4 source tarball and the Ookla 1.1.1 CLI tarballs (no upstream checksums published).
+ARG SHA256_SOURCE="6e6407eef2c4b85fa8128a3b291d2a5b7696e2d276ecb907a0f798512efc0b53"
+ARG SHA256_OOKLA_AMD64="970477fdfee4d741e75f088faf648f9b51c7be04313fb88ffb5de07eb1a3040c"
+ARG SHA256_OOKLA_ARM64="276a40873fe1c3ca24a21580c2fc64aa92ed358ffc6db6071a13d03a8d431fd9"
 
 USER root
 
@@ -41,21 +41,21 @@ RUN set -eux; \
 
 # Caches stay in /tmp. Nothing is written under /config (the app has no persistent state).
 ENV NODE_ENV=production \
-    COREPACK_HOME=/tmp/corepack \
     YARN_CACHE_FOLDER=/tmp/yarn-cache \
     npm_config_cache=/tmp/npm-cache
 
+# The python base ships Node and Yarn 1 only, with no corepack. Upstream pins Yarn 4.12.0
+# (packageManager and yarnPath), so run the vendored release with node directly.
 WORKDIR /tmp/src
 RUN set -eux; \
-    corepack enable; \
-    yarn --immutable; \
-    yarn build:prod; \
+    node .yarn/releases/yarn-4.12.0.cjs --immutable; \
+    node .yarn/releases/yarn-4.12.0.cjs build:prod; \
     node scripts/strip_package_json.js
 
 # Stage the runtime tree the way upstream's prod stage does, under /app/dashdot.
 # UNVERIFIED: the production install (`yarn` in the staged tree) on this layout.
 RUN set -eux; \
-    mkdir -p /app/dashdot/server/dist /app/dashdot/view/dist /app/dashdot/cli/dist /app/dashdot/.yarn /usr/share/licenses/dashdot; \
+    mkdir -p /app/dashdot/server/dist /app/dashdot/view/dist /app/dashdot/cli/dist /app/dashdot/.yarn; \
     cp -r /tmp/src/apps/server/dist/. /app/dashdot/server/dist/; \
     cp -r /tmp/src/apps/view/dist/. /app/dashdot/view/dist/; \
     cp -r /tmp/src/apps/cli/dist/. /app/dashdot/cli/dist/; \
@@ -63,9 +63,8 @@ RUN set -eux; \
     cp -r /tmp/src/.yarn/releases /app/dashdot/.yarn/; \
     cp /tmp/src/.yarnrc.yml /app/dashdot/; \
     printf '{"version":"%s","buildhash":"unknown"}\n' "${VERSION}" > /app/dashdot/version.json; \
-    cp /tmp/src/LICENSE /usr/share/licenses/dashdot/LICENSE; \
     cd /app/dashdot; \
-    yarn
+    node .yarn/releases/yarn-4.12.0.cjs
 
 ############## runtime ##############
 FROM ghcr.io/trueforge-org/python:3.15.2
@@ -85,7 +84,6 @@ RUN set -eux; \
 
 COPY --from=build /app/dashdot /app/dashdot
 COPY --from=build /usr/local/bin/speedtest /usr/local/bin/speedtest
-COPY --from=build /usr/share/licenses/dashdot/LICENSE /usr/share/licenses/dashdot/LICENSE
 
 ENV NODE_ENV=production \
     DASHDOT_RUNNING_IN_DOCKER=true \
