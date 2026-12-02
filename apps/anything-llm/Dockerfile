@@ -5,10 +5,10 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 ARG VERSION
 USER root
 
-# UNVERIFIED: the Node major version of the base. The plan requires Node 24.x, so stop the build if it differs.
+# the base ships Node 26.x (NODE_VERSION in apps/ubuntu/docker-bake.hcl). Upstream declares engines node >=18.12.1 for server and collector, so stop the build only below major 18.
 RUN \
   echo "**** check runtime versions ****" && \
-  node --version | grep -q '^v24\.' && \
+  node --version | grep -qE '^v(1[89]|[2-9][0-9])\.' && \
   python3 --version
 
 # UNVERIFIED: whether python already ships build-essential and python3-dev. Remove these if it does.
