@@ -20,7 +20,6 @@ RUN echo "*** Installing FreeCAD runtime libraries ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # The AppImage is extracted at build time, so neither FUSE nor writes under /app are needed at runtime.
-# UNVERIFIED: the x86_64 AppImage name and the checksum values (see docker-bake.hcl). Renovate tracks the tag.
 RUN echo "*** Installing FreeCAD ${VERSION} ***" && \
   case "${TARGETARCH}" in \
     amd64) FC_ARCH=x86_64 FC_SHA256="${FREECAD_SHA256_AMD64}" ;; \
@@ -35,10 +34,6 @@ RUN echo "*** Installing FreeCAD ${VERSION} ***" && \
   rm -rf /app/freecad && \
   mv /tmp/squashfs-root /app/freecad && \
   ln -s /app/freecad/AppRun /usr/local/bin/freecad && \
-  echo "*** Collecting licenses ***" && \
-  mkdir -p /usr/share/licenses/freecad && \
-  find /app/freecad -maxdepth 3 -type f \( -iname 'LICENSE*' -o -iname 'COPYING*' \) \
-    -exec cp {} /usr/share/licenses/freecad/ \; && \
   chmod -R a+rX /app && \
   rm -rf /tmp/*
 
