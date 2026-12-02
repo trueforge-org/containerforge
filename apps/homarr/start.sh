@@ -17,9 +17,10 @@ redis-server \
 
 # UNVERIFIED: the upstream scripts/run.sh (not read) renders nginx.conf and may
 # generate AUTH_SECRET with openssl. Neither step is reproduced here yet.
-# UNVERIFIED: standalone Next.js server entry point and env names (PORT, HOSTNAME).
+# The release tarball keeps the Next.js standalone layout: server.js is at apps/nextjs/server.js.
+# UNVERIFIED: env names (PORT, HOSTNAME) are not checked against the app.
 # UNVERIFIED: Next.js writes .next/cache under /app, which is read-only at runtime.
-cd /app/homarr
+cd /app/homarr/apps/nextjs
 export PORT=7575
 export HOSTNAME=0.0.0.0
-exec node /app/homarr/server.js
+exec node /app/homarr/apps/nextjs/server.js
