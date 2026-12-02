@@ -12,4 +12,3 @@ filePaths:
 - /app/fastcom/node_modules/.bin/fast
 - /usr/bin/mosquitto_pub
 - /usr/bin/jq
-- /usr/share/licenses/fastcom-mqtt/LICENSE

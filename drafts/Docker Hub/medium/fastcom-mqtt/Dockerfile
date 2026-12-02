@@ -40,11 +40,11 @@ RUN \
 
 RUN \
   echo "**** install fast-cli ${VERSION} ****" && \
-  mkdir -p /app/fastcom /usr/share/licenses/fastcom-mqtt /config && \
+  mkdir -p /app/fastcom /config && \
   cd /app/fastcom && \
   npm install --omit=dev --no-audit --no-fund "fast-cli@${VERSION}" && \
-  cp node_modules/fast-cli/license /usr/share/licenses/fastcom-mqtt/LICENSE && \
-  cp node_modules/puppeteer/LICENSE /usr/share/licenses/fastcom-mqtt/puppeteer-LICENSE && \
+  echo "**** download puppeteer chrome ****" && \
+  (cd node_modules/puppeteer && node install.mjs) && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
   chown -R apps:apps /app /config && \
