@@ -7,7 +7,7 @@ ARG VERSION
 ARG TARGETARCH
 ARG APPIMAGE_DATE
 ARG APPIMAGE_GIT
-# UNVERIFIED: no checksum is published upstream. Pin the sha256 in docker-bake.hcl (APPIMAGE_SHA256).
+# No checksum is published upstream. APPIMAGE_SHA256 is pinned in docker-bake.hcl.
 ARG APPIMAGE_SHA256
 USER root
 
@@ -66,6 +66,7 @@ RUN \
       qt6-tools-dev && \
     git clone --depth 1 --branch "v${VERSION}" --recurse-submodules \
       https://github.com/Komet/MediaElch.git /tmp/src && \
+    find /tmp/src/src -name '*.cpp' -exec sed -i 's/QChar(icon_/QChar(+icon_/g' {} + && \
     cmake -S /tmp/src -B /tmp/build \
       -DCMAKE_BUILD_TYPE=Release \
       -DMEDIAELCH_FORCE_QT6=ON \
