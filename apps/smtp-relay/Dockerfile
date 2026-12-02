@@ -19,7 +19,7 @@ RUN \
   echo "**** install exim ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    exim4-daemon-light=${VERSION}-1ubuntu1.5 \
+    exim4-daemon-light=${VERSION}-1ubuntu1.7 \
     ca-certificates && \
   echo "**** install license ****" && \
   install -D -m 0644 \
