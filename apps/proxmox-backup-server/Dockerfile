@@ -6,8 +6,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 # ayufan packaging release (VERSION in docker-bake.hcl, e.g. 4.2.0-1)
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: per-arch SHA-256 of the release asset, copied from the GitHub API digest at port time.
-# Left empty on purpose so the build fails until they are filled in in docker-bake.hcl.
+# Per-arch SHA-256 of the release asset, set in docker-bake.hcl. The build fails if one is empty.
 ARG PBS_SHA256_AMD64
 ARG PBS_SHA256_ARM64
 
@@ -29,20 +28,34 @@ RUN set -eux; \
     tar -xzf /tmp/pbs.tgz -C /tmp/pbs; \
     rm -f /tmp/pbs.tgz
 
-# Install the packaged .debs through apt so Ubuntu equivalents of Debian dependencies are resolved.
+# Install the same .debs the upstream ./install script installs (dbgsym and dev packages are left out),
+# through apt so Ubuntu equivalents of Debian dependencies are resolved.
 # Do NOT run the tarball ./install script (it expects systemd and a host).
-# UNVERIFIED: which debs are in the tarball and whether they resolve on ubuntu 26.04.
+# UNVERIFIED: whether these debs resolve on ubuntu 26.04.
 RUN set -eux; \
+    cd "/tmp/pbs/proxmox-backup-server-v${VERSION}-${TARGETARCH}"; \
     apt-get update; \
-    apt-get install -y --no-install-recommends /tmp/pbs/*.deb; \
+    apt-get install -y --no-install-recommends \
+        ./extjs/libjs-extjs_7.0.0-5_all.deb \
+        ./libjs-qrcodejs/libjs-qrcodejs_1.20230525-pve1_all.deb \
+        ./proxmox-acme/libproxmox-acme-plugins_1.7.1_all.deb \
+        ./proxmox-i18n/pbs-i18n_3.7.1_all.deb \
+        ./proxmox-backup/proxmox-backup-docs_4.2.0-1_all.deb \
+        ./proxmox-mini-journalreader/proxmox-mini-journalreader_1.6_${TARGETARCH}.deb \
+        ./pve-xtermjs/proxmox-termproxy_2.1.0_${TARGETARCH}.deb \
+        ./proxmox-widget-toolkit/proxmox-widget-toolkit_5.1.9_all.deb \
+        ./pve-xtermjs/pve-xtermjs_5.5.0-3_all.deb \
+        ./proxmox-backup/proxmox-backup-server_${VERSION}_${TARGETARCH}.deb; \
     pbs_ver="$(dpkg-query -W -f='${Version}' proxmox-backup-server)"; \
     case "${pbs_ver}" in "${VERSION%-*}"*) ;; *) echo "version mismatch: ${pbs_ver}" >&2; exit 1 ;; esac; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/pbs
 
 # Keep the package-provided state as seed copies, then point the state dirs at /config and /tmp.
+# The server .deb does not ship these state dirs (verified from the amd64 package file list), so create them first.
 # UNVERIFIED: PBS tolerates symlinked state dirs and its ownership checks (see plan section 9).
 RUN set -eux; \
+    mkdir -p /etc/proxmox-backup /var/lib/proxmox-backup /var/log/proxmox-backup /run/proxmox-backup; \
     mkdir -p /usr/share/proxmox-backup-defaults; \
     cp -a /etc/proxmox-backup /usr/share/proxmox-backup-defaults/etc; \
     cp -a /var/lib/proxmox-backup /usr/share/proxmox-backup-defaults/lib; \
