@@ -33,7 +33,7 @@ RUN echo "*** Downloading LiveStreamDVR ${VERSION} ***" && \
 RUN echo "*** Installing Python dependencies ***" && \
   /app/venv/bin/pip install --no-cache-dir pipenv && \
   cd /tmp/src && \
-  /app/venv/bin/pipenv requirements --dev=false > /tmp/requirements.txt && \
+  /app/venv/bin/pipenv requirements > /tmp/requirements.txt && \
   /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
 
 # TwitchDownloaderCLI, as docker/fetch-tdl.sh does it. No checksum is published in that script.
