@@ -82,7 +82,7 @@ RUN set -eux; \
         libx11-xcb1 \
         libxi6 \
         libxinerama1 \
-        libxml2 \
+        libxml2-16 \
         libxslt1.1 \
         libxtst6 \
         procps \
