@@ -10,7 +10,7 @@
 # /config directory with the right owner (scratch has no mkdir/chown).
 # /secrets/<name> are the mount points of the volumes `secrets init` fills (deploy/): a new named
 # volume copies the owner of its mount point, so the processes can read what init puts there.
-FROM --platform=$BUILDPLATFORM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348 AS data
+FROM --platform=$BUILDPLATFORM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS data
 
 # set version label
 ARG VERSION
@@ -63,5 +63,11 @@ ENV DEXAFIX_LISTEN=:8080 \
 # network. 8081 is only used by `serve api`, 8082 only by `serve body`, see
 # docs/15-split-deployment.md, docs/16-workers.md and docs/17-body-service.md.
 EXPOSE 8080 8081 8082 8443 8443/udp
+
+# The image has no shell and no curl, so the shared /healthcheck.sh cannot run here: the binary
+# makes the GET request itself (`dexafix healthcheck URL`, exit 0 on 2xx).
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 \
+  CMD ["/app/dexafix", "healthcheck", "http://127.0.0.1:8080/readyz"]
+
 ENTRYPOINT ["/app/dexafix"]
 CMD ["serve"]

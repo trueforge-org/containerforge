@@ -1,0 +1,130 @@
+# profilarr
+
+## Instructions
+
+- The container folder structure should be the same as the ones under `/app/containername`.
+- All agentic rules for these files and folders also apply to their output.
+
+## Overview
+
+- **Source**: GHCR
+- **Difficulty**: medium
+- **Chart**: profilarr
+- **Rows**: 1
+- **Hard dependency containers**: no
+- **Optional dependency containers**: no
+- **About**: one chart from `docs/project-fireball.md`, the list of container images that TrueCharts uses and ContainerForge does not have yet.
+
+## Links
+
+- **TrueCharts chart**: https://github.com/trueforge-org/truecharts/tree/master/charts/stable/profilarr
+- **Source repository**: https://github.com/Dictionarry-Hub/profilarr
+- **Documentation**: https://dictionarry.dev/
+
+## Potentially relevant resources
+
+- **Container image**: https://ghcr.io/dictionarry-hub/profilarr
+
+## Base container
+
+- **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
+- **Runtime image**: none (ubuntu alone is enough)
+- **Reason**: Runs on a Deno runtime installed from its own release, which is not a listed base.
+
+## Package requirements
+
+Packages the Dockerfile will most likely need, inferred from this spec. `(inferred)` marks a guess.
+
+- apt: none
+- python/pip: none
+- node/npm: none
+- other: Deno runtime (from its own release)
+
+## Ports
+
+Ports the software is likely to listen on inside the container (container side, not host-forwarded). `(inferred)` marks a guess.
+
+- ports: 6868/http (web UI, inferred)
+
+## Security expectations
+
+What the TrueCharts values.yaml (expanded from the common library defaults) suggests for this container. These are expectations to verify, not guarantees.
+
+- chart: charts/stable/profilarr
+- non-root: no - container override runAsUser 0, runAsGroup 0, runAsNonRoot false
+- read-only-rootfs: no - chart sets readOnlyRootFilesystem false
+- privileged: no - not set, common default false
+- other-security: none
+- extra-persistence: none (config at /config is the chart's own)
+- confidence: high
+
+## Other potential caveats
+
+Things to watch for beyond the security settings. `(inferred)` marks a guess; treat these as things to verify.
+
+- caveat: Depends on a Deno runtime fetched from its own release, so the Deno version must match what upstream expects, and the download must be done for both amd64 and arm64 (inferred).
+- caveat: Profilarr is a sync tool for Radarr/Sonarr-style apps, so those services must be reachable and configured in its UI before it does anything useful (inferred).
+
+## Fields
+### Chart / Role
+
+The TrueCharts chart, and whether the container is the chart's `main` image or a `sidecar` (the chart's values key is shown).
+
+- **Chart**: profilarr
+- **Role**: main
+
+### Container
+
+The image and tag the chart uses today.
+
+- **Container**: `ghcr.io/dictionarry-hub/profilarr:2.3.1`
+
+### Dockerfile
+
+The file that builds that image, traced from image labels and upstream repos.
+
+- **Dockerfile**: [Dockerfile](https://github.com/Dictionarry-Hub/profilarr/blob/0583ee157985e8d69cb05f6047a3c4dda9f03b33/Dockerfile)
+
+### Application source
+
+The application's own source repository or project page.
+
+- **Application source**: [source](https://github.com/Dictionarry-Hub/profilarr)
+
+### Application binary
+
+Where we can fetch the ready-made executable for each architecture ourselves: a release asset link, or `apt:`/`pip:`/`npm:` (package).
+
+- **Application binary**: [binary](https://github.com/Dictionarry-Hub/profilarr/releases/tag/v2.3.1)
+
+### Difficulty
+
+`medium`: a Node/Python/Java/PHP/.NET stack ContainerForge already has, or a modest build.
+
+- **Difficulty**: medium
+
+### Reason
+
+- **Reason**: Deno/TypeScript app that upstream compiles to a binary in a builder stage, with static files copied into the deno alpine image. ContainerForge has no Deno base, so running the source under a Deno runtime from its own release is a modest build plus runtime install.
+
+### amd64 / arm64
+
+How we get the application for that architecture.
+
+- `yes`: we can fetch a ready-made executable ourselves, outside any `COPY --from`: a release asset, an official package, a pip/npm package, a JAR or a vendor download. Interpreted apps count as `yes`.
+
+- **amd64**: yes
+- **arm64**: yes
+
+### copy-from amd64 / copy-from arm64
+
+A separate option, always filled in, whatever the `amd64`/`arm64` columns say. It is a link to the container image the binary can be copied out of with `COPY --from=<image>` (the upstream Dockerfile compiled it, not us).
+
+The value is `no` when that image is not published for the architecture or is a musl (alpine) build, which does not run on glibc Ubuntu.
+
+- **copy-from amd64**: no
+- **copy-from arm64**: no
+
+### Dependency containers
+
+- **Dependency containers**: none

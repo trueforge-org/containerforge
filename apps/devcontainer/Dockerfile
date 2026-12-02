@@ -60,7 +60,7 @@ RUN apt-get update && \
 
 ### Kubernetes-Tools Installer
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ENV kubectlVersion=1.37.2
+ENV kubectlVersion=1.37.3
 # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize
 ENV kustomizeVersion=5.8.0
 # renovate: datasource=github-releases depName=helm/helm
@@ -74,9 +74,9 @@ ENV kubeconformVersion=0.8.0
 # renovate: datasource=github-releases depName=open-policy-agent/conftest
 ENV conftestVersion=0.71.1
 # renovate: datasource=github-releases depName=mikefarah/yq
-ENV goyqVersion=4.54.2
+ENV goyqVersion=4.54.3
 # renovate: datasource=github-releases depName=rancher/cli
-ENV rancherVersion=2.15.3
+ENV rancherVersion=2.16.0
 # renovate: datasource=github-releases depName=tilt-dev/tilt
 ENV tiltVersion=0.37.9
 # renovate: datasource=github-releases depName=GoogleContainerTools/skaffold
@@ -92,23 +92,23 @@ ENV k9sVersion=0.51.0
 # renovate: datasource=github-releases depName=starship/starship
 ENV starshipVersion=1.27.0
 # renovate: datasource=github-releases depName=trueforge-org/clustertool
-ENV clustertoolVersion=4.0.0
+ENV clustertoolVersion=5.0.0
 
 ### Cluster maintenance tools
 # renovate: datasource=github-releases depName=fluxcd/flux2
-ENV fluxVersion=2.10.0
+ENV fluxVersion=2.10.1
 # renovate: datasource=github-releases depName=siderolabs/talos
-ENV talosctlVersion=1.14.5
+ENV talosctlVersion=1.14.7
 # renovate: datasource=github-releases depName=budimanjojo/talhelper
 ENV talhelperVersion=3.1.17
 # renovate: datasource=github-releases depName=helmfile/helmfile
-ENV helmfileVersion=1.8.4
+ENV helmfileVersion=1.8.6
 # renovate: datasource=github-releases depName=kubecolor/kubecolor
-ENV kubecolorVersion=0.8.0
+ENV kubecolorVersion=0.9.0
 # renovate: datasource=github-releases depName=kubernetes-sigs/krew
 ENV krewVersion=0.5.0
 # renovate: datasource=github-releases depName=go-task/task
-ENV taskVersion=3.54.0
+ENV taskVersion=3.55.0
 # renovate: datasource=github-releases depName=cilium/cilium-cli
 ENV ciliumVersion=0.20.3
 # renovate: datasource=github-releases depName=cilium/hubble
@@ -120,29 +120,29 @@ ENV cnpgVersion=1.30.2
 # renovate: datasource=github-releases depName=cert-manager/cmctl
 ENV cmctlVersion=2.6.2
 # renovate: datasource=github-releases depName=velero-io/velero
-ENV veleroVersion=1.18.4
+ENV veleroVersion=1.19.0
 # renovate: datasource=github-releases depName=restic/restic
 ENV resticVersion=0.20.0
 # renovate: datasource=github-releases depName=kopia/kopia
 ENV kopiaVersion=0.23.1
 # renovate: datasource=github-releases depName=home-operations/flate
-ENV flateVersion=0.6.5
+ENV flateVersion=0.8.1
 
 ### Container image tools
 # renovate: datasource=docker depName=docker.io/library/docker versioning=docker
-ENV dockerVersion=29.10.0
+ENV dockerVersion=29.10.1
 # renovate: datasource=github-releases depName=docker/buildx
 ENV buildxVersion=0.39.1
 # renovate: datasource=github-releases depName=docker/compose
-ENV composeVersion=5.8.0
+ENV composeVersion=5.8.1
 # renovate: datasource=github-releases depName=hadolint/hadolint
 ENV hadolintVersion=2.15.1
 # renovate: datasource=github-releases depName=google/go-containerregistry
 ENV craneVersion=0.22.1
 # renovate: datasource=github-releases depName=sigstore/cosign
-ENV cosignVersion=3.1.4
+ENV cosignVersion=3.1.6
 # renovate: datasource=github-releases depName=aquasecurity/trivy
-ENV trivyVersion=0.76.2
+ENV trivyVersion=0.77.0
 # renovate: datasource=github-releases depName=koalaman/shellcheck
 ENV shellcheckVersion=0.11.0
 
@@ -152,7 +152,7 @@ ENV helmDocsVersion=1.14.2
 # renovate: datasource=github-releases depName=databus23/helm-diff
 ENV helmDiffVersion=3.15.15
 # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
-ENV helmUnittestVersion=1.2.1
+ENV helmUnittestVersion=1.3.0
 
 ARG XARCH=${TARGETARCH/arm64/arm64}
 ARG XARCH=${TARGETARCH/amd64/x86_64}
@@ -320,7 +320,7 @@ RUN pip install --no-cache-dir \
 
 # Install homebrew
 # renovate: datasource=github-releases depName=Homebrew/brew
-ENV brewVersion=7.0.12
+ENV brewVersion=7.0.18
 RUN if [ "${TARGETARCH}" = "amd64" ]; then \
       mkdir -p /usr/local/Homebrew && \
       curl -fsSL "https://github.com/Homebrew/brew/archive/refs/tags/${brewVersion}.tar.gz" | tar xz --strip 1 -C /usr/local/Homebrew && \
@@ -392,7 +392,7 @@ RUN krew install pv-mounter \
 # The server is only used as an installer here, the editor still downloads its own server into the shared /vscode volume.
 # Extension versions are not pinned, as Renovate has no Marketplace datasource.
 # renovate: datasource=github-releases depName=microsoft/vscode
-ENV vscodeVersion=1.147.0
+ENV vscodeVersion=1.148.0
 RUN set -eux; \
     arch="${TARGETARCH/amd64/x64}"; \
     meta="$(curl -fsSL "https://update.code.visualstudio.com/api/versions/${vscodeVersion}/server-linux-${arch}/stable")"; \

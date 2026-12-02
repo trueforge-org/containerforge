@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Unpackerr/unpackerr
-  default = "1.0.1"
+  default = "1.1.0"
 }
 
 variable "LICENSE" {

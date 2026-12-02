@@ -1,6 +1,6 @@
 
 
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:304d1aec98dbbc935d9ddac5ef8a26c3be739fcaed9fd908d86794b096ae8b9e
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8
 
 ARG VERSION
 

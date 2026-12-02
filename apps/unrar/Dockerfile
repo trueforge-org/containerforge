@@ -1,6 +1,6 @@
 
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348 AS alpine-buildstage
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS alpine-buildstage
 
 
 ARG VERSION
@@ -20,7 +20,6 @@ RUN \
     /tmp/unrar.tar.gz -C \
     /tmp/unrar --strip-components=1 && \
   cd /tmp/unrar && \
-  sed -i 's|LDFLAGS=-pthread|LDFLAGS=-pthread -static|' makefile && \
   sed -i 's|CXXFLAGS=-march=native |CXXFLAGS=|' makefile && \
   make && \
   install -v -m755 unrar /usr/bin && \
@@ -31,7 +30,7 @@ RUN \
     /tmp/*
 
 # Storage layer consumed downstream
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 ARG TARGETARCH

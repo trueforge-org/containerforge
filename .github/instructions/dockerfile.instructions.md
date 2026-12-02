@@ -49,5 +49,4 @@ paths:
 ## Downloaded software
 
 - Verify downloads against the checksum the upstream publishes, where it has one.
-- When extracting only some files from an upstream archive, also ship its license and third-party notices, for example in `/usr/share/licenses/<app>/`.
 - The `LICENSE` in `docker-bake.hcl` MUST be the license of the software in the image.

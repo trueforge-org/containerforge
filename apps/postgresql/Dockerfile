@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348
+FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG TARGETARCH
 ARG VENDOR
@@ -36,8 +36,9 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends \
       -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
       "postgresql-${PREV_MAJOR}" \
+      "postgresql-client-${PG_MAJOR}=${VERSION}*" \
       "postgresql-${PG_MAJOR}=${VERSION}*" \
-      postgresql-server-dev-${PG_MAJOR} && \
+      "postgresql-server-dev-${PG_MAJOR}=${VERSION}*" && \
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false && \
     rm -rf /var/lib/apt/lists/* /var/cache/* /var/log/* && \
     echo "$PREV_MAJOR" >> /PREV_MAJOR

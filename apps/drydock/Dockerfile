@@ -1,5 +1,5 @@
 # Base stage - install system dependencies
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348 AS base
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS base
 
 USER root
 
@@ -38,7 +38,7 @@ FROM base AS app-build
 USER root
 
 RUN mkdir -p /app/src && \
-    curl -fsSL "https://github.com/trueforge-org/drydock/archive/refs/tags/${VERSION}.tar.gz" \
+    curl -fsSL "https://github.com/CodesWhat/drydock/archive/refs/tags/${VERSION}.tar.gz" \
         | tar xzf - -C /app/src --strip-components=1
 
 WORKDIR /app/src/app
@@ -56,7 +56,7 @@ FROM base AS ui-build
 USER root
 
 RUN mkdir -p /app/src && \
-    curl -fsSL "https://github.com/trueforge-org/drydock/archive/refs/tags/${VERSION}.tar.gz" \
+    curl -fsSL "https://github.com/CodesWhat/drydock/archive/refs/tags/${VERSION}.tar.gz" \
         | tar xzf - -C /app/src --strip-components=1
 
 WORKDIR /app/src/ui

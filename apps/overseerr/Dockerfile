@@ -1,16 +1,21 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 
 USER root
 
-ENV NODE_OPTIONS=--max_old_space_size=2048
+ENV NODE_OPTIONS=--max_old_space_size=2048 \
+    CONFIG_DIRECTORY=/config
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
       python3 \
       build-essential && \
     rm -rf /var/lib/apt/lists/* && \
+    NODE_ARCH=$(dpkg --print-architecture | sed 's/amd64/x64/') && \
+    NODE_FILE=$(curl -fsSL https://nodejs.org/dist/latest-v20.x/SHASUMS256.txt | grep -o "node-v[0-9.]*-linux-${NODE_ARCH}\.tar\.xz" | head -1) && \
+    curl -fsSL "https://nodejs.org/dist/latest-v20.x/${NODE_FILE}" | tar -xJ -C /usr/local --strip-components=1 --no-same-owner --exclude=CHANGELOG.md --exclude=LICENSE --exclude=README.md && \
+    node --version && \
     curl -L -o /tmp/overseerr.tar.gz \
       "https://github.com/sct/overseerr/archive/refs/tags/v${VERSION}.tar.gz" && \
     mkdir -p /app && \

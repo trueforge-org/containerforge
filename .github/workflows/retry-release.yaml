@@ -13,6 +13,7 @@ permissions:
 jobs:
   apps:
     name: Get App Inventory
+    timeout-minutes: 10
     runs-on:
       group: default
     outputs:
@@ -30,6 +31,7 @@ jobs:
   retry:
     if: ${{ needs.apps.outputs.apps != '[]' }}
     name: Retry Release
+    timeout-minutes: 20
     runs-on:
       group: default
     needs:
@@ -53,7 +55,7 @@ jobs:
           private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532 # v4.1.3
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
 
       - name: Install regctl
         uses: regclient/actions/regctl-installer@dd58ad94f76adb73d8ac1bf75ed25f01545d5b32 # main

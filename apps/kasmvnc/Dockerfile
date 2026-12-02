@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5 AS wwwstage
+FROM ghcr.io/trueforge-org/python:3.15.2 AS wwwstage
 
 ARG KASM_NOVNC_VERSION
 USER root
@@ -26,7 +26,7 @@ RUN \
   if [ -f index.html ]; then cp index.html vnc.html; elif [ -f vnc.html ]; then cp vnc.html index.html; fi && \
   mkdir Downloads
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348 AS buildstage
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS buildstage
 
 ARG VERSION
 ARG XORG_VER
@@ -186,7 +186,7 @@ RUN \
     -C /build-out/
 
 # nodejs builder
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1e4ce94f2d255834fe7557fd2de50f2c021834c8eff14e43b84b70a768cd8348 AS nodebuilder
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS nodebuilder
 ARG KCLIENT_RELEASE
 USER root
 
@@ -214,11 +214,13 @@ RUN \
 RUN \
   echo "**** install node modules ****" && \
   cd /kclient && \
-  npm install && \
+  npm install --ignore-scripts && \
+  sed -i 's/callback->GetIsolate()/v8::Isolate::GetCurrent()/g' node_modules/pulseaudio2/src/*.cc && \
+  npm rebuild && \
   rm -f package-lock.json
 
 # runtime stage
-FROM ghcr.io/trueforge-org/python-node:3.15.2@sha256:0e0409c29043146f3ea597ad09325a96200ea22239da1b8180349fc7a53c3ef5
+FROM ghcr.io/trueforge-org/python:3.15.2
 
 # set version label
 ARG VERSION
