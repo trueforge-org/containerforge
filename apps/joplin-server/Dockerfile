@@ -24,8 +24,11 @@ RUN echo "*** Fetching Joplin Server ${VERSION} source ***" && \
 
 # UNVERIFIED: the upstream TypeScript build step before pruning was not captured; copy it from Dockerfile.server.
 # UNVERIFIED: a full monorepo install is large; upstream installs only the server workspaces.
+# The ubuntu base's Node (26.x) no longer bundles Corepack, and its Yarn 1 symlinks would shadow Yarn 4.
 RUN echo "*** Installing dependencies ***" && \
   cd /tmp/joplin && \
+  rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
+  npm install -g corepack@0.36.0 && \
   corepack enable && \
   yarn config set cacheFolder /tmp/yarn-cache && \
   yarn install --inline-builds && \
