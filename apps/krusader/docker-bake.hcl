@@ -5,19 +5,18 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: placeholder. Set to the upstream krusader version the Ubuntu 26.04 archive provides.
-  // renovate: UNVERIFIED datasource and depName (no tracker confirmed for Ubuntu apt packages)
-  default = "UNVERIFIED"
+  // renovate: datasource=repology depName=ubuntu_26_04/krusader versioning=loose
+  default = "2.9.0"
 }
 
 variable "PACKAGE_VERSION" {
-  // UNVERIFIED: placeholder. Full apt version string, checked with apt-cache policy krusader.
-  default = "UNVERIFIED"
+  // Full apt version string from the Ubuntu 26.04 (resolute) archive, packages.ubuntu.com/resolute/krusader.
+  default = "2:2.9.0-2build2"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: placeholder. Krusader is GPL upstream, not confirmed in this draft.
-  default = "UNVERIFIED"
+  // Ubuntu copyright file for krusader: GPL-2.0-or-later for the main source files.
+  default = "GPL-2.0-or-later"
 }
 
 variable "SOURCE" {
