@@ -6,13 +6,12 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://gitlab.com/timvisee/send currentValue=master
-  // UNVERIFIED: placeholder. Replace with a pinned commit SHA on master before the first build.
-  // The upstream publishes no releases, so a commit SHA is the only pin available.
-  default = "UNVERIFIED-COMMIT-SHA"
+  // Pinned to the tip of master (2026-12-02). The upstream publishes no releases, so a commit SHA is the only pin available.
+  default = "28669473202fa5e933b401c3bb5adec9c8701bb5"
 }
 
 variable "LICENSE" {
-  // MPL-2.0 per the upstream README. Confirm against the LICENSE file of the pinned commit.
+  // MPL-2.0, confirmed against the LICENSE file at the pinned commit.
   default = "MPL-2.0"
 }
 
