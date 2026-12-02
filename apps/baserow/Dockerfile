@@ -10,8 +10,11 @@ ENV \
   NODE_OPTIONS=--max-old-space-size=4096 \
   HOME=/tmp
 
+# uv is not in the python base, so it is copied from the same pinned image flexget uses.
+COPY --from=ghcr.io/astral-sh/uv:0.13.12@sha256:9a080616fc96583cc7014041433121eec66b0e00d255a25b4d9ba81397716fbb /uv /uvx /bin/
+
 # UNVERIFIED: the install commands below are a sketch. Check deploy/all-in-one and backend/docker at the tag for the exact
-# uv and yarn steps. Also UNVERIFIED that uv is preinstalled in python.
+# uv and yarn steps.
 RUN echo "*** Building Baserow ${VERSION} ***" && \
   mkdir -p /src /app/baserow && \
   curl -fsSL "https://github.com/baserow/baserow/archive/refs/tags/${VERSION}.tar.gz" | tar xz --strip-components=1 -C /src && \
