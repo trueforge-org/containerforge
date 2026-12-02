@@ -16,13 +16,13 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # CRS, verified against the OWASP signing key from coreruleset.org
-# UNVERIFIED: the release asset coreruleset-<VERSION>.tar.gz exists (pattern from upstream apache/Dockerfile)
+# Release asset is the minimal tarball; v4.31.0 publishes no plain coreruleset-<VERSION>.tar.gz asset
 RUN mkdir -p /app/owasp-crs /app/modsecurity /tmp/gnupg \
  && chmod 700 /tmp/gnupg \
  && curl -fsSL -o /tmp/crs.tar.gz \
-      "https://github.com/coreruleset/coreruleset/releases/download/v${VERSION}/coreruleset-${VERSION}.tar.gz" \
+      "https://github.com/coreruleset/coreruleset/releases/download/v${VERSION}/coreruleset-${VERSION}-minimal.tar.gz" \
  && curl -fsSL -o /tmp/crs.tar.gz.asc \
-      "https://github.com/coreruleset/coreruleset/releases/download/v${VERSION}/coreruleset-${VERSION}.tar.gz.asc" \
+      "https://github.com/coreruleset/coreruleset/releases/download/v${VERSION}/coreruleset-${VERSION}-minimal.tar.gz.asc" \
  && curl -fsSL -o /tmp/security.asc "https://coreruleset.org/security.asc" \
  && GNUPGHOME=/tmp/gnupg gpg --batch --import /tmp/security.asc \
  && GNUPGHOME=/tmp/gnupg gpg --batch --verify /tmp/crs.tar.gz.asc /tmp/crs.tar.gz \
