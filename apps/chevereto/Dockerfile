@@ -5,8 +5,8 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
-# UNVERIFIED: no upstream checksum for 1.6.2.zip. Compute it, pin it here, and mark it self-computed (trust on first use).
-ARG SHA256_CHEVERETO=""
+# Self-computed sha256 of 1.6.2.zip (trust on first use). Upstream publishes no checksum (GitHub digest is null).
+ARG SHA256_CHEVERETO="6662433b1cb6ed356b381033a514ccbf1e0d280c5a7d6f2ce4a08ec33f7ed9c9"
 
 USER root
 
