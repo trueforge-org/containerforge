@@ -13,7 +13,6 @@ ENV HOME=/config \
   XDG_CACHE_HOME=/tmp/.cache
 
 # VERSION is the Ubuntu wine package version (not the game version). Keep in sync with docker-bake.hcl.
-# UNVERIFIED: wine, wine64 and winetricks package names and versions on ubuntu 26.04 were not checked.
 # The steamcmd setup follows apps/steamcmd.
 RUN echo "*** Installing SteamCMD, Wine and helpers ***" && \
   if [ "${TARGETARCH}" != "amd64" ]; then echo "Space Engineers server is amd64 only"; exit 1; fi && \

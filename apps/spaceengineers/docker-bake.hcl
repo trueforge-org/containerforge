@@ -6,8 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=deb depName=wine registryUrl=https://archive.ubuntu.com/ubuntu
-  // UNVERIFIED placeholder: replace with the ubuntu 26.04 wine version from `apt-cache policy wine` before building.
-  default = "UNVERIFIED"
+  default = "10.0~repack-12ubuntu1"
 }
 
 variable "LICENSE" {
@@ -37,7 +36,8 @@ target "image" {
 target "image-local" {
   inherits = ["image"]
   output = ["type=docker"]
-  tags = ["${APP}:${VERSION}"]
+  // Docker tags cannot contain "~", so it is replaced. The VERSION build arg stays exact for apt.
+  tags = ["${APP}:${replace(VERSION, "~", "-")}"]
 }
 
 target "image-all" {
