@@ -16,6 +16,9 @@ ENV HOME=/config \
 # UNVERIFIED: the restic checksum asset name (SHA256SUMS) and the bz2 asset layout are not confirmed.
 # UNVERIFIED: the backrest tarball layout (binary at archive root) is not confirmed.
 RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends bzip2; \
+    rm -rf /var/lib/apt/lists/*; \
     case "${TARGETARCH}" in \
         amd64) BACKREST_ARCH=x86_64 ;; \
         arm64) BACKREST_ARCH=arm64 ;; \
