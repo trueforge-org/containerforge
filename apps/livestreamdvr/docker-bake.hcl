@@ -9,9 +9,9 @@ variable "VERSION" {
   default = "LiveStreamDVR-2025-01-21-c2.4.3-s1.7.5.1-d1.1.2-v2.3.2.1"
 }
 
-// UNVERIFIED: sha256 of the release zip for VERSION is not computed yet. Fill it in before building.
+// sha256 of the release zip for VERSION. The upstream release publishes no checksum, so this was computed from the zip downloaded from the release URL.
 variable "LIVESTREAMDVR_SHA256" {
-  default = ""
+  default = "0fc652d27a848cfc914537fae805d6b31104fe8107bfa4b8e52fbc68e2737cad"
 }
 
 // TwitchDownloaderCLI version, from docker/fetch-tdl.sh (depName inferred from its download URL).
