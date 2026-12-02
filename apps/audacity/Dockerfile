@@ -27,13 +27,8 @@ RUN echo "*** Installing Audacity ***" && \
   cd /tmp && /tmp/audacity.AppImage --appimage-extract && \
   mv /tmp/squashfs-root /app/audacity && \
   chown -R apps:apps /app/audacity && chmod -R 755 /app/audacity && \
-  echo "*** Installing license ***" && \
-  mkdir -p /usr/share/licenses/audacity && \
-  cp /app/audacity/usr/share/doc/audacity/LICENSE.txt /usr/share/licenses/audacity/LICENSE.txt && \
   echo "*** Cleaning Up ***" && \
   rm -f /tmp/audacity.AppImage
-
-# UNVERIFIED: the license path inside the AppImage is not checked. Find the real LICENSE.txt in the extracted tree before the first build. The cp above fails the build if the path is wrong.
 
 USER apps
 COPY --chmod=0755 . /
