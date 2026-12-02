@@ -57,12 +57,14 @@ ENV YARN_CACHE_FOLDER=/tmp/yarn \
     npm_config_cache=/tmp/npm
 
 # UNVERIFIED: yarn may need `corepack enable` on this base. The frontend build is `tsc && vite build`.
+# src/locale/lang is gitignored compiled output, so `yarn locale-compile` must run before `yarn build`.
 RUN set -eux; \
     curl -fsSL "https://github.com/NginxProxyManager/nginx-proxy-manager/archive/refs/tags/v${VERSION}.tar.gz" \
         | tar xz --strip-components=1 -C /src; \
     command -v yarn >/dev/null 2>&1 || corepack enable; \
     cd /src/frontend; \
     yarn install; \
+    yarn locale-compile; \
     yarn build; \
     cd /src/backend; \
     yarn install --production; \
@@ -107,7 +109,7 @@ COPY --from=app /out/licenses/LICENSE /usr/share/licenses/nginx-proxy-manager/LI
 # /data and /etc/letsencrypt become symlinks into the /config volume.
 RUN set -eux; \
     sed -i -e '/^user /d' -e 's|^pid .*|pid /tmp/nginx/nginx.pid;|' /etc/nginx/nginx.conf; \
-    grep -rl '/var/cache/nginx' /etc/nginx | xargs -r sed -i 's|/var/cache/nginx|/tmp/nginx/cache|g'; \
+    { grep -rl '/var/cache/nginx' /etc/nginx || true; } | xargs -r sed -i 's|/var/cache/nginx|/tmp/nginx/cache|g'; \
     ln -s /config/data /data; \
     ln -s /config/letsencrypt /etc/letsencrypt; \
     chmod -R a+rX /app/npm /etc/nginx /usr/local/openresty /var/www/html
