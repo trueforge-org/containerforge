@@ -5,6 +5,8 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS webui
 ARG VERSION
 
 WORKDIR /src
+# The build runs as the non-root base user, which cannot remove /root/.npm, so keep the npm cache in /tmp.
+ENV npm_config_cache=/tmp/.npm
 # UNVERIFIED: the source archive has no published checksum. Pin the tag's commit SHA at review.
 RUN curl -fsSL -o /tmp/qbitrr.tar.gz "https://github.com/Feramance/qBitrr/archive/refs/tags/v${VERSION}.tar.gz" \
     && tar -xzf /tmp/qbitrr.tar.gz --strip-components=1 -C /src \
@@ -12,7 +14,7 @@ RUN curl -fsSL -o /tmp/qbitrr.tar.gz "https://github.com/Feramance/qBitrr/archiv
     && cd /src/webui \
     && npm ci \
     && npm run build \
-    && rm -rf /root/.npm /tmp/*
+    && rm -rf /tmp/.npm /tmp/*
 
 # Stage 2: runtime
 # hadolint ignore=DL3007
