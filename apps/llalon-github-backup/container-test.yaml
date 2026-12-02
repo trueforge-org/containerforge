@@ -5,5 +5,6 @@ filePaths:
 - /app/github-backup/requirements.txt
 runners:
 - entrypoint: git --version
+  expectedOutput: git version
 # UNVERIFIED: importing backup.py must have no side effects. Replace with a parse-only check if it does.
 - entrypoint: python3 -c "import sys; sys.path.insert(0, '/app/github-backup'); import backup"
