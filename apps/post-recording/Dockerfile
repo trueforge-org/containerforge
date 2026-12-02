@@ -42,6 +42,18 @@ RUN echo "*** Building Comskip V${VERSION} ***" && \
   make -j"$(nproc)" && \
   make DESTDIR=/out install
 
+RUN echo "*** Fetching ccextractor ***" && \
+  git clone https://github.com/CCExtractor/ccextractor.git /build/ccextractor && \
+  git -C /build/ccextractor checkout 185631dcb0217b4ad09d43009cb69f0593996a5d
+
+WORKDIR /build/ccextractor/linux
+
+RUN echo "*** Building ccextractor ***" && \
+  ./autogen.sh && \
+  ./configure --prefix=/usr/local --without-rust && \
+  make -j"$(nproc)" && \
+  make DESTDIR=/out install
+
 RUN echo "*** Building comchap ***" && \
   git clone https://github.com/BrettSheleski/comchap.git /build/comchap && \
   cd /build/comchap && \
@@ -59,16 +71,15 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: ccextractor and libsdl1.2-compat are taken from the Ubuntu archive; the fallback is building ccextractor in the build stage.
+# ccextractor is not in the Ubuntu 26.04 archive, so it is built from source in the build stage.
 RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    ccextractor \
     expect \
     ffmpeg \
     inotify-tools \
     libargtable2-0 \
-    libsdl1.2-compat \
+    libsdl1.2debian \
     mediainfo \
     tcl && \
   apt-get clean && \
