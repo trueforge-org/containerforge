@@ -4,8 +4,10 @@ ARG VERSION
 USER root
 
 # Fetch warrior-code2 at the pinned commit and install it into the bundled /app/venv at build time.
+# warrior-code2 is a set of VM boot scripts and is not pip-installable; run-warrior3 comes from seesaw-kit,
+# which warrior-install.sh installs from the master branch of its git repository.
 # UNVERIFIED: upstream builds on atdr.meo.ws/archiveteam/grab-base (wget-lua binaries, crane), which is not
-# reproduced here. UNVERIFIED: that warrior-code2 provides run-warrior3 through pip install.
+# reproduced here.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends git; \
@@ -14,7 +16,7 @@ RUN set -eux; \
     git -C /tmp/warrior-code2 checkout --detach "${VERSION}"; \
     git -C /tmp/warrior-code2 submodule update --init --recursive; \
     cp -a /tmp/warrior-code2 /app/warrior-code2; \
-    /app/venv/bin/pip install --no-cache-dir /app/warrior-code2; \
+    /app/venv/bin/pip install --no-cache-dir "git+https://github.com/ArchiveTeam/seesaw-kit.git@master"; \
     install -D -m 0644 /app/warrior-code2/LICENSE /usr/share/licenses/archiveteam-warrior/LICENSE; \
     rm -rf /app/warrior-code2/.git /tmp/warrior-code2
 
