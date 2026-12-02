@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires external postgresql and valkey; the test checks only the placeholder server on port 3000 and the app files, not the real server that uses them.
 timeoutSeconds: 120
 tcp:
 - port: '3000'
