@@ -29,7 +29,10 @@ RUN \
     VITE_VERSION="${VERSION}" \
     VITE_GITHUB_URL="https://github.com/x1unix/go-playground" \
     VITE_WASM_API_VER="${WASM_API_VER}" \
-    VITE_WASM_BASE_URL=/wasm && \
+    VITE_WASM_BASE_URL=/wasm \
+    COREPACK_HOME=/tmp/corepack && \
+  # upstream pins yarn 4 via package.json "packageManager"; the image only ships yarn 1
+  corepack enable && \
   yarn install --silent && \
   yarn build
 
