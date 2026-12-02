@@ -9,14 +9,14 @@ variable "VERSION" {
   default = "0.26.2"
 }
 
-// UNVERIFIED: computed locally from the release zip, not published upstream. Empty until computed.
+// sha256 of slskd-${VERSION}-linux-x64.zip, matching the GitHub release asset digest.
 variable "SHA256_X64" {
-  default = ""
+  default = "53102e91e0123f62d17627d5e02a24d9dcd08a165e75182c0f1d76d087510f37"
 }
 
-// UNVERIFIED: computed locally from the release zip, not published upstream. Empty until computed.
+// sha256 of slskd-${VERSION}-linux-arm64.zip, matching the GitHub release asset digest.
 variable "SHA256_ARM64" {
-  default = ""
+  default = "b8acb302df08f7751f2068c779380dec136882adb5af82a081cd0ead8f028a51"
 }
 
 variable "LICENSE" {
