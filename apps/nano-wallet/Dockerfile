@@ -1,5 +1,6 @@
 # build stage: Vue CLI build of the wallet
-# UNVERIFIED: Vue CLI 4 / node-sass 4 may need an older Node or NODE_OPTIONS=--openssl-legacy-provider; check on the first build.
+# node-sass 4 cannot compile here (node-gyp needs python2, and the base only has python3), so it is swapped for dart-sass,
+# which sass-loader 8 picks up automatically. webpack 4 needs the legacy OpenSSL provider on Node 17+.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
@@ -15,8 +16,10 @@ RUN curl -fsSL -o /tmp/nano-wallet.tar.gz \
  && rm -f /tmp/nano-wallet.tar.gz
 
 WORKDIR /tmp/src
-RUN npm ci \
- && npm run build
+RUN npm pkg delete devDependencies.node-sass \
+ && npm pkg set devDependencies.sass=1.32.13 \
+ && npm install --no-audit --no-fund \
+ && NODE_OPTIONS=--openssl-legacy-provider npm run build
 
 # runtime stage: static files served by nginx
 FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1
