@@ -3,7 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 ARG VERSION
 USER root
 
-# UNVERIFIED: upstream README says the build needs Node 14.x; the Node version in this base is not checked.
+# The UI pins node-sass 6, which does not build on the base image Node (v26). The UI build runs on a Node 16 copy in /tmp.
 # UNVERIFIED: the git+https dependency (bittrex-signalr-client) and the native sqlite3 build are not tested.
 ENV HOME=/tmp NPM_CONFIG_CACHE=/tmp/npm-cache
 
@@ -15,7 +15,15 @@ RUN echo "*** Fetching source and installing dependencies ***" && \
     | tar xz -C /app/crypto-exchanges-gateway --strip-components=1 && \
   cd /app/crypto-exchanges-gateway && \
   npm install && \
-  (cd ui && npm install && npm run build && rm -rf node_modules) && \
+  NODE16_ARCH=$(dpkg --print-architecture | sed 's/amd64/x64/') && \
+  curl -fsSL -o /tmp/SHASUMS256.txt "https://nodejs.org/dist/latest-v16.x/SHASUMS256.txt" && \
+  NODE16_FILE=$(grep -o "node-v[0-9.]*-linux-${NODE16_ARCH}\.tar\.xz" /tmp/SHASUMS256.txt | sort -V | tail -n1) && \
+  curl -fsSL -o "/tmp/${NODE16_FILE}" "https://nodejs.org/dist/latest-v16.x/${NODE16_FILE}" && \
+  (cd /tmp && grep " ${NODE16_FILE}\$" SHASUMS256.txt | sha256sum -c -) && \
+  mkdir -p /tmp/node16 && \
+  tar -xJf "/tmp/${NODE16_FILE}" -C /tmp/node16 --strip-components=1 && \
+  rm -f "/tmp/${NODE16_FILE}" && \
+  (cd ui && export PATH="/tmp/node16/bin:${PATH}" npm_config_nodedir=/tmp/node16 && npm install && npm run build && rm -rf node_modules) && \
   npm prune --omit=dev && \
   cp docker/config.docker.json config/config.json && \
   apt-get purge -y --auto-remove build-essential && \
