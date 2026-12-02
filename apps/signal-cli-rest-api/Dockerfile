@@ -42,8 +42,6 @@ RUN curl -fL -o /tmp/signal-cli.tgz \
   tar xzf /tmp/signal-cli.tgz -C /app && \
   mkdir -p /app/bin && \
   ln -s "/app/signal-cli-${SIGNAL_CLI_VERSION}/bin/signal-cli" /app/bin/signal-cli && \
-  # UNVERIFIED: LICENSE path inside the signal-cli tarball
-  install -D "/app/signal-cli-${SIGNAL_CLI_VERSION}/LICENSE" /usr/share/licenses/signal-cli-rest-api/signal-cli-LICENSE && \
   chown -R apps:apps /app && \
   chmod -R 755 /app && \
   rm -rf /tmp/*
