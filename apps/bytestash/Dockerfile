@@ -29,7 +29,10 @@ RUN \
   cp -r /tmp/src/server/src /tmp/src/server/docs /tmp/src/server/package.json /app/bytestash/ && \
   cp -r /tmp/src/client/build /app/client/build && \
   cd /app/bytestash && \
+  # better-sqlite3 ^11 fails to compile on the Node 26 in the python base (V8 API removed);
+  # 12.10.0+ adds Node 26 support. Upstream ships no lock file, so pin it here.
   # native modules (better-sqlite3, bcrypt) compile here; build tools stay in this stage
+  npm pkg set dependencies.better-sqlite3=12.11.1 && \
   npm install --omit=dev && \
   echo "**** license ****" && \
   install -D /tmp/src/LICENSE /usr/share/licenses/bytestash/LICENSE && \
