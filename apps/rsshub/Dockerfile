@@ -39,7 +39,7 @@ RUN set -eux; \
     pnpm build; \
     if [ "${TARGETARCH}" = "amd64" ]; then \
         PLAYWRIGHT_BROWSERS_PATH=/app/node_modules/.cache/ms-playwright \
-            pnpm exec playwright install --with-deps chromium; \
+            pnpm exec patchright install --with-deps chromium; \
     fi; \
     pnpm prune --prod; \
     rm -rf /tmp/*
