@@ -1,5 +1,5 @@
 # Base is the ContainerForge steamcmd image (apps/steamcmd). Tag must match VERSION in docker-bake.hcl.
-ARG VERSION=20180105-5build1
+ARG VERSION=20180105
 FROM ghcr.io/trueforge-org/steamcmd:${VERSION}
 
 ARG VERSION
