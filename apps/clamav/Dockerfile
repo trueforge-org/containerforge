@@ -3,10 +3,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: clamav.net publishes no sha256 for the .deb files, only detached .sig files.
-# Verify the .sig with the ClamAV PGP key, then fill these in. The build fails closed while they are empty.
-ARG CLAMAV_SHA256_AMD64=""
-ARG CLAMAV_SHA256_ARM64=""
+# sha256 digests of the release assets for the VERSION in docker-bake.hcl, as published by GitHub
+ARG CLAMAV_SHA256_AMD64="fff17fb1f8917d1ea1308c9736dabe376077458aba000a5dadcce7193a8c538c"
+ARG CLAMAV_SHA256_ARM64="3df976260dd631936f945c7b92e32bf530f43dab05a8a469b3a8cbb5d83b6100"
 USER root
 
 ENV \
