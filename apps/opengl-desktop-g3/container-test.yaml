@@ -8,6 +8,4 @@ filePaths:
 - /start.sh
 - /kasmvnc-start.sh
 - /defaults/autostart
-- /usr/share/licenses/opengl-desktop-g3
-# UNVERIFIED: vglrun may sit under /opt/VirtualGL/bin with symlinks; check dpkg -L virtualgl.
 - /usr/bin/vglrun
