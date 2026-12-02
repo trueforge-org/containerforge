@@ -12,6 +12,9 @@ ENV RAILS_ENV=production \
     BUNDLE_APP_CONFIG=/usr/local/bundle \
     HOME=/tmp
 
+# gem installs the bundle/rails binaries into GEM_HOME/bin, which is not on PATH by default
+ENV PATH="/usr/local/bundle/bin:${PATH}"
+
 # hadolint ignore=DL3008
 # UNVERIFIED: apt Ruby is 3.3, upstream uses 4.0.6; fallback is to copy Ruby 4.0.6 from the official image
 RUN \
@@ -93,6 +96,9 @@ ENV RAILS_ENV=production \
     BUNDLE_WITHOUT=development:test \
     BOOTSNAP_CACHE_DIR=/tmp/bootsnap \
     HOME=/tmp
+
+# start.sh calls bundle and rails from GEM_HOME/bin, so the runtime stage needs it on PATH too
+ENV PATH="/usr/local/bundle/bin:${PATH}"
 
 WORKDIR /app
 
