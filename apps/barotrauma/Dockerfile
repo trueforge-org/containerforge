@@ -1,5 +1,5 @@
 # UNVERIFIED digest: pin with `docker buildx imagetools inspect` once the published tag is checked.
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 
 ARG VERSION
 
