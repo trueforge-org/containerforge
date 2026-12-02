@@ -7,3 +7,10 @@ filePaths:
 - /app/requirements.txt
 - /app/entrypoint.sh
 - /usr/share/licenses/tauticord/LICENSE
+
+# The app has no port probe yet. This runner imports the pinned requirements.txt packages that the
+# Dockerfile installs into /app/venv, so a broken install fails the test.
+runners:
+- entrypoint: /app/venv/bin/python
+  cmd: "-c __import__('discord'),__import__('yaml'),__import__('psutil'),__import__('flask'),__import__('sqlalchemy'),__import__('confuse'),__import__('emoji');print('imports'+'-ok')"
+  expectedOutput: imports-ok
