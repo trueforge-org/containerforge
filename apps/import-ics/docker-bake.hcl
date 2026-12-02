@@ -14,6 +14,16 @@ variable "SUPERCRONIC_VERSION" {
   default = "v0.2.52"
 }
 
+// sha256 of supercronic-linux-<arch> for SUPERCRONIC_VERSION, computed locally from the
+// release assets (upstream publishes no checksum file for this release). Confirm before merge.
+variable "SUPERCRONIC_SHA256_AMD64" {
+  default = "e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f"
+}
+
+variable "SUPERCRONIC_SHA256_ARM64" {
+  default = "24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d"
+}
+
 // UNVERIFIED: upstream publishes no license. NOASSERTION until the maintainer confirms one.
 variable "LICENSE" {
   default = "NOASSERTION"
@@ -32,6 +42,8 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     SUPERCRONIC_VERSION = "${SUPERCRONIC_VERSION}"
+    SUPERCRONIC_SHA256_AMD64 = "${SUPERCRONIC_SHA256_AMD64}"
+    SUPERCRONIC_SHA256_ARM64 = "${SUPERCRONIC_SHA256_ARM64}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
