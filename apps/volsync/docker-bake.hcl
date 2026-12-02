@@ -15,7 +15,7 @@ variable "RCLONE_VERSION" {
 }
 
 variable "RCLONE_GIT_HASH" {
-  default = "be8d6044eacb843b74d335db0c5fbe09222031fe"
+  default = "e982ff36668f5130d94b4f70409babb3d964df42"
 }
 
 variable "SYNCTHING_VERSION" {
