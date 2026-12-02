@@ -9,9 +9,9 @@ variable "VERSION" {
   default = "0.16.11"
 }
 
-// UNVERIFIED: no upstream checksum is published. Set this from the first verified download. The build fails while it is empty.
+// sha256 of shaarli-v${VERSION}-full.zip, taken from the GitHub release asset digest and checked by downloading the asset.
 variable "SHAARLI_SHA256" {
-  default = ""
+  default = "f60affb376e69ddb33679a1b75604e2c0965cc795f89295a9a8aaa3ba5d9c5e8"
 }
 
 variable "LICENSE" {
