@@ -26,7 +26,11 @@ RUN echo "*** Installing Remotely ***" && \
     unzip -q /tmp/remotely.zip -d /app && \
     rm /tmp/remotely.zip; \
   else \
-    git clone --depth 1 --branch "${VERSION}" https://github.com/immense/Remotely /tmp/remotely-src && \
+    curl -fL -o /tmp/remotely-src.tar.gz \
+      "https://github.com/immense/Remotely/archive/refs/tags/${VERSION}.tar.gz" && \
+    mkdir -p /tmp/remotely-src && \
+    tar -xzf /tmp/remotely-src.tar.gz -C /tmp/remotely-src --strip-components=1 && \
+    rm /tmp/remotely-src.tar.gz && \
     dotnet publish /tmp/remotely-src/Server/Server.csproj \
       -c Release -r linux-arm64 --self-contained true -o /app && \
     rm -rf /tmp/remotely-src; \
