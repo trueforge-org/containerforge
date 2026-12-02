@@ -39,13 +39,10 @@ RUN set -eux; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/*
 
-# sshd privilege-separation directory, and the Borg licence from the installed dist-info.
-# UNVERIFIED: the dist-info LICENSE path (python3.15 site-packages glob).
+# sshd privilege-separation directory. No licence files are copied into the image.
 RUN set -eux; \
     mkdir -p /run/sshd; \
     /app/venv/bin/borg --version; \
-    install -D -m 0644 /app/venv/lib/python3*/site-packages/borgbackup-*.dist-info/LICENSE \
-        /usr/share/licenses/borg-server/LICENSE; \
     chmod -R a+rX /app/venv
 
 USER apps

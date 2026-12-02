@@ -7,4 +7,3 @@ filePaths:
 - /app/venv/bin/borg
 - /etc/ssh/sshd_config
 - /config/ssh/ssh_host_ed25519_key
-- /usr/share/licenses/borg-server/LICENSE
