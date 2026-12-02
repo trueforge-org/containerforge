@@ -1,16 +1,7 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
-
-ARG VERSION
-ARG RTORRENT_VERSION
-ARG TARGETARCH
-USER root
-
-ENV HOME=/tmp
-
 # Only amd64: the flood asset URL below is flood-linux-x64. No arm64 asset is confirmed.
 # Ubuntu 26.04 ships rtorrent 0.9.8, not RTORRENT_VERSION, so rtorrent and libtorrent are built from the upstream release tarballs.
 # The SHA256 values were computed from the downloaded tarballs (upstream publishes no checksum file).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS rtorrent-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS rtorrent-build
 
 ARG RTORRENT_VERSION
 ARG TARGETARCH
@@ -49,12 +40,14 @@ RUN echo "*** Building rtorrent ${RTORRENT_VERSION} ***" && \
   rm -rf /tmp/rtorrent-build && \
   rm -rf /var/lib/apt/lists/*
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 ARG RTORRENT_VERSION
 ARG TARGETARCH
 USER root
+
+ENV HOME=/tmp
 
 RUN echo "*** Installing rtorrent runtime libraries and mediainfo ***" && \
   apt-get update && \
