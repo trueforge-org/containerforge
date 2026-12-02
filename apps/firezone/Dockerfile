@@ -7,7 +7,7 @@ ARG OTP_VERSION=25.2.1
 # Tag and digest read from Docker Hub on 2026-11-28; amd64 and arm64 are published.
 ARG BUILDER_IMAGE=hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-ubuntu-jammy-20260509@sha256:a4ccc904c4e2aeb974a912e8306644c4d43a1d761fb5fbef237b8e9ce7bb51ca
 
-# Node 18.16.0 (.tool-versions of the 0.7.36 tag) and yarn 1.x, taken from the official node image.
+# Node 18.16.0 (.tool-versions of the 0.7.36 tag), taken from the official node image; yarn 1.x is installed via npm.
 FROM docker.io/library/node:18.20.8-bullseye-slim@sha256:d69fb189fa7765636655db043a6a9e6be5ddf94bd1a8dc33fd0bcf4664606a9e AS node
 
 FROM ${BUILDER_IMAGE} AS builder
@@ -22,10 +22,10 @@ WORKDIR /src
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
-COPY --from=node /opt /opt
 RUN \
   ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
-  ln -s /opt/yarn-v1.22.19/bin/yarn /usr/local/bin/yarn && \
+  echo "**** install yarn ****" && \
+  npm install -g --no-audit --no-fund yarn@1.22.19 && \
   echo "**** install build tools ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
