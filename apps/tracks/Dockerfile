@@ -26,9 +26,8 @@ RUN \
     nodejs \
     npm \
     ruby-full && \
-  echo "**** install bundler and yarn ****" && \
+  echo "**** install bundler ****" && \
   gem install bundler --no-document && \
-  npm install -g yarn && \
   echo "**** fetch source code ****" && \
   mkdir -p /app && \
   (curl -fL -o \
