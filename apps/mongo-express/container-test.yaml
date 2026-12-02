@@ -8,4 +8,4 @@ tcp:
 filePaths:
 - /app/mongo-express/app.js
 - /app/mongo-express/package.json
-- /usr/share/licenses/mongo-express/LICENSE
+- /app/mongo-express/build-assets.json
