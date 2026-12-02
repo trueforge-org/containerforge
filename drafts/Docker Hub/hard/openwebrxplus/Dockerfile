@@ -2,7 +2,7 @@
 # python3-digiham (noble) require python3 (<< 3.13), while this base ships Python 3.14.
 # This is the route A draft. The apt install below is expected to fail on that constraint until the
 # Python 3.12 spike (plan.md section 4, steps 2 to 4) is written and proven. Do not open a PR before then.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 ARG TARGETARCH
