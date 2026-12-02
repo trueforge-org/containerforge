@@ -6,7 +6,7 @@ ARG VERSION
 
 USER root
 
-# UNVERIFIED: build steps follow dlandon/z80pack 1.37 (cpmsim/srcsim Makefile.linux); confirm for 1.38 at the build round
+# cpmsim/srcsim/Makefile is the upstream Linux build (1.38 has no Makefile.linux); it links ../cpmsim
 RUN echo "*** Building z80pack ${VERSION} ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends build-essential libncurses-dev libncursesw5-dev curl ca-certificates && \
@@ -14,7 +14,7 @@ RUN echo "*** Building z80pack ${VERSION} ***" && \
   curl -fsSL -o /tmp/z80pack.tar.gz \
     "https://github.com/udo-munk/z80pack/archive/refs/tags/${VERSION}.tar.gz" && \
   tar xzf /tmp/z80pack.tar.gz -C /tmp/src --strip-components=1 && \
-  make -C /tmp/src/cpmsim/srcsim -f Makefile.linux && \
+  make -C /tmp/src/cpmsim/srcsim && \
   make -C /tmp/src/cpmsim/srctools && \
   cp -a /tmp/src/cpmsim /app/z80pack/ && \
   rm -rf /tmp/src /tmp/z80pack.tar.gz && \
