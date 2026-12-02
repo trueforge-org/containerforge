@@ -25,7 +25,7 @@ RUN echo "*** Installing airdcpp-webclient ***" && \
       build-essential cmake git nodejs npm \
       libboost-all-dev libssl-dev libcurl4-openssl-dev libsqlite3-dev \
       libbz2-dev zlib1g-dev libicu-dev libminiupnpc-dev libnatpmp-dev \
-      libmaxminddb-dev libtbb-dev && \
+      libmaxminddb-dev libtbb-dev libleveldb-dev && \
     git clone --depth 1 --branch "${VERSION}" --recurse-submodules \
       https://github.com/airdcpp-web/airdcpp-webclient /tmp/airdcpp-src && \
     mkdir -p /tmp/airdcpp-src/build && \
