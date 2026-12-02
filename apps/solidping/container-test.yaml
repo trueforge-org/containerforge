@@ -8,5 +8,4 @@ http:
   path: /api/mgmt/health
 filePaths:
 - /app/solidping/solidping
-- /usr/share/licenses/solidping/LICENSE
 - /start.sh
