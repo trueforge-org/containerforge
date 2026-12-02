@@ -32,6 +32,7 @@ RUN \
 RUN \
   echo "*** Building ZenLib ***" && \
   cmake -S /tmp/src/ZenLib-${ZENLIB_VERSION}/Project/CMake -B /tmp/build/zenlib \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/mediainfo \
     -DCMAKE_INSTALL_LIBDIR=lib && \
@@ -39,6 +40,7 @@ RUN \
   cmake --install /tmp/build/zenlib && \
   echo "*** Building MediaInfoLib ***" && \
   cmake -S /tmp/src/MediaInfoLib-${MEDIAINFOLIB_VERSION}/Project/CMake -B /tmp/build/mediainfolib \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/mediainfo \
     -DCMAKE_INSTALL_LIBDIR=lib && \
@@ -46,6 +48,7 @@ RUN \
   cmake --install /tmp/build/mediainfolib && \
   echo "*** Building MediaInfo CLI and GUI ***" && \
   cmake -S /tmp/src/MediaInfo-${VERSION}/Project/CMake -B /tmp/build/mediainfo \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/mediainfo \
     -DCMAKE_INSTALL_LIBDIR=lib && \
