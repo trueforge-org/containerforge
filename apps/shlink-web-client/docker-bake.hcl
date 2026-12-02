@@ -10,9 +10,9 @@ variable "VERSION" {
 }
 
 variable "SHA256" {
-  // UNVERIFIED: no upstream checksum is published. Compute the SHA-256 of
-  // shlink-web-client_${VERSION}_dist.zip from the release asset and pin it here.
-  default = ""
+  // SHA-256 of shlink-web-client_${VERSION}_dist.zip from the v4.9.1 release asset
+  // (GitHub release asset digest, verified by download).
+  default = "1d09c045609956215b2fbccc494bc2071d98d22c7436c08fe945cf81ca5f0656"
 }
 
 variable "LICENSE" {
