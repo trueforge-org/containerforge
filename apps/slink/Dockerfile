@@ -24,7 +24,9 @@ WORKDIR /src/services/client
 COPY --from=source /src /src
 
 # Mirrors upstream build-client and deps-client-prod (docker/Dockerfile.prod).
-RUN corepack enable && \
+# The ubuntu base ships Node 26, which no longer bundles corepack, so install it from npm first (as apps/seerr does).
+RUN npm install -g --force corepack@latest && \
+    corepack enable && \
     pnpm install --frozen-lockfile && \
     NODE_OPTIONS="--max-old-space-size=2048 --expose-gc" pnpm build && \
     mkdir -p /out/client && \
@@ -103,7 +105,8 @@ RUN apt-get update && \
         php8.5-xml \
         php8.5-zip \
         libvips42 \
-        "valkey-server=${VALKEY_PACKAGE_VERSION}" && \
+        "valkey-server=${VALKEY_PACKAGE_VERSION}" \
+        "valkey-tools=${VALKEY_PACKAGE_VERSION}" && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 COPY --from=source /src/services/api /app/api
