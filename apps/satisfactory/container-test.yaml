@@ -2,6 +2,9 @@
 
 # narrowed: game server (~8 GB) is downloaded by SteamCMD at first start; port probes are not feasible in the single-container suite
 timeoutSeconds: 120
+tcp:
+- port: "7777"
+- port: "8888"
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
