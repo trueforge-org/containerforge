@@ -10,13 +10,13 @@ variable "VERSION" {
 }
 
 variable "PBS_SHA256_AMD64" {
-  // UNVERIFIED: fill with the SHA-256 digest of proxmox-backup-server-v${VERSION}-amd64.tgz from the GitHub API.
-  default = ""
+  // SHA-256 of proxmox-backup-server-v${VERSION}-amd64.tgz (GitHub release asset digest, checked by download).
+  default = "49466078999d58edaf0cb6b35b98ed218e014152e37bf00de43353d644742ef5"
 }
 
 variable "PBS_SHA256_ARM64" {
-  // UNVERIFIED: fill with the SHA-256 digest of proxmox-backup-server-v${VERSION}-arm64.tgz from the GitHub API.
-  default = ""
+  // SHA-256 of proxmox-backup-server-v${VERSION}-arm64.tgz (GitHub release asset digest, checked by download).
+  default = "94bbfc1c56475428533432c9b52593fd5f7447db8026e43c11062cf1517db1b6"
 }
 
 variable "LICENSE" {
