@@ -10,6 +10,10 @@ ENV NODE_ENV=production \
 
 # UNVERIFIED: client build on the base Node version (upstream uses node:20); no client lockfile checked
 RUN \
+  echo "**** install build packages ****" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    build-essential && \
   echo "**** install flame ****" && \
   mkdir -p /app/flame && \
   curl -fL -o \
@@ -32,6 +36,10 @@ RUN \
   mkdir -p /usr/share/licenses/flame && \
   cp /app/flame/LICENSE.md /usr/share/licenses/flame/LICENSE && \
   echo "**** cleanup ****" && \
+  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
+    build-essential && \
+  apt-get autoremove -y && \
+  apt-get clean && \
   npm cache clean --force && \
   rm -rf \
     /tmp/* \
