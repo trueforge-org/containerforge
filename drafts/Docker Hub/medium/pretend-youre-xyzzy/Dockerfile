@@ -1,7 +1,7 @@
 
 # Build stage: compile the WAR from the upstream source at a pinned commit.
 # UNVERIFIED: the project's Java target. The java17 base is used (plan option B); the java11 option has no verified tag or digest in this repo.
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8 AS build
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a AS build
 
 # git commit SHA of ajanata/PretendYoureXyzzy (archived upstream, no releases)
 ARG VERSION
@@ -31,7 +31,7 @@ RUN cp build.properties.example build.properties \
       -Dmaven.buildNumber.doUpdate=false
 
 # Runtime stage
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 # Tomcat 10.1, the line the upstream packaging image uses
 # UNVERIFIED: the upstream README says only Tomcat 7 is known to work; confirm by running the WAR
