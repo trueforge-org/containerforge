@@ -41,7 +41,11 @@ RUN set -eux; \
 # UNVERIFIED: Python 3.15 compatibility of the pinned torch, xformers and gradio stack.
 # xformers is not installed. The upstream gradio routes.py sed patch is dropped: it is tied to
 # /usr/local/lib/python3.10 and must be re-checked against the venv's gradio before it is added back.
+# Pillow 9.5.0 has no Python 3.15 wheel and its sdist setup.py fails on Python 3.13+ (locals() after exec).
+# 10.4.0 is the newest release that gradio 3.41.2 (pillow<11) accepts and it reads its version without exec.
 RUN set -eux; \
+    sed -i 's/^Pillow==9\.5\.0/Pillow==10.4.0/' /app/stable-diffusion-webui/requirements_versions.txt; \
+    grep -q '^Pillow==10\.4\.0' /app/stable-diffusion-webui/requirements_versions.txt; \
     /app/venv/bin/pip install --no-cache-dir -r /app/stable-diffusion-webui/requirements_versions.txt; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/openai/CLIP.git@${CLIP_PKG_REF}"; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/mlfoundations/open_clip.git@${OPENCLIP_PKG_REF}"
