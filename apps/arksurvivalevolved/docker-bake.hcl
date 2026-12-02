@@ -9,6 +9,11 @@ variable "VERSION" {
   default = "1.6.69"
 }
 
+variable "STEAMCMD_VERSION" {
+  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
+  default = "20180105-5build1"
+}
+
 variable "LICENSE" {
   default = "MIT"
 }
@@ -25,6 +30,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    STEAMCMD_VERSION = "${STEAMCMD_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

@@ -1,7 +1,7 @@
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
-# UNVERIFIED: no digest pinned yet. Run `docker buildx imagetools inspect` on this tag and add @sha256 before merging.
+FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
 
 ARG VERSION
+ARG STEAMCMD_VERSION
 
 USER root
 
@@ -9,8 +9,20 @@ ENV \
   HOME=/config \
   XDG_DATA_HOME=/config
 
+# Same SteamCMD install as apps/steamcmd (the steamcmd image is not published at its tag). Pinned to STEAMCMD_VERSION, not VERSION.
+RUN echo "*** Installing SteamCMD ${STEAMCMD_VERSION} ***" && \
+  dpkg --add-architecture i386 && \
+  apt-get update && \
+  add-apt-repository -y multiverse && \
+  apt-get update && \
+  echo steamcmd steam/question select "I AGREE" | debconf-set-selections && \
+  echo steamcmd steam/license note '' | debconf-set-selections && \
+  apt-get install -y --no-install-recommends steamcmd:i386=0~${STEAMCMD_VERSION} && \
+  mkdir -p /usr/local/share/steamcmd && \
+  ln -sf /usr/games/steamcmd /usr/local/share/steamcmd/steamcmd.sh && \
+  rm -rf /var/lib/apt/lists/*
+
 # arkmanager shells out to these tools. Not pinned: they are not the app version.
-# UNVERIFIED: package names on ubuntu 26.04, and whether the steamcmd base already has some of them (check dpkg -l).
 RUN echo "*** Installing arkmanager runtime deps ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
