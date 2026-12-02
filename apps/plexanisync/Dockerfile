@@ -17,7 +17,7 @@ RUN set -eux; \
     mkdir -p "${src}" /app/plexanisync /usr/share/licenses/plexanisync; \
     curl -fsSL -o /tmp/plexanisync.tar.gz "https://github.com/RickDB/PlexAniSync/archive/refs/tags/v${VERSION}.tar.gz"; \
     tar -xzf /tmp/plexanisync.tar.gz -C "${src}" --strip-components=1; \
-    /app/venv/bin/pip install --no-cache-dir -r "${src}/requirements.txt"; \
+    PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1 /app/venv/bin/pip install --no-cache-dir -r "${src}/requirements.txt"; \
     cp "${src}/PlexAniSync.py" "${src}/custom_mappings_schema.json" /app/plexanisync/; \
     cp -r "${src}/plexanisync" /app/plexanisync/; \
     cp "${src}/LICENSE" /usr/share/licenses/plexanisync/LICENSE; \
