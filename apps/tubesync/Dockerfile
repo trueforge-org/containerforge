@@ -18,6 +18,7 @@ RUN set -eux; \
       curl \
       build-essential \
       default-libmysqlclient-dev \
+      libonig-dev \
       pkg-config; \
     rm -rf /var/lib/apt/lists/*
 
@@ -54,6 +55,12 @@ USER root
 
 # TODO (UNVERIFIED): ffmpeg and ffprobe are required (plan section 4, step 4). The asset name, date and sha256 are not in the plan.
 # yt-dlp is not pinned yet (plan section 10).
+
+# Shared library needed at runtime by onigurumacffi (pulled in by babi) in /app/venv.
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends libonig5; \
+    rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /tmp/src /app/tubesync
 COPY --from=build /app/venv /app/venv
