@@ -9,4 +9,3 @@ http:
 filePaths:
 - /app/pinry/manage.py
 - /app/venv/bin/gunicorn
-- /usr/share/licenses/pinry/LICENSE
