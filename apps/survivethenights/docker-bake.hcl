@@ -5,9 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: tag of the ContainerForge steamcmd base image. Renovate annotation to be set once confirmed.
-  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
-  default = "UNVERIFIED"
+  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
+  default = "20180105-5build1"
 }
 
 // UNVERIFIED: the license of the packaging and of the Steam-licensed game is not decided yet.
