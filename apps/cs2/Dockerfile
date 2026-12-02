@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 
 ARG VERSION
 ARG VENDOR
