@@ -10,6 +10,8 @@ ENV HOME=/config \
 USER root
 
 # build-essential is only needed if sqlite3 has no prebuilt binary for this arch. Purged after npm ci.
+# sqlite3@5 bundles node-gyp 8.x, whose gyp imports distutils (removed in Python 3.12+).
+# setuptools provides the distutils shim for the base Python that node-gyp runs; removed again after npm ci.
 # UNVERIFIED: the Node major in the base works with sqlite3@5 (upstream uses Node 23).
 RUN set -eux; \
     apt-get update; \
@@ -21,7 +23,9 @@ RUN set -eux; \
     tar xzf /tmp/wdosg.tar.gz -C /app/wdosg --strip-components=1; \
     rm -f /tmp/wdosg.tar.gz; \
     cd /app/wdosg; \
+    python3 -m pip install --no-cache-dir "setuptools<81"; \
     npm ci --omit=dev --no-audit --no-fund; \
+    python3 -m pip uninstall -y setuptools; \
     cp LICENSE /usr/share/licenses/wdosg/LICENSE; \
     chown -R root:root /app; \
     chmod -R u=rwX,go=rX /app; \
