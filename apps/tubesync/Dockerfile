@@ -6,8 +6,8 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d AS build
 
 ARG VERSION
-# UNVERIFIED: the source tarball has no published checksum. Compute and pin it (self-computed).
-ARG SHA256_SOURCE=""
+# The source tarball has no published checksum. This value is self-computed from the GitHub archive for v0.19.3 and must be updated with VERSION.
+ARG SHA256_SOURCE="d756bfe31608e3633bed65ecf9c46172f7c1a6792e028afae8895414cf21deba"
 
 USER root
 
@@ -15,7 +15,10 @@ RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
       ca-certificates \
-      curl; \
+      curl \
+      build-essential \
+      default-libmysqlclient-dev \
+      pkg-config; \
     rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \
@@ -25,11 +28,22 @@ RUN set -eux; \
     tar xzf /tmp/tubesync.tar.gz -C /tmp/src --strip-components=1; \
     rm -f /tmp/tubesync.tar.gz
 
+# Upstream v0.19.3 ships a Pipfile only (no Pipfile.lock, no requirements.txt), so the lock and
+# requirements list are generated here with pipenv, the same way upstream's Dockerfile does.
+# pipenv lives in its own venv in /tmp so it is not installed into /app/venv.
+# hat-syslog 0.7.28 (pinned upstream) only ships wheels up to cp314, and this base is Python 3.15, so bump to 0.7.29 (cp315 wheel).
 # The venv is built at its final path (/app/venv), because venv scripts keep absolute shebangs.
-# UNVERIFIED: requirements file name. Upstream uses pipenv or uv (plan section 4, step 3).
 RUN set -eux; \
+    sed -i 's/hat-syslog = "==0.7.28"/hat-syslog = "==0.7.29"/' /tmp/src/Pipfile; \
+    grep -q 'hat-syslog.*0.7.29' /tmp/src/Pipfile; \
+    python -m venv /tmp/pipenv-venv; \
+    PIP_NO_CACHE_DIR=1 PIP_CACHE_DIR=/tmp/pip-cache /tmp/pipenv-venv/bin/pip install pipenv; \
+    cd /tmp/src; \
+    PIPENV_CACHE_DIR=/tmp/pipenv-cache PIPENV_VENV_IN_PROJECT=0 /tmp/pipenv-venv/bin/pipenv lock; \
+    PIPENV_CACHE_DIR=/tmp/pipenv-cache /tmp/pipenv-venv/bin/pipenv requirements --from-pipfile > /tmp/requirements.txt; \
+    rm -f /tmp/src/Pipfile.lock; \
     python -m venv /app/venv; \
-    PIP_NO_CACHE_DIR=1 PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install -r /tmp/src/requirements.txt
+    PIP_NO_CACHE_DIR=1 PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install -r /tmp/requirements.txt
 
 ############## runtime ##############
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
