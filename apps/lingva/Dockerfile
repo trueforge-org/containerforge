@@ -19,11 +19,11 @@ ENV NEXT_TELEMETRY_DISABLED=1 \
     npm_config_update_notifier=false
 
 # build at image time so the runtime does not need a writable /app
-# the ubuntu base has no node, npm or yarn; upstream has no packageManager pin and yarn.lock is yarn v1
+# the ubuntu base ships a yarn symlink at /usr/local/bin/yarn, so npm needs --force to replace it with the pinned yarn v1; upstream has no packageManager pin and yarn.lock is yarn v1
 RUN echo "*** Installing lingva-translate ${VERSION} ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends nodejs npm && \
-  npm install -g yarn@1.22.22 && \
+  npm install -g --force yarn@1.22.22 && \
   mkdir -p /tmp/src /app/lingva && \
   curl -fsSL -o /tmp/src.tgz "https://github.com/TheDavidDelta/lingva-translate/archive/${VERSION}.tar.gz" && \
   tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 && \
