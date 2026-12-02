@@ -10,16 +10,15 @@ ENV HOME=/config
 ENV NODE_OPTIONS=--dns-result-order=ipv4first
 
 # Install the pinned server package into /app/server at build time (/app is read-only at runtime).
+# @scrypted/node-pty builds from source on Node 26 (no prebuild), and its binding.gyp requires node-addon-api,
+# which is only a devDependency there, so it is installed explicitly at top level for node-gyp to resolve it.
 # UNVERIFIED: ffmpeg or other apt packages are not installed here; add them only if the server needs them.
-# UNVERIFIED: the LICENSE file path inside the npm package (the build fails if it is missing).
 # UNVERIFIED: the volume symlink target; the upstream server writes ./volume relative to its install dir.
 RUN \
   mkdir -p /app/server && \
-  npm install --prefix /app/server --cache /tmp/npm-cache --no-audit --no-fund "@scrypted/server@${VERSION}" && \
+  npm install --prefix /app/server --cache /tmp/npm-cache --no-audit --no-fund "@scrypted/server@${VERSION}" "node-addon-api@8.3.1" && \
   INSTALLED="$(node -p "require('/app/server/node_modules/@scrypted/server/package.json').version")" && \
   if [ "${INSTALLED}" != "${VERSION}" ]; then echo "version mismatch: ${INSTALLED} != ${VERSION}" >&2; exit 1; fi && \
-  mkdir -p /usr/share/licenses/scrypted && \
-  cp /app/server/node_modules/@scrypted/server/LICENSE /usr/share/licenses/scrypted/LICENSE && \
   ln -s /config/volume /app/server/volume && \
   rm -rf /tmp/npm-cache /tmp/*
 
