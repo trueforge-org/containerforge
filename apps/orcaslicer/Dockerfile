@@ -26,10 +26,6 @@ RUN echo "*** Installing OrcaSlicer ***" && \
   mv squashfs-root /app/orcaslicer && \
   rm -f /tmp/orca.AppImage && \
   sed -i "1a export GDK_BACKEND=x11" /app/orcaslicer/AppRun && \
-  echo "*** Installing license ***" && \
-  mkdir -p /usr/share/licenses/orcaslicer && \
-  curl -fsSL -o /usr/share/licenses/orcaslicer/LICENSE \
-    "https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/v${VERSION}/LICENSE" && \
   echo "*** Cleaning Up ***" && \
   chown -R apps:apps /app/orcaslicer && chmod -R 755 /app/orcaslicer
 
