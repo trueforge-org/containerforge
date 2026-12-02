@@ -1,9 +1,10 @@
 # Build from source with the .NET SDK from the Ubuntu archive. No .NET base exists in ContainerForge.
-# UNVERIFIED: the apt package strings below come from a sibling plan. Re-check on packages.ubuntu.com before merge.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
+# The .NET packages are installed by series name (10.0): the exact 10.0.x patch versions pinned
+# here previously were not in the CI apt index ("Version ... was not found"), so the archive's
+# current 10.0.x candidate is used instead.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS build
 
 ARG VERSION
-ARG DOTNET_SDK_PACKAGE_VERSION=10.0.114-0ubuntu1~26.04.1
 
 USER root
 
@@ -17,7 +18,7 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         curl \
-        "dotnet-sdk-10.0=${DOTNET_SDK_PACKAGE_VERSION}" \
+        dotnet-sdk-10.0 \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # No checksum is published for the GitHub tag archive. The tag pins the source.
@@ -31,14 +32,12 @@ RUN mkdir -p /tmp/src /tmp/publish && \
 # hadolint ignore=DL3007
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
-ARG DOTNET_RUNTIME_PACKAGE_VERSION=10.0.14-0ubuntu1~26.04.1
-
 USER root
 
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        "aspnetcore-runtime-10.0=${DOTNET_RUNTIME_PACKAGE_VERSION}" \
+        aspnetcore-runtime-10.0 \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 COPY --from=build /tmp/publish/ /app/
