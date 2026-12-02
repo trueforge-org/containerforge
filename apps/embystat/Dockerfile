@@ -13,8 +13,8 @@ USER root
 # NOTE: the sha256 values are local pins (upstream publishes no checksum); re-pin when VERSION changes
 # NOTE: unzip exits non-zero on backslash-named entries in the zip, so failures are tolerated
 RUN case "${TARGETARCH}" in \
-      amd64) asset="EmbyStat-ubuntu-x64-v${VERSION}.zip"; sha="02b7cb09a608ce89ece0c9236f4215ca24936dfa46def9edcdba3263499d94c2" ;; \
-      arm64) asset="EmbyStat-linux-arm-x64-v${VERSION}.zip"; sha="e7b09c9ad610f54325e7efb8ae06a61d368a452b51dd4760a27dfeef810e46f2" ;; \
+      amd64) asset="EmbyStat-ubuntu-x64-v${VERSION}.zip"; sha="f6c14b1708785b2ef107e935ec7dfc9544b1b6a34ac8f55c291c472654897e51" ;; \
+      arm64) asset="EmbyStat-linux-arm-x64-v${VERSION}.zip"; sha="ac10885c02ad2a4fbd26c3211a86b01ae82cb4ca52ac59182e7595a939465dfe" ;; \
       *) echo "unsupported arch ${TARGETARCH}" && exit 1 ;; \
     esac \
  && curl -fsSL -o /tmp/embystat.zip \
