@@ -2,21 +2,30 @@
 FROM ghcr.io/trueforge-org/python:3.15.2 AS notea
 
 ARG VERSION
+ARG TARGETARCH
+# Next 12 crashes on the base image's Node 26 (bundled jsonwebtoken fails at build time), so build and run on Node 16, the line upstream builds with.
+ARG NODE_VERSION=16.20.2
 USER root
 
 ENV NEXT_TELEMETRY_DISABLED=1 \
-  NODE_OPTIONS=--openssl-legacy-provider \
   YARN_CACHE_FOLDER=/tmp/yarn
 
 RUN \
   echo "**** build notea ${VERSION} ****" && \
-  mkdir -p /src /out/notea /out/licenses && \
+  case "${TARGETARCH}" in amd64) node_arch=x64 ;; arm64) node_arch=arm64 ;; *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; esac && \
+  mkdir -p /src /out/notea /out/licenses /usr/local/node16 && \
+  cd /tmp && \
+  curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${node_arch}.tar.gz" && \
+  curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" && \
+  grep " node-v${NODE_VERSION}-linux-${node_arch}.tar.gz\$" SHASUMS256.txt | sha256sum -c - && \
+  tar xzf "node-v${NODE_VERSION}-linux-${node_arch}.tar.gz" -C /usr/local/node16 --strip-components=1 --no-same-owner && \
   curl -fsSL -o /tmp/notea.tar.gz \
     "https://github.com/QingWei-Li/notea/archive/refs/tags/v${VERSION}.tar.gz" && \
   tar xzf /tmp/notea.tar.gz -C /src --strip-components=1 && \
   rm /tmp/notea.tar.gz && \
   cd /src && \
-  corepack enable && \
+  export PATH="/usr/local/node16/bin:${PATH}" && \
+  node --version && \
   yarn install --frozen-lockfile && \
   yarn build && \
   yarn install --production --frozen-lockfile && \
@@ -60,6 +69,7 @@ USER root
 
 COPY --from=notea /out/notea /app/notea
 COPY --from=notea /out/licenses/ /usr/share/licenses/notea/
+COPY --from=notea /usr/local/node16 /usr/local/node16
 COPY --from=minio /out/minio /usr/local/bin/minio
 COPY --from=minio /out/licenses/ /usr/share/licenses/minio/
 
@@ -70,9 +80,9 @@ RUN \
   chmod -R a+rX /app
 
 ENV HOME=/tmp/home \
+  PATH=/usr/local/node16/bin:${PATH} \
   NODE_ENV=production \
   NEXT_TELEMETRY_DISABLED=1 \
-  NODE_OPTIONS=--openssl-legacy-provider \
   CONFIG_FILE=/config/notea.yml
 
 USER apps
