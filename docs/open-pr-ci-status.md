@@ -8,8 +8,8 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | --- | --- |
 | merged | 116 |
 | success - Issue | 21 |
-| retry | 154 |
-| failed - build | 253 |
+| retry | 160 |
+| failed - build | 247 |
 | failed - run/test | 119 |
 | still going | 0 |
 
@@ -176,6 +176,12 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 
 | PR | App | Result | Notes |
 | --- | --- | --- | --- |
+| #5608 | feat(wekan): add wekan image | pushed (build fix) | ln -s changed to ln -sf so the bundled Node replaces the base image node |
+| #5605 | feat(unmanic): add unmanic image | pushed (build fix) | LICENSE taken from the verified wheel; sdist metadata step removed |
+| #5640 | feat(convos): add convos image | pushed (build fix) | cpanm replaced with packaged 1.7048; install judged by its output line |
+| #5622 | feat(nano-wallet): add nano-wallet image | pushed (build fix) | node-sass swapped for sass 1.32.13; webpack run with openssl legacy provider |
+| #5644 | feat(docker-hub-rss): add docker-hub-rss image | pushed (build fix) | removed global yarn install that collides with base image yarn |
+| #5601 | feat(troddit): add troddit image | pushed (build fix) | removed global yarn install that collides with base image yarn |
 | #5931 | feat(valheim): add valheim image | pushed | added a command -v runner for steamcmd with expectedOutput "steamcmd" |
 | #5930 | feat(v-rising): add v-rising image | pushed (guessed value) | added a command -v runner (wine64 and xvfb-run) with expectedOutput "wine64" |
 | #5926 | feat(theforest): add theforest image | pushed (guessed value) | added a command -v runner (wine and Xvfb) with expectedOutput "wine" |
@@ -475,15 +481,12 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 - #5651 feat(hammond): add hammond image — failing: Build Success, Build hammond / Build (linux/amd64), Build hammond / Build (linux/arm64), Build hammond / Gate
 - #5646 feat(etherpad): add etherpad image — failing: Build Success, Build etherpad / Build (linux/amd64), Build etherpad / Build (linux/arm64), Build etherpad / Gate
 - #5645 feat(double-take): add double-take image — failing: Build Success, Build double-take / Build (linux/amd64), Build double-take / Build (linux/arm64), Build double-take / Gate
-- #5644 feat(docker-hub-rss): add docker-hub-rss image — failing: Build Success, Build docker-hub-rss / Build (linux/amd64), Build docker-hub-rss / Build (linux/arm64), Build docker-hub-rss / Gate
 - #5643 feat(dashy): add dashy image — failing: Build Success, Build dashy / Build (linux/amd64), Build dashy / Build (linux/arm64), Build dashy / Gate
-- #5640 feat(convos): add convos image — failing: Build Success, Build convos / Build (linux/amd64), Build convos / Build (linux/arm64), Build convos / Gate
 - #5637 feat(comet): add comet image — failing: Build Success, Build comet / Build (linux/amd64), Build comet / Build (linux/arm64), Build comet / Gate
 - #5635 feat(bytestash): add bytestash image — failing: Build Success, Build bytestash / Build (linux/amd64), Build bytestash / Build (linux/arm64), Build bytestash / Gate
 - #5630 feat(aurral): add aurral image — failing: Build Success, Build aurral / Build (linux/amd64), Build aurral / Build (linux/arm64), Build aurral / Gate
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Build agregarr / Build (linux/amd64), Build agregarr / Build (linux/arm64), Build agregarr / Gate
 - #5624 feat(photoshow): add photoshow image — failing: Build Success, Build photoshow / Build (linux/amd64), Build photoshow / Build (linux/arm64), Build photoshow / Gate
-- #5622 feat(nano-wallet): add nano-wallet image — failing: Build Success, Build nano-wallet / Build (linux/amd64), Build nano-wallet / Build (linux/arm64), Build nano-wallet / Gate
 - #5620 feat(headphones): add headphones image — failing: Build Success, Build headphones / Build (linux/amd64), Build headphones / Build (linux/arm64), Build headphones / Gate, Labeler
 - #5618 feat(embystat): add embystat image — failing: Build Success, Build embystat / Build (linux/amd64), Build embystat / Build (linux/arm64), Build embystat / Gate, Labeler
 - #5616 feat(clarkson): add clarkson image — failing: Build Success, Build clarkson / Build (linux/amd64), Build clarkson / Build (linux/arm64), Build clarkson / Gate
@@ -493,12 +496,9 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 - #5611 feat(wordpress): add wordpress image — failing: Build Success, Build wordpress / Build (linux/amd64), Build wordpress / Build (linux/arm64), Build wordpress / Gate
 - #5610 feat(wifi-card): add wifi-card image — failing: Build Success, Build wifi-card / Build (linux/amd64), Build wifi-card / Build (linux/arm64), Build wifi-card / Gate
 - #5609 feat(whisper-asr-webservice): add whisper-asr-webservice image — failing: Build Success, Build whisper-asr-webservice / Build (linux/amd64), Build whisper-asr-webservice / Build (linux/arm64), Build whisper-asr-webservice / Gate
-- #5608 feat(wekan): add wekan image — failing: Build Success, Build wekan / Build (linux/amd64), Build wekan / Build (linux/arm64), Build wekan / Gate
 - #5607 feat(vertex): add vertex image — failing: Build Success, Build vertex / Build (linux/amd64), Build vertex / Build (linux/arm64), Build vertex / Gate
-- #5605 feat(unmanic): add unmanic image — failing: Build Success, Build unmanic / Build (linux/amd64), Build unmanic / Build (linux/arm64), Build unmanic / Gate
 - #5604 feat(universal-media-server): add universal-media-server image — failing: Build Success, Build universal-media-server / Build (linux/amd64), Build universal-media-server / Build (linux/arm64), Build universal-media-server / Gate
 - #5602 feat(tubearchivist-redisjson): add tubearchivist-redisjson image — failing: Build Success, Build tubearchivist-redisjson / Build (linux/amd64), Build tubearchivist-redisjson / Build (linux/arm64), Build tubearchivist-redisjson / Gate
-- #5601 feat(troddit): add troddit image — failing: Build Success, Build troddit / Build (linux/amd64), Build troddit / Build (linux/arm64), Build troddit / Gate
 - #5600 feat(traccar): add traccar image — failing: Build Success, Build traccar / Build (linux/amd64), Build traccar / Build (linux/arm64), Build traccar / Gate
 - #5599 feat(tileserver-gl): add tileserver-gl image — failing: Build Success, Build tileserver-gl / Build (linux/amd64), Build tileserver-gl / Build (linux/arm64), Build tileserver-gl / Gate
 - #5598 feat(teedy): add teedy image — failing: Build Success, Build teedy / Build (linux/amd64), Build teedy / Build (linux/arm64), Build teedy / Gate
