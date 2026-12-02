@@ -47,8 +47,8 @@ RUN echo "*** Building YACReaderLibraryServer ***" && \
 # Record the packages that provide the shared libraries the server links against, for the runtime stage.
 RUN ldd /app/bin/YACReaderLibraryServer | awk '/=>/ {print $3}' | sort -u | xargs -r dpkg -S 2>/dev/null | cut -d: -f1 | sort -u > /runtime-packages.txt
 
-# UNVERIFIED: the license file name at the tag.
-RUN install -Dm644 /src/LICENSE /usr/share/licenses/yacreaderlibraryserver/LICENSE
+# The upstream license file at the tag is COPYING.txt (GPL-3.0).
+RUN install -Dm644 /src/COPYING.txt /usr/share/licenses/yacreaderlibraryserver/COPYING.txt
 
 # Runtime stage: the server and its runtime libraries only. No s6 and no build tools.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
