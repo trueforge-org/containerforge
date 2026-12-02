@@ -24,7 +24,7 @@ RUN curl -fsSL -o /tmp/outline.tar.gz "https://github.com/outline/outline/archiv
     rm /tmp/outline.tar.gz
 
 # UNVERIFIED: yarn 4 from the packageManager field; --network-timeout raised as upstream does.
-RUN npm install -g corepack && \
+RUN npm install -g --force corepack@0.36.0 && \
     corepack enable && \
     yarn install --immutable --network-timeout 1000000 && \
     yarn build && \
