@@ -12,7 +12,7 @@ ENV \
   HOME=/config \
   NODE_ENV=production
 
-# UNVERIFIED: zip layout and LICENSE path are not inspected yet. unzip is installed only if the base lacks it.
+# The release zips contain no LICENSE file (checked for v11.27.0), so no legal file is copied into the image. unzip is installed only if the base lacks it.
 RUN set -eu; \
   case "$TARGETARCH" in \
     amd64) zip_name="zwave-js-ui-v${VERSION}-linux.zip"; zip_sha="${ZWAVEJS_SHA256_AMD64}" ;; \
@@ -30,7 +30,6 @@ RUN set -eu; \
   echo "${zip_sha}  /tmp/zwave-js-ui.zip" | sha256sum -c -; \
   mkdir -p /app/zwave-js-ui; \
   unzip -q /tmp/zwave-js-ui.zip -d /app/zwave-js-ui; \
-  install -D -m0644 /app/zwave-js-ui/LICENSE /usr/share/licenses/zwavejs2mqtt/LICENSE; \
   rm -f /tmp/zwave-js-ui.zip
 
 USER apps
