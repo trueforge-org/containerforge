@@ -33,13 +33,13 @@ RUN \
   echo "**** fetch and verify lok ****" && \
   mkdir -p /tmp/lok && \
   cd /tmp/lok && \
-  curl -fL -o lok.tar.gz \
+  curl -fL -o "lok_${LOK_VERSION}_linux_${TARGETARCH}.tar.gz" \
     "https://github.com/gotenberg/lok/releases/download/v${LOK_VERSION}/lok_${LOK_VERSION}_linux_${TARGETARCH}.tar.gz" && \
   curl -fL -o checksums.txt \
     "https://github.com/gotenberg/lok/releases/download/v${LOK_VERSION}/checksums.txt" && \
   grep -F "  lok_${LOK_VERSION}_linux_${TARGETARCH}.tar.gz" checksums.txt > checksum-line.txt && \
   sha256sum -c checksum-line.txt && \
-  tar xzf lok.tar.gz && \
+  tar xzf "lok_${LOK_VERSION}_linux_${TARGETARCH}.tar.gz" && \
   # UNVERIFIED: lok archive layout (binary at archive root, license file name) not inspected with tar tzf.
   install -m 0755 lok /tmp/lok-bin && \
   mkdir -p /tmp/lok-license && \
