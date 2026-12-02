@@ -44,9 +44,15 @@ RUN \
     "https://github.com/Pryaxis/TShock/releases/download/v${VERSION}/TShock-${VERSION}-for-Terraria-${TERRARIA_VERSION}-linux-${TS_ARCH}-Release.zip" && \
   echo "${TS_SHA256}  /tmp/tshock.zip" | sha256sum -c - && \
   unzip -q /tmp/tshock.zip -d /tmp/tshock-src && \
-  echo "**** install licence ****" && \
+  echo "**** unpack the inner tar the release zip wraps ****" && \
+  tar -xf /tmp/tshock-src/*.tar -C /tmp/tshock-src && \
+  rm -f /tmp/tshock-src/*.tar && \
+  echo "**** install licence (the release zip has none; COPYING at the tag is GPL-3.0) ****" && \
+  curl -fL -o /tmp/tshock-COPYING \
+    "https://raw.githubusercontent.com/Pryaxis/TShock/v${VERSION}/COPYING" && \
+  echo "c53a65c2fd561c87eaabf1072ef5dcab8653042bc15308465f52413585eb6271  /tmp/tshock-COPYING" | sha256sum -c - && \
   install -D -m 0644 \
-    /tmp/tshock-src/LICENSE \
+    /tmp/tshock-COPYING \
     /usr/share/licenses/terraria-tshock/LICENSE && \
   echo "**** move server files into place ****" && \
   mv /tmp/tshock-src /app/tshock && \
