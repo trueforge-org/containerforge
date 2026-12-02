@@ -5,9 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // 9.2.0 is nightly-only: its stable .deb path returns 404. 9.1.1 is the newest stable with a confirmed .deb URL.
   // renovate: datasource=docker depName=lmscommunity/lyrionmusicserver versioning=loose
-  default = "9.1.1"
+  default = "9.2.0"
 }
 
 variable "LICENSE" {

@@ -9,7 +9,7 @@ ENV HOME=/config \
     LC_ALL=C.UTF-8 \
     TMPDIR=/tmp
 
-# The .deb URL pattern is confirmed for 9.1.1 (the pinned VERSION in docker-bake.hcl). 9.2.0 returns 404 on this path.
+# UNVERIFIED: the .deb URL pattern is confirmed for 9.1.1 only. Confirm it for VERSION before the first build.
 # UNVERIFIED: no vendor checksum yet. Add a sha256 check against a published value before the PR.
 # Only amd64 is verified. No arm64 .deb is listed upstream.
 RUN \
