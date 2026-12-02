@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // No game version exists to pin: the server is installed by SteamCMD at start.
-  default = "20180105-5build1"
+  default = "20180105"
 }
 
 variable "LICENSE" {
