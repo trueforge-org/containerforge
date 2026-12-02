@@ -8,7 +8,7 @@ RUN \
   echo "**** install runtime packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    dotnet-runtime-10.0=10.0.14-0ubuntu1~26.04.1 && \
+    dotnet-runtime-10.0=10.0.15-0ubuntu1~26.04.1 && \
   echo "**** cleanup ****" && \
   rm -rf \
     /tmp/* \
