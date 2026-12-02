@@ -51,9 +51,11 @@ RUN cd /src/tcllauncher && \
     make DESTDIR=/out install
 
 # UNVERIFIED: `make install DESTDIR` support for piaware. Upstream writes /etc/piaware.conf and /run/piaware itself.
+# piaware's Makefile finds tcllauncher with `which`, but the tcllauncher above was installed into /out, not PATH,
+# so pass the built binary explicitly. Without it, the install step copies from an empty path.
 RUN cd /src/piaware && \
-    make && \
-    make DESTDIR=/out install
+    make TCLLAUNCHER=/src/tcllauncher/tcllauncher && \
+    make TCLLAUNCHER=/src/tcllauncher/tcllauncher DESTDIR=/out install
 
 # RTLSDR=yes is required for the RTL-SDR receiver. The upstream image ships the binaries under these names.
 RUN cd /src/dump1090 && \
