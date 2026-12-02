@@ -7,12 +7,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | Status | Count |
 | --- | --- |
 | merged | 116 |
-| success - Issue | 21 |
+| success - Issue | 29 |
+| success - Verified | 3 |
+| success - Weak | 5 |
 | retry  | 42 |
 | failed - build | 162 |
 | failed - lint | 34 |
 | failed - plan | 3 |
-| success - pending log review | 64 |
+| success - pending log review | 48 |
 | failed - run/test | 221 |
 | still going | 0 |
 
@@ -195,7 +197,7 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5890 | feat(multus-cni): add multus-cni image | failed - run/test | added a multus-daemon --version runner with expectedOutput "4.3.2" |
 | #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | failed - run/test | added expectedOutput "Microsoft.AspNetCore.App 10.0" to the dotnet --list-runtimes runner |
 | #5880 | feat(jdownloader2): add jdownloader2 image | failed - run/test | added tcp probe on port 3129 (settings declares it tcp) |
-| #5875 | feat(handbrake): add handbrake image | success - pending log review | added a --version runner with expectedOutput "HandBrake" |
+| #5875 | feat(handbrake): add handbrake image | success - Issue | added a --version runner with expectedOutput "HandBrake" |
 | #5873 | feat(gpodder): add gpodder image | failed - build | added a --version runner with expectedOutput "3.11.5" |
 | #5867 | feat(filebot): add filebot image | failed - build | added a -version runner with expectedOutput "5.3.0" |
 | #5862 | feat(czkawka): add czkawka image | failed - run/test | added expectedOutput "Usage:" to the --help runner |
@@ -339,49 +341,49 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5297 | feat(external-ip): add external-ip image | failed - lint | none |
 | #5279 | feat(cloudflared): add cloudflared image | failed - lint | none |
 | #5273 | feat(arksurvivalevolved): add arksurvivalevolved image | failed - lint | none |
-| #5953 | feat(ersatztv): add ersatztv image | success - pending log review | Failing: Build Success, Build ersatztv / Build (linux/amd64), Build ersatztv / Build (linux/arm64), Build ersatztv / Gate |
+| #5953 | feat(ersatztv): add ersatztv image | success - Issue | Failing: Build Success, Build ersatztv / Build (linux/amd64), Build ersatztv / Build (linux/arm64), Build ersatztv / Gate |
 | #5952 | feat(cloud9): add cloud9 image | failed - plan | Failing: Build Success, Build cloud9 / Gate, Build cloud9 / Plan |
 | #5949 | feat(pinry): add pinry image | failed - build | Failing: Build Success, Build pinry / Build (linux/amd64), Build pinry / Build (linux/arm64), Build pinry / Gate |
 | #5947 | feat(invidious): add invidious image | failed - run/test | Failing: Build Success, Build invidious / Build (linux/amd64), Build invidious / Build (linux/arm64), Build invidious / Gate |
 | #5944 | feat(xwiki): add xwiki image | failed - run/test | Failing: Build Success, Build xwiki / Build (linux/amd64), Build xwiki / Build (linux/arm64), Build xwiki / Gate |
 | #5940 | feat(blender): add blender image | failed - build | Failing: Build Success, Build blender / Build (linux/amd64), Build blender / Gate |
-| #5939 | feat(zwavejs2mqtt): add zwavejs2mqtt image | success - pending log review | Failing: Build Success, Build zwavejs2mqtt / Build (linux/amd64), Build zwavejs2mqtt / Build (linux/arm64), Build zwavejs2mqtt / Gate |
+| #5939 | feat(zwavejs2mqtt): add zwavejs2mqtt image | success - Weak | Failing: Build Success, Build zwavejs2mqtt / Build (linux/amd64), Build zwavejs2mqtt / Build (linux/arm64), Build zwavejs2mqtt / Gate |
 | #5938 | feat(ztcuui-aio): add ztcuui-aio image | failed - run/test | Failing: Build Success, Build ztcuui-aio / Build (linux/amd64), Build ztcuui-aio / Build (linux/arm64), Build ztcuui-aio / Gate |
-| #5936 | feat(yacreaderlibraryserver): add yacreaderlibraryserver image | success - pending log review | Failing: Build Success, Build yacreaderlibraryserver / Build (linux/amd64), Build yacreaderlibraryserver / Build (linux/arm64), Build yacreaderlibraryserver / Gate |
+| #5936 | feat(yacreaderlibraryserver): add yacreaderlibraryserver image | success - Verified | Failing: Build Success, Build yacreaderlibraryserver / Build (linux/amd64), Build yacreaderlibraryserver / Build (linux/arm64), Build yacreaderlibraryserver / Gate |
 | #5933 | feat(wallos): add wallos image | failed - run/test | Failing: Build Success, Build wallos / Build (linux/amd64), Build wallos / Build (linux/arm64), Build wallos / Gate |
-| #5932 | feat(vintage-story): add vintage-story image | success - pending log review | Failing: Build Success, Build vintage-story / Build (linux/amd64), Build vintage-story / Gate |
+| #5932 | feat(vintage-story): add vintage-story image | success - Weak | Failing: Build Success, Build vintage-story / Build (linux/amd64), Build vintage-story / Gate |
 | #5929 | feat(tubesync): add tubesync image | failed - run/test | Failing: Build Success, Build tubesync / Build (linux/amd64), Build tubesync / Build (linux/arm64), Build tubesync / Gate |
 | #5928 | feat(tsmuxer): add tsmuxer image | failed - run/test | Failing: Build Success, Build tsmuxer / Build (linux/amd64), Build tsmuxer / Gate |
 | #5924 | feat(tdarr): add tdarr image | failed - run/test | Failing: Build Success, Build tdarr / Build (linux/amd64), Build tdarr / Build (linux/arm64), Build tdarr / Gate |
 | #5922 | feat(tasmoadmin): add tasmoadmin image | failed - run/test | Failing: Build Success, Build tasmoadmin / Build (linux/amd64), Build tasmoadmin / Build (linux/arm64), Build tasmoadmin / Gate |
-| #5921 | feat(tandoor-recipes): add tandoor-recipes image | success - pending log review | Failing: Build Success, Build tandoor-recipes / Build (linux/amd64), Build tandoor-recipes / Build (linux/arm64), Build tandoor-recipes / Gate |
+| #5921 | feat(tandoor-recipes): add tandoor-recipes image | success - Issue | Failing: Build Success, Build tandoor-recipes / Build (linux/amd64), Build tandoor-recipes / Build (linux/arm64), Build tandoor-recipes / Gate |
 | #5920 | feat(streammaster): add streammaster image | failed - run/test | Failing: Build Success, Build streammaster / Build (linux/amd64), Build streammaster / Build (linux/arm64), Build streammaster / Gate |
-| #5915 | feat(shoko-server): add shoko-server image | success - pending log review | Failing: Build Success, Build shoko-server / Build (linux/amd64), Build shoko-server / Gate |
-| #5914 | feat(shlink): add shlink image | success - pending log review | Failing: Build Success, Build shlink / Build (linux/amd64), Build shlink / Build (linux/arm64), Build shlink / Gate |
+| #5915 | feat(shoko-server): add shoko-server image | success - Issue | Failing: Build Success, Build shoko-server / Build (linux/amd64), Build shoko-server / Gate |
+| #5914 | feat(shlink): add shlink image | success - Verified | Failing: Build Success, Build shlink / Build (linux/amd64), Build shlink / Build (linux/arm64), Build shlink / Gate |
 | #5913 | feat(shaarli): add shaarli image | failed - run/test | Failing: Build Success, Build shaarli / Build (linux/amd64), Build shaarli / Build (linux/arm64), Build shaarli / Gate |
 | #5912 | feat(sd-webui): add sd-webui image | failed - build | Failing: Build Success, Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate |
 | #5911 | feat(scrypted): add scrypted image | failed - run/test | Failing: Build Success, Build scrypted / Build (linux/amd64), Build scrypted / Build (linux/arm64), Build scrypted / Gate |
-| #5909 | feat(rustdesk): add rustdesk image | success - pending log review | Failing: Build Success, Build rustdesk / Build (linux/amd64), Build rustdesk / Build (linux/arm64), Build rustdesk / Gate |
+| #5909 | feat(rustdesk): add rustdesk image | success - Issue | Failing: Build Success, Build rustdesk / Build (linux/amd64), Build rustdesk / Build (linux/arm64), Build rustdesk / Gate |
 | #5907 | feat(rstudio): add rstudio image | failed - run/test | Failing: Build Success, Build rstudio / Build (linux/arm64), Build rstudio / Gate |
 | #5906 | feat(romm): add romm image | failed - run/test | Failing: Build Success, Build romm / Build (linux/amd64), Build romm / Build (linux/arm64), Build romm / Gate |
-| #5905 | feat(rflood): add rflood image | success - pending log review | Failing: Build Success, Build rflood / Build (linux/amd64), Build rflood / Gate |
+| #5905 | feat(rflood): add rflood image | success - Weak | Failing: Build Success, Build rflood / Build (linux/amd64), Build rflood / Gate |
 | #5902 | feat(qwantify): add qwantify image | no checks | Failing: Build Success, Build qwantify / Gate, Build qwantify / Plan |
 | #5898 | feat(pihole): add pihole image | incomplete | Failing: Build Success, Build pihole / Build (linux/amd64), Build pihole / Build (linux/arm64), Build pihole / Gate |
 | #5894 | feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image | failed - run/test | Failing: Build Success, Build nvidia-gpu-exporter / Build (linux/amd64), Build nvidia-gpu-exporter / Build (linux/arm64), Build nvidia-gpu-exporter / Gate |
-| #5892 | feat(netdata): add netdata image | success - pending log review | Failing: Build Success, Build netdata / Build (linux/amd64), Build netdata / Build (linux/arm64), Build netdata / Gate |
+| #5892 | feat(netdata): add netdata image | success - Verified | Failing: Build Success, Build netdata / Build (linux/amd64), Build netdata / Build (linux/arm64), Build netdata / Gate |
 | #5891 | feat(neko): add neko image | failed - build | Failing: Build Success, Build neko / Build (linux/amd64), Build neko / Build (linux/arm64), Build neko / Gate |
-| #5889 | feat(mkvtoolnix): add mkvtoolnix image | success - pending log review | Failing: Build Success, Build mkvtoolnix / Build (linux/amd64), Build mkvtoolnix / Gate |
+| #5889 | feat(mkvtoolnix): add mkvtoolnix image | success - Weak | Failing: Build Success, Build mkvtoolnix / Build (linux/amd64), Build mkvtoolnix / Gate |
 | #5888 | feat(mkvcleaver): add mkvcleaver image | failed - build | Failing: Build Success, Build mkvcleaver / Build (linux/amd64), Build mkvcleaver / Gate |
 | #5886 | feat(mediainfo): add mediainfo image | failed - build | Failing: Build Success, Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate |
-| #5885 | feat(makemkv): add makemkv image | success - pending log review | Failing: Build Success, Build makemkv / Build (linux/amd64), Build makemkv / Gate |
+| #5885 | feat(makemkv): add makemkv image | success - Issue | Failing: Build Success, Build makemkv / Build (linux/amd64), Build makemkv / Gate |
 | #5883 | feat(kubernetes-reflector): add kubernetes-reflector image | failed - run/test | Failing: Build Success, Build kubernetes-reflector / Build (linux/amd64), Build kubernetes-reflector / Build (linux/arm64), Build kubernetes-reflector / Gate |
 | #5882 | feat(krusader): add krusader image | failed - build | Failing: Build Success, Build krusader / Build (linux/amd64), Build krusader / Build (linux/arm64), Build krusader / Gate |
 | #5879 | feat(immich): add immich image | failed - run/test | Failing: Build Success, Build immich / Build (linux/amd64), Build immich / Build (linux/arm64), Build immich / Gate |
 | #5877 | feat(homarr): add homarr image | failed - run/test | Failing: Build Success, Build homarr / Build (linux/amd64), Build homarr / Build (linux/arm64), Build homarr / Gate |
-| #5866 | feat(electrum): add electrum image | success - pending log review | Failing: Build Success, Build electrum / Build (linux/amd64), Build electrum / Build (linux/arm64), Build electrum / Gate |
+| #5866 | feat(electrum): add electrum image | success - Issue | Failing: Build Success, Build electrum / Build (linux/amd64), Build electrum / Build (linux/arm64), Build electrum / Gate |
 | #5865 | feat(deconz): add deconz image | failed - run/test | Failing: Build Success, Build deconz / Build (linux/amd64), Build deconz / Build (linux/arm64), Build deconz / Gate |
-| #5863 | feat(dashdot): add dashdot image | success - pending log review | Failing: Build Success, Build dashdot / Build (linux/amd64), Build dashdot / Build (linux/arm64), Build dashdot / Gate |
-| #5860 | feat(borg-server): add borg-server image | success - pending log review | Failing: Build Success, Build borg-server / Build (linux/amd64), Build borg-server / Build (linux/arm64), Build borg-server / Gate |
+| #5863 | feat(dashdot): add dashdot image | success - Issue | Failing: Build Success, Build dashdot / Build (linux/amd64), Build dashdot / Build (linux/arm64), Build dashdot / Gate |
+| #5860 | feat(borg-server): add borg-server image | success - Weak | Failing: Build Success, Build borg-server / Build (linux/amd64), Build borg-server / Build (linux/arm64), Build borg-server / Gate |
 | #5858 | feat(backuppc): add backuppc image | failed - run/test | Failing: Build Success, Build backuppc / Build (linux/amd64), Build backuppc / Build (linux/arm64), Build backuppc / Gate |
 | #5857 | feat(avidemux): add avidemux image | failed - build | Failing: Build Success, Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate |
 | #5856 | feat(archivebox): add archivebox image | failed - run/test | Failing: Build Success, Build archivebox / Build (linux/amd64), Build archivebox / Build (linux/arm64), Build archivebox / Gate |
