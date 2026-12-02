@@ -3,8 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 ARG VERSION
 ARG TARGETARCH
 ARG SUPERCRONIC_VERSION
-# UNVERIFIED: supercronic sha256 digests are not confirmed in the plan. Fill them from the
-# release checksums before building. With an empty value the build fails closed.
+# Set from docker-bake.hcl (supercronic release digests). With an empty value the build fails closed.
 ARG SUPERCRONIC_SHA256_AMD64=""
 ARG SUPERCRONIC_SHA256_ARM64=""
 USER root
