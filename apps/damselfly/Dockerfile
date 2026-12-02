@@ -9,6 +9,7 @@ ENV \
   NUGET_PACKAGES=/tmp/nuget
 
 # arm64 only: amd64 uses the upstream prebuilt zip, so /out stays empty there.
+# PlatformTarget=AnyCPU stops the transitive onnxruntime GPU Windows package from copying missing win-arm64 DLLs on linux-arm64.
 # UNVERIFIED: the source archive layout (one top-level folder) and the wasm-tools workload step, copied from the upstream CI.
 RUN mkdir -p /out && \
   if [ "${TARGETARCH}" = "arm64" ]; then \
@@ -16,7 +17,7 @@ RUN mkdir -p /out && \
     curl -fsSL "https://github.com/Webreaper/Damselfly/archive/refs/tags/${VERSION}.tar.gz" | tar xz --strip-components=1 -C /src && \
     cd /src && \
     dotnet workload install wasm-tools && \
-    dotnet publish Damselfly.Web.Server -r linux-arm64 -f net10.0 -c Release --self-contained true /p:Version=${VERSION} /p:PublishTrimmed=false -o /out && \
+    dotnet publish Damselfly.Web.Server -r linux-arm64 -f net10.0 -c Release --self-contained true /p:Version=${VERSION} /p:PublishTrimmed=false /p:PlatformTarget=AnyCPU -o /out && \
     rm -f /out/onnxruntime_providers*.dll; \
   fi
 
