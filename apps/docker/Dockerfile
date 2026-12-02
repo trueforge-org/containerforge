@@ -42,10 +42,6 @@ RUN echo "*** Installing Docker ${VERSION} (static bundle + rootless extras) ***
   tar xzf "docker-${VERSION}.tgz" --strip-components=1 --no-same-owner -C /usr/local/bin && \
   tar xzf "docker-rootless-extras-${VERSION}.tgz" --strip-components=1 --no-same-owner -C /usr/local/bin && \
   dockerd --version && \
-  echo "*** Installing licenses (UNVERIFIED: tag v${VERSION} must exist in moby/moby) ***" && \
-  mkdir -p /usr/share/licenses/docker && \
-  curl -fsSL -o /usr/share/licenses/docker/LICENSE "https://raw.githubusercontent.com/moby/moby/v${VERSION}/LICENSE" && \
-  curl -fsSL -o /usr/share/licenses/docker/NOTICE "https://raw.githubusercontent.com/moby/moby/v${VERSION}/NOTICE" && \
   echo "*** Cleaning Up ***" && \
   rm -f /tmp/docker-*.tgz /tmp/docker-*.tgz.sha256
 
