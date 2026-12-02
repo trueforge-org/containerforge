@@ -18,7 +18,7 @@ ENV \
 RUN \
   echo "**** install plextraktsync ****" && \
   PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install --no-cache-dir "plextraktsync==${VERSION}" && \
-  /app/venv/bin/pip show plextraktsync | grep -qx "Version: ${VERSION}" && \
+  /app/venv/bin/pip show plextraktsync | grep -x "Version: ${VERSION}" > /dev/null && \
   echo "**** licence ****" && \
   lic="$(find /app/venv/lib -path '*plextraktsync-*.dist-info/*' -iname 'LICENSE*' | head -n 1)" && \
   test -n "${lic}" && \
