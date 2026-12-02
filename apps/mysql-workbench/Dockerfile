@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:24.04@sha256:fdcc4e24cd12eed53bb1338ab6dd5651f5326bcbb98920aa3e8f0c8f5c9b2458
 
 # set version label
 ARG VERSION
@@ -18,7 +18,8 @@ RUN set -eux; \
     "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community_${VERSION}-1ubuntu24.04_amd64.deb"; \
   echo "15254a0e6c954d005b05ddbe0110d16e  /tmp/mysql-workbench.deb" | md5sum -c -
 
-# UNVERIFIED: deps from the 24.04 deb must resolve on 26.04. Do not force with dpkg --force-depends.
+# The base is Ubuntu 24.04 to match the 24.04 deb: on 26.04 apt cannot resolve its dependencies (libmysqlclient21, libpython3.12t64, ...).
+# UNVERIFIED until built: confirm the deps resolve. Do not force with dpkg --force-depends.
 RUN apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/mysql-workbench.deb && \
   dpkg -s mysql-workbench-community >/dev/null && \
