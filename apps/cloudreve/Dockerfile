@@ -17,8 +17,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Verify the archive against the release checksums.txt asset (line format assumed "<hash>  <file>", UNVERIFIED).
 RUN set -eux; \
     cd /tmp; \
-    curl -fsSLO "https://github.com/cloudreve/cloudreve/releases/download/${VERSION}/cloudreve_${VERSION}_linux_${TARGETARCH}.tar.gz"; \
-    curl -fsSLO "https://github.com/cloudreve/cloudreve/releases/download/${VERSION}/checksums.txt"; \
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -O "https://github.com/cloudreve/cloudreve/releases/download/${VERSION}/cloudreve_${VERSION}_linux_${TARGETARCH}.tar.gz"; \
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 -O "https://github.com/cloudreve/cloudreve/releases/download/${VERSION}/checksums.txt"; \
     grep " cloudreve_${VERSION}_linux_${TARGETARCH}.tar.gz\$" checksums.txt | sha256sum -c -; \
     mkdir -p /tmp/cr; \
     tar xzf "cloudreve_${VERSION}_linux_${TARGETARCH}.tar.gz" -C /tmp/cr; \
