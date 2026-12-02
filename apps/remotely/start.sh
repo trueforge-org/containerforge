@@ -8,4 +8,4 @@ mkdir -p /config
 export Remotely_ConnectionStrings__SQLite="Data Source=/config/Remotely.db"
 
 cd /app
-exec dotnet Remotely_Server.dll
+exec ./Remotely_Server
