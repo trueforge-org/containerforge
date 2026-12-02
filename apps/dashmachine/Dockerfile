@@ -15,6 +15,7 @@ RUN echo "*** Installing DashMachine ${VERSION} ***" && \
   curl -fL -o /tmp/dashmachine.tar.gz \
     "https://github.com/rmountjoy92/DashMachine/archive/refs/tags/${VERSION}.tar.gz" && \
   tar xzf /tmp/dashmachine.tar.gz -C /app/dashmachine --strip-components=1 && \
+  sed -i 's/^htmlmin$/htmlmin2==0.1.13/' /app/dashmachine/requirements.txt && \
   /app/venv/bin/pip install -U --no-cache-dir -r /app/dashmachine/requirements.txt && \
   /app/venv/bin/pip install -U --no-cache-dir gunicorn && \
   rm -rf /app/dashmachine/dashmachine/user_data && \
