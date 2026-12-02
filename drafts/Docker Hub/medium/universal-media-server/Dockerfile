@@ -1,7 +1,7 @@
 
 # Draft: UMS is a Java 17 jar. The java17 base already provides the JRE,
 # so the upstream openjdk-17-jre-headless package is not installed here.
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 ARG VERSION
 ARG TARGETARCH

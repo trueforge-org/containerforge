@@ -1,5 +1,5 @@
 # Base as used by apps/java17 siblings (Mindustry needs JDK 17; the server jar targets 17).
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 ARG VERSION
 # sha256 of server-release.jar for v160.8, from the GitHub asset digest (plan.md section 1).
