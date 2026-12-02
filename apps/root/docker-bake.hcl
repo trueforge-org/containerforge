@@ -9,10 +9,10 @@ variable "VERSION" {
   default = "v6-42-00"
 }
 
-// UNVERIFIED: sha256 of root_v6.42.00.Linux-ubuntu26.04-x86_64-gcc15.2.tar.gz.
-// Take it from the GitHub release asset "digest" field. Renovate does not update it, so a version bump needs a new digest.
+// sha256 of root_v6.42.00.Linux-ubuntu26.04-x86_64-gcc15.2.tar.gz, from the GitHub release asset "digest" field.
+// Renovate does not update it, so a version bump needs a new digest.
 variable "ROOT_SHA256" {
-  default = ""
+  default = "a1051b203dd4731ffe9e1aaaaaef5ad63a27d451ec1ef6480ea4f50ae7b591c7"
 }
 
 variable "LICENSE" {
