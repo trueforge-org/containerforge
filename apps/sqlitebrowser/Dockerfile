@@ -3,8 +3,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION=3.13.1
 ARG TARGETARCH
-# UNVERIFIED: no upstream checksum or signature for the AppImage. Fill in the self-computed sha256 on the first download. Empty fails closed.
-ARG APPIMAGE_SHA256=
+# UNVERIFIED: no upstream checksum or signature for the AppImage. Pinned to the sha256 of the v3.13.1 asset as downloaded on 2026-12-02. Empty fails closed.
+ARG APPIMAGE_SHA256=c2fd0c27c84777747527e1b28deccc824bc88eeb47f36a9575bf1ba0a5a38453
 USER root
 
 ENV \
