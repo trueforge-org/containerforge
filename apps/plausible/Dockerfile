@@ -1,6 +1,5 @@
-# UNVERIFIED: an ubuntu (resolute) variant of this hexpm/elixir tag must exist.
-# Fallback: install Erlang/Elixir with apt or asdf in an ubuntu stage.
-FROM hexpm/elixir:1.20.4-erlang-28.5.0.5-ubuntu-resolute AS build
+# Elixir/Erlang match upstream v3.2.2 .tool-versions (OTP 28 breaks the pinned x509 dependency)
+FROM hexpm/elixir:1.19.4-erlang-27.3.4.6-ubuntu-resolute-20260421@sha256:fa11922c39d3631659a71971f2c2cd8c73be62c8c456d3b0917e659f3b71b533 AS build
 
 ARG VERSION
 
@@ -19,8 +18,11 @@ RUN apt-get update && \
 
 # UNVERIFIED: Node 24 per upstream Dockerfile. Copying binaries from a bookworm image may not match this glibc;
 # installing Node in this stage is the alternative.
-COPY --from=node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f /usr/local/bin/node /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/
+COPY --from=node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f /usr/local/bin/node /usr/local/bin/
 COPY --from=node:24.23.0-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f /usr/local/lib/node_modules /usr/local/lib/node_modules
+# COPY --from dereferences the npm/npx symlinks, which then cannot find ../lib, so recreate them
+RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
+  ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
 
 RUN mkdir -p /src && \
   curl -fsSL "https://github.com/plausible/analytics/archive/refs/tags/v${VERSION}.tar.gz" | \
