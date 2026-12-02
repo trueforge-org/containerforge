@@ -11,13 +11,13 @@ variable "VERSION" {
 }
 
 variable "CPAI_SHA256_AMD64" {
-  // UNVERIFIED placeholder: no checksum is published. Compute sha256 of the x64 zip and replace before building.
-  default = "UNVERIFIED"
+  // sha256 of codeproject.ai-server_2.9.5_Ubuntu_x64.zip (28664456 bytes), computed from the CDN download. No checksum is published upstream.
+  default = "68f1c57c1a372524ef030bad68e3235697b32b7d6ae3b7a9dff9387a342f7d25"
 }
 
 variable "CPAI_SHA256_ARM64" {
-  // UNVERIFIED placeholder: compute sha256 of the arm64 zip and replace before building.
-  default = "UNVERIFIED"
+  // sha256 of codeproject.ai-server_2.9.5_Ubuntu_arm64.zip (26154732 bytes), computed from the CDN download. No checksum is published upstream.
+  default = "df4bdb11ca900d6263c11c9eff7c442061b3467b9df17012b49eb7460f525cd7"
 }
 
 variable "LICENSE" {
