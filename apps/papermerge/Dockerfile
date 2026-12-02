@@ -24,7 +24,7 @@ RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
 
 RUN echo "*** Building core UI ***" && \
   cd /src/core/frontend && \
-  npm install -g corepack@0.36.0 && \
+  npm install -g --force corepack@0.36.0 && \
   corepack enable && \
   yarn set version 4.9.2 && \
   yarn install --immutable && \
@@ -32,7 +32,7 @@ RUN echo "*** Building core UI ***" && \
 
 RUN echo "*** Building auth-server UI ***" && \
   cd /src/auth/ui2 && \
-  npm install -g corepack@0.36.0 && \
+  npm install -g --force corepack@0.36.0 && \
   corepack enable && \
   yarn install && \
   yarn build
