@@ -2,8 +2,8 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: no checksum is published upstream. Record the SHA-256 of MySpeed-${VERSION}.zip in the PR and pin it here.
-ARG MYSPEED_ZIP_SHA256=
+# No checksum is published upstream. This is the SHA-256 of the MySpeed-1.0.9.zip release asset, computed locally.
+ARG MYSPEED_ZIP_SHA256=7cc615c146c00d4e3f35109e7c0cc153255248a3d26254195897e7514bccc182
 USER root
 
 ENV TZ=Etc/UTC \
@@ -16,8 +16,6 @@ RUN curl -fL -o /tmp/myspeed.zip \
   mkdir -p /app/myspeed && \
   python3 -m zipfile -e /tmp/myspeed.zip /app/myspeed && \
   # UNVERIFIED: if the zip ships no built client or node_modules, run `npm ci --omit=dev` here with npm_config_cache=/tmp/npm
-  # UNVERIFIED: LICENSE may not be inside the zip; fall back to the MIT text from the GitHub repo if it is missing
-  install -D /app/myspeed/LICENSE /usr/share/licenses/myspeed/LICENSE && \
   # Data lives in /config; the symlink is dangling until start.sh creates /config/data
   ln -s /config/data /app/myspeed/data && \
   chown -R apps:apps /app/myspeed && \
