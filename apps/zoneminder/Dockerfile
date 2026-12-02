@@ -5,8 +5,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 # set version label
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: signing key URL for the ZoneMinder apt repository, confirm at https://zmrepo.zoneminder.com/
-ARG ZM_REPO_KEY_URL=""
+# Signing key for the ZoneMinder apt repository, as documented at https://zmrepo.zoneminder.com/
+ARG ZM_REPO_KEY_URL="https://zmrepo.zoneminder.com/debian/archive-keyring.gpg"
 USER root
 
 RUN \
