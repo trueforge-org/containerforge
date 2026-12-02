@@ -4,11 +4,11 @@ variable "APP" {
   default = "left4dead"
 }
 
-// UNVERIFIED: the game has no upstream version. This tracks the steamcmd base package until a
-// decision is made (see draft plan section 10).
+// UNVERIFIED: the game has no upstream version. This tracks the published steamcmd base image
+// until a decision is made (see draft plan section 10).
 variable "VERSION" {
-  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
-  default = "20180105-5build1"
+  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
+  default = "20180105.0.0"
 }
 
 // UNVERIFIED: wrapper license not confirmed; this is the steamcmd base license.
