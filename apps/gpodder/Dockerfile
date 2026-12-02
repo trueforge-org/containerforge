@@ -14,7 +14,10 @@ RUN \
   echo "**** install runtime packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    ffmpeg && \
+    ffmpeg \
+    pkg-config \
+    libdbus-1-dev \
+    libglib2.0-dev && \
   echo "**** install gpodder ${VERSION} ****" && \
   mkdir -p /tmp/gpodder-src && \
   curl -fL -o \
