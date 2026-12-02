@@ -27,9 +27,11 @@ ENV HOME=/tmp \
     TURBO_TELEMETRY_DISABLED=1
 
 # The source is pinned to a commit, because the version tags do not match the xo-server package version.
-RUN curl -fsSL "https://github.com/vatesfr/xen-orchestra/archive/${XO_REF}.tar.gz" -o /tmp/xo.tar.gz && \
-    tar xzf /tmp/xo.tar.gz --strip-components=1 -C /app/xen-orchestra && \
-    rm -f /tmp/xo.tar.gz
+# A git checkout is used instead of a tarball, because the xo-server build runs `git rev-parse --short HEAD`.
+RUN git init -q /app/xen-orchestra && \
+    cd /app/xen-orchestra && \
+    git fetch -q --depth 1 https://github.com/vatesfr/xen-orchestra.git "${XO_REF}" && \
+    git checkout -q FETCH_HEAD
 
 # UNVERIFIED: yarn 1.22.22 may already be in the base. Install it only if it is missing.
 RUN command -v yarn >/dev/null 2>&1 || npm i -g yarn@1.22.22
@@ -38,10 +40,9 @@ RUN command -v yarn >/dev/null 2>&1 || npm i -g yarn@1.22.22
 RUN yarn config set network-timeout 200000 && \
     yarn install --frozen-lockfile && \
     yarn build && \
-    rm -rf /tmp/*
+    rm -rf /tmp/* /app/xen-orchestra/.git
 
-# Fails when XO_REF is not the commit for VERSION (see docker-bake.hcl). UNVERIFIED: the commit
-# e9760747 reports xo-server 5.214.0, so this check will fail until XO_REF is changed to a 5.213.0 commit.
+# Fails when XO_REF is not the commit for VERSION (see docker-bake.hcl).
 RUN test "$(node -p "require('./packages/xo-server/package.json').version")" = "${VERSION}"
 
 # Plugins are symlinked into xo-server/node_modules, as upstream does.
@@ -72,7 +73,7 @@ RUN apt-get update && \
         cifs-utils \
         libfuse2t64 \
         libvhdi-utils \
-        libxml2 \
+        libxml2-16 \
         lvm2 \
         netbase \
         nfs-common \
