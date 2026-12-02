@@ -1,5 +1,5 @@
-# UNVERIFIED: add @sha256:<digest> from `docker buildx imagetools inspect ghcr.io/trueforge-org/steamcmd:20180105-5build1` once the image is published.
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+# The registry publishes steamcmd as 20180105 (no -5build1 suffix), so pin that tag and its digest.
+FROM ghcr.io/trueforge-org/steamcmd:20180105@sha256:cc4726c133e71f2936e8d31000cb55d810e76d3c3ab47e0044e8ac12c1cbb1ff
 
 ARG VERSION
 
