@@ -9,4 +9,3 @@ http:
 filePaths:
 - /app/server/src/index.ts
 - /app/dist
-- /usr/share/licenses/pasta/LICENSE
