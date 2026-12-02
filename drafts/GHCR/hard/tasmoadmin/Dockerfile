@@ -1,7 +1,7 @@
 # UNVERIFIED (draft): the upstream image is Alpine with s6-overlay. This draft runs nginx and php-fpm on ubuntu as apps.
 # The app version follows docker-bake.hcl (5.1.1). The plan originally pinned 5.0.0.
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 ARG TASMOADMIN_SHA256=""
