@@ -9,3 +9,4 @@ http:
   path: /
 filePaths:
 - /app/myspeed
+- /usr/share/licenses/myspeed/LICENSE
