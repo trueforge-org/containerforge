@@ -9,15 +9,16 @@ ENV YARN_CACHE_FOLDER=/tmp/yarn \
 
 USER root
 
-# Fetch the release tarball and verify it against the published checksum
-# UNVERIFIED: the .sha256 file format (it must name the tarball as sha256sum expects)
+# Fetch the release tarball and verify it against the published checksum.
+# The upstream .sha256 file names the tarball as dashy-<version>.tar.gz, so sha256sum -c
+# needs the download to keep that file name.
 RUN set -eux; \
     mkdir -p /tmp/src; \
-    curl -fsSL -o /tmp/dashy.tar.gz "https://github.com/Lissy93/dashy/releases/download/${VERSION}/dashy-${VERSION}.tar.gz"; \
-    curl -fsSL -o /tmp/dashy.tar.gz.sha256 "https://github.com/Lissy93/dashy/releases/download/${VERSION}/dashy-${VERSION}.tar.gz.sha256"; \
-    (cd /tmp && sha256sum -c dashy.tar.gz.sha256); \
-    tar -xzf /tmp/dashy.tar.gz -C /tmp/src --strip-components=1; \
-    rm -f /tmp/dashy.tar.gz /tmp/dashy.tar.gz.sha256
+    curl -fsSL -o "/tmp/dashy-${VERSION}.tar.gz" "https://github.com/Lissy93/dashy/releases/download/${VERSION}/dashy-${VERSION}.tar.gz"; \
+    curl -fsSL -o "/tmp/dashy-${VERSION}.tar.gz.sha256" "https://github.com/Lissy93/dashy/releases/download/${VERSION}/dashy-${VERSION}.tar.gz.sha256"; \
+    (cd /tmp && sha256sum -c "dashy-${VERSION}.tar.gz.sha256"); \
+    tar -xzf "/tmp/dashy-${VERSION}.tar.gz" -C /tmp/src --strip-components=1; \
+    rm -f "/tmp/dashy-${VERSION}.tar.gz" "/tmp/dashy-${VERSION}.tar.gz.sha256"
 
 # UNVERIFIED: the tarball holds source (not a prebuilt dist/), and yarn is present in the base
 # (if not, corepack enable is the fallback)
@@ -52,7 +53,6 @@ COPY --from=build /tmp/src/services /app/dashy/services
 COPY --from=build /tmp/src/server.js /app/dashy/server.js
 COPY --from=build /tmp/src/package.json /app/dashy/package.json
 COPY --from=build /tmp/src/src/utils/config/ConfigSchema.json /app/dashy/src/utils/config/ConfigSchema.json
-COPY --from=build /tmp/src/LICENSE /usr/share/licenses/dashy/LICENSE
 
 # Default config, seeded into /config by start.sh only when missing
 COPY --from=build /tmp/src/user-data/conf.yml /defaults/conf.yml
