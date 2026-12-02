@@ -2,6 +2,11 @@
 
 # The game download needs STEAM_APP_IDS and network, so CI checks files only.
 timeoutSeconds: 120
+# forgetool splits cmd on whitespace, so the command is space-free.
+runners:
+  - entrypoint: ls
+    cmd: "-l /usr/local/bin/steamcmd"
+    expectedOutput: /usr/local/bin/steamcmd
 filePaths:
   - /start.sh
   - /usr/local/bin/steamcmd
