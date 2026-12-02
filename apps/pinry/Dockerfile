@@ -63,7 +63,8 @@ RUN awk 'BEGIN { skip = 0 } \
  && grep -q '^psycopg2-binary==2\.9\.13' /app/pinry/requirements.txt \
  && ! grep -q '088df396b047477dd1bbc7de6e22f58400dae2f21310d9e2ec2933b2ef7dfa4f' /app/pinry/requirements.txt \
  && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir -r /app/pinry/requirements.txt \
- && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir legacy-cgi==2.6.4 --hash=sha256:7e235ce58bf1e25d1fc9b2d299015e4e2cd37305eccafec1e6bac3fc04b878cd \
+ && printf '%s\n' 'legacy-cgi==2.6.4 --hash=sha256:7e235ce58bf1e25d1fc9b2d299015e4e2cd37305eccafec1e6bac3fc04b878cd' > /tmp/legacy-cgi.txt \
+ && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir --require-hashes -r /tmp/legacy-cgi.txt \
  && chown -R root:root /app && chmod -R 755 /app \
  && rm -rf /tmp/*
 
