@@ -7,3 +7,11 @@ filePaths:
 - /app/venv/bin/apprise
 runners:
 - entrypoint: test -x /usr/bin/dig
+# start.sh prints "Bad parameter for DELAY" for an invalid DELAY, then loops forever,
+# so stop it with timeout (exit 124) after the message is printed.
+- entrypoint: timeout
+  cmd: 5 /start.sh
+  env:
+    DELAY: bogus
+  exitCode: 124
+  expectedOutput: Bad parameter for DELAY
