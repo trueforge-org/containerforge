@@ -12,7 +12,7 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 33 |
 | closed (duplicate) | 4 |
 | retry  | 76 |
-| failed - build | 162 |
+| failed - build | 159 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | success - pending log review | 0 |
@@ -585,9 +585,6 @@ Moved from failed - lint. Each PR was given one lint fix (the `container-test.ya
 | #5315 | feat(filebrowser): add filebrowser image | failed - build | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
 | #5311 | feat(dispatcharr): add dispatcharr image | failed - build | Failing: Build Success, Build dispatcharr / Build (linux/amd64), Build dispatcharr / Build (linux/arm64), Build dispatcharr / Gate |
 | #5299 | feat(filebrowser): add filebrowser image | failed - build | Failing: Build Success, Build filebrowser / Build (linux/amd64), Build filebrowser / Build (linux/arm64), Build filebrowser / Gate |
-| #5250 | feat(deps): update norwoodj/helm-docs v1.14.2 → v1.15.1 | failed - build | Failing: Build Success, Build devcontainer / Build (linux/amd64), Build devcontainer / Gate |
-| #5249 | feat(deps): update node.js 26.13.1 → 26.14.0 | failed - build | Failing: Build Success, Build ubuntu / Build (linux/arm64), Build ubuntu / Gate |
-| #4828 | fix(deps): update mastodon/mastodon v4.7.5 → v4.7.6 | failed - build | Failing: Build Success, Build mastodon / Build (linux/amd64), Build mastodon / Build (linux/arm64) |
 | #4466 | feat(deps): update stashapp/stash v0.31.1 → v0.32.0 | retry (rebased on main, CI re-triggered) | Failing: Build Success, Build stash / Plan |
 
 ## failed - build
