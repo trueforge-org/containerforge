@@ -1,9 +1,8 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
 ARG VERSION
-# TODO: sha256 of the v0.6.4 source archive. Not an upstream checksum; compute it from the
-# downloaded archive during the build step and pin it here. The build fails until it is set.
-ARG HEADPHONES_SHA256=""
+# sha256 of the v0.6.4 GitHub tag archive (computed from the archive; upstream publishes no checksum)
+ARG HEADPHONES_SHA256="92bc5a97cf2c921e2aa9e987593efeca0360260a55774f82fe2ee0f3e48432fc"
 
 ENV PYTHONDONTWRITEBYTECODE=1
 
