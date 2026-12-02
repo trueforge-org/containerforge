@@ -6,3 +6,6 @@ filePaths:
 runners:
 # UNVERIFIED: the plugin's -h exit code. Using a file test instead of running the binary.
 - entrypoint: test -x /app/intel_gpu_device_plugin
+- entrypoint: /app/intel_gpu_device_plugin -h
+  # UNVERIFIED: guessed expected output for the plugin's -h help text; not run. The -h exit code is also unverified.
+  expectedOutput: "Usage"
