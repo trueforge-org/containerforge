@@ -17,7 +17,10 @@ FROM golang:1.20-buster@sha256:eb3f9ac805435c1b2c965d63ce460988e1000058e1f678813
 
 ARG VERSION
 ENV GOCACHE=/tmp/go-cache
-RUN apt-get update && \
+# buster is no longer on deb.debian.org (its Release file is gone), so use the Debian archive.
+RUN sed -i -e 's|deb.debian.org/debian|archive.debian.org/debian|g' -e 's|security.debian.org/debian-security|archive.debian.org/debian-security|g' /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99-archive && \
+    apt-get update && \
     apt-get install -y --no-install-recommends \
       libdlib-dev libblas-dev liblapack-dev libatlas-base-dev \
       libjpeg62-turbo-dev gfortran && \
@@ -36,7 +39,10 @@ RUN CGO_ENABLED=1 go build -o /out/recognizer .
 FROM node:16-bullseye-slim AS api
 
 ARG VERSION
-RUN apt-get update && \
+# bullseye security packages have been pruned from deb.debian.org (404), so use the Debian archive.
+RUN sed -i -e 's|deb.debian.org/debian|archive.debian.org/debian|g' -e 's|security.debian.org/debian-security|archive.debian.org/debian-security|g' /etc/apt/sources.list && \
+    echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/99-archive && \
+    apt-get update && \
     apt-get install -y --no-install-recommends \
       build-essential python3 ccache \
       libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev && \
