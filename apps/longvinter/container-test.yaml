@@ -2,5 +2,10 @@
 
 # No tcp or http probe: the game port is UDP. UNVERIFIED whether forgetool supports UDP probes.
 # Blocked: the dedicated-server Steam app ID is not confirmed, so there is no install run to test yet.
+# start.sh refuses to run while STEAM_APP_IDS is empty, before any SteamCMD call, so this checks that guard.
+runners:
+- entrypoint: /start.sh
+  expectedOutput: 'Error: the Longvinter dedicated-server Steam app ID is not confirmed yet'
+  exitCode: 1
 filePaths:
 - /start.sh
