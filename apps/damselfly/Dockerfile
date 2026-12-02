@@ -48,13 +48,15 @@ RUN echo "*** Installing runtime dependencies ***" && \
 
 COPY --from=build /out/ /app/
 
-# UNVERIFIED: the zip layout (server binary at the root of the zip). No checksum is published upstream. Pin the zip sha256 once it is computed.
+# The release zip wraps damselfly-server-linux-${VERSION}.zip, which holds the server binary at its root. Both layers are unpacked into /app. No checksum is published upstream. Pin the zip sha256 once it is computed.
 RUN echo "*** Installing Damselfly ${VERSION} ***" && \
   mkdir -p /app && \
   if [ "${TARGETARCH}" = "amd64" ]; then \
     curl -fsSL -o /tmp/damselfly.zip "https://github.com/Webreaper/Damselfly/releases/download/${VERSION}/Server-Dist-linux.zip" && \
-    unzip -q /tmp/damselfly.zip -d /app && \
-    rm -f /tmp/damselfly.zip; \
+    mkdir -p /tmp/damselfly && \
+    unzip -q /tmp/damselfly.zip -d /tmp/damselfly && \
+    unzip -q "/tmp/damselfly/damselfly-server-linux-${VERSION}.zip" -d /app && \
+    rm -rf /tmp/damselfly /tmp/damselfly.zip; \
   fi && \
   chmod +x /app/Damselfly.Web.Server && \
   mkdir -p /usr/share/licenses/damselfly && \
