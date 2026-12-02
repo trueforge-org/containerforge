@@ -13,10 +13,16 @@ ENV npm_config_cache=/tmp/npm-cache \
 
 # Install the published npm package into a prefix under /app. Build-time writes to /app are fine.
 # Native modules (isolated-vm, sqlite3, kafka) compile here for this architecture.
+# kafka-javascript builds its bundled librdkafka statically, which fails under the nested npm prefix
+# (ar: ".../node_modules/: file format not recognized"). BUILD_LIBRDKAFKA=0 links the system librdkafka instead.
 RUN \
+  echo "**** install librdkafka ****" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends librdkafka-dev && \
+  rm -rf /var/lib/apt/lists/* && \
   echo "**** install n8n ****" && \
   mkdir -p /app/n8n /tmp/home && \
-  npm install -g --prefix /app/n8n "n8n@${VERSION}" && \
+  BUILD_LIBRDKAFKA=0 npm install -g --prefix /app/n8n "n8n@${VERSION}" && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
   rm -rf \
@@ -32,6 +38,12 @@ USER root
 COPY --from=build /app/n8n /app/n8n
 # UNVERIFIED: LICENSE.md is at the root of the npm package. Confirm the path in the build.
 COPY --from=build /app/n8n/lib/node_modules/n8n/LICENSE.md /usr/share/licenses/n8n/LICENSE.md
+
+# The kafka native module links the system librdkafka shared library at runtime.
+RUN \
+  apt-get update && \
+  apt-get install -y --no-install-recommends librdkafka1 && \
+  rm -rf /var/lib/apt/lists/*
 
 ENV NODE_ENV=production \
     SHELL=/bin/sh \
