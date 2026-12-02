@@ -18,7 +18,7 @@ RUN apt-get update \
       php-xml \
       imagemagick \
       ffmpeg \
-      fbida \
+      exiftran \
       zip \
       supervisor \
  && rm -rf /var/lib/apt/lists/* \
