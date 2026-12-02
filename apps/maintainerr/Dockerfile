@@ -26,6 +26,7 @@ RUN \
     /tmp/src --strip-components=1 && \
   echo "**** install and build ****" && \
   cd /tmp/src && \
+  npm install -g --force corepack@0.35.0 && \
   corepack enable && \
   printf 'VITE_BASE_PATH=/__PATH_PREFIX__\n' > apps/ui/.env && \
   yarn install --network-timeout 99999999 && \
