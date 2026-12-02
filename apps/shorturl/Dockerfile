@@ -14,9 +14,13 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 # GOPATH layout, as the upstream build stage uses. Caches go to /tmp.
+# v0.1.0 predates Go modules (no go.mod), so force GOPATH mode: the upstream
+# Makefile runs `go get`, which the modern toolchain rejects outside GOPATH mode.
+# $GOPATH/bin goes on PATH so the `rice` tool installed by `go get` is found.
 ENV GOPATH=/tmp/go \
     GOCACHE=/tmp/go-build \
-    GO111MODULE=auto
+    GO111MODULE=off \
+    PATH=/tmp/go/bin:${PATH}
 
 RUN set -eux; \
     mkdir -p /tmp/go/src/github.com/prologic/shorturl /tmp/dl; \
