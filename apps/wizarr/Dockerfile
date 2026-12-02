@@ -45,8 +45,7 @@ RUN \
   uv sync --frozen --no-dev && \
   echo "**** compile translations ****" && \
   uv run --frozen --no-dev pybabel compile --use-fuzzy -d app/translations && \
-  echo "**** license and default wizard steps ****" && \
-  install -D /app/wizarr/LICENSE /usr/share/licenses/wizarr/LICENSE && \
+  echo "**** default wizard steps ****" && \
   mkdir -p /opt/default_wizard_steps && \
   cp -r /app/wizarr/wizard_steps/. /opt/default_wizard_steps/ && \
   echo "**** cleanup ****" && \
@@ -70,10 +69,9 @@ ENV HOST=0.0.0.0 \
     PYTHONDONTWRITEBYTECODE=1 \
     XDG_CACHE_HOME=/tmp
 
-# add wizarr, default wizard steps and license
+# add wizarr and default wizard steps
 COPY --from=backend /app/wizarr /app/wizarr
 COPY --from=backend /opt/default_wizard_steps /opt/default_wizard_steps
-COPY --from=backend /usr/share/licenses/wizarr /usr/share/licenses/wizarr
 
 # upstream writes the SQLite database under /data/database; point /data at /config/data
 # UNVERIFIED: the app's database path (plan section 10); confirm before merging
