@@ -9,15 +9,15 @@ USER root
 # UNVERIFIED: no checksum asset is published upstream; this gap is recorded in the PR.
 # UNVERIFIED: the wheel's Requires-Python against Python 3.15.2 is not checked.
 RUN set -eux; \
-    curl -fsSL -o /tmp/gphotos_sync.whl \
+    curl -fsSL -o "/tmp/gphotos_sync-${VERSION}-py3-none-any.whl" \
         "https://github.com/gilesknap/gphotos-sync/releases/download/${VERSION}/gphotos_sync-${VERSION}-py3-none-any.whl"; \
-    /app/venv/bin/pip install --no-cache-dir /tmp/gphotos_sync.whl; \
+    /app/venv/bin/pip install --no-cache-dir "/tmp/gphotos_sync-${VERSION}-py3-none-any.whl"; \
     DIST_INFO="$(find /app/venv/lib -maxdepth 4 -type d -name 'gphotos_sync-*.dist-info' | head -n 1)"; \
     mkdir -p /usr/share/licenses/googlephotossync; \
     find "${DIST_INFO}" -maxdepth 2 -type f -iname 'LICENSE*' -exec cp {} /usr/share/licenses/googlephotossync/ \; ; \
     chown -R apps:apps /app/venv; \
     chmod -R 755 /app/venv; \
-    rm -f /tmp/gphotos_sync.whl
+    rm -f "/tmp/gphotos_sync-${VERSION}-py3-none-any.whl"
 
 USER apps
 COPY --chmod=0755 . /
