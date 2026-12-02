@@ -1,4 +1,6 @@
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+# Python 3.15 is not supported by the pinned archivebox dependencies (abxpkg, abx-plugins and abx-dl
+# require <3.15), so use the 3.14 base that other apps in this repo already use.
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
 
 # build variables
 ARG VERSION
@@ -26,11 +28,11 @@ WORKDIR /app
 # Browser and extractor binaries (Chromium, Node, sonic) are not included yet; see the PR notes.
 RUN \
   echo "**** fetch and verify archivebox ${VERSION} ****" && \
-  curl -fL -o /tmp/archivebox.whl \
+  curl -fL -o /tmp/archivebox-${VERSION}-py3-none-any.whl \
     "https://github.com/ArchiveBox/ArchiveBox/releases/download/v${VERSION}/archivebox-${VERSION}-py3-none-any.whl" && \
-  echo "${WHEEL_SHA256}  /tmp/archivebox.whl" | sha256sum -c - && \
+  echo "${WHEEL_SHA256}  /tmp/archivebox-${VERSION}-py3-none-any.whl" | sha256sum -c - && \
   echo "**** install archivebox ${VERSION} ****" && \
-  pip install --no-cache-dir /tmp/archivebox.whl && \
+  pip install --no-cache-dir /tmp/archivebox-${VERSION}-py3-none-any.whl && \
   rm -rf /tmp/* /root/.cache
 
 # add local files
