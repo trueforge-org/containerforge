@@ -5,7 +5,7 @@ ARG VERSION
 
 USER root
 
-# UNVERIFIED: package names on 26.04 (libsass-dev, libpcre3-dev) are taken from the upstream Alpine build (libsass-dev, pcre). Check with apt-cache.
+# libpcre3 is not in ubuntu 26.04 (apt: "Unable to locate package libpcre3"); use PCRE2 as apps/tvheadend does.
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -13,7 +13,7 @@ RUN apt-get update && \
         curl \
         xz-utils \
         libsass-dev \
-        libpcre3-dev \
+        libpcre2-dev \
     && rm -rf /var/lib/apt/lists/*
 
 # UNVERIFIED: Nim 2.2.6 toolchain. The upstream build image is Alpine-only and cannot be reused. Confirm the install method
@@ -41,10 +41,10 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 USER root
 
-# UNVERIFIED: runtime PCRE package name on 26.04 (libpcre3 or libpcre2-8-0).
+# libpcre3 is not in ubuntu 26.04; runtime PCRE2 package.
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends libpcre3 \
+    apt-get install -y --no-install-recommends libpcre2-8-0 \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
