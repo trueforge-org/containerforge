@@ -9,6 +9,8 @@ env:
   - name: AUTH_PROVIDERS
     default: "credentials"
     required: false
+  - name: SECRET_ENCRYPTION_KEY
+    required: false
   - name: TZ
     default: "Etc/UTC"
     required: false
@@ -16,5 +18,5 @@ volumes:
   - path: /config
     required: true
 # Redis (6379) is internal to the container and is not listed.
-# UNVERIFIED: encryption key variable and its persistence location (plan section 10).
+# SECRET_ENCRYPTION_KEY is generated into /config/secret-encryption-key when unset (start.sh).
 dependencies: []
