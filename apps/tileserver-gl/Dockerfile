@@ -1,19 +1,22 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
-# python provides Node.js on glibc, which tileserver-gl needs.
-# UNVERIFIED: the Node major in this base must satisfy the engines range ^20.19.0 || ^22.13.0 || 24.
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
 
 ARG VERSION
 USER root
 
 ENV NODE_ENV=production
 
-# Runtime libraries for server-side rendering (package names UNVERIFIED on ubuntu 26.04).
+# Node 22 from the Ubuntu archive. The python base ships Node 26, which is outside the
+# tileserver-gl engines range and has no @maplibre/maplibre-gl-native prebuilt (ABI 147 returns 404).
+# maplibre-native publishes prebuilts for ABI 127 (Node 22) and 137 (Node 24) only.
+# Runtime libraries for server-side rendering.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         ca-certificates \
+        "nodejs=22.22.1+dfsg+~cs22.19.15-1ubuntu1" \
+        "npm=9.2.0~ds3-1" \
         xvfb \
         libglfw3 \
         libuv1 \
