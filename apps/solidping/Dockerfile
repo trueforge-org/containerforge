@@ -12,8 +12,8 @@ ENV \
 
 RUN echo "*** Installing SolidPing ***" && \
   case "${TARGETARCH}" in \
-    amd64) SP_SHA256=1f5e661e29000105c2c6c993fe964674b2670f976bf472f5a06ac595c8901f33 ;; \
-    arm64) SP_SHA256=94524f93772d43515162f6c72a4e72819df832ac75d7c3b48c44a3924c05da39 ;; \
+    amd64) SP_SHA256=bab7dc9a04906a541faefc9499810b3160e2551ec525ccc562c5a86fd2ac9e1c ;; \
+    arm64) SP_SHA256=0da722f46e6ccf5530676309203bf3dad3dc1541d364ae542a51a98337bd2e97 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fsSL --proto '=https' -o \
@@ -23,11 +23,6 @@ RUN echo "*** Installing SolidPing ***" && \
   mkdir -p /app/solidping && \
   gunzip -c /tmp/solidping.gz > /app/solidping/solidping && \
   chmod 0755 /app/solidping/solidping && \
-  echo "*** Installing license ***" && \
-  mkdir -p /usr/share/licenses/solidping && \
-  curl -fsSL --proto '=https' -o \
-    /usr/share/licenses/solidping/LICENSE \
-    "https://raw.githubusercontent.com/fclairamb/solidping/v${VERSION}/LICENSE" && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
   rm -f /tmp/solidping.gz
