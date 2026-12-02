@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
   // Tracks the steamcmd base image (apps/steamcmd). No game version is pinned: SteamCMD serves the latest build.
-  default = "20180105-5build1"
+  default = "20180105"
 }
 
 variable "LICENSE" {
