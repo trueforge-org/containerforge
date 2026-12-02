@@ -9,10 +9,9 @@ variable "VERSION" {
   default = "5.12.12"
 }
 
-// UNVERIFIED: pin a released Playwright version. The build fails while this is empty.
 variable "PLAYWRIGHT_VERSION" {
   // renovate: datasource=npm depName=playwright
-  default = ""
+  default = "1.65.1"
 }
 
 variable "LICENSE" {
