@@ -1,6 +1,6 @@
 
 # UNVERIFIED: the ubuntu:26.04 digest comes from plan.md section 3; confirm it on ghcr.io before the first build.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION
 ARG COMSKIP_SHA256
@@ -54,7 +54,7 @@ RUN echo "*** Collecting licenses ***" && \
   find /build/comskip -maxdepth 1 -type f \( -iname 'COPYING*' -o -iname 'LICENSE*' \) \
     -exec cp {} /out/usr/share/licenses/post-recording/ \;
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 USER root

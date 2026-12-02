@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# Without FRITZ!Box credentials start.sh idles and answers 503 on port 9787, so the port is probeable.
+timeoutSeconds: 120
+tcp:
+- port: '9787'
+
+runners:
+- entrypoint: test -f /app/venv/bin/python
+- entrypoint: test -f /defaults/config.example.yaml
+- entrypoint: /app/venv/bin/python -m fritzexporter --version
+  # UNVERIFIED: plain version output; confirm on first build
+  expectedOutput: "4.0.3"
