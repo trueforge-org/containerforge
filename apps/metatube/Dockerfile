@@ -31,13 +31,17 @@ RUN echo "**** download metatube ****" && \
     rm -f /tmp/metatube.tar.gz
 # UNVERIFIED: VERSION is a short commit SHA. Replace it with the full 40-character SHA before merge.
 
+# Upstream has no requirements.txt: its dependencies are in pyproject.toml (requires-python >=3.14).
+# Only the dependencies are installed, not the project, because src/config.py and src/youtubesearch are outside the metatube package.
 RUN echo "**** install python dependencies into the read-only venv ****" && \
-    /app/venv/bin/pip install --no-cache-dir -r /app/metatube/requirements.txt
-# UNVERIFIED: requirements.txt on Python 3.15 (upstream image uses 3.12).
+    /app/venv/bin/python -c "import tomllib; print('\n'.join(tomllib.load(open('/app/metatube/pyproject.toml', 'rb'))['project']['dependencies']))" > /tmp/requirements.txt && \
+    /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt && \
+    rm -f /tmp/requirements.txt
+# UNVERIFIED: the dependency set resolves and installs on Python 3.15 (not built locally).
 
 RUN echo "**** prepare writable paths and license ****" && \
     mkdir -p /config/migrations /usr/share/licenses/metatube && \
-    ln -sfn /config/migrations /app/metatube/migrations && \
+    ln -sfn /config/migrations /app/metatube/src/migrations && \
     cp /app/metatube/LICENSE /usr/share/licenses/metatube/LICENSE && \
     chown apps:apps /config /downloads && \
     chown -R apps:apps /app/metatube && \
