@@ -21,19 +21,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Route A: amd64 .deb (arm64 has no upstream .deb, so image-all is amd64 only).
-# UNVERIFIED: internal layout of the .deb (python code, html, scanfs) and whether it bundles its own interpreter.
+# The deb installs a PyInstaller bundle to /usr/lib/seedsync (seedsync executable, scanfs, html/), so it
+# carries its own interpreter and needs no /app/venv. The bundle is moved to /app/seedsync.
 RUN curl -fsSL -o /tmp/seedsync.deb "https://github.com/ipsingh06/seedsync/releases/download/v${VERSION}/seedsync_${VERSION}_${TARGETARCH}.deb" \
     && echo "${SEEDSYNC_DEB_SHA256}  /tmp/seedsync.deb" | sha256sum -c - \
     && dpkg-deb -x /tmp/seedsync.deb /tmp/seedsync-root \
-    && mv /tmp/seedsync-root /app/seedsync \
-    && rm -f /tmp/seedsync.deb
-
-# UNVERIFIED: Python dependencies for the extracted app. Install into /app/venv at build time from the deb metadata (uv pip install --python /app/venv/bin/python ...). Not written yet.
+    && mv /tmp/seedsync-root/usr/lib/seedsync /app/seedsync \
+    && rm -rf /tmp/seedsync-root /tmp/seedsync.deb
 
 # Default config: generated at build time, then the upstream sed sets local_path to /downloads/.
-# UNVERIFIED: module path /app/seedsync/python/seedsync.py and the generated file name.
 RUN mkdir -p /tmp/seedsync-defaults /app/seedsync/defaults \
-    && /app/venv/bin/python /app/seedsync/python/seedsync.py -c /tmp/seedsync-defaults --html / --scanfs / --exit \
+    && /app/seedsync/seedsync -c /tmp/seedsync-defaults --html / --scanfs / --exit \
     && sed 's|local_path = <replace me>|local_path = /downloads/|' /tmp/seedsync-defaults/settings.cfg > /app/seedsync/defaults/settings.cfg \
     && rm -rf /tmp/seedsync-defaults
 

@@ -13,8 +13,7 @@ if [ ! -s "${SETTINGS}" ]; then
 fi
 
 export HOME=/tmp
-# UNVERIFIED: python path and module layout inside the extracted .deb; replace with the deb's launcher if it has one.
-exec /app/venv/bin/python /app/seedsync/python/seedsync.py \
+exec /app/seedsync/seedsync \
     -c "${CONFIG_DIR}" \
     --html /app/seedsync/html \
     --scanfs /app/seedsync/scanfs
