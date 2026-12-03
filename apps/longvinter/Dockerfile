@@ -1,5 +1,4 @@
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
-# UNVERIFIED: the steamcmd base tag is a placeholder for this draft. The digest is not in the plan. Confirm both before merge.
+FROM ghcr.io/trueforge-org/steamcmd:20180105@sha256:cc4726c133e71f2936e8d31000cb55d810e76d3c3ab47e0044e8ac12c1cbb1ff
 
 ARG VERSION
 

@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# No tcp or http probe: the game port is UDP. UNVERIFIED whether forgetool supports UDP probes.
-# Blocked: the dedicated-server Steam app ID is not confirmed, so there is no install run to test yet.
-# start.sh refuses to run while STEAM_APP_IDS is empty, before any SteamCMD call, so this checks that guard.
+# The main process downloads the ~2 GB game from Steam and listens on UDP only, so the main runner is off.
+# Assert the installed tools with a one-shot runner instead.
+timeoutSeconds: 240
+mainRunner:
+  enabled: false
+
 runners:
-- entrypoint: /start.sh
-  expectedOutput: 'Error: the Longvinter dedicated-server Steam app ID is not confirmed yet'
-  exitCode: 1
-filePaths:
-- /start.sh
+- entrypoint: ls /start.sh /usr/local/share/steamcmd/steamcmd.sh
+  expectedOutput: /usr/local/share/steamcmd/steamcmd.sh

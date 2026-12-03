@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://store.steampowered.com/app/1635450/Longvinter/"
+ports:
+  - port: 27016
+    protocol: udp
+    required: true
+env:
+  - name: TZ
+    default: "Etc/UTC"
+    required: false
+  - name: GAME_PORT
+    default: "27016"
+    required: false
+  - name: SERVER_NAME
+    default: "Longvinter"
+    required: false
+  - name: MAX_PLAYERS
+    default: "32"
+    required: false
+  - name: SERVER_MOTD
+    default: ""
+    required: false
+  - name: SERVER_PASSWORD
+    default: ""
+    required: false
+  - name: ADMIN_STEAM_ID
+    default: ""
+    required: false
+  - name: GAME_PARAMS
+    default: ""
+    required: false
+  - name: STEAM_APP_VALIDATE
+    default: "false"
+    required: false
+volumes:
+  - path: /config
+    required: true
