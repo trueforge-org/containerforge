@@ -7,6 +7,5 @@ http:
 - port: '80'
   path: /
 filePaths:
-- /app/cryptofolio/api
-- /app/cryptofolio/website
-- /usr/share/licenses/cryptofolio/LICENSE.md
+- /app/cryptofolio/api/index.php
+- /app/cryptofolio/website/index.html
