@@ -8,4 +8,3 @@ http:
   path: /
 filePaths:
 - /app/server/src/index.ts
-- /app/dist
