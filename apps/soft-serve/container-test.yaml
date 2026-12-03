@@ -8,7 +8,7 @@ tcp:
 - port: '9418'
 http:
 - port: '23232'
-  path: /
+  path: /livez
 filePaths:
 - /app/soft-serve/soft
 - /usr/share/licenses/soft-serve/LICENSE
