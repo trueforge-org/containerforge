@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 236 |
+| retry | 238 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 153 |
+| failed - run | 151 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5871 | feat(fluttercoin-wallet): add fluttercoin-wallet image | retry | fix pushed (96fe71f), rerun CI |
+| #5851 | feat(remmina): add remmina image | retry | fix pushed (ebad41e), rerun CI |
 | #5444 | feat(memories-of-mars): add memories-of-mars image | retry | requires-kubernetes set (d328ee5), rerun CI |
 | #5619 | feat(fleet): add fleet image | retry | fix pushed (309c88a), rerun CI |
 | #5488 | feat(zurg): add zurg image | retry | fix pushed (6786a3a), rerun CI |
@@ -589,7 +591,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5895 feat(obsidian): add obsidian image — failing: Build Success, Build obsidian / Gate, Build obsidian / Test (linux/amd64) — run (high): obsidian: error while loading shared libraries: libatk-1.0.so.0; exited code 127
 - #5878 feat(homebridge): add homebridge image — failing: Build Success, Build homebridge / Gate, Build homebridge / Test (linux/amd64), Build homebridge / Test (linux/arm64) — run (high): "/start.sh: line 9: exec: homebridge: not found"
 - #5872 feat(generic-device-plugin): add generic-device-plugin image — failing: Build Success, Build generic-device-plugin / Gate, Build generic-device-plugin / Test (linux/amd64), Build generic-device-plugin / Test (linux/arm64) — run (high): Execution failed: at least one device must be specified
-- #5871 feat(fluttercoin-wallet): add fluttercoin-wallet image — failing: Build Success, Build fluttercoin-wallet / Gate, Build fluttercoin-wallet / Test (linux/amd64) — run (medium): FlutterCoin shuts down ("FlutterCoin exited") after peer/UPnP network errors; process stopped on its own
 - #5870 feat(flashpaper): add flashpaper image — failing: Build Success, Build flashpaper / Gate, Build flashpaper / Test (linux/amd64), Build flashpaper / Test (linux/arm64) — run (high): "/start.sh: line 11: php-fpm: command not found"
 - #5869 feat(flaresolverr): add flaresolverr image — failing: Build Success, Build flaresolverr / Gate, Build flaresolverr / Test (linux/amd64), Build flaresolverr / Test (linux/arm64) — run (high): Command '/bin/chromium-browser' requires the chromium snap to be installed; Chrome / Chromium version not detected
 - #5868 feat(firefox-syncserver): add firefox-syncserver image — failing: Build Success, Build firefox-syncserver / Gate, Build firefox-syncserver / Test (linux/amd64), Build firefox-syncserver / Test (linux/arm64) — run (high): Worker failed to boot; Master shutting down; container exited with code 3
@@ -650,7 +651,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5858 feat(backuppc): add backuppc image — failing: Build backuppc / Test (linux/amd64), Build backuppc / Test (linux/arm64), Build backuppc / Gate — run (high): "Error: could not find config file /etc/supervisord.conf"; container exited code 2
 - #5854 feat(anything-llm): add anything-llm image — failing: Build anything-llm / Test (linux/amd64), Build anything-llm / Test (linux/arm64), Build anything-llm / Gate — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5852 feat(sqlitebrowser): add sqlitebrowser image — failing: Build sqlitebrowser / Test (linux/amd64), Build sqlitebrowser / Test (linux/arm64), Build sqlitebrowser / Gate — run (high): linuxdeploy-plugin-qt-hook.sh: No such file or directory; container exited code 1 (arm64 134)
-- #5851 feat(remmina): add remmina image — failing: Build remmina / Test (linux/amd64), Build remmina / Test (linux/arm64), Build remmina / Gate — run (medium): "Gtk-WARNING: cannot open display" then container exited with code 1
 - #5850 feat(orcaslicer): add orcaslicer image — failing: Build orcaslicer / Test (linux/amd64), Build orcaslicer / Test (linux/arm64), Build orcaslicer / Gate — run (high): orcaslicer: neither DISPLAY nor WAYLAND_DISPLAY is set; a display stack is required
 - #5845 feat(digikam): add digikam image — failing: Build digikam / Test (linux/amd64), Build digikam / Gate — run (high): "digikam: error while loading shared libraries: libX11.so.6: cannot open shared object file"
 - #5840 feat(audacity): add audacity image — failing: Build audacity / Test (linux/amd64), Build audacity / Test (linux/arm64), Build audacity / Gate — run (high): audacity4portable: error while loading shared libraries: libX11.so.6: cannot open shared object file; exit code 127
