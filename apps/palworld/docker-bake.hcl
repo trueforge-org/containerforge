@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // The server is installed by SteamCMD at start, so VERSION tracks the steamcmd base image tag.
-  default = "20180105-5build1"
+  default = "20180105.0.0"
 }
 
 variable "LICENSE" {
