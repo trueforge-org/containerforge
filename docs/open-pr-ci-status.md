@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 166 |
+| retry | 172 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 177 |
-| failed - test | 53 |
+| failed - test | 47 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,12 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5670 | feat(metube): add metube image | retry | test fix pushed (2b7d0a6), rerun CI |
+| #5613 | feat(yourls): add yourls image | retry | test fix pushed (8a5c795), rerun CI |
+| #5580 | feat(redisinsight): add redisinsight image | retry | test fix pushed (1a2a0e0), rerun CI |
+| #5609 | feat(whisper-asr-webservice): add whisper-asr-webservice image | retry | test fix pushed (c5373a4), rerun CI |
+| #5591 | feat(signal-cli-rest-api): add signal-cli-rest-api image | retry | test fix pushed (41f30a7), rerun CI |
+| #5589 | feat(servas): add servas image | retry | test fix pushed (bb28184), rerun CI |
 | #5570 | feat(plaxt): add plaxt image | retry | test fix pushed (aeed70a), rerun CI |
 | #5567 | feat(photoprism): add photoprism image | retry | test fix pushed (83aab58), rerun CI |
 | #5550 | feat(mojopaste): add mojopaste image | retry | test fix pushed (b198dbf), rerun CI |
@@ -694,11 +700,8 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5762 feat(hoobs): add hoobs image — failing: Build Success, Build hoobs / Gate, Build hoobs / Test (linux/amd64), Build hoobs / Test (linux/arm64) — test (medium): "HOOBS listening on port 80." but test waits on TCP 8581; app keeps running (unhandled rejection is non-fatal)
 - #5685 feat(shelfmark): add shelfmark image — failing: Build Success, Build shelfmark / Gate, Build shelfmark / Test (linux/amd64), Build shelfmark / Test (linux/arm64) — test (medium): Shelfmark started and 8084 HTTP/TCP waits passed; file wait #2 test -f /app/shelfmark/frontend-dist deadline exceeded
 - #5681 feat(redm): add redm image — failing: Build Success, Build redm / Gate, Build redm / Test (linux/amd64) — test (medium): amd64 only: healthcheck "curl: (22) ... returned error: 404" so server answers on port; check fails on 404
-- #5670 feat(metube): add metube image — failing: Build Success, Build metube / Gate, Build metube / Test (linux/amd64), Build metube / Test (linux/arm64) — test (high): INFO Listening on 0.0.0.0:8081; file wait test -f /app/ui/dist/metube deadline exceeded
 - #5636 feat(cloudcommander): add cloudcommander image — failing: Build Success, Build cloudcommander / Gate, Build cloudcommander / Test (linux/amd64), Build cloudcommander / Test (linux/arm64) — test (medium): Prints "url: http://localhost:8000/" with no crash; then health wait context deadline exceeded (same on arm64)
-- #5613 feat(yourls): add yourls image — failing: Build Success, Build yourls / Gate, Build yourls / Test (linux/amd64), Build yourls / Test (linux/arm64) — test (high): yourls serving "GET /admin/ 200" repeatedly; failing check "file wait test -f /app/yourls/index.php"
 - #5603 feat(twofauth): add twofauth image — failing: Build Success, Build twofauth / Gate, Build twofauth / Test (linux/amd64), Build twofauth / Test (linux/arm64) — test (medium): php-fpm "entered RUNNING state"; no crash; health wait context deadline exceeded
-- #5580 feat(redisinsight): add redisinsight image — failing: Build Success, Build redisinsight / Gate, Build redisinsight / Test (linux/amd64), Build redisinsight / Test (linux/arm64) — test (medium): Both arches fail on 'file wait #2 test -f /app/redisinsight/redisinsight/ui/dist' (a directory, test -f); no app crash in logs
 - #5536 feat(kitchenowl): add kitchenowl image — failing: Build Success, Build kitchenowl / Gate, Build kitchenowl / Test (linux/amd64), Build kitchenowl / Test (linux/arm64) — test (high): uWSGI "WSGI app 0 ready", "bound to TCP6 address [::]:5000" but test waits on 8080/tcp: port mismatch (both arches)
 - #5364 feat(threadfin): add threadfin image — failing: Build Success, Build threadfin / Gate, Build threadfin / Test (linux/amd64), Build threadfin / Test (linux/arm64) — test (medium): threadfin prints "Web Interface: http://172.17.0.3:34400/web/" and runs; health wait deadline, no startup error
 - #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
@@ -721,11 +724,8 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5654 feat(homepage): add homepage image — failing: Build homepage / Test (linux/amd64), Build homepage / Test (linux/arm64), Build homepage / Gate — test (medium): Homepage runs but rejects healthcheck: Host validation failed for localhost:32769; set HOMEPAGE_ALLOWED_HOSTS
 - #5651 feat(hammond): add hammond image — failing: Build hammond / Test (linux/amd64), Build hammond / Test (linux/arm64), Build hammond / Gate — test (medium): Both arches: Assets Dir /config/assets then GIN serves 'GET / 500' with recovered nil-pointer panic in handler; app listens, / returns 500 (expected 200)
 - #5611 feat(wordpress): add wordpress image — failing: Build wordpress / Test (linux/amd64), Build wordpress / Test (linux/arm64), Build wordpress / Gate — test (medium): App returns "GET / 500" repeatedly; then "health wait docker healthcheck: context deadline exceeded"
-- #5609 feat(whisper-asr-webservice): add whisper-asr-webservice image — failing: Build whisper-asr-webservice / Test (linux/amd64), Build whisper-asr-webservice / Test (linux/arm64), Build whisper-asr-webservice / Gate — test (medium): uvicorn: GET /docs HTTP/1.1 200 and model loaded; health+wait check still failed on port 9000
 - #5604 feat(universal-media-server): add universal-media-server image — failing: Build universal-media-server / Test (linux/amd64), Build universal-media-server / Test (linux/arm64), Build universal-media-server / Gate — test (medium): Universal Media Server Jetty webplayer running; HTTP wait on 9001 deadline exceeded while app keeps running
 - #5601 feat(troddit): add troddit image — failing: Build troddit / Test (linux/amd64), Build troddit / Test (linux/arm64), Build troddit / Gate — test (medium): "Listening on port 3000 url: http://0.0.0.0:3000" on both arches; only internal ECONNREFUSED 127.0.0.1:<port> errors; docker healthcheck times out
-- #5591 feat(signal-cli-rest-api): add signal-cli-rest-api image — failing: Build signal-cli-rest-api / Test (linux/amd64), Build signal-cli-rest-api / Test (linux/arm64), Build signal-cli-rest-api / Gate — test (high): "Started Signal Messenger REST API"; health expects 200 on /v1/health but last observed 204
-- #5589 feat(servas): add servas image — failing: Build servas / Test (linux/amd64), Build servas / Test (linux/arm64), Build servas / Gate — test (medium): App serves "GET /login 200" and "GET / 302"; then "file wait test -f /app/public/build: context deadline exceeded"
 - #5543 feat(maloja): add maloja image — failing: Build maloja / Test (linux/amd64), Build maloja / Test (linux/arm64), Build maloja / Gate — test (medium): arm64: Maloja Listening on *:42010 and running; health wait context deadline exceeded (amd64 log empty)
 - #5514 feat(fastcom-mqtt): add fastcom-mqtt image — failing: Build fastcom-mqtt / Test (linux/amd64), Build fastcom-mqtt / Gate — test (medium): start.sh: 'MQTT_SERVER is not set; nothing to publish to. Idling. Waiting for 3600 seconds...' intentional idle; docker healthcheck times out; amd64 only
 - #5473 feat(shlink-web-client): add shlink-web-client image — failing: Build shlink-web-client / Test (linux/amd64), Build shlink-web-client / Test (linux/arm64), Build shlink-web-client / Gate — test (medium): nginx serves; "GET / HTTP/1.1" 403 (directory index forbidden) against expected 200, both arches
