@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 145 |
+| retry | 151 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 177 |
-| failed - test | 74 |
+| failed - test | 68 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,12 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5368 | feat(truenas-exporter): add truenas-exporter image | retry | rebased onto main for the healthcheck.sh fix (c3e3d2a); rerun CI |
+| #5359 | feat(sshwifty): add sshwifty image | retry | rebased onto main for the healthcheck.sh fix (8fd8d1a); rerun CI |
+| #5358 | feat(sqlite-web): add sqlite-web image | retry | rebased onto main for the healthcheck.sh fix (f39edf9); rerun CI |
+| #5357 | feat(slack-invite): add slack-invite image | retry | rebased onto main for the healthcheck.sh fix (bb35398); rerun CI |
+| #5349 | feat(rcon-webadmin): add rcon-webadmin image | retry | rebased onto main for the healthcheck.sh fix (be2c369); rerun CI |
+| #5279 | feat(cloudflared): add cloudflared image | retry | rebased onto main for the healthcheck.sh fix (eec3a86); rerun CI |
 | #5312 | feat(domoticz): add domoticz image | retry | test fix pushed (dcc194f), not run locally |
 | #5337 | feat(ntfy): add ntfy image | retry | test fix pushed (abcf828), not run locally |
 | #5390 | feat(anope): add anope image | retry | Runtime fix pushed as fd6e0ac on 2026-12-03 (inspircd3 chosen as the protocol module). Build and run on the remote amd64 host: container healthy, databases loaded, services start and retry the placeholder uplink. Real IRC link not tested. |
@@ -686,13 +692,8 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5497 feat(broadcast-box): add broadcast-box image — failing: Build Success, Build broadcast-box / Gate, Build broadcast-box / Test (linux/amd64), Build broadcast-box / Test (linux/arm64) — test (medium): Broadcast-box "Starting HTTP address=:8080" matches wait port; health wait deadline exceeded while app runs
 - #5475 feat(soft-serve): add soft-serve image — failing: Build Success, Build soft-serve / Gate, Build soft-serve / Test (linux/amd64), Build soft-serve / Test (linux/arm64) — test (medium): soft-serve starts HTTP 23232/SSH 23231/Git; health check on 23232 deadline exceeded while app runs
 - #5381 feat(xmrig): add xmrig image — failing: Build Success, Build xmrig / Gate, Build xmrig / Test (linux/amd64), Build xmrig / Test (linux/arm64) — test (high): xmrig running (HTTP API on 37845); healthcheck on 8080 deadline exceeded; app stays up
-- #5368 feat(truenas-exporter): add truenas-exporter image — failing: Build Success, Build truenas-exporter / Gate, Build truenas-exporter / Test (linux/amd64), Build truenas-exporter / Test (linux/arm64) — test (high): graphite_exporter "Listening on address=[::]:9108" (HTTP wait port); test also waits on TCP 9109, which is never served
 - #5364 feat(threadfin): add threadfin image — failing: Build Success, Build threadfin / Gate, Build threadfin / Test (linux/amd64), Build threadfin / Test (linux/arm64) — test (medium): threadfin prints "Web Interface: http://172.17.0.3:34400/web/" and runs; health wait deadline, no startup error
-- #5359 feat(sshwifty): add sshwifty image — failing: Build Success, Build sshwifty / Gate, Build sshwifty / Test (linux/amd64), Build sshwifty / Test (linux/arm64) — test (high): Sshwifty serving: "Request completed: GET /" repeated with no crash; then health wait context deadline exceeded
-- #5358 feat(sqlite-web): add sqlite-web image — failing: Build Success, Build sqlite-web / Gate, Build sqlite-web / Test (linux/amd64), Build sqlite-web / Test (linux/arm64) — test (high): Serving on 0.0.0.0:8080; healthcheck context deadline exceeded
-- #5357 feat(slack-invite): add slack-invite image — failing: Build Success, Build slack-invite / Gate, Build slack-invite / Test (linux/amd64), Build slack-invite / Test (linux/arm64) — test (medium): App serves "GET / 200" repeatedly, then "health wait docker healthcheck: context deadline exceeded"
 - #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
-- #5349 feat(rcon-webadmin): add rcon-webadmin image — failing: Build Success, Build rcon-webadmin / Gate, Build rcon-webadmin / Test (linux/amd64), Build rcon-webadmin / Test (linux/arm64) — test (medium): Node app running: 'RWA_PASSWORD not set, starting without env-based user/server setup' + only DEP0169 warning; healthcheck deadline exceeded both arches
 - #5325 feat(icloudpd): add icloudpd image — failing: Build Success, Build icloudpd / Gate, Build icloudpd / Test (linux/amd64), Build icloudpd / Test (linux/arm64) — test (medium): "Starting web server for WebUI authentication", "Session file does not exist" on both arches: app runs, waits for auth; healthcheck on 8080 times out
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate — test (medium): HTTP GET / on 8080 expected 200, last observed 500; app serving but DB connection errors in log
 - #5922 feat(tasmoadmin): add tasmoadmin image — failing: Build tasmoadmin / Test (linux/amd64), Build tasmoadmin / Test (linux/arm64), Build tasmoadmin / Gate — test (medium): nginx/php serve "GET / 302" and "GET /login 200"; then "file wait test -f /config/data: context deadline exceeded"
@@ -737,7 +738,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5748 feat(fileshelter): add fileshelter image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5091/tcp) — test (high): Serving: "wthttp: 127.0.0.1 GET / HTTP/1.1 200"; then file wait #2 test -f /usr/local/share/fileshelter/approot: context deadline exceeded
 - #5521 feat(gaps): add gaps image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8484/tcp) — test (medium): amd64 log is a HTTP 503 rate-limit (no data); arm64: GapsApplication started on 8484, healthcheck deadline exceeded
 - #5430 feat(gitea): add gitea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 2222/tcp, 3000/tcp) — test (medium): Gitea "Listen: http://0.0.0.0:3000" install page up; healthcheck deadline exceeded while app keeps running
-- #5279 feat(cloudflared): add cloudflared image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 2m0s (ports 20241/tcp) — test (medium): cloudflared idle mode (no tunnel configured); process idles without serving; wait on port 2024 failed
 
 ## failed - unclear
 
