@@ -6,7 +6,7 @@ USER root
 
 # Prebuilt cp39-abi3 wheels exist for amd64 and arm64, so no compiler is needed.
 RUN set -eux; \
-    /app/venv/bin/pip install --no-cache-dir "chromadb==${VERSION}"; \
+    /app/venv/bin/pip install --no-cache-dir "chromadb==${VERSION}" "fastapi==0.115.12" "opentelemetry-instrumentation-fastapi==0.66b3"; \
     test "$(/app/venv/bin/python -c 'import importlib.metadata as m; print(m.version("chromadb"))')" = "${VERSION}"; \
     chown -R root:root /app/venv; \
     chmod -R a+rX /app/venv
