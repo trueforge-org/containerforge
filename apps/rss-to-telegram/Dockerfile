@@ -16,8 +16,10 @@ RUN mkdir -p /app \
 # Keep devDependencies: the prisma CLI is run by start_bot.sh at runtime.
 # UNVERIFIED: Node 26 builds this Node 16 (NestJS 8, Prisma 3) project; if it fails, record it in the PR.
 WORKDIR /app
-# playwright (dev dependency, not used at runtime) postinstall downloads Chromium, which fails on Node 26
-RUN PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm ci \
+# carbon-now-cli (dev dependency, not used at runtime) postinstall runs `playwright install --with-deps`, which calls apt
+# with package names that do not exist on this base. Skip all install scripts, then rebuild only the prisma packages.
+RUN npm ci --ignore-scripts \
+  && npm rebuild @prisma/engines @prisma/client prisma \
   && npm run build \
   && rm -rf /tmp/npm
 
