@@ -9,4 +9,3 @@ http:
   path: /
 filePaths:
 - /app/shorturl/shorturl
-- /usr/share/licenses/shorturl/LICENSE
