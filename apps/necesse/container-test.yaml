@@ -5,4 +5,9 @@ filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
 - /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: head
+  cmd: -n 1 /start.sh
+  expectedOutput: "#!/usr/bin/env bash"
 # UDP 14159 has no probe: the tcp check is TCP-only. Reachability is not tested.
