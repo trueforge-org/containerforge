@@ -43,9 +43,6 @@ RUN \
   mkdir -p /usr/local/lib/curl-impersonate && \
   tar -xzf /tmp/curl-impersonate.tar.gz -C /usr/local/lib/curl-impersonate && \
   patchelf --set-soname libcurl.so.4 /usr/local/lib/curl-impersonate/libcurl-impersonate.so && \
-  echo "**** license files ****" && \
-  mkdir -p /usr/share/licenses/rss-bridge && \
-  cp /app/LICENSE /usr/share/licenses/rss-bridge/ && \
   echo "**** cleanup ****" && \
   apt-get purge -y patchelf && \
   apt-get autoremove -y && \
