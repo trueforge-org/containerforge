@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 246 |
+| retry | 249 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 143 |
+| failed - run | 140 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,9 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5946 | feat(hexchat): add hexchat image | retry | fix pushed (8bbd2c9), rerun CI |
+| #5937 | feat(zigbee2mqtt): add zigbee2mqtt image | retry | fix pushed (1d76efe), rerun CI |
+| #5908 | feat(rtorrent-rutorrent): add rtorrent-rutorrent image | retry | fix pushed (450e221), rerun CI |
 | #5704 | feat(xonotic): add xonotic image | retry | fix pushed (458a2d5), rerun CI |
 | #5842 | feat(calibre): add calibre image | retry | fix pushed (7eaa034), rerun CI |
 | #5945 | feat(aistor): add aistor image | retry | fix pushed (dc48009), rerun CI |
@@ -586,13 +589,10 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5955 feat(organizr): add organizr image — failing: Build Success, Build organizr / Gate, Build organizr / Test (linux/amd64), Build organizr / Test (linux/arm64) — run (high): amd64+arm64: "/start.sh: line 8: php-fpm: command not found"; nginx "[emerg] open() /etc/organizr/nginx.conf failed"
 - #5954 feat(frigate): add frigate image — failing: Build Success, Build frigate / Gate, Build frigate / Test (linux/amd64), Build frigate / Test (linux/arm64) — run (high): ModuleNotFoundError: No module named 'ruamel' (Traceback); container exited with code 1
 - #5950 feat(redmine): add redmine image — failing: Build Success, Build redmine / Gate, Build redmine / Test (linux/amd64), Build redmine / Test (linux/arm64) — run (high): Container exited code 1; Ruby gem loader traceback at startup
-- #5946 feat(hexchat): add hexchat image — failing: Build Success, Build hexchat / Gate, Build hexchat / Test (linux/amd64), Build hexchat / Test (linux/arm64) — run (high): linux_amd64 log: "VNC_PASSWORD is not set; refusing to start an unauthenticated desktop" (arm64 same)
 - #5942 feat(webtop): add webtop image — failing: Build Success, Build webtop / Gate, Build webtop / Test (linux/amd64), Build webtop / Test (linux/arm64) — run (high): "webtop: desktop stack not implemented in this draft" then container exited code 1
 - #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
-- #5937 feat(zigbee2mqtt): add zigbee2mqtt image — failing: Build Success, Build zigbee2mqtt / Gate, Build zigbee2mqtt / Test (linux/amd64), Build zigbee2mqtt / Test (linux/arm64) — run (high): z2m: Error: USB adapter discovery error (spawn udevadm ENOENT); Exiting...; container exited with code 1
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
 - #5910 feat(scrutiny): add scrutiny image — failing: Build Success, Build scrutiny / Gate, Build scrutiny / Test (linux/amd64), Build scrutiny / Test (linux/arm64) — run (high): ConfigValidationError: Database parent directory does not exist (/opt/scrutiny/config)
-- #5908 feat(rtorrent-rutorrent): add rtorrent-rutorrent image — failing: Build Success, Build rtorrent-rutorrent / Gate, Build rtorrent-rutorrent / Test (linux/amd64), Build rtorrent-rutorrent / Test (linux/arm64) — run (high): nginx "[emerg] mkdir() /var/lib/nginx/uwsgi failed (13: Permission denied)"; container exited
 - #5904 feat(rdtclient): add rdtclient image — failing: Build Success, Build rdtclient / Gate, Build rdtclient / Test (linux/amd64), Build rdtclient / Test (linux/arm64) — run (medium): arm64: ".NET SDK not found" (health exit 155); amd64 only "No such image" at container create (infra)
 - #5903 feat(rapidphotodownloader): add rapidphotodownloader image — failing: Build Success, Build rapidphotodownloader / Gate, Build rapidphotodownloader / Test (linux/amd64), Build rapidphotodownloader / Test (linux/arm64) — run (high): FileNotFoundError: /config/.local/share/rapid-photo-downloader; container exited with code 139
 - #5895 feat(obsidian): add obsidian image — failing: Build Success, Build obsidian / Gate, Build obsidian / Test (linux/amd64) — run (high): obsidian: error while loading shared libraries: libatk-1.0.so.0; exited code 127
