@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 172 |
+| retry | 180 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 177 |
-| failed - test | 47 |
+| failed - test | 39 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,14 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5791 | feat(openaudible): add openaudible image | retry | test fix pushed (9a2e0d2), rerun CI |
+| #5788 | feat(octoprint): add octoprint image | retry | test fix pushed (37ae8ff), rerun CI |
+| #5771 | feat(lancache-monolithic): add lancache-monolithic image | retry | test fix pushed (cb4dba1), rerun CI |
+| #5762 | feat(hoobs): add hoobs image | retry | test fix pushed (89b5831), rerun CI |
+| #5685 | feat(shelfmark): add shelfmark image | retry | test fix pushed (f36debf), rerun CI |
+| #5683 | feat(reubah): add reubah image | retry | test fix pushed (7487cb0), rerun CI |
+| #5770 | feat(lancache-dns): add lancache-dns image | retry | test fix pushed (6b2fd11), rerun CI |
+| #5748 | feat(fileshelter): add fileshelter image | retry | test fix pushed (8a51bf7), rerun CI |
 | #5670 | feat(metube): add metube image | retry | test fix pushed (2b7d0a6), rerun CI |
 | #5613 | feat(yourls): add yourls image | retry | test fix pushed (8a5c795), rerun CI |
 | #5580 | feat(redisinsight): add redisinsight image | retry | test fix pushed (1a2a0e0), rerun CI |
@@ -694,11 +702,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5927 feat(thunderbird): add thunderbird image — failing: Build Success, Build thunderbird / Gate, Build thunderbird / Test (linux/amd64) — test (medium): glib/DBus warnings only, app stays up; healthcheck context deadline exceeded
 - #5828 feat(tonido): add tonido image — failing: Build Success, Build tonido / Gate, Build tonido / Test (linux/amd64) — test (high): Tonido: v14.90.0.34042 started; file wait test -f /usr/share/licenses/tonido deadline exceeded
 - #5827 feat(tinymediamanager): add tinymediamanager image — failing: Build Success, Build tinymediamanager / Gate, Build tinymediamanager / Test (linux/arm64) — test (medium): Xvnc/openbox/nginx started, then "file wait test -f /app/tinyMediaManager/tinyMediaManager: context deadline exceeded"
-- #5791 feat(openaudible): add openaudible image — failing: Build Success, Build openaudible / Gate, Build openaudible / Test (linux/amd64) — test (high): Openbox/nginx started, HTTP/TCP waits passed; file wait #4 test -f /usr/share/licenses/openaudible deadline exceeded
-- #5788 feat(octoprint): add octoprint image — failing: Build Success, Build octoprint / Gate, Build octoprint / Test (linux/amd64), Build octoprint / Test (linux/arm64) — test (high): octoprint serving requests on :5000 (PreemptiveCache 200s); failing check "test -f /usr/share/licenses/octoprint"
-- #5771 feat(lancache-monolithic): add lancache-monolithic image — failing: Build Success, Build lancache-monolithic / Gate, Build lancache-monolithic / Test (linux/amd64), Build lancache-monolithic / Test (linux/arm64) — test (medium): nginx config test successful, then "file wait test -f /app/cachedomains: context deadline exceeded"
-- #5762 feat(hoobs): add hoobs image — failing: Build Success, Build hoobs / Gate, Build hoobs / Test (linux/amd64), Build hoobs / Test (linux/arm64) — test (medium): "HOOBS listening on port 80." but test waits on TCP 8581; app keeps running (unhandled rejection is non-fatal)
-- #5685 feat(shelfmark): add shelfmark image — failing: Build Success, Build shelfmark / Gate, Build shelfmark / Test (linux/amd64), Build shelfmark / Test (linux/arm64) — test (medium): Shelfmark started and 8084 HTTP/TCP waits passed; file wait #2 test -f /app/shelfmark/frontend-dist deadline exceeded
 - #5681 feat(redm): add redm image — failing: Build Success, Build redm / Gate, Build redm / Test (linux/amd64) — test (medium): amd64 only: healthcheck "curl: (22) ... returned error: 404" so server answers on port; check fails on 404
 - #5636 feat(cloudcommander): add cloudcommander image — failing: Build Success, Build cloudcommander / Gate, Build cloudcommander / Test (linux/amd64), Build cloudcommander / Test (linux/arm64) — test (medium): Prints "url: http://localhost:8000/" with no crash; then health wait context deadline exceeded (same on arm64)
 - #5603 feat(twofauth): add twofauth image — failing: Build Success, Build twofauth / Gate, Build twofauth / Test (linux/amd64), Build twofauth / Test (linux/arm64) — test (medium): php-fpm "entered RUNNING state"; no crash; health wait context deadline exceeded
@@ -731,12 +734,9 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5473 feat(shlink-web-client): add shlink-web-client image — failing: Build shlink-web-client / Test (linux/amd64), Build shlink-web-client / Test (linux/arm64), Build shlink-web-client / Gate — test (medium): nginx serves; "GET / HTTP/1.1" 403 (directory index forbidden) against expected 200, both arches
 - #5474 feat(slskd): add slskd image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5030/tcp, 50300/tcp, 5031/tcp) — test (high): slskd logs Version 0.26.2.0 up to date, app running; healthcheck context deadline exceeded
 - #5594 feat(snippet-box): add snippet-box image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5000/tcp) — test (medium): app keeps running, logs "errorHandler: ENOENT ... /app/snippet-box/public/index.html" per request; health deadline both arches
-- #5683 feat(reubah): add reubah image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8081/tcp) — test (high): Server starting on :8081; GET / requests served 200; file wait test -f /app/templates deadline exceeded
 - #5898 feat(pihole): add pihole image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 53/tcp, 8080/tcp) — test (medium): FTL started, config written, certs generated, no crash; webserver on ports 80/443 while test waits on 53 and 8080; healthcheck timeout
 - #5841 feat(boinc): add boinc image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 31416/tcp) — test (high): Both arches: boinc client runs ('Initialization completed', 'Running CPU benchmarks', 'Benchmark results'); docker healthcheck deadline exceeded
 - #5823 feat(tanoshi): add tanoshi image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8080/tcp) — test (medium): tanoshi keeps running (periodic updates logged); http wait "GET / expected status 200, last observed 404" both arches
-- #5770 feat(lancache-dns): add lancache-dns image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 53/tcp) — test (medium): BIND: all zones loaded, running; health+wait check failed on port 53/tcp
-- #5748 feat(fileshelter): add fileshelter image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5091/tcp) — test (high): Serving: "wthttp: 127.0.0.1 GET / HTTP/1.1 200"; then file wait #2 test -f /usr/local/share/fileshelter/approot: context deadline exceeded
 - #5521 feat(gaps): add gaps image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8484/tcp) — test (medium): amd64 log is a HTTP 503 rate-limit (no data); arm64: GapsApplication started on 8484, healthcheck deadline exceeded
 
 ## failed - unclear
