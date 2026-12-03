@@ -4,9 +4,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 ARG TARGETARCH
 ARG SHA256
-# UNVERIFIED: upstream DL_URL is http. Check whether https works; SHA256 pins the content either way.
-# UNVERIFIED: upstream start-server.sh scrapes a tar.gz link from DL_URL, so confirm this URL is the archive itself.
-ARG DL_URL=http://www.urbanterror.info/downloads/software/urt/43/UrbanTerror43_ded.tar.gz
+# The www.urbanterror.info download page only serves an HTML page with a session key link, so the pinned full release zip from the official mirror is used instead.
+ARG DL_URL=https://mirror2.urbanterror.info/UrbanTerror434_full.zip
 
 USER root
 
@@ -14,21 +13,22 @@ USER root
 RUN test "${TARGETARCH}" = "amd64"
 
 # UNVERIFIED: curl and ca-certificates are assumed to come from the base image. Check with apt-cacher or dpkg -l.
-# UNVERIFIED: apt package name libsdl2-2.0-0 on 26.04 (apt-cache policy).
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        libsdl2-2.0-0 && \
+        libsdl2-2.0-0 \
+        unzip && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 # Download the game, verify it against the pinned sha256, and extract it to /app.
 # /app is read-only at runtime, so start.sh copies the server config into /config and never writes here.
-# UNVERIFIED: tarball layout (--strip-components=1). List the archive once before relying on it.
-RUN curl -fL -o /tmp/UrbanTerror.tar.gz "${DL_URL}" && \
-    echo "${SHA256}  /tmp/UrbanTerror.tar.gz" | sha256sum -c - && \
-    mkdir -p /app && \
-    tar xzf /tmp/UrbanTerror.tar.gz -C /app --strip-components=1 && \
-    rm -f /tmp/UrbanTerror.tar.gz && \
+# The zip holds a single UrbanTerror43/ folder, which becomes /app. Windows, macOS and 32-bit binaries are skipped.
+RUN curl -fL -o /tmp/UrbanTerror.zip "${DL_URL}" && \
+    echo "${SHA256}  /tmp/UrbanTerror.zip" | sha256sum -c - && \
+    unzip -q /tmp/UrbanTerror.zip -d /tmp/urt \
+        -x "UrbanTerror43/*.exe" "UrbanTerror43/*.i386" "UrbanTerror43/Quake3-UrT.app/*" "UrbanTerror43/Quake3-UrT.x86_64" && \
+    mv /tmp/urt/UrbanTerror43 /app && \
+    rm -rf /tmp/UrbanTerror.zip /tmp/urt && \
     chown -R root:root /app && \
     chmod -R go-w /app && \
     chmod 0755 /app/Quake3-UrT-Ded.x86_64
