@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/wizarr/.venv/bin/gunicorn
 - /app/wizarr/app
-- /usr/share/licenses/wizarr/LICENSE
