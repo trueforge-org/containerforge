@@ -32,10 +32,12 @@ RUN \
 # create a service user or start a service. Check both in the first build, and do not run them in the image.
 RUN \
   echo "**** copy install tree to /app ****" && \
-  install_dir="$(dirname "$(dpkg -L lyrionmusicserver | grep -m1 '/slimserver\.pl$')")" && \
-  echo "lms tree: ${install_dir}" && \
   mkdir -p /app/lyrion-music-server /config && \
-  cp -a "${install_dir}/." /app/lyrion-music-server/ && \
+  cp -a /usr/share/squeezeboxserver/. /app/lyrion-music-server/ && \
+  cp -a /etc/squeezeboxserver/. /app/lyrion-music-server/ && \
+  cp -a /usr/sbin/squeezeboxserver-scanner /app/lyrion-music-server/scanner.pl && \
+  cp -a /usr/sbin/squeezeboxserver-resized /app/lyrion-music-server/gdresized.pl && \
+  cp -a /usr/sbin/squeezeboxserver /app/lyrion-music-server/slimserver.pl && \
   mkdir -p /usr/share/licenses/lyrion-music-server && \
   cp /usr/share/doc/lyrionmusicserver/copyright /usr/share/licenses/lyrion-music-server/copyright && \
   echo "**** cleanup ****" && \
