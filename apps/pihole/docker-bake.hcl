@@ -14,9 +14,10 @@ variable "FTL_VERSION" {
   default = "v6.9"
 }
 
-// UNVERIFIED: the pi-hole core ref for this image is not confirmed. The build fails while this is empty.
+// pi-hole core release used by docker-pi-hole 2026.11.0. Upstream release builds resolve "master" to the latest
+// core release, which was v6.6 (published 2026-11-11T19:20Z, before the 2026.11.0 image at 19:38Z).
 variable "PIHOLE_CORE_REF" {
-  default = ""
+  default = "v6.6"
 }
 
 variable "LICENSE" {
