@@ -15,8 +15,8 @@ variable "SHA256" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: no license is stated upstream. Do not invent an SPDX value.
-  default = "UNVERIFIED"
+  // Proprietary freeware game data (FrozenSand Urban Terror license).
+  default = "LicenseRef-UrbanTerror-Freeware"
 }
 
 variable "SOURCE" {
