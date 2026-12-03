@@ -21,3 +21,4 @@ env:
 volumes: []
 # Kubernetes API and VolumeSnapshot CRDs are cluster prerequisites, not ContainerForge apps.
 dependencies: []
+requires-kubernetes: true
