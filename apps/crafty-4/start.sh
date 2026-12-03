@@ -20,12 +20,22 @@ rm -rf "${RUN_DIR}"
 mkdir -p "${RUN_DIR}/app"
 for entry in "${CRAFTY_SRC}"/*; do
     name="$(basename "${entry}")"
-    if [[ "${name}" != "app" ]]; then
+    if [[ "${name}" != "app" && "${name}" != "main.py" ]]; then
         ln -s "${entry}" "${RUN_DIR}/${name}"
     fi
 done
+# Crafty takes its application path from realpath(main.py), so main.py must be a real copy here.
+# A symlink would send its logs and migration status writes back to the read-only /app/crafty.
+cp -f "${CRAFTY_SRC}/main.py" "${RUN_DIR}/main.py"
 for entry in "${CRAFTY_SRC}"/app/*; do
-    ln -s "${entry}" "${RUN_DIR}/app/$(basename "${entry}")"
+    name="$(basename "${entry}")"
+    if [[ "${name}" != "migrations" ]]; then
+        ln -s "${entry}" "${RUN_DIR}/app/${name}"
+    fi
+done
+mkdir -p "${RUN_DIR}/app/migrations"
+for entry in "${CRAFTY_SRC}"/app/migrations/*; do
+    ln -s "${entry}" "${RUN_DIR}/app/migrations/$(basename "${entry}")"
 done
 ln -s "${CONFIG_DIR}" "${RUN_DIR}/app/config"
 for dir in servers logs import backups; do
