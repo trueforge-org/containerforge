@@ -7,6 +7,15 @@ FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d2
 ARG VERSION
 ARG MAVEN_VERSION=3.9.6
 
+USER root
+
+# The java17 base ships only a JRE (no javac), so install a JDK for the compile step
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates ca-certificates-java openjdk-17-jdk-headless \
+ && rm -rf /var/lib/apt/lists/*
+
+USER apps
+
 RUN mkdir -p /tmp/maven /tmp/src \
  # Maven, verified against the SHA-512 published by Apache
  && curl -fsSL -o /tmp/maven.tgz \
@@ -25,7 +34,8 @@ WORKDIR /tmp/src
 
 # same flags as the upstream packaging image's builder stage
 RUN cp build.properties.example build.properties \
- && HOME=/tmp PATH="/tmp/maven/bin:${PATH}" mvn -B compile war:war \
+ && export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-$(dpkg --print-architecture)" \
+ && HOME=/tmp PATH="/tmp/maven/bin:${JAVA_HOME}/bin:${PATH}" MAVEN_OPTS="--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED" mvn -B compile war:war \
       -Dhttps.protocols=TLSv1.2 \
       -Dmaven.buildNumber.doCheck=false \
       -Dmaven.buildNumber.doUpdate=false
@@ -55,8 +65,6 @@ RUN mkdir -p /app/tomcat /app/war /tmp/tomcat-dl \
 
 COPY --from=build /tmp/src/target/ZY.war /app/war/ROOT.war
 
-# UNVERIFIED: the license is in WebContent/license.html per the upstream README; confirm the path
-COPY --from=build /tmp/src/WebContent/license.html /usr/share/licenses/pretend-youre-xyzzy/license.html
 
 # run as 568
 USER apps
