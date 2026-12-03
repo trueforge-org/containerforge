@@ -13,7 +13,8 @@ USER root
 ENV \
   HOME=/tmp \
   NEXT_TELEMETRY_DISABLED=1 \
-  npm_config_cache=/tmp/npm
+  npm_config_cache=/tmp/npm \
+  PATH=/opt/node/bin:${PATH}
 
 RUN echo "*** Installing Node ${NODE_VERSION} ***" && \
   case "${TARGETARCH}" in \
