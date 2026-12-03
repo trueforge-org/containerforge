@@ -20,7 +20,7 @@ RUN \
   PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install --no-cache-dir "plextraktsync==${VERSION}" && \
   /app/venv/bin/pip show plextraktsync | grep -x "Version: ${VERSION}" > /dev/null && \
   echo "**** licence ****" && \
-  lic="$(find /app/venv/lib -path '*plextraktsync-*.dist-info/*' -iname 'LICENSE*' | head -n 1)" && \
+  lic="$(find /app/venv/lib -path '*plextraktsync-*.dist-info/*' -type f -iname 'LICENSE*' | head -n 1)" && \
   test -n "${lic}" && \
   install -D -m 0644 "${lic}" /usr/share/licenses/plextraktsync/LICENSE && \
   echo "**** permissions and config dir ****" && \
