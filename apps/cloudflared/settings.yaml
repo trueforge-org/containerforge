@@ -1,14 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
 schema_version: 1
 upstream_env_url: "https://github.com/cloudflare/cloudflared"
-ports:
-  - port: 20241
-    protocol: tcp
-    required: false
+ports: []
 env:
   - name: TUNNEL_TOKEN
     default: ""
-    required: false
+    required: false      # without it the container idles with a log message (see start.sh)
   - name: TUNNEL_TOKEN_FILE
     default: ""
     required: false
@@ -22,7 +19,7 @@ env:
     default: "auto"
     required: false
   - name: TUNNEL_EDGE_IP_VERSION
-    default: ""
+    default: ""        # unset: cloudflared uses its own default
     required: false
   - name: TZ
     default: "Etc/UTC"
