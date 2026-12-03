@@ -7,5 +7,5 @@ http:
   path: /
 filePaths:
 - /app/rss-proxy.jar
-- /app/public
+- /app/public/index.html
 - /start.sh
