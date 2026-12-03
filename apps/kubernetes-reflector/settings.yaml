@@ -11,3 +11,4 @@ env:
     required: false
 volumes: []
 dependencies: []
+requires-kubernetes: true
