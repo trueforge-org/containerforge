@@ -16,7 +16,8 @@ USER root
 
 COPY defaults/requirements.txt /tmp/requirements.txt
 
-# Build deps are needed because lxml 4.3.2 has no wheel for this Python (UNVERIFIED). They are purged in the same RUN.
+# Build deps are needed because lxml 4.9.4 may have no wheel for this Python (UNVERIFIED). They are purged in the same RUN.
+# owi2plex is installed with --no-deps because its exact requires_dist pins (click 7.0, lxml 4.3.2, pyyaml 5.1.2) conflict with requirements.txt; requirements.txt owns the dependency set.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential \
         libxml2-16 \
@@ -25,6 +26,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         libxslt1.1 \
     && /app/venv/bin/pip install --no-cache-dir \
         --requirement /tmp/requirements.txt \
+    && /app/venv/bin/pip install --no-cache-dir --no-deps \
         "owi2plex==${VERSION}" \
     && apt-get purge -y --auto-remove build-essential libxml2-dev libxslt1-dev \
     && rm -rf /var/lib/apt/lists/* /tmp/*
