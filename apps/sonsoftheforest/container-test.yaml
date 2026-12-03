@@ -7,8 +7,12 @@ mainRunner:
   enabled: false
 runners:
 - entrypoint: test -x /usr/games/steamcmd
-- entrypoint: sh -c "command -v wine64 && command -v Xvfb"
-  # command -v prints the path of each binary, so the output contains the name (not run).
+- entrypoint: which
+  # which prints the path of each binary, so the output contains the name (not run).
+  cmd: wine64
   expectedOutput: "wine64"
+- entrypoint: which
+  cmd: Xvfb
+  expectedOutput: "Xvfb"
 filePaths:
 - /start.sh
