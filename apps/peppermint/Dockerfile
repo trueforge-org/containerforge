@@ -24,6 +24,7 @@ RUN \
   echo "**** build api ****" && \
   cd /app/peppermint/apps/api && \
   npm install --legacy-peer-deps && \
+  npm install --legacy-peer-deps --no-save @types/imap@0.8.42 @types/mailparser@3.4.5 && \
   npx prisma generate && \
   npm run build && \
   echo "**** build client ****" && \
