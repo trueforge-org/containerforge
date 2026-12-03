@@ -48,9 +48,6 @@ RUN \
   mkdir -p /usr/lib/python3/dist-packages/htdocs && \
   rm -rf /usr/lib/python3/dist-packages/htdocs/plugins && \
   ln -s /config/plugins /usr/lib/python3/dist-packages/htdocs/plugins && \
-  echo "**** licence ****" && \
-  mkdir -p /usr/share/licenses/openwebrx && \
-  cp /usr/share/doc/openwebrx/copyright /usr/share/licenses/openwebrx/ && \
   echo "**** cleanup ****" && \
   apt-get clean && \
   rm -rf /tmp/* /var/lib/apt/lists/*
