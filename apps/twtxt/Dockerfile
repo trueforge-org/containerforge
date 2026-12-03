@@ -19,8 +19,6 @@ RUN make deps \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 COPY --from=build --chmod=0755 /src/twtd /app/twtd
-# UNVERIFIED: LICENSE file name in the tag
-COPY --from=build /src/LICENSE /usr/share/licenses/twtxt/LICENSE
 
 USER apps
 COPY --chmod=0755 . /
