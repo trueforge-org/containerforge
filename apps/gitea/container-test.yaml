@@ -3,7 +3,6 @@
 timeoutSeconds: 180
 tcp:
 - port: '3000'
-- port: '2222'
 
 filePaths:
 - /start.sh
