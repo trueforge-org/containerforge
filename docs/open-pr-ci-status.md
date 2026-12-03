@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+
 | #5761 | feat(h5ai): add h5ai image | retry | fix pushed (16201cd), rerun CI |
 | #5707 | feat(crafty-4): add crafty-4 image | retry | fix pushed (7c2aa23), rerun CI |
 | #5904 | feat(rdtclient): add rdtclient image | retry | fix pushed (ef3b02e), rerun CI |
