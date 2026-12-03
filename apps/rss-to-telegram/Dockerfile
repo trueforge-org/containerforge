@@ -17,9 +17,11 @@ RUN mkdir -p /app \
 # UNVERIFIED: Node 26 builds this Node 16 (NestJS 8, Prisma 3) project; if it fails, record it in the PR.
 WORKDIR /app
 # carbon-now-cli (dev dependency, not used at runtime) postinstall runs `playwright install --with-deps`, which calls apt
-# with package names that do not exist on this base. Skip all install scripts, then rebuild only the prisma packages.
+# with package names that do not exist on this base. Skip all install scripts, rebuild only the prisma packages, then
+# generate the prisma client (normally done by the skipped @prisma/client postinstall) so tsc finds its types.
 RUN npm ci --ignore-scripts \
   && npm rebuild @prisma/engines @prisma/client prisma \
+  && ./node_modules/.bin/prisma generate \
   && npm run build \
   && rm -rf /tmp/npm
 
@@ -37,8 +39,6 @@ COPY --from=build /app /app
 
 # start_bot.sh writes config/... relative to /app. Point that at /config, which is the only writable path at runtime.
 RUN ln -sfn /config /app/config \
-  && mkdir -p /usr/share/licenses/rss-to-telegram \
-  && cp /app/LICENSE /usr/share/licenses/rss-to-telegram/LICENSE \
   && chown -R root:root /app && chmod -R 755 /app
 
 ENV HOME=/config TZ=Etc/UTC
