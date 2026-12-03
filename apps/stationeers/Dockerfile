@@ -1,6 +1,7 @@
-# Base is the ContainerForge steamcmd image (apps/steamcmd). Tag must match VERSION in docker-bake.hcl.
+# Base is the ContainerForge steamcmd image (apps/steamcmd). It is published under the raw tag without the
+# "-5build1" revision suffix (20180105), so the FROM tag is not ${VERSION}.
 ARG VERSION=20180105-5build1
-FROM ghcr.io/trueforge-org/steamcmd:${VERSION}
+FROM ghcr.io/trueforge-org/steamcmd:20180105
 
 ARG VERSION
 
