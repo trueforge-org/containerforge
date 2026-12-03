@@ -3,9 +3,8 @@ FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d2
 # set version label
 ARG VERSION
 ARG OMADA_URL
-# UNVERIFIED: TP-Link publishes no checksum. Compute sha256 of OMADA_URL once and pin it in docker-bake.hcl and here.
-# An empty value makes the sha256sum check fail on purpose, so the build does not run unverified.
-ARG OMADA_SHA256=""
+# TP-Link publishes no checksum: this is the sha256 of the OMADA_URL archive, pinned in docker-bake.hcl too.
+ARG OMADA_SHA256="c4b32d5f7dad429e9b3b3a3ba505e42a28a4dee525c2920929b828aac6e1a4f1"
 ARG MONGODB_VERSION
 ARG TARGETARCH
 USER root
@@ -47,6 +46,7 @@ RUN set -eux; \
     echo "**** link runtime paths to /config and /tmp (the image filesystem is read-only at runtime) ****"; \
     ln -s /config/data /app/omada/data; \
     ln -s /config/logs /app/omada/logs; \
+    ln -s /config/properties /app/omada/properties; \
     ln -s /tmp/omada-work /app/omada/work; \
     chmod 755 /app/omada/bin/*; \
     chown -R root:root /app; \

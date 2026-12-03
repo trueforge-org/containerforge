@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=mbentley/omada-controller versioning=loose
-  default = "6.3.0.112"
+  default = "6.3.0.111"
 }
 
 variable "MONGODB_VERSION" {
@@ -21,8 +21,8 @@ variable "OMADA_URL" {
 }
 
 variable "OMADA_SHA256" {
-  // UNVERIFIED: empty until the sha256 of OMADA_URL is computed and pinned, the build fails until then
-  default = ""
+  // TP-Link publishes no checksum: computed from the OMADA_URL archive (v6.3.0.111), keep in sync with OMADA_URL
+  default = "c4b32d5f7dad429e9b3b3a3ba505e42a28a4dee525c2920929b828aac6e1a4f1"
 }
 
 variable "LICENSE" {
