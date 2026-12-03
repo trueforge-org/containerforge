@@ -7,6 +7,7 @@
 - Treat this repo as **one app per folder** under `apps/<app>/` plus shared assets in `include/`.
 - Scope every change to the smallest possible surface area for the affected app. Most changes MUST stay inside the same `apps/<app>/` directory.
 - No unrelated refactors, no formatting-only edits, no dependency additions unless required for the task.
+- If an app needs specific credentials to start (for example a root password, a VNC password or an admin login), ship placeholder credentials in the app's defaults so the container can start and be tested on its own. Use clearly labelled placeholder values, never real secrets.
 - Do NOT add annotation comments such as `# UNVERIFIED:` or `# narrowed:` to Dockerfiles, start scripts, `docker-bake.hcl`, `settings.yaml` or `container-test.yaml`. Put open questions and what was not tested in the PR description instead.
 - Use Conventional Commits style for commit messages and PR titles.
 - Never commit secrets, tokens, or `.env` files.
