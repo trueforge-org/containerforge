@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 180 |
+| retry | 186 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 177 |
-| failed - test | 39 |
+| failed - test | 33 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,12 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5828 | feat(tonido): add tonido image | retry | test fix pushed (1af7fa2), rerun CI |
+| #5922 | feat(tasmoadmin): add tasmoadmin image | retry | test fix pushed (107329f), rerun CI |
+| #5917 | feat(sonsoftheforest): add sonsoftheforest image | retry | test fix pushed (bdb426e), rerun CI |
+| #5911 | feat(scrypted): add scrypted image | retry | test fix pushed (8629e12), rerun CI |
+| #5809 | feat(ring-mqtt): add ring-mqtt image | retry | test fix pushed (1b4d476), rerun CI |
+| #5806 | feat(prusaslicer-novnc): add prusaslicer-novnc image | retry | test fix pushed (57f94da), rerun CI |
 | #5791 | feat(openaudible): add openaudible image | retry | test fix pushed (9a2e0d2), rerun CI |
 | #5788 | feat(octoprint): add octoprint image | retry | test fix pushed (37ae8ff), rerun CI |
 | #5771 | feat(lancache-monolithic): add lancache-monolithic image | retry | test fix pushed (cb4dba1), rerun CI |
@@ -700,7 +706,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 The app runs: its container logs show it starting and serving (or waiting for a service it should reach), but the test or healthcheck fails.
 
 - #5927 feat(thunderbird): add thunderbird image — failing: Build Success, Build thunderbird / Gate, Build thunderbird / Test (linux/amd64) — test (medium): glib/DBus warnings only, app stays up; healthcheck context deadline exceeded
-- #5828 feat(tonido): add tonido image — failing: Build Success, Build tonido / Gate, Build tonido / Test (linux/amd64) — test (high): Tonido: v14.90.0.34042 started; file wait test -f /usr/share/licenses/tonido deadline exceeded
 - #5827 feat(tinymediamanager): add tinymediamanager image — failing: Build Success, Build tinymediamanager / Gate, Build tinymediamanager / Test (linux/arm64) — test (medium): Xvnc/openbox/nginx started, then "file wait test -f /app/tinyMediaManager/tinyMediaManager: context deadline exceeded"
 - #5681 feat(redm): add redm image — failing: Build Success, Build redm / Gate, Build redm / Test (linux/amd64) — test (medium): amd64 only: healthcheck "curl: (22) ... returned error: 404" so server answers on port; check fails on 404
 - #5636 feat(cloudcommander): add cloudcommander image — failing: Build Success, Build cloudcommander / Gate, Build cloudcommander / Test (linux/amd64), Build cloudcommander / Test (linux/arm64) — test (medium): Prints "url: http://localhost:8000/" with no crash; then health wait context deadline exceeded (same on arm64)
@@ -710,16 +715,11 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
 - #5325 feat(icloudpd): add icloudpd image — failing: Build Success, Build icloudpd / Gate, Build icloudpd / Test (linux/amd64), Build icloudpd / Test (linux/arm64) — test (medium): "Starting web server for WebUI authentication", "Session file does not exist" on both arches: app runs, waits for auth; healthcheck on 8080 times out
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate — test (medium): HTTP GET / on 8080 expected 200, last observed 500; app serving but DB connection errors in log
-- #5922 feat(tasmoadmin): add tasmoadmin image — failing: Build tasmoadmin / Test (linux/amd64), Build tasmoadmin / Test (linux/arm64), Build tasmoadmin / Gate — test (medium): nginx/php serve "GET / 302" and "GET /login 200"; then "file wait test -f /config/data: context deadline exceeded"
-- #5917 feat(sonsoftheforest): add sonsoftheforest image — failing: Build sonsoftheforest / Test (linux/amd64), Build sonsoftheforest / Gate — test (high): No container started; runner check: expected 'wine64' not found in output '-v: 1: Syntax error: Unterminated quoted string' (bad test command quoting)
-- #5911 feat(scrypted): add scrypted image — failing: Build scrypted / Test (linux/amd64), Build scrypted / Test (linux/arm64), Build scrypted / Gate — test (medium): "Scrypted server starting ... Scrypted Server (Local): https://localhost:10443/" with no crash; then file wait #1 context deadline exceeded
 - #5856 feat(archivebox): add archivebox image — failing: Build archivebox / Test (linux/amd64), Build archivebox / Test (linux/arm64), Build archivebox / Gate — test (medium): amd64: "Uvicorn running on http://0.0.0.0:5797" yet health wait times out; arm64 shows sonic/cargo install traceback but amd64 proves app serves
 - #5835 feat(xen-orchestra): add xen-orchestra image — failing: Build xen-orchestra / Test (linux/amd64), Build xen-orchestra / Test (linux/arm64), Build xen-orchestra / Gate — test (medium): xo-server ran and set up routes/plugins; healthcheck context deadline exceeded, EACCES on audit mkdir only
 - #5834 feat(wisemapping): add wisemapping image — failing: Build wisemapping / Test (linux/amd64), Build wisemapping / Test (linux/arm64), Build wisemapping / Gate — test (high): Both arches: 'Started Application in 7.4 seconds' (Spring Boot, HSQLDB) then docker healthcheck wait context deadline exceeded
 - #5812 feat(rss-proxy): add rss-proxy image — failing: Build rss-proxy / Test (linux/amd64), Build rss-proxy / Test (linux/arm64), Build rss-proxy / Gate — test (medium): Feedless/Logback startup banner with no crash; then file wait #2 test -f /app/public: context deadline exceeded
 - #5811 feat(root): add root image — failing: Build root / Test (linux/amd64), Build root / Gate — test (high): Jupyter server listening on 127.0.0.1:8888; healthcheck context deadline exceeded
-- #5809 feat(ring-mqtt): add ring-mqtt image — failing: Build ring-mqtt / Test (linux/amd64), Build ring-mqtt / Test (linux/arm64), Build ring-mqtt / Gate — test (high): "[webrtc] listen udp ... 8555" and "[api] listen addr=127.0.0.1:1984" then "file wait test -f /usr/share/licenses/ring-mqtt: context deadline exceeded"
-- #5806 feat(prusaslicer-novnc): add prusaslicer-novnc image — failing: Build prusaslicer-novnc / Test (linux/amd64), Build prusaslicer-novnc / Test (linux/arm64), Build prusaslicer-novnc / Gate — test (high): Openbox/nginx started, HTTP/TCP waits passed; file wait #3 test -f /usr/share/licenses/prusaslicer-novnc deadline exceeded
 - #5801 feat(phpldapadmin): add phpldapadmin image — failing: Build phpldapadmin / Test (linux/amd64), Build phpldapadmin / Test (linux/arm64), Build phpldapadmin / Gate — test (medium): App serves requests: GET /login returns 500; health expects 200 ("last observed 500"); "LDAP_HOST is not set" warning
 - #5773 feat(lemur-cfssl): add lemur-cfssl image — failing: Build lemur-cfssl / Test (linux/amd64), Build lemur-cfssl / Test (linux/arm64), Build lemur-cfssl / Gate — test (high): Now listening on 0.0.0.0:8888; healthcheck context deadline exceeded
 - #5668 feat(mealie): add mealie image — failing: Build mealie / Test (linux/amd64), Build mealie / Test (linux/arm64), Build mealie / Gate — test (high): mealie "Uvicorn running on socket ('::', 9000)" and "GET /api/app/about 200"; failing check "file wait test -f /nltk_data"
