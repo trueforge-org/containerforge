@@ -9,4 +9,3 @@ http:
   path: /
 filePaths:
 - /app/flowise/node_modules/.bin/flowise
-- /usr/share/licenses/flowise/LICENSE.md
