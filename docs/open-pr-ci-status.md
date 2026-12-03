@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 232 |
+| retry | 233 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 157 |
+| failed - run | 156 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5423 | feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image | retry | fix pushed (b7414a5), rerun CI |
 | #5661 | feat(kromgo): add kromgo image | retry | fix pushed (dc28bdc), rerun CI |
 | #5663 | feat(leaf2mqtt): add leaf2mqtt image | retry | fix pushed (b680095), rerun CI |
 | #5652 | feat(hasty-paste): add hasty-paste image | retry | fix pushed (d45cb30), rerun CI |
@@ -699,7 +700,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5508 feat(dashmachine): add dashmachine image — failing: Build dashmachine / Test (linux/amd64), Build dashmachine / Test (linux/arm64), Build dashmachine / Gate — run (high): gunicorn "Worker failed to boot"; Shutting down: Master; container exited with code 3
 - #5507 feat(dailynotes): add dailynotes image — failing: Build dailynotes / Test (linux/amd64), Build dailynotes / Test (linux/arm64), Build dailynotes / Gate — run (high): Error: Failed to find Flask application in module server; No such command db; exited code 1
 - #5433 feat(googlephotossync): add googlephotossync image — failing: Build googlephotossync / Test (linux/amd64), Build googlephotossync / Test (linux/arm64), Build googlephotossync / Gate — run (medium): Printed version 3.2.5 then health wait: container exited with code 0
-- #5423 feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image — failing: Build dell-idrac-fan-controller / Test (linux/amd64), Build dell-idrac-fan-controller / Test (linux/arm64), Build dell-idrac-fan-controller / Gate — run (high): "Invalid configuration, the container will not start. Add --device=/dev/ipmi0"
 - #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
 - #5405 feat(calendarr): add calendarr image — failing: Build calendarr / Test (linux/amd64), Build calendarr / Test (linux/arm64), Build calendarr / Gate — run (high): "Configuration error. Invalid configuration. DISCORD_WEBHOOK_URL is required when USE_DISCORD is true"
 - #5400 feat(avorion): add avorion image — failing: Build avorion / Test (linux/amd64), Build avorion / Gate — run (high): "Error: Avorion Steam app id is not verified yet; refusing to start."; container exited with code 1
