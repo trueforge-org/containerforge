@@ -2,9 +2,10 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 
 # renovate: datasource=pypi depName=owi2plex versioning=pep440
 ARG VERSION=0.1a14
-# UNVERIFIED: supercronic version is not pinned yet. Set it from the aptible/supercronic release (with its sha256)
-# before building. No default is set on purpose, so the build fails until it is chosen.
+# Set from docker-bake.hcl (supercronic release digests). With an empty value the build fails closed.
 ARG SUPERCRONIC_VERSION
+ARG SUPERCRONIC_SHA256_AMD64=""
+ARG SUPERCRONIC_SHA256_ARM64=""
 ARG TARGETARCH
 
 ENV \
@@ -16,7 +17,7 @@ USER root
 
 COPY defaults/requirements.txt /tmp/requirements.txt
 
-# Build deps are needed because lxml 4.9.4 may have no wheel for this Python (UNVERIFIED). They are purged in the same RUN.
+# Build deps are kept as a fallback for any pin without a wheel. They are purged in the same RUN.
 # owi2plex is installed with --no-deps because its exact requires_dist pins (click 7.0, lxml 4.3.2, pyyaml 5.1.2) conflict with requirements.txt; requirements.txt owns the dependency set.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential \
@@ -32,16 +33,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* /tmp/*
 
 # Scheduler that runs as a normal user (no root needed, unlike the Debian cron daemon).
-# UNVERIFIED: the asset name and the checksum check are not set up yet.
 RUN set -eux; \
+    case "${TARGETARCH}" in \
+        amd64) sha="${SUPERCRONIC_SHA256_AMD64}" ;; \
+        arm64) sha="${SUPERCRONIC_SHA256_ARM64}" ;; \
+        *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
     curl -fsSL -o /usr/local/bin/supercronic \
-        "https://github.com/aptible/supercronic/releases/download/v${SUPERCRONIC_VERSION}/supercronic-linux-${TARGETARCH}"; \
-    chmod 0755 /usr/local/bin/supercronic
-
-# License from the installed wheel metadata. UNVERIFIED: the wheel may not ship a LICENSE file.
-RUN set -eux; \
-    mkdir -p /usr/share/licenses/owi2plex; \
-    cp /app/venv/lib/python3*/site-packages/owi2plex-${VERSION}.dist-info/LICENSE* /usr/share/licenses/owi2plex/; \
+        "https://github.com/aptible/supercronic/releases/download/${SUPERCRONIC_VERSION}/supercronic-linux-${TARGETARCH}"; \
+    echo "${sha}  /usr/local/bin/supercronic" | sha256sum -c -; \
+    chmod 0755 /usr/local/bin/supercronic; \
     chown -R root:root /app && chmod -R 755 /app
 
 USER apps

@@ -1,9 +1,9 @@
 # Pins copied from owi2plex 0.1a14 requires_dist (PyPI). The Dockerfile installs owi2plex itself at the same version.
-# UNVERIFIED: these 2019-era pins may not install on the Python 3.15 base. Record any change in the PR.
+# The 2019-era pins were raised where they had no Python 3.15 wheel (lxml 6.2.1, pyyaml 6.0.4, future 1.0.0); lxml 4.9.4 failed to build from source on 3.15.
 # UNVERIFIED: hashes are not added yet. Add them from the PyPI digests and switch to --require-hashes.
 click==7.1.2
 requests==2.34.2
-lxml==4.9.4
-future==0.18.3
-# pyyaml 5.4.1 has no wheel for this Python and its sdist fails to build (build_ext has no cython_sources). 6.0.3 is the first 6.x release that builds here (UNVERIFIED: not built).
-pyyaml==6.0.3
+lxml==6.2.1
+future==1.0.0
+# pyyaml 5.4.1 has no wheel for this Python and its sdist fails to build. 6.0.4 ships cp315 wheels for amd64 and arm64.
+pyyaml==6.0.4
