@@ -5,4 +5,3 @@ tcp:
 - port: '8080'
 filePaths:
 - /app/mojopaste/script/mojopaste
-- /app/mojopaste/lib
