@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 269 |
+| retry | 270 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 120 |
+| failed - run | 119 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5761 | feat(h5ai): add h5ai image | retry | fix pushed (16201cd), rerun CI |
 | #5707 | feat(crafty-4): add crafty-4 image | retry | fix pushed (7c2aa23), rerun CI |
 | #5904 | feat(rdtclient): add rdtclient image | retry | fix pushed (ef3b02e), rerun CI |
 | #5667 | feat(maintainerr): add maintainerr image | retry | fix pushed (3f6a082), rerun CI |
@@ -721,7 +722,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5800 feat(photoview): add photoview image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8080/tcp) — run (high): libdlib.so.19.1: cannot open shared object file; container exited with code 127
 - #5785 feat(notea): add notea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp, 9000/tcp) — run (high): Node require error in /app/notea/next.config.js, then "Exiting on signal: TERMINATED" (container exited with code 1)
 - #5768 feat(kerio-connect): add kerio-connect image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 110/tcp, 143/tcp, 25/tcp, 4040/tcp, 443/tcp, 465/tcp, 587/tcp, 80/tcp, 993/tcp, 995/tcp) — run (high): "cp: cannot open '/usr/share/kerio-connect-dist/./GFIAgent/GFIAgentInstaller' for reading: Permission denied"; exit 1
-- #5761 feat(h5ai): add h5ai image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8080/tcp) — run (high): nginx "[emerg] open() /tmp/fastcgi_params failed ... in /tmp/nginx.conf:41" both arches
 - #5736 feat(docker): add docker image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 2376/tcp) — run (high): rootlesskit: failed to start the child: fork/exec operation not permitted; container exited code 1
 - #5553 feat(myspeed): add myspeed image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5216/tcp) — run (high): "Error: Cannot find module 'express'" then Node.js exits; container exited code 1
 - #5544 feat(mattermost): add mattermost image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8065/tcp) — run (high): "Error: failed to load configuration ... Config.IsValid: Unable to locate local socket file director..." both arches
