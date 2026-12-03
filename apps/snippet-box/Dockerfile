@@ -22,6 +22,7 @@ RUN apt-get update && \
     && rm -rf /var/lib/apt/lists/*
 
 # Fetch the source at the pinned commit, install, and build the server and the React client.
+# The client is react-scripts 4 (webpack 4), which needs the legacy OpenSSL provider on the Node in this base.
 # NODE_ENV=production (set above) makes npm skip devDependencies, but the build needs them
 # (npm-run-all, typescript) and the client needs its own dependencies, so install them explicitly.
 # UNVERIFIED: the source archive has no published checksum. The commit SHA in VERSION is the pin.
@@ -34,7 +35,7 @@ RUN mkdir -p /app/snippet-box \
     && sed -i 's/"node-sass": "\^6\.0\.1"/"sass": "1.32.13"/' client/package.json \
     && grep -q '"sass": "1.32.13"' client/package.json \
     && npm install --prefix=client --include=dev \
-    && npm run build \
+    && NODE_OPTIONS=--openssl-legacy-provider npm run build \
     && npm prune --omit=dev \
     && rm -rf /app/snippet-box/client/node_modules
 
