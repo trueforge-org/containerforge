@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# Hardware app. The four helpers run in one container: lighttpd (web UI), dump1090-fa (only with a receiver),
+# Hardware app. The four helpers run in one container: lighttpd (web UI), dump1090-fa (network-only without a receiver),
 # and piaware. Without a receiver, the web UI and piaware still start, and the log says so.
 
 mkdir -p /config/piaware /tmp/piaware /tmp/run/dump1090 /tmp/lighttpd
@@ -17,7 +17,7 @@ pids=()
 
 cleanup() {
   if ((${#pids[@]} > 0)); then
-    kill "${pids[@]}" 2>/dev/null || true
+    kill "${pids[@]}" ${piaware_loop:-} 2>/dev/null || true
     wait 2>/dev/null || true
   fi
 }
@@ -35,16 +35,27 @@ if [[ "$receiver" == "true" ]]; then
   dump1090-fa --net --write-json /tmp/run/dump1090 &
   pids+=("$!")
 else
-  echo "No RTL-SDR device found under /dev/bus/usb. dump1090-fa is not started. Pass the USB device to the container to receive data."
+  # Network-only mode: the SBS (30003) and Beast (30005) ports stay open, so piaware and clients can connect,
+  # but no data arrives until a receiver is passed to the container.
+  echo "No RTL-SDR device found under /dev/bus/usb. dump1090-fa runs network-only. Pass the USB device to the container to receive data."
+  dump1090-fa --net --net-only --write-json /tmp/run/dump1090 &
+  pids+=("$!")
 fi
 
 # Web UI on all interfaces, port 8080.
 lighttpd -D -f /etc/piaware/lighttpd.conf &
 pids+=("$!")
 
+# piaware exits when no feeder is claimed (it cannot store a server-assigned feeder id on the read-only rootfs),
+# so it retries every 60 seconds instead of stopping the container. Set feeder-id in /config/piaware/piaware.conf.
 # UNVERIFIED: piaware flags (-configfile, -p, -plainlog). Upstream reads /etc/piaware.conf, which is read-only here.
-piaware -configfile /config/piaware/piaware.conf -p /tmp/piaware/piaware.pid -plainlog &
-pids+=("$!")
+(
+  while true; do
+    piaware -configfile /config/piaware/piaware.conf -p /tmp/piaware/piaware.pid -plainlog || true
+    sleep 60
+  done
+) &
+piaware_loop=$!
 
 # Exit as soon as any child exits, so a failed helper stops the container.
 status=0

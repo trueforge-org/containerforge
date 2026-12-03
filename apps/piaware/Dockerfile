@@ -51,13 +51,16 @@ RUN cd /src/tcllauncher && \
     make DESTDIR=/out install
 
 # UNVERIFIED: `make install DESTDIR` support for piaware. Upstream writes /etc/piaware.conf and /run/piaware itself.
+# piaware's Makefile finds tcllauncher with `which`, but the tcllauncher above was installed into /out, not PATH,
+# so pass the built binary explicitly. Without it, the install step copies from an empty path.
 RUN cd /src/piaware && \
-    make && \
-    make DESTDIR=/out install
+    make TCLLAUNCHER=/src/tcllauncher/tcllauncher && \
+    make TCLLAUNCHER=/src/tcllauncher/tcllauncher DESTDIR=/out install
 
 # RTLSDR=yes is required for the RTL-SDR receiver. The upstream image ships the binaries under these names.
 RUN cd /src/dump1090 && \
     make RTLSDR=yes && \
+    make faup1090 && \
     install -Dm0755 dump1090 /out/usr/local/bin/dump1090-fa && \
     install -Dm0755 faup1090 /out/usr/lib/piaware/helpers/faup1090
 
@@ -68,11 +71,6 @@ RUN mkdir -p /out/app/www && \
 RUN python3 -m venv /app/venv && \
     /app/venv/bin/pip install --no-cache-dir /src/mlat-client && \
     rm -rf /tmp/*
-
-# UNVERIFIED: license file names inside the upstream repositories.
-RUN install -Dm0644 /src/piaware/LICENSE /out/usr/share/licenses/piaware/LICENSE && \
-    install -Dm0644 /src/dump1090/COPYING /out/usr/share/licenses/piaware/dump1090-COPYING && \
-    install -Dm0644 /src/dump1090/MLAT-RESULTS-LICENSE.md /out/usr/share/licenses/piaware/MLAT-RESULTS-LICENSE.md
 
 # ---------------------------------------------------------------------------
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
