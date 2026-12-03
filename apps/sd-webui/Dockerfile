@@ -1,10 +1,9 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
 ARG VERSION
-# Git refs for CLIP and open_clip. The plan does not name them, so they have no default and
-# the build fails until they are set to pinned commits (UNVERIFIED values, not invented here).
-ARG CLIP_PKG_REF
-ARG OPENCLIP_PKG_REF
+# Git refs for CLIP and open_clip, the same commits that upstream v1.10.1 pins in modules/launch_utils.py.
+ARG CLIP_PKG_REF=d50d76daa670286dd6cacf3bcd80b5e4823fc8e1
+ARG OPENCLIP_PKG_REF=bb6e834e9c70d9c27d0dc3ecedeebeaeb1ffad6b
 USER root
 
 # /app is read-only at runtime. Caches and HOME go to /tmp, data and outputs to /config.
@@ -41,14 +40,20 @@ RUN set -eux; \
 # UNVERIFIED: Python 3.15 compatibility of the pinned torch, xformers and gradio stack.
 # xformers is not installed. The upstream gradio routes.py sed patch is dropped: it is tied to
 # /usr/local/lib/python3.10 and must be re-checked against the venv's gradio before it is added back.
+# Pillow 9.5.0 has no Python 3.15 wheel and its sdist setup.py fails on Python 3.13+ (locals() after exec).
+# 10.4.0 is the newest release that gradio 3.41.2 (pillow<11) accepts and it reads its version without exec.
+# numpy, scikit-image, safetensors, transformers and pillow-avif-plugin pins have no Python 3.15 wheels and their sdists
+# fail to compile (scikit-image 0.21 pythran needs C++17), so they become minimum versions and pip picks 3.15 wheels.
 RUN set -eux; \
+    sed -i 's/^Pillow==9\.5\.0/Pillow==10.4.0/' /app/stable-diffusion-webui/requirements_versions.txt; \
+    sed -i -E 's/^(numpy|scikit-image|safetensors|transformers|pillow-avif-plugin)==/\1>=/' /app/stable-diffusion-webui/requirements_versions.txt; \
+    grep -q '^scikit-image>=' /app/stable-diffusion-webui/requirements_versions.txt; \
+    grep -q '^Pillow==10\.4\.0' /app/stable-diffusion-webui/requirements_versions.txt; \
     /app/venv/bin/pip install --no-cache-dir -r /app/stable-diffusion-webui/requirements_versions.txt; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/openai/CLIP.git@${CLIP_PKG_REF}"; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/mlfoundations/open_clip.git@${OPENCLIP_PKG_REF}"
 
-# Licence from the upstream tarball (AGPL-3.0; upstream LICENSE.txt).
 RUN set -eux; \
-    install -D -m 0644 /app/stable-diffusion-webui/LICENSE.txt /usr/share/licenses/sd-webui/LICENSE.txt; \
     chmod -R a+rX /app; \
     rm -rf /tmp/*
 
