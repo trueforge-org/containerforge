@@ -9,8 +9,8 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Verified | 0 |
 | success - Weak | 0 |
 | closed (duplicate) | 4 |
-| retry  | 110 |
-| failed - build | 23 |
+| retry  | 119 |
+| failed - build | 14 |
 | failed - lint | 14 |
 | failed - plan | 3 |
 | success - pending log review | 0 |
@@ -269,6 +269,15 @@ Refreshed 2026-12-02 from the live check runs on each PR's head. A PR stays here
 
 | PR | App | Result | Notes |
 | --- | --- | --- | --- |
+| #5341 | feat(plex-auto-languages): add plex-auto-languages image | retry | Rebased on main and force-pushed 57f0a6fbc (no code change). Transient registry/vendor failure; rerun needed. |
+| #5347 | feat(radarrsync): add radarrsync image | retry | Rebased on main and force-pushed 344d0cfc3 (no code change). Transient registry/vendor failure; rerun needed. |
+| #5372 | feat(venstar2mqtt): add venstar2mqtt image | retry | Rebased on main and force-pushed 45c167aec (no code change). Transient registry/vendor failure; rerun needed. |
+| #5440 | feat(lastoasis): add lastoasis image | retry | Rebased on main and force-pushed 68f43c50e (no code change). Transient registry/vendor failure; rerun needed. |
+| #5460 | feat(pavlovvr): add pavlovvr image | retry | Rebased on main and force-pushed 139a96896 (no code change). Transient registry/vendor failure; rerun needed. |
+| #5490 | feat(tauticord): add tauticord image | retry | Rebased on main and force-pushed a103b3d7b (no code change). Transient registry/vendor failure; rerun needed. |
+| #5554 | feat(nightscout): add nightscout image | retry | Rebased on main and force-pushed 4844e4879 (no code change). Transient registry/vendor failure; rerun needed. |
+| #5600 | feat(traccar): add traccar image | retry | Rebased on main and force-pushed b45c6aa90 (no code change). Transient registry/vendor failure; rerun needed. |
+| #5888 | feat(mkvcleaver): add mkvcleaver image | retry | Rebased on main and force-pushed ed24fad62 (no code change). Transient registry/vendor failure; rerun needed. |
 | #5321 | feat(guacd): add guacd image | retry | Pushed bc1afe96a. guacd: -Wno-deprecated-declarations for FreeRDP probe. Not built. |
 | #5388 | feat(americasarmy-pg): add americasarmy-pg image | retry | Pushed e8b705a52. americasarmy-pg: test -x health command for steamcmd. Lint passes locally. Not built. |
 | #5425 | feat(fistfuloffrags): add fistfuloffrags image | retry | Pushed 63653316c. fistfuloffrags: one-shot head -n 1 /start.sh runner check (shebang only, weak). Lint passes. |
@@ -388,7 +397,6 @@ Moved from retry after the check runs on the current head showed a failing Build
 
 - #5925 feat(tdarr-node): add tdarr-node image — failing: Build tdarr-node / Build (linux/amd64), Build tdarr-node / Build (linux/arm64), Build tdarr-node / Gate — Unfixable: DATE empty, zip URL 404; correct value needs bucket access.
 - #5912 feat(sd-webui): add sd-webui image — failing: Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate — Unfixable: pinned stack has no cp315 wheels; re-pin is a design change.
-- #5888 feat(mkvcleaver): add mkvcleaver image — failing: Build mkvcleaver / Build (linux/amd64), Build mkvcleaver / Gate — Transient: vendor host returns 403 for the download. Rerun may not help.
 - #5886 feat(mediainfo): add mediainfo image — failing: Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate — Unfixable: CLI CMake path missing; GUI scope needs a decision with the user.
 - #5882 feat(krusader): add krusader image — failing: Build krusader / Build (linux/arm64), Build krusader / Gate — Push denied: write_package on ghcr.io/trueforge-org/krusader (permission, not code).
 - #5857 feat(avidemux): add avidemux image — failing: Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate — Unfixable: avidemux packages absent from Ubuntu resolute/noble components.
@@ -397,18 +405,10 @@ Moved from retry after the check runs on the current head showed a failing Build
 - #5700 feat(urban-terror): add urban-terror image — failing: Build urban-terror / Build (linux/amd64), Build urban-terror / Gate — Unfixable: placeholder SHA256; download URL returns HTML interstitial.
 - #5699 feat(twtxt): add twtxt image — failing: Build twtxt / Build (linux/amd64), Build twtxt / Build (linux/arm64), Build twtxt / Gate — Unfixable: source tag 0.1.1 returns 404; bake checksum empty.
 - #5686 feat(shorturl): add shorturl image — failing: Build shorturl / Build (linux/amd64), Build shorturl / Build (linux/arm64), Build shorturl / Gate — Unfixable: make deps uses GOPATH go get; vendored deps are empty submodules.
-- #5600 feat(traccar): add traccar image — failing: Build traccar / Merge, Build traccar / Gate — Transient: ghcr.io login EOF in Merge job. Rerun only.
 - #5573 feat(promcord): add promcord image — failing: Build promcord / Build (linux/amd64), Build promcord / Build (linux/arm64), Build promcord / Gate — Unfixable: net.dv8tion:JDA:4.2.0_247 not resolvable; fix needs JDA 5 port (out of scope).
-- #5554 feat(nightscout): add nightscout image — failing: Build nightscout / Build (linux/amd64), Build nightscout / Gate — Transient: ghcr.io login EOF. Rerun only.
 - #5517 feat(filestash): add filestash image — failing: Build filestash / Build (linux/amd64), Build filestash / Gate — Build succeeds; push denied: write_package on ghcr.io/trueforge-org/filestash (permission, not code).
-- #5490 feat(tauticord): add tauticord image — failing: Build tauticord / Merge, Build tauticord / Gate — Transient: ghcr.io login EOF in Merge job. Rerun only.
-- #5460 feat(pavlovvr): add pavlovvr image — failing: Build pavlovvr / Build (linux/amd64), Build pavlovvr / Gate — Transient: ghcr token EOF on pull. Rerun only.
-- #5440 feat(lastoasis): add lastoasis image — failing: Build lastoasis / Build (linux/amd64), Build lastoasis / Gate — Transient: ghcr.io EOF on pull. Rerun only.
 - #5427 feat(fossil): add fossil image — failing: Build fossil / Build (linux/amd64), Build fossil / Gate — Push denied: write_package on ghcr.io/trueforge-org/fossil (permission, not code).
 - #5383 feat(nntp2nntp): add nntp2nntp image — failing: Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate — Unfixable: upstream nntp2nntp 0.3 is Python 2 only; image BLOCKED pending a Python 3 source.
-- #5372 feat(venstar2mqtt): add venstar2mqtt image — failing: Build venstar2mqtt / Build (linux/amd64), Build venstar2mqtt / Gate — Transient: ghcr.io EOF. Rerun only; no code change.
-- #5347 feat(radarrsync): add radarrsync image — failing: Build radarrsync / Build (linux/amd64), Build radarrsync / Gate — Transient: ghcr.io login 503. Rerun only; no code change.
-- #5341 feat(plex-auto-languages): add plex-auto-languages image — failing: Build plex-auto-languages / Build (linux/amd64), Build plex-auto-languages / Gate — Transient: ghcr.io EOF during build. Rerun only; no code change.
 
 ## failed - lint
 
