@@ -36,6 +36,9 @@ COPY --from=source /src/client/package.json ./client/package.json
 RUN pnpm install --filter client... --frozen-lockfile
 COPY --from=source /src/packages ./packages
 COPY --from=source /src/client ./client
+# Vue's SFC compiler resolves imported prop types from the declarations in packages/types/dist.
+# The workspace package has "main": "./dist/index.js", so build it first, as upstream does.
+RUN pnpm --config.verify-deps-before-run=false --filter @bookorbit/types run build
 RUN pnpm --config.verify-deps-before-run=false --filter client run build-only
 
 # Server build, same pattern as upstream server-builder.
@@ -102,14 +105,11 @@ COPY --from=client-builder /src/client/src/locales /app/locales
 COPY --from=source /src/server/bin/kepubify /app/bin/kepubify
 COPY --from=source /src/server/vendor/foliate /app/vendor/foliate
 COPY --from=source /src/koreader-plugin/bookorbit.koplugin /app/koreader-plugin/bookorbit.koplugin
-COPY --from=source /src/LICENSE /src/NOTICE /src/ADDITIONAL_TERMS.md /app/
 
 # Build-time symlinks: the upstream paths /data and /books are kept, and point at the persistent /config volume.
 # This runs as root at build time only. start.sh creates the directories.
 RUN set -eux; \
     chmod +x /app/bin/kepubify/*; \
-    mkdir -p /usr/share/licenses/bookorbit; \
-    cp /app/LICENSE /app/NOTICE /app/ADDITIONAL_TERMS.md /usr/share/licenses/bookorbit/; \
     ln -s /config/data /data; \
     ln -s /config/books /books; \
     chown -R root:root /app; \
