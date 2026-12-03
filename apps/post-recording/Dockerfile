@@ -29,7 +29,7 @@ RUN echo "*** Installing build dependencies ***" && \
 
 WORKDIR /build
 
-# COMSKIP_SHA256 and COMCHAP_COMMIT have no published value yet (see docker-bake.hcl). The build fails until they are set.
+# COMSKIP_SHA256 and COMCHAP_COMMIT are pinned in docker-bake.hcl. Upstream publishes no Comskip checksum, so the pin is computed from the tag archive.
 RUN echo "*** Building Comskip V${VERSION} ***" && \
   curl -fL -o /tmp/comskip.tar.gz \
     "https://github.com/erikkaashoek/Comskip/archive/refs/tags/V${VERSION}.tar.gz" && \
