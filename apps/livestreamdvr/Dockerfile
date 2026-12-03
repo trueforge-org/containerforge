@@ -17,7 +17,10 @@ ENV \
 RUN echo "*** Installing build packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    unzip && \
+    unzip \
+    build-essential \
+    libxml2-dev \
+    libxslt1-dev && \
   rm -rf /var/lib/apt/lists/*
 
 # UNVERIFIED: the zip layout (built or source). The paths below assume a /tmp/src tree with the Pipfile and server sources.
@@ -75,7 +78,9 @@ RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     ffmpeg \
-    mediainfo && \
+    mediainfo \
+    libxml2-16 \
+    libxslt1.1 && \
   rm -rf /var/lib/apt/lists/* /tmp/*
 
 COPY --from=build /app/venv /app/venv
