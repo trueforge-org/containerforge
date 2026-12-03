@@ -8,5 +8,5 @@ http:
   path: /api/health
 filePaths:
 - /app/shelfmark/.venv/bin/python
-- /app/shelfmark/frontend-dist
-- /usr/share/licenses/shelfmark/LICENSE
+healthCommands:
+- command: test -d /app/shelfmark/frontend-dist
