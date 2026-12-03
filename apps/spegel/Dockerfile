@@ -7,7 +7,7 @@ USER root
 
 # Prebuilt static Go binary from the release. Checksums are from spegel_0.8.2_checksums.txt.
 # Only amd64 and arm64 are pinned. 32-bit arm is not enabled.
-# UNVERIFIED: the tarball contains a top-level `spegel` binary (extracted alone, so anything else is skipped).
+# The tarball holds the binary at `spegel_linux_${TARGETARCH}/spegel` (checked on amd64 with `tar -tzv`); arm64 is assumed to follow the same goreleaser layout.
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64) sha256=c925ba212cee2091d2ea522306812442aed48310375d1c1acbd80ed432bd1c8e ;; \
@@ -18,7 +18,7 @@ RUN set -eux; \
       "https://github.com/spegel-org/spegel/releases/download/v${VERSION}/spegel_${VERSION}_linux_${TARGETARCH}.tar.gz"; \
     echo "${sha256}  /tmp/spegel.tar.gz" | sha256sum -c -; \
     mkdir -p /app; \
-    tar -xzf /tmp/spegel.tar.gz -C /app spegel; \
+    tar -xzf /tmp/spegel.tar.gz -C /app --strip-components=1 "spegel_linux_${TARGETARCH}/spegel"; \
     chmod 0755 /app/spegel; \
     rm -f /tmp/spegel.tar.gz
 
