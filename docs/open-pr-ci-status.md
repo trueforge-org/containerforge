@@ -13,6 +13,7 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | failed - build | 14 |
 | failed - lint | 14 |
 | failed - plan | 3 |
+| failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run/test | 277 |
 | still going | 0 |
