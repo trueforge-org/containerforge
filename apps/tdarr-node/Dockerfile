@@ -1,10 +1,6 @@
-# UNVERIFIED (initial draft): DATE, the build suffix of the node zip, is not resolved yet, so the
-# download fails until DATE is set in docker-bake.hcl. ffmpeg comes from the upstream tdarr_acc base in
-# the upstream image, and its apt package is unverified here.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
-ARG DATE
 ARG TARGETARCH
 USER root
 
@@ -21,27 +17,29 @@ RUN \
     unzip && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: no checksum is published upstream. Record the SHA-256 of the zip once the build is confirmed.
+# Upstream publishes no checksum, so the SHA-256 values below were computed from the 3.11.00 zips. Update them with VERSION.
 RUN \
   echo "*** Installing Tdarr Node ${VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) TDARR_ARCH=linux_x64 ;; \
-    arm64) TDARR_ARCH=linux_arm64 ;; \
+    amd64) TDARR_ARCH=linux_x64; TDARR_SHA256=51156b1df60e4c9cba897b6bbdf2995b06ce19e82907a4deec195d107a9824bf ;; \
+    arm64) TDARR_ARCH=linux_arm64; TDARR_SHA256=8bbe00b64f67d10df50bd299ee724ce42b03af7c2d3939f66b5caf64c0ab428f ;; \
     *) echo "tdarr-node: unsupported architecture ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fL -o /tmp/Tdarr_Node.zip \
-    "https://tdarrs.s3.us-west-000.backblazeb2.com/dev/versions/${VERSION}/${TDARR_ARCH}/Tdarr_Node_${DATE}.zip" && \
+    "https://storage.tdarr.io/versions/${VERSION}/${TDARR_ARCH}/Tdarr_Node.zip" && \
+  echo "${TDARR_SHA256}  /tmp/Tdarr_Node.zip" | sha256sum -c - && \
   mkdir -p /app/tdarr-node && \
   unzip -q /tmp/Tdarr_Node.zip -d /app/tdarr-node -x '*.exe' && \
   rm -f /tmp/Tdarr_Node.zip
 
 # Node state goes to /config and the transcode cache to /temp, both writable by apps.
-# /app stays read-only at runtime, so the node's folders are symlinks into /config.
+# /app stays read-only at runtime. The node derives its data root from the parent of its install
+# folder (/app), so /app/configs and /app/logs are symlinks into /config.
 RUN \
   echo "*** Setting up writable paths ***" && \
   mkdir -p /config /temp && \
-  ln -s /config/configs /app/tdarr-node/configs && \
-  ln -s /config/logs /app/tdarr-node/logs && \
+  ln -s /config/configs /app/configs && \
+  ln -s /config/logs /app/logs && \
   chown -R apps:apps /config /temp
 
 USER apps
