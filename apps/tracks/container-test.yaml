@@ -9,5 +9,4 @@ tcp:
 filePaths:
 - /app/config.ru
 - /app/Gemfile.lock
-- /usr/share/licenses/tracks/COPYING
 - /start.sh
