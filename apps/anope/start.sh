@@ -10,6 +10,6 @@ if [ ! -f /config/services.conf ]; then
     cp /defaults/services.conf /config/services.conf
 fi
 
-# UNVERIFIED: flags must be checked against `anope --help` for the 2.0.17 apt build.
+# Flags checked against `anope --help` for the 2.0.17 build.
 # Foreground run (PID 1 via exec), config and databases kept in /config.
-exec anope --nofork --confdir=/config --datadir=/config
+exec anope --nofork --confdir=/config --dbdir=/config --modulesdir=/usr/lib/anope
