@@ -1,11 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# seed the configuration only when it is missing, so user state is kept
-if [[ ! -s /config/configuration.yaml ]]; then
-  cp /defaults/configuration.example.yaml /config/configuration.yaml
-fi
-
+# no configuration is seeded: on an empty /config Zigbee2MQTT runs its first-run
+# onboarding page on port 8080 and writes configuration.yaml itself, so it starts
+# without a USB adapter; an existing configuration.yaml is never touched
 export ZIGBEE2MQTT_DATA=/config
 
 cd /app || exit 1
