@@ -1,7 +1,9 @@
 # UNVERIFIED: Steam app id 294420 is not confirmed (plan.md section 1). Do not build until it is.
 # Base: apps/steamcmd provides SteamCMD and the 32-bit libraries. The registry digest is not in the plan, so pin it at build time.
 ARG VERSION=20180105-5build1
-FROM ghcr.io/trueforge-org/steamcmd:${VERSION}
+# Published steamcmd tags drop the Debian revision (see .github/actions/app-versions), so use the upstream part.
+ARG BASE_VERSION=20180105
+FROM ghcr.io/trueforge-org/steamcmd:${BASE_VERSION}
 
 ARG VERSION
 
