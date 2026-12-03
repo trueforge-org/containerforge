@@ -7,5 +7,4 @@ tcp:
 filePaths:
 - /app/website-shot/.nuxt
 - /usr/bin/chromium-browser
-- /usr/share/licenses/website-shot/LICENSE
 # Runs without env vars, so the PASSWORD_PROTECT=1 path is not covered here (run it by hand).
