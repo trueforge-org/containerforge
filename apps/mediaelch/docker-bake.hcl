@@ -20,8 +20,8 @@ variable "APPIMAGE_GIT" {
 }
 
 variable "APPIMAGE_SHA256" {
-  // UNVERIFIED: not computed yet. The amd64 build fails until this is set to the sha256 of the AppImage.
-  default = ""
+  // No checksum is published upstream. This is the sha256 of the AppImage above, computed from the release download.
+  default = "cf6fff80953cb19576576adb61054971515dc5d6107bf8d5ac24f09bca8592aa"
 }
 
 variable "LICENSE" {
