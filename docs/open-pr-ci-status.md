@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 238 |
+| retry | 240 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 151 |
+| failed - run | 149 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5872 | feat(generic-device-plugin): add generic-device-plugin image | retry | fix pushed (ce74959), rerun CI |
+| #5847 | feat(filezilla): add filezilla image | retry | fix pushed (631143e), rerun CI |
 | #5871 | feat(fluttercoin-wallet): add fluttercoin-wallet image | retry | fix pushed (96fe71f), rerun CI |
 | #5851 | feat(remmina): add remmina image | retry | fix pushed (ebad41e), rerun CI |
 | #5444 | feat(memories-of-mars): add memories-of-mars image | retry | requires-kubernetes set (d328ee5), rerun CI |
@@ -590,13 +592,11 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5903 feat(rapidphotodownloader): add rapidphotodownloader image — failing: Build Success, Build rapidphotodownloader / Gate, Build rapidphotodownloader / Test (linux/amd64), Build rapidphotodownloader / Test (linux/arm64) — run (high): FileNotFoundError: /config/.local/share/rapid-photo-downloader; container exited with code 139
 - #5895 feat(obsidian): add obsidian image — failing: Build Success, Build obsidian / Gate, Build obsidian / Test (linux/amd64) — run (high): obsidian: error while loading shared libraries: libatk-1.0.so.0; exited code 127
 - #5878 feat(homebridge): add homebridge image — failing: Build Success, Build homebridge / Gate, Build homebridge / Test (linux/amd64), Build homebridge / Test (linux/arm64) — run (high): "/start.sh: line 9: exec: homebridge: not found"
-- #5872 feat(generic-device-plugin): add generic-device-plugin image — failing: Build Success, Build generic-device-plugin / Gate, Build generic-device-plugin / Test (linux/amd64), Build generic-device-plugin / Test (linux/arm64) — run (high): Execution failed: at least one device must be specified
 - #5870 feat(flashpaper): add flashpaper image — failing: Build Success, Build flashpaper / Gate, Build flashpaper / Test (linux/amd64), Build flashpaper / Test (linux/arm64) — run (high): "/start.sh: line 11: php-fpm: command not found"
 - #5869 feat(flaresolverr): add flaresolverr image — failing: Build Success, Build flaresolverr / Gate, Build flaresolverr / Test (linux/amd64), Build flaresolverr / Test (linux/arm64) — run (high): Command '/bin/chromium-browser' requires the chromium snap to be installed; Chrome / Chromium version not detected
 - #5868 feat(firefox-syncserver): add firefox-syncserver image — failing: Build Success, Build firefox-syncserver / Gate, Build firefox-syncserver / Test (linux/amd64), Build firefox-syncserver / Test (linux/arm64) — run (high): Worker failed to boot; Master shutting down; container exited with code 3
 - #5859 feat(birdnet-go): add birdnet-go image — failing: Build Success, Build birdnet-go / Gate, Build birdnet-go / Test (linux/amd64), Build birdnet-go / Test (linux/arm64) — run (high): "/start.sh: line 12: /app/birdnet-go/birdnet-go: No such file or directory"
 - #5848 feat(firefox): add firefox image — failing: Build Success, Build firefox / Gate, Build firefox / Test (linux/amd64), Build firefox / Test (linux/arm64) — run (high): firefox: neither DISPLAY nor WAYLAND_DISPLAY is set; a display layer is required
-- #5847 feat(filezilla): add filezilla image — failing: Build Success, Build filezilla / Gate, Build filezilla / Test (linux/amd64), Build filezilla / Test (linux/arm64) — run (high): "Error: Unable to initialize GTK+, is DISPLAY set properly?"; container exited code 255
 - #5837 feat(zerotier): add zerotier image — failing: Build Success, Build zerotier / Gate, Build zerotier / Test (linux/amd64), Build zerotier / Test (linux/arm64) — run (high): "Error: invalid ZeroTier network id: /start.sh"; container exits
 - #5836 feat(xware): add xware image — failing: Build Success, Build xware / Gate, Build xware / Test (linux/amd64) — run (high): /start.sh: line 16: ./portal: Permission denied (repeated); health wait context deadline exceeded
 - #5783 feat(nocodb): add nocodb image — failing: Build Success, Build nocodb / Gate, Build nocodb / Test (linux/amd64), Build nocodb / Test (linux/arm64) — run (high): Error: EACCES: permission denied, mkdir '/tmp/home/.cache/pkg/...'; Node.js exits; container exited with code 1
