@@ -49,7 +49,11 @@ RUN apt-get update && \
         python3-dev \
         python3-pip \
         libpython3-stdlib && \
-    pip3 install --no-cache-dir --break-system-packages --target /app/python -r /tmp/requirements.txt && \
+    grep -v '^rank-torrent-name' /tmp/requirements.txt > /tmp/requirements-base.txt && \
+    pip3 install --no-cache-dir --break-system-packages --target /app/python -r /tmp/requirements-base.txt && \
+    pip3 install --no-cache-dir --break-system-packages --no-deps --target /app/python rank-torrent-name==1.5.3 && \
+    pip3 install --no-cache-dir --break-system-packages --target /app/python \
+        "parsett>=1.2.5,<2.0.0" "pydantic>=2.6.3,<3.0.0" "regex>=2023.12.25,<2024.0.0" "levenshtein>=0.27.3,<0.28" && \
     apt-get purge -y --auto-remove build-essential python3-dev && \
     python3 -c 'import os, sysconfig, sys; sys.exit(0 if os.path.isfile(os.path.join(sysconfig.get_config_var("LIBDIR"), sysconfig.get_config_var("INSTSONAME"))) else 1)' && \
     rm -rf /app/data && ln -s /config /app/data && \
