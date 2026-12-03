@@ -1,6 +1,6 @@
 # hadolint ignore=DL3007
-# UNVERIFIED: the Python 3.15 wheels for lxml, xmlsec, pycairo, PyGObject and psycopg. This is the biggest blocker risk.
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d AS build
+# Python 3.14, not 3.15: Weblate requires cel-expr-python, which publishes no wheel (and no sdist) for cp315.
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232 AS build
 
 ARG VERSION
 
@@ -19,12 +19,14 @@ RUN apt-get update && \
         libgirepository-2.0-dev \
         libjpeg-dev \
         libldap2-dev \
+        liblz4-dev \
         libpango1.0-dev \
         libpq-dev \
         libsasl2-dev \
         libxml2-dev \
         libxmlsec1-dev \
         libxslt1-dev \
+        libzstd-dev \
         pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
@@ -39,13 +41,8 @@ RUN /app/venv/bin/pip install --no-binary xmlsec --no-binary lxml \
     /app/venv/bin/python -c 'from phply.phpparse import make_parser; make_parser()' && \
     rm -rf /tmp/*
 
-# UNVERIFIED: the license is fetched from the tag. It is the repo LICENSE, which is GPLv3.
-RUN mkdir -p /out/usr/share/licenses/weblate && \
-    curl -fsSL "https://raw.githubusercontent.com/WeblateOrg/weblate/${VERSION}/LICENSE" \
-      -o /out/usr/share/licenses/weblate/LICENSE
-
 # ---------------------------------------------------------------------------
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
 
 ARG VERSION
 
@@ -67,15 +64,14 @@ RUN apt-get update && \
         libpangocairo-1.0-0 \
         libpq5 \
         libsasl2-2 \
-        libxml2 \
-        libxmlsec1-openssl \
+        libxml2-16 \
+        libxmlsec1-openssl1 \
         libxslt1.1 \
         nginx \
         openssh-client \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 COPY --from=build /app/venv /app/venv
-COPY --from=build /out/ /
 
 ENV DJANGO_SETTINGS_MODULE=weblate.settings_docker \
     WEBLATE_DOCKER_CONTAINER=1 \
