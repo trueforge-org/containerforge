@@ -11,7 +11,6 @@ ENV \
 USER apps
 COPY --chmod=0755 . /
 
-EXPOSE 27015/tcp
 EXPOSE 27015/udp
 
 VOLUME /config

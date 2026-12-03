@@ -1,8 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# Only file checks: the first start downloads the game from Steam, so no port or HTTP probe
-# is reliable without network access. UDP 27015 cannot be probed with the tcp check either.
+# narrowed: the first start downloads the game from Steam, so no port or HTTP probe is reliable
+# without network access. UDP 27015 cannot be probed with the tcp check either.
 timeoutSeconds: 900
+runners:
+- entrypoint: head -n 1 /start.sh
+  expectedOutput: '#!/usr/bin/env bash'
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
