@@ -9,7 +9,6 @@ notice); refresh the file with `--update-baseline`.
 Rules (finding key format):
   port-no-probe:<app>:<port>   settings.yaml declares a tcp port that no http/tcp probe covers
   trivial-only:<app>           no http/tcp/healthCommands probe and no runner with expectedOutput
-  deps-not-narrowed:<app>      settings.yaml has hard dependencies but the test has no "# narrowed:" comment
 
 The schema in .github/schemas/container-test.schema.json is a copy of
 https://github.com/trueforge-org/forgetool/blob/main/pkg/containers/test/container-test.schema.json.
@@ -66,8 +65,6 @@ def collect():
         if not has_probe and not any(r.get("expectedOutput") for r in test.get("runners") or []):
             keys.add(f"trivial-only:{app}")
 
-        if (settings.get("dependencies") or []) and "narrowed:" not in text:
-            keys.add(f"deps-not-narrowed:{app}")
     return errors, keys
 
 

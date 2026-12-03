@@ -77,9 +77,8 @@ An app whose `settings.yaml` has a non-empty `dependencies:` list (for example p
 For these apps:
 
 1. **Steps 1 and 2 (bake print, image build) are still mandatory.**
-2. **Do NOT narrow `container-test.yaml` to fit a single container.** Do not add `# narrowed:` comments, and do not replace functional assertions with smoke checks. CI does not run them for these apps.
-3. Keep `container-test.yaml` as it is. Never weaken, remove or no-op an assertion to get a local run to pass.
-4. If a local run in step 3 fails only because the dependency or the cluster is missing, record that failure reason in the PR instead of changing the test. Any other failure is a real defect and goes through the normal loop.
+2. Keep `container-test.yaml` as it is. Never weaken, remove or no-op an assertion to get a local run to pass.
+3. If a local run in step 3 fails only because the dependency or the cluster is missing, record that failure reason in the PR instead of changing the test. Any other failure is a real defect and goes through the normal loop.
 
 For all other apps, write proper functional tests as before.
 
@@ -110,6 +109,6 @@ When working on an existing PR branch:
 2. `image-local` build succeeds.
 3. Container starts on `--read-only --tmpfs /tmp` with an **empty** `/config` volume, and logs indicate success per step 3.
 4. `container-test.yaml` assertions all pass via the same mechanism CI uses.
-5. No assertion was weakened. Container tests were not narrowed for apps that CI skips (see the section above).
+5. No assertion was weakened.
 6. Scratch containers/volumes were cleaned up.
 7. (PR mode) The fix is committed and pushed in its own per-app commit.

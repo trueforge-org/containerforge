@@ -117,7 +117,7 @@ Top risks:
 - `apps/scratch/container-test.yaml` has a no-op runner (`entrypoint: ''`).
 - `mainRunner` has two shapes: `enabled: false` (7 files) and `cmd: sleep 999` (3 files).
 - Tests run with no env. `postgresql`'s `pg_isready -U ${POSTGRES_USER}` expands to an empty user, and `mariadb` declares a required `MARIADB_ROOT_PASSWORD` but is only tested with a port check.
-- 12 apps declare hard `dependencies:` (for example `healthchecks`, `netbox`, `nextcloud-fpm`). They are tested as a single container with no database. Only `wg-easy` uses the `# narrowed:` comment the protocol asks for.
+- 12 apps declare hard `dependencies:` (for example `healthchecks`, `netbox`, `nextcloud-fpm`). They are tested as a single container with no database.
 - Nothing checks that every `settings.yaml` port has a probe, although the instructions require it.
 - The 29 `timeoutSeconds` values (120 to 600) have no stated basis.
 
@@ -159,7 +159,7 @@ Work is split into three phases. Phase A needs nothing from forgetool, phase B c
 **P2 assertions**
 
 - Schema-validate `container-test.yaml` in pre-commit and CI.
-- Add a lint for configs with only trivial checks, settings ports with no probe, and narrowed tests without the `# narrowed:` comment.
+- Add a lint for configs with only trivial checks, settings ports with no probe.
 - Standardise the `mainRunner` shape.
 - Fix the `scratch` no-op runner.
 
@@ -202,7 +202,7 @@ Work is split into three phases. Phase A needs nothing from forgetool, phase B c
 
 - Replace `include/healthcheck.sh` with the pinned, checksummed `forgetool-healthcheck` binary in the ubuntu and python bases. Retire the bash parser, or point its test scripts at the binary.
 - Turn on retry-on-infrastructure-error in `app-tests`, publish JUnit annotations, and enable `readOnlyRootfs` or `hardened: true` app by app, starting with a pilot set.
-- Add the `provides:` blocks to `postgresql`, `mariadb` and `valkey`, plus the dependency env mappings and `test_value:` entries. Pilot with `healthchecks`, then convert the other hard-dependency apps and drop the narrowing where it is no longer needed.
+- Add the `provides:` blocks to `postgresql`, `mariadb` and `valkey`, plus the dependency env mappings and `test_value:` entries. Pilot with `healthchecks`, then convert the other hard-dependency apps.
 - Extend the settings lint: every required env has a `default`, a `test_value`, or first-run generation in `start.sh`.
 
 ## Caveats

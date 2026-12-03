@@ -216,7 +216,6 @@ The workflow may give up on a container that takes too long, even before the rou
 - the last failing step, its command and the first error lines (the Haiku summary, not the full log),
 - what was done (one line per commit on the branch) and what still looks wrong,
 - the suspected cause and the next steps to try,
-- any open or `UNVERIFIED` points from `plan.md`.
 
 A draft folder with a `result.md` (from a `timed-out` or `unfixable` container) counts as [already done](#already-done), so a restarted run does not try it again. To retry it, delete `result.md`, and close or reuse its PR.
 
@@ -245,7 +244,7 @@ Steps, in order, each one in that worktree:
 3. **Implement.** Sonnet updates the files. Commit `feat(<app>): add container files` and push.
 4. **Fix loop.** As described in [the fix loop](#the-fix-loop-run-by-the-script). When handing off in the middle of the loop is safer than holding changes, commit `fix(<app>): wip <reason>`.
 5. **Clean up the folder.** `draft.md`, `plan.md`, `context/` and `urls.txt` are not app files. They are removed in the [final step](#final-step-one-go), together with marking the PR ready, once CI is verified, and not earlier. The plan summary goes in the PR body. They stay in the git history.
-6. **Update the PR body** (part of the [final step](#final-step-one-go)). Check only the boxes that really apply ("Built container locally", "Ran container tests", "Checked container logs for errors"). Say that local tests ran only on the host's native platform (or not at all, when the [CI shortcut](#ci-shortcut-green-ci-replaces-local-testing) was taken), and that CI builds and tests both architectures. Name anything else that was not tested, such as a database-dependent narrowed test.
+6. **Update the PR body** (part of the [final step](#final-step-one-go)). Check only the boxes that really apply ("Built container locally", "Ran container tests", "Checked container logs for errors"). Say that local tests ran only on the host's native platform (or not at all, when the [CI shortcut](#ci-shortcut-green-ci-replaces-local-testing) was taken), and that CI builds and tests both architectures. Name anything else that was not tested.
 7. **Hand over to CI.** Skipped when CI was already verified. Otherwise set the row's status to `ci-pending` and move on to the next container. The worktree and the local image stay until the clean-up.
 8. **CI check** (see [CI checks](#ci-checks)). The `Pull Request` workflow runs `Build <app>` and `Build Success`. Classify each failure as the protocol says:
    - **Real failure:** fetch `gh run view <run-id> --log-failed --job <job-id>` and have Haiku shorten it to the same summary format as a local round. The container goes to the front of the queue for fix rounds. These rounds count towards the 10-round limit and the time budget.
