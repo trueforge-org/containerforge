@@ -11,4 +11,3 @@ http:
 filePaths:
 - /app/venv/bin/whisper-asr-webservice
 - /app/swagger-ui-assets/swagger-ui-bundle.js
-- /usr/share/licenses/whisper-asr-webservice/LICENSE
