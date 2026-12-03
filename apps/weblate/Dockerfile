@@ -19,12 +19,14 @@ RUN apt-get update && \
         libgirepository-2.0-dev \
         libjpeg-dev \
         libldap2-dev \
+        liblz4-dev \
         libpango1.0-dev \
         libpq-dev \
         libsasl2-dev \
         libxml2-dev \
         libxmlsec1-dev \
         libxslt1-dev \
+        libzstd-dev \
         pkg-config \
     && rm -rf /var/lib/apt/lists/*
 
