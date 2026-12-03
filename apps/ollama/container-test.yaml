@@ -7,4 +7,3 @@ tcp:
 - port: '11434'
 filePaths:
 - /app/ollama/bin/ollama
-- /app/ollama/lib/ollama
