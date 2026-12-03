@@ -47,6 +47,7 @@ RUN apt-get update && \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS app
 
 ARG VERSION
+ARG TARGETARCH
 USER root
 ENV PATH=/opt/node/bin:$PATH \
   HOME=/tmp \
@@ -66,7 +67,10 @@ RUN apt-get update && \
 WORKDIR /tmp/src
 
 # UNVERIFIED: workspace names, the production prune and the build commands must match upstream v2.17.0 (plan section 4, step 5).
-RUN corepack enable && \
+# The web postinstall runs `playwright install --with-deps chromium`, which refuses ubuntu 26.04.
+# The browser is installed in the final stage, so only fake the host platform here.
+RUN export PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="ubuntu24.04-$([ "${TARGETARCH}" = arm64 ] && echo arm64 || echo x64)" && \
+  corepack enable && \
   yarn workspaces focus linkwarden @linkwarden/web @linkwarden/worker && \
   yarn prisma:generate && \
   yarn web:build
@@ -74,6 +78,7 @@ RUN corepack enable && \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
+ARG TARGETARCH
 USER root
 ENV PATH=/opt/node/bin:$PATH \
   NODE_ENV=production \
@@ -89,7 +94,9 @@ COPY --from=monolith /opt/monolith/bin/monolith /usr/local/bin/monolith
 COPY --from=app /tmp/src/ /app/linkwarden/
 
 # UNVERIFIED: Playwright CLI path and chromium-headless-shell system deps (plan sections 4 and 10).
-RUN apt-get update && \
+# Playwright does not know ubuntu 26.04, so it installs the ubuntu 24.04 dependency set.
+RUN export PLAYWRIGHT_HOST_PLATFORM_OVERRIDE="ubuntu24.04-$([ "${TARGETARCH}" = arm64 ] && echo arm64 || echo x64)" && \
+  apt-get update && \
   /app/linkwarden/node_modules/.bin/playwright install --with-deps chromium-headless-shell && \
   rm -rf /var/lib/apt/lists/*
 
@@ -98,7 +105,6 @@ RUN mkdir -p /app/linkwarden/apps/web/.next && \
   rm -rf /app/linkwarden/apps/web/.next/cache && \
   ln -s /tmp/next-cache /app/linkwarden/apps/web/.next/cache && \
   ln -s /config/data /app/linkwarden/data && \
-  install -D /app/linkwarden/LICENSE /usr/share/licenses/linkwarden/LICENSE && \
   chown -R apps:apps /app/linkwarden && \
   chmod -R 755 /app/linkwarden
 
