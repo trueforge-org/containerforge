@@ -2,6 +2,8 @@
 
 # UNVERIFIED: 120 is a first guess for a Python app start; confirm on the first run.
 timeoutSeconds: 120
+healthCommands:
+- command: test -d /app/ui/dist/metube
 tcp:
 - port: '8081'
 http:
@@ -11,7 +13,6 @@ filePaths:
 - /start.sh
 - /app/app/main.py
 - /app/venv/bin/python
-- /app/ui/dist/metube
 - /usr/local/bin/ffmpeg
 - /usr/local/bin/ffprobe
 - /usr/local/bin/bgutil-pot
