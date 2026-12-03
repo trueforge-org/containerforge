@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 151 |
+| retry | 158 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 177 |
-| failed - test | 68 |
+| failed - test | 61 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,13 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5497 | feat(broadcast-box): add broadcast-box image | retry | test fix pushed (2dd15e6), rerun CI |
+| #5475 | feat(soft-serve): add soft-serve image | retry | test fix pushed (919a492), rerun CI |
+| #5381 | feat(xmrig): add xmrig image | retry | test fix pushed (2e22225), rerun CI |
+| #5516 | feat(fenrus): add fenrus image | retry | test fix pushed (ea670b5), rerun CI |
+| #5505 | feat(cryptofolio): add cryptofolio image | retry | test fix pushed (3d54d9e), rerun CI |
+| #5395 | feat(assettocorsa): add assettocorsa image | retry | test fix pushed (1b0c343), rerun CI |
+| #5430 | feat(gitea): add gitea image | retry | test fix pushed (23bbe97), rerun CI |
 | #5368 | feat(truenas-exporter): add truenas-exporter image | retry | rebased onto main for the healthcheck.sh fix (c3e3d2a); rerun CI |
 | #5359 | feat(sshwifty): add sshwifty image | retry | rebased onto main for the healthcheck.sh fix (8fd8d1a); rerun CI |
 | #5358 | feat(sqlite-web): add sqlite-web image | retry | rebased onto main for the healthcheck.sh fix (f39edf9); rerun CI |
@@ -689,9 +696,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5550 feat(mojopaste): add mojopaste image — failing: Build Success, Build mojopaste / Gate, Build mojopaste / Test (linux/amd64), Build mojopaste / Test (linux/arm64) — test (medium): Mojopaste prefork workers started; file wait #2 test -f /app/mojopaste/lib deadline exceeded
 - #5536 feat(kitchenowl): add kitchenowl image — failing: Build Success, Build kitchenowl / Gate, Build kitchenowl / Test (linux/amd64), Build kitchenowl / Test (linux/arm64) — test (high): uWSGI "WSGI app 0 ready", "bound to TCP6 address [::]:5000" but test waits on 8080/tcp: port mismatch (both arches)
 - #5529 feat(imgpush): add imgpush image — failing: Build Success, Build imgpush / Gate, Build imgpush / Test (linux/amd64), Build imgpush / Test (linux/arm64) — test (high): Uvicorn startup complete; GET /liveness 200 OK; healthcheck timed out
-- #5497 feat(broadcast-box): add broadcast-box image — failing: Build Success, Build broadcast-box / Gate, Build broadcast-box / Test (linux/amd64), Build broadcast-box / Test (linux/arm64) — test (medium): Broadcast-box "Starting HTTP address=:8080" matches wait port; health wait deadline exceeded while app runs
-- #5475 feat(soft-serve): add soft-serve image — failing: Build Success, Build soft-serve / Gate, Build soft-serve / Test (linux/amd64), Build soft-serve / Test (linux/arm64) — test (medium): soft-serve starts HTTP 23232/SSH 23231/Git; health check on 23232 deadline exceeded while app runs
-- #5381 feat(xmrig): add xmrig image — failing: Build Success, Build xmrig / Gate, Build xmrig / Test (linux/amd64), Build xmrig / Test (linux/arm64) — test (high): xmrig running (HTTP API on 37845); healthcheck on 8080 deadline exceeded; app stays up
 - #5364 feat(threadfin): add threadfin image — failing: Build Success, Build threadfin / Gate, Build threadfin / Test (linux/amd64), Build threadfin / Test (linux/arm64) — test (medium): threadfin prints "Web Interface: http://172.17.0.3:34400/web/" and runs; health wait deadline, no startup error
 - #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
 - #5325 feat(icloudpd): add icloudpd image — failing: Build Success, Build icloudpd / Gate, Build icloudpd / Test (linux/amd64), Build icloudpd / Test (linux/arm64) — test (medium): "Starting web server for WebUI authentication", "Session file does not exist" on both arches: app runs, waits for auth; healthcheck on 8080 times out
@@ -723,11 +727,8 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5557 feat(ollama): add ollama image — failing: Build ollama / Test (linux/amd64), Build ollama / Test (linux/arm64), Build ollama / Gate — test (medium): ollama starts (inference compute, model recommendations logged); failing check "file wait test -f /app/ollama/lib/ollama"
 - #5551 feat(multi-scrobbler): add multi-scrobbler image — failing: Build multi-scrobbler / Test (linux/amd64), Build multi-scrobbler / Test (linux/arm64), Build multi-scrobbler / Gate — test (medium): "Scheduler started." with no crash; then file wait #2 test -f /app/node_modules: container exec inspect error
 - #5543 feat(maloja): add maloja image — failing: Build maloja / Test (linux/amd64), Build maloja / Test (linux/arm64), Build maloja / Gate — test (medium): arm64: Maloja Listening on *:42010 and running; health wait context deadline exceeded (amd64 log empty)
-- #5516 feat(fenrus): add fenrus image — failing: Build fenrus / Test (linux/amd64), Build fenrus / Test (linux/arm64), Build fenrus / Gate — test (medium): Request finished HTTP/1.1 GET / - 302; CalendarEventWorker running; health+wait check failed on port 3000
 - #5514 feat(fastcom-mqtt): add fastcom-mqtt image — failing: Build fastcom-mqtt / Test (linux/amd64), Build fastcom-mqtt / Gate — test (medium): start.sh: 'MQTT_SERVER is not set; nothing to publish to. Idling. Waiting for 3600 seconds...' intentional idle; docker healthcheck times out; amd64 only
-- #5505 feat(cryptofolio): add cryptofolio image — failing: Build cryptofolio / Test (linux/amd64), Build cryptofolio / Test (linux/arm64), Build cryptofolio / Gate — test (medium): App serves "GET / [200]"; then "file wait test -f /app/cryptofolio/api: context deadline exceeded"
 - #5473 feat(shlink-web-client): add shlink-web-client image — failing: Build shlink-web-client / Test (linux/amd64), Build shlink-web-client / Test (linux/arm64), Build shlink-web-client / Gate — test (medium): nginx serves; "GET / HTTP/1.1" 403 (directory index forbidden) against expected 200, both arches
-- #5395 feat(assettocorsa): add assettocorsa image — failing: Build assettocorsa / Test (linux/amd64), Build assettocorsa / Gate — test (high): Health check passed ("Container ready", completed successfully); combined check fails on file wait "test -f /config" (a directory)
 - #5474 feat(slskd): add slskd image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5030/tcp, 50300/tcp, 5031/tcp) — test (high): slskd logs Version 0.26.2.0 up to date, app running; healthcheck context deadline exceeded
 - #5594 feat(snippet-box): add snippet-box image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5000/tcp) — test (medium): app keeps running, logs "errorHandler: ENOENT ... /app/snippet-box/public/index.html" per request; health deadline both arches
 - #5683 feat(reubah): add reubah image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8081/tcp) — test (high): Server starting on :8081; GET / requests served 200; file wait test -f /app/templates deadline exceeded
@@ -737,7 +738,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5770 feat(lancache-dns): add lancache-dns image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 53/tcp) — test (medium): BIND: all zones loaded, running; health+wait check failed on port 53/tcp
 - #5748 feat(fileshelter): add fileshelter image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5091/tcp) — test (high): Serving: "wthttp: 127.0.0.1 GET / HTTP/1.1 200"; then file wait #2 test -f /usr/local/share/fileshelter/approot: context deadline exceeded
 - #5521 feat(gaps): add gaps image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8484/tcp) — test (medium): amd64 log is a HTTP 503 rate-limit (no data); arm64: GapsApplication started on 8484, healthcheck deadline exceeded
-- #5430 feat(gitea): add gitea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 2222/tcp, 3000/tcp) — test (medium): Gitea "Listen: http://0.0.0.0:3000" install page up; healthcheck deadline exceeded while app keeps running
 
 ## failed - unclear
 
