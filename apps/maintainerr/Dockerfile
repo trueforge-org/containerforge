@@ -62,6 +62,11 @@ RUN \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
+RUN \
+  echo "**** link upstream /opt/app path to the app (TypeORM migration glob) ****" && \
+  mkdir -p /opt && \
+  ln -s /app/maintainerr /opt/app
+
 WORKDIR /app/maintainerr
 
 COPY --from=build --chmod=0755 /tmp/src/node_modules /app/maintainerr/node_modules
