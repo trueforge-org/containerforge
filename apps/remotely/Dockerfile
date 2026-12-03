@@ -31,17 +31,16 @@ RUN echo "*** Installing Remotely ***" && \
     mkdir -p /tmp/remotely-src && \
     tar -xzf /tmp/remotely-src.tar.gz -C /tmp/remotely-src --strip-components=1 && \
     rm /tmp/remotely-src.tar.gz && \
-    env -u VERSION dotnet publish /tmp/remotely-src/Server/Server.csproj \
-      -c Release -r linux-arm64 --self-contained true -o /app && \
+    for i in 1 2 3; do \
+      env -u VERSION dotnet publish /tmp/remotely-src/Server/Server.csproj \
+        -c Release -r linux-arm64 --self-contained true -o /app && break; \
+      [ "$i" = 3 ] && exit 1; \
+      echo "dotnet publish failed (LibMan restore from unpkg is flaky), retry $i"; sleep 10; \
+    done && \
     rm -rf /tmp/remotely-src; \
   fi
 
-# The release zip has no top-level LICENSE, so it is fetched from the tag
-RUN mkdir -p /usr/share/licenses/remotely && \
-  (test -f /app/LICENSE && cp /app/LICENSE /usr/share/licenses/remotely/LICENSE || \
-    curl -fL -o /usr/share/licenses/remotely/LICENSE \
-      "https://raw.githubusercontent.com/immense/Remotely/${VERSION}/LICENSE") && \
-  chown -R apps:apps /app && \
+RUN chown -R apps:apps /app && \
   chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
   rm -rf /tmp/* /var/lib/apt/lists/*
@@ -58,7 +57,6 @@ ENV \
   DOTNET_CLI_TELEMETRY_OPTOUT=1
 
 COPY --from=buildstage /app /app
-COPY --from=buildstage /usr/share/licenses/remotely /usr/share/licenses/remotely
 
 USER apps
 COPY --chmod=0755 . /
