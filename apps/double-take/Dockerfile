@@ -81,7 +81,7 @@ USER root
 # Runtime libraries for canvas. UNVERIFIED package names on this base.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-      libcairo2 libpango-1.0-0 libjpeg62-turbo libgif7 librsvg2-2 && \
+      libcairo2 libpango-1.0-0 libjpeg-turbo8 libgif7 librsvg2-2 && \
     rm -rf /var/lib/apt/lists/*
 
 ENV NODE_ENV=production \
