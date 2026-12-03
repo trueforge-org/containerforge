@@ -20,14 +20,8 @@ RUN set -eux; \
     tar -xzf "/tmp/dashy-${VERSION}.tar.gz" -C /tmp/src --strip-components=1; \
     rm -f "/tmp/dashy-${VERSION}.tar.gz" "/tmp/dashy-${VERSION}.tar.gz.sha256"
 
-# The tarball holds source (not a prebuilt dist/). yarn 1.22.22 (upstream packageManager) comes from the
-# ubuntu base. corepack is not used: Node 25+ no longer bundles it, so `corepack enable` fails with exit 127.
-# NODE_ENV=development makes yarn 1 install devDependencies (vite is one); a NODE_ENV=production
-# inherited from the base image would skip them and fail `yarn build` with "vite: not found".
-RUN set -eux; \
-    cd /tmp/src; \
-    NODE_ENV=development yarn install --frozen-lockfile --network-timeout 600000; \
-    NODE_ENV=development yarn build
+# The release tarball already contains the built dist/ and a package.json without devDependencies (no vite),
+# so there is no build step. Only the production dependencies are installed below.
 
 # Production dependencies only (as upstream's deps stage)
 FROM build AS deps
