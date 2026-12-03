@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://github.com/titanml/takeoff-community"
+ports:
+  - port: 8080
+    protocol: tcp
+    required: true
+env:
+  - name: TAKEOFF_MODEL_NAME
+    default: "google/flan-t5-small"
+    required: false
+  - name: TAKEOFF_DEVICE
+    default: "cpu"
+    required: false
+  - name: TAKEOFF_QUANT_TYPE
+    default: "int8"
+    required: false
+  - name: TAKEOFF_MAX_BATCH_SIZE
+    default: "32"
+    required: false
+  - name: TAKEOFF_DISABLE_BATCHING
+    default: "true"
+    required: false
+volumes:
+  - path: /config
+    required: true
