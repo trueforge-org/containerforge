@@ -16,3 +16,4 @@ env:
     required: false
 volumes:
   []
+requires-kubernetes: true
