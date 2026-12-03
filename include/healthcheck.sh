@@ -212,12 +212,14 @@ while IFS= read -r RAW_LINE || [[ -n "${RAW_LINE}" ]]; do
     fi
 
     if [[ "${LINE}" =~ ^(http|tcp|healthCommands):$ ]]; then
+        # Read the new section name before flushing: the flush functions run regex matches that reset BASH_REMATCH.
+        NEXT_SECTION="${BASH_REMATCH[1]}"
         if [[ "${SECTION}" == "http" ]]; then
             flush_http
         elif [[ "${SECTION}" == "healthCommands" ]]; then
             flush_command
         fi
-        SECTION="${BASH_REMATCH[1]}"
+        SECTION="${NEXT_SECTION}"
         continue
     fi
 
