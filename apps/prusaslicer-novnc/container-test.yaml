@@ -7,4 +7,3 @@ tcp:
 filePaths:
 - /usr/bin/prusa-slicer
 - /defaults/autostart
-- /usr/share/licenses/prusaslicer-novnc
