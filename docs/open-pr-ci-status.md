@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 225 |
+| retry | 228 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 164 |
+| failed - run | 161 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,9 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5638 | feat(commento-plusplus): add commento-plusplus image | retry | fix pushed (72a5d68), rerun CI |
+| #5677 | feat(openbooks): add openbooks image | retry | fix pushed (acf7abe), rerun CI |
+| #5462 | feat(plextraktsync): add plextraktsync image | retry | fix pushed (096e120), rerun CI |
 | #5435 | feat(homebox): add homebox image | retry | fix pushed (7f86bf1), rerun CI |
 | #5432 | feat(gonic): add gonic image | retry | fix pushed (0db9279), rerun CI |
 | #5481 | feat(survivethenights): add survivethenights image | retry | fix pushed (4442f50), rerun CI |
@@ -602,7 +605,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5652 feat(hasty-paste): add hasty-paste image — failing: Build Success, Build hasty-paste / Gate, Build hasty-paste / Test (linux/amd64), Build hasty-paste / Test (linux/arm64) — run (high): "panic: env: PUBLIC_URL and AUTH_TOKEN_SECRET should not be empty" then "container exited with code 2"
 - #5650 feat(golinks): add golinks image — failing: Build Success, Build golinks / Gate, Build golinks / Test (linux/amd64), Build golinks / Test (linux/arm64) — run (high): flag provided but not defined: -baseURL; app prints usage and exits
 - #5647 feat(fivem): add fivem image — failing: Build Success, Build fivem / Gate, Build fivem / Test (linux/amd64) — run (high): "fivem: runtime not found in /config/server (run.sh missing); runtime download is not implemented yet"
-- #5638 feat(commento-plusplus): add commento-plusplus image — failing: Build Success, Build commento-plusplus / Gate, Build commento-plusplus / Test (linux/amd64), Build commento-plusplus / Test (linux/arm64) — run (high): "fatal error: Missing config environment variable" (missing COMMENTO_ORIGIN) on both arches
 - #5629 feat(audiobookshelf): add audiobookshelf image — failing: Build Success, Build audiobookshelf / Gate, Build audiobookshelf / Test (linux/amd64), Build audiobookshelf / Test (linux/arm64) — run (high): Node.js crash requiring node_modules/jwa; container exited with code 1
 - #5628 feat(apt-cacher-ng): add apt-cacher-ng image — failing: Build Success, Build apt-cacher-ng / Gate, Build apt-cacher-ng / Test (linux/amd64), Build apt-cacher-ng / Test (linux/arm64) — run (high): "Error opening file /etc/apt-cacher-ng/security.conf (Permission denied), terminating."
 - #5625 feat(quassel-web): add quassel-web image — failing: Build Success, Build quassel-web / Gate, Build quassel-web / Test (linux/amd64), Build quassel-web / Test (linux/arm64) — run (high): quassel-web: SyntaxError: Unexpected identifier 'assert'; Node.js exits
@@ -668,7 +670,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5695 feat(terraria-tshock): add terraria-tshock image — failing: Build terraria-tshock / Test (linux/amd64), Build terraria-tshock / Test (linux/arm64), Build terraria-tshock / Gate — run (high): /start.sh: line 23: exec: dotnet: not found; container exited with code 127
 - #5688 feat(smtp-relay): add smtp-relay image — failing: Build smtp-relay / Test (linux/amd64), Build smtp-relay / Test (linux/arm64), Build smtp-relay / Gate — run (high): exim: permission denied; not admin; container exited with code 1
 - #5682 feat(retrobot): add retrobot image — failing: Build retrobot / Test (linux/amd64), Build retrobot / Test (linux/arm64), Build retrobot / Gate — run (high): "/start.sh: line 5: DISCORD_TOKEN: DISCORD_TOKEN is required (the Discord bot token)"
-- #5677 feat(openbooks): add openbooks image — failing: Build openbooks / Test (linux/amd64), Build openbooks / Test (linux/arm64), Build openbooks / Gate — run (high): required flag(s) "name" not set (OpenBooks usage printed)
 - #5673 feat(minecraft-java): add minecraft-java image — failing: Build minecraft-java / Test (linux/amd64), Build minecraft-java / Test (linux/arm64), Build minecraft-java / Gate — run (medium): arm64: "The Minecraft EULA is not accepted. Set EULA=TRUE"; amd64 log has only a registry EOF during manifest pull
 - #5667 feat(maintainerr): add maintainerr image — failing: Build maintainerr / Test (linux/amd64), Build maintainerr / Test (linux/arm64), Build maintainerr / Gate — run (high): Nest ERROR: QueryFailedError: SqliteError: no such table: log_settings; container exited with code 1
 - #5663 feat(leaf2mqtt): add leaf2mqtt image — failing: Build leaf2mqtt / Test (linux/amd64), Build leaf2mqtt / Test (linux/arm64), Build leaf2mqtt / Gate — run (high): "SEVERE: LEAF_USERNAME and LEAF_PASSWORD environment variables must be set." (container exited with code 1)
@@ -706,7 +707,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
 - #5444 feat(memories-of-mars): add memories-of-mars image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): "Error: STEAM_APP_IDS is required"; container exited code 1
 - #5458 feat(openttd): add openttd image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 3979/tcp) — run (high): "libgomp.so.1: cannot open shared object file: No such file or directory" from /app/openttd/openttd
-- #5462 feat(plextraktsync): add plextraktsync image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "Error: Program requested terminal, No terminal is connected: EOF when reading a line"; container exited with code 1
 - #5539 feat(lingva): add lingva image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): Lingva server starts then TypeError: Cannot read properties of undefined (reading 'prototype') in jsonwebtoken; Node crash
 - #5574 feat(protonmail-bridge): add protonmail-bridge image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "chmod: changing permissions of '/config/.gnupg': Operation not permitted"; container exited code 1
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
