@@ -27,7 +27,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # (every 3.x release has it, so no version cap can avoid it). jupyter-cadquery and cadquery-server
 # are therefore installed with --no-deps, and their runtime dependencies are listed explicitly.
 # Runtime deps are taken from the cadquery-server 0.4.1 and jupyter-cadquery 3.5.1 metadata.
-RUN pip install uv \
+# aarch64 has no cp310 wheel for nlopt, so it is built from source there and needs cmake, swig and a C++ toolchain.
+# hadolint ignore=DL3008
+RUN apt-get update && apt-get install -y --no-install-recommends cmake swig g++ make \
+  && pip install uv \
   && uv python install 3.10 \
   && uv venv --python 3.10 /app/cq-venv \
   && uv pip install --python /app/cq-venv/bin/python \
@@ -36,13 +39,10 @@ RUN pip install uv \
     "cad-viewer-widget~=1.4.0" "cachetools~=5.2.0" "numpy-quaternion==2022.4.1" "webcolors~=1.12" \
   && uv pip install --python /app/cq-venv/bin/python --no-deps "cadquery-server==${VERSION}" "jupyter-cadquery==3.5.1" \
   && pip uninstall --yes uv \
+  && apt-get purge -y --auto-remove cmake swig \
+  && rm -rf /var/lib/apt/lists/* \
   && rm -rf /root/.cache /tmp/* \
   && chown -R root:root /app/cq-venv && chmod -R 755 /app/cq-venv
-
-# UNVERIFIED: the license is downloaded from the git tag (the wheel may not ship LICENSE)
-RUN mkdir -p /usr/share/licenses/cadquery-server \
-  && curl -fsSL -o /usr/share/licenses/cadquery-server/LICENSE \
-    "https://raw.githubusercontent.com/roipoussiere/cadquery-server/${VERSION}/LICENSE"
 
 COPY --chmod=0755 . /
 
