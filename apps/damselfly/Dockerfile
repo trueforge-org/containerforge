@@ -16,6 +16,9 @@ RUN mkdir -p /out && \
     mkdir -p /src && \
     curl -fsSL "https://github.com/Webreaper/Damselfly/archive/refs/tags/${VERSION}.tar.gz" | tar xz --strip-components=1 -C /src && \
     cd /src && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends python-is-python3 && \
+    rm -rf /var/lib/apt/lists/* && \
     dotnet workload install wasm-tools && \
     dotnet publish Damselfly.Web.Server -r linux-arm64 -f net10.0 -c Release --self-contained true /p:Version=${VERSION} /p:PublishTrimmed=false /p:PlatformTarget=AnyCPU -o /out && \
     rm -f /out/onnxruntime_providers*.dll; \
