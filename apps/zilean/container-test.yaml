@@ -9,4 +9,3 @@ tcp:
 filePaths:
 - /app/zilean-api
 - /app/python
-- /usr/share/licenses/zilean/NOTICE
