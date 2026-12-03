@@ -4,7 +4,7 @@
 timeoutSeconds: 180
 tcp:
 - port: '8000'
-# UNVERIFIED: `/` is assumed to answer with a login or redirect. Confirm the status in the first run.
+# `/` redirects (302) to the login page; verified on a first run.
 http:
 - port: '8000'
   path: /

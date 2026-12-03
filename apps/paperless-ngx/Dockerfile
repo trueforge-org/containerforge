@@ -1,12 +1,11 @@
-# UNVERIFIED (plan sections 1, 3, 4): tarball layout (extracted with --strip-components=1 into /app),
-# whether the tarball already contains the built frontend, and the jbig2enc package (not added yet).
+# The release tarball ships the compiled frontend, translations and a requirements.txt, so no Node build is needed.
 
 ARG VERSION=3.5.1
 # SHA-256 of the v3.5.1 release tarball, taken from the GitHub release asset digest (no checksum file is published).
 ARG SOURCE_SHA256="51fcc4e9ca436c46b3253fa84e90a5392625213ce09ce301cbcded679f2009cb"
 
 # Source stage: download the release tarball once and verify it.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS source
+FROM ghcr.io/trueforge-org/python:3.14.8 AS source
 
 ARG VERSION
 ARG SOURCE_SHA256
@@ -26,26 +25,8 @@ RUN set -eux; \
     tar -xJf /tmp/paperless.tar.xz --strip-components=1 -C /src; \
     rm -f /tmp/paperless.tar.xz
 
-# Frontend stage: Angular build (upstream compile-frontend). Output is copied into the runtime stage.
-# UNVERIFIED: output path of `ng build` (plan expects documents/static/frontend under src/).
-FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend
-
-USER root
-
-COPY --from=source /src /src
-
-ENV HOME=/tmp \
-    PNPM_HOME=/tmp/pnpm
-
-RUN set -eux; \
-    corepack enable; \
-    cd /src/src-ui; \
-    pnpm install --frozen-lockfile; \
-    ./node_modules/.bin/ng build --configuration production; \
-    rm -rf /tmp/*
-
 # Runtime stage.
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.14.8
 
 ARG VERSION
 
@@ -98,16 +79,16 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=source /src /app
-COPY --from=frontend /src/src/documents/static/frontend /app/src/documents/static/frontend
 
-# Python dependencies from the tarball's uv.lock (mirrors upstream). uv is removed again afterwards.
+# Python dependencies from the release tarball's requirements.txt.
+# Build tools are only needed for sdists without wheels (mysqlclient, langdetect, ...) and are purged again.
 RUN set -eux; \
-    pip install --no-cache-dir uv; \
-    cd /app; \
-    uv export --no-dev --no-hashes --no-emit-project > /tmp/requirements.txt; \
-    uv pip install --system --no-cache --requirement /tmp/requirements.txt; \
-    pip uninstall --yes uv; \
-    rm -rf /tmp/*
+    apt-get update; \
+    apt-get install -y --no-install-recommends build-essential pkg-config libmariadb-dev libpq-dev libxml2-dev libxslt1-dev libmagic-dev libzstd-dev; \
+    pip install --no-cache-dir --requirement /app/requirements.txt; \
+    apt-get purge -y --auto-remove build-essential pkg-config libmariadb-dev libpq-dev libxml2-dev libxslt1-dev libmagic-dev libzstd-dev; \
+    apt-get install -y --no-install-recommends libmariadb3 libpq5; \
+    rm -rf /var/lib/apt/lists/* /tmp/*
 
 # collectstatic and compilemessages need settings at build time only. Data goes to /tmp and is removed.
 RUN set -eux; \
@@ -123,10 +104,7 @@ RUN set -eux; \
       python manage.py compilemessages; \
     rm -rf /tmp/*
 
-# UNVERIFIED: LICENSE at the tarball root.
 RUN set -eux; \
-    mkdir -p /usr/share/licenses/paperless-ngx; \
-    cp /app/LICENSE /usr/share/licenses/paperless-ngx/LICENSE; \
     chown -R root:root /app; \
     chmod -R 755 /app; \
     mkdir -p /config; \
