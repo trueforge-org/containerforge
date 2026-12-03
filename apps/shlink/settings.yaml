@@ -24,7 +24,6 @@ env:
   - name: DB_DRIVER
     default: "sqlite"
     required: false
-  # UNVERIFIED: DB_* and REDIS_SERVERS names are taken from the TrueCharts chart, not confirmed against Shlink docs
   - name: DB_HOST
     default: ""
     required: false

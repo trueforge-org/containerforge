@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: timeout value, tune against a sibling python app once a run is done.
 timeoutSeconds: 60
 tcp:
 - port: '6080'

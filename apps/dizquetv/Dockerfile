@@ -9,14 +9,12 @@ ENV \
   PORT=8000 \
   DATABASE=/config/.dizquetv
 
-# UNVERIFIED: ffmpeg version pin from the plan; check `apt-cache policy ffmpeg` at build time
 RUN echo "*** Installing ffmpeg ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends ffmpeg=7:8.0.1-3ubuntu2 && \
   rm -rf /var/lib/apt/lists/*
 
 # Built from source on the base image Node; upstream publishes no npm package and only a Node 12 nexe binary (x64)
-# UNVERIFIED: no checksum is published upstream for the tag tarball
 RUN echo "*** Installing dizqueTV ${VERSION} ***" && \
   mkdir -p /app/dizquetv && \
   curl -fsSL -o /tmp/dizquetv.tar.gz \

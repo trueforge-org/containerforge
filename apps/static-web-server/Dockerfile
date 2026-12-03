@@ -8,7 +8,6 @@ ENV \
   HOME=/config
 
 # The upstream scratch image is not used: this image needs a glibc binary, a USER apps runtime and /config.
-# UNVERIFIED: license file names at tag v${VERSION} (plan.md section 4 step 5). The README names LICENSE-MIT and LICENSE-APACHE on master.
 RUN echo "*** Installing static-web-server ***" && \
   case "${TARGETARCH}" in \
     amd64) sws_arch=x86_64 ;; \

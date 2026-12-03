@@ -9,6 +9,5 @@ http:
 - port: '8080'
   path: /
 
-# UNVERIFIED: that npm run build writes dist/index.html. Adjust the path after the first build, not the assertion.
 filePaths:
 - /app/www/index.html

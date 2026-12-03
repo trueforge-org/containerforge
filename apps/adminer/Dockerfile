@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: php8.5-mbstring may not exist on this release; drop it if apt cannot find it (Adminer works without it).
 RUN \
   echo "**** install php ****" && \
   apt-get update && \

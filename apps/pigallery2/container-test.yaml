@@ -7,6 +7,5 @@ http:
 - port: '8080'
   path: /heartbeat
 filePaths:
-# UNVERIFIED: the built entry file may be .js or compiled, check after the build
 - /app/pigallery2/src/backend/index.js
 - /usr/share/licenses/pigallery2/LICENSE

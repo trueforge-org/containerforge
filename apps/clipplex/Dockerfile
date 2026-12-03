@@ -11,7 +11,6 @@ USER root
 WORKDIR /app
 
 # ffmpeg is a tool, not the app, so the pin only guards reproducibility.
-# UNVERIFIED: ffmpeg 7:8.0.1-3ubuntu2 is still in the ubuntu archive at build time
 # hadolint ignore=DL3008
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ffmpeg=7:8.0.1-3ubuntu2 && \
@@ -28,7 +27,6 @@ RUN set -eux; \
     cp /app/LICENSE /usr/share/licenses/clipplex/
 
 # Python dependencies go into the base image venv at build time (never at runtime).
-# UNVERIFIED: upstream pins (Flask 2.0.2, Werkzeug 2.0.0, Jinja2 3.0, flask_wtf 0.14.3) are not kept, because they are unlikely to import on Python 3.15.
 # requests and ffmpeg-python keep their upstream pins.
 RUN /app/venv/bin/pip install \
         flask \

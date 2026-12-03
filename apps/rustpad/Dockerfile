@@ -12,8 +12,6 @@ ENV \
   npm_config_cache=/tmp/npm \
   PATH=/tmp/cargo/bin:$PATH
 
-# UNVERIFIED: apt versions of rustup, nodejs and npm on ubuntu 26.04 against Cargo.lock and package.json engines
-# UNVERIFIED: wasm-pack is installed unpinned here. Pin the version once it is chosen.
 RUN echo "*** Installing build packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -47,7 +45,6 @@ RUN echo "*** Building wasm and frontend ***" && \
   VITE_SHA="${GITHUB_SHA}" npm run check && \
   VITE_SHA="${GITHUB_SHA}" npm run build
 
-# UNVERIFIED: package name `rustpad-server` from the workspace Cargo.toml
 RUN echo "*** Building rustpad-server ***" && \
   cd /tmp/src && \
   cargo build --release -p rustpad-server && \
@@ -58,7 +55,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: runtime shared libraries (check with ldd on rustpad-server, libssl may be needed)
 # The server serves dist/ relative to its working directory (UNVERIFIED in rustpad-server/src/lib.rs)
 RUN mkdir -p \
     /app/rustpad \

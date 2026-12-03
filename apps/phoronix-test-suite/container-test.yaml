@@ -10,5 +10,4 @@ runners:
 - entrypoint: test -x /app/phoronix-test-suite
 - entrypoint: php --version
   expectedOutput: PHP
-# UNVERIFIED: runners run without start.sh, so /config/pts may not exist yet. Check on the first run.
 - entrypoint: /app/phoronix-test-suite version

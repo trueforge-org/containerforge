@@ -11,12 +11,10 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: game server license. Set to the confirmed license before merge.
   default = "AGPL-3.0-or-later"
 }
 
 variable "SOURCE" {
-  // UNVERIFIED: store app page, not fetched yet
   default = "https://store.steampowered.com/app/541790"
 }
 

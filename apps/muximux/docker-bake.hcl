@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "v3.7.4"
 }
 
-// UNVERIFIED: confirm the SPDX suffix (GPL-2.0-only or GPL-2.0-or-later) from the source headers.
 variable "LICENSE" {
   default = "GPL-2.0"
 }

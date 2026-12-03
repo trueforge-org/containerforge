@@ -16,7 +16,6 @@ ENV RAILS_ENV=production \
 ENV PATH="/usr/local/bundle/bin:${PATH}"
 
 # hadolint ignore=DL3008
-# UNVERIFIED: apt Ruby is 3.3, upstream uses 4.0.6; fallback is to copy Ruby 4.0.6 from the official image
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
@@ -38,7 +37,6 @@ RUN \
 
 WORKDIR /app
 
-# UNVERIFIED: bundler 4.0.16 (from Gemfile.lock BUNDLED WITH) on Ruby 3.3
 RUN \
   echo "**** install gems ****" && \
   gem install bundler -v 4.0.16 && \

@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GitHub SPDX reports GPL-3.0. Confirm against the LICENSE file at the tag.
   default = "GPL-3.0"
 }
 

@@ -21,7 +21,6 @@ RUN \
   tar xzf /tmp/bytestash.tar.gz -C /tmp/src --strip-components=1 && \
   echo "**** build client ****" && \
   cd /tmp/src/client && \
-  # UNVERIFIED: client/package-lock.json at this tag
   npm ci && \
   VITE_APP_VERSION="${VERSION}" npm run build && \
   echo "**** install server ****" && \

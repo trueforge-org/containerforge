@@ -5,7 +5,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: PHP 8.5 package names on 26.04 (same family as apps/bookstack), confirm with apt-cache policy.
 RUN echo "*** Installing nginx and PHP ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \

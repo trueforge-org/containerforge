@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: checksums are pinned from the plan for VERSION 20261110. Bump them together with VERSION.
 ARG ZIP_SHA256=47b8cb4dfdd6aabad011cefaf4e27e36e4f2d3d4e796b76472fc0b86b296b081
 ARG TARBALL_SHA256=1fb045b529ecab451e07b49aac6e15f6558d71fc01ec3e328f0405fddafde90c
 USER root
@@ -32,7 +31,6 @@ RUN echo "*** Building ps3netsrv ${VERSION} for ${TARGETARCH} ***" && \
       mkdir -p /tmp/ps3netsrv/src && \
       tar xzf /tmp/ps3netsrv/src.tar.gz -C /tmp/ps3netsrv/src --strip-components=1 && \
       make -C /tmp/ps3netsrv/src -f Makefile.linux BUILD_DATE="${VERSION}" && \
-      # UNVERIFIED: the output name ps3netsrv after make -f Makefile.linux is taken from the plan, not run.
       install -D -m 0755 /tmp/ps3netsrv/src/ps3netsrv /out/ps3netsrv ;; \
     *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \

@@ -5,7 +5,6 @@ set -euo pipefail
 cd /config
 mkdir -p /config/data
 
-# UNVERIFIED: HLS segments are written to data/hls. Consider a symlink to /tmp to keep
 # high-write data off the persistent volume, once owncast is confirmed to accept it.
 
 exec /app/owncast

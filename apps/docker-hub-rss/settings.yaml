@@ -6,7 +6,6 @@ ports:
     protocol: tcp
     required: false
 env:
-  # UNVERIFIED: PORT name and default come from index.js, which was not fetched
   - name: PORT
     default: "3000"
     required: false

@@ -14,7 +14,6 @@ ENV HOME=/config \
 USER root
 
 # Prebuilt server jar from the release, verified against the pinned sha256. License shipped with it.
-# UNVERIFIED: the LICENSE path at the v${VERSION} tag; check on the first build.
 RUN set -eux; \
     mkdir -p /app/mindustry /usr/share/licenses/mindustry; \
     curl -fsSL -o /app/mindustry/server-release.jar \

@@ -18,7 +18,6 @@ if [ "${#logs[@]}" -eq 0 ]; then
     logs=( /tmp/goaccess/empty.log )
 fi
 
-# UNVERIFIED: --date-format, --time-format, --addr and --port flag names; confirm with "goaccess --help" in the build test.
 exec goaccess "${logs[@]}" \
     --log-format='[%d:%t %^] %^ %^ %s - %m %^ %v "%U" [Client %h] [Length %b] [Gzip %^] [Sent-to %^] "%u" "%R"' \
     --date-format=%d/%b/%Y \

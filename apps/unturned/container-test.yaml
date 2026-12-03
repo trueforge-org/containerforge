@@ -5,5 +5,3 @@ filePaths:
 - /usr/local/share/steamcmd/steamcmd.sh
 healthCommands:
 - command: test -x /usr/local/share/steamcmd/steamcmd.sh
-# UNVERIFIED: the game port is UDP (27015/udp), and this schema has no UDP probe, so no tcp or http probe is added.
-# UNVERIFIED: the first start downloads the server from Steam. Set timeoutSeconds from a measured run.

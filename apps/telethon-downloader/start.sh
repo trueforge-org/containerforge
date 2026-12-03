@@ -18,7 +18,6 @@ missing=()
 mkdir -p /config /download /watch 2>/dev/null || true
 
 if [ "${#missing[@]}" -gt 0 ]; then
-    # UNVERIFIED design choice: upstream exits 1 here. Idling keeps the container up
     # without a crash loop, so it can start without env vars.
     echo "Telegram credentials missing: set ${missing[*]}, then restart the container."
     exec sleep infinity

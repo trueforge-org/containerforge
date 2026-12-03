@@ -5,7 +5,6 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# UNVERIFIED: the ubuntu base ships Go 1.27 (go.mod says go 1.27.0). Check with `go version` on the first build.
 ENV \
   GOCACHE=/tmp/go-build \
   GOPATH=/tmp/go \

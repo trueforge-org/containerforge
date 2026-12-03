@@ -9,7 +9,6 @@ USER root
 # environment settings
 ENV HOME=/config
 
-# UNVERIFIED: the apt package `putty` on ubuntu 26.04 and its version. Pin the resolved version and check it against VERSION (see apps/valkey).
 RUN \
   echo "**** install packages ****" && \
   apt-get update && apt-get install -y --no-install-recommends \
@@ -23,7 +22,6 @@ RUN \
   rm -rf \
     /tmp/* \
     /var/lib/apt/lists/*
-# UNVERIFIED: the PuTTY licence (MIT). Check /usr/share/doc/putty/copyright in the built image and copy it to /usr/share/licenses/putty/ if it is missing.
 
 USER apps
 COPY --chmod=0755 . /

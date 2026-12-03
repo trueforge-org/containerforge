@@ -6,7 +6,6 @@ ARG VIDEO_NAME=video.mp4
 ARG VIDEO_SHA256=7fe57b3d2f695e13ff7431e094a74960ea4f6b847a0c4472ce5b414d7ca7937e
 
 USER root
-# UNVERIFIED: curl and sha256sum are present in the ubuntu base
 RUN set -eux; \
     curl -fsSLo /video.mp4 "https://github.com/modem7/docker-rickroll/releases/download/video-assets-v1/${VIDEO_NAME}"; \
     echo "${VIDEO_SHA256}  /video.mp4" | sha256sum -c -
@@ -21,7 +20,6 @@ USER root
 
 COPY --from=video --chown=568:568 /video.mp4 /usr/share/nginx/html/video.mp4
 
-# UNVERIFIED: the upstream licence file name (LICENCE.txt) was not checked against the pinned commit
 RUN set -eux; \
     mkdir -p /usr/share/licenses/rickroll; \
     curl -fsSLo /usr/share/licenses/rickroll/LICENSE "https://raw.githubusercontent.com/modem7/docker-rickroll/${VERSION}/LICENCE.txt"; \

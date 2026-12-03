@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "1.38.1"
 }
 
-// UNVERIFIED: the repo reports GPL-3.0 on GitHub. Confirm the SPDX identifier used by sibling apps.
 variable "LICENSE" {
   default = "GPL-3.0-only"
 }

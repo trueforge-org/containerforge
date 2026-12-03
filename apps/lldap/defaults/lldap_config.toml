@@ -1,7 +1,6 @@
 # Seeded into /config by start.sh only when /config/lldap_config.toml is missing.
 # Secrets (jwt_secret, ldap_user_pass) come from LLDAP_JWT_SECRET_FILE and
 # LLDAP_LDAP_USER_PASS_FILE, which start.sh sets. Env vars override these keys.
-# UNVERIFIED: ldap_base_dn is an example value; change it before real use (no env override).
 
 verbose = false
 

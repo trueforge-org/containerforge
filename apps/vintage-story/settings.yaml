@@ -2,7 +2,6 @@
 schema_version: 1
 upstream_env_url: "https://www.vintagestory.at/"
 ports:
-  # UNVERIFIED: tcp shown; the vendor does not state the protocol (udp not excluded). Confirm before merge.
   - port: 42420
     protocol: tcp
     required: true

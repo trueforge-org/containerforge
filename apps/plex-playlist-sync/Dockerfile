@@ -7,7 +7,6 @@ ENV HOME=/config
 USER root
 WORKDIR /app
 
-# UNVERIFIED: dependency compatibility with Python 3.15 (requirements are lower bounds only).
 RUN set -eux; \
   curl -fsSL -o /tmp/pps.tar.gz "https://github.com/rnagabhyrava/plex-playlist-sync/archive/refs/tags/v${VERSION}.tar.gz"; \
   mkdir -p /app/plex-playlist-sync; \

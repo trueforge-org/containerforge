@@ -3,7 +3,6 @@
 timeoutSeconds: 60
 tcp:
 - port: '8001'
-# UNVERIFIED: "/" status code on a fresh /config.
 http:
 - port: '8001'
   path: /

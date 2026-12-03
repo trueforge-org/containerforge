@@ -6,7 +6,6 @@ USER root
 WORKDIR /app
 
 # Pure-Python dependencies only, so no apt packages are needed.
-# UNVERIFIED: runtime behaviour on Python 3.15 (upstream pins Python 3.9 and 2021-2022 libraries).
 RUN set -eux; \
     mkdir -p /app/amcrest2mqtt /usr/share/licenses/amcrest2mqtt; \
     curl -fsSL -o /tmp/app.tar.gz "https://github.com/dchesterton/amcrest2mqtt/archive/refs/tags/${VERSION}.tar.gz"; \

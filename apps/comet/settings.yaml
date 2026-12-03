@@ -15,7 +15,6 @@ env:
   - name: FASTAPI_WORKERS
     default: "1"
     required: false
-  # UNVERIFIED: sqlite is the sample's development choice; the code default for DATABASE_TYPE is not confirmed
   - name: DATABASE_TYPE
     default: "sqlite"
     required: false

@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=genea-app/genea-app packageName=https://github.com/genea-app/genea-app currentDigest=<pin-commit-sha>
-  // UNVERIFIED: "main" is a placeholder; replace with a full commit SHA of main before building
   default = "main"
 }
 

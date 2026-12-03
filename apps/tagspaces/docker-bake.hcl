@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: AGPL-3.0-only vs AGPL-3.0-or-later. Check the source headers before merging.
   default = "AGPL-3.0-only"
 }
 

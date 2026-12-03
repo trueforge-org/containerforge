@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the GitHub API reports GPL-3.0; the LICENSE.md file does not state "or later".
   default = "GPL-3.0-only"
 }
 

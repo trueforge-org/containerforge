@@ -6,7 +6,6 @@ ports:
     protocol: tcp
     required: false
 env:
-  # UNVERIFIED: database and media server variable names must be read from upstream source; not guessed here
   - name: TZ
     default: "Etc/UTC"
     required: false

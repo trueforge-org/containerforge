@@ -11,7 +11,6 @@ if [ ! -f "${CONFIG_DIR}/config.json" ]; then
 fi
 
 # Optional plugin and library dirs, only when the user has not set them.
-# UNVERIFIED: array-key env binding (IMPOSTOR_PluginLoader__Paths__0); confirm with a dummy plugin.
 mkdir -p "${CONFIG_DIR}/plugins" "${CONFIG_DIR}/libraries"
 : "${IMPOSTOR_PluginLoader__Paths__0:=${CONFIG_DIR}/plugins}"
 : "${IMPOSTOR_PluginLoader__LibraryPaths__0:=${CONFIG_DIR}/libraries}"

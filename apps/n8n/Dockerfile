@@ -36,7 +36,6 @@ ARG VERSION
 USER root
 
 COPY --from=build /app/n8n /app/n8n
-# UNVERIFIED: LICENSE.md is at the root of the npm package. Confirm the path in the build.
 COPY --from=build /app/n8n/lib/node_modules/n8n/LICENSE.md /usr/share/licenses/n8n/LICENSE.md
 
 # The kafka native module links the system librdkafka shared library at runtime.
@@ -47,7 +46,6 @@ RUN \
 
 ENV NODE_ENV=production \
     SHELL=/bin/sh \
-    # UNVERIFIED: upstream sets this per build (dev for snapshots). 'stable' is for release builds.
     N8N_RELEASE_TYPE=stable \
     # Chart-verified: the TrueCharts chart sets N8N_USER_FOLDER=/data, so the data folder moves to /config.
     N8N_USER_FOLDER=/config \

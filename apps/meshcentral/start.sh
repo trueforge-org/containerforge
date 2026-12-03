@@ -16,7 +16,6 @@ if [ ! -s "${DATA}/config.json" ]; then
 fi
 
 # Apply the ports from env on every start.
-# UNVERIFIED: the enrollment hostname is left to the user in settings.cert (template placeholder).
 # Docker sets HOSTNAME to the container ID, so it is not used here.
 jq --argjson port "${PORT}" --argjson redir "${REDIR_PORT}" \
   '.settings.port = $port | .settings.redirPort = $redir' \

@@ -15,7 +15,6 @@ ENV HOME=/config \
 
 USER root
 
-# UNVERIFIED: package list inferred from the upstream embedded image and the
 # draft. Check each name installs on the java25 base and is needed by 3.5.0.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -32,7 +31,6 @@ RUN mkdir -p /app /usr/share/licenses/stirling-pdf /tmp/stirling-pdf \
  && curl -fsSL -o /app/Stirling-PDF.jar \
       "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/${VERSION}/Stirling-PDF.jar" \
  && echo "${JAR_SHA256}  /app/Stirling-PDF.jar" | sha256sum -c - \
- # UNVERIFIED: LICENSE is MIT with carve-outs; ship the proprietary/saas/engine license files too if the JAR contains them.
  && curl -fsSL -o /usr/share/licenses/stirling-pdf/LICENSE \
       "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/${VERSION}/LICENSE" \
  && chmod -R 755 /app /usr/share/licenses/stirling-pdf

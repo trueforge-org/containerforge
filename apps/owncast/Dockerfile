@@ -14,7 +14,6 @@ RUN echo "*** Installing ffmpeg ***" && \
   apt-get install -y --no-install-recommends ffmpeg && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: the arm64 zip layout and linkage are not checked yet.
 # Upstream publishes no checksum for the release zip, so integrity relies on HTTPS and the pinned VERSION.
 RUN echo "*** Installing Owncast ***" && \
   case "${TARGETARCH}" in \

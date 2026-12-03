@@ -4,7 +4,6 @@ timeoutSeconds: 120
 tcp:
 - port: '9998'
 http:
-# UNVERIFIED: /tika returns 200 on Tika 3.4.0. Confirm during the run.
 - port: '9998'
   path: /tika
 filePaths:

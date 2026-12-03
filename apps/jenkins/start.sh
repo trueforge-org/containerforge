@@ -2,7 +2,6 @@
 
 mkdir -p /config
 
-# UNVERIFIED: the system property name for the agent port, and whether Jenkins
 # reads JENKINS_SLAVE_AGENT_PORT directly. Confirm on the run.
 # shellcheck disable=SC2086
 exec java \

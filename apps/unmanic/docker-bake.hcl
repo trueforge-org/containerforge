@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: PyPI reports GPL-3.0-only, GitHub reports GPL-3.0. Confirm against the repo LICENSE file.
   default = "GPL-3.0-only"
 }
 

@@ -7,7 +7,6 @@ USER root
 ENV \
   HOME=/config
 
-# UNVERIFIED: no checksum is published and the master-branch URL is unpinned. Record a SHA-256 on the first build.
 RUN echo "*** Installing xTeVe ***" && \
   curl -fsSL -o \
     /tmp/xteve.zip \

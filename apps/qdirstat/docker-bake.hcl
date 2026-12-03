@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=shundhammer/qdirstat versioning=loose
-  // UNVERIFIED: the upstream release 2.0.1. The Ubuntu apt package version may differ; match it to the Dockerfile install.
   default = "2.0.1"
 }
 

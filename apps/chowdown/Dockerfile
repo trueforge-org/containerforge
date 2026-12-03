@@ -6,7 +6,6 @@ USER root
 ENV HOME=/tmp
 WORKDIR /tmp/src
 
-# UNVERIFIED: the Ubuntu universe jekyll 4.4.1 package builds the upstream site.
 RUN echo "*** Installing Jekyll ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends jekyll && \

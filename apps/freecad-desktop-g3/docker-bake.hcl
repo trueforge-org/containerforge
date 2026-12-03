@@ -18,7 +18,6 @@ variable "FREECAD_SHA256_ARM64" {
   default = "675d1a4295b2183e0e1d816a4b5557dcb63aeced4e60aaa28d6c3686f4c71dc9"
 }
 
-// UNVERIFIED: FreeCAD is documented as LGPL-2.0-or-later; confirm from the release.
 variable "LICENSE" {
   default = "LGPL-2.1-or-later"
 }

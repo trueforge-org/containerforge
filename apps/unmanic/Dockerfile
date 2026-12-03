@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 ARG VERSION
 USER root
 
-# UNVERIFIED: python base Ubuntu release and whether ffmpeg is in its apt index. Upstream uses Jellyfin ffmpeg (not used here).
 ENV \
   HOME_DIR=/config \
   PYTHONUNBUFFERED=1 \
@@ -17,7 +16,6 @@ RUN echo "*** Installing runtime tools ***" && \
     sqlite3 && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: the checksum below is the PyPI digest for the 0.4.1 wheel. Renovate bumps must update VERSION and this sha256 line together.
 # The sdist is not downloaded: pip cannot prepare its metadata (setup.py reports version 'UNKNOWN'). The LICENSE comes from the verified wheel instead.
 RUN echo "*** Installing Unmanic ${VERSION} ***" && \
   mkdir -p /tmp/unmanic-dist/wheel /tmp/unmanic-dist/whl && \

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# UNVERIFIED: PHP 8.5 and Laravel 12 compatibility, the Horizon and schedule commands, and the
 # first-user command (`php artisan mixpost-auth:create`) are from the docs and are not yet tested.
 set -euo pipefail
 

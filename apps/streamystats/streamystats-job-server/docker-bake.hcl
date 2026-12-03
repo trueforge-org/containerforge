@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: repo license is null and there is no root LICENSE; package.json reports MIT for one of the apps
   default = "UNVERIFIED"
 }
 

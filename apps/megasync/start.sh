@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# UNVERIFIED: the upstream /opt/scripts/start.sh was not read. This launch sequence is a plan decision.
-# UNVERIFIED: TigerVNC option names, the websockify and noVNC paths, and the MEGAsync flags needed as a non-root user.
 # The VNC server has no auth (SecurityTypes None). It binds to localhost, and only noVNC on 8080 is exposed.
 set -eu
 

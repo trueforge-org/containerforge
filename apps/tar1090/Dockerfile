@@ -1,6 +1,5 @@
 # tar1090 web UI on the ContainerForge nginx base, with readsb built from source.
 # Upstream: https://github.com/wiedehopf/tar1090 (no releases, pinned by commit in VERSION). Decoder: https://github.com/wiedehopf/readsb
-# UNVERIFIED: readsb build flags, tar1090.sh arguments, and the aircraft.csv.gz download URL. Check the repos before the first build.
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS builder
 
@@ -33,7 +32,6 @@ FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab2
 
 USER root
 
-# UNVERIFIED: which of these the nginx base already provides; apt skips installed packages.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         librtlsdr0 libusb-1.0-0 libncurses6 libzstd1 jq && \

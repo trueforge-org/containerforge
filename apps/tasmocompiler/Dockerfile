@@ -4,7 +4,6 @@ ARG VERSION
 USER root
 
 # Build stage: fetch the tagged source and build the web GUI.
-# UNVERIFIED: the tag archive has no published checksum; pinned by tag v${VERSION}
 # (tag resolves to commit 082abee9ea59cdc653fe107b086358e957670575 per GitHub API).
 # Upstream's "remove frontend packages" size hack is replaced by npm prune --omit=dev.
 ENV npm_config_cache=/tmp/npm
@@ -35,9 +34,7 @@ ENV HOME=/tmp/home \
     LANG=C.UTF-8 \
     PATH=/usr/local/lib/platformio-venv/bin:$PATH
 
-# UNVERIFIED: pioarduino==6.2.0 is the pin in upstream's Dockerfile at the draft commit;
 # not re-checked at the v14.0.3 tag. uv is unpinned, as upstream.
-# UNVERIFIED: git is kept from upstream; check whether python already ships it.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends git; \

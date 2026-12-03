@@ -18,6 +18,5 @@ if [ -z "${SESSION_SECRET:-}" ]; then
   export SESSION_SECRET
 fi
 
-# UNVERIFIED: the upstream CMD is npm start. This runs node server.js directly, which assumes npm start does the same.
 cd /app/dumbassets
 exec node server.js

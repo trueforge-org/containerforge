@@ -29,7 +29,6 @@ RUN \
   chown -R apps:apps /opt/netdata && chmod -R 755 /opt/netdata && \
   echo "**** cleanup ****" && \
   rm -f /tmp/netdata.gz.run
-# UNVERIFIED: GPL-3.0 licence file from the installed tree; copy it to /usr/share/licenses/netdata/ once the path is confirmed.
 
 USER apps
 COPY --chmod=0755 . /

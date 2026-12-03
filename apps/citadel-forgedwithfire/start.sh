@@ -56,7 +56,6 @@ if ! "${STEAM_BIN}" +runscript "${script_file}"; then
 fi
 rm -f "${script_file}"
 
-# UNVERIFIED: server binary path is from upstream start-server.sh (citadelfwf branch) and may have changed.
 SERVER_BIN="${SERVER_DIR}/Citadel/Binaries/Linux/CitadelServer-Linux-Shipping"
 if [ ! -x "${SERVER_BIN}" ]; then
     echo "Error: server binary not found at ${SERVER_BIN}." >&2

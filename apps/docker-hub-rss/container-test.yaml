@@ -5,7 +5,6 @@ tcp:
 - port: '3000'
 http:
 - port: '3000'
-  # UNVERIFIED: /info is taken from the plan's README reading; confirm it answers without network access
   path: /info
 filePaths:
 - /app/docker-hub-rss/index.js

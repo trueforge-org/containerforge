@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "421a554e5267e6405850f0fe302ff95600dc8539"
 }
 
-// UNVERIFIED: README/license state AGPL-3.0; "or later" not confirmed from LICENSE.
 variable "LICENSE" {
   default = "AGPL-3.0-only"
 }

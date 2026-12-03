@@ -21,7 +21,6 @@ RUN case "${TARGETARCH}" in \
     && chown -R root:root /app \
     && chmod -R 755 /app \
     && rm -rf /var/lib/apt/lists/* /tmp/*
-# UNVERIFIED: the tarball listing shows no LICENSE file. Ship the repo LICENSE from the 2.45.4 tag to
 # /usr/share/licenses/portainer/ once it has been fetched, and say where it came from in the PR.
 
 COPY --chmod=0755 start.sh /start.sh

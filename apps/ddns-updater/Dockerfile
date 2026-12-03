@@ -22,7 +22,6 @@ RUN set -eux; \
     "https://github.com/qdm12/ddns-updater/releases/download/v${VERSION}/ddns-updater_${VERSION}_linux_${TARGETARCH}"; \
   echo "${SHA256}  /app/ddns-updater" | sha256sum -c -; \
   chmod 0755 /app/ddns-updater; \
-  # UNVERIFIED: the LICENSE path at this tag. Confirm during the build.
   curl -fsSL -o /usr/share/licenses/ddns-updater/LICENSE \
     "https://raw.githubusercontent.com/qdm12/ddns-updater/v${VERSION}/LICENSE"; \
   chown -R apps:apps /app; \

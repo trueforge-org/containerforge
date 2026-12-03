@@ -14,7 +14,6 @@ ENV \
 
 # The starter blog is baked into /app so first start works without network.
 # hexo init runs with --no-install; dependencies are installed by npm below.
-# UNVERIFIED: hexo init clones hexo-starter from git at build time; a failed clone
 # only warns in hexo-cli and falls back to bundled assets. Check the starter content.
 RUN echo "*** Installing hexo-cli ${VERSION} ***" && \
   mkdir -p /app/hexo-cli /usr/share/licenses/hexo-blog && \

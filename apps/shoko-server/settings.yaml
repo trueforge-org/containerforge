@@ -15,7 +15,6 @@ env:
   - name: UMASK
     default: ""
     required: false
-# UNVERIFIED: whether Shoko itself reads SHOKO_HOME (only the upstream entrypoint sets it).
 volumes:
   - path: /config
     required: true

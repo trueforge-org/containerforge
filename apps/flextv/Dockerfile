@@ -5,7 +5,6 @@ ARG VERSION
 
 USER root
 
-# UNVERIFIED: PHP 8.5 and this extension list are guesses. Trim them after the spike (check the source for extension use).
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         nginx \

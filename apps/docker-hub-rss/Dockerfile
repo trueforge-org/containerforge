@@ -35,7 +35,6 @@ ARG VERSION
 USER root
 
 COPY --from=build --chmod=0755 /tmp/src/ /app/docker-hub-rss/
-# UNVERIFIED: the repo is assumed to ship a file named LICENSE (plan section 4, step 7)
 COPY --from=build /tmp/src/LICENSE /usr/share/licenses/docker-hub-rss/LICENSE
 
 # add local files

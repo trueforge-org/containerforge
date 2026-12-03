@@ -9,7 +9,6 @@ ENV \
   SHARP_FORCE_GLOBAL_LIBVIPS=1 \
   npm_config_build_from_source=true
 
-# UNVERIFIED: Ubuntu package names for the upstream alpine vips/heif/raw packages
 RUN apt-get update && apt-get install -y --no-install-recommends \
       unzip \
       build-essential \
@@ -26,7 +25,6 @@ RUN curl -fL -o /tmp/pigallery2-release.zip \
   && rm /tmp/pigallery2-release.zip
 
 # Rebuild native modules (sharp, sqlite) for this architecture instead of trusting the zip's node_modules.
-# UNVERIFIED: the release zip ships a package-lock.json; if not, use npm install --omit=dev
 WORKDIR /tmp/src
 RUN npm ci --omit=dev \
   && rm -rf /tmp/npm
@@ -36,14 +34,12 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 ARG VERSION
 USER root
 
-# UNVERIFIED: Ubuntu runtime package names for the upstream alpine ffmpeg/vips runtime
 RUN apt-get update && apt-get install -y --no-install-recommends \
       libvips42 \
       ffmpeg \
   && rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /tmp/src /app/pigallery2
-# UNVERIFIED: LICENSE is present in the release zip (API reports MIT)
 RUN mkdir -p /usr/share/licenses/pigallery2 \
   && cp /app/pigallery2/LICENSE /usr/share/licenses/pigallery2/LICENSE \
   && chown -R root:root /app && chmod -R 755 /app

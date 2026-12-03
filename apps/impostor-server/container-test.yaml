@@ -3,7 +3,6 @@
 timeoutSeconds: 120
 tcp:
   - port: '22023'
-# UNVERIFIED: the HTTP path / returns 200. If not, drop the http block and keep tcp. UDP 22023 is not probed here.
 http:
   - port: '22023'
     path: /

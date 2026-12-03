@@ -5,7 +5,6 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED renovate: xteve-project/xTeVe-Downloads has no GitHub releases or tags, so a github-releases annotation cannot track it.
   // Version source is info.json (2.2.0.0200); a custom renovate datasource is needed.
   default = "2.2.0.200"
 }

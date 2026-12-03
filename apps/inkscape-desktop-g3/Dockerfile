@@ -20,7 +20,6 @@ ENV \
   VNC_COL_DEPTH=24
 
 # Version guard: the Ubuntu package version must match VERSION (for example 1.4.3-0ubuntu2 for 1.4.3).
-# UNVERIFIED: package names for the xfce parts and tigervnc/novnc/websockify on resolute, and /usr/share/doc/inkscape/copyright.
 RUN \
   echo "**** install desktop packages ****" && \
   test "${PACKAGE_VERSION%%-*}" = "${VERSION}" && \

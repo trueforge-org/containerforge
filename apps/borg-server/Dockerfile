@@ -10,7 +10,6 @@ ENV HOME=/config \
     PATH=/app/venv/bin:$PATH
 
 # Build-only packages are purged in the same layer. The runtime libs stay.
-# UNVERIFIED: Ubuntu package names on 26.04, and whether borgbackup needs a source build
 # (wheel or source is not checked here).
 RUN set -eux; \
     apt-get update; \

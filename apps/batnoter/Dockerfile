@@ -1,5 +1,4 @@
 # Build stage: the upstream UI is built with Node. The base's Node replaces upstream node:16 (end of life).
-# UNVERIFIED: `npm run build` on this Node version; check on the first build.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
@@ -7,7 +6,6 @@ ARG VERSION
 USER root
 
 # Source tarball of the pinned tag (no release assets; no checksum published, the tag is pinned)
-# UNVERIFIED: tarball URL not fetched; package-lock.json is in the tag (upstream used npm i)
 RUN mkdir -p /tmp/src \
  && curl -fsSL "https://github.com/batnoter/batnoter/archive/refs/tags/v${VERSION}.tar.gz" \
       | tar xz -C /tmp/src --strip-components=1 \
@@ -16,7 +14,6 @@ RUN mkdir -p /tmp/src \
  && npm run build
 
 # Final stage
-# UNVERIFIED: digest from the plan; the repo's it-tools and theme-park images use sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1 for the same tag
 FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1
 
 ARG VERSION

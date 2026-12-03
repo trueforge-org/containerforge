@@ -1,5 +1,4 @@
 
-# UNVERIFIED: no digest pinned for ghcr.io/trueforge-org/kasmvnc. Resolve it with `docker buildx imagetools inspect` and pin it before merging.
 FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 ARG VERSION
@@ -13,7 +12,6 @@ ENV \
   LIBGL_ALWAYS_SOFTWARE=1 \
   MESA_GL_VERSION_OVERRIDE=4.5
 
-# UNVERIFIED: these Qt 6 xcb runtime libraries are inferred. Remove any the kasmvnc base already has once a run confirms it.
 RUN echo "*** Installing Qt runtime libraries ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -32,7 +30,6 @@ RUN echo "*** Installing Qt runtime libraries ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # amd64: the upstream AppImage, extracted so no FUSE is needed. arm64: Ubuntu's cura 5.0.0 package (the AppImage is not published for arm64).
-# UNVERIFIED: upstream publishes only a .asc signature, no sha256. Import the UltiMaker release key and gpg --verify it, or pin a sha256 once computed.
 RUN echo "*** Installing Cura ${VERSION} ***" && \
   mkdir -p /app && \
   if [ "${TARGETARCH}" = "amd64" ]; then \

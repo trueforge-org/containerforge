@@ -1,4 +1,3 @@
-# UNVERIFIED: no digest is pinned yet. ghcr.io/trueforge-org/kasmvnc is not consumed by any app,
 # so add the published digest once the kasmvnc image exists. The tag matches apps/kasmvnc/docker-bake.hcl.
 FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
@@ -9,7 +8,6 @@ USER root
 ENV HOME=/config
 
 # Checksums are the GitHub release asset digests recorded at planning time.
-# UNVERIFIED: the amd64 tarball layout and whether it ships the Qt wallet. If it ships only the daemon,
 # use the trixie amd64 .deb instead (sha256 008dac730c8f25e2a6b1feb291c196bcaa41a8a4a39bd6cfb981102916245be4).
 RUN echo "*** Installing Gridcoin Research ${VERSION} ***" && \
   case "${TARGETARCH}" in \
@@ -28,7 +26,6 @@ RUN echo "*** Installing Gridcoin Research ${VERSION} ***" && \
     *) \
       echo "Unsupported architecture: ${TARGETARCH}" >&2 && exit 1 ;; \
   esac && \
-  # UNVERIFIED: the Qt library set for Ubuntu 26.04 (ldd on the binary). Trixie builds may not match.
   # The wallet binary path is /app/gridcoin/usr/bin/gridcoinresearch-qt for the .deb layout.
   echo "*** Installing licenses ***" && \
   mkdir -p /usr/share/licenses/gridcoinwalletgui && \

@@ -2,7 +2,6 @@
 schema_version: 1
 upstream_env_url: "https://github.com/d8ahazard/FlexTV"
 ports:
-  # UNVERIFIED: 8080 is a chosen nginx port. The upstream listening port is not documented.
   - port: 8080
     protocol: tcp
     required: false

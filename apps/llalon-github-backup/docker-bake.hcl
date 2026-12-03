@@ -11,7 +11,6 @@ variable "VERSION" {
 
 variable "GITHUB_BACKUP_REF" {
   // renovate: datasource=git-refs depName=https://github.com/abusesa/github-backup versioning=loose
-  // UNVERIFIED: the upstream commit SHA is not recorded in the plan. Replace `master` with a verified commit SHA.
   default = "master"
 }
 

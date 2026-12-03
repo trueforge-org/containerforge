@@ -1,11 +1,9 @@
-# UNVERIFIED: python is used as the Node source (plan section 3 leaves the ubuntu Node version unpinned)
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 # build variables
 ARG VERSION
 USER root
 
-# UNVERIFIED: oven/bun:1.4.2 digest not pinned yet; binary path assumed /usr/local/bin/bun
 COPY --from=oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 /usr/local/bin/bun /usr/local/bin/bun
 
 ENV npm_config_cache=/tmp/npm \
@@ -34,7 +32,6 @@ RUN \
     /var/lib/apt/lists/*
 
 ############## runtime stage ##############
-# UNVERIFIED: same base as the build stage, so Node is available at runtime
 FROM ghcr.io/trueforge-org/python:3.15.2
 
 # set version label

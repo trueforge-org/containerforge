@@ -1,5 +1,4 @@
 
-# UNVERIFIED: no upstream checksum is published for the release tarballs.
 # Pinned sha256 values from plan.md (computed 2026-11-23), add per arch if pinning:
 #   amd64 d16510d0a7b8b39d387b87883b23d865556d63bb51a6624a4eb3e3732da7e5ef
 #   arm64 20265cefc04eb1ec29c27ad1995a2e017e13cc3a461f11e671e476babe54f577

@@ -25,7 +25,6 @@ env:
   - name: RELAY
     default: ""
     required: false
-  # UNVERIFIED: whether hbbs or hbbr reads this name (plan section 1).
   - name: ENCRYPTED_ONLY
     default: "0"
     required: false

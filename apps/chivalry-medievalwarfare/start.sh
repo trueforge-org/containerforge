@@ -23,7 +23,6 @@ if [ ! -d "${BIN_DIR}" ]; then
   exit 1
 fi
 
-# UNVERIFIED: steam_appid.txt (219640) and the steamclient.so copy come from the ich777 wrapper.
 # Both are written only when missing, so user state is never overwritten.
 if [ ! -f "${BIN_DIR}/steam_appid.txt" ]; then
   printf '%s\n' "219640" > "${BIN_DIR}/steam_appid.txt"
@@ -37,7 +36,6 @@ fi
 read -r -a extra_args <<< "${GAME_PARAMS_EXTRA}"
 
 cd "${BIN_DIR}"
-# UNVERIFIED: the binary name and URL format come from the ich777 wrapper and are not confirmed for the
 # current Steam build. ADMIN_PWD is passed on the command line because the server reads it from the URL;
 # this makes it visible in the process list.
 exec ./UDKGameServer-Linux "${MAP}?adminpassword=${ADMIN_PWD}?steamsockets${GAME_PARAMS}" "${extra_args[@]}"

@@ -21,11 +21,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Application source (app.py, modules, requirements.txt) from the upstream image.
-# UNVERIFIED for 4.0.15: the file layout was not inspected.
 COPY --from=upstream /app/ /app/telethon/
 
 # Install Python dependencies into the bundled venv, then make the code read-only.
-# UNVERIFIED: the upstream requirements (unpinned) were not tested on Python 3.15.
 RUN /app/venv/bin/pip install --no-cache-dir -r /app/telethon/requirements.txt \
     && chown -R root:root /app/telethon \
     && chmod -R 755 /app/telethon

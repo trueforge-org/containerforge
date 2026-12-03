@@ -2,7 +2,6 @@
 
 tcp:
 - port: '8886'
-# UNVERIFIED: 22330 may open only after startup. Keep this probe only if the first run shows it listening (plan.md section 8).
 - port: '22330'
 http:
 - port: '8886'

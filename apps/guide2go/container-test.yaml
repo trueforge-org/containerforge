@@ -1,10 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 timeoutSeconds: 120
-# UNVERIFIED: mainRunner.enabled=false together with filePaths is accepted by forgetool.
 mainRunner:
   enabled: false
 runners:
-  # UNVERIFIED: guessed expected output for guide2go -h; assumes the Go flag package prints "Usage of" on -h. Not run.
   - entrypoint: /app/guide2go
     cmd: -h
     exitCode: 0

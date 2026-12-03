@@ -57,10 +57,8 @@ if [ ! -f /config/.steam/sdk64/steamclient.so ] && [ -f "${STEAMCMD_DIR}/linux64
     cp "${STEAMCMD_DIR}/linux64/steamclient.so" /config/.steam/sdk64/
 fi
 
-# UNVERIFIED: the upstream branch adds the Plugins/x86_64 directory to LD_LIBRARY_PATH.
 export LD_LIBRARY_PATH="${SERVER_DIR}/Unturned_Headless_Data/Plugins/x86_64/${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
 
-# UNVERIFIED: the launcher name and flags come from the upstream unturned branch, not from a run.
 # The server must listen on all interfaces; confirm on the first boot.
 cd "${SERVER_DIR}"
 read -r -a GAME_ARGS <<< "${GAME_PARAMS}"

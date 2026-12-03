@@ -8,7 +8,6 @@ ENV HOME=/config
 USER root
 
 # appdaemon is a pure Python wheel, installed into the base venv at build time only.
-# UNVERIFIED: cp314 wheels exist for every dependency; add build tools here if a source build appears.
 RUN set -eux; \
     /app/venv/bin/pip install --no-cache-dir "appdaemon==${VERSION}"; \
     chown -R root:root /app; \

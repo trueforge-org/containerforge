@@ -21,5 +21,4 @@ for v in AUTH_HOST COOKIE_DOMAIN LOGOUT_REDIRECT DOMAIN WHITELIST CONFIG "${!PRO
   fi
 done
 
-# UNVERIFIED: how the flag parser treats empty env values. Unsetting them avoids the question.
 exec /app/traefik-forward-auth

@@ -45,7 +45,6 @@ RUN \
   chown -R apps:apps /config && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
-# UNVERIFIED: the package ships a LICENSE file at node_modules/meshcentral/LICENSE; confirm in the build.
 
 # add local files
 USER apps

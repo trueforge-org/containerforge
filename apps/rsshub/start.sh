@@ -11,5 +11,4 @@ fi
 # /app is read-only at runtime. The server only reads from it.
 cd /app
 
-# UNVERIFIED: confirm "start" is the script name in package.json. Upstream CMD is npm run start.
 exec npm run start

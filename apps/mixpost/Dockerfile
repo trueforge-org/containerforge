@@ -10,7 +10,6 @@ ENV \
   COMPOSER_CACHE_DIR=/tmp/composer-cache \
   COMPOSER_ALLOW_SUPERUSER=1
 
-# UNVERIFIED: php8.5 package names and the PHP 8.5 / Laravel 12 / Mixpost compatibility are not tested.
 RUN echo "*** Installing PHP, nginx and ffmpeg ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -34,7 +33,6 @@ RUN echo "*** Installing PHP, nginx and ffmpeg ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # The skeleton is versioned separately (APP_VERSION) from the package (VERSION). Both come from docker-bake.hcl.
-# UNVERIFIED: create-project runs key:generate, which writes .env. The .env is removed below so no key is baked in.
 RUN echo "*** Creating Mixpost app ${APP_VERSION} with package ${VERSION} ***" && \
   composer create-project --no-dev --no-interaction inovector/mixpostapp:${APP_VERSION} /app/www && \
   cd /app/www && \
@@ -49,7 +47,6 @@ RUN echo "*** Creating Mixpost app ${APP_VERSION} with package ${VERSION} ***" &
   ln -s /tmp/storage-framework storage/framework && \
   ln -s /tmp/bootstrap-cache bootstrap/cache && \
   # Laravel's storage:link (run by vendor:publish above) may already have created public/storage. Replace it.
-  # UNVERIFIED: Laravel public disk link. Created at build time because /app is read-only at runtime.
   rm -rf public/storage && \
   ln -s /config/storage/app/public public/storage && \
   echo "*** Installing licenses ***" && \

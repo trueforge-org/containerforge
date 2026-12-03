@@ -10,5 +10,4 @@ export httpListenAddr="${httpListenAddr:-:8428}"
 
 cd /config
 # -envflag.enable lets any other flag be set by its environment name (dots become underscores).
-# UNVERIFIED: VictoriaMetrics documents SIGINT for graceful stop, not SIGTERM. Check on shutdown.
 exec /app/victoria-metrics-prod -envflag.enable "$@"

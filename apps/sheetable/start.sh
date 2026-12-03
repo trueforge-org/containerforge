@@ -16,7 +16,6 @@ if [ -z "${API_SECRET:-}" ]; then
 fi
 export API_SECRET
 
-# UNVERIFIED / needs a maintainer decision: upstream POSTs every uploaded PDF to
 # https://pdf2png.sheetable.net with TLS verification disabled, and no env var turns this off.
 cd /config
 exec /app/sheetable

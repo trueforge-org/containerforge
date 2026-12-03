@@ -2,11 +2,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 # set version label
 ARG VERSION
-# UNVERIFIED: no upstream checksum is published; pinned trust-on-first-use from the v5.1.9 zip download
 ARG SHLINK_SHA256="097cc3384fef4d92b3ee4c0628e1e3e645becbfb96d630eff20c57c7ca096776"
 ARG SHLINK_RUNTIME=rr
 # RoadRunner server binary: the shlink zip ships vendor/spiral/roadrunner-cli but no bin/rr
-# UNVERIFIED: no checksums file is published; pinned from the GitHub release asset digests (v3.0.1)
 ARG RR_VERSION="3.0.1"
 ARG RR_SHA256_AMD64="a6156d34a08cfdfba4934e737ed3208b11c6eab666def5c81f1b640ef43568e7"
 ARG RR_SHA256_ARM64="c07f8556080b8c995c82ecc5cdf13c60c18d01da966eede848f657810b17dbd3"

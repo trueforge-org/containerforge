@@ -1,5 +1,4 @@
 
-# UNVERIFIED: no digest pinned for ghcr.io/trueforge-org/kasmvnc. Resolve it with `docker buildx imagetools inspect` and pin it before merging.
 FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 ARG VERSION
@@ -10,7 +9,6 @@ ENV \
   XDG_CACHE_HOME=/tmp/cache \
   QT_QPA_PLATFORM=xcb
 
-# UNVERIFIED: this Qt xcb set is inferred. Confirm with `ldd bin/bitcoin-qt` after the first extract and drop what the base already has.
 RUN echo "*** Installing Qt runtime libraries ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \

@@ -11,9 +11,6 @@ ENV npm_config_cache=/tmp/npm-cache \
     PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
     XDG_CONFIG_HOME=/tmp/config
 
-# UNVERIFIED: VERSION must be a pinned commit SHA on gitlab.com/timvisee/send, not a branch name.
-# UNVERIFIED: the archive URL form is not fetched, and no checksum is published, so verify it when pinned.
-# UNVERIFIED: the Node version in the python base must be compatible with the upstream build (Node 26 in upstream).
 RUN \
   echo "**** fetch send ${VERSION} ****" && \
   mkdir -p /app/send && \

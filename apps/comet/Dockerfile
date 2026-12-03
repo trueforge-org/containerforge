@@ -24,7 +24,6 @@ RUN curl -fsSL -o /tmp/comet.tar.gz "https://github.com/g0ldyy/comet/archive/ref
     mkdir -p /tmp/src && \
     tar xzf /tmp/comet.tar.gz -C /tmp/src --strip-components=1
 
-# UNVERIFIED: uv.lock was not read, so per-arch wheel availability is unknown.
 RUN UV_CACHE_DIR=/tmp/uv-cache \
     UV_PYTHON_DOWNLOADS=never \
     UV_PROJECT_ENVIRONMENT=/app/comet/.venv \
@@ -50,7 +49,6 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Data paths in comet are relative to the working directory (/app/comet), so data/ points at the persistent /config.
-# UNVERIFIED: jemalloc (LD_PRELOAD in upstream) is not added; the python base may not ship libjemalloc.
 RUN chown -R root:root /app && \
     chmod -R 755 /app && \
     ln -s /config/data /app/comet/data

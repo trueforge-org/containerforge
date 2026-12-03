@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend
 ARG VERSION
 USER root
 
-# UNVERIFIED: frontend layout (web/ and internal/site/build) is from the upstream main Dockerfile, not the v3.0.1 tag.
-# UNVERIFIED: Node version in this base (upstream uses node:24).
 RUN echo "*** Building cowyo frontend ***" && \
   mkdir -p /tmp/src && \
   curl -fL \
@@ -21,7 +19,6 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# UNVERIFIED: Go toolchain comes from the ubuntu base (1.27.4 per its bake file); go.mod needs 1.26.5 or newer.
 ENV \
   CGO_ENABLED=0 \
   GOOS=linux \

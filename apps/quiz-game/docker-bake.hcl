@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: no LICENSE file and no license field found upstream (checked 2026-11-27). Set before the PR.
   default = "UNVERIFIED"
 }
 

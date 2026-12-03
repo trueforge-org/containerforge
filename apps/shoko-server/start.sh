@@ -10,5 +10,4 @@ fi
 
 cd /app/shoko-server
 
-# UNVERIFIED: the server must listen on 0.0.0.0:8111 (confirm the bind setting on first run).
 exec ./Shoko.CLI

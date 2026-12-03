@@ -5,7 +5,6 @@ ARG VERSION
 USER root
 
 # noVNC is static web files. websockify (pure Python, PyPI) serves them with --web.
-# UNVERIFIED: no checksum is published upstream for the tag tarball. Pin a sha256 after the first fetch.
 RUN echo "*** Installing noVNC ${VERSION} ***" && \
   mkdir -p /app/novnc /usr/share/licenses/novnc && \
   curl -fL -o /tmp/novnc.tar.gz \

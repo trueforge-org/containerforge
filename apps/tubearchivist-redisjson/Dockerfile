@@ -6,7 +6,6 @@ ARG PACKAGE_VERSION
 
 USER root
 
-# UNVERIFIED: Redis apt repository URL, keyring path, sources line and package names come from the plan.
 # Confirm them against the official Redis install docs before merge.
 # hadolint ignore=DL3008,DL3015
 RUN upstream="${PACKAGE_VERSION#*:}" && test "${upstream%%-*}" = "${VERSION}" && \

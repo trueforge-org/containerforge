@@ -1,7 +1,6 @@
 # grafana-image-renderer 5.12.12 (AGPL-3.0-only) on the ContainerForge ubuntu base.
 # The upstream release binary is used as is. Chromium comes from Playwright, not Debian (see the plan: the Ubuntu chromium package is a snap stub).
 # Upstream: https://github.com/grafana/grafana-image-renderer (no checksum file; the per-asset digest comes from the GitHub release API at build time).
-# UNVERIFIED: Playwright install-deps and install on Ubuntu 26.04, and the font package names. Drop any that do not resolve and record it in the PR.
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 

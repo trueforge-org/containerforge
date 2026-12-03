@@ -5,5 +5,4 @@ tcp:
 
 filePaths:
 - /app/static-web-server
-# UNVERIFIED: this file exists only after start.sh has run. Check whether forgetool runs the entrypoint before filePaths is checked.
 - /config/public/index.html

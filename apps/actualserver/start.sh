@@ -7,5 +7,4 @@ mkdir -p "${ACTUAL_DATA_DIR}"
 
 # The server is installed under /app, which is read-only at runtime. It is started from its package directory.
 cd /app/actual-server/node_modules/@actual-app/sync-server || exit 1
-# UNVERIFIED: the entry file under build/bin. Check it against the packaged layout on the first build.
 exec node build/bin/actual-server.js

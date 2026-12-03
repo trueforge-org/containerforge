@@ -31,7 +31,6 @@ chmod 600 /config/.vnc/passwd
 # Clear a stale lock from a previous unclean stop.
 rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
 
-# UNVERIFIED: option names for TigerVNC 1.15 (check `Xtigervnc -help`). Listens on all interfaces so other containers can connect.
 Xtigervnc :1 \
   -rfbport "${VNC_PORT}" \
   -rfbauth /config/.vnc/passwd \
@@ -49,5 +48,4 @@ done
 /config/.vnc/xstartup &
 
 # websockify serves noVNC in the foreground and proxies it to the VNC port.
-# UNVERIFIED: /usr/share/novnc path and vnc.html entry file for novnc 1:1.6.0.
 exec websockify --web /usr/share/novnc "0.0.0.0:${NOVNC_PORT}" "localhost:${VNC_PORT}"

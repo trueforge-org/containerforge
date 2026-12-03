@@ -5,7 +5,6 @@ USER root
 WORKDIR /tmp/src
 
 # Static site from a pinned commit (upstream has no releases or tags).
-# UNVERIFIED: VERSION is the commit SHA at head of master (checked 2026-11-23).
 RUN set -eux; \
     curl -fsSL -o /tmp/src.tar.gz "https://github.com/DavidSpek/homelablabelmaker/archive/${VERSION}.tar.gz"; \
     tar xzf /tmp/src.tar.gz -C /tmp/src --strip-components=1; \

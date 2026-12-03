@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: README says AGPL; SPDX "-or-later" taken from the LICENSE header in the plan
   default = "AGPL-3.0-or-later"
 }
 

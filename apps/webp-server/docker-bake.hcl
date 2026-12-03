@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GPL-3.0-only vs GPL-3.0-or-later. Check the source headers.
   default = "GPL-3.0-only"
 }
 

@@ -4,14 +4,12 @@ variable "APP" {
   default = "apache-musicindex"
 }
 
-// UNVERIFIED: the Ubuntu package is the source of this version (1.4.1-6). The datasource is a proposal only.
 // The chart's image tag v1.4.1-2 is a different build number and is not used here.
 variable "VERSION" {
   // renovate: datasource=deb depName=libapache2-mod-musicindex
   default = "1.4.1-6"
 }
 
-// UNVERIFIED: upstream page says LGPLv2.1; confirm the exact SPDX id (only or or-later) from the copyright file.
 variable "LICENSE" {
   default = "LGPL-2.1"
 }

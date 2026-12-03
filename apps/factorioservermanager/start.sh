@@ -23,7 +23,6 @@ if [[ ! -x "${FACTORIO_DIR}/bin/x64/factorio" ]]; then
 fi
 
 # conf.json: seed it only when missing so user changes survive restarts.
-# UNVERIFIED: the upstream default leaves cookie_encryption_key empty. Whether FSM fills it in is not checked.
 conf="${FSM_DATA}/conf.json"
 if [[ ! -f "${conf}" ]]; then
   jq '.sq_lite_database_file="/config/fsm-data/sqlite.db" | .log_file="/config/fsm-data/factorio-server-manager.log"' \

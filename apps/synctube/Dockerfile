@@ -1,4 +1,3 @@
-# UNVERIFIED: digest for haxe:4.3-alpine3.22 not fetched; pin it with `docker buildx imagetools inspect` before merge.
 FROM haxe:4.3-alpine3.22@sha256:98ef841bd72a58302092845a99f6f09b7b671ce5d669fd5cbf1483bf758d2a19 AS build
 
 ARG VERSION
@@ -22,7 +21,6 @@ RUN mkdir -p /app /config && \
   chmod -R 755 /app && \
   ln -s /config/user /app/user
 
-# UNVERIFIED runtime dirs: upstream Dockerfile copies res, src, user, build-*.hxml, package*.json and default-config.json.
 # The plan lists public/; confirm against the source tree after the first download.
 COPY --from=build --chown=apps:apps /src/build /app/build
 COPY --from=build --chown=apps:apps /src/node_modules /app/node_modules

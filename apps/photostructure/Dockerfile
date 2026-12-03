@@ -9,7 +9,6 @@ ARG VERSION
 
 USER root
 ENV npm_config_cache=/tmp/npm
-# UNVERIFIED: build tools are needed only if a native module does not ship a prebuilt binary. Build stage only.
 RUN apt-get update && \
   apt-get install -y --no-install-recommends build-essential python3 && \
   rm -rf /var/lib/apt/lists/*
@@ -20,7 +19,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 
 USER root
 # Not copied from upstream: tini and wget (already in the base), and the passwd/usermod tooling (the base runs as apps).
-# UNVERIFIED: package names and versions on this base.
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \
     libjpeg-turbo-progs locales-all perl procps ripgrep tzdata && \
@@ -28,14 +26,12 @@ RUN apt-get update && \
 
 COPY --from=build /opt/photostructure /opt/photostructure
 
-# UNVERIFIED: the licence path inside the npm package. The npm licence field is "SEE LICENSE IN LICENSE.md".
 # /.running-in-container replaces PS_IS_DOCKER in the upstream image (plan section 9). Confirm it is still needed.
 RUN mkdir -p /usr/share/licenses/photostructure && \
   cp /opt/photostructure/node_modules/photostructure/LICENSE.md /usr/share/licenses/photostructure/LICENSE.md && \
   touch /.running-in-container && \
   chmod -R a=rX /opt/photostructure
 
-# UNVERIFIED: PS_LOG_STDOUT and PS_NO_PUID_CHOWN names (plan section 1). PIXI_HOME in /config is an open decision (plan section 10).
 ENV PATH="/opt/photostructure/node_modules/.bin:${PATH}" \
   HOME=/config \
   PS_CONFIG_DIR=/config/system \

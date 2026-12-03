@@ -3,7 +3,6 @@
 timeoutSeconds: 120
 tcp:
 - port: '5231'
-# UNVERIFIED: "/" may not return 200 on an empty /config; if not, use the path that does
 http:
 - port: '5231'
   path: /

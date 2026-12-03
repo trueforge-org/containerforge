@@ -16,7 +16,6 @@ RUN \
   rm -rf /var/lib/apt/lists/*
 
 # The server is downloaded into /config at first start (read-only /app rule), so nothing is fetched here.
-# UNVERIFIED: a vendor license file in the server tarball is not confirmed; the EULA reference goes in the PR.
 
 # copy local files
 USER apps

@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: UNVERIFIED datasource, no PuTTY version feed is confirmed yet; set it before merge
-  // UNVERIFIED: the upstream PuTTY release. The apt package version may differ, so match it to the Dockerfile install.
   default = "0.85"
 }
 

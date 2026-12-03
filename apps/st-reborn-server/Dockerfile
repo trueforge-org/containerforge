@@ -9,7 +9,6 @@ ENV HOME=/config
 USER root
 
 # Prebuilt release tarball per arch (amd64 and arm64 match TARGETARCH).
-# UNVERIFIED: tarball layout (top-level or subdirectory); list the archive at the build round and adjust.
 # No upstream checksum is published; record the sha256 per arch at the build round and note it in the PR.
 RUN echo "*** Installing SkyrimTogetherServer ${VERSION} ***" && \
   mkdir -p /app/st-server /usr/share/licenses/st-reborn-server && \

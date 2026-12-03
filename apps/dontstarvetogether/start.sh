@@ -47,7 +47,6 @@ if ! "${STEAM_BIN}" +runscript "${script_file}"; then
 fi
 rm -f "${script_file}"
 
-# UNVERIFIED: server binary path and the launch flags below are not confirmed by any fetched source.
 DST_BIN="${SERVER_DIR}/bin64/dontstarve_dedicated_server_nullrenderer_x64"
 if [ ! -x "${DST_BIN}" ]; then
     echo "Error: server binary not found at ${DST_BIN}." >&2

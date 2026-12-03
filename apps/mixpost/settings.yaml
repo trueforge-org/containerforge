@@ -52,7 +52,6 @@ env:
   - name: MIXPOST_DISK
     default: "public"
     required: false
-  # UNVERIFIED: the stderr channel is not listed in the Mixpost docs (they list single and daily).
   - name: LOG_CHANNEL
     default: "stderr"
     required: false

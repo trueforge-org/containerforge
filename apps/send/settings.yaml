@@ -16,7 +16,6 @@ env:
   - name: BASE_URL
     default: ""
     required: false
-  # UNVERIFIED: the service host name of the valkey app is assumed. Check the dependency wiring.
   - name: REDIS_HOST
     default: "valkey"
     required: true

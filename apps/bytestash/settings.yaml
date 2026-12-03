@@ -9,7 +9,6 @@ env:
   - name: BASE_PATH
     default: ""
     required: false
-  # UNVERIFIED: confirm the default against the upstream README before merging
   - name: ALLOW_NEW_ACCOUNTS
     default: "true"
     required: false

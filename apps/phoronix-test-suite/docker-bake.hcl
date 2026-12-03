@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the GitHub API reports GPL-3.0. Confirm "or later" against the source headers before the PR.
   default = "GPL-3.0-or-later"
 }
 

@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=batnoter/batnoter versioning=semver
-  // UNVERIFIED: datasource is a convention choice, not confirmed upstream
   default = "1.0.0"
 }
 

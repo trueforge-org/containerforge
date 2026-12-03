@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/TheConnMan/docker-hub-rss currentValue=master
-  // UNVERIFIED: this commit is the master HEAD from the plan; the commit behind the chart digest is not confirmed
   default = "23c6d2db08ac4fb44f7204cadd56faa24bf5b51a"
 }
 

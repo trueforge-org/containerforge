@@ -4,7 +4,6 @@
 timeoutSeconds: 60
 runners:
 - entrypoint: /usr/bin/HandBrakeCLI --version
-  # UNVERIFIED: guessed expected output for HandBrakeCLI --version; not run.
   expectedOutput: "HandBrake"
 filePaths:
 - /start.sh

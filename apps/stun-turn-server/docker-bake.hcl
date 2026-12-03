@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=deb depName=coturn versioning=deb
-  // UNVERIFIED: deb datasource for the Ubuntu archive. If renovate cannot track it, bump by hand.
   default = "4.6.1"
 }
 

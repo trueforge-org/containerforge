@@ -6,7 +6,6 @@ ARG VERSION
 ARG KITANA_SHA256=9cfb39683df31dca1d3d1718f898177f6000c342986ac2d9c73adfd56d086325
 USER root
 
-# UNVERIFIED: Python 3.15 compatibility. The pins in requirements.txt do not build here, so the pins are relaxed below.
 # distutils was removed in Python 3.12, so the two import lines are replaced.
 RUN set -eux && \
   echo "*** Installing Kitana ${VERSION} ***" && \

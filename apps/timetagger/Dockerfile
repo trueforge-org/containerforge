@@ -7,8 +7,6 @@ USER root
 ENV TIMETAGGER_BIND=0.0.0.0:8080 \
   TIMETAGGER_DATADIR=/config/timetagger
 
-# UNVERIFIED: Python 3.15 compatibility of timetagger 26.1.3 (upstream image uses 3.13). Record the result of the first build.
-# UNVERIFIED: uvicorn, uvloop and httptools are unpinned upstream; pin them after checking versions in the first build.
 RUN echo "*** Installing TimeTagger ***" && \
   if [ ! -x /app/venv/bin/python ]; then python3 -m venv /app/venv; fi && \
   /app/venv/bin/python -m pip install -U --no-cache-dir pip && \

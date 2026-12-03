@@ -14,7 +14,6 @@ ENV \
 USER root
 WORKDIR /app
 
-# UNVERIFIED: apt package versions; pin them once checked against the image. git is kept only as upstream does it.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         curl \
         git \
@@ -44,7 +43,6 @@ RUN set -eux; \
     pnpm prune --prod; \
     rm -rf /tmp/*
 
-# UNVERIFIED: arm64 Chromium. Ubuntu's chromium package is a snap wrapper, so no arm64 browser is installed here.
 # Chromium feeds on arm64 need a package source to be chosen before CHROMIUM_EXECUTABLE_PATH can point at it.
 
 RUN install -Dm644 /app/LICENSE /usr/share/licenses/rsshub/LICENSE \

@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "1.1.16"
 }
 
-// UNVERIFIED: SPDX identifier (AGPL-3.0-only vs -or-later). The LICENSE text is AGPL v3 (plan section 1).
 variable "LICENSE" {
   default = "AGPL-3.0-only"
 }

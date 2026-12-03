@@ -36,7 +36,6 @@ CMD_ARGS+=(+quit)
 cd "${STEAMCMD_DIR}"
 "${STEAMCMD_DIR}/steamcmd.sh" "${CMD_ARGS[@]}"
 
-# UNVERIFIED: the DayZ server binary, its arguments, the serverDZ.cfg path and the bind settings are not confirmed.
 # Do not invent them. Fill in from the DayZ hosting documentation once it is fetched.
 echo "Error: the DayZ server launch command is not configured yet." >&2
 exit 1

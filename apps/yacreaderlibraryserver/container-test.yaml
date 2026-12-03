@@ -7,5 +7,4 @@ http:
   path: /v2/version
 filePaths:
 - /app/bin/YACReaderLibraryServer
-# UNVERIFIED: Qt startup and library scan time. Tune after the first run.
 timeoutSeconds: 180

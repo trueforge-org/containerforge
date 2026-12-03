@@ -4,7 +4,6 @@ variable "APP" {
   default = "tika"
 }
 
-// UNVERIFIED: the renovate datasource below is proposed. There is no GitHub release for Apache Tika.
 // Confirm that renovate's maven manager picks up org.apache.tika:tika-server-standard before merge.
 variable "VERSION" {
   // renovate: datasource=maven depName=org.apache.tika:tika-server-standard versioning=maven

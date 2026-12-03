@@ -4,7 +4,6 @@ timeoutSeconds: 60
 tcp:
 - port: '8000'
 http:
-# UNVERIFIED: the status code of / with no config. Confirm during the run.
 - port: '8000'
   path: /
 filePaths:

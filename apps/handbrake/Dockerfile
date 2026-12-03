@@ -9,8 +9,6 @@ ENV HOME=/config \
     XDG_CACHE_HOME=/tmp/.cache \
     XDG_RUNTIME_DIR=/tmp/.XDG
 
-# UNVERIFIED: headless CLI only. The upstream GUI (jlesage/baseimage-gui, Alpine) is not ported; see start.sh.
-# UNVERIFIED: handbrake-cli version from the Ubuntu archive; pin it against VERSION once apt-cache policy is checked.
 RUN \
   echo "**** install handbrake cli ****" && \
   apt-get update && \

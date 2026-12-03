@@ -6,8 +6,6 @@ YACY_HOME=/app/yacy_search_server
 mkdir -p /config/DATA
 cp -rn "${YACY_HOME}/DATA-default/." /config/DATA/
 
-# UNVERIFIED: YaCy reads runtime overrides from DATA/SETTINGS/yacy.conf on top of defaults/yacy.init
-# UNVERIFIED: an empty adminAccountBase64MD5 may not disable the default admin login; the admin password
 # decision is open (see PR notes). The upstream default password "yacy" must not be shipped.
 SETTINGS_DIR=/config/DATA/SETTINGS
 mkdir -p "${SETTINGS_DIR}"

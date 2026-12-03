@@ -7,7 +7,6 @@ USER root
 # Static Go binary from the upstream release tarball, verified against the
 # release checksum file. The example config is taken from the same tag, as the
 # upstream Dockerfile does, and seeded to /config by start.sh.
-# UNVERIFIED: asset and checksum file names for this tag follow the 5.10.1 pattern.
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64|arm64) ;; \

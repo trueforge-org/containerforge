@@ -2,7 +2,6 @@
 schema_version: 1
 upstream_env_url: "https://github.com/xteve-project/xTeVe"
 ports:
-  # UNVERIFIED: port 34400 is not confirmed by the README; confirm from the listen socket before merging.
   - port: 34400
     protocol: tcp
     required: true

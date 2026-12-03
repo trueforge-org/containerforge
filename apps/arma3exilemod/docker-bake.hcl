@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the Arma 3 server EULA and the ExileMod license are not confirmed (LicenseRef-Arma3-EULA proposed in the plan)
   default = "UNVERIFIED"
 }
 

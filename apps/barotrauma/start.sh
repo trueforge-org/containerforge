@@ -53,7 +53,6 @@ if ! "${STEAMCMD_DIR}/steamcmd.sh" +runscript "${script_file}"; then
   exit 1
 fi
 
-# UNVERIFIED: the server binary name and its arguments. DedicatedServer is assumed from the Barotrauma
 # Linux install and is not confirmed. Check the installed tree on the first run.
 cd "${INSTALL_DIR}"
 read -r -a game_args <<< "${GAME_PARAMS}"

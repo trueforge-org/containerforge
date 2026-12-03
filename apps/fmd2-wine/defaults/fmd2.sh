@@ -16,5 +16,4 @@ if [ ! -d /config/.wine ]; then
 fi
 
 cd /app/FMD2
-# UNVERIFIED: the executable name inside the release archive.
 exec wine /app/FMD2/fmd.exe

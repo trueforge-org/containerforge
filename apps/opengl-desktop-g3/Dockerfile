@@ -10,7 +10,6 @@ ARG VIRTUALGL_SHA256_AMD64="df3f7788ce41b182a47c0d298e5cd6d2d63579522cb41825970b
 ARG VIRTUALGL_SHA256_ARM64="9ac238e8a18c06d84ef65444a591a7a5bb4c4ce9e8cfdd92f8a2aea35edbb5d7"
 USER root
 
-# UNVERIFIED: package names on ubuntu 26.04 and whether the kasmvnc base already has the Mesa GL libs.
 RUN echo "*** Installing Mesa and GL test tools ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -42,7 +41,6 @@ RUN echo "*** Installing VirtualGL ${VERSION} ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # Hand over the base start script. COPY below replaces /start.sh with ours, which chains to the base.
-# UNVERIFIED: the base start script works from a different file name.
 RUN mv /start.sh /kasmvnc-start.sh
 
 ENV \

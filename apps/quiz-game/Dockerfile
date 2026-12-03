@@ -10,7 +10,6 @@ ENV HOME=/tmp \
     NPM_CONFIG_CACHE=/tmp/npm
 
 # VERSION is a commit SHA of ASKJR/quiz-game (the repo has no releases or tags)
-# UNVERIFIED: node in python may differ from the upstream node 12. If npm fails, check package.json engines. Do not pin an EOL node.
 RUN set -eux; \
     curl -fsSL "https://github.com/ASKJR/quiz-game/archive/${VERSION}.tar.gz" | tar -xz -C /app --strip-components=1; \
     npm ci --no-audit --no-fund; \

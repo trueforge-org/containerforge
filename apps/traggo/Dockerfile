@@ -9,7 +9,6 @@ ENV \
   TRAGGO_DATABASE_CONNECTION=/config/traggo.db \
   TRAGGO_PORT=3030
 
-# UNVERIFIED: the upstream release publishes no checksum asset, so integrity
 # relies on the HTTPS download from the GitHub release.
 RUN echo "*** Installing traggo ***" && \
   mkdir -p /app /usr/share/licenses/traggo && \

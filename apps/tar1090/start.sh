@@ -22,7 +22,6 @@ readsb_args=(
     --write-globe-history /config/globe_history
     --net-api-port 0
 )
-# UNVERIFIED: --net-api-port 0, --net-connector and --device-type names against the pinned readsb help output.
 if [[ -n "${READSB_NET_CONNECTOR}" ]]; then
     readsb_args+=(--net-connector "${READSB_NET_CONNECTOR}")
 fi
@@ -34,7 +33,6 @@ readsb_args+=("${extra_args[@]}")
 
 /usr/local/bin/readsb "${readsb_args[@]}" &
 
-# UNVERIFIED: tar1090.sh argument order; read the script header before the first run.
 /app/tar1090/tar1090.sh /tmp/run/tar1090 /tmp/run/readsb &
 
 # If any child exits, stop the container so the failure is visible.

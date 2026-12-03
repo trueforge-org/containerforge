@@ -20,7 +20,6 @@ export XDG_CACHE_HOME=/tmp/.cache
 read -r -a EXTRA_ARGS <<< "${BACKUP_ARGS}"
 
 # The token goes to a 0600 file under /tmp: never on the command line, never under /config.
-# UNVERIFIED: github-backup accepts file:// token paths (per the tool's --help), test on run.
 case "${GITHUB_TOKEN}" in
   github_pat_*) TOKEN_OPT=--token-fine ;;
   *)            TOKEN_OPT=--token ;;

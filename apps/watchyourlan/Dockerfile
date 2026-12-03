@@ -8,7 +8,6 @@ ENV \
   GOCACHE=/tmp/go-build \
   GOMODCACHE=/tmp/go-mod
 
-# UNVERIFIED: apt golang-go may be older than the module's go directive in backend/go.mod. Check at first build (pwndrop uses the same apt approach).
 RUN echo "*** Installing Go toolchain ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends golang-go && \
@@ -33,7 +32,6 @@ USER root
 ENV \
   HOME=/config
 
-# UNVERIFIED: arp-scan and tzdata are not pinned to a version yet. Pin them at first build (see apps/valkey).
 RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -42,7 +40,6 @@ RUN echo "*** Installing runtime packages ***" && \
     tzdata && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: lets the non-root user run arp-scan raw-socket scans (plan section 9, option 1). Not tested on this base.
 RUN setcap cap_net_raw+ep "$(command -v arp-scan)"
 
 COPY --from=build /out/WatchYourLAN /app/WatchYourLAN

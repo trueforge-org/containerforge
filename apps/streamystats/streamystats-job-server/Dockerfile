@@ -1,11 +1,9 @@
-# UNVERIFIED: ubuntu base digest is taken from the plan (sibling apps pin f01a4295...)
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 # build variables
 ARG VERSION
 USER root
 
-# UNVERIFIED: oven/bun:1.4.2 digest not pinned yet; binary path assumed /usr/local/bin/bun
 COPY --from=oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 /usr/local/bin/bun /usr/local/bin/bun
 
 ENV BUN_INSTALL_CACHE_DIR=/tmp/bun-cache
@@ -29,7 +27,6 @@ RUN \
   mkdir -p \
     /out/node_modules/.bun/geoip-lite@2.0.3/node_modules/geoip-lite && \
   cp /tmp/src/packages/database/migrate-bin /out/ && \
-  # UNVERIFIED: drizzle/ location (packages/database assumed)
   cp -r /tmp/src/packages/database/drizzle /out/ && \
   cp /tmp/src/apps/job-server/server /out/ && \
   cp -r \

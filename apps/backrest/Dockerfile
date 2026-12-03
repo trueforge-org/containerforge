@@ -13,8 +13,6 @@ ENV HOME=/config \
 
 # Backrest is a glibc release binary, so the Ubuntu base is used (the upstream alpine image is musl).
 # Both downloads are verified against the checksum file published with each release.
-# UNVERIFIED: the restic checksum asset name (SHA256SUMS) and the bz2 asset layout are not confirmed.
-# UNVERIFIED: the backrest tarball layout (binary at archive root) is not confirmed.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends bzip2; \

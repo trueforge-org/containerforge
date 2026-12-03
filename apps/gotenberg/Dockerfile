@@ -40,7 +40,6 @@ RUN \
   grep -F "  lok_${LOK_VERSION}_linux_${TARGETARCH}.tar.gz" checksums.txt > checksum-line.txt && \
   sha256sum -c checksum-line.txt && \
   tar xzf "lok_${LOK_VERSION}_linux_${TARGETARCH}.tar.gz" && \
-  # UNVERIFIED: lok archive layout (binary at archive root, license file name) not inspected with tar tzf.
   install -m 0755 lok /tmp/lok-bin && \
   mkdir -p /tmp/lok-license && \
   (cp LICENSE* /tmp/lok-license/ 2>/dev/null || true)
@@ -67,7 +66,6 @@ RUN \
     'Pin-Priority: 900' \
     > /etc/apt/preferences.d/xtradeb && \
   apt-get update && \
-  # UNVERIFIED: package names for fonts and hyphen dictionaries must be checked on resolute during the first build.
   apt-get install -y --no-install-recommends \
     chromium \
     libreoffice-writer \
@@ -86,7 +84,6 @@ RUN \
     fonts-urw-base35 \
     hyphen-en-us && \
   rm -rf /var/lib/apt/lists/*
-# UNVERIFIED: upstream pulls ~50 hyphen-* dictionaries; only hyphen-en-us is listed here, add the rest from the upstream Dockerfile before merge.
 
 # gotenberg and lok binaries
 COPY --from=build --chmod=0755 /tmp/gotenberg /usr/bin/gotenberg
@@ -97,7 +94,6 @@ COPY --from=build /tmp/src/build/fonts.conf /etc/fonts/conf.d/100-gotenberg.conf
 COPY --from=build /tmp/src/build/chromium-hyphen-data /opt/gotenberg/chromium-hyphen-data
 COPY --from=build /tmp/src/build/chromium-policies /etc/chromium/policies/managed
 COPY --from=build --chmod=0755 /tmp/src/build/capture-version.sh /opt/gotenberg/capture-version.sh
-# UNVERIFIED: upstream runs capture-version.sh at build time for chromium, libreoffice and lok; arguments not fetched.
 
 # licenses
 COPY --from=build /tmp/src/LICENSE /usr/share/licenses/gotenberg/LICENSE

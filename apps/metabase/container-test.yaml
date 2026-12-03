@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: first-start time is not measured yet; adjust after the first real run.
 timeoutSeconds: 300
 tcp:
 - port: '3000'

@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=tardisx/linkwallet versioning=semver
-  // UNVERIFIED: repo is archived and moved to code.ppl.town; this datasource sees no newer release
   default = "0.1.1"
 }
 

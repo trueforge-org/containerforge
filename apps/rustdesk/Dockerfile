@@ -10,7 +10,6 @@ ARG SHA256_ARM64="6a4ae3c5ca257a4278ded72fd17eb2ca4eeb0356a5425e63a3e7fcb0ec6c15
 
 USER root
 
-# UNVERIFIED: whether the base already ships curl and unzip (plan section 4, step 4).
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
@@ -20,7 +19,6 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 # The arm64 asset is named arm64v8, not arm64.
-# UNVERIFIED: zip layout. Patterns match hbbs and hbbr at any depth, flattened with -j.
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64) asset_arch=amd64; sha="${SHA256_AMD64}" ;; \

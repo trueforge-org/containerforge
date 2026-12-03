@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: timeout. Xvnc, openbox and nginx all start before the page answers.
 timeoutSeconds: 180
 tcp:
 - port: '3000'

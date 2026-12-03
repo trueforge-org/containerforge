@@ -17,5 +17,4 @@ else
 fi
 
 # Hand over to the base desktop init, renamed by the Dockerfile.
-# UNVERIFIED: the base script's own paths and its final exec line (plan section 7).
 exec /kasmvnc-start.sh "$@"

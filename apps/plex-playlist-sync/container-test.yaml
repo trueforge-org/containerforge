@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# Narrowed: the app needs a reachable Plex server and has no port, so only the install is verified.
 # forgetool splits cmd on whitespace (no quoting), so commands are space-free and the expected
 # strings are built at runtime. Follows the apps/jbops pattern.
 runners:

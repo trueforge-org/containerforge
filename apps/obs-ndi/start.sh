@@ -8,7 +8,6 @@ if [[ ! -f /config/.config/openbox/autostart ]]; then
 fi
 
 # NDI runtime: downloaded on first start only after the user accepts the NDI SDK license.
-# UNVERIFIED: the libdir name inside the SDK archive, the archive marker and NDI_RUNTIME_DIR_V6 (check by running it).
 if [[ "${NDI_ACCEPT_EULA:-}" == "yes" ]] && ! ls /config/ndi/libndi.so.6* >/dev/null 2>&1; then
   mkdir -p /config/ndi /tmp/ndi
   curl -fsSL -o /tmp/ndi/sdk.tar.gz "https://downloads.ndi.tv/SDK/NDI_SDK_Linux/Install_NDI_SDK_v6_Linux.tar.gz"

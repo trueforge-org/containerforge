@@ -5,7 +5,6 @@ ARG TARGETARCH
 USER root
 
 # The base sets GOPATH=/config/go, so Go state is moved under /tmp. Nothing from this stage is kept except /out.
-# UNVERIFIED: the base's Go toolchain must satisfy go.mod (go 1.22). GOTOOLCHAIN=local is set by the base.
 ENV \
   GOPATH=/tmp/go \
   GOCACHE=/tmp/go-build \

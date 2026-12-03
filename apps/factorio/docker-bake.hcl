@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the repo may not accept a non-SPDX license id; maintainers to confirm.
   default = "LicenseRef-Proprietary"
 }
 

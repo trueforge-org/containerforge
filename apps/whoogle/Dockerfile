@@ -23,7 +23,6 @@ RUN curl -fsSL -o /tmp/whoogle.tar.gz "https://github.com/benbusby/whoogle-searc
     && rm -f /tmp/whoogle.tar.gz
 
 # Install the pinned runtime requirements into the base interpreter (same approach as apps/bazarr)
-# UNVERIFIED: native wheels (cryptography, pyOpenSSL, brotli, cffi) for the 3.15 base are not confirmed.
 RUN python3 -m pip install --no-cache-dir -r /app/whoogle/requirements.txt
 
 # Keep the licence, then prune everything the runtime does not need

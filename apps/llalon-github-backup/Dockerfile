@@ -10,7 +10,6 @@ ENV HOME=/config \
 USER root
 
 # git is needed at runtime: backup.py clones repositories.
-# UNVERIFIED: check whether the base already ships git and drop it if so.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         git \
         ca-certificates \

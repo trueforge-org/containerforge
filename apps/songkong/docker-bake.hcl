@@ -5,7 +5,6 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: no renovate datasource exists for jthink.net, so bump this by hand.
   default = "12.11"
 }
 
@@ -40,7 +39,6 @@ target "image-local" {
 
 target "image-all" {
   inherits = ["image"]
-  // UNVERIFIED arm64: keep amd64 only until an arm64 Linux build is confirmed
   platforms = [
     "linux/amd64"
   ]

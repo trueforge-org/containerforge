@@ -9,8 +9,6 @@ USER root
 # environment settings
 ENV HOME=/config
 
-# UNVERIFIED: the apt package `qdirstat` on ubuntu 26.04 (amd64 and arm64) and its version. Pin the resolved version and check it against VERSION.
-# UNVERIFIED: if the package is absent or too old, build from the source archive in a separate stage instead.
 RUN \
   echo "**** install packages ****" && \
   apt-get update && apt-get install -y --no-install-recommends \

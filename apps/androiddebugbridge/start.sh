@@ -11,5 +11,4 @@ if [[ -z "${devicelist:-}" && ! -f /config/config.yml ]]; then
   exec /usr/bin/adb -a -P 5037 server nodaemon
 fi
 
-# UNVERIFIED: the script's SIGTERM trap runs only after its current sleep (up to checkfreq seconds).
 exec /app/androidtv-connect.sh

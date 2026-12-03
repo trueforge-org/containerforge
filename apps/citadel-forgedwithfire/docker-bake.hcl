@@ -9,12 +9,10 @@ variable "VERSION" {
   default = "20180105-5build1"
 }
 
-// UNVERIFIED: the game is proprietary Steam software; the project's license for this image is to be decided.
 variable "LICENSE" {
   default = "LicenseRef-Proprietary"
 }
 
-// UNVERIFIED: store search link used because no Steam app page was confirmed.
 variable "SOURCE" {
   default = "https://store.steampowered.com/search/?term=Citadel+Forged+with+Fire"
 }

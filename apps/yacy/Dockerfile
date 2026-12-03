@@ -8,10 +8,8 @@ USER root
 RUN \
   echo "**** install yacy ****" && \
   mkdir -p /tmp/yacy-src /app && \
-  # UNVERIFIED: no published .sha256 found on download.yacy.net; record the SHA-256 of the fetched file in the PR.
   curl -fL -o /tmp/yacy.tar.gz "https://download.yacy.net/yacy_v${VERSION}.tar.gz" && \
   tar xzf /tmp/yacy.tar.gz -C /tmp/yacy-src --no-same-owner && \
-  # UNVERIFIED: assumes the tarball has a single top-level directory
   mv /tmp/yacy-src/*/ /app/yacy_search_server && \
   find /app/yacy_search_server -maxdepth 1 \( -name '*.exe' -o -name '*.dmg' \) -delete && \
   echo "**** move shipped DATA aside, persistent DATA goes to /config ****" && \

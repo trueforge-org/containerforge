@@ -13,7 +13,6 @@ USER root
 WORKDIR /app
 
 # The runtime package is versioned by .NET (10.0.x), not by VERSION, so it is not pinned to VERSION.
-# UNVERIFIED: install path (/usr/lib/dotnet) and whether ICU is needed (else set DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1).
 RUN apt-get update && apt-get install -y --no-install-recommends \
         aspnetcore-runtime-10.0 \
     && rm -rf /var/lib/apt/lists/*

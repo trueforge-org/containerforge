@@ -27,7 +27,6 @@ CMD_ARGS+=(+quit)
 cd "${STEAMCMD_DIR}"
 "${STEAMCMD_DIR}/steamcmd.sh" "${CMD_ARGS[@]}"
 
-# UNVERIFIED: the Conan Exiles Linux server binary, its arguments and its bind/port settings are not confirmed.
 # Do not use the srcds_run line from the ich777 wrapper; it is Source-engine specific.
 echo "Error: the Conan Exiles server launch command is not configured yet." >&2
 exit 1

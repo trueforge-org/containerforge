@@ -25,7 +25,6 @@ variable "MKVDTS2AC3_SHA256" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: depends on the ubuntu ffmpeg build. mkvdts2ac3 is Apache-2.0, mkvtoolnix GPL-2.0.
   default = "GPL-2.0-or-later"
 }
 
@@ -59,7 +58,6 @@ target "image-local" {
 
 target "image-all" {
   inherits = ["image"]
-  // UNVERIFIED on arm64: the apt packages exist for arm64, but this has not been built.
   platforms = [
     "linux/amd64",
     "linux/arm64"

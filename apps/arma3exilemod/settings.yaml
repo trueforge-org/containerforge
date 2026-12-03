@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
 schema_version: 1
 upstream_env_url: "https://developer.valvesoftware.com/wiki/Dedicated_Server_Guide"
-# UNVERIFIED: the draft's ExileMod MariaDB (3306/tcp) is not listed. The plan recommends a separate mariadb dependency (decision open).
 ports:
   - port: 2302
     protocol: udp
@@ -37,6 +36,5 @@ env:
 volumes:
   - path: /config
     required: true
-# UNVERIFIED: MariaDB as a separate dependency is the recommended option, pending the decision in the plan
 dependencies:
   - name: mariadb

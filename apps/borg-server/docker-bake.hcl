@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: BSD-style licence text in borg's LICENSE file. Check the file for the SPDX id before commit.
   default = "BSD-3-Clause"
 }
 

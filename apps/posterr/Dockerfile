@@ -5,7 +5,6 @@ ARG VERSION
 USER root
 
 # apps/python was removed from this repo (apps/budge still pulls this image).
-# UNVERIFIED: Node major in this image; the upstream image uses Node 24.
 ENV HOME=/config \
     NODE_ENV=production \
     npm_config_cache=/tmp/.npm

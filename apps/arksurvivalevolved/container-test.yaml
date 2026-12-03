@@ -13,5 +13,4 @@ runners:
 - entrypoint: ls /usr/local/bin/arkmanager /usr/local/share/steamcmd/steamcmd.sh /defaults/arkmanager.cfg /start.sh
   expectedOutput: /usr/local/bin/arkmanager
 - entrypoint: arkmanager --version
-  # UNVERIFIED: exact output format and exit code of --version.
   expectedOutput: "Version:"

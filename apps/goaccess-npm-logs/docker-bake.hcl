@@ -45,7 +45,6 @@ target "image-local" {
   tags = ["${APP}:${VERSION}"]
 }
 
-// UNVERIFIED: arm64 availability of the pinned package not yet checked with a build.
 target "image-all" {
   inherits = ["image"]
   platforms = [

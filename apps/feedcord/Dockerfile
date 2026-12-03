@@ -11,7 +11,6 @@ ENV \
   DOTNET_CLI_TELEMETRY_OPTOUT=1 \
   DOTNET_NOLOGO=1
 
-# UNVERIFIED: v3.1.0 targets net7.0 (EOL). This build retargets to net9.0 with
 # -p:TargetFramework. If the build fails, pin master commit c9568b96 instead.
 RUN echo "*** Installing .NET SDK ${DOTNET_CHANNEL} ***" && \
   curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \

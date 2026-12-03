@@ -20,7 +20,6 @@ RUN set -eux; \
   mkdir -p /tmp/ddns-go-extract /app /usr/share/licenses/ddns-go; \
   tar xzf /tmp/ddns-go.tar.gz -C /tmp/ddns-go-extract; \
   install -m 0755 /tmp/ddns-go-extract/ddns-go /app/ddns-go; \
-  # UNVERIFIED: the LICENSE member path inside the tarball. Check with `tar tzf` in the build step.
   install -m 0644 /tmp/ddns-go-extract/LICENSE /usr/share/licenses/ddns-go/LICENSE; \
   chown -R apps:apps /app; \
   chmod -R 755 /app; \

@@ -17,7 +17,6 @@ mkdir -p "${STEAM_INSTALL_DIR}"
 # It is not exec'd, so this script continues after the install.
 /usr/local/bin/steamcmd-base.sh +quit
 
-# UNVERIFIED: the server binary and its arguments are not confirmed. The ich777
 # start-server.sh was not fetched. Fill this in from the upstream file at build time.
 echo "Error: the Days of War server launch line is not verified yet. SteamCMD install finished." >&2
 exit 1

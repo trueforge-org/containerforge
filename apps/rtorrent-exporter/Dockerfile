@@ -1,6 +1,5 @@
 # hadolint ignore=DL3007
 # Row is the rtorrent_exporter sidecar only. The main rtorrent-rutorrent image needs its own draft.
-# UNVERIFIED: tarball member layout (binary at archive root) and whether it ships a LICENSE file; confirm on first build.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION

@@ -7,7 +7,6 @@ WORKDIR /app
 ENV TIKA_VERSION=${VERSION}
 
 # The Tika server jar is architecture-independent. Verify it against the .sha512 that Apache publishes.
-# UNVERIFIED: the .sha512 file layout was not read. The cut below assumes "<hash>  <file>" (GNU format).
 RUN set -eux; \
   mkdir -p /app/bin /tika-extras; \
   curl -fsSL -o /app/bin/tika-server.jar \

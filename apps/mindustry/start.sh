@@ -9,7 +9,6 @@ mkdir -p "${DATA_DIR}"
 cd "${DATA_DIR}" || exit 1
 
 # Same argument shape as the ich777 wrapper: config name <name>,host,<extra>.
-# UNVERIFIED: the semantics of these arguments on the server; confirm on the first run and record it here.
 # The web console (gotty, screen, watchdog) is not ported.
 # shellcheck disable=SC2086
 exec java -jar /app/mindustry/server-release.jar \

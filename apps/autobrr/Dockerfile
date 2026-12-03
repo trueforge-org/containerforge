@@ -9,7 +9,6 @@ ARG SHA256_ARM64=bbd1cdb010178db154e0fc88405aa075af1401498adadd37a78970ee0d91ade
 USER root
 
 # Prebuilt static Go binaries from the release tarball (no compile in this image).
-# UNVERIFIED: the tarball is expected to ship a LICENSE file; confirm with tar -tzf during the build.
 RUN echo "*** Installing autobrr ${VERSION} ***" && \
   case "${TARGETARCH}" in \
     amd64) ASSET_ARCH=x86_64; ASSET_SHA256="${SHA256_AMD64}" ;; \

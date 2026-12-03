@@ -7,5 +7,4 @@ if [[ -z "${RTORRENT_EXPORTER_RTORRENT_SCRAPE_URI:-}" ]]; then
 fi
 
 # The binary reads its own RTORRENT_EXPORTER_* variables, so no flags are passed.
-# UNVERIFIED: confirm the exporter starts without a scrape URI on the first run.
 exec /app/rtorrent_exporter

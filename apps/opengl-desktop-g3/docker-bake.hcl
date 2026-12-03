@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "3.1.5"
 }
 
-// UNVERIFIED: the VirtualGL license (believed wxWindows 3.1). Confirm from the package copyright file.
 variable "LICENSE" {
   default = "wxWindows"
 }

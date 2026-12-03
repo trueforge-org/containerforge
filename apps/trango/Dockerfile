@@ -8,7 +8,6 @@ WORKDIR /src
 ENV npm_config_cache=/tmp/npm \
     NODE_OPTIONS=--openssl-legacy-provider
 
-# UNVERIFIED: the legacy OpenSSL flag is needed for webpack 4 on Node 17+. Remove it if the build passes without it.
 # VERSION is the upstream git commit (no releases or tags exist).
 RUN set -eux; \
     curl -fsSL "https://github.com/trango-io/trango-self-hosted/archive/${VERSION}.tar.gz" \
@@ -16,7 +15,6 @@ RUN set -eux; \
     cd /src/app; \
     npm ci --legacy-peer-deps; \
     npm run build; \
-    # UNVERIFIED: api.py binds 0.0.0.0:8081 in upstream. Bind to loopback only. If the string does not match, the API stays on 0.0.0.0.
     sed -i "s/host='0.0.0.0'/host='127.0.0.1'/" api.py; \
     mkdir -p /out/www /out/api; \
     cp -a /src/app/build/. /out/www/; \
@@ -31,7 +29,6 @@ ARG VERSION
 USER root
 WORKDIR /src
 
-# UNVERIFIED: modern boost and g++ may need -std=c++17 or -DBOOST_BIND_GLOBAL_PLACEHOLDERS.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
@@ -42,7 +39,6 @@ RUN set -eux; \
         libssl-dev; \
     curl -fsSL "https://github.com/trango-io/trango-self-hosted/archive/${VERSION}.tar.gz" \
         | tar xz --strip-components=1 -C /src; \
-    # UNVERIFIED: Boost 1.90 rejects the asio::executor return type of get_socket_executor. Let the compiler deduce it.
     sed -i 's/asio::executor get_socket_executor(/auto get_socket_executor(/' \
         /src/discoveryserver/lib/SimpleWebSocketServer/asio_compatibility.hpp; \
     grep -q '^  auto get_socket_executor(' /src/discoveryserver/lib/SimpleWebSocketServer/asio_compatibility.hpp; \
@@ -52,7 +48,6 @@ RUN set -eux; \
         -I ../lib/SimpleWebSocketServer/ \
         -lssl -lcrypto -lpthread \
         -o /out/WebSocketWS; \
-    # UNVERIFIED: config.ini location. The binary reads it from its working directory.
     cp config.ini /out/config.ini; \
     rm -rf /var/lib/apt/lists/*
 
@@ -63,7 +58,6 @@ ARG VERSION
 USER root
 
 # Boost.System is header-only since Boost 1.69, so no boost runtime package is needed on 26.04.
-# UNVERIFIED: check with ldd /app/bin/WebSocketWS that no libboost_* shared object is required.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \

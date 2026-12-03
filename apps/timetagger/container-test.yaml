@@ -3,7 +3,6 @@
 timeoutSeconds: 120
 tcp:
 - port: '8080'
-# UNVERIFIED: the response to GET / without credentials is not confirmed; adjust after the first run.
 http:
 - port: '8080'
   path: /

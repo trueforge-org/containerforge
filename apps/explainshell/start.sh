@@ -10,7 +10,6 @@ if [[ -s /config/explainshell.db ]]; then
 fi
 
 cd /app/explainshell-src
-# UNVERIFIED: gunicorn binds directly to the network here; upstream put Caddy in front on localhost
 exec /app/venv/bin/gunicorn \
   -w "${GUNICORN_WORKERS:-2}" --threads "${GUNICORN_THREADS:-4}" \
   --timeout 15 --graceful-timeout 5 \

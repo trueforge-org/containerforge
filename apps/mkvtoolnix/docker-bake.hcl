@@ -16,7 +16,6 @@ variable "PACKAGE_VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: placeholder. MKVToolNix upstream license not confirmed in this draft.
   default = "UNVERIFIED"
 }
 

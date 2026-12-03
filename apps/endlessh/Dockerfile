@@ -12,7 +12,6 @@ RUN set -eux; \
     test "$(dpkg-query -W -f='${Version}' endlessh)" = "1.1-5.1build1"; \
     rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: copyright file path from the Ubuntu package (check with dpkg -L endlessh)
 RUN set -eux; \
     mkdir -p /usr/share/licenses/endlessh; \
     cp /usr/share/doc/endlessh/copyright /usr/share/licenses/endlessh/

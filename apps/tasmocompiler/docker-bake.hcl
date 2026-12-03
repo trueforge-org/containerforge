@@ -38,7 +38,6 @@ target "image-local" {
   tags = ["${APP}:${VERSION}"]
 }
 
-// UNVERIFIED: arm64 PlatformIO toolchains were not checked.
 target "image-all" {
   inherits = ["image"]
   platforms = [

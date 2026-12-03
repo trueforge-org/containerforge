@@ -11,8 +11,6 @@ USER root
 # discord.py 2.x compatibility patch for app/bot/cogs/app.py and run.py at ce30f13.
 COPY scripts/invitarr-compat.patch /tmp/invitarr-compat.patch
 
-# UNVERIFIED: discord.py 2.7.1 and PlexAPI 4.18.3 on Python 3.15 (wheel or build not checked).
-# UNVERIFIED: `patch` is present in the python base (plan says via dpkg-dev).
 RUN set -eux; \
     mkdir -p /app/invitarr /usr/share/licenses/invitarr; \
     curl -fsSL "https://github.com/Sleepingpirates/Invitarr/archive/${VERSION}.tar.gz" | tar xz -C /app/invitarr --strip-components=1; \

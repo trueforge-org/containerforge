@@ -4,8 +4,6 @@ ARG VERSION
 
 USER root
 
-# UNVERIFIED: s3cmd works without libmagic1 (python-magic is only a dependency); add apt libmagic1 if the run fails.
-# UNVERIFIED: curl is in the base and the LICENSE path on the tag v${VERSION} exists.
 RUN /app/venv/bin/pip install --no-cache-dir "s3cmd==${VERSION}" && \
     /app/venv/bin/s3cmd --version && \
     mkdir -p /usr/share/licenses/s3cmd /data && \

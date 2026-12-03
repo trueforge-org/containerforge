@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "1.11.2"
 }
 
-// UNVERIFIED: confirm against the upstream LICENSE before publishing
 variable "LICENSE" {
   default = "GPL-2.0-only"
 }

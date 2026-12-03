@@ -1,4 +1,3 @@
-# UNVERIFIED: the upstream GitHub source is gone (404); the live source is git.mills.io
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS buildstage
 
 ARG VERSION
@@ -8,13 +7,11 @@ ENV GOCACHE=/tmp/go-cache \
 
 USER root
 
-# UNVERIFIED: Go version in the ubuntu 26.04 archive must support the module's go.mod directive
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       golang-go git ca-certificates \
  && rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: tag name 0.0.2 (the plan assumes no "v" prefix); no checksum exists for git tags
 RUN git clone --depth 1 --branch "${VERSION}" https://git.mills.io/prologic/static.git /tmp/static \
  && mkdir -p /app/static \
  && cd /tmp/static \

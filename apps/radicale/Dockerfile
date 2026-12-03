@@ -8,7 +8,6 @@ USER root
 ENV PYTHONUNBUFFERED=1 \
     PYTHONIOENCODING=utf-8
 
-# UNVERIFIED: bcrypt, vobject and libpass wheels on Python 3.15 (amd64 and arm64) are not checked yet
 RUN echo "**** install radicale ****" && \
   python3 -m venv /app/venv && \
   /app/venv/bin/pip install --no-cache-dir \

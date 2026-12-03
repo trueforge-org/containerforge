@@ -3,7 +3,6 @@
 timeoutSeconds: 60
 tcp:
 - port: '8000'
-# UNVERIFIED: the HTTP probe on / may need a seeded index.html if the content directory starts empty
 http:
 - port: '8000'
   path: /

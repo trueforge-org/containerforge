@@ -7,7 +7,6 @@ ARG DECOMPRESSION_BACKEND=libarchive
 ARG PDF_BACKEND=poppler
 USER root
 
-# UNVERIFIED: the Qt6 and CMake package set comes from the upstream wrapper (ubuntu resolute). Confirm it on the trueforge 26.04 base and pin versions.
 RUN echo "*** Installing build dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -59,7 +58,6 @@ COPY --from=build /runtime-packages.txt /tmp/runtime-packages.txt
 COPY --from=build /app /app
 COPY --from=build /usr/share/licenses/yacreaderlibraryserver /usr/share/licenses/yacreaderlibraryserver
 
-# UNVERIFIED: the Qt plugin package names on ubuntu 26.04 (from the upstream wrapper).
 RUN echo "*** Installing runtime libraries ***" && \
   apt-get update && \
   xargs -a /tmp/runtime-packages.txt apt-get install -y --no-install-recommends \
@@ -69,7 +67,6 @@ RUN echo "*** Installing runtime libraries ***" && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/* /tmp/runtime-packages.txt
 
-# UNVERIFIED: C.UTF-8 instead of the upstream en_US.UTF-8. Keep it only if the server runs with C.UTF-8.
 ENV \
   HOME=/config \
   LC_ALL=C.UTF-8 \

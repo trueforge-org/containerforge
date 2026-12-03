@@ -11,7 +11,6 @@ ENV \
 USER root
 
 # Upstream publishes no releases or tags, so the exporter is pinned to a commit.
-# UNVERIFIED: the requests pin is taken from the plan (2.34.2); check it is still the latest release at build time.
 RUN echo "*** Installing uptimerobot-prometheus ***" && \
   mkdir -p /app/exporter /usr/share/licenses/uptimerobot-prometheus && \
   curl -fsSL -o /app/exporter/exporter.py \

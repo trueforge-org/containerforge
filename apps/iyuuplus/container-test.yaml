@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# narrowed: requires an external mariadb; the test checks only the tcp port 8787 and the app and license files.
 
 timeoutSeconds: 180
 tcp:

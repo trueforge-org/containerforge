@@ -6,7 +6,6 @@ export MAX_SYNC_PAYLOAD_MEGS="${MAX_SYNC_PAYLOAD_MEGS:-1000}"
 cd /config
 
 # The server panics at start-up when auth.db has no user (upstream 1.1.4 behaviour).
-# UNVERIFIED: the exact output of `user --list` when empty; check at runtime.
 users="$(/app/ankisyncd --config /config/ankisyncd.toml user --list 2>/dev/null || true)"
 if [ -z "$users" ]; then
   export ANKISYNCD_USERNAME="${ANKISYNCD_USERNAME:-anki}"

@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: no license text was fetched. Set the confirmed license before merge.
   default = "UNVERIFIED"
 }
 

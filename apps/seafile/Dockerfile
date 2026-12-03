@@ -10,7 +10,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: package names and which of these the ubuntu base already has. Build tools are purged after pip.
 RUN echo "*** Installing system and Python build dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -60,11 +59,9 @@ RUN echo "*** Installing system and Python build dependencies ***" && \
     gunicorn && \
   apt-get purge -y build-essential pkg-config python3-dev && \
   rm -rf /var/lib/apt/lists/*
-# UNVERIFIED: the pip list is taken from the upstream image. Pin versions to the v14.0.11-server requirements.
 
 COPY --from=source /opt/seafile/seafile-server-${VERSION} /app/seafile-server
 
-# UNVERIFIED: license file names in the upstream tree.
 RUN mkdir -p /usr/share/licenses/seafile && \
   (cp /app/seafile-server/LICENSE* /usr/share/licenses/seafile/ 2>/dev/null || true)
 

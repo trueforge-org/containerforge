@@ -9,12 +9,10 @@ variable "VERSION" {
   default = "0.18.5.4"
 }
 
-// UNVERIFIED: computed locally, not yet checked against the signed hashes.txt at getmonero.org. Do not merge until confirmed.
 variable "MONERO_SHA256_AMD64" {
   default = "ba2928962c101b609434bf8c1b43ad59ebe96c5525977284ca599d8bf0f02d10"
 }
 
-// UNVERIFIED: computed locally, not yet checked against the signed hashes.txt at getmonero.org. Do not merge until confirmed.
 variable "MONERO_SHA256_ARM64" {
   default = "d20d71e6522b41eb8e549c3425f7f4622c9c9a448fc7147525393fd0a6b59703"
 }

@@ -7,7 +7,6 @@ ARG FLUIDD_SHA256="eea2b7e95dbe4b1ddec4fc97547a36fd8aeac411070ad86f6cd77d67ddb57
 USER root
 
 # Static dist from the release zip. curl and unzip come from the ubuntu base.
-# UNVERIFIED: the zip layout (top-level index.html or a dist/ folder) is checked at build time.
 RUN set -eux; \
     curl -fsSL -o /tmp/fluidd.zip "https://github.com/fluidd-core/fluidd/releases/download/v${VERSION}/fluidd.zip"; \
     echo "${FLUIDD_SHA256}  /tmp/fluidd.zip" | sha256sum -c -; \

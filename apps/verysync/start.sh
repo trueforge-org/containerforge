@@ -5,7 +5,6 @@ set -euo pipefail
 mkdir -p /config/verysync
 
 # Bind to all interfaces. The upstream entrypoint's VUID/gosu handling is not used: the image runs as apps.
-# UNVERIFIED: whether the default sync folder lands under -home (plan.md section 7).
 exec /app/verysync/verysync \
   -no-browser \
   -home /config/verysync \

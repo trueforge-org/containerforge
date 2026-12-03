@@ -6,7 +6,6 @@ USER root
 
 ENV HOME=/config
 
-# UNVERIFIED: upstream publishes no checksum file for the release zip; integrity rests on HTTPS and the pinned version
 RUN set -eux; \
   case "${TARGETARCH}" in \
     amd64|arm64) ARCH="${TARGETARCH}" ;; \

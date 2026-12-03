@@ -6,12 +6,10 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=custom.vintagestory depName=vintagestory versioning=semver
-  // UNVERIFIED: needs a custom renovate manager for api.vintagestory.at before this annotation works
   default = "1.22.7"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: closed-source server, no SPDX license found; confirm before merge
   default = "LicenseRef-Proprietary"
 }
 

@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "2.45.4"
 }
 
-// UNVERIFIED: Zlib is the GitHub SPDX value. The repo LICENSE file was not read.
 variable "LICENSE" {
   default = "Zlib"
 }

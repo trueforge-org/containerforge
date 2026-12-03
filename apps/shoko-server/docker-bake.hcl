@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "SHOKO_SHA256" {
-  // UNVERIFIED: no checksum is published with the release; pinned from the first download of Shoko.CLI_Framework_any-x64.zip.
   default = "68d18355af1837753f03fac5e97ac467f1800e5c31d62b6a0ec656ae83a0060d"
 }
 

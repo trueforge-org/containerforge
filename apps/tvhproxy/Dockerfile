@@ -10,7 +10,6 @@ ENV \
   HOME=/tmp
 
 # Upstream is archived and publishes no releases, so the files are fetched from one pinned commit.
-# UNVERIFIED: gevent/flask/requests are unpinned upstream. Wheels for cp315 are expected but not checked.
 RUN set -eux; \
   echo "*** Installing tvhProxy ***"; \
   mkdir -p /app/tvhproxy/templates /usr/share/licenses/tvhproxy; \

@@ -11,7 +11,6 @@ ENV JELU_DATABASE_PATH=/config/database/ \
 USER root
 
 # download jelu jar and license, verify the jar checksum
-# UNVERIFIED: the LICENSE tag path may not exist for every release; fall back to main if missing
 # refresh the sha256 on every VERSION bump
 RUN mkdir -p /app /usr/share/licenses/jelu \
  && curl -fsSL -o /app/jelu.jar \

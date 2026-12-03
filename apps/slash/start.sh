@@ -10,5 +10,4 @@ export SLASH_PORT="${SLASH_PORT:-5231}"
 
 cd /config
 echo "Starting Slash on port ${SLASH_PORT}"
-# UNVERIFIED: confirm the env names and listen address (0.0.0.0) in bin/slash/main.go
 exec /app/slash/slash

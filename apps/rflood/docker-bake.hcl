@@ -15,7 +15,6 @@ variable "RTORRENT_VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: rtorrent is GPL-2.0 per the GitHub API. The combined image license is not confirmed.
   default = "NOASSERTION"
 }
 

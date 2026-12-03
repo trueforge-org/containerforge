@@ -11,7 +11,6 @@ ENV \
   PATH="/app/venv/bin:${PATH}"
 
 # No upstream checksum is published for the tag archive. Integrity comes from npm ci and the committed package-lock.json.
-# UNVERIFIED: Apprise is not pinned. Pin it with a renovate-annotated variable if reproducible builds are wanted.
 RUN echo "*** Installing DumbAssets ${VERSION} ***" && \
   mkdir -p /app/dumbassets /usr/share/licenses/dumbassets && \
   curl -fsSL -o \

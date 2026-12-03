@@ -11,7 +11,6 @@ variable "VERSION" {
 
 variable "RESTIC_VERSION" {
   // renovate: datasource=github-releases depName=restic/restic versioning=semver
-  // UNVERIFIED: restic v0.20.0 is the latest upstream release; backrest's bundled restic version is not confirmed.
   default = "0.20.0"
 }
 

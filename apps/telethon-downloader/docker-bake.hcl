@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "4.0.15"
 }
 
-// UNVERIFIED: GPL-3.0-only vs GPL-3.0-or-later. Confirm against the source file notices.
 variable "LICENSE" {
   default = "GPL-3.0-only"
 }

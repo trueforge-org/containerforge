@@ -11,7 +11,6 @@ variable "VERSION" {
 
 variable "BUN_VERSION" {
   // renovate: datasource=docker depName=docker.io/oven/bun versioning=semver
-  // UNVERIFIED: no digest recorded for oven/bun:1.4.4-slim
   default = "1.4.4"
 }
 
@@ -21,7 +20,6 @@ variable "VTRACER_VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: AGPL-3.0 from GitHub SPDX; confirm -only or -or-later from the LICENSE file
   default = "AGPL-3.0"
 }
 

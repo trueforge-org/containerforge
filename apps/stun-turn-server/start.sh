@@ -53,6 +53,5 @@ umask 077
     echo "no-cli"
 } > "${CONF}"
 
-# UNVERIFIED: coturn config key names and turnserver flags for the packaged 4.6.1 build. Check `turnserver --help` and the log output in the first run.
 # DH file is not set (coturn default). Relay UDP port range is not set (UNVERIFIED).
 exec turnserver -c "${CONF}"

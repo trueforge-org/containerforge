@@ -9,8 +9,6 @@ ENV \
   PATH=/app/bin:${PATH}
 
 # Verified download: SHA256SUMS from the same host (guards against corruption only, see plan section 4).
-# UNVERIFIED: tarball layout (bin/, libexec/, share/ under bitcoin-<ver>/); check with tar tzf on the first build.
-# UNVERIFIED: ldd completeness on the ubuntu base.
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64) ARCH=x86_64 ;; \

@@ -11,7 +11,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: README says GPL-2.0. The "or later" clause was not checked.
   default = "GPL-2.0-only"
 }
 

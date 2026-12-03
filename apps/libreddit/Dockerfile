@@ -9,9 +9,6 @@ USER root
 
 # amd64: release binary verified against the published .sha256
 # arm64: built from the tag with cargo
-# UNVERIFIED: arm64 cargo and rustc versions from Ubuntu 26.04
-# UNVERIFIED: the amd64 release asset is static (upstream builds a musl target); confirm with file/ldd
-# UNVERIFIED: the LICENSE path at the tag
 RUN echo "*** Installing libreddit ${VERSION} (${TARGETARCH}) ***" && \
   mkdir -p /app/libreddit && \
   case "${TARGETARCH}" in \

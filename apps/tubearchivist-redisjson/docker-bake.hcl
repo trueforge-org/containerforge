@@ -14,7 +14,6 @@ variable "PACKAGE_VERSION" {
   default = "6:8.12.0-1rl1~resolute1"
 }
 
-// UNVERIFIED: Redis 8 is tri-licensed (RSALv2/SSPLv1/AGPLv3). AGPL-3.0 is the planning choice; confirm before merge.
 variable "LICENSE" {
   default = "AGPL-3.0"
 }

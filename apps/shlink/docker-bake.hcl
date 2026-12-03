@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "SHLINK_SHA256" {
-  // UNVERIFIED: no upstream checksum published; pinned trust-on-first-use from the v5.1.9 zip download
   default = "097cc3384fef4d92b3ee4c0628e1e3e645becbfb96d630eff20c57c7ca096776"
 }
 
@@ -20,12 +19,10 @@ variable "RR_VERSION" {
 }
 
 variable "RR_SHA256_AMD64" {
-  // UNVERIFIED: no checksums file published; pinned from the GitHub release asset digest (v3.0.1)
   default = "a6156d34a08cfdfba4934e737ed3208b11c6eab666def5c81f1b640ef43568e7"
 }
 
 variable "RR_SHA256_ARM64" {
-  // UNVERIFIED: no checksums file published; pinned from the GitHub release asset digest (v3.0.1)
   default = "c07f8556080b8c995c82ecc5cdf13c60c18d01da966eede848f657810b17dbd3"
 }
 

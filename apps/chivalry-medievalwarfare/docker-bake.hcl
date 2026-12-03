@@ -11,7 +11,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the game is proprietary (Steam EULA). Confirm the value before merging.
   default = "LicenseRef-Proprietary"
 }
 

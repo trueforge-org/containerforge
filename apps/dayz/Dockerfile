@@ -1,5 +1,4 @@
 FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
-# UNVERIFIED: the digest of this tag is not in the plan. Read it from the registry and pin it before merge.
 
 ARG VERSION
 

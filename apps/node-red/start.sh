@@ -11,5 +11,4 @@ if [ ! -s /config/flows.json ]; then
 fi
 
 cd /config
-# UNVERIFIED: entry file red.js and --userDir flag follow the npm bin field and upstream docs; confirm on first run.
 exec node /app/node_modules/node-red/red.js --userDir /config

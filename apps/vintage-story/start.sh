@@ -6,7 +6,6 @@ DATA="/config/vintagestory"
 mkdir -p "${DATA}/data"
 
 channel="${VS_CHANNEL:-stable}"
-# UNVERIFIED: feed is plain http as in the plan; https was not tested
 json="$(curl -fsSL "http://api.vintagestory.at/${channel}.json")"
 latest="$(printf '%s' "${json}" | jq -r 'keys_unsorted[0]')"
 version="${STATIC_V:-${latest}}"
@@ -26,5 +25,4 @@ fi
 
 cd "${DATA}"
 # shellcheck disable=SC2086
-# UNVERIFIED: launcher name and dotnet invocation are taken from the ich777 wrapper and not checked in the tarball yet
 exec dotnet VintagestoryServer.dll --dataPath "${DATA}/data" ${GAME_PARAMS:-}

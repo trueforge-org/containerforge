@@ -1,6 +1,5 @@
 # Rendered by start.sh into /tmp/apache2/httpd.conf with envsubst.
 # Only the variables listed in start.sh are substituted, so Apache's own syntax is left alone.
-# UNVERIFIED: module file names and that log_config and unixd are built into the Ubuntu apache2 package.
 
 ServerRoot "/etc/apache2"
 Listen 8080
@@ -55,7 +54,6 @@ BrowserMatch "Dreamweaver-WebDAV-SCM1" redirect-carefully
 BrowserMatch "Konqueror/4" redirect-carefully
 BrowserMatch "gvfs" redirect-carefully
 BrowserMatch "Jakarta-Commons-VFS" redirect-carefully
-# UNVERIFIED: exact BrowserMatch list, copied from the upstream dav.conf summary
 RequestHeader edit Destination ^https http early
 
 # Requests outside LOCATION get no content

@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "2.2.4"
 }
 
-// UNVERIFIED: "AGPL-3.0-only" vs "AGPL-3.0-or-later" (no project-specific statement found).
 variable "LICENSE" {
   default = "AGPL-3.0-only"
 }

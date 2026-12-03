@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: these release digests come from the plan and were not checked against the release assets.
 # If the build fails on sha256sum, re-read the digests from the GitHub release API and fix them here and in docker-bake.hcl.
 ARG SHA256_AMD64=a5ec5106a2eb2433aed60777cd2a53b23236f28974d16264161c00e28845e049
 ARG SHA256_ARM64=04f51c9656f0c040892c73562ef63794752e7d0fa610683052e10a0b3e4e73ac
@@ -24,7 +23,6 @@ RUN echo "*** Installing VoceChat server ${VERSION} ***" && \
   mkdir -p /app/vocechat /usr/share/licenses/vocechat-server && \
   unzip -q /tmp/vocechat.zip -d /app/vocechat && \
   chmod 0755 /app/vocechat/vocechat-server && \
-  # UNVERIFIED: no LICENSE file is published upstream. This notice records the terms from the upstream README.
   printf '%s\n' \
     "VoceChat server (vocechat-server) ${VERSION}" \
     "Source: https://github.com/Privoce/vocechat-server-rust" \

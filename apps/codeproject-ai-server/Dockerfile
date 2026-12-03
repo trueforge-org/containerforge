@@ -15,7 +15,6 @@ ENV HOME=/config \
     DOTNET_RUNNING_IN_CONTAINER=true \
     PIP_CACHE_DIR=/tmp/pip
 
-# UNVERIFIED (inferred): libs needed by the vision modules (OpenCV, torch wheels). Drop what the first run does not need.
 RUN echo "*** Installing system packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -29,7 +28,6 @@ RUN echo "*** Installing system packages ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # ASP.NET Core runtime (aspnetcore, not just dotnet: the server needs Microsoft.AspNetCore.App).
-# UNVERIFIED: dot.net install script is not pinned to a checksum.
 RUN echo "*** Installing .NET 9 ASP.NET Core runtime ***" && \
   mkdir -p /app/dotnet && \
   curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \

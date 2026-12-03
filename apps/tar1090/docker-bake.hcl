@@ -10,7 +10,6 @@ variable "VERSION" {
   default = "9e1b6a48dcb7c4104f3f967f808df45e8f53d44c"
 }
 
-// UNVERIFIED: pin a wiedehopf/readsb commit SHA here. An empty value builds the default branch.
 variable "READSB_REF" {
   default = ""
 }

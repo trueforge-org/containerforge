@@ -3,7 +3,6 @@
 timeoutSeconds: 120
 tcp:
 - port: '8080'
-# UNVERIFIED: expected status for "/" depends on the placeholder DocumentRoot; confirm on the first run.
 http:
 - port: '8080'
   path: /

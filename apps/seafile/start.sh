@@ -59,14 +59,12 @@ if [[ ! -f "${SEAFILE_STATE}/.setup-done" ]]; then
     echo "SEAFILE_MYSQL_DB_PASSWORD is not set, cannot run first-time setup" >&2
     exit 1
   fi
-  # UNVERIFIED: the first-run helper is not wired yet. Read the upstream setup script
   # (setup-seafile-mysql.py) and pass the DB password through the environment, never argv.
   echo "first-time setup is not implemented in this draft" >&2
   exit 1
 fi
 
 # Seahub admin, created only when a password is given. Passed through the environment.
-# UNVERIFIED: manage.py path and the createsuperuser env support in this Seahub version.
 if [[ -n "${INIT_SEAFILE_ADMIN_PASSWORD}" && ! -f "${SEAFILE_STATE}/.admin-done" ]]; then
   (
     cd "${SEAFILE_DIR}/seahub"

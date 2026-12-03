@@ -8,7 +8,6 @@ ENV UPTIME_KUMA_IS_CONTAINER=1 \
 
 USER root
 
-# UNVERIFIED: the base's Node version is enough for 2.5.12 (check node --version on the first build).
 # build-essential is for native modules (sqlite); it is purged after the build.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential \
@@ -20,7 +19,6 @@ RUN mkdir -p /app/uptime-kuma \
     && tar -xzf /tmp/uptime-kuma.tar.gz -C /app/uptime-kuma --strip-components=1 \
     && rm -f /tmp/uptime-kuma.tar.gz
 
-# UNVERIFIED: the "build" script name in 2.5.12 package.json. Dev dependencies are needed for the frontend build, then pruned.
 RUN cd /app/uptime-kuma \
     && npm ci \
     && npm run build \
@@ -30,7 +28,6 @@ RUN apt-get purge -y --auto-remove build-essential \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/* /tmp/*
 
-# UNVERIFIED: the data directory is /app/uptime-kuma/data; point it at /config (or use a DATA_DIR env var if 2.5.12 reads one).
 RUN ln -s /config /app/uptime-kuma/data \
     && mkdir -p /usr/share/licenses/uptime-kuma \
     && cp /app/uptime-kuma/LICENSE /usr/share/licenses/uptime-kuma/LICENSE \

@@ -20,7 +20,6 @@ args=(
 
 # Same dump.rdb handling as apps/valkey/start.sh. An existing dump.rdb is ignored when AOF is on and no AOF exists yet,
 # so load the snapshot first and turn AOF on once the server is up.
-# UNVERIFIED: that Redis 8 behaves like Valkey here. Test with a dump.rdb in /config.
 if [[ "$REDIS_APPENDONLY" == "yes" && -f "$REDIS_DATA_DIR/dump.rdb" && ! -d "$REDIS_DATA_DIR/appendonlydir" ]]; then
   args+=(--appendonly no)
   (
@@ -34,7 +33,6 @@ else
   args+=(--appendonly "$REDIS_APPENDONLY")
 fi
 
-# UNVERIFIED: --requirepass puts the password in the process list, as apps/valkey does. redis-server has no password env var.
 if [[ -n "$REDIS_PASSWORD" ]]; then
   args+=(--requirepass "$REDIS_PASSWORD")
 fi

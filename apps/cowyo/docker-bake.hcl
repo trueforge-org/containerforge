@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: README states MIT, but no LICENSE file was found on main. Confirm against the v3.0.1 tree before the first build.
   default = "MIT"
 }
 

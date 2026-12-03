@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: timeout is a placeholder for a small static binary; confirm on the first run.
 timeoutSeconds: 30
 tcp:
 - port: '8080'

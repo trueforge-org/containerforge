@@ -2,7 +2,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: a branch name. Replace it with a commit SHA once one is resolved (plan.md section 4). The sha256 checks still protect the download.
 ARG VERYSYNC_REF=master
 # sha256 of the committed release tarballs, computed locally. Upstream publishes no checksum file for them. Bump together with VERSION.
 ARG SHA256_AMD64=8a4b347669cd33def98b3bf1888576c8dc786ed77485080901bba0101c4413bd
@@ -38,7 +37,6 @@ COPY --chmod=0755 . /
 
 WORKDIR /app/verysync
 
-# UNVERIFIED: port 22330 (data transfer) is listed. Confirm it listens at startup (plan.md section 6).
 EXPOSE 8886 22330
 
 VOLUME /config

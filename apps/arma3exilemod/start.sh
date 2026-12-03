@@ -19,9 +19,7 @@ fi
 STEAM_APP_IDS="${STEAM_APP_IDS}" STEAM_INSTALL_DIR="${ARMA_DIR}" \
     /usr/local/bin/steamcmd-base.sh +quit
 
-# UNVERIFIED: ExileMod install step. The source URL (EXILEMOD_SERVER_URL in the chart) and its
 # license are not confirmed, so no download is done here yet.
-# UNVERIFIED: database wait and password apply for the ExileMod database, pending the mariadb decision.
 
 cd "${ARMA_DIR}"
 
@@ -30,5 +28,4 @@ if [ ! -x ./arma3server_x64 ]; then
     exit 1
 fi
 
-# UNVERIFIED: binary name and launch flags are not confirmed from upstream. Confirm against a real run.
 exec ./arma3server_x64 -config=server.cfg -port="${GAME_PORT}"

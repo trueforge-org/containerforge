@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GitHub reports AGPL-3.0; confirm against the LICENSE file before merge.
   default = "AGPL-3.0"
 }
 

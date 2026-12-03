@@ -1,4 +1,3 @@
-# UNVERIFIED: pin the kasmvnc base digest here once it is read from ghcr.io.
 FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 ARG VERSION
@@ -16,7 +15,6 @@ USER root
 # The FMD2 Windows build runs under Wine and ships for x86_64 only.
 RUN [ "$TARGETARCH" = "amd64" ] || { echo "fmd2-wine is amd64 only" >&2; exit 1; }
 
-# UNVERIFIED: wine version. Upstream pins wine64=9.0~repack-4build3 on noble;
 # the version in the 26.04 base is not checked, so the package is not pinned here.
 RUN \
   echo "**** install wine ****" && \
@@ -36,7 +34,6 @@ RUN \
   echo "**** install FMD2 ${VERSION} ****" && \
   curl -fsSL -o /tmp/fmd2.7z \
     "https://github.com/dazedcat19/FMD2/releases/download/${VERSION}/fmd_${VERSION}_x86_64-win64.7z" && \
-  # UNVERIFIED: no checksum is published for this release; add a sha256 check once one is recorded.
   mkdir -p /app/FMD2 && \
   7z x -y -o/app/FMD2 /tmp/fmd2.7z && \
   rm -f /tmp/fmd2.7z && \

@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GitHub reports NOASSERTION; repo LICENSE is MIT with carve-outs (app/proprietary, app/saas, engine). Confirm before shipping.
   default = "MIT"
 }
 

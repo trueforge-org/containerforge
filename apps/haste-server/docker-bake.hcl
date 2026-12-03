@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the repo page reports MIT, but package.json has no license field. Confirm before merge.
   default = "MIT"
 }
 

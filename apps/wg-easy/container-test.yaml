@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# narrowed: wg-easy exits when `wg-quick up` fails, and that needs NET_ADMIN and a privileged container,
 # so the web server on 51821 can not be probed in this unprivileged suite. Check the shipped files and binaries instead.
 mainRunner:
   enabled: false

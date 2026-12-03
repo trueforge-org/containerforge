@@ -28,7 +28,6 @@ RUN \
   mkdir -p /usr/share/licenses/crane && \
   cp /tmp/crane/LICENSE /usr/share/licenses/crane/ && \
   rm -rf /tmp/*
-# UNVERIFIED: arm64 tarball layout (crane/LICENSE at archive root) is assumed, not inspected.
 
 # add local files
 USER apps

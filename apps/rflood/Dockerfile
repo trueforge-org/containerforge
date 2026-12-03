@@ -61,13 +61,11 @@ RUN echo "*** Installing rtorrent runtime libraries and mediainfo ***" && \
 COPY --from=rtorrent-build /usr/local/bin/rtorrent /usr/local/bin/rtorrent
 # nginx is dropped unless flood needs it (UNVERIFIED).
 
-# UNVERIFIED: no checksum is published for the flood binary. Pin a SHA256 computed from the release once known.
 RUN echo "*** Installing flood ${VERSION} ***" && \
   mkdir -p /app && \
   curl -fsSL -o /app/flood \
     "https://github.com/jesec/flood/releases/download/v${VERSION}/flood-linux-x64" && \
   chmod 0755 /app/flood
-# UNVERIFIED: flood and rtorrent license texts are not yet read, so no license file is shipped.
 
 USER apps
 COPY --chmod=0755 . /

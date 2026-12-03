@@ -7,7 +7,6 @@ ARG PACKAGE_VERSION
 USER root
 
 # Pinned Ubuntu package, guarded against VERSION like apps/valkey.
-# UNVERIFIED: apache2 starts with -f and the modules listed in the template, with no envvars file.
 # hadolint ignore=DL3008,DL3015
 RUN test "${PACKAGE_VERSION%%-*}" = "${VERSION}" && \
     apt-get update && \

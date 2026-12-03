@@ -10,7 +10,6 @@ ENV \
   PYTHONDONTWRITEBYTECODE=1
 
 # No upstream releases or tags exist, so the source is pinned to a full commit SHA (COMMIT).
-# UNVERIFIED: Python 3.15 wheels for Chameleon, zope.interface and MarkupSafe.
 RUN set -eux; \
   echo "*** Installing webNUT ***"; \
   mkdir -p /app/webNUT /usr/share/licenses/webnut; \

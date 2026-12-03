@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=cloudflare/cloudflared versioning=loose
-  // UNVERIFIED: renovate must not bump past 2026.1.2 (proxy-dns removed in 2026.2.0); needs a packageRules cap outside apps/.
   default = "2026.1.2"
 }
 

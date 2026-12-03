@@ -6,12 +6,10 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=custom.yacy depName=yacy_v versioning=loose
-  // UNVERIFIED: no built-in renovate datasource tracks download.yacy.net; a customManagers regex is needed.
   default = "1.942_202608150808_f9c4b9700"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GPL-2.0-or-later per project docs; confirm from the LICENSE file in the tarball.
   default = "GPL-2.0-or-later"
 }
 

@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED placeholder: upstream has no LICENSE file. Confirm with the maintainer before merging.
   default = "NOASSERTION"
 }
 

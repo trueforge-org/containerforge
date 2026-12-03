@@ -11,7 +11,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: maintainer decision; the game is proprietary and its EULA is not confirmed.
   default = "LicenseRef-Unturned-EULA"
 }
 

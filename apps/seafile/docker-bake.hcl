@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "14.0.11"
 }
 
-// UNVERIFIED: AGPL-3.0-only vs AGPL-3.0-or-later; confirm against the repository license.
 variable "LICENSE" {
   default = "AGPL-3.0-only"
 }

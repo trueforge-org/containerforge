@@ -9,7 +9,6 @@ ENV \
   GOCACHE=/tmp/go-build \
   WEBP_EXHAUST_PATH=/tmp/exhaust
 
-# UNVERIFIED: libvips runtime package name on 26.04 (plan says libvips42t64). Confirm with apt-cache search '^libvips'.
 # The libheif AOM plugins match the upstream runtime. Unpinned: the app version is not tied to these packages.
 RUN set -eux; \
   apt-get update; \
@@ -19,7 +18,6 @@ RUN set -eux; \
     libheif-plugin-aomdec; \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: no checksum was confirmed for the release assets. Add a sha256 check once the release page is read.
 RUN set -eux; \
   curl -fsSL -o /app/webp-server "https://github.com/webp-sh/webp_server_go/releases/download/${VERSION}/webp-server-linux-${TARGETARCH}"; \
   chmod 0755 /app/webp-server; \

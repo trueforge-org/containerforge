@@ -2,7 +2,6 @@
 # Writes the landing page to /tmp/html, because the nginx root stays read-only.
 # Adapted from modem7/docker-rickroll scripts/index/80-index.sh. The upstream script was not fetched for this draft,
 # so only the env vars in settings.yaml are handled. Not ported: OVERLAY (decoy screens), PRE_TITLE and the cookie banner.
-# UNVERIFIED: markup and CSS are written here, not copied from upstream.
 set -eu
 
 esc() {

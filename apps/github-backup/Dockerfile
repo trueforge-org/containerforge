@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 
 ARG VERSION
 
-# UNVERIFIED: this is the PyPI github-backup (josegonzalez/python-github-backup), not the archived lnxd image
 # that the chart uses. Python 3.15 is not in the package classifiers (it declares 3.11 to 3.14).
 ENV \
   HOME=/config \

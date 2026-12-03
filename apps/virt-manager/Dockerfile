@@ -5,8 +5,6 @@ ARG PACKAGE_VERSION
 
 USER root
 
-# UNVERIFIED: libgtk-3-bin is expected to provide broadwayd (check: dpkg -L libgtk-3-bin | grep broadway)
-# UNVERIFIED: gir1.2-gtk-vnc-2.0 is not in upstream's list, drop it if virt-manager already pulls it in
 # hadolint ignore=DL3008,DL3015
 RUN test "$(echo "${PACKAGE_VERSION#*:}" | sed 's/-.*//')" = "${VERSION}" && \
     apt-get update && \
@@ -21,7 +19,6 @@ RUN test "$(echo "${PACKAGE_VERSION#*:}" | sed 's/-.*//')" = "${VERSION}" && \
         at-spi2-core \
         libvirt-clients \
         adwaita-icon-theme && \
-    # UNVERIFIED: copyright path of the virt-manager package, confirm in the built image
     mkdir -p /usr/share/licenses/virt-manager && \
     cp /usr/share/doc/virt-manager/copyright /usr/share/licenses/virt-manager/ && \
     apt-get purge -y --auto-remove \

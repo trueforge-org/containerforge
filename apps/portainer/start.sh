@@ -10,7 +10,6 @@ mkdir -p /config/portainer
 export TMPDIR=/tmp
 
 # Portainer finds its UI assets relative to the working directory, so run from /app.
-# UNVERIFIED: confirm the assets flag or default with /app/portainer --help on 2.45.4, and the flag names below.
 cd /app
 exec /app/portainer \
   --data /config/portainer \

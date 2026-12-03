@@ -36,6 +36,5 @@ if [ -z "${LLDAP_LDAP_USER_PASS:-}" ]; then
 fi
 
 # lldap loads its web assets relative to the working directory, so start from /app (read-only).
-# UNVERIFIED: the `run` subcommand and --config-file flag, taken from the chart command (`/app/lldap run`).
 cd /app
 exec /app/lldap run --config-file /config/lldap_config.toml

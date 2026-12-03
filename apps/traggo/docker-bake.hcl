@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GitHub reports GPL-3.0; "-only" vs "-or-later" not checked against the LICENSE text
   default = "GPL-3.0-only"
 }
 

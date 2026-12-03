@@ -15,7 +15,6 @@ RUN echo "*** Installing Jenkins ***" && \
   curl -fsSL -o /app/jenkins.war \
     "https://get.jenkins.io/war/${VERSION}/jenkins.war" && \
   echo "${WAR_SHA256}  /app/jenkins.war" | sha256sum -c --strict - && \
-  # UNVERIFIED: the LICENSE is fetched from master, not from a tag
   curl -fsSL -o /usr/share/licenses/jenkins/LICENSE.txt \
     "https://raw.githubusercontent.com/jenkinsci/jenkins/master/LICENSE.txt" && \
   chown -R root:root /app && chmod -R 755 /app

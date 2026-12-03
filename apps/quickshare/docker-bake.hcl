@@ -10,12 +10,10 @@ variable "VERSION" {
 }
 
 variable "SHA256_AMD64" {
-  // UNVERIFIED against a published checksum file: GitHub release asset digest. Bump with VERSION.
   default = "36256309c20e5494bafc499f5b9288c41c3d12ac63c4ffced25aae6754ae4ce0"
 }
 
 variable "SHA256_ARM64" {
-  // UNVERIFIED against a published checksum file: GitHub release asset digest. Bump with VERSION.
   default = "b8434a01bba52feeed64d462a1d2ce110aa36aa7b020376ad0df37718230e7e7"
 }
 

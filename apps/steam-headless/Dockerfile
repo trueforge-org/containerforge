@@ -13,7 +13,6 @@ ENV HOME=/config \
 # Valve ships Steam for x86-64 only, so this image is amd64 only.
 RUN test "${TARGETARCH}" = "amd64" || { echo "steam-headless: amd64 only" >&2; exit 1; }
 
-# UNVERIFIED: package names and the desktop set. Upstream pins noVNC and websockify 0.11.0. Compare with apps/xvfb and apps/kasmvnc before the PR.
 RUN dpkg --add-architecture i386 && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -30,7 +29,6 @@ RUN dpkg --add-architecture i386 && \
         libvulkan1:i386
 
 # Valve publishes no checksum for steam_latest.deb. This is an unpinned, rolling package.
-# UNVERIFIED: the wrapper LICENSE path at the tag. The Steam Subscriber Agreement path is also UNVERIFIED (TODO: ship it from /usr/share/doc/steam-launcher/).
 RUN curl -fsSL -o /tmp/steam_latest.deb "https://repo.steampowered.com/steam/archive/stable/steam_latest.deb" && \
     apt-get install -y --no-install-recommends /tmp/steam_latest.deb && \
     rm -f /tmp/steam_latest.deb && \

@@ -9,7 +9,6 @@ env:
   - name: TZ
     default: "Etc/UTC"
     required: false
-  # UNVERIFIED: the chart sets HTTP_ALLOWED=true; not added until the app is confirmed to read it
 volumes:
   - path: /config
     required: true

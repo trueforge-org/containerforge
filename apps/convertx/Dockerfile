@@ -29,7 +29,6 @@ ENV NODE_ENV=production \
 
 USER root
 
-# UNVERIFIED: every package name below is copied from the upstream debian:testing-slim list.
 # Ubuntu 26.04 package names and availability are not checked (e.g. imagemagick-7.q16 may be named differently).
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
@@ -47,7 +46,6 @@ RUN pipx install "markitdown[all]" \
  && pipx runpip markitdown install --upgrade "Brotli>=1.2.1" "brotlicffi>=1.2.1.0"
 
 # VTracer: musl builds only (upstream). UNVERIFIED: runs on glibc ubuntu; tarball layout not inspected.
-# UNVERIFIED: no SHA-256 is recorded yet; add the verified checksum before merge.
 RUN set -eux; \
     case "${TARGETARCH}" in \
       amd64) vt_arch=x86_64 ;; \
@@ -61,7 +59,6 @@ RUN set -eux; \
     rm -f /tmp/vtracer.tar.gz
 
 # Application: compiled binary and static assets
-# UNVERIFIED: /app/LICENSE in the upstream repo is assumed, not checked
 COPY --from=build /app/dist/convertx /app/convertx
 COPY --from=build /app/public /app/public
 COPY --from=build /app/LICENSE /usr/share/licenses/convertx/LICENSE

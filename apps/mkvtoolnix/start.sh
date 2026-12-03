@@ -28,12 +28,10 @@ done
 AUTH_ARGS=()
 if [[ -n "${VNC_PASSWORD}" ]]; then
     # Derived file, rewritten on every start so a changed password applies.
-    # UNVERIFIED: x11vnc -storepasswd takes the password as an argument, which shows in the process list. Confirm a stdin form.
     x11vnc -storepasswd "${VNC_PASSWORD}" /config/.vncpass >/dev/null 2>&1
     AUTH_ARGS=(-rfbauth /config/.vncpass)
 fi
 
-# UNVERIFIED: VNC listens on all interfaces without a password when VNC_PASSWORD is empty.
 x11vnc -display "${DISPLAY}" -rfbport "${VNC_LISTENING_PORT}" -listen 0.0.0.0 -forever -shared -quiet "${AUTH_ARGS[@]}" &
 PIDS+=($!)
 

@@ -10,7 +10,6 @@ ENV \
 USER root
 WORKDIR /app
 
-# UNVERIFIED: Python 3.15 is not a declared target of glances 4.5.9 and psutil
 # wheels for 3.15 are not confirmed. Fallback base: ghcr.io/trueforge-org/python:3.14.8
 RUN set -eux; \
     /app/venv/bin/pip install --no-cache-dir "glances[web]==${VERSION}"; \

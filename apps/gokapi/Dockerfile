@@ -5,7 +5,6 @@ ARG TARGETARCH
 
 # Release zip checksums (GitHub asset digests, 2026-11-25). Renovate does not update these:
 # change them together with every VERSION bump.
-# UNVERIFIED: the arm64 value was read from the release page and was not downloaded.
 ARG SHA256_AMD64=51dbf724c94f8afa0b40fb1ef63a1fe418e7996e7b9536e1f0a5da695b8e18ef
 ARG SHA256_ARM64=9f82cfb96fc48ac9bdfb94584dc6ba4648de1ac4fcd1276d2dd5a7e0f80398f7
 

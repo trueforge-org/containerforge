@@ -5,8 +5,6 @@ ARG TARGETARCH
 USER root
 
 # Fetch the vendor .deb for the target arch. Both URLs were HTTP 200 in the plan's check.
-# UNVERIFIED: amd64 comes from the Debian 12 repo, and arm64 from the xUbuntu 24.04 repo. Runtime on 26.04 is untested.
-# UNVERIFIED: no checksum is published for the .deb.
 RUN set -eux; \
     case "${TARGETARCH}" in \
         amd64) REPO="https://mega.nz/linux/repo/Debian_12/amd64" ;; \
@@ -33,7 +31,6 @@ COPY --from=megasync-fetch /tmp/megasync.deb /tmp/megasync.deb
 
 # The deb pulls in its own Qt and library dependencies through apt.
 # The VNC/noVNC stack is Ubuntu's packaged TigerVNC, noVNC and websockify.
-# UNVERIFIED: all package names and the Qt major version on 26.04.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
@@ -49,7 +46,6 @@ RUN set -eux; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/*
 
-# UNVERIFIED: whether the deb ships a licence file. Copy it if present, otherwise note it in the PR.
 RUN set -eux; \
     mkdir -p /usr/share/licenses/megasync; \
     if [ -d /usr/share/doc/megasync ]; then \

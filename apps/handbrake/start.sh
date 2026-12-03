@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 
 # Headless automated conversion: converts new video files from /storage into /output.
-# UNVERIFIED: the upstream GUI and its AUTOMATED_CONVERSION stability checks are not ported;
 # this loop skips the stable-time and minimum-duration checks.
 STORAGE_DIR=/storage
 OUTPUT_DIR="${AUTOMATED_CONVERSION_OUTPUT_DIR:-/output}"

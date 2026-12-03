@@ -9,7 +9,6 @@ ENV \
   XDG_DATA_HOME=/config
 
 # arkmanager shells out to these tools. Not pinned: they are not the app version.
-# UNVERIFIED: package names on ubuntu 26.04, and whether the steamcmd base already has some of them (check dpkg -l).
 RUN echo "*** Installing arkmanager runtime deps ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \

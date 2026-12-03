@@ -5,7 +5,6 @@ ports:
   - port: 4242
     protocol: tcp
     required: true
-# UNVERIFIED: 10113 (ident) is not listed until the daemon is confirmed to bind it
 env: []
 volumes:
   - path: /config

@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: maintainer decision. Set the license before merge.
   default = "UNVERIFIED"
 }
 

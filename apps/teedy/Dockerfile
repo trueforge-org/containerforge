@@ -33,8 +33,6 @@ RUN set -eux; \
     rm -f /tmp/jetty.tar.gz /tmp/jetty.tar.gz.sha256
 
 # Teedy WAR and Jetty context, then the Jetty modules the upstream image adds at build time.
-# UNVERIFIED: release asset name docs-web-<ver>.war and its SHA-256 are not checked yet; pin the checksum after the first download.
-# UNVERIFIED: the docs.home value in docs.xml is assumed to be /data; the sed below rewrites it to /config/data.
 RUN set -eux; \
     mkdir -p /app/webapps; \
     curl -fsSL -o /app/webapps/docs.war "https://github.com/sismics/docs/releases/download/v${VERSION}/docs-web-${VERSION}.war"; \

@@ -15,7 +15,6 @@ variable "PACKAGE_VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GPL-2.0-or-later per upstream COPYING; GitHub reports NOASSERTION. Check COPYING.
   default = "GPL-2.0-or-later"
 }
 

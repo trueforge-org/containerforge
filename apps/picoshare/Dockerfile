@@ -11,7 +11,6 @@ ENV \
   LITESTREAM_PATH=db \
   LITESTREAM_RETENTION=72h
 
-# UNVERIFIED: picoshare publishes no checksum file for the app tarball, so it
 # relies on HTTPS. Litestream is checked against the sha256 values computed from
 # the release assets (see plan).
 RUN echo "*** Installing PicoShare ***" && \

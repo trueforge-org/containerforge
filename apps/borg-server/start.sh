@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Adapted from AnotherStranger/docker-borg-backup entrypoint.sh (Apache-2.0).
 # Rewritten for rootless operation: no usermod, groupmod, chown or password changes.
-# UNVERIFIED: BORG_UID, BORG_GID and ENSURE_BACKUP_PERMISSIONS are not applied. Repos must be owned by apps.
 set -eu
 
 install -d -m 0700 /config/ssh /config/.ssh

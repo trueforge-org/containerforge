@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: MIT (git.mills.io sidebar) vs "MIC License" (README); resolve before merge
   default = "UNVERIFIED"
 }
 

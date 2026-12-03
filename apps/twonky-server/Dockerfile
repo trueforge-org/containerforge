@@ -14,7 +14,6 @@ RUN test "${TARGETARCH}" = "amd64" || { echo "twonky-server: amd64 only" >&2; ex
 
 # ffmpeg from apt replaces the static build the upstream image copied in. cgi-bin/ffmpeg.location points at /usr/bin/ffmpeg.
 # The vendor serves the zip over plain http, so the pinned sha256 is the integrity check.
-# UNVERIFIED: Twonky 8.5.2 is the only Linux build checked. The 8.5.3 Linux zip returned 403.
 # The Terms PDFs ship in the zip. twonky.license is not copied, because it may be a purchased license key (UNVERIFIED).
 RUN apt-get update && \
     apt-get install -y --no-install-recommends ffmpeg && \

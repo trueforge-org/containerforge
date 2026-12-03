@@ -35,9 +35,7 @@ RUN \
   chmod -R 755 /app && \
   rm -rf /tmp/*
 
-# UNVERIFIED: the tarball's lib/ (libbitcoin*) is not copied; bitcoind is expected to need only libc.
 # Add it with LD_LIBRARY_PATH if ldd shows otherwise.
-# UNVERIFIED: arm64 binary libc requirements were not inspected.
 
 USER apps
 COPY --chmod=0755 . /

@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: the status of / without DUMBASSETS_PIN. If it redirects to a login page, add a statusCode or probe /login.
 http:
 - port: '3000'
   path: /

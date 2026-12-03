@@ -1,4 +1,3 @@
-# UNVERIFIED: the upstream seejohnrun/haste-server is unreachable. This builds the nzzane fork,
 # pinned by commit SHA (VERSION in docker-bake.hcl). The fork's node:14 base is EOL, so this uses python.
 FROM ghcr.io/trueforge-org/python:3.15.2
 
