@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 228 |
+| retry | 230 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 161 |
+| failed - run | 159 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5652 | feat(hasty-paste): add hasty-paste image | retry | fix pushed (d45cb30), rerun CI |
+| #5438 | feat(kiwix-serve): add kiwix-serve image | retry | fix pushed (0ccad06), rerun CI |
 | #5638 | feat(commento-plusplus): add commento-plusplus image | retry | fix pushed (72a5d68), rerun CI |
 | #5677 | feat(openbooks): add openbooks image | retry | fix pushed (acf7abe), rerun CI |
 | #5462 | feat(plextraktsync): add plextraktsync image | retry | fix pushed (096e120), rerun CI |
@@ -602,7 +604,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5696 feat(tracearr): add tracearr image — failing: Build Success, Build tracearr / Gate, Build tracearr / Test (linux/amd64), Build tracearr / Test (linux/arm64) — run (high): Node.js ESM module error stack trace; Node.js exits; container exited with code 1
 - #5687 feat(sia-daemon): add sia-daemon image — failing: Build Success, Build sia-daemon / Gate, Build sia-daemon / Test (linux/amd64), Build sia-daemon / Test (linux/arm64) — run (high): failed to parse input parameter; ...you must pass --disable-api-security to bind Siad to a non-localhost address
 - #5678 feat(pingvin-share): add pingvin-share image — failing: Build Success, Build pingvin-share / Gate, Build pingvin-share / Test (linux/amd64), Build pingvin-share / Test (linux/arm64) — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
-- #5652 feat(hasty-paste): add hasty-paste image — failing: Build Success, Build hasty-paste / Gate, Build hasty-paste / Test (linux/amd64), Build hasty-paste / Test (linux/arm64) — run (high): "panic: env: PUBLIC_URL and AUTH_TOKEN_SECRET should not be empty" then "container exited with code 2"
 - #5650 feat(golinks): add golinks image — failing: Build Success, Build golinks / Gate, Build golinks / Test (linux/amd64), Build golinks / Test (linux/arm64) — run (high): flag provided but not defined: -baseURL; app prints usage and exits
 - #5647 feat(fivem): add fivem image — failing: Build Success, Build fivem / Gate, Build fivem / Test (linux/amd64) — run (high): "fivem: runtime not found in /config/server (run.sh missing); runtime download is not implemented yet"
 - #5629 feat(audiobookshelf): add audiobookshelf image — failing: Build Success, Build audiobookshelf / Gate, Build audiobookshelf / Test (linux/amd64), Build audiobookshelf / Test (linux/arm64) — run (high): Node.js crash requiring node_modules/jwa; container exited with code 1
@@ -622,7 +623,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5489 feat(openobserve): add openobserve image — failing: Build Success, Build openobserve / Gate, Build openobserve / Test (linux/amd64), Build openobserve / Test (linux/arm64) — run (high): Panic: ZO_ROOT_USER_EMAIL/PASSWORD not set; Error: backend job init failed; exited code 1
 - #5488 feat(zurg): add zurg image — failing: Build Success, Build zurg / Gate, Build zurg / Test (linux/amd64), Build zurg / Test (linux/arm64) — run (high): "Update /config/config.yml with your Real-Debrid token, then rerun zurg." then container exited with code 0
 - #5471 feat(sftpgo): add sftpgo image — failing: Build Success, Build sftpgo / Gate, Build sftpgo / Test (linux/amd64) — run (medium): amd64 only: after "Executing /start.sh" no app output; health wait "container exited with code 0"
-- #5438 feat(kiwix-serve): add kiwix-serve image — failing: Build Success, Build kiwix-serve / Gate, Build kiwix-serve / Test (linux/amd64), Build kiwix-serve / Test (linux/arm64) — run (high): No .zim file in /config. Place one there or set DOWNLOAD, then restart.
 - #5398 feat(authentik): add authentik image — failing: Build Success, Build authentik / Gate, Build authentik / Test (linux/amd64), Build authentik / Test (linux/arm64) — run (high): Error: environment variable AUTHENTIK_HOST not set; usage printed
 - #5949 feat(pinry): add pinry image — failing: Build pinry / Test (linux/amd64), Build pinry / Test (linux/arm64), Build pinry / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'find_loader'" (container exited with code 1)
 - #5947 feat(invidious): add invidious image — failing: Build invidious / Test (linux/amd64), Build invidious / Test (linux/arm64), Build invidious / Gate — run (high): Config: Failed to load configuration file: 'config/config.yml': No such file or directory
