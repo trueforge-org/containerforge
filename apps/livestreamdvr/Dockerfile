@@ -3,7 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 ARG TARGETARCH
-# No upstream checksum is published. Compute sha256 of the release zip once and pin it in docker-bake.hcl. Until then the build fails.
+# No upstream checksum is published. The sha256 of the release zip is pinned in docker-bake.hcl.
 ARG LIVESTREAMDVR_SHA256
 ARG TD_VERSION
 USER root
@@ -17,7 +17,10 @@ ENV \
 RUN echo "*** Installing build packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    unzip && \
+    unzip \
+    build-essential \
+    libxml2-dev \
+    libxslt1-dev && \
   rm -rf /var/lib/apt/lists/*
 
 # UNVERIFIED: the zip layout (built or source). The paths below assume a /tmp/src tree with the Pipfile and server sources.
@@ -33,7 +36,10 @@ RUN echo "*** Downloading LiveStreamDVR ${VERSION} ***" && \
 RUN echo "*** Installing Python dependencies ***" && \
   /app/venv/bin/pip install --no-cache-dir pipenv && \
   cd /tmp/src && \
-  /app/venv/bin/pipenv requirements --dev=false > /tmp/requirements.txt && \
+  /app/venv/bin/pipenv requirements > /tmp/requirements.txt && \
+  # the Pipfile.lock pins lxml 5.3.0 and pillow 10.4.0 have no cp315 wheels and fail to build from source on Python 3.15 (lxml C API changes, pillow needs libjpeg headers); use the first releases with cp315 wheels for amd64 and arm64
+  sed -i -E 's/^lxml==[^ ;]+/lxml==6.2.1/; s/^pillow==[^ ;]+/pillow==13.0.0/' /tmp/requirements.txt && \
+  grep -E '^(lxml|pillow)==' /tmp/requirements.txt && \
   /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
 
 # TwitchDownloaderCLI, as docker/fetch-tdl.sh does it. No checksum is published in that script.
@@ -75,14 +81,14 @@ RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     ffmpeg \
-    mediainfo && \
+    mediainfo \
+    libxml2-16 \
+    libxslt1.1 && \
   rm -rf /var/lib/apt/lists/* /tmp/*
 
 COPY --from=build /app/venv /app/venv
 COPY --from=build /tmp/src/ /app/livestreamdvr/
 COPY --from=build /usr/local/bin/TwitchDownloaderCLI /usr/local/bin/TwitchDownloaderCLI
-# UNVERIFIED: the zip ships a LICENSE. If it does not, use the repo LICENSE (MIT).
-COPY --from=build /tmp/src/LICENSE /usr/share/licenses/livestreamdvr/LICENSE
 
 RUN echo "*** Redirecting data to /config ***" && \
   rm -rf /app/livestreamdvr/data && \

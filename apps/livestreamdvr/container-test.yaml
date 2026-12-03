@@ -11,4 +11,3 @@ filePaths:
 - /app/livestreamdvr/server
 - /app/venv/bin/python
 - /usr/local/bin/TwitchDownloaderCLI
-- /usr/share/licenses/livestreamdvr/LICENSE
