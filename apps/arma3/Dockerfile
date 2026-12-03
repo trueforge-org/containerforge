@@ -1,6 +1,6 @@
-# Base: ContainerForge steamcmd (amd64 only, same as the game). Tag = apps/steamcmd VERSION.
+# Base: ContainerForge steamcmd (amd64 only, same as the game). Tag = apps/steamcmd VERSION normalized to x.y.z.
 # Digest UNVERIFIED: pin once the base image is published.
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 
 ARG VERSION
 

@@ -9,3 +9,8 @@ filePaths:
 - /start.sh
 - /defaults/server.cfg
 - /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: ls
+  cmd: /defaults/server.cfg
+  expectedOutput: /defaults/server.cfg
