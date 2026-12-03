@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 252 |
+| retry | 254 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 137 |
+| failed - run | 135 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5895 | feat(obsidian): add obsidian image | retry | fix pushed (6749677), rerun CI |
+| #5701 | feat(vaultwarden): add vaultwarden image | retry | fix pushed (573223d), rerun CI |
 | #5903 | feat(rapidphotodownloader): add rapidphotodownloader image | retry | fix pushed (446be76), rerun CI |
 | #5720 | feat(automatic-ripping-machine): add automatic-ripping-machine image | retry | fix pushed (1787ed9), rerun CI |
 | #5750 | feat(fireshare): add fireshare image | retry | fix pushed (05c2dbf), rerun CI |
@@ -597,7 +599,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
 - #5910 feat(scrutiny): add scrutiny image — failing: Build Success, Build scrutiny / Gate, Build scrutiny / Test (linux/amd64), Build scrutiny / Test (linux/arm64) — run (high): ConfigValidationError: Database parent directory does not exist (/opt/scrutiny/config)
 - #5904 feat(rdtclient): add rdtclient image — failing: Build Success, Build rdtclient / Gate, Build rdtclient / Test (linux/amd64), Build rdtclient / Test (linux/arm64) — run (medium): arm64: ".NET SDK not found" (health exit 155); amd64 only "No such image" at container create (infra)
-- #5895 feat(obsidian): add obsidian image — failing: Build Success, Build obsidian / Gate, Build obsidian / Test (linux/amd64) — run (high): obsidian: error while loading shared libraries: libatk-1.0.so.0; exited code 127
 - #5878 feat(homebridge): add homebridge image — failing: Build Success, Build homebridge / Gate, Build homebridge / Test (linux/amd64), Build homebridge / Test (linux/arm64) — run (high): "/start.sh: line 9: exec: homebridge: not found"
 - #5870 feat(flashpaper): add flashpaper image — failing: Build Success, Build flashpaper / Gate, Build flashpaper / Test (linux/amd64), Build flashpaper / Test (linux/arm64) — run (high): "/start.sh: line 11: php-fpm: command not found"
 - #5869 feat(flaresolverr): add flaresolverr image — failing: Build Success, Build flaresolverr / Gate, Build flaresolverr / Test (linux/amd64), Build flaresolverr / Test (linux/arm64) — run (high): Command '/bin/chromium-browser' requires the chromium snap to be installed; Chrome / Chromium version not detected
@@ -674,7 +675,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5707 feat(crafty-4): add crafty-4 image — failing: Build crafty-4 / Test (linux/amd64), Build crafty-4 / Test (linux/arm64), Build crafty-4 / Gate — run (high): Traceback: FileNotFoundError: '/app/crafty/logs/auth_tracker.log'; container exited with code 1
 - #5706 feat(archiveteam-warrior): add archiveteam-warrior image — failing: Build archiveteam-warrior / Test (linux/amd64), Build archiveteam-warrior / Test (linux/arm64), Build archiveteam-warrior / Gate — run (high): AttributeError: module collections has no attribute MutableMapping; container exited code 1
 - #5705 feat(youtubedl-material): add youtubedl-material image — failing: Build youtubedl-material / Test (linux/amd64), Build youtubedl-material / Test (linux/arm64), Build youtubedl-material / Gate — run (high): "Node.js v26.13.1" stack trace from /app/node_modules/jwa/index.js (container exited with code 1)
-- #5701 feat(vaultwarden): add vaultwarden image — failing: Build vaultwarden / Test (linux/amd64), Build vaultwarden / Test (linux/arm64), Build vaultwarden / Gate — run (high): "No persistent volume!" then health wait "container exited with code 1" on both arches
 - #5695 feat(terraria-tshock): add terraria-tshock image — failing: Build terraria-tshock / Test (linux/amd64), Build terraria-tshock / Test (linux/arm64), Build terraria-tshock / Gate — run (high): /start.sh: line 23: exec: dotnet: not found; container exited with code 127
 - #5688 feat(smtp-relay): add smtp-relay image — failing: Build smtp-relay / Test (linux/amd64), Build smtp-relay / Test (linux/arm64), Build smtp-relay / Gate — run (high): exim: permission denied; not admin; container exited with code 1
 - #5682 feat(retrobot): add retrobot image — failing: Build retrobot / Test (linux/amd64), Build retrobot / Test (linux/arm64), Build retrobot / Gate — run (high): "/start.sh: line 5: DISCORD_TOKEN: DISCORD_TOKEN is required (the Discord bot token)"
