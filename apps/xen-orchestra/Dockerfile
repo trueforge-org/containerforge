@@ -101,6 +101,9 @@ RUN mkdir -p /usr/share/licenses/xen-orchestra && \
     cp /app/xen-orchestra/README.md /usr/share/licenses/xen-orchestra/README.md && \
     if [ -f /usr/share/common-licenses/AGPL-3 ]; then cp /usr/share/common-licenses/AGPL-3 /usr/share/licenses/xen-orchestra/LICENSE; fi
 
+RUN mkdir -p /var/lib/xo-server && \
+    chown apps:apps /var/lib/xo-server
+
 ENV HOME=/config \
     HTTP_PORT=8080 \
     XO_REDIS_URI="" \
