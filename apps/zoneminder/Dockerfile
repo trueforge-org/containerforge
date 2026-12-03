@@ -19,7 +19,7 @@ RUN \
   test -n "${ZM_REPO_KEY_URL}" || { echo "ZM_REPO_KEY_URL is UNVERIFIED, set it before building"; exit 1; } && \
   install -d -m 0755 /etc/apt/keyrings && \
   curl -fsSL "${ZM_REPO_KEY_URL}" | gpg --dearmor -o /etc/apt/keyrings/zoneminder.gpg && \
-  echo "deb [signed-by=/etc/apt/keyrings/zoneminder.gpg] https://zmrepo.zoneminder.com/debian/release-1.38/resolute/ ./" \
+  echo "deb [signed-by=/etc/apt/keyrings/zoneminder.gpg] https://zmrepo.zoneminder.com/debian/release-1.38/ resolute/" \
     > /etc/apt/sources.list.d/zoneminder.list && \
   apt-get update && \
   echo "**** install runtime packages ****" && \
