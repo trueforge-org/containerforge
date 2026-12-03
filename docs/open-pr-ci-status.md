@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 242 |
+| retry | 244 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 147 |
+| failed - run | 145 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5945 | feat(aistor): add aistor image | retry | fix pushed (dc48009), rerun CI |
+| #5696 | feat(tracearr): add tracearr image | retry | fix pushed (f5b274a), rerun CI |
 | #5737 | feat(dockovpn): add dockovpn image | retry | fix pushed (c9150d0), rerun CI |
 | #5360 | feat(storj-node): add storj-node image | retry | fix pushed (e8dbfa8), rerun CI |
 | #5872 | feat(generic-device-plugin): add generic-device-plugin image | retry | fix pushed (ce74959), rerun CI |
@@ -583,7 +585,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5954 feat(frigate): add frigate image — failing: Build Success, Build frigate / Gate, Build frigate / Test (linux/amd64), Build frigate / Test (linux/arm64) — run (high): ModuleNotFoundError: No module named 'ruamel' (Traceback); container exited with code 1
 - #5950 feat(redmine): add redmine image — failing: Build Success, Build redmine / Gate, Build redmine / Test (linux/amd64), Build redmine / Test (linux/arm64) — run (high): Container exited code 1; Ruby gem loader traceback at startup
 - #5946 feat(hexchat): add hexchat image — failing: Build Success, Build hexchat / Gate, Build hexchat / Test (linux/amd64), Build hexchat / Test (linux/arm64) — run (high): linux_amd64 log: "VNC_PASSWORD is not set; refusing to start an unauthenticated desktop" (arm64 same)
-- #5945 feat(aistor): add aistor image — failing: Build Success, Build aistor / Gate, Build aistor / Test (linux/amd64), Build aistor / Test (linux/arm64) — run (high): MINIO_ROOT_PASSWORD is not set; refusing to start with no root password
 - #5942 feat(webtop): add webtop image — failing: Build Success, Build webtop / Gate, Build webtop / Test (linux/amd64), Build webtop / Test (linux/arm64) — run (high): "webtop: desktop stack not implemented in this draft" then container exited code 1
 - #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
 - #5937 feat(zigbee2mqtt): add zigbee2mqtt image — failing: Build Success, Build zigbee2mqtt / Gate, Build zigbee2mqtt / Test (linux/amd64), Build zigbee2mqtt / Test (linux/arm64) — run (high): z2m: Error: USB adapter discovery error (spawn udevadm ENOENT); Exiting...; container exited with code 1
@@ -609,7 +610,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5728 feat(channels-dvr): add channels-dvr image — failing: Build Success, Build channels-dvr / Gate, Build channels-dvr / Test (linux/amd64), Build channels-dvr / Test (linux/arm64) — run (high): bolt.Open(): openfile error: open settings.db: permission denied; container exited with code 1
 - #5719 feat(auto-yt-dl): add auto-yt-dl image — failing: Build Success, Build auto-yt-dl / Gate, Build auto-yt-dl / Test (linux/amd64), Build auto-yt-dl / Test (linux/arm64) — run (high): "Traceback ... /app/pytubDef/__init__.py ... io.UnsupportedOperation: not readable" (app exits)
 - #5718 feat(aurora-files): add aurora-files image — failing: Build Success, Build aurora-files / Gate, Build aurora-files / Test (linux/amd64), Build aurora-files / Test (linux/arm64) — run (high): [emerg] open() /tmp/nginx/fastcgi_params failed (No such file or directory) in nginx.conf:41
-- #5696 feat(tracearr): add tracearr image — failing: Build Success, Build tracearr / Gate, Build tracearr / Test (linux/amd64), Build tracearr / Test (linux/arm64) — run (high): Node.js ESM module error stack trace; Node.js exits; container exited with code 1
 - #5687 feat(sia-daemon): add sia-daemon image — failing: Build Success, Build sia-daemon / Gate, Build sia-daemon / Test (linux/amd64), Build sia-daemon / Test (linux/arm64) — run (high): failed to parse input parameter; ...you must pass --disable-api-security to bind Siad to a non-localhost address
 - #5678 feat(pingvin-share): add pingvin-share image — failing: Build Success, Build pingvin-share / Gate, Build pingvin-share / Test (linux/amd64), Build pingvin-share / Test (linux/arm64) — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5650 feat(golinks): add golinks image — failing: Build Success, Build golinks / Gate, Build golinks / Test (linux/amd64), Build golinks / Test (linux/arm64) — run (high): flag provided but not defined: -baseURL; app prints usage and exits
