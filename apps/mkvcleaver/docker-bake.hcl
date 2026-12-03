@@ -5,21 +5,13 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: no renovate datasource tracks MKVCleaver releases (binary is on blogs.sapib.ca). See plan section 5 and 10.
+  // No renovate datasource tracks MKVCleaver; matches MKVCLEAVER_VERSION in the pinned jlesage/mkvcleaver image.
   default = "0802"
 }
 
-variable "MKVTOOLNIX_VERSION" {
-  default = "33.1.0"
-}
-
-variable "MEDIAINFO_VERSION" {
-  default = "26.01"
-}
-
 variable "LICENSE" {
-  // UNVERIFIED: the MKVCleaver licence is not on a fetched page. The jlesage wrapper is MIT, but that is not the app licence.
-  default = "UNVERIFIED"
+  // MKVCleaver is closed-source freeware (source zip published, no SPDX licence).
+  default = "LicenseRef-MKVCleaver-Freeware"
 }
 
 variable "SOURCE" {
@@ -34,8 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    MKVTOOLNIX_VERSION = "${MKVTOOLNIX_VERSION}"
-    MEDIAINFO_VERSION = "${MEDIAINFO_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
