@@ -6,6 +6,8 @@ export VIKUNJA_DATABASE_PATH="${VIKUNJA_DATABASE_PATH:-/config/vikunja.db}"
 export VIKUNJA_FILES_BASEPATH="${VIKUNJA_FILES_BASEPATH:-/config/files}"
 export VIKUNJA_LOG_PATH="${VIKUNJA_LOG_PATH:-/tmp/vikunja-logs}"
 export VIKUNJA_SERVICE_INTERFACE="${VIKUNJA_SERVICE_INTERFACE:-:3456}"
+# CORS is on by default and Vikunja refuses to start without a public URL.
+export VIKUNJA_SERVICE_PUBLICURL="${VIKUNJA_SERVICE_PUBLICURL:-http://localhost:3456/}"
 
 mkdir -p "${VIKUNJA_FILES_BASEPATH}" "$(dirname "${VIKUNJA_DATABASE_PATH}")" "${VIKUNJA_LOG_PATH}"
 

@@ -16,7 +16,7 @@ env:
     default: ":3456"
     required: false
   - name: VIKUNJA_SERVICE_PUBLICURL
-    default: ""
+    default: "http://localhost:3456/"
     required: false
   # Generated once and stored in /config/.service_secret by start.sh when empty.
   - name: VIKUNJA_SERVICE_SECRET
