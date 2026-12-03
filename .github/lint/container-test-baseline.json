@@ -16,6 +16,7 @@
   "port-no-probe:bookstack:443",
   "port-no-probe:bookstack:80",
   "port-no-probe:caddy:8443",
+  "port-no-probe:cannery:4000",
   "port-no-probe:clickhouse:9000",
   "port-no-probe:code-server:8443",
   "port-no-probe:cops:443",
