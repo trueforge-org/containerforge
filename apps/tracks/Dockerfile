@@ -40,7 +40,8 @@ RUN \
   cd /app && \
   cp config/database.docker.yml config/database.yml && \
   cp config/site.docker.yml config/site.yml && \
-  bundle config set without 'development test' && \
+  # mini_racer (group therubyracer) fails to link libv8 here; execjs uses the installed nodejs for assets:precompile instead.
+  bundle config set without 'development test therubyracer' && \
   bundle install --jobs 4 && \
   SECRET_KEY_BASE=build-only-dummy bundle exec rails assets:precompile && \
   echo "**** make writable paths point at /tmp (app is read-only at runtime) ****" && \
