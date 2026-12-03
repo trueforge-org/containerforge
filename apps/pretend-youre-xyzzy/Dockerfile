@@ -35,7 +35,7 @@ WORKDIR /tmp/src
 # same flags as the upstream packaging image's builder stage
 RUN cp build.properties.example build.properties \
  && export JAVA_HOME="/usr/lib/jvm/java-17-openjdk-$(dpkg --print-architecture)" \
- && HOME=/tmp PATH="/tmp/maven/bin:${JAVA_HOME}/bin:${PATH}" MAVEN_OPTS="--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED" mvn -B compile war:war \
+ && HOME=/tmp PATH="/tmp/maven/bin:${JAVA_HOME}/bin:${PATH}" MAVEN_OPTS="--add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED" mvn -B compile war:war \
       -Dhttps.protocols=TLSv1.2 \
       -Dmaven.buildNumber.doCheck=false \
       -Dmaven.buildNumber.doUpdate=false
@@ -65,8 +65,6 @@ RUN mkdir -p /app/tomcat /app/war /tmp/tomcat-dl \
 
 COPY --from=build /tmp/src/target/ZY.war /app/war/ROOT.war
 
-# UNVERIFIED: the license is in WebContent/license.html per the upstream README; confirm the path
-COPY --from=build /tmp/src/WebContent/license.html /usr/share/licenses/pretend-youre-xyzzy/license.html
 
 # run as 568
 USER apps
