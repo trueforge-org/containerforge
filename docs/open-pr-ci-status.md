@@ -404,7 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
-| #5608 | feat(wekan): add wekan image | retry | fix pushed (1e2bf74); still needs MONGO_URL in CI, rerun CI |
+| #5608 | feat(wekan): add wekan image | retry | fix pushed (1e2bf74), rerun CI |
 | #5587 | feat(semaphore): add semaphore image | retry | fix pushed (a1bf0d0), rerun CI |
 | #5463 | feat(pocket-id): add pocket-id image | retry | fix pushed (3b56abb), rerun CI |
 | #5480 | feat(storm): add storm image | retry | fix pushed (f040945), rerun CI |
