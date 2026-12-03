@@ -10,5 +10,5 @@ http:
 filePaths:
 - /app/artisan
 - /app/vendor/autoload.php
-- /app/public/build
+- /app/public/build/manifest.json
 - /usr/share/licenses/servas/LICENSE
