@@ -14,4 +14,3 @@ filePaths:
 - /app/papermerge-core/alembic.ini
 - /app/nginx/nginx.conf
 - /usr/share/nginx/html/ui/index.html
-- /usr/share/licenses/papermerge/LICENSE
