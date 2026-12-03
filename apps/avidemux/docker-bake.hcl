@@ -5,14 +5,13 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=jlesage/docker-avidemux versioning=loose
-  // UNVERIFIED: tracks the upstream container tag from the plan; chart uses v26.11.2. Maintainer to choose.
-  default = "v26.09.1"
+  // renovate: datasource=github-tags depName=mean00/avidemux2 versioning=loose
+  default = "2.8.1"
 }
 
-// UNVERIFIED: Avidemux app license not read yet. Set the SPDX id before publishing.
+// Avidemux is GPL v2 (License.txt in the source tarball).
 variable "LICENSE" {
-  default = "UNVERIFIED"
+  default = "GPL-2.0-only"
 }
 
 variable "SOURCE" {

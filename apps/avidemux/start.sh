@@ -20,7 +20,7 @@ done
 # VNC server on 5900, listening on all interfaces so other containers can reach it.
 VNC_ARGS=(-display "${DISPLAY}" -forever -shared -rfbport 5900 -listen 0.0.0.0 -xkb -noxdamage)
 if [ -n "${VNC_PASSWORD:-}" ]; then
-  # UNVERIFIED: x11vnc -storepasswd takes the password as an argument (briefly visible in the process list).
+  # x11vnc -storepasswd takes the password as an argument (briefly visible in the process list).
   x11vnc -storepasswd "${VNC_PASSWORD}" /tmp/vncpasswd >/dev/null 2>&1
   VNC_ARGS+=(-rfbauth /tmp/vncpasswd)
 else
