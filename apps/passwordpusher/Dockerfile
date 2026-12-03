@@ -16,14 +16,19 @@ USER root
 # Ruby comes from the official image, because Ubuntu 26.04 only ships Ruby 3.3.
 COPY --from=ruby /usr/local /usr/local
 
-# UNVERIFIED: build-essential and the -dev package names on Ubuntu 26.04, and node/corepack in the base.
+# UNVERIFIED: build-essential and the -dev package names on Ubuntu 26.04. The base ships no node, so nodejs and npm come from apt.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         build-essential pkg-config git curl ca-certificates \
-        libpq-dev libmariadb-dev libsqlite3-dev libyaml-dev libffi-dev libssl-dev && \
+        libpq-dev libmariadb-dev libsqlite3-dev libyaml-dev libffi-dev libssl-dev \
+        nodejs npm && \
     rm -rf /var/lib/apt/lists/*
 
-RUN corepack prepare yarn@1.22.22 --activate
+# The Ruby image copied above may already provide yarn in /usr/local/bin, so clear it before the pinned install.
+RUN rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
+    npm install -g yarn@1.22.22 && \
+    yarn --version && \
+    rm -rf /root/.npm
 
 RUN mkdir -p /app/passwordpusher && \
     curl -fsSL "https://github.com/pglombardo/PasswordPusher/archive/refs/tags/v${VERSION}.tar.gz" \
