@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 220 |
+| retry | 221 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 168 |
-| failed - test | 8 |
+| failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5654 | feat(homepage): add homepage image | retry | fix pushed (9e6a5ce), rerun CI |
 | #5608 | feat(wekan): add wekan image | retry | fix pushed (1e2bf74), rerun CI |
 | #5587 | feat(semaphore): add semaphore image | retry | fix pushed (a1bf0d0), rerun CI |
 | #5463 | feat(pocket-id): add pocket-id image | retry | fix pushed (3b56abb), rerun CI |
@@ -733,7 +734,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate — test (medium): HTTP GET / on 8080 expected 200, last observed 500; app serving but DB connection errors in log
 - #5856 feat(archivebox): add archivebox image — failing: Build archivebox / Test (linux/amd64), Build archivebox / Test (linux/arm64), Build archivebox / Gate — test (medium): amd64: "Uvicorn running on http://0.0.0.0:5797" yet health wait times out; arm64 shows sonic/cargo install traceback but amd64 proves app serves
-- #5654 feat(homepage): add homepage image — failing: Build homepage / Test (linux/amd64), Build homepage / Test (linux/arm64), Build homepage / Gate — test (medium): Homepage runs but rejects healthcheck: Host validation failed for localhost:32769; set HOMEPAGE_ALLOWED_HOSTS
 - #5611 feat(wordpress): add wordpress image — failing: Build wordpress / Test (linux/amd64), Build wordpress / Test (linux/arm64), Build wordpress / Gate — test (medium): App returns "GET / 500" repeatedly; then "health wait docker healthcheck: context deadline exceeded"
 - #5604 feat(universal-media-server): add universal-media-server image — failing: Build universal-media-server / Test (linux/amd64), Build universal-media-server / Test (linux/arm64), Build universal-media-server / Gate — test (medium): Universal Media Server Jetty webplayer running; HTTP wait on 9001 deadline exceeded while app keeps running
 - #5543 feat(maloja): add maloja image — failing: Build maloja / Test (linux/amd64), Build maloja / Test (linux/arm64), Build maloja / Gate — test (medium): arm64: Maloja Listening on *:42010 and running; health wait context deadline exceeded (amd64 log empty)
