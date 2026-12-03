@@ -8,4 +8,3 @@ http:
   path: /
 filePaths:
 - /app/venv/bin/octoprint
-- /usr/share/licenses/octoprint
