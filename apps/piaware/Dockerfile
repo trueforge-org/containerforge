@@ -60,6 +60,7 @@ RUN cd /src/piaware && \
 # RTLSDR=yes is required for the RTL-SDR receiver. The upstream image ships the binaries under these names.
 RUN cd /src/dump1090 && \
     make RTLSDR=yes && \
+    make faup1090 && \
     install -Dm0755 dump1090 /out/usr/local/bin/dump1090-fa && \
     install -Dm0755 faup1090 /out/usr/lib/piaware/helpers/faup1090
 
