@@ -7,6 +7,12 @@ ports:
     required: true
 # UNVERIFIED: app env vars (storage path, bind address) not yet read from source.
 env:
+  - name: username
+    default: "CHANGEME_USER"
+    required: true
+  - name: password
+    default: "CHANGEME_PASSWORD"
+    required: true
   - name: TZ
     default: "Etc/UTC"
     required: false

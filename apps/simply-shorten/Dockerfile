@@ -14,14 +14,16 @@ RUN echo "*** Installing build tools ***" && \
 RUN echo "*** Building simply-shorten ${VERSION} ***" && \
   git clone --depth 1 --branch "${VERSION}" https://gitlab.com/draganczukp/simply-shorten /tmp/src && \
   cd /tmp/src && \
-  ./gradlew build --no-daemon
+  ./gradlew fatJar --no-daemon
 
 FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8
 
 ARG VERSION
 USER root
 
-ENV HOME=/config
+ENV HOME=/config \
+  username="CHANGEME_USER" \
+  password="CHANGEME_PASSWORD"
 
 RUN echo "*** Installing simply-shorten ***" && \
   mkdir -p /app /usr/share/licenses/simply-shorten && \
