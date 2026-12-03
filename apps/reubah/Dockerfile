@@ -10,17 +10,20 @@ ENV GOCACHE=/tmp/go-cache \
 
 RUN \
   echo "**** install build packages ****" && \
+  echo "deb http://deb.debian.org/debian bookworm-backports main" > /etc/apt/sources.list.d/bookworm-backports.list && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     gcc \
     g++ \
     libde265-dev \
-    libheif-dev \
     libwebp-dev \
     libx265-dev \
     nodejs \
     npm \
     pkg-config && \
+  # bookworm's libheif-dev is 1.15.1, which lacks the heif_suberror_Encoder_* names that the pinned
+  # go-libheif v1.16.2 binding needs; take libheif >= 1.16 from bookworm-backports (1.19.7).
+  apt-get install -y --no-install-recommends -t bookworm-backports libheif-dev && \
   echo "**** fetch source code ****" && \
   mkdir -p /src && \
   curl -fL \
