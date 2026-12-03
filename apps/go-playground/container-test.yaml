@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/go-playground/server
 - /usr/local/go/bin/go
-- /usr/share/licenses/go-playground/LICENSE
