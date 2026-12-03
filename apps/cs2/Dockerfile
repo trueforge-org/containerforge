@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 
 ARG VERSION
 ARG VENDOR
@@ -35,7 +35,6 @@ COPY --chmod=0755 . /
 USER apps
 
 EXPOSE 27015/udp
-EXPOSE 27020/tcp
 
 VOLUME /config
 WORKDIR /config
