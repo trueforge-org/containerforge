@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The first start downloads the server with SteamCMD, so allow a long timeout.
+timeoutSeconds: 600
+filePaths:
+- /start.sh
+- /usr/local/share/steamcmd/steamcmd.sh
+
+# No UDP probe is possible here (the linter only covers tcp). The runner sets a login user without a password,
+# so start.sh exits 1 at its password check before SteamCMD runs.
+runners:
+- env:
+    STEAM_USERNAME: "tester"
+  entrypoint: /start.sh
+  expectedOutput: "STEAM_PASSWORD is required when using authenticated Steam login"
+  exitCode: 1
