@@ -2,9 +2,6 @@
 schema_version: 1
 upstream_env_url: "https://github.com/Netflix/lemur"
 ports:
-  - port: 8000
-    protocol: tcp
-    required: true
   - port: 8888
     protocol: tcp
     required: false

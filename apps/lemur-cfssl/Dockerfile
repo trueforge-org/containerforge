@@ -60,7 +60,7 @@ RUN echo "*** Installing Lemur build and runtime dependencies ***" && \
 USER apps
 COPY --chmod=0755 . /
 
-EXPOSE 8000 8888
+EXPOSE 8888
 
 VOLUME /config
 
