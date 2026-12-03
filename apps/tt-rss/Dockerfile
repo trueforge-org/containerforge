@@ -35,10 +35,7 @@ RUN echo "**** fetch tt-rss source ****" && \
   echo "**** fetch nginx_xaccel plugin ****" && \
   mkdir -p /app/tt-rss/plugins.local && \
   git clone --depth=1 https://github.com/tt-rss/tt-rss-plugin-nginx-xaccel /app/tt-rss/plugins.local/nginx_xaccel && \
-  rm -rf /app/tt-rss/plugins.local/nginx_xaccel/.git && \
-  echo "**** install license ****" && \
-  mkdir -p /usr/share/licenses/tt-rss && \
-  cp /app/tt-rss/LICENSE /usr/share/licenses/tt-rss/LICENSE
+  rm -rf /app/tt-rss/plugins.local/nginx_xaccel/.git
 
 # UNVERIFIED: the plugin is cloned at HEAD as upstream does. Pin a commit before merge.
 
