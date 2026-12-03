@@ -35,7 +35,6 @@ COPY --chmod=0755 . /
 USER apps
 
 EXPOSE 27015/udp
-EXPOSE 27020/tcp
 
 VOLUME /config
 WORKDIR /config
