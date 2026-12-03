@@ -32,6 +32,9 @@ RUN \
     VITE_WASM_BASE_URL=/wasm \
     COREPACK_HOME=/tmp/corepack && \
   # upstream pins yarn 4 via package.json "packageManager"; the image only ships yarn 1
+  # the base Node no longer bundles corepack, so it is installed from npm first
+  # renovate: datasource=npm depName=corepack
+  npm install -g corepack@0.36.0 && \
   corepack enable && \
   yarn install --silent && \
   yarn build
