@@ -7,3 +7,4 @@ env: []
 # The sidecar is stateless in this image. The chart writes its output to /config, so decide on the mount once the chart behaviour is confirmed.
 volumes: []
 dependencies: []
+requires-kubernetes: true
