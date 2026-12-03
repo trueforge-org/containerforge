@@ -10,3 +10,5 @@ volumes:
     required: true
 # UNVERIFIED: Postgres. Upstream bundles it, and the TrueCharts chart uses a separate postgresql dependency.
 # Its env names are not set here until the dependency decision is made (plan section 10).
+dependencies:
+  - name: postgresql
