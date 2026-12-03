@@ -28,6 +28,7 @@ RUN echo "*** Installing lingva-translate ${VERSION} ***" && \
   curl -fsSL -o /tmp/src.tgz "https://github.com/TheDavidDelta/lingva-translate/archive/${VERSION}.tar.gz" && \
   tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 && \
   cd /tmp/src && \
+  export PATH="/usr/bin:${PATH}" && \
   yarn install --frozen-lockfile && \
   NEXT_PUBLIC_SITE_DOMAIN="${SITE_DOMAIN}" \
   NEXT_PUBLIC_FORCE_DEFAULT_THEME="${FORCE_DEFAULT_THEME}" \
