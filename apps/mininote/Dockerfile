@@ -3,6 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 # The base ships Node 26 (ubuntu base NODE_VERSION), which no longer bundles corepack, so it is installed here.
 ARG VERSION
 ARG COREPACK_VERSION
+ARG YARN_VERSION
 ARG TARGETARCH
 ARG base_url=/
 USER root
@@ -27,11 +28,11 @@ RUN echo "*** Building mininote ***" && \
   cd /app/mininote && \
   npm install -g --force corepack@${COREPACK_VERSION} && \
   corepack enable && \
-  yarn set version stable && \
+  yarn set version ${YARN_VERSION} && \
   yarn && \
   cd webapp && \
   corepack enable && \
-  yarn set version stable && \
+  yarn set version ${YARN_VERSION} && \
   yarn && \
   yarn build:base && \
   rm -rf /tmp/yarn /tmp/corepack
