@@ -14,9 +14,9 @@ variable "COMMIT" {
   default = "b0e1615dec06293c927625006a99e6ec54a001aa"
 }
 
-// UNVERIFIED: sha256 of the source archive for COMMIT. Not yet recorded. Set it from the first build.
+// sha256 of the source archive for COMMIT (https://github.com/Py-KMS-Organization/py-kms/archive/${COMMIT}.tar.gz).
 variable "SHA256" {
-  default = ""
+  default = "cc247a590141120f81b1fe591d42867ae428792cfc459236431e61d6f94ad89c"
 }
 
 variable "LICENSE" {
