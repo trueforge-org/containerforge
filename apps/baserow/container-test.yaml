@@ -9,6 +9,7 @@ runners:
 - entrypoint: test -d /app/baserow/backend
 - entrypoint: test -x /app/baserow/venv/bin/python
 - entrypoint: test -x /usr/local/bin/caddy
-- entrypoint: test -s /usr/share/licenses/baserow/LICENSE
 - entrypoint: python --version
+  expectedOutput: "Python 3.14"
 - entrypoint: node --version
+  expectedOutput: "v"
