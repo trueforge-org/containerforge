@@ -5,9 +5,6 @@ ports:
   - port: 4711
     protocol: tcp
     required: true
-  - port: 4712
-    protocol: tcp
-    required: false
   - port: 4662
     protocol: tcp
     required: true
