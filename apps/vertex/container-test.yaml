@@ -9,4 +9,3 @@ http:
 filePaths:
 - /app/vertex/package.json
 - /app/vertex/app/app.js
-- /usr/share/licenses/vertex/LICENSE
