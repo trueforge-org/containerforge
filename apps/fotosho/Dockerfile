@@ -20,7 +20,7 @@ RUN echo "**** install fotosho ****" && \
     "https://github.com/advplyr/fotosho/archive/${VERSION}.tar.gz" && \
   tar xzf /tmp/fotosho.tar.gz -C /app/fotosho --strip-components=1 && \
   cd /app/fotosho/client && \
-  npm install && \
+  npm install --include=dev && \
   npm run generate && \
   cd /app/fotosho && \
   npm install --omit=dev && \
@@ -34,6 +34,6 @@ RUN echo "**** install fotosho ****" && \
 USER apps
 COPY --chmod=0755 . /
 
-# UNVERIFIED: port 80 cannot be bound by UID 568 without CAP_NET_BIND_SERVICE; the port decision is open
-EXPOSE 80
+# UID 568 cannot bind port 80, so start.sh makes the server listen on 8080 (PORT)
+EXPOSE 8080
 VOLUME /config
