@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 136 |
+| retry | 141 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 184 |
+| failed - run | 179 |
 | failed - test | 76 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,11 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5404 | feat(blocky): add blocky image | retry | Runtime fix pushed as 7ed31f1 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
+| #5391 | feat(aria2): add aria2 image | retry | Runtime fix pushed as 9be68f4 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
+| #5343 | feat(plex-utills): add plex-utills image | retry | Runtime fix pushed as c98d091 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
+| #5407 | feat(chroma): add chroma image | retry | Runtime fix pushed as 8e9e166 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
+| #5377 | feat(wdosg): add wdosg image | retry | Runtime fix pushed as dfa7228 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
 | #5929 | feat(tubesync): add tubesync image | retry | Runtime fix pushed as 28b95c9 on 2026-12-03 (rebased on main). NOT verified: the container stays up but gunicorn never logs readiness and port 4848 resets connections. Needs a runtime check. |
 | #5933 | feat(wallos): add wallos image | retry | Runtime fix pushed as b1aa4fc on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
 | #5439 | feat(kms): add kms image | retry | Runtime fix pushed as 323a59a on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
@@ -538,12 +543,9 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5438 feat(kiwix-serve): add kiwix-serve image — failing: Build Success, Build kiwix-serve / Gate, Build kiwix-serve / Test (linux/amd64), Build kiwix-serve / Test (linux/arm64) — run (high): No .zim file in /config. Place one there or set DOWNLOAD, then restart.
 - #5435 feat(homebox): add homebox image — failing: Build Success, Build homebox / Gate, Build homebox / Test (linux/amd64), Build homebox / Test (linux/arm64) — run (high): "panic: auth.api_key_pepper must be set to at least 32 bytes"
 - #5432 feat(gonic): add gonic image — failing: Build Success, Build gonic / Gate, Build gonic / Test (linux/amd64), Build gonic / Test (linux/arm64) — run (high): "checking music dir /music: path does not exist, please provide one"
-- #5404 feat(blocky): add blocky image — failing: Build Success, Build blocky / Gate, Build blocky / Test (linux/amd64), Build blocky / Test (linux/arm64) — run (high): "failed to unmarshal config from /config/config.yml ... field cachePath not found in type config.Config"
 - #5398 feat(authentik): add authentik image — failing: Build Success, Build authentik / Gate, Build authentik / Test (linux/amd64), Build authentik / Test (linux/arm64) — run (high): Error: environment variable AUTHENTIK_HOST not set; usage printed
 - #5397 feat(authelia): add authelia image — failing: Build Success, Build authelia / Gate, Build authelia / Test (linux/amd64), Build authelia / Test (linux/arm64) — run (high): "/start.sh: line 34: /app/authelia/authelia: cannot execute: required file not found"; exit 127
-- #5391 feat(aria2): add aria2 image — failing: Build Success, Build aria2 / Gate, Build aria2 / Test (linux/amd64), Build aria2 / Test (linux/arm64) — run (medium): "IPv6 RPC: failed to bind TCP port 6800" then "Exception: [SocketCore.cc:312] ... Failed to bind a socket" as last app line (arm64 same)
 - #5374 feat(vikunja): add vikunja image — failing: Build Success, Build vikunja / Gate, Build vikunja / Test (linux/amd64), Build vikunja / Test (linux/arm64) — run (high): level=ERROR msg="service.publicurl is required when cors.enable is true"
-- #5343 feat(plex-utills): add plex-utills image — failing: Build Success, Build plex-utills / Gate, Build plex-utills / Test (linux/amd64), Build plex-utills / Test (linux/arm64) — run (high): gunicorn worker: "AttributeError: 'Plex_utills' object has no attribute 'before_first_request'"; "Worker failed to boot"
 - #5949 feat(pinry): add pinry image — failing: Build pinry / Test (linux/amd64), Build pinry / Test (linux/arm64), Build pinry / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'find_loader'" (container exited with code 1)
 - #5947 feat(invidious): add invidious image — failing: Build invidious / Test (linux/amd64), Build invidious / Test (linux/arm64), Build invidious / Gate — run (high): Config: Failed to load configuration file: 'config/config.yml': No such file or directory
 - #5940 feat(blender): add blender image — failing: Build blender / Test (linux/amd64), Build blender / Test (linux/arm64), Build blender / Gate — run (medium): amd64: "libXfixes.so.3: cannot open shared object file" and health "exited with code 127"; arm64 inconclusive
@@ -625,11 +627,9 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5433 feat(googlephotossync): add googlephotossync image — failing: Build googlephotossync / Test (linux/amd64), Build googlephotossync / Test (linux/arm64), Build googlephotossync / Gate — run (medium): Printed version 3.2.5 then health wait: container exited with code 0
 - #5423 feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image — failing: Build dell-idrac-fan-controller / Test (linux/amd64), Build dell-idrac-fan-controller / Test (linux/arm64), Build dell-idrac-fan-controller / Gate — run (high): "Invalid configuration, the container will not start. Add --device=/dev/ipmi0"
 - #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
-- #5407 feat(chroma): add chroma image — failing: Build chroma / Test (linux/amd64), Build chroma / Test (linux/arm64), Build chroma / Gate — run (high): "ModuleNotFoundError: No module named 'fastapi'" in chromadb import; container exited code 1
 - #5405 feat(calendarr): add calendarr image — failing: Build calendarr / Test (linux/amd64), Build calendarr / Test (linux/arm64), Build calendarr / Gate — run (high): "Configuration error. Invalid configuration. DISCORD_WEBHOOK_URL is required when USE_DISCORD is true"
 - #5400 feat(avorion): add avorion image — failing: Build avorion / Test (linux/amd64), Build avorion / Gate — run (high): "Error: Avorion Steam app id is not verified yet; refusing to start."; container exited with code 1
 - #5390 feat(anope): add anope image — failing: Build anope / Test (linux/amd64), Build anope / Test (linux/arm64), Build anope / Gate — run (high): Anope: Configuration file failed to validate
-- #5377 feat(wdosg): add wdosg image — failing: Build wdosg / Test (linux/amd64), Build wdosg / Test (linux/arm64), Build wdosg / Gate — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5490 feat(tauticord): add tauticord image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 127 during startup — run (high): "/app/entrypoint.sh: 26: crond: not found"; "/app/entrypoint.sh: 23: crontab: not found"; container exited with code 127
 - #5600 feat(traccar): add traccar image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8082/tcp) — run (medium): Only Guice/JVM warnings in container logs, then "container exited with code 1"; no explicit error line
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
