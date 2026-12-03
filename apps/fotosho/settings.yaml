@@ -2,11 +2,14 @@
 schema_version: 1
 upstream_env_url: "https://github.com/advplyr/fotosho"
 ports:
-  # BLOCKED: 80 is upstream EXPOSE; UID 568 cannot bind it. Settle the port before the PR.
-  - port: 80
+  # upstream listens on 80, which UID 568 cannot bind, so start.sh defaults PORT to 8080
+  - port: 8080
     protocol: tcp
     required: false
 env:
+  - name: PORT
+    default: "8080"
+    required: false
   - name: NODE_ENV
     default: "production"
     required: false
