@@ -67,3 +67,5 @@ opt_dependencies:
   - name: postgresql
   - name: mariadb
   - name: valkey
+dependencies:
+  - name: mariadb
