@@ -24,6 +24,7 @@ RUN set -eux; \
         libglfw3 \
         libuv1 \
         libcairo2 \
+        "libwebp7=1.5.0-0.1build1" \
         libpango-1.0-0 \
         libjpeg-turbo8 \
         libgif7 \
