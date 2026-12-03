@@ -13,5 +13,16 @@ export HBOX_DATABASE_SQLITE_PATH="${HBOX_DATABASE_SQLITE_PATH:-/config/homebox.d
 export HBOX_STORAGE_CONN_STRING="${HBOX_STORAGE_CONN_STRING:-file:///config?no_tmp_dir=true}"
 export HBOX_STORAGE_PREFIX_PATH="${HBOX_STORAGE_PREFIX_PATH:-data}"
 
+# The API key pepper is required (32+ bytes). Generate it once on first run and
+# keep it in /config so restarts reuse it and issued API keys stay valid.
+pepper_file="/config/.api_key_pepper"
+if [ -z "${HBOX_AUTH_API_KEY_PEPPER:-}" ]; then
+    if [ ! -s "${pepper_file}" ]; then
+        (umask 077 && head -c 48 /dev/urandom | base64 | tr -d '\n' > "${pepper_file}")
+    fi
+    HBOX_AUTH_API_KEY_PEPPER="$(cat "${pepper_file}")"
+fi
+export HBOX_AUTH_API_KEY_PEPPER
+
 # UNVERIFIED: upstream CMD passes /data/config.yml. The binary is assumed to start without a config file.
 exec /app/homebox
