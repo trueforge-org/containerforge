@@ -9,4 +9,3 @@ runners:
 filePaths:
 - /start.sh
 - /app/venv/bin/gpodder
-- /usr/share/licenses/gpodder/COPYING
