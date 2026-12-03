@@ -10,6 +10,17 @@ variable "VERSION" {
   default = "e9d24b5"
 }
 
+variable "COREPACK_VERSION" {
+  // renovate: datasource=npm depName=corepack
+  default = "0.36.0"
+}
+
+// Yarn berry version for the root and webapp projects. Pinned so both use the same version; "stable" resolved 4.19.0 at root and 4.5.3 in webapp, and 4.5.3 rejects the approvedGitRepositories key in .yarnrc.yml.
+variable "YARN_VERSION" {
+  // renovate: datasource=npm depName=@yarnpkg/cli-dist
+  default = "4.19.0"
+}
+
 variable "LICENSE" {
   default = "MIT"
 }
@@ -26,6 +37,8 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    COREPACK_VERSION = "${COREPACK_VERSION}"
+    YARN_VERSION = "${YARN_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
