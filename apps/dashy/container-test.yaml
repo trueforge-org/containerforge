@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/dashy/server.js
 - /app/dashy/dist
-- /usr/share/licenses/dashy/LICENSE
