@@ -2,6 +2,7 @@
 
 # UNVERIFIED: the app needs postgresql (dependencies in settings.yaml). Without a DB this test will fail at start.sh.
 # The narrowing decision (plan section 8) is still open. Do not weaken the file checks.
+# narrowed: requires external postgresql; full functional test not feasible in single-container suite
 timeoutSeconds: 300
 tcp:
 - port: '3000'
