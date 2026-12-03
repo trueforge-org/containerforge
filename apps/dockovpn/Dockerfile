@@ -28,9 +28,6 @@ RUN echo "*** Installing Dockovpn scripts ${VERSION} ***" && \
   cp -r /tmp/dockovpn-src/scripts /tmp/dockovpn-src/config /app/ && \
   install -Dm0644 /tmp/dockovpn-src/LICENSE /usr/share/licenses/dockovpn/LICENSE && \
   if [ ! -e /usr/bin/easyrsa ]; then ln -s /usr/share/easy-rsa/easyrsa /usr/bin/easyrsa; fi && \
-  # Non-root OpenVPN needs file capabilities to manage the tun device and firewall rules
-  # UNVERIFIED: the runtime must allow file capabilities (no_new_privs can block them)
-  setcap cap_net_admin,cap_net_raw+ep /usr/sbin/openvpn && \
   # UNVERIFIED: iptables binary path on Ubuntu 26.04
   setcap cap_net_admin,cap_net_raw+ep /usr/sbin/xtables-nft-multi && \
   echo "*** Cleaning Up ***" && \
