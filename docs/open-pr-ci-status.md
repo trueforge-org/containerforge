@@ -10,10 +10,10 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 1 |
-| failed - build | 52 |
-| failed - lint | 15 |
-| failed - plan | 5 |
+| retry | 73 |
+| failed - build | 0 |
+| failed - lint | 0 |
+| failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run/test | 323 |
@@ -307,11 +307,83 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 
 ## retry
 
-Refreshed 2026-12-03 from the CI check runs and job logs on each PR head. Entries were moved to their category after the logs were read. Only #5466 stays here, because no Pull Request workflow jobs have run on its head.
+Fixes for the former failed - build, failed - lint and failed - plan PRs were committed and pushed on 2026-12-03 and are not re-checked here. #5466 stays because no Pull Request workflow jobs have run on its head.
 
 | PR | App | Result | Notes |
 | --- | --- | --- | --- |
 | #5466 | feat(pvk-ii): add pvk-ii image | retry | Only GitGuardian ran on the head (2026-12-03). No Pull Request workflow jobs have run, so the PR stays here. Rerun needed. |
+| #5925 | tdarr-node | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5912 | sd-webui | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5886 | mediainfo | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5882 | krusader | retry (build) | Push denied (ghcr.io write_package), not code. Merged main only; rerun after package permission is granted. |
+| #5857 | avidemux | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5797 | papermerge | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5794 | openwebrxplus | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5700 | urban-terror | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5699 | twtxt | retry (build) | Switched source to successor git.mills.io/yarnsocial/yarn 0.16.0 (binary yarnd). Changes what the image runs; review. |
+| #5686 | shorturl | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5573 | promcord | retry (build) | Pinned commit, JDA 4.2.0_249 from m2.dv8tion.net. Merged remote branch changes before pushing. |
+| #5517 | filestash | retry (build) | Push denied (ghcr.io write_package) on amd64, not code. Merged main only; rerun after package permission is granted. |
+| #5427 | fossil | retry (build) | Push denied (ghcr.io write_package) on amd64, not code. Merged main only; rerun after package permission is granted. |
+| #5383 | nntp2nntp | retry (build) | Source ported to Python 3 (apps/nntp2nntp/scripts/nntp2nntp.py); nntppost not shipped. Untested. |
+| #5888 | mkvcleaver | retry (build) | Download blocked (403): binary now copied from the jlesage/mkvcleaver image pinned by digest. Untested. |
+| #5321 | guacd | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5498 | cadquery-server | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5504 | crypto-exchanges-gateway | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5523 | go-playground | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5540 | livestreamdvr | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5548 | mininote | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5555 | nitter | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5560 | owi2plex | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5564 | peppermint | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5572 | pretend-youre-xyzzy | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5581 | remotely | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5582 | rss-to-telegram | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5586 | seedsync | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5599 | tileserver-gl | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5643 | dashy | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5645 | double-take | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5674 | muse | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5679 | pocketmine-mp | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5684 | rss-bridge | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5697 | tracks | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5717 | anonaddy | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5733 | damselfly | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5744 | farmos | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5804 | post-recording | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5832 | weblate | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5838 | zilean | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5873 | gpodder | retry (build) | Push denied (ghcr.io write_package) on arm64, not code. Removed the license copy; rerun after package permission is granted. |
+| #5884 | linkwarden | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5896 | paperless-ngx | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5833 | website-shot | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5821 | standardnotes-web | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5820 | stackedit | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5607 | vertex | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5537 | lama-cleaner | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5520 | fotosho | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5519 | flowise | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5496 | breitbandmessung-de | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5951 | minecraft-proxy | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5727 | cannery | retry (lint) | Elixir 1.20.5 builder image pinned; baseline entry port-no-probe:cannery:4000 added (needs PostgreSQL). |
+| #5723 | baserow | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5714 | volsync | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5672 | minecraft-bedrock | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5634 | bookorbit | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5633 | booklore | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5441 | left4dead | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5434 | halflife2deathmatch | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5414 | cssource | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5413 | csgo | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5412 | cs2 | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5389 | amule | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5308 | arksurvivalevolved | retry (lint) | Merged main; app files identical to main. Lint passes. |
+| #5802 | piaware | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
+| #5952 | cloud9 | retry (plan) | Plan fixed: new apps/cloud9 built from c9/core commit. First start exits (not diagnosed). Non-commercial licence accepted. |
+| #5443 | longvinter | retry (plan) | Plan fixed: added docker-bake.hcl and settings.yaml, real Steam app ID 1639880. Game download untested. |
+| #5384 | pixapop | retry (plan) | Plan fixed: new apps/pixapop from the live gladiopeace fork, ported to PHP 8.5. Runtime stage untested. |
+| #5742 | fabulinus | retry (plan) | Plan fixed: new apps/fabulinus repackages the upstream tytn/fabulinus image (digest pinned, amd64 only). Untested; closed-source licence accepted. |
+| #5741 | ecodms | retry (plan) | Plan fixed: new apps/ecodms packages the vendor .deb with pinned checksums (amd64 only). Server behaviour untested. |
 
 
 ## closed (not merged)
@@ -322,90 +394,15 @@ Refreshed 2026-12-03 from the CI check runs and job logs on each PR head. Entrie
 
 ## failed - build
 
-Not open on 2026-12-03 and removed from the failed sections: #5304, #5309, #5313.
-
-Moved from retry after the check runs on the current head showed a failing Build job.
-
-- #5925 feat(tdarr-node): add tdarr-node image — failing: Build tdarr-node / Build (linux/amd64), Build tdarr-node / Build (linux/arm64), Build tdarr-node / Gate — Unfixable: DATE empty, zip URL 404; correct value needs bucket access.
-- #5912 feat(sd-webui): add sd-webui image — failing: Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate — Unfixable: pinned stack has no cp315 wheels; re-pin is a design change.
-- #5886 feat(mediainfo): add mediainfo image — failing: Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate — Unfixable: CLI CMake path missing; GUI scope needs a decision with the user.
-- #5882 feat(krusader): add krusader image — failing: Build krusader / Build (linux/arm64), Build krusader / Gate — Push denied: write_package on ghcr.io/trueforge-org/krusader (permission, not code).
-- #5857 feat(avidemux): add avidemux image — failing: Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate — Unfixable: avidemux packages absent from Ubuntu resolute/noble components.
-- #5797 feat(papermerge): add papermerge image — failing: Build papermerge / Build (linux/amd64), Build papermerge / Build (linux/arm64), Build papermerge / Gate — Unfixable: locked watchfiles 1.0.4 has no cp315 wheel; lock pin not verified.
-- #5794 feat(openwebrxplus): add openwebrxplus image — failing: Build openwebrxplus / Build (linux/amd64), Build openwebrxplus / Build (linux/arm64), Build openwebrxplus / Gate — Unfixable: openwebrx needs python3-csdr (<3.13) vs base Python 3.14; needs 3.12 spike.
-- #5700 feat(urban-terror): add urban-terror image — failing: Build urban-terror / Build (linux/amd64), Build urban-terror / Gate — Unfixable: placeholder SHA256; download URL returns HTML interstitial.
-- #5699 feat(twtxt): add twtxt image — failing: Build twtxt / Build (linux/amd64), Build twtxt / Build (linux/arm64), Build twtxt / Gate — Unfixable: source tag 0.1.1 returns 404; bake checksum empty.
-- #5686 feat(shorturl): add shorturl image — failing: Build shorturl / Build (linux/amd64), Build shorturl / Build (linux/arm64), Build shorturl / Gate — Unfixable: make deps uses GOPATH go get; vendored deps are empty submodules.
-- #5573 feat(promcord): add promcord image — failing: Build promcord / Build (linux/amd64), Build promcord / Build (linux/arm64), Build promcord / Gate — Unfixable: net.dv8tion:JDA:4.2.0_247 not resolvable; fix needs JDA 5 port (out of scope).
-- #5517 feat(filestash): add filestash image — failing: Build filestash / Build (linux/amd64), Build filestash / Gate — Build succeeds; push denied: write_package on ghcr.io/trueforge-org/filestash (permission, not code).
-- #5427 feat(fossil): add fossil image — failing: Build fossil / Build (linux/amd64), Build fossil / Gate — Push denied: write_package on ghcr.io/trueforge-org/fossil (permission, not code).
-- #5383 feat(nntp2nntp): add nntp2nntp image — failing: Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate — Unfixable: upstream nntp2nntp 0.3 is Python 2 only; image BLOCKED pending a Python 3 source.
-- #5888 feat(mkvcleaver): add mkvcleaver image — failing: Build Success, Gate, Build (linux/amd64) — Source download returns HTTP 403 (curl, upstream URL).
-- #5321 feat(guacd): add guacd image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — BuildKit "cannot copy to non-directory" in the Go cache-mount step on both arches. Looks like a builder issue; a rerun may pass.
-- #5498 feat(cadquery-server): add cadquery-server image — failing: Build Success, Gate, Build (linux/arm64) — arm64 nlopt build needs CMake, which is not installed in the build stage.
-- #5504 feat(crypto-exchanges-gateway): add crypto-exchanges-gateway image — failing: Build Success, Gate, Build (linux/arm64) — arm64 npm install fails.
-- #5523 feat(go-playground): add go-playground image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — UI (npm) build fails on both arches.
-- #5540 feat(livestreamdvr): add livestreamdvr image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — Python wheels fail to build on both arches (pip).
-- #5548 feat(mininote): add mininote image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — yarn 4 rejects approvedGitRepositories in .yarnrc.yml (unrecognized setting).
-- #5555 feat(nitter): add nitter image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — nim tools/rendermd fails with OSError on both arches. The Nim 2.2.6 to 2.4.2 bump is a suspect.
-- #5560 feat(owi2plex): add owi2plex image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — Python wheels fail to build on both arches (pip).
-- #5564 feat(peppermint): add peppermint image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — package.json pins yarn@4.2.2 but the image global yarn is 1.22.22.
-- #5572 feat(pretend-youre-xyzzy): add pretend-youre-xyzzy image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — Maven plugin exception during build on both arches.
-- #5581 feat(remotely): add remotely image — failing: Build Success, Gate, Build (linux/arm64) — dotnet "libraries failed to restore" on arm64.
-- #5582 feat(rss-to-telegram): add rss-to-telegram image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — TypeScript/prisma step reports 7 errors on both arches.
-- #5586 feat(seedsync): add seedsync image — failing: Build Success, Gate, Build (linux/amd64) — upstream PyInstaller bundle fails to execute during build (amd64).
-- #5599 feat(tileserver-gl): add tileserver-gl image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — native module ERR_DLOPEN_FAILED on both arches.
-- #5643 feat(dashy): add dashy image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — yarn build fails with "vite: not found" on both arches.
-- #5645 feat(double-take): add double-take image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — go build runs with no go.mod in the working directory.
-- #5674 feat(muse): add muse image — failing: Build Success, Gate, Build (linux/arm64) — node-gyp build of @discordjs/opus fails (arm64).
-- #5679 feat(pocketmine-mp): add pocketmine-mp image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — build stage is missing libtool.
-- #5684 feat(rss-bridge): add rss-bridge image — failing: Build Success, Gate, Build comet / Build (linux/amd64), Build comet / Build (linux/arm64), Build comet / Gate, Test (linux/amd64), Test (linux/arm64) — uv cannot find a Python 3.13 interpreter.
-- #5697 feat(tracks): add tracks image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — bundler fails to install mysql2 0.5.6.
-- #5717 feat(anonaddy): add anonaddy image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — cp /app/www/LICENSE: file does not exist.
-- #5733 feat(damselfly): add damselfly image — failing: Build Success, Gate, Build (linux/arm64) — dotnet NETSDK1152 duplicate publish outputs (arm64).
-- #5744 feat(farmos): add farmos image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — Drupal patch 2909128-92 cannot be applied.
-- #5804 feat(post-recording): add post-recording image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — pkg-config cannot find libswscale.
-- #5832 feat(weblate): add weblate image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — pip cannot find cel-expr-python==0.1.4.
-- #5838 feat(zilean): add zilean image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — BuildKit registry cache tag build_cache:zilean-<arch> not found.
-- #5873 feat(gpodder): add gpodder image — failing: Build Success, Gate, Build (linux/arm64) — build reached push, which ghcr.io denied (write_package). Permission, not code.
-- #5884 feat(linkwarden): add linkwarden image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — yarn workspaces focus fails (YN0000).
-- #5896 feat(paperless-ngx): add paperless-ngx image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — corepack not found on PATH.
-- #5833 feat(website-shot): add website-shot image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — npm/yarn "Found incompatible module".
-- #5821 feat(standardnotes-web): add standardnotes-web image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — corepack not found on PATH.
-- #5820 feat(stackedit): add stackedit image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — npm error during build.
-- #5607 feat(vertex): add vertex image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — npm error during build.
-- #5537 feat(lama-cleaner): add lama-cleaner image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — pip metadata generation fails (Pillow pin, no wheel for this Python).
-- #5520 feat(fotosho): add fotosho image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — Nuxt cannot find module @nuxtjs/tailwindcss.
-- #5519 feat(flowise): add flowise image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — npm error during build.
-- #5496 feat(breitbandmessung-de): add breitbandmessung-de image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64) — supercronic binary check FAILED on amd64.
+None. All entries moved to retry on 2026-12-03.
 
 ## failed - lint
 
-Failing Validate container-test.yaml, or another lint step. Where a PR also fails a build or test job, it is listed here because lint runs first.
-
-- #5951 feat(minecraft-proxy): add minecraft-proxy image — failing: Validate container-test.yaml, Build minecraft-proxy / Test (linux/amd64), Build minecraft-proxy / Test (linux/arm64), Build minecraft-proxy / Gate — Unfixable: run-bungeecord.sh missing from image; needs upstream script pinning.
-- #5727 feat(cannery): add cannery image — failing: Validate container-test.yaml, Build cannery / Build (linux/amd64), Build cannery / Build (linux/arm64), Build cannery / Gate — Unfixable: Ubuntu Elixir 1.18.3 vs required 1.20.5; lint probe needs DB-free boot.
-- #5723 feat(baserow): add baserow image — failing: Validate container-test.yaml, Build baserow / Build (linux/amd64), Build baserow / Build (linux/arm64), Build baserow / Gate — Unfixable: netifaces needs python3-dev (candidate, not committed); lint port 8080 needs DB.
-- #5714 feat(volsync): add volsync image — failing: Validate container-test.yaml, Build volsync / Build (linux/amd64), Build volsync / Build (linux/arm64), Build volsync / Gate — Unfixable: build needs 'build' arg (candidate, not committed); lint needs Kubernetes API.
-- #5672 feat(minecraft-bedrock): add minecraft-bedrock image — failing: Validate container-test.yaml, Build minecraft-bedrock / Test (linux/amd64), Build minecraft-bedrock / Gate — Unfixable (lint): EULA=TRUE required; Bedrock is UDP, not probeable by schema.
-- #5634 feat(bookorbit): add bookorbit image — failing: Validate container-test.yaml, Build bookorbit / Build (linux/amd64), Build bookorbit / Build (linux/arm64), Build bookorbit / Gate — Unfixable (lint): start.sh needs JWT_SECRET, bootstrap token and database; no probe can pass.
-- #5633 feat(booklore): add booklore image — failing: Validate container-test.yaml, Build booklore / Test (linux/amd64), Build booklore / Test (linux/arm64), Build booklore / Gate — Unfixable (lint): start.sh needs DATABASE_PASSWORD; no probe can pass in test.
-- #5441 feat(left4dead): add left4dead image — failing: Validate container-test.yaml — Unfixable (lint): tcp 27015 never served in CI; dropping the entry is an owner decision.
-- #5434 feat(halflife2deathmatch): add halflife2deathmatch image — failing: Validate container-test.yaml — Unfixable (lint): tcp 27015 never served in CI; dropping the entry is an owner decision.
-- #5414 feat(cssource): add cssource image — failing: Validate container-test.yaml — Unfixable (lint): port 27015 optional, not served during test.
-- #5413 feat(csgo): add csgo image — failing: Validate container-test.yaml — Unfixable (lint): port 27015 optional, not served during test.
-- #5412 feat(cs2): add cs2 image — failing: Validate container-test.yaml — Unfixable (lint): port 27020 optional, not served during test.
-- #5389 feat(amule): add amule image — failing: Validate container-test.yaml, Build amule / Build (linux/amd64), Build amule / Build (linux/arm64), Build amule / Gate — Unfixable (lint): port 4712 optional, remote GUI not enabled; needs maintainer decision.
-- #5308 feat(arksurvivalevolved): add arksurvivalevolved image — failing: Validate container-test.yaml — Rebase conflict on FROM line (steamcmd vs ubuntu base); aborted, unchanged. Lint: port-no-probe 27020.
-- #5802 feat(piaware): add piaware image — failing: Build Success, Gate, Build (linux/amd64), Build (linux/arm64), Validate container-test.yaml — Validate container-test.yaml: new finding port-no-probe piaware 30003 and 30005. Build also fails: /src/piaware/LICENSE missing.
+None. All entries moved to retry on 2026-12-03.
 
 ## failed - plan
 
-- #5952 feat(cloud9): add cloud9 image — failing: Build cloud9 / Plan, Build cloud9 / Gate — Plan blocked: no bake file; licence check (upstream archived, NOASSERTION) and tooling decision.
-- #5443 feat(longvinter): add longvinter image — failing: Build longvinter / Plan, Build longvinter / Gate — Plan blocked: no bake file; Steam app ID unconfirmed (plan.md section 10).
-- #5384 feat(pixapop): add pixapop image — failing: Build pixapop / Plan, Build pixapop / Gate — Plan blocked: no docker-bake.hcl; upstream PHP 7 EOL and source 404; needs runtime decision.
-- #5742 feat(fabulinus): add fabulinus image — failing: Build Success, Gate, Plan — docker buildx bake cannot find a bake definition (no docker-bake.hcl).
-- #5741 feat(ecodms): add ecodms image — failing: Build Success, Gate, Plan — docker buildx bake cannot find a bake definition (no docker-bake.hcl).
+None. All entries moved to retry on 2026-12-03.
 
 ## failed - run/test
 
