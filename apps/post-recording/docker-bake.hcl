@@ -9,14 +9,14 @@ variable "VERSION" {
   default = "0.83"
 }
 
-// UNVERIFIED: no checksum is published upstream. Set this to the sha256 of https://github.com/erikkaashoek/Comskip/archive/refs/tags/V${VERSION}.tar.gz before the first build.
+// No checksum is published upstream. This is the sha256 of the GitHub tag archive V0.83 (computed from that archive, not from a release asset).
 variable "COMSKIP_SHA256" {
-  default = ""
+  default = "bd90d7922916e0b04ea9f3426ea7747d347f218f3f915fb4d251961d0730876e"
 }
 
-// UNVERIFIED: comchap is not versioned and has no release. Pin a commit of BrettSheleski/comchap before the first build.
+// comchap is not versioned and has no release. Pinned to the master HEAD of BrettSheleski/comchap.
 variable "COMCHAP_COMMIT" {
-  default = ""
+  default = "dd7db30c258e965f282ac78825971dd0703a031e"
 }
 
 // UNVERIFIED: confirm from the LICENSE file of the Comskip tarball.
