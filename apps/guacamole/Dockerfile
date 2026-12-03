@@ -25,6 +25,7 @@ RUN \
   echo "${TOMCAT_SHA512}  /tmp/tomcat.tar.gz" | sha512sum -c - && \
   mkdir -p /usr/local/tomcat && \
   tar -xzf /tmp/tomcat.tar.gz -C /usr/local/tomcat --strip-components=1 && \
+  chmod -R a+rX /usr/local/tomcat && \
   rm -f /tmp/tomcat.tar.gz && \
   echo "**** install guacamole ${VERSION} ****" && \
   mkdir -p /app/guacamole /usr/share/licenses/guacamole && \
