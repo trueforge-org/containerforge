@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://github.com/gladiopeace/pixapop"
+ports:
+  - port: 80
+    protocol: tcp
+    required: true
+env:
+  - name: APP_PHOTO_DIR
+    default: "/photos"
+    required: false
+  - name: APP_SECRET
+    default: ""
+    required: false
+volumes:
+  - path: /config
+    required: true
+  - path: /photos
+    required: true
