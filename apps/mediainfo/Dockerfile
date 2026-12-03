@@ -1,5 +1,3 @@
-# UNVERIFIED (initial draft): source build follows the plan. CMake flags, Qt6 and VNC
-# package names on ubuntu 26.04, install paths and licence file names are not checked yet.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS mediainfo-build
 
 ARG VERSION
@@ -16,8 +14,11 @@ RUN \
     pkg-config \
     zlib1g-dev \
     libtinyxml2-dev \
+    python3 \
     qt6-base-dev \
-    qt6-svg-dev && \
+    qt6-l10n-tools \
+    qt6-svg-dev \
+    qt6-tools-dev-tools && \
   rm -rf /var/lib/apt/lists/*
 
 # Upstream publishes no checksums for these tarballs, so the tags are pinned by URL.
@@ -28,10 +29,10 @@ RUN \
   curl -fsSL "https://github.com/MediaArea/MediaInfoLib/archive/refs/tags/v${MEDIAINFOLIB_VERSION}.tar.gz" | tar -xz -C /tmp/src && \
   curl -fsSL "https://github.com/MediaArea/MediaInfo/archive/refs/tags/v${VERSION}.tar.gz" | tar -xz -C /tmp/src
 
-# UNVERIFIED: Project/CMake source paths and the CMake options were not read from the tarballs.
 RUN \
   echo "*** Building ZenLib ***" && \
   cmake -S /tmp/src/ZenLib-${ZENLIB_VERSION}/Project/CMake -B /tmp/build/zenlib \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/mediainfo \
     -DCMAKE_INSTALL_LIBDIR=lib && \
@@ -39,28 +40,45 @@ RUN \
   cmake --install /tmp/build/zenlib && \
   echo "*** Building MediaInfoLib ***" && \
   cmake -S /tmp/src/MediaInfoLib-${MEDIAINFOLIB_VERSION}/Project/CMake -B /tmp/build/mediainfolib \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/mediainfo \
     -DCMAKE_INSTALL_LIBDIR=lib && \
   cmake --build /tmp/build/mediainfolib -j"$(nproc)" && \
   cmake --install /tmp/build/mediainfolib && \
-  echo "*** Building MediaInfo CLI and GUI ***" && \
-  cmake -S /tmp/src/MediaInfo-${VERSION}/Project/CMake -B /tmp/build/mediainfo \
+  echo "*** Building MediaInfo CLI ***" && \
+  cmake -S /tmp/src/MediaInfo-${VERSION}/Project/CMake/CLI -B /tmp/build/mediainfo-cli \
+    -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/mediainfo \
-    -DCMAKE_INSTALL_LIBDIR=lib && \
-  cmake --build /tmp/build/mediainfo -j"$(nproc)" && \
-  cmake --install /tmp/build/mediainfo
+    -DCMAKE_PREFIX_PATH=/opt/mediainfo \
+    -DMEDIAINFO_CLI_STATIC=OFF && \
+  cmake --build /tmp/build/mediainfo-cli -j"$(nproc)" && \
+  cmake --install /tmp/build/mediainfo-cli
 
-# UNVERIFIED: licence file names inside each tarball.
+# The GUI has no CMake project upstream, only qmake. The qmake file generates the translations with
+# lupdate and lrelease (Qt6 tools live in /usr/lib/qt6/bin) and finds MediaInfoLib and ZenLib through pkg-config.
 RUN \
-  echo "*** Collecting licences ***" && \
-  mkdir -p /opt/mediainfo/share/licenses/mediainfo && \
-  cp /tmp/src/ZenLib-${ZENLIB_VERSION}/LICENSE /opt/mediainfo/share/licenses/mediainfo/LICENSE-ZenLib && \
-  cp /tmp/src/MediaInfoLib-${MEDIAINFOLIB_VERSION}/LICENSE /opt/mediainfo/share/licenses/mediainfo/LICENSE-MediaInfoLib && \
-  cp /tmp/src/MediaInfo-${VERSION}/LICENSE /opt/mediainfo/share/licenses/mediainfo/LICENSE-MediaInfo
+  echo "*** Building MediaInfo GUI ***" && \
+  export PATH="/usr/lib/qt6/bin:${PATH}" \
+         PKG_CONFIG_PATH=/opt/mediainfo/lib/pkgconfig && \
+  mkdir -p /tmp/build/mediainfo-gui && \
+  cd /tmp/build/mediainfo-gui && \
+  qmake6 /tmp/src/MediaInfo-${VERSION}/Project/QMake/GUI/MediaInfoQt.pro \
+    CONFIG+=link_pkgconfig \
+    INCLUDEPATH+=/opt/mediainfo/include && \
+  make -j"$(nproc)" && \
+  install -D -m 0755 mediainfo-gui /opt/mediainfo/bin/mediainfo-gui
 
-# UNVERIFIED: runtime package names for ubuntu 26.04 (Qt6, tinyxml2, Mesa, fonts, Xvfb and x11vnc).
+# Work out the runtime packages from the binaries and the Qt xcb platform plugin, so the package
+# names do not have to be guessed. Libraries under /opt/mediainfo ship in the COPY below.
+RUN \
+  echo "*** Resolving runtime packages ***" && \
+  { ldd /opt/mediainfo/bin/mediainfo /opt/mediainfo/bin/mediainfo-gui $(find /usr/lib -name 'libqxcb.so' -path '*platforms*') /opt/mediainfo/lib/*.so* 2>/dev/null || true; } | \
+    awk '/=> \//{print $3}' | grep -v '^/opt/mediainfo' | xargs -r -n1 readlink -f | sort -u | \
+    { xargs -r dpkg -S 2>/dev/null || true; } | cut -d: -f1 | sort -u > /opt/mediainfo/runtime-packages.txt && \
+  test -s /opt/mediainfo/runtime-packages.txt
+
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 USER root
@@ -72,20 +90,17 @@ RUN \
     xvfb \
     x11vnc \
     xkb-data \
-    libtinyxml2-11 \
-    libqt6core6 \
-    libqt6gui6 \
-    libqt6widgets6 \
-    libqt6svg6 \
-    libqt6dbus6 \
     libgl1-mesa-dri \
-    fonts-roboto-mono && \
+    fonts-dejavu-core && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=mediainfo-build /opt/mediainfo/ /opt/mediainfo/
-COPY --from=mediainfo-build /opt/mediainfo/share/licenses/mediainfo/ /usr/share/licenses/mediainfo/
 
 RUN \
+  echo "*** Installing resolved runtime packages ***" && \
+  apt-get update && \
+  xargs -a /opt/mediainfo/runtime-packages.txt apt-get install -y --no-install-recommends && \
+  rm -rf /var/lib/apt/lists/* && \
   echo "*** Registering shared libraries and creating /config ***" && \
   echo /opt/mediainfo/lib > /etc/ld.so.conf.d/mediainfo.conf && \
   ldconfig && \
