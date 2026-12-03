@@ -80,8 +80,6 @@ COPY --from=build /build /app/www
 
 RUN \
   echo "**** prepare application paths ****" && \
-  mkdir -p /usr/share/licenses/anonaddy && \
-  cp /app/www/LICENSE /usr/share/licenses/anonaddy/LICENSE && \
   rm -rf /app/www/.git /app/www/tests /app/www/storage /app/www/bootstrap/cache /app/www/.env && \
   ln -s /config/storage /app/www/storage && \
   ln -s /tmp/bootstrap-cache /app/www/bootstrap/cache && \
