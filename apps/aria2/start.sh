@@ -21,6 +21,10 @@ args=()
 if [ -n "${RPC_SECRET:-}" ]; then
     args+=("--rpc-secret=${RPC_SECRET}")
 fi
+# aria2 also binds RPC on IPv6. Without a non-loopback IPv6 address that bind fails and kills the RPC listener, so turn IPv6 off when the host has none.
+if [ -z "$(awk '$6 != "lo"' /proc/net/if_inet6 2>/dev/null)" ]; then
+    args+=("--disable-ipv6=true")
+fi
 
 exec aria2c \
     --conf-path=/config/aria2.conf \
