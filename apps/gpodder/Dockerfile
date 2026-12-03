@@ -14,7 +14,12 @@ RUN \
   echo "**** install runtime packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    ffmpeg && \
+    ffmpeg \
+    pkg-config \
+    libcairo2-dev \
+    libdbus-1-dev \
+    libgirepository-2.0-dev \
+    libglib2.0-dev && \
   echo "**** install gpodder ${VERSION} ****" && \
   mkdir -p /tmp/gpodder-src && \
   curl -fL -o \
@@ -24,8 +29,6 @@ RUN \
     /tmp/gpodder.tar.gz -C \
     /tmp/gpodder-src --strip-components=1 && \
   PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir /tmp/gpodder-src && \
-  mkdir -p /usr/share/licenses/gpodder && \
-  cp /tmp/gpodder-src/COPYING /usr/share/licenses/gpodder/COPYING && \
   echo "**** cleanup ****" && \
   apt-get clean && \
   rm -rf \
