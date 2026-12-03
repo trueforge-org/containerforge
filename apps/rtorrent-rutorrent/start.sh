@@ -74,7 +74,8 @@ EOF
 PHP_FPM="$(ls /usr/sbin/php-fpm* | head -n 1)"
 
 # Supervisor: UNVERIFIED design (plan section 7). Start the three services, then exit when any one stops.
-HOME="$CONF" rtorrent -n -o import="$CONF/.rtorrent.rc" &
+# rTorrent is an ncurses program. It needs a terminal type, and a pipe on stdin, because epoll rejects /dev/null.
+TERM="${TERM:-xterm}" HOME="$CONF" rtorrent -n -o import="$CONF/.rtorrent.rc" < <(tail -f /dev/null) &
 "$PHP_FPM" -y "$RUN/php-fpm.conf" -F &
 nginx -c "$RUN/nginx.conf" -g 'daemon off;' &
 
