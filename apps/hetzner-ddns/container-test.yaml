@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: test -x /app/hetzner-ddns
+- entrypoint: bash -n /start.sh
+# start.sh exits 1 with this message when ZONE_NAME is unset (no env is passed in this test).
+- entrypoint: /start.sh
+  exitCode: 1
+  expectedOutput: "hetzner-ddns: ZONE_NAME is required"
+filePaths:
+- /app/hetzner-ddns
+- /usr/share/licenses/hetzner-ddns/LICENSE.md
