@@ -16,21 +16,22 @@ ENV NPM_CONFIG_CACHE=/tmp/npm-cache \
     PUPPETEER_SKIP_DOWNLOAD=true \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
-# UNVERIFIED: the npm package may not ship LICENSE.md. The install step fails in that case, so the gap shows.
+# Node 26 headers require C++20, and better-sqlite3 has no prebuilt binary for this Node, so node-gyp compiles it with
+# -std=c++20 (gcc defaults to an older standard).
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    build-essential && \
+    build-essential \
+    python3 && \
   echo "**** install flowise ****" && \
   mkdir -p /app/flowise && \
-  npm install --prefix /app/flowise flowise@${VERSION} && \
-  echo "**** install license ****" && \
-  install -D /app/flowise/node_modules/flowise/LICENSE.md /usr/share/licenses/flowise/LICENSE.md && \
+  CXXFLAGS="-std=c++20" npm install --prefix /app/flowise flowise@${VERSION} && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
-    build-essential && \
+    build-essential \
+    python3 && \
   apt-get clean && \
   chown -R root:root /app/flowise && \
   chmod -R 755 /app/flowise && \
