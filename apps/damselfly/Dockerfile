@@ -10,6 +10,7 @@ ENV \
 
 # arm64 only: amd64 uses the upstream prebuilt zip, so /out stays empty there.
 # PlatformTarget=AnyCPU stops the transitive onnxruntime GPU Windows package from copying missing win-arm64 DLLs on linux-arm64.
+# ErrorOnDuplicatePublishOutputFiles=false: microsoft.ml.onnxruntime and onnxruntime.gpu.windows both ship the Windows win-x64 onnxruntime.dll (NETSDK1152). Those Windows files are unused on linux and removed below.
 # UNVERIFIED: the source archive layout (one top-level folder) and the wasm-tools workload step, copied from the upstream CI.
 RUN mkdir -p /out && \
   if [ "${TARGETARCH}" = "arm64" ]; then \
@@ -20,8 +21,8 @@ RUN mkdir -p /out && \
     apt-get install -y --no-install-recommends python-is-python3 && \
     rm -rf /var/lib/apt/lists/* && \
     dotnet workload install wasm-tools && \
-    dotnet publish Damselfly.Web.Server -r linux-arm64 -f net10.0 -c Release --self-contained true /p:Version=${VERSION} /p:PublishTrimmed=false /p:PlatformTarget=AnyCPU -o /out && \
-    rm -f /out/onnxruntime_providers*.dll; \
+    dotnet publish Damselfly.Web.Server -r linux-arm64 -f net10.0 -c Release --self-contained true /p:Version=${VERSION} /p:PublishTrimmed=false /p:PlatformTarget=AnyCPU /p:ErrorOnDuplicatePublishOutputFiles=false -o /out && \
+    rm -rf /out/runtimes/win-* /out/onnxruntime_providers*.dll; \
   fi
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
@@ -63,8 +64,6 @@ RUN echo "*** Installing Damselfly ${VERSION} ***" && \
     rm -rf /tmp/damselfly /tmp/damselfly.zip; \
   fi && \
   chmod +x /app/Damselfly.Web.Server && \
-  mkdir -p /usr/share/licenses/damselfly && \
-  curl -fsSL -o /usr/share/licenses/damselfly/LICENSE "https://raw.githubusercontent.com/Webreaper/Damselfly/${VERSION}/LICENSE" && \
   mkdir -p /config /thumbs /pictures && \
   chown -R apps:apps /app /config /thumbs /pictures
 

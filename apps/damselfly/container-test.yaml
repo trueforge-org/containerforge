@@ -9,4 +9,3 @@ http:
   path: /
 filePaths:
 - /app/Damselfly.Web.Server
-- /usr/share/licenses/damselfly/LICENSE
