@@ -8,6 +8,7 @@ http:
   path: /
 filePaths:
 - /usr/local/bin/fileshelter
-- /usr/local/share/fileshelter/approot
 - /defaults/fileshelter.conf
 - /start.sh
+healthCommands:
+- command: test -d /usr/local/share/fileshelter/approot
