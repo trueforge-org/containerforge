@@ -26,9 +26,8 @@ RUN \
     nodejs \
     npm \
     ruby-full && \
-  echo "**** install bundler and yarn ****" && \
+  echo "**** install bundler ****" && \
   gem install bundler --no-document && \
-  npm install -g yarn && \
   echo "**** fetch source code ****" && \
   mkdir -p /app && \
   (curl -fL -o \
@@ -41,14 +40,15 @@ RUN \
   cd /app && \
   cp config/database.docker.yml config/database.yml && \
   cp config/site.docker.yml config/site.yml && \
-  bundle install --without development test --jobs 4 && \
+  # mini_racer (group therubyracer) fails to link libv8 here; execjs uses the installed nodejs for assets:precompile instead.
+  bundle config set without 'development test therubyracer' && \
+  bundle install --jobs 4 && \
   SECRET_KEY_BASE=build-only-dummy bundle exec rails assets:precompile && \
   echo "**** make writable paths point at /tmp (app is read-only at runtime) ****" && \
   rm -rf /app/log /app/tmp && \
   ln -s /tmp/log /app/log && \
   ln -s /tmp/rails-tmp /app/tmp && \
   echo "**** cleanup ****" && \
-  install -D -m 0644 /app/COPYING /usr/share/licenses/tracks/COPYING && \
   apt-get clean && \
   rm -rf \
     /tmp/* \
