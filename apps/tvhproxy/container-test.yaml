@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# narrowed: requires an external tvheadend server, so the test checks only the proxy's discovery endpoint and files.
+timeoutSeconds: 180
+http:
+- port: '5004'
+  path: /discover.json
+filePaths:
+- /app/tvhproxy/tvhProxy.py
+- /app/tvhproxy/templates/device.xml
+- /usr/share/licenses/tvhproxy/LICENSE
