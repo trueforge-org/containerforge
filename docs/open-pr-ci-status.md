@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 191 |
+| retry | 204 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 172 |
-| failed - test | 33 |
+| failed - test | 20 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,19 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5927 | feat(thunderbird): add thunderbird image | retry | fix pushed (f096c2b), rerun CI |
+| #5681 | feat(redm): add redm image | retry | fix pushed (e6d9c06), rerun CI |
+| #5636 | feat(cloudcommander): add cloudcommander image | retry | fix pushed (2fdba02), rerun CI |
+| #5603 | feat(twofauth): add twofauth image | retry | fix pushed (73e0851), rerun CI |
+| #5812 | feat(rss-proxy): add rss-proxy image | retry | fix pushed (75bacc3), rerun CI |
+| #5656 | feat(humhub): add humhub image | retry | fix pushed (beefcb8), rerun CI |
+| #5651 | feat(hammond): add hammond image | retry | fix pushed (4364596), rerun CI |
+| #5601 | feat(troddit): add troddit image | retry | fix pushed (463af80), rerun CI |
+| #5473 | feat(shlink-web-client): add shlink-web-client image | retry | fix pushed (d4db254), rerun CI |
+| #5474 | feat(slskd): add slskd image | retry | fix pushed (358ad81), rerun CI |
+| #5594 | feat(snippet-box): add snippet-box image | retry | fix pushed (8cea677), rerun CI |
+| #5841 | feat(boinc): add boinc image | retry | fix pushed (02703e3), rerun CI |
+| #5521 | feat(gaps): add gaps image | retry | fix pushed (48cfdef), rerun CI |
 | #5477 | feat(speedtest-exporter): add speedtest-exporter image | retry | app fix pushed (6c5589f), build and run checked |
 | #5492 | feat(airdcpp-webclient): add airdcpp-webclient image | retry | app fix pushed (df8323c), build and run checked |
 | #5490 | feat(tauticord): add tauticord image | retry | app fix pushed (4aca5b2), build and run checked |
@@ -705,11 +718,7 @@ The app does not run: its own container logs show it fails to start or exits, so
 
 The app runs: its container logs show it starting and serving (or waiting for a service it should reach), but the test or healthcheck fails.
 
-- #5927 feat(thunderbird): add thunderbird image — failing: Build Success, Build thunderbird / Gate, Build thunderbird / Test (linux/amd64) — test (medium): glib/DBus warnings only, app stays up; healthcheck context deadline exceeded
 - #5827 feat(tinymediamanager): add tinymediamanager image — failing: Build Success, Build tinymediamanager / Gate, Build tinymediamanager / Test (linux/arm64) — test (medium): Xvnc/openbox/nginx started, then "file wait test -f /app/tinyMediaManager/tinyMediaManager: context deadline exceeded"
-- #5681 feat(redm): add redm image — failing: Build Success, Build redm / Gate, Build redm / Test (linux/amd64) — test (medium): amd64 only: healthcheck "curl: (22) ... returned error: 404" so server answers on port; check fails on 404
-- #5636 feat(cloudcommander): add cloudcommander image — failing: Build Success, Build cloudcommander / Gate, Build cloudcommander / Test (linux/amd64), Build cloudcommander / Test (linux/arm64) — test (medium): Prints "url: http://localhost:8000/" with no crash; then health wait context deadline exceeded (same on arm64)
-- #5603 feat(twofauth): add twofauth image — failing: Build Success, Build twofauth / Gate, Build twofauth / Test (linux/amd64), Build twofauth / Test (linux/arm64) — test (medium): php-fpm "entered RUNNING state"; no crash; health wait context deadline exceeded
 - #5536 feat(kitchenowl): add kitchenowl image — failing: Build Success, Build kitchenowl / Gate, Build kitchenowl / Test (linux/amd64), Build kitchenowl / Test (linux/arm64) — test (high): uWSGI "WSGI app 0 ready", "bound to TCP6 address [::]:5000" but test waits on 8080/tcp: port mismatch (both arches)
 - #5364 feat(threadfin): add threadfin image — failing: Build Success, Build threadfin / Gate, Build threadfin / Test (linux/amd64), Build threadfin / Test (linux/arm64) — test (medium): threadfin prints "Web Interface: http://172.17.0.3:34400/web/" and runs; health wait deadline, no startup error
 - #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
@@ -718,26 +727,17 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5856 feat(archivebox): add archivebox image — failing: Build archivebox / Test (linux/amd64), Build archivebox / Test (linux/arm64), Build archivebox / Gate — test (medium): amd64: "Uvicorn running on http://0.0.0.0:5797" yet health wait times out; arm64 shows sonic/cargo install traceback but amd64 proves app serves
 - #5835 feat(xen-orchestra): add xen-orchestra image — failing: Build xen-orchestra / Test (linux/amd64), Build xen-orchestra / Test (linux/arm64), Build xen-orchestra / Gate — test (medium): xo-server ran and set up routes/plugins; healthcheck context deadline exceeded, EACCES on audit mkdir only
 - #5834 feat(wisemapping): add wisemapping image — failing: Build wisemapping / Test (linux/amd64), Build wisemapping / Test (linux/arm64), Build wisemapping / Gate — test (high): Both arches: 'Started Application in 7.4 seconds' (Spring Boot, HSQLDB) then docker healthcheck wait context deadline exceeded
-- #5812 feat(rss-proxy): add rss-proxy image — failing: Build rss-proxy / Test (linux/amd64), Build rss-proxy / Test (linux/arm64), Build rss-proxy / Gate — test (medium): Feedless/Logback startup banner with no crash; then file wait #2 test -f /app/public: context deadline exceeded
 - #5811 feat(root): add root image — failing: Build root / Test (linux/amd64), Build root / Gate — test (high): Jupyter server listening on 127.0.0.1:8888; healthcheck context deadline exceeded
 - #5801 feat(phpldapadmin): add phpldapadmin image — failing: Build phpldapadmin / Test (linux/amd64), Build phpldapadmin / Test (linux/arm64), Build phpldapadmin / Gate — test (medium): App serves requests: GET /login returns 500; health expects 200 ("last observed 500"); "LDAP_HOST is not set" warning
 - #5773 feat(lemur-cfssl): add lemur-cfssl image — failing: Build lemur-cfssl / Test (linux/amd64), Build lemur-cfssl / Test (linux/arm64), Build lemur-cfssl / Gate — test (high): Now listening on 0.0.0.0:8888; healthcheck context deadline exceeded
 - #5668 feat(mealie): add mealie image — failing: Build mealie / Test (linux/amd64), Build mealie / Test (linux/arm64), Build mealie / Gate — test (high): mealie "Uvicorn running on socket ('::', 9000)" and "GET /api/app/about 200"; failing check "file wait test -f /nltk_data"
-- #5656 feat(humhub): add humhub image — failing: Build humhub / Test (linux/amd64), Build humhub / Test (linux/arm64), Build humhub / Gate — test (medium): App serves "GET / 302" and installer 200; then "file wait test -f /app/humhub/vendor/autoload.php: context deadline exceeded" (arm64; amd64 docker exec error)
 - #5654 feat(homepage): add homepage image — failing: Build homepage / Test (linux/amd64), Build homepage / Test (linux/arm64), Build homepage / Gate — test (medium): Homepage runs but rejects healthcheck: Host validation failed for localhost:32769; set HOMEPAGE_ALLOWED_HOSTS
-- #5651 feat(hammond): add hammond image — failing: Build hammond / Test (linux/amd64), Build hammond / Test (linux/arm64), Build hammond / Gate — test (medium): Both arches: Assets Dir /config/assets then GIN serves 'GET / 500' with recovered nil-pointer panic in handler; app listens, / returns 500 (expected 200)
 - #5611 feat(wordpress): add wordpress image — failing: Build wordpress / Test (linux/amd64), Build wordpress / Test (linux/arm64), Build wordpress / Gate — test (medium): App returns "GET / 500" repeatedly; then "health wait docker healthcheck: context deadline exceeded"
 - #5604 feat(universal-media-server): add universal-media-server image — failing: Build universal-media-server / Test (linux/amd64), Build universal-media-server / Test (linux/arm64), Build universal-media-server / Gate — test (medium): Universal Media Server Jetty webplayer running; HTTP wait on 9001 deadline exceeded while app keeps running
-- #5601 feat(troddit): add troddit image — failing: Build troddit / Test (linux/amd64), Build troddit / Test (linux/arm64), Build troddit / Gate — test (medium): "Listening on port 3000 url: http://0.0.0.0:3000" on both arches; only internal ECONNREFUSED 127.0.0.1:<port> errors; docker healthcheck times out
 - #5543 feat(maloja): add maloja image — failing: Build maloja / Test (linux/amd64), Build maloja / Test (linux/arm64), Build maloja / Gate — test (medium): arm64: Maloja Listening on *:42010 and running; health wait context deadline exceeded (amd64 log empty)
 - #5514 feat(fastcom-mqtt): add fastcom-mqtt image — failing: Build fastcom-mqtt / Test (linux/amd64), Build fastcom-mqtt / Gate — test (medium): start.sh: 'MQTT_SERVER is not set; nothing to publish to. Idling. Waiting for 3600 seconds...' intentional idle; docker healthcheck times out; amd64 only
-- #5473 feat(shlink-web-client): add shlink-web-client image — failing: Build shlink-web-client / Test (linux/amd64), Build shlink-web-client / Test (linux/arm64), Build shlink-web-client / Gate — test (medium): nginx serves; "GET / HTTP/1.1" 403 (directory index forbidden) against expected 200, both arches
-- #5474 feat(slskd): add slskd image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5030/tcp, 50300/tcp, 5031/tcp) — test (high): slskd logs Version 0.26.2.0 up to date, app running; healthcheck context deadline exceeded
-- #5594 feat(snippet-box): add snippet-box image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5000/tcp) — test (medium): app keeps running, logs "errorHandler: ENOENT ... /app/snippet-box/public/index.html" per request; health deadline both arches
 - #5898 feat(pihole): add pihole image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 53/tcp, 8080/tcp) — test (medium): FTL started, config written, certs generated, no crash; webserver on ports 80/443 while test waits on 53 and 8080; healthcheck timeout
-- #5841 feat(boinc): add boinc image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 31416/tcp) — test (high): Both arches: boinc client runs ('Initialization completed', 'Running CPU benchmarks', 'Benchmark results'); docker healthcheck deadline exceeded
 - #5823 feat(tanoshi): add tanoshi image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8080/tcp) — test (medium): tanoshi keeps running (periodic updates logged); http wait "GET / expected status 200, last observed 404" both arches
-- #5521 feat(gaps): add gaps image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8484/tcp) — test (medium): amd64 log is a HTTP 503 rate-limit (no data); arm64: GapsApplication started on 8484, healthcheck deadline exceeded
 
 ## failed - unclear
 
