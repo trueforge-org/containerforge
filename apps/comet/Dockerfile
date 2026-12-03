@@ -27,11 +27,11 @@ RUN curl -fsSL -o /tmp/comet.tar.gz "https://github.com/g0ldyy/comet/archive/ref
 # UNVERIFIED: uv.lock was not read, so per-arch wheel availability is unknown.
 RUN UV_CACHE_DIR=/tmp/uv-cache \
     UV_PYTHON_DOWNLOADS=never \
+    UV_PYTHON="$(command -v python3)" \
     UV_PROJECT_ENVIRONMENT=/app/comet/.venv \
     uv sync --frozen --no-install-project --project /tmp/src && \
-    mkdir -p /app/comet /usr/share/licenses/comet && \
+    mkdir -p /app/comet && \
     cp -r /tmp/src/comet /app/comet/comet && \
-    cp /tmp/src/LICENSE /usr/share/licenses/comet/LICENSE && \
     rm -rf /tmp/* /root/.cache
 
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
@@ -40,7 +40,6 @@ ARG VERSION
 USER root
 
 COPY --from=build /app/comet /app/comet
-COPY --from=build /usr/share/licenses/comet /usr/share/licenses/comet
 
 # Shared libraries the compiled lxml extension links against at runtime.
 RUN apt-get update && \

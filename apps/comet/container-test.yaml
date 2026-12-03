@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/comet/comet/main.py
 - /app/comet/.venv/bin/python
-- /usr/share/licenses/comet/LICENSE
