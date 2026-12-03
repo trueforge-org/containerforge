@@ -18,5 +18,5 @@ if [ -n "$CONFIG" ]; then
 fi
 
 echo "Executing golinks on ${BIND}"
-exec /app/golinks/golinks -bind="$BIND" -baseURL="$BASEURL" -dbpath="$DBPATH" \
-  -title="$TITLE" -searchURL="$SEARCHURL" -suggestURL="$SUGGESTURL"
+exec /app/golinks/golinks -bind="$BIND" -fqdn="${BASEURL#*://}" -dbpath="$DBPATH" \
+  -title="$TITLE" -url="$SEARCHURL" -suggest="$SUGGESTURL"
