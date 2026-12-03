@@ -35,7 +35,7 @@ sed "s/__FIRESHARE_PORT__/${FIRESHARE_PORT}/" /defaults/nginx.conf.template > /t
 nginx -c /tmp/nginx.conf
 
 cd /app/server
-/app/venv/bin/flask db upgrade
+/app/venv/bin/flask db upgrade --directory /app/migrations
 # UNVERIFIED: command names taken from the upstream entrypoint summary
 /app/venv/bin/fireshare migrate-game-assets || echo "migrate-game-assets failed, continuing"
 

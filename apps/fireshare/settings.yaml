@@ -41,6 +41,12 @@ env:
   - name: SECURE_COOKIES
     default: "false"
     required: false
+  - name: VIDEO_DIRECTORY
+    default: "/config/videos"
+    required: false
+  - name: IMAGE_DIRECTORY
+    default: "/config/images"
+    required: false
 volumes:
   - path: /config
     required: true
