@@ -29,6 +29,7 @@ RUN apt-get update \
       autoconf \
       automake \
       libtool \
+      libtool-bin \
       bison \
       re2c \
       cmake \
