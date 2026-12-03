@@ -4,7 +4,7 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 
 | Status | Count |
 | --- | --- |
-| merged | 193 |
+| merged | 187 |
 | success - Issue | 33 |
 | success - Verified | 0 |
 | success - Weak | 0 |
@@ -14,7 +14,7 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | failed - lint | 14 |
 | failed - plan | 3 |
 | success - pending log review | 0 |
-| failed - run/test | 280 |
+| failed - run/test | 277 |
 | still going | 0 |
 
 ## Verification method
@@ -31,11 +31,6 @@ All PRs below were squash-merged after their CI status was checked. Previous ver
 
 | PR | App | Verdict | Notes |
 | --- | --- | --- | --- |
-| #5298 | factorio | Weak | Older run (17:08); same config as 5314; port-open probe only. |
-| #5301 | github-backup | Weak | Same config as 5316. |
-| #5302 | glances | Verified | Same config as 5317. |
-| #5303 | glauth | Weak | Same config as 5318; port-open only. |
-| #5305 | gokapi | Weak | Same config as 5320; only the banner was checked in this log. |
 | #5314 | factorio | Weak | Probe is the RCON connection itself. Missing token is a multiplayer-matching error, benign without credentials, ignored by test. Gameplay not checked. |
 | #5316 | github-backup | Weak | Config comment says real backup path is not exercised; --help only proves the binary runs. |
 | #5317 | glances | Verified | Upstream warnings about no auth and permissive CORS are runtime notices, not test failures. |
@@ -147,8 +142,7 @@ All PRs below were squash-merged after their CI status was checked. Previous ver
 | #5934 | watchyourlan | Weak | Port and files only. arp-scan discovery untested (UNVERIFIED comment says it may need host networking). |
 | #5935 | xteve | Weak | Proves port open and files exist only. UNVERIFIED port comment still in config. |
 | #5948 | suistartpage | Verified | Static nginx page; no body match, so a default page would also pass. Files checked. |
-| #5299 | filebrowser | Verified | Live GET /health returns 200 on amd64 and arm64; admin password printed to the ephemeral CI log (not a real secret, flagged). |
-| #5315 | filebrowser | Verified | Same config as 5299: live GET /health returns 200 on both arches; randomly generated admin password printed in the ephemeral CI log (not a real secret, flagged). |
+| #5315 | filebrowser | Verified | Live GET /health returns 200 on both arches; randomly generated admin password printed in the ephemeral CI log (not a real secret, flagged). |
 | #5369 | tvhproxy | Verified | Live GET /discover.json returns 200 on amd64 and arm64; tvheadend tuner path not tested (config says narrowed). |
 | #5401 | backrest | Verified | Live GET / returns 200 and TCP 9898 is open on both arches; app warns bundled restic 0.20.0 is newer than tested 0.19.1 (not asserted). |
 | #5476 | solidping | Verified | Live GET /api/mgmt/health returns 200; flag: generated first-login admin password is printed to the public CI log (throwaway instance). |
@@ -554,8 +548,6 @@ Failing Validate container-test.yaml, or another lint step. Where a PR also fail
 - #5343 feat(plex-utills): add plex-utills image — failing: Build Success, Build plex-utills / Gate, Build plex-utills / Test (linux/amd64), Build plex-utills / Test (linux/arm64)
 - #5325 feat(icloudpd): add icloudpd image — failing: Build Success, Build icloudpd / Gate, Build icloudpd / Test (linux/amd64), Build icloudpd / Test (linux/arm64)
 - #5312 feat(domoticz): add domoticz image — failing: Build Success, Build domoticz / Gate, Build domoticz / Test (linux/amd64), Build domoticz / Test (linux/arm64)
-- #5296 feat(domoticz): add domoticz image — failing: Build Success, Build domoticz / Gate, Build domoticz / Test (linux/amd64), Build domoticz / Test (linux/arm64)
-- #4448 BREAKING CHANGE(deps): Update Requarks/wiki v2.5.315 → 3.7.0 — failing: Build Success, Build wikijs / Gate, Build wikijs / Test (linux/amd64), Build wikijs / Test (linux/arm64)
 - #5949 feat(pinry): add pinry image — failing: Build pinry / Test (linux/amd64), Build pinry / Test (linux/arm64), Build pinry / Gate
 - #5947 feat(invidious): add invidious image — failing: Build invidious / Test (linux/amd64), Build invidious / Test (linux/arm64), Build invidious / Gate
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate
@@ -716,7 +708,6 @@ Failing Validate container-test.yaml, or another lint step. Where a PR also fail
 - #5319 feat(godaddy-ddns): add godaddy-ddns image — failing: Build godaddy-ddns / Test (linux/amd64), Build godaddy-ddns / Gate
 - #5311 feat(dispatcharr): add dispatcharr image — failing: Build dispatcharr / Test (linux/amd64), Build dispatcharr / Test (linux/arm64), Build dispatcharr / Gate
 - #5297 feat(external-ip): add external-ip image — failing: Build external-ip / Test (linux/arm64), Build external-ip / Gate
-- #4466 feat(deps): update stashapp/stash v0.31.1 → v0.32.0 — failing: Build stash / Test (linux/arm64), Build stash / Gate
 
 ## Still going
 
