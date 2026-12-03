@@ -28,7 +28,38 @@ RUN echo "*** Installing calibre ***" && \
   echo "*** Cleaning Up ***" && \
   rm -f /tmp/calibre.txz
 
-# UNVERIFIED: runtime apt libraries. Run ldd on /opt/calibre/calibre-server and /opt/calibre/ebook-convert, then install only what is missing, pinned to 26.04 versions.
+RUN echo "*** Installing calibre runtime libraries ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    libasound2t64 \
+    libdbus-1-3 \
+    libdrm2 \
+    libegl1 \
+    libfontconfig1 \
+    libgl1 \
+    libice6 \
+    libnss3 \
+    libopengl0 \
+    libpulse0 \
+    libsm6 \
+    libwayland-client0 \
+    libwayland-cursor0 \
+    libx11-6 \
+    libxcb1 \
+    libxcb-cursor0 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-randr0 \
+    libxcb-render-util0 \
+    libxcb-shape0 \
+    libxcb-xinerama0 \
+    libxcb-xkb1 \
+    libxi6 \
+    libxkbcommon0 \
+    libxkbcommon-x11-0 && \
+  rm -rf /var/lib/apt/lists/*
+
 # UNVERIFIED: whether calibre_postinstall is needed headless. The upstream linuxserver image runs it.
 
 USER apps
