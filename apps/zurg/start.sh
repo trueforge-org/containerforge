@@ -5,8 +5,22 @@ set -euo pipefail
 mkdir -p /config
 cd /config
 
-# UNVERIFIED: with no config.yml, zurg may create one from TOKEN on first run (README). If it exits instead,
-# seed a minimal /config/config.yml here (only when missing), not the upstream file.
-# UNVERIFIED: zurg may download ffprobe and rclone into /config on first run (README "Binary").
 # TOKEN is read from the environment by zurg; it is never passed on the command line.
-exec /app/zurg/zurg --config /config/config.yml
+# On first run zurg writes a default /config/config.yml and exits 0 until a Real-Debrid token is set.
+# Without a token, stay up in a setup state instead of exiting, so the container can be configured.
+trap 'exit 0' TERM INT
+
+set +e
+/app/zurg/zurg --config /config/config.yml
+rc=$?
+set -e
+
+if [ "${rc}" -eq 0 ] && [ -z "${TOKEN:-}" ]; then
+  echo "zurg setup: no Real-Debrid token set. Put it in /config/config.yml or set TOKEN, then restart the container."
+  while true; do
+    sleep 3600 &
+    wait $!
+  done
+fi
+
+exit "${rc}"
