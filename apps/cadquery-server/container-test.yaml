@@ -9,4 +9,3 @@ http:
   path: /
 filePaths:
 - /app/cq-venv/bin/cq-server
-- /usr/share/licenses/cadquery-server/LICENSE
