@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
 
-# BLOCKED (plan section 10): Remmina needs an X display. The display server and remote bridge are not chosen yet.
-
 # Create state directories only. Nothing is seeded, and nothing is written under /app.
 mkdir -p /config/xdg/remmina /tmp/cache /tmp/runtime
 chmod 0700 /tmp/runtime
 
-# UNVERIFIED: fixed display number and start of the chosen display server, then wait for its socket.
-# export DISPLAY=:99
+# Display fallback: keep a DISPLAY the caller provides, otherwise start Xvfb on :99.
+if [ -z "${DISPLAY:-}" ]; then
+  export DISPLAY=:99
+  Xvfb "${DISPLAY}" -screen 0 1280x1024x24 -nolisten tcp >/tmp/xvfb.log 2>&1 &
+  for _ in $(seq 1 50); do
+    [ -S "/tmp/.X11-unix/X${DISPLAY#:}" ] && break
+    sleep 0.2
+  done
+fi
 
-# UNVERIFIED: whether remmina needs a session D-Bus. If it does, wrap with dbus-run-session.
 exec remmina
