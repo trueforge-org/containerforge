@@ -13,5 +13,5 @@ if [ ! -w /temp ]; then
 fi
 
 cd /app/tdarr-node
-# UNVERIFIED binary name, kept as the long-running process so signals reach it
+# Kept as the long-running process so signals reach it
 exec ./Tdarr_Node

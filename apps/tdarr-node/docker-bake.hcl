@@ -9,14 +9,9 @@ variable "VERSION" {
   default = "3.11.00"
 }
 
-variable "DATE" {
-  // UNVERIFIED: build date suffix of the node zip, not resolved yet. Set it before building.
-  default = ""
-}
-
 variable "LICENSE" {
-  // UNVERIFIED: GitHub reports NOASSERTION. Set the SPDX id from the repository LICENSE file.
-  default = "UNVERIFIED"
+  // Tdarr is distributed under its own EULA (LICENSE.md in the repository), which has no SPDX id.
+  default = "LicenseRef-Tdarr-EULA"
 }
 
 variable "SOURCE" {
@@ -31,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    DATE    = "${DATE}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

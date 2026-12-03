@@ -4,7 +4,7 @@ upstream_env_url: "https://github.com/HaveAGitGat/Tdarr"
 ports: []
 env:
   - name: serverIP
-    default: "0.0.0.0" # UNVERIFIED: the TrueCharts chart sets this value. A node needs the Tdarr server address.
+    default: "0.0.0.0" # the node needs the address of the Tdarr server
     required: false
   - name: serverPort
     default: "8266"
