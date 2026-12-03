@@ -20,6 +20,7 @@ RUN apt-get update && \
         git \
         gnupg \
         golang \
+        libcbor-dev \
         libfido2-dev \
         libsecret-1-dev \
         make && \
