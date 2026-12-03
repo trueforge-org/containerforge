@@ -1,18 +1,16 @@
-# BLOCKED: upstream nntp2nntp is Python 2 only (print statement, setup.py classifiers 2.6 and 2.7).
-# This image will not work on the Python 3 base until a Python 3 source is chosen (plan section 10).
+# Upstream linuxserver/nntp2nntp (WTFPL) is Python 2 only and its setup.py needs distutils, which Python 3.15 no longer
+# ships. scripts/nntp2nntp.py is a Python 3 port of the 0.3 nntp2nntp.py (the proxy), so only its dependencies are
+# installed here. nntppost.py is not shipped: it needs twisted.news, which Twisted removed.
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
+# Ported source version, matches VERSION in docker-bake.hcl
 ARG VERSION
 
 USER root
 
-# UNVERIFIED: GitHub archive directory name (nntp2nntp-<tag>) and the Python 3 compatibility of the dependencies
-RUN set -eux; \
-    mkdir -p /tmp/nntp2nntp; \
-    curl -fsSL -o /tmp/nntp2nntp/src.tar.gz "https://github.com/linuxserver/nntp2nntp/archive/${VERSION}.tar.gz"; \
-    tar -xzf /tmp/nntp2nntp/src.tar.gz -C /tmp/nntp2nntp; \
-    /app/venv/bin/python -m pip install --no-cache-dir /tmp/nntp2nntp/src.tar.gz service_identity; \
-    rm -rf /tmp/*
+# Dependency versions were run against the ported script on Python 3.15.
+RUN /app/venv/bin/python -m pip install --no-cache-dir \
+      "twisted==26.10.0" "pyopenssl==26.5.1" "service_identity==26.1.0"
 
 USER apps
 COPY --chmod=0755 . /
