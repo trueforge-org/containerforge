@@ -12,6 +12,7 @@ USER root
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         build-essential \
+        bzip2 \
         ca-certificates \
         curl \
         xz-utils \
@@ -30,6 +31,18 @@ RUN case "${TARGETARCH}" in \
     && mkdir -p /opt/nim \
     && tar -xJf /tmp/nim.tar.xz -C /opt/nim --strip-components=1 \
     && rm -f /tmp/nim.tar.xz
+# Nim's re/pcre wrapper (nitter, jester and tools/rendermd) dlopens libpcre.so (PCRE 8.x), which ubuntu 26.04 no longer ships. Build PCRE 8.45 from source; checksum is the published sha256 of pcre-8.45.tar.bz2.
+RUN curl -fsSL -o /tmp/pcre.tar.bz2 "https://ftp.exim.org/pub/pcre/pcre-8.45.tar.bz2" \
+    && echo "4dae6fdcd2bb0bb6c37b5f97c33c2be954da743985369cddac3546e3218bffb8  /tmp/pcre.tar.bz2" | sha256sum -c - \
+    && mkdir -p /tmp/pcre \
+    && tar -xjf /tmp/pcre.tar.bz2 -C /tmp/pcre --strip-components=1 \
+    && cd /tmp/pcre \
+    && ./configure --prefix=/usr/local --enable-utf8 --enable-unicode-properties --disable-static \
+    && make -j"$(nproc)" \
+    && make install \
+    && ldconfig \
+    && cd / && rm -rf /tmp/pcre /tmp/pcre.tar.bz2
+
 ENV PATH="/opt/nim/bin:/root/.nimble/bin:${PATH}"
 
 # UNVERIFIED: the source archive has no published checksum. The commit SHA in VERSION is the pin.
@@ -56,11 +69,12 @@ RUN apt-get update && \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
+COPY --from=build /usr/local/lib/libpcre.so* /usr/local/lib/
+RUN ldconfig
+
 COPY --from=build /tmp/src/nitter /app/nitter/nitter
 COPY --from=build /tmp/src/public /app/nitter/public
 COPY --from=build /tmp/src/nitter.example.conf /defaults/nitter.conf
-# UNVERIFIED: LICENSE file name in the upstream repo root. Check before the build.
-COPY --from=build /tmp/src/LICENSE /usr/share/licenses/nitter/LICENSE
 RUN chmod -R 755 /app/nitter /defaults
 
 COPY --chmod=0755 start.sh /start.sh
