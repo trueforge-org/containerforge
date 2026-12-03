@@ -9,4 +9,3 @@ http:
   path: /
 filePaths:
 - /app/venv/bin/iopaint
-- /usr/share/licenses/lama-cleaner/LICENSE

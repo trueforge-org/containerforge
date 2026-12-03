@@ -17,11 +17,12 @@ RUN \
     torch torchvision \
     --index-url https://download.pytorch.org/whl/cpu && \
   echo "**** install IOPaint ${VERSION} ****" && \
-  /app/venv/bin/pip install --no-cache-dir "IOPaint==${VERSION}" && \
-  echo "**** license ****" && \
-  # UNVERIFIED: the wheel ships LICENSE in its dist-info; if not, fetch it from the upstream tag
-  install -d /usr/share/licenses/lama-cleaner && \
-  cp /app/venv/lib/python3*/site-packages/IOPaint-*.dist-info/LICENSE* /usr/share/licenses/lama-cleaner/ && \
+  # IOPaint pins Pillow==9.5.0 and gradio==4.21.0 (which pins numpy 1.x); neither has a wheel for this Python,
+  # so pip backtracks into source builds. Install IOPaint without deps and its other requirements with a
+  # current Pillow, and skip gradio: it is only imported by the optional `iopaint start-web-config` command.
+  /app/venv/bin/pip install --no-cache-dir --no-deps "IOPaint==${VERSION}" && \
+  /app/venv/bin/python -c 'import importlib.metadata as m, re; print("\n".join(r for r in (m.requires("IOPaint") or []) if "extra ==" not in r and not re.match(r"(?i)(pillow|gradio)\b", r)))' > /tmp/iopaint-requirements.txt && \
+  /app/venv/bin/pip install --no-cache-dir -r /tmp/iopaint-requirements.txt "Pillow>=10" && \
   echo "**** cleanup ****" && \
   chown -R root:root /app && \
   chmod -R 755 /app && \
