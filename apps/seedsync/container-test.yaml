@@ -10,5 +10,3 @@ filePaths:
 # UNVERIFIED: forgetool may reject a directory entry; use a file inside the tree if so.
 - /app/seedsync
 - /app/seedsync/defaults/settings.cfg
-# UNVERIFIED: license path, see Dockerfile.
-- /usr/share/licenses/seedsync

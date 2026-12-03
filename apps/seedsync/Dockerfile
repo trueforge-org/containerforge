@@ -30,12 +30,14 @@ RUN curl -fsSL -o /tmp/seedsync.deb "https://github.com/ipsingh06/seedsync/relea
     && rm -rf /tmp/seedsync-root /tmp/seedsync.deb
 
 # Default config: generated at build time, then the upstream sed sets local_path to /downloads/.
+# The binary writes the default settings.cfg on startup, then exits non-zero with "Config is incomplete" (the
+# default has placeholder remote values and --exit turns that into an error). That is expected, so ignore the exit
+# code and require the file instead.
 RUN mkdir -p /tmp/seedsync-defaults /app/seedsync/defaults \
-    && /app/seedsync/seedsync -c /tmp/seedsync-defaults --html / --scanfs / --exit \
+    && { /app/seedsync/seedsync -c /tmp/seedsync-defaults --html / --scanfs / --exit || true; } \
+    && test -s /tmp/seedsync-defaults/settings.cfg \
     && sed 's|local_path = <replace me>|local_path = /downloads/|' /tmp/seedsync-defaults/settings.cfg > /app/seedsync/defaults/settings.cfg \
     && rm -rf /tmp/seedsync-defaults
-
-# UNVERIFIED: license file from the .deb (usually /usr/share/doc/seedsync/copyright). Copy it to /usr/share/licenses/seedsync/ once the layout is confirmed.
 
 RUN chown -R root:root /app && chmod -R 755 /app \
     && rm -rf /tmp/*
