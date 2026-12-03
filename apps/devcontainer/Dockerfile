@@ -108,7 +108,7 @@ ENV kubecolorVersion=0.9.0
 # renovate: datasource=github-releases depName=kubernetes-sigs/krew
 ENV krewVersion=0.5.0
 # renovate: datasource=github-releases depName=go-task/task
-ENV taskVersion=3.54.0
+ENV taskVersion=3.55.0
 # renovate: datasource=github-releases depName=cilium/cilium-cli
 ENV ciliumVersion=0.20.3
 # renovate: datasource=github-releases depName=cilium/hubble

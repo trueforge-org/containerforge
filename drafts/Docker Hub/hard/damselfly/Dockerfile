@@ -1,6 +1,6 @@
 
 # UNVERIFIED: no digest pinned for the .NET SDK image yet. Resolve it and pin it before merging.
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -20,7 +20,7 @@ RUN mkdir -p /out && \
     rm -f /out/onnxruntime_providers*.dll; \
   fi
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 ARG TARGETARCH

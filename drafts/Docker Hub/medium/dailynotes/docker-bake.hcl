@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=djedi/DailyNotes versioning=loose
-  default = "2026.10.29-00"
+  default = "2026.12.02-00"
 }
 
 variable "LICENSE" {

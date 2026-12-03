@@ -1,6 +1,6 @@
 # Build stage: upstream builds a static musl binary with Crystal on Alpine (see upstream docker/Dockerfile).
 # UNVERIFIED: the Crystal image digest must be pinned before merge.
-FROM 84codes/crystal:1.22.3-alpine@sha256:d9e3280376640951fae9ea65e3f406621f3949ef06d4b34ff46fb7d2c32e26d0 AS build
+FROM 84codes/crystal:1.22.3-alpine@sha256:07c333dac5370f1a4ad20953d544d9fa0053444e1abfd9f95661fda9e394cdee AS build
 
 ARG VERSION
 # UNVERIFIED: OpenSSL is built from source in upstream. Version 3.6.5 is from the pinned upstream
@@ -37,7 +37,7 @@ RUN mkdir -p /out && \
     crystal build ./src/invidious.cr --static --release --link-flags "-lxml2 -llzma -no-pie" -o /out/invidious
 
 # Final stage
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 USER root

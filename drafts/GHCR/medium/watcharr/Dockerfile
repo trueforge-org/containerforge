@@ -1,7 +1,7 @@
 
 # Build stage on the ubuntu base (Go 1.27.4 and node 26.13.1 are in the base).
 # UNVERIFIED: upstream v4.4.0 builds the UI with node:24 and the server on golang:1.27-alpine (musl).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS builder
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS builder
 
 ARG VERSION
 USER root
@@ -37,7 +37,7 @@ RUN cd /build/watcharr && \
   cd /out/watcharr/ui && \
   npm ci --omit=dev --ignore-scripts
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 USER root

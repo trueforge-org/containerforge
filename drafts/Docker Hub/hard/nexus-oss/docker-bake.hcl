@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=sonatype/nexus3 versioning=loose
-  default = "3.98.3"
+  default = "3.99.0"
 }
 
 // Sonatype build suffix of the download archive (3.98.3-01). Not in the Docker tag, so renovate does not track it.

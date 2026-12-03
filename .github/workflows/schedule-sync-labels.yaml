@@ -58,6 +58,7 @@ jobs:
             cp -aT ".shared-config/${path}" "${path}"
           done
           cp -aT ".shared-config/global-ci/schedule-sync-labels.yaml" ".github/workflows/schedule-sync-labels.yaml"
+          chmod +x .devcontainer/*.sh
           rm -rf .shared-config
 
       - name: Commit changes

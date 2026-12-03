@@ -1,7 +1,7 @@
 # hadolint ignore=DL3007
 # UNVERIFIED: base digest. Plan says f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a...; the digest used by every other app in apps/ is f01a4295f...
 # This draft uses the repo-wide digest. Confirm which one is the 26.04 image before merge.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS source
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS source
 
 ARG VERSION
 
@@ -14,7 +14,7 @@ RUN curl -fsSL "https://github.com/andrii-kryvoviaz/slink/archive/refs/tags/v${V
     rm -f /tmp/slink.tar.gz
 
 # ---------------------------------------------------------------------------
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS client
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS client
 
 ENV HOME=/tmp
 
@@ -38,7 +38,7 @@ RUN corepack enable && \
 # ---------------------------------------------------------------------------
 # UNVERIFIED: PHP 8.5 package names and the vips extension on ubuntu 26.04.
 # If there is no php8.5-vips package, build ext-vips with pecl in this stage and copy the .so.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS vendor
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS vendor
 
 ENV HOME=/tmp
 
@@ -67,7 +67,7 @@ RUN apt-get update && \
 # Caddy with xcaddy, same pattern as apps/caddy.
 # UNVERIFIED: the mercure module is included because the upstream image runs a Mercure hub on 8080.
 # Confirm against upstream docker/config/caddy before merge.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS caddy
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS caddy
 
 ARG TARGETARCH
 ARG CADDY_VERSION
@@ -82,7 +82,7 @@ RUN wget -O - "https://github.com/caddyserver/xcaddy/releases/download/v${XCADDY
     chmod 755 "/caddy-bin"
 
 # ---------------------------------------------------------------------------
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VALKEY_PACKAGE_VERSION
 
