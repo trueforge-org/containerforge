@@ -13,6 +13,8 @@ USER root
 # sqlite3@5 bundles node-gyp 8.x, whose gyp imports distutils (removed in Python 3.12+).
 # setuptools provides the distutils shim for the base Python that node-gyp runs; removed again after npm ci.
 # UNVERIFIED: the Node major in the base works with sqlite3@5 (upstream uses Node 23).
+# jsonwebtoken 9.0.2 -> jws 3 -> buffer-equal-constant-time reads SlowBuffer, which the bundled Node no longer has.
+# jsonwebtoken 9.0.3 uses jws 4, which does not, so it is installed over the lock's 9.0.2.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends build-essential; \
@@ -25,6 +27,7 @@ RUN set -eux; \
     cd /app/wdosg; \
     python3 -m pip install --no-cache-dir "setuptools<81"; \
     npm ci --omit=dev --no-audit --no-fund; \
+    npm install --omit=dev --no-audit --no-fund jsonwebtoken@9.0.3; \
     python3 -m pip uninstall -y setuptools; \
     cp LICENSE /usr/share/licenses/wdosg/LICENSE; \
     chown -R root:root /app; \
