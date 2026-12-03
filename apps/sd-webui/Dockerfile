@@ -1,10 +1,9 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
 ARG VERSION
-# Git refs for CLIP and open_clip. The plan does not name them, so they have no default and
-# the build fails until they are set to pinned commits (UNVERIFIED values, not invented here).
-ARG CLIP_PKG_REF
-ARG OPENCLIP_PKG_REF
+# Git refs for CLIP and open_clip, the same commits that upstream v1.10.1 pins in modules/launch_utils.py.
+ARG CLIP_PKG_REF=d50d76daa670286dd6cacf3bcd80b5e4823fc8e1
+ARG OPENCLIP_PKG_REF=bb6e834e9c70d9c27d0dc3ecedeebeaeb1ffad6b
 USER root
 
 # /app is read-only at runtime. Caches and HOME go to /tmp, data and outputs to /config.
@@ -50,9 +49,7 @@ RUN set -eux; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/openai/CLIP.git@${CLIP_PKG_REF}"; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/mlfoundations/open_clip.git@${OPENCLIP_PKG_REF}"
 
-# Licence from the upstream tarball (AGPL-3.0; upstream LICENSE.txt).
 RUN set -eux; \
-    install -D -m 0644 /app/stable-diffusion-webui/LICENSE.txt /usr/share/licenses/sd-webui/LICENSE.txt; \
     chmod -R a+rX /app; \
     rm -rf /tmp/*
 
