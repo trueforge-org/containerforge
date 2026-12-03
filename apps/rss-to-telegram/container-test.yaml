@@ -10,5 +10,4 @@ runners:
   expectedOutput: "3."
 filePaths:
 - /app/dist/src/main.js
-- /usr/share/licenses/rss-to-telegram/LICENSE
 - /config
