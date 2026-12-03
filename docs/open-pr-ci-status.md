@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 230 |
+| retry | 231 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 159 |
+| failed - run | 158 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5663 | feat(leaf2mqtt): add leaf2mqtt image | retry | fix pushed (b680095), rerun CI |
 | #5652 | feat(hasty-paste): add hasty-paste image | retry | fix pushed (d45cb30), rerun CI |
 | #5438 | feat(kiwix-serve): add kiwix-serve image | retry | fix pushed (0ccad06), rerun CI |
 | #5638 | feat(commento-plusplus): add commento-plusplus image | retry | fix pushed (72a5d68), rerun CI |
@@ -672,7 +673,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5682 feat(retrobot): add retrobot image — failing: Build retrobot / Test (linux/amd64), Build retrobot / Test (linux/arm64), Build retrobot / Gate — run (high): "/start.sh: line 5: DISCORD_TOKEN: DISCORD_TOKEN is required (the Discord bot token)"
 - #5673 feat(minecraft-java): add minecraft-java image — failing: Build minecraft-java / Test (linux/amd64), Build minecraft-java / Test (linux/arm64), Build minecraft-java / Gate — run (medium): arm64: "The Minecraft EULA is not accepted. Set EULA=TRUE"; amd64 log has only a registry EOF during manifest pull
 - #5667 feat(maintainerr): add maintainerr image — failing: Build maintainerr / Test (linux/amd64), Build maintainerr / Test (linux/arm64), Build maintainerr / Gate — run (high): Nest ERROR: QueryFailedError: SqliteError: no such table: log_settings; container exited with code 1
-- #5663 feat(leaf2mqtt): add leaf2mqtt image — failing: Build leaf2mqtt / Test (linux/amd64), Build leaf2mqtt / Test (linux/arm64), Build leaf2mqtt / Gate — run (high): "SEVERE: LEAF_USERNAME and LEAF_PASSWORD environment variables must be set." (container exited with code 1)
 - #5661 feat(kromgo): add kromgo image — failing: Build kromgo / Test (linux/amd64), Build kromgo / Test (linux/arm64), Build kromgo / Gate — run (high): arm64: kromgo "reading config file: open /config/config.yaml: no such file or directory"; amd64 image-not-found at create
 - #5658 feat(jts3servermod): add jts3servermod image — failing: Build jts3servermod / Test (linux/amd64), Build jts3servermod / Test (linux/arm64), Build jts3servermod / Gate — run (high): bot1: java.net.UnknownHostException: ts3.server.net; "Stopping all bots"; container exited with code 0
 - #5649 feat(gamevault-backend): add gamevault-backend image — failing: Build gamevault-backend / Test (linux/amd64), Build gamevault-backend / Test (linux/arm64), Build gamevault-backend / Gate — run (high): "Error: EACCES: permission denied, mkdir '/logs/'" then Node exits
