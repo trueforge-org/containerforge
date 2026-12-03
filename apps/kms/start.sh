@@ -4,7 +4,7 @@ set -euo pipefail
 IP="${IP:-::}"
 PORT="${PORT:-1688}"
 
-args=(-u /app/py-kms/pykms_Server.py "${IP}" "${PORT}")
+args=(-u pykms_Server.py "${IP}" "${PORT}")
 
 # Pass an option only when its value is not empty, as docker/start.py does.
 add_opt() {
@@ -26,5 +26,5 @@ add_opt -S "${LOGSIZE:-}"
 add_opt -e "${EPID:-}"
 
 # UNVERIFIED: start.py's DUALSTACK and entrypoint.py behaviour are not reproduced; single address only.
-cd /app/py-kms
+cd /app/py-kms/py-kms
 exec /app/venv/bin/python "${args[@]}"
