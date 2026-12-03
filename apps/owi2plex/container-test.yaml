@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 180
+# No tcp or http probes: the image exposes no ports.
+# Runner: the wheel installs owi2plex.py and version.py as scripts into /app/venv/bin, not into site-packages, so that directory is put on sys.path before the import. Importing does not run main() or write a log file.
+runners:
+- entrypoint: /app/venv/bin/python
+  cmd: "-c __import__('sys').path.insert(0,'/app/venv/bin');print(__import__('owi2plex').__version__)"
+  expectedOutput: 0.1a14
+
+mainRunner:
+  enabled: false
+
+filePaths:
+- /app/venv/bin/owi2plex
+- /usr/local/bin/supercronic
+- /defaults/crontab
+- /defaults/cronjob.sh
