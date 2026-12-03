@@ -28,7 +28,7 @@ RUN echo "**** download photo-stream ****" && \
 RUN echo "**** build site ****" && \
     cd /tmp/src && \
     sed -i '/^ruby /d' Gemfile && \
-    bundle install && \
+    bundle update --conservative jekyll && \
     bundle exec jekyll build --destination /tmp/site && \
     rm -rf /tmp/gems /tmp/bundle /tmp/bundle-config
 
