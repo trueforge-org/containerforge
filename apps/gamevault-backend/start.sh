@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# UNVERIFIED: upload and log directory env names; point them at /config once confirmed from source
-# Env names from the TrueCharts chart; defaults keep all writes under /config.
+# Env names as read by upstream src/configuration.ts; defaults keep all writes under /config.
 export VOLUMES_FILES="${VOLUMES_FILES:-/config/files}"
-export VOLUMES_IMAGES="${VOLUMES_IMAGES:-/config/media}"
-export VOLUMES_LOG="${VOLUMES_LOG:-/config/logs}"
+export VOLUMES_MEDIA="${VOLUMES_MEDIA:-/config/media}"
+export VOLUMES_LOGS="${VOLUMES_LOGS:-/config/logs}"
 export DB_SYSTEM="${DB_SYSTEM:-POSTGRESQL}"
 export DB_PORT="${DB_PORT:-5432}"
 export DB_DATABASE="${DB_DATABASE:-gamevault}"
 export DB_USERNAME="${DB_USERNAME:-gamevault}"
-mkdir -p "${VOLUMES_FILES}" "${VOLUMES_IMAGES}" "${VOLUMES_LOG}"
+mkdir -p "${VOLUMES_FILES}" "${VOLUMES_MEDIA}" "${VOLUMES_LOGS}"
 
 export SERVER_PORT="${SERVER_PORT:-8080}"
 
