@@ -37,6 +37,9 @@ RUN echo "*** Installing Python dependencies ***" && \
   /app/venv/bin/pip install --no-cache-dir pipenv && \
   cd /tmp/src && \
   /app/venv/bin/pipenv requirements > /tmp/requirements.txt && \
+  # the Pipfile.lock pins lxml 5.3.0 and pillow 10.4.0 have no cp315 wheels and fail to build from source on Python 3.15 (lxml C API changes, pillow needs libjpeg headers); use the first releases with cp315 wheels for amd64 and arm64
+  sed -i -E 's/^lxml==[^ ;]+/lxml==6.2.1/; s/^pillow==[^ ;]+/pillow==13.0.0/' /tmp/requirements.txt && \
+  grep -E '^(lxml|pillow)==' /tmp/requirements.txt && \
   /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
 
 # TwitchDownloaderCLI, as docker/fetch-tdl.sh does it. No checksum is published in that script.
@@ -86,8 +89,6 @@ RUN echo "*** Installing runtime packages ***" && \
 COPY --from=build /app/venv /app/venv
 COPY --from=build /tmp/src/ /app/livestreamdvr/
 COPY --from=build /usr/local/bin/TwitchDownloaderCLI /usr/local/bin/TwitchDownloaderCLI
-# UNVERIFIED: the zip ships a LICENSE. If it does not, use the repo LICENSE (MIT).
-COPY --from=build /tmp/src/LICENSE /usr/share/licenses/livestreamdvr/LICENSE
 
 RUN echo "*** Redirecting data to /config ***" && \
   rm -rf /app/livestreamdvr/data && \
