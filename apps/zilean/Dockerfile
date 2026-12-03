@@ -41,17 +41,23 @@ WORKDIR /app
 COPY --from=build /out /app
 COPY --from=build /src/requirements.txt /tmp/requirements.txt
 
-# UNVERIFIED: the libpython shared library package name for Ubuntu 26.04 and the pinned pip packages (loguru, rich, rank-torrent-name) install.
+# libpython3.14 is installed explicitly so the purge below keeps the shared library the .NET host loads.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
+        build-essential \
         python3 \
+        python3-dev \
         python3-pip \
-        libpython3-stdlib && \
-    pip3 install --no-cache-dir --break-system-packages --target /app/python -r /tmp/requirements.txt && \
+        libpython3-stdlib \
+        libpython3.14 && \
+    grep -v '^rank-torrent-name' /tmp/requirements.txt > /tmp/requirements-base.txt && \
+    pip3 install --no-cache-dir --break-system-packages --target /app/python -r /tmp/requirements-base.txt && \
+    pip3 install --no-cache-dir --break-system-packages --no-deps --target /app/python rank-torrent-name==1.5.3 && \
+    pip3 install --no-cache-dir --break-system-packages --target /app/python \
+        "parsett>=1.2.5,<2.0.0" "pydantic>=2.6.3,<3.0.0" "regex>=2023.12.25,<2024.0.0" "levenshtein>=0.27.3,<0.28" && \
+    apt-get purge -y --auto-remove build-essential python3-dev && \
     python3 -c 'import os, sysconfig, sys; sys.exit(0 if os.path.isfile(os.path.join(sysconfig.get_config_var("LIBDIR"), sysconfig.get_config_var("INSTSONAME"))) else 1)' && \
     rm -rf /app/data && ln -s /config /app/data && \
-    mkdir -p /usr/share/licenses/zilean && \
-    printf '%s\n' "Zilean ${VERSION}" "Source: https://github.com/iPromKnight/zilean" "License: not stated in the upstream repository (UNVERIFIED, see docker-bake.hcl)." > /usr/share/licenses/zilean/NOTICE && \
     chown -R root:root /app && chmod -R a+rX /app && \
     apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/*
 
