@@ -1,5 +1,5 @@
 # Build stage: compile the Angular UI and the Spring Boot jar (the UI is bundled into the jar as static resources).
-# Only the jar, the unrar helper and the LICENSE are copied into the runtime image.
+# Only the jar, and the unrar helper are copied into the runtime image.
 # hadolint ignore=DL3007
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS builder
 
@@ -64,7 +64,6 @@ ENV JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:+UseCompactObjectHeaders -XX:+UseStringD
 USER root
 
 COPY --from=builder /build/app.jar /app/app.jar
-COPY --from=builder /src/LICENSE /usr/share/licenses/booklore/LICENSE
 COPY --from=builder /src/docker/unrar/unrar-${TARGETARCH} /usr/local/bin/unrar
 
 # The app hard-codes /app/data and /bookdrop. Link them into /config at build time, so the

@@ -1,10 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
 # narrowed: requires external mariadb; full functional test not feasible in single-container suite.
-# The container exits without DATABASE_PASSWORD, so no tcp or http probe on 6060 here. Run the probe by hand with a real MariaDB.
+# start.sh exits without DATABASE_PASSWORD and the test cannot set env, so the main runner is
+# disabled and no tcp or http probe on 6060 is possible here. Run the probe by hand with a real MariaDB.
 timeoutSeconds: 300
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: head -n 1 /start.sh
+  expectedOutput: '#!/bin/sh'
+- entrypoint: /start.sh
+  expectedOutput: DATABASE_PASSWORD is required
+  exitCode: 2
 filePaths:
 - /app/app.jar
 - /usr/local/bin/unrar
-- /usr/share/licenses/booklore/LICENSE
 - /start.sh

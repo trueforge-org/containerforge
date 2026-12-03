@@ -13,6 +13,7 @@
   "deps-not-narrowed:xbackbone",
   "port-no-probe:airsonic-advanced:4041",
   "port-no-probe:autoscan:3030",
+  "port-no-probe:booklore:6060",
   "port-no-probe:bookstack:443",
   "port-no-probe:bookstack:80",
   "port-no-probe:caddy:8443",
