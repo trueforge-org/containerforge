@@ -7,7 +7,6 @@ ARG COMSKIP_SHA256
 ARG COMCHAP_COMMIT
 USER root
 
-# UNVERIFIED: package names on 26.04 (libsdl1.2-dev, libargtable2-dev); check with apt-cache.
 RUN echo "*** Installing build dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -21,7 +20,7 @@ RUN echo "*** Installing build dependencies ***" && \
     libavcodec-dev \
     libavformat-dev \
     libavutil-dev \
-    libsdl1.2-dev \
+    libswscale-dev \
     libtool-bin \
     pkg-config && \
   apt-get clean && \
@@ -38,7 +37,7 @@ RUN echo "*** Building Comskip V${VERSION} ***" && \
   tar -xzf /tmp/comskip.tar.gz -C /build/comskip --strip-components=1 && \
   cd /build/comskip && \
   ./autogen.sh && \
-  ./configure --prefix=/usr/local && \
+  ./configure --prefix=/usr/local --disable-gui && \
   make -j"$(nproc)" && \
   make DESTDIR=/out install
 
@@ -61,11 +60,6 @@ RUN echo "*** Building comchap ***" && \
   install -D -m 0755 comchap /out/usr/local/bin/comchap && \
   install -D -m 0755 comcut /out/usr/local/bin/comcut
 
-RUN echo "*** Collecting licenses ***" && \
-  mkdir -p /out/usr/share/licenses/post-recording && \
-  find /build/comskip -maxdepth 1 -type f \( -iname 'COPYING*' -o -iname 'LICENSE*' \) \
-    -exec cp {} /out/usr/share/licenses/post-recording/ \;
-
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
@@ -79,14 +73,12 @@ RUN echo "*** Installing runtime packages ***" && \
     ffmpeg \
     inotify-tools \
     libargtable2-0 \
-    libsdl1.2debian \
     mediainfo \
     tcl && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /out/usr/local/ /usr/local/
-COPY --from=build /out/usr/share/licenses/post-recording/ /usr/share/licenses/post-recording/
 
 ENV HOME=/config \
     TMPDIR=/tmp
