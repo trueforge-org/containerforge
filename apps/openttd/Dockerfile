@@ -23,7 +23,7 @@ RUN echo "*** Installing OpenTTD ${VERSION} ***" && \
     tar -xJf /tmp/openttd.tar.xz -C /app/openttd --strip-components=1 && \
     rm /tmp/openttd.tar.xz && \
     echo "*** Installing license ***" && \
-    install -D -m0644 /app/openttd/COPYING /usr/share/licenses/openttd/COPYING ; \
+    install -D -m0644 /app/openttd/COPYING.md /usr/share/licenses/openttd/COPYING ; \
   else \
     echo "arm64 build not implemented yet" && exit 1 ; \
   fi
