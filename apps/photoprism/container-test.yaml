@@ -10,4 +10,5 @@ http:
   path: /api/v1/status
 filePaths:
 - /opt/photoprism/bin/photoprism
-- /opt/photoprism/assets
+runners:
+- entrypoint: test -d /opt/photoprism/assets
