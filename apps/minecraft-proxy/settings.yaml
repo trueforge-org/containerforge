@@ -5,9 +5,8 @@ ports:
   - port: 25577
     protocol: tcp
     required: true
-  - port: 25565
-    protocol: tcp
-    required: false
+  # Velocity (TYPE=VELOCITY) listens on 25565 instead of 25577; the image EXPOSEs it, but it is not declared here
+  # because the default BungeeCord start serves only 25577 and the test runs without environment variables.
 env:
   - name: TYPE
     default: "BUNGEECORD"

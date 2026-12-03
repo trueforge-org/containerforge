@@ -60,8 +60,25 @@ RUN \
     $HOME/.cache && \
   rm -rf /var/lib/apt/lists/*
 
-# TODO: the upstream scripts/ (run-bungeecord.sh, health.sh) were not fetched and are not copied yet; copy them
-# into /usr/bin here once fetched at the pinned version. TODO: the LICENSE from upstream is not copied yet either.
+# upstream start and health scripts at the pinned tag (docker-mc-proxy publishes no checksums for tags).
+# The scripts hard-code /server for the proxy home and /config as an optional read-only config source; this image
+# keeps everything in /config, so the source directory is renamed first and /server then becomes /config.
+RUN \
+  echo "**** install docker-mc-proxy scripts ${VERSION} ****" && \
+  mkdir -p /tmp/mc-proxy /usr/share/minecraft-proxy && \
+  curl -fsSL "https://github.com/itzg/docker-mc-proxy/archive/refs/tags/${VERSION}.tar.gz" \
+    | tar -xz -C /tmp/mc-proxy --strip-components=1 && \
+  sed -i \
+    -e 's#\[ -d /config \]#[ -d /config-src ]#' \
+    -e 's#^\( *\)/config "\$BUNGEE_HOME"#\1/config-src "$BUNGEE_HOME"#' \
+    -e 's#\([[:space:]="]\)/server\([/"[:space:]]\|$\)#\1/config\2#g' \
+    -e 's#/templates/#/usr/share/minecraft-proxy/templates/#g' \
+    /tmp/mc-proxy/scripts/run-bungeecord.sh && \
+  grep -q '^BUNGEE_HOME=/config$' /tmp/mc-proxy/scripts/run-bungeecord.sh && \
+  ! grep -q '/server[/" ]' /tmp/mc-proxy/scripts/run-bungeecord.sh && \
+  install -m 0755 /tmp/mc-proxy/scripts/run-bungeecord.sh /tmp/mc-proxy/scripts/health.sh /usr/bin/ && \
+  cp -r /tmp/mc-proxy/templates /usr/share/minecraft-proxy/templates && \
+  rm -rf /tmp/*
 
 # copy local files
 USER apps

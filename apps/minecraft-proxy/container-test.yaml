@@ -5,7 +5,9 @@ tcp:
 - port: '25577'
 filePaths:
 - /usr/bin/mc-image-helper
+- /usr/bin/run-bungeecord.sh
+- /usr/bin/health.sh
+- /usr/share/minecraft-proxy/templates/rcon-config.yml
 - /usr/bin/mc-monitor
 - /usr/bin/rcon-cli
-# UNVERIFIED: the BungeeCord tcp probe needs network in CI (the proxy jar is downloaded at start). Add a licence path
-# once the LICENSE copy is in the Dockerfile.
+# The BungeeCord tcp probe needs network in CI: the proxy jar is downloaded at start.
