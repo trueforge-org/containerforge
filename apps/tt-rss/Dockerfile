@@ -41,6 +41,12 @@ RUN echo "**** fetch tt-rss source ****" && \
 
 COPY --chmod=0644 defaults/www.conf /etc/php/8.5/fpm/pool.d/www.conf
 
+# The global error_log defaults to /var/log/php8.5-fpm.log, which the apps user cannot write. Send master logs to stderr.
+RUN sed -i \
+    -e 's|^;\?error_log =.*|error_log = /proc/self/fd/2|' \
+    -e 's|^;\?pid =.*|pid = /tmp/php-fpm.pid|' \
+    /etc/php/8.5/fpm/php-fpm.conf
+
 RUN chown -R apps:apps /app && \
   chmod -R 755 /app
 
