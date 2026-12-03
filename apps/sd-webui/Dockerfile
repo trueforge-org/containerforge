@@ -42,8 +42,12 @@ RUN set -eux; \
 # /usr/local/lib/python3.10 and must be re-checked against the venv's gradio before it is added back.
 # Pillow 9.5.0 has no Python 3.15 wheel and its sdist setup.py fails on Python 3.13+ (locals() after exec).
 # 10.4.0 is the newest release that gradio 3.41.2 (pillow<11) accepts and it reads its version without exec.
+# numpy, scikit-image, safetensors, transformers and pillow-avif-plugin pins have no Python 3.15 wheels and their sdists
+# fail to compile (scikit-image 0.21 pythran needs C++17), so they become minimum versions and pip picks 3.15 wheels.
 RUN set -eux; \
     sed -i 's/^Pillow==9\.5\.0/Pillow==10.4.0/' /app/stable-diffusion-webui/requirements_versions.txt; \
+    sed -i -E 's/^(numpy|scikit-image|safetensors|transformers|pillow-avif-plugin)==/\1>=/' /app/stable-diffusion-webui/requirements_versions.txt; \
+    grep -q '^scikit-image>=' /app/stable-diffusion-webui/requirements_versions.txt; \
     grep -q '^Pillow==10\.4\.0' /app/stable-diffusion-webui/requirements_versions.txt; \
     /app/venv/bin/pip install --no-cache-dir -r /app/stable-diffusion-webui/requirements_versions.txt; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/openai/CLIP.git@${CLIP_PKG_REF}"; \
