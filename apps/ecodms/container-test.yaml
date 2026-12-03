@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 300
+tcp:
+- port: '8080'
+- port: '8180'
+- port: '17001'
+http:
+- port: '8080'
+  path: /
+filePaths:
+- /opt/ecodms/ecodmsserver/DMSService
+- /opt/ecodms/ecodmsserver/DMSServer.jar
+- /opt/ecodms/ecodmsserver/Java/bin/java
+- /opt/ecodms/create_db.sql
+- /usr/lib/postgresql/16/bin/postgres
