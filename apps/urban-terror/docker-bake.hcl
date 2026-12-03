@@ -5,15 +5,13 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: no versioned release source. 4.3 is the game version from the upstream download path (urt/43).
-  // No renovate annotation until a versioned source exists.
-  default = "4.3"
+  // No renovate annotation: the game has no versioned release feed. 4.3.4 is the latest full release (UrbanTerror434_full.zip).
+  default = "4.3.4"
 }
 
 variable "SHA256" {
-  // UNVERIFIED: placeholder. Compute the sha256 of UrbanTerror43_ded.tar.gz once and pin it here.
-  // The build fails until this is set.
-  default = "UNVERIFIED-COMPUTE-SHA256"
+  // sha256 of UrbanTerror434_full.zip from mirror2.urbanterror.info.
+  default = "716669cc6c525663b791852e51ff9c94d96f382be39279dab6084dddacb5a4e7"
 }
 
 variable "LICENSE" {
