@@ -16,7 +16,7 @@ RUN \
   mkdir -p /tmp/go-playground && \
   curl -fL -o \
     /tmp/src.tar.gz \
-    "https://github.com/x1unix/go-playground/archive/refs/tags/${VERSION}.tar.gz" && \
+    "https://github.com/x1unix/go-playground/archive/refs/tags/v${VERSION}.tar.gz" && \
   tar xzf \
     /tmp/src.tar.gz -C \
     /tmp/go-playground --strip-components=1
@@ -29,7 +29,13 @@ RUN \
     VITE_VERSION="${VERSION}" \
     VITE_GITHUB_URL="https://github.com/x1unix/go-playground" \
     VITE_WASM_API_VER="${WASM_API_VER}" \
-    VITE_WASM_BASE_URL=/wasm && \
+    VITE_WASM_BASE_URL=/wasm \
+    COREPACK_HOME=/tmp/corepack && \
+  # upstream pins yarn 4 via package.json "packageManager"; the image only ships yarn 1
+  # the base Node no longer bundles corepack, so it is installed from npm first
+  # renovate: datasource=npm depName=corepack
+  npm install -g --force corepack@0.36.0 && \
+  corepack enable && \
   yarn install --silent && \
   yarn build
 
@@ -79,9 +85,6 @@ ENV GOROOT=/usr/local/go \
     APP_GTAG_ID=""
 
 COPY --from=build /app/go-playground/ /app/go-playground/
-
-# add license from the build stage
-COPY --from=build /tmp/go-playground/LICENSE /usr/share/licenses/go-playground/LICENSE
 
 # add local files
 USER apps
