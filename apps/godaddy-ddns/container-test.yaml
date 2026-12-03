@@ -5,3 +5,10 @@
 filePaths:
 - /app/bin/godaddy-publicip-updater.py
 - /app/venv/bin/python
+# With no settings, start.sh prints "missing required setting(s)" to stderr and then sleeps forever,
+# so stop it with timeout (exit 124) after the message is printed.
+runners:
+- entrypoint: timeout
+  cmd: 5 /start.sh
+  exitCode: 124
+  expectedOutput: "missing required setting(s)"
