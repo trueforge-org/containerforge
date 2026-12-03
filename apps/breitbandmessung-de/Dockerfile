@@ -21,7 +21,7 @@ USER root
 
 # fetch the upstream script, install its locked JS dependencies
 # UNVERIFIED: whether yarn is present in the base image; otherwise npm installs it
-RUN mkdir -p /app /usr/share/licenses/breitbandmessung-de \
+RUN mkdir -p /app \
  && curl -fsSL "https://github.com/shneezin/breitbandmessung-node/archive/${VERSION}.tar.gz" \
       | tar xz -C /app --strip-components=1 \
  && cd /app \
@@ -34,24 +34,19 @@ RUN mkdir -p /app /usr/share/licenses/breitbandmessung-de \
 RUN npx --yes "playwright@${PLAYWRIGHT_VERSION}" install --with-deps chromium \
  && ln -s "$(find /app/browsers -type f -name chrome -path '*chrome-linux*' | head -n1)" /usr/local/bin/chromium
 
-# supercronic for scheduled runs
-# UNVERIFIED: arm64 sha1 is not recorded yet; the build fails closed until it is added
+# supercronic for scheduled runs; checksums are sha256 of the v0.2.52 release assets, bump them with SUPERCRONIC_VERSION
 RUN case "${TARGETARCH}" in \
-      amd64) SUPERCRONIC_SHA1=1692066e350a88ff4d7d6474fe3c7a6c41ec5e89 ;; \
-      *) echo "supercronic sha1 not recorded for ${TARGETARCH}" >&2; exit 1 ;; \
+      amd64) SUPERCRONIC_SHA256=e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f ;; \
+      arm64) SUPERCRONIC_SHA256=24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d ;; \
+      *) echo "supercronic sha256 not recorded for ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
  && curl -fsSL -o /usr/local/bin/supercronic \
       "https://github.com/aptible/supercronic/releases/download/v${SUPERCRONIC_VERSION}/supercronic-linux-${TARGETARCH}" \
- && echo "${SUPERCRONIC_SHA1}  /usr/local/bin/supercronic" | sha1sum -c - \
+ && echo "${SUPERCRONIC_SHA256}  /usr/local/bin/supercronic" | sha256sum -c - \
  && chmod 755 /usr/local/bin/supercronic
 
-RUN printf '%s\n' \
-      "breitbandmessung-node (${VERSION}): MIT, per package.json (no LICENSE file upstream)" \
-      "supercronic ${SUPERCRONIC_VERSION}: MIT" \
-      "Chromium: see the notices shipped with the Playwright browser install" \
-      > /usr/share/licenses/breitbandmessung-de/NOTICE \
- && chown -R root:root /app /usr/share/licenses/breitbandmessung-de \
- && chmod -R 755 /app /usr/share/licenses/breitbandmessung-de \
+RUN chown -R root:root /app \
+ && chmod -R 755 /app \
  && rm -rf /tmp/* /var/lib/apt/lists/*
 
 # run as 568
