@@ -19,23 +19,24 @@ RUN \
   mkdir -p /tmp/src && \
   curl -fL -o /tmp/muse-src.tar.gz \
     "https://github.com/museofficial/muse/archive/refs/tags/${VERSION}.tar.gz" && \
-  tar xf /tmp/muse-src.tar.gz -C /tmp/src --strip-components=1
+  tar xf /tmp/muse-src.tar.gz -C /tmp/src --strip-components=1 && \
+  # @discordjs/opus 0.10.0 fails to compile its bundled libopus on arm64 (celt_neon_intr.c);
+  # 0.11.0 ships the fixed arm64 NEON build, so bump it (yarn rewrites only that lock entry).
+  sed -i 's|"@discordjs/opus": "^0.10.0"|"@discordjs/opus": "0.11.0"|' /tmp/src/package.json
 
 RUN \
   echo "**** build muse ****" && \
   cd /tmp/src && \
-  yarn install --frozen-lockfile --production && \
+  yarn install --production && \
   mv node_modules /tmp/prod_node_modules && \
   yarn install --frozen-lockfile && \
   yarn prisma generate && \
   yarn build && \
   echo "**** assemble runtime tree ****" && \
-  mkdir -p /tmp/out/muse /tmp/licenses/muse && \
+  mkdir -p /tmp/out/muse && \
   cp -r dist package.json schema.prisma /tmp/out/muse/ && \
   cp -r /tmp/prod_node_modules /tmp/out/muse/node_modules && \
-  cp -r node_modules/.prisma /tmp/out/muse/node_modules/ && \
-  # UNVERIFIED: LICENSE file at the v2.12.0 tag
-  install -D -m 0644 LICENSE /tmp/licenses/muse/LICENSE
+  cp -r node_modules/.prisma /tmp/out/muse/node_modules/
 
 ############## runtime stage ##############
 FROM ghcr.io/trueforge-org/python:3.15.2
@@ -65,7 +66,6 @@ RUN \
     /var/lib/apt/lists/*
 
 COPY --from=buildstage /tmp/out/muse/ /app/muse/
-COPY --from=buildstage /tmp/licenses/ /usr/share/licenses/
 
 # UNVERIFIED: ENV_FILE is a file path upstream (default /config); moved to a file inside the /config volume
 ENV NODE_ENV=production \

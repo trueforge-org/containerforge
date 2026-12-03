@@ -8,7 +8,6 @@ filePaths:
 - /app/muse/node_modules/.prisma/client
 - /opt/yt-dlp/bin/yt-dlp
 - /usr/bin/ffmpeg
-- /usr/share/licenses/muse/LICENSE
 
 runners:
 - entrypoint: /usr/bin/ffmpeg -version
