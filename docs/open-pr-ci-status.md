@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 222 |
+| retry | 223 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 167 |
+| failed - run | 166 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5481 | feat(survivethenights): add survivethenights image | retry | fix pushed (4442f50), rerun CI |
 | #5374 | feat(vikunja): add vikunja image | retry | fix pushed (0323c0b), rerun CI |
 | #5654 | feat(homepage): add homepage image | retry | fix pushed (9e6a5ce), rerun CI |
 | #5608 | feat(wekan): add wekan image | retry | fix pushed (1e2bf74), rerun CI |
@@ -706,7 +707,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5444 feat(memories-of-mars): add memories-of-mars image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): "Error: STEAM_APP_IDS is required"; container exited code 1
 - #5458 feat(openttd): add openttd image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 3979/tcp) — run (high): "libgomp.so.1: cannot open shared object file: No such file or directory" from /app/openttd/openttd
 - #5462 feat(plextraktsync): add plextraktsync image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "Error: Program requested terminal, No terminal is connected: EOF when reading a line"; container exited with code 1
-- #5481 feat(survivethenights): add survivethenights image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): "Error: STEAM_APP_IDS is required (Steam dedicated server app ID)." (container exited with code 1)
 - #5539 feat(lingva): add lingva image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): Lingva server starts then TypeError: Cannot read properties of undefined (reading 'prototype') in jsonwebtoken; Node crash
 - #5574 feat(protonmail-bridge): add protonmail-bridge image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "chmod: changing permissions of '/config/.gnupg': Operation not permitted"; container exited code 1
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
