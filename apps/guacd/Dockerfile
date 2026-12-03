@@ -31,24 +31,22 @@ RUN set -eux; \
   cd "/tmp/guacamole-server-${VERSION}"; \
   ./configure --prefix=/usr/local --disable-guaclog --disable-guacenc CFLAGS="-g -O2 -Wno-error -Wno-deprecated-declarations"; \
   make -j"$(nproc)"; \
-  make install DESTDIR=/target; \
-  install -D -m 0644 LICENSE /target/usr/share/licenses/guacd/LICENSE; \
-  install -D -m 0644 NOTICE /target/usr/share/licenses/guacd/NOTICE
+  make install DESTDIR=/stage
 
 # Derive the runtime packages from the staged binaries with ldd, instead of hard-coding library package names.
 # LD_LIBRARY_PATH points at the staged libguac. A missing library fails the build.
 RUN set -eux; \
-  export LD_LIBRARY_PATH=/target/usr/local/lib; \
-  for f in $(find /target -type f \( -name guacd -o -name 'libguac*.so*' -o \( -path '*freerdp3*' -name '*guac*.so' \) \)); do \
+  export LD_LIBRARY_PATH=/stage/usr/local/lib; \
+  for f in $(find /stage -type f \( -name guacd -o -name 'libguac*.so*' -o \( -path '*freerdp3*' -name '*guac*.so' \) \)); do \
     ldd "$f" > /tmp/ldd.out || true; \
     if grep -q 'not found' /tmp/ldd.out; then cat /tmp/ldd.out; exit 1; fi; \
     awk '/=>/ && $3 ~ /^\//{print $3}' /tmp/ldd.out; \
   done | sort -u > /tmp/libs.txt; \
   : > /tmp/deps.txt; \
   while read -r lib; do \
-    case "$lib" in /target/*) continue ;; esac; \
+    case "$lib" in /stage/*) continue ;; esac; \
     dpkg -S "$(readlink -f "$lib")" | cut -d: -f1; \
-  done < /tmp/libs.txt | sort -u > /target/deps.txt; \
+  done < /tmp/libs.txt | sort -u > /stage/deps.txt; \
   rm -f /tmp/ldd.out /tmp/libs.txt /tmp/deps.txt; \
   rm -rf /tmp/gs.tgz "/tmp/guacamole-server-${VERSION}"
 
@@ -57,7 +55,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-COPY --from=build /target/ /
+COPY --from=build /stage/ /
 
 # Runtime packages from the ldd step, plus fonts and ghostscript as upstream ships for terminal and PDF use.
 # UNVERIFIED: fonts-dejavu-core, fonts-liberation and ghostscript package names on resolute.
