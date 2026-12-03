@@ -4,5 +4,8 @@ ports:
   dns: 5353
   http: 4000
 
-# Cache lives in /tmp (ephemeral), never in /config.
-cachePath: /tmp/blocky-cache
+# Blocky refuses to start without at least one default upstream resolver.
+upstreams:
+  groups:
+    default:
+      - 1.1.1.1
