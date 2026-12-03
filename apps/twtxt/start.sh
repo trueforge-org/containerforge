@@ -5,6 +5,5 @@ set -euo pipefail
 mkdir -p /config/feeds
 cd /config
 
-# UNVERIFIED: twtd flags, config file path and data dir (upstream used /data and /config/feeds).
-# Check `twtd --help` in the built image and remap the data dir to /config.
-exec /app/twtd
+# yarnd (successor of twtd) stores data in ./data and ./yarn.db relative to the working directory.
+exec /app/yarnd
