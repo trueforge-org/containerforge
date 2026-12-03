@@ -31,7 +31,7 @@ RUN \
   yarn build && \
   echo "**** assemble runtime tree ****" && \
   mkdir -p /tmp/out/muse /tmp/licenses/muse && \
-  cp -r dist package.json prisma /tmp/out/muse/ && \
+  cp -r dist package.json schema.prisma /tmp/out/muse/ && \
   cp -r /tmp/prod_node_modules /tmp/out/muse/node_modules && \
   cp -r node_modules/.prisma /tmp/out/muse/node_modules/ && \
   # UNVERIFIED: LICENSE file at the v2.12.0 tag
