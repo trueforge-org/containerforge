@@ -2,9 +2,8 @@
 # whether the tarball already contains the built frontend, and the jbig2enc package (not added yet).
 
 ARG VERSION=3.5.1
-# Pin the SHA-256 of the release tarball (self-computed, no checksum is published). Empty on purpose:
-# the build fails until the value is pinned.
-ARG SOURCE_SHA256=""
+# SHA-256 of the v3.5.1 release tarball, taken from the GitHub release asset digest (no checksum file is published).
+ARG SOURCE_SHA256="51fcc4e9ca436c46b3253fa84e90a5392625213ce09ce301cbcded679f2009cb"
 
 # Source stage: download the release tarball once and verify it.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS source
