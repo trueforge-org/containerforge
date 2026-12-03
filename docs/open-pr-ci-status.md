@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 143 |
+| retry | 145 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 177 |
-| failed - test | 76 |
+| failed - test | 74 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5312 | feat(domoticz): add domoticz image | retry | test fix pushed (dcc194f), not run locally |
+| #5337 | feat(ntfy): add ntfy image | retry | test fix pushed (abcf828), not run locally |
 | #5390 | feat(anope): add anope image | retry | Runtime fix pushed as fd6e0ac on 2026-12-03 (inspircd3 chosen as the protocol module). Build and run on the remote amd64 host: container healthy, databases loaded, services start and retry the placeholder uplink. Real IRC link not tested. |
 | #5397 | feat(authelia): add authelia image | retry | Runtime fix pushed as 63cc3fc on 2026-12-03. Build and run on the remote amd64 host; /api/health returned OK from inside the container. Placeholder test user added (labelled). Branch was rebased on main twice; login with the placeholder not tested. |
 | #5404 | feat(blocky): add blocky image | retry | Runtime fix pushed as 7ed31f1 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
@@ -692,7 +694,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
 - #5349 feat(rcon-webadmin): add rcon-webadmin image — failing: Build Success, Build rcon-webadmin / Gate, Build rcon-webadmin / Test (linux/amd64), Build rcon-webadmin / Test (linux/arm64) — test (medium): Node app running: 'RWA_PASSWORD not set, starting without env-based user/server setup' + only DEP0169 warning; healthcheck deadline exceeded both arches
 - #5325 feat(icloudpd): add icloudpd image — failing: Build Success, Build icloudpd / Gate, Build icloudpd / Test (linux/amd64), Build icloudpd / Test (linux/arm64) — test (medium): "Starting web server for WebUI authentication", "Session file does not exist" on both arches: app runs, waits for auth; healthcheck on 8080 times out
-- #5312 feat(domoticz): add domoticz image — failing: Build Success, Build domoticz / Gate, Build domoticz / Test (linux/amd64), Build domoticz / Test (linux/arm64) — test (high): domoticz web running, incoming connections logged; file wait test -f /app/www deadline exceeded
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate — test (medium): HTTP GET / on 8080 expected 200, last observed 500; app serving but DB connection errors in log
 - #5922 feat(tasmoadmin): add tasmoadmin image — failing: Build tasmoadmin / Test (linux/amd64), Build tasmoadmin / Test (linux/arm64), Build tasmoadmin / Gate — test (medium): nginx/php serve "GET / 302" and "GET /login 200"; then "file wait test -f /config/data: context deadline exceeded"
 - #5917 feat(sonsoftheforest): add sonsoftheforest image — failing: Build sonsoftheforest / Test (linux/amd64), Build sonsoftheforest / Gate — test (high): No container started; runner check: expected 'wine64' not found in output '-v: 1: Syntax error: Unterminated quoted string' (bad test command quoting)
@@ -726,7 +727,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 - #5505 feat(cryptofolio): add cryptofolio image — failing: Build cryptofolio / Test (linux/amd64), Build cryptofolio / Test (linux/arm64), Build cryptofolio / Gate — test (medium): App serves "GET / [200]"; then "file wait test -f /app/cryptofolio/api: context deadline exceeded"
 - #5473 feat(shlink-web-client): add shlink-web-client image — failing: Build shlink-web-client / Test (linux/amd64), Build shlink-web-client / Test (linux/arm64), Build shlink-web-client / Gate — test (medium): nginx serves; "GET / HTTP/1.1" 403 (directory index forbidden) against expected 200, both arches
 - #5395 feat(assettocorsa): add assettocorsa image — failing: Build assettocorsa / Test (linux/amd64), Build assettocorsa / Gate — test (high): Health check passed ("Container ready", completed successfully); combined check fails on file wait "test -f /config" (a directory)
-- #5337 feat(ntfy): add ntfy image — failing: Build ntfy / Test (linux/amd64), Build ntfy / Test (linux/arm64), Build ntfy / Gate — test (high): "Listening on :8080[http], ntfy 2.38.3" then "file wait test -f /usr/share/licenses/ntfy: context deadline exceeded"
 - #5474 feat(slskd): add slskd image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5030/tcp, 50300/tcp, 5031/tcp) — test (high): slskd logs Version 0.26.2.0 up to date, app running; healthcheck context deadline exceeded
 - #5594 feat(snippet-box): add snippet-box image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5000/tcp) — test (medium): app keeps running, logs "errorHandler: ENOENT ... /app/snippet-box/public/index.html" per request; health deadline both arches
 - #5683 feat(reubah): add reubah image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8081/tcp) — test (high): Server starting on :8081; GET / requests served 200; file wait test -f /app/templates deadline exceeded
