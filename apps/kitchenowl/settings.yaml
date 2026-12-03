@@ -2,8 +2,7 @@
 schema_version: 1
 upstream_env_url: "https://github.com/TomBursch/kitchenowl"
 ports:
-  # UNVERIFIED: wsgi.ini binds 8080; the chart targets 5000. Confirm in a run (plan section 10).
-  - port: 8080
+  - port: 5000
     protocol: tcp
     required: false
 env:

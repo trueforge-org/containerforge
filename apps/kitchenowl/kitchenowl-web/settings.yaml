@@ -8,7 +8,7 @@ ports:
 env:
   # Host:port of the kitchenowl backend container. The name is a proposal, not verified (plan section 6).
   - name: BACK_URL
-    default: "kitchenowl:8080"
+    default: "kitchenowl:5000"
     required: false
   - name: TZ
     default: "Etc/UTC"

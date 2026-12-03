@@ -38,6 +38,6 @@ ENV STORAGE_PATH=/config/data \
 USER apps
 COPY --chmod=0755 . /
 
-EXPOSE 8080
+EXPOSE 5000
 VOLUME /config
 WORKDIR /app/kitchenowl/backend
