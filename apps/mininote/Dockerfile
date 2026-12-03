@@ -31,10 +31,9 @@ RUN echo "*** Building mininote ***" && \
   yarn set version ${YARN_VERSION} && \
   yarn && \
   cd webapp && \
-  corepack enable && \
-  yarn set version ${YARN_VERSION} && \
-  yarn && \
-  yarn build:base && \
+  sed -i "s#\"packageManager\": \"yarn@[^\"]*\"#\"packageManager\": \"yarn@${YARN_VERSION}\"#" package.json && \
+  YARN_ENABLE_SCRIPTS=false yarn && \
+  yarn vite build --base "${BASE_URL}" && \
   rm -rf /tmp/yarn /tmp/corepack
 
 # UNVERIFIED: upstream data path is /app/data (read-only at runtime); the native data location is not confirmed
@@ -42,10 +41,7 @@ RUN echo "*** Redirecting data to /config ***" && \
   mkdir -p /config/data && \
   ln -s /config/data /app/mininote/data
 
-# UNVERIFIED: LICENSE file name in the source tarball
-RUN mkdir -p /usr/share/licenses/mininote && \
-  cp /app/mininote/LICENSE /usr/share/licenses/mininote/LICENSE && \
-  chown -R apps:apps /app/mininote && \
+RUN chown -R apps:apps /app/mininote && \
   chmod -R 755 /app/mininote
 
 USER apps
