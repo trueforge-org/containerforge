@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 264 |
+| retry | 268 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 125 |
+| failed - run | 121 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,10 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5904 | feat(rdtclient): add rdtclient image | retry | fix pushed (ef3b02e), rerun CI |
+| #5667 | feat(maintainerr): add maintainerr image | retry | fix pushed (3f6a082), rerun CI |
+| #5646 | feat(etherpad): add etherpad image | retry | fix pushed (33a0cf5), rerun CI |
+| #5698 | feat(tt-rss): add tt-rss image | retry | fix pushed (44c6963), rerun CI |
 | #5649 | feat(gamevault-backend): add gamevault-backend image | retry | fix pushed (edf0d57), rerun CI |
 | #5869 | feat(flaresolverr): add flaresolverr image | retry | fix pushed (ddc6967), rerun CI |
 | #5617 | feat(dillinger): add dillinger image | retry | fix pushed (1c9eab8), rerun CI |
@@ -608,7 +612,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
 - #5910 feat(scrutiny): add scrutiny image — failing: Build Success, Build scrutiny / Gate, Build scrutiny / Test (linux/amd64), Build scrutiny / Test (linux/arm64) — run (high): ConfigValidationError: Database parent directory does not exist (/opt/scrutiny/config)
-- #5904 feat(rdtclient): add rdtclient image — failing: Build Success, Build rdtclient / Gate, Build rdtclient / Test (linux/amd64), Build rdtclient / Test (linux/arm64) — run (medium): arm64: ".NET SDK not found" (health exit 155); amd64 only "No such image" at container create (infra)
 - #5870 feat(flashpaper): add flashpaper image — failing: Build Success, Build flashpaper / Gate, Build flashpaper / Test (linux/amd64), Build flashpaper / Test (linux/arm64) — run (high): "/start.sh: line 11: php-fpm: command not found"
 - #5868 feat(firefox-syncserver): add firefox-syncserver image — failing: Build Success, Build firefox-syncserver / Gate, Build firefox-syncserver / Test (linux/amd64), Build firefox-syncserver / Test (linux/arm64) — run (high): Worker failed to boot; Master shutting down; container exited with code 3
 - #5859 feat(birdnet-go): add birdnet-go image — failing: Build Success, Build birdnet-go / Gate, Build birdnet-go / Test (linux/amd64), Build birdnet-go / Test (linux/arm64) — run (high): "/start.sh: line 12: /app/birdnet-go/birdnet-go: No such file or directory"
@@ -680,9 +683,7 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5688 feat(smtp-relay): add smtp-relay image — failing: Build smtp-relay / Test (linux/amd64), Build smtp-relay / Test (linux/arm64), Build smtp-relay / Gate — run (high): exim: permission denied; not admin; container exited with code 1
 - #5682 feat(retrobot): add retrobot image — failing: Build retrobot / Test (linux/amd64), Build retrobot / Test (linux/arm64), Build retrobot / Gate — run (high): "/start.sh: line 5: DISCORD_TOKEN: DISCORD_TOKEN is required (the Discord bot token)"
 - #5673 feat(minecraft-java): add minecraft-java image — failing: Build minecraft-java / Test (linux/amd64), Build minecraft-java / Test (linux/arm64), Build minecraft-java / Gate — run (medium): arm64: "The Minecraft EULA is not accepted. Set EULA=TRUE"; amd64 log has only a registry EOF during manifest pull
-- #5667 feat(maintainerr): add maintainerr image — failing: Build maintainerr / Test (linux/amd64), Build maintainerr / Test (linux/arm64), Build maintainerr / Gate — run (high): Nest ERROR: QueryFailedError: SqliteError: no such table: log_settings; container exited with code 1
 - #5658 feat(jts3servermod): add jts3servermod image — failing: Build jts3servermod / Test (linux/amd64), Build jts3servermod / Test (linux/arm64), Build jts3servermod / Gate — run (high): bot1: java.net.UnknownHostException: ts3.server.net; "Stopping all bots"; container exited with code 0
-- #5646 feat(etherpad): add etherpad image — failing: Build etherpad / Test (linux/amd64), Build etherpad / Test (linux/arm64), Build etherpad / Gate — run (high): "[ERROR] server - Error: Failed to spawn pnpm: spawn pnpm ENOENT"; container exited with code 1
 - #5642 feat(counterstrike2d): add counterstrike2d image — failing: Build counterstrike2d / Test (linux/amd64), Build counterstrike2d / Gate — run (high): Error: Failed to load data package lighting.package; container exited with code 0
 - #5624 feat(photoshow): add photoshow image — failing: Build photoshow / Test (linux/amd64), Build photoshow / Test (linux/arm64), Build photoshow / Gate — run (high): nginx [emerg] open() /etc/photoshow/fastcgi_params failed; nginx FATAL, too many start retries
 - #5620 feat(headphones): add headphones image — failing: Build headphones / Test (linux/amd64), Build headphones / Test (linux/arm64), Build headphones / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'get_loader'"; container exited code 1
@@ -713,7 +714,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5539 feat(lingva): add lingva image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): Lingva server starts then TypeError: Cannot read properties of undefined (reading 'prototype') in jsonwebtoken; Node crash
 - #5574 feat(protonmail-bridge): add protonmail-bridge image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "chmod: changing permissions of '/config/.gnupg': Operation not permitted"; container exited code 1
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
-- #5698 feat(tt-rss): add tt-rss image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 9000/tcp) — run (high): "php8.5-fpm.log: Permission denied (13)" then "FPM initialization failed" (exit code 78 on arm64)
 - #5839 feat(zoneminder): add zoneminder image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8080/tcp) — run (high): "cp: cannot open '/usr/share/zoneminder/conf.d-default/01-system-paths.conf' for reading: Permission denied"; exit 1
 - #5918 feat(spegel): add spegel image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): spegel "msg":"exit with error" from main.run, container exits on both arches
 - #5893 feat(neverwinternights-ee): add neverwinternights-ee image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): neverwinternights-ee: server binary not packaged in this draft; container exited code 1
