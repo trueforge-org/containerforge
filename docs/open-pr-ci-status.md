@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 255 |
+| retry | 256 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 134 |
+| failed - run | 133 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5650 | feat(golinks): add golinks image | retry | fix pushed (d3d5562), rerun CI |
 | #5625 | feat(quassel-web): add quassel-web image | retry | fix pushed (34bf604), rerun CI |
 | #5895 | feat(obsidian): add obsidian image | retry | fix pushed (6749677), rerun CI |
 | #5701 | feat(vaultwarden): add vaultwarden image | retry | fix pushed (573223d), rerun CI |
@@ -617,7 +618,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5718 feat(aurora-files): add aurora-files image — failing: Build Success, Build aurora-files / Gate, Build aurora-files / Test (linux/amd64), Build aurora-files / Test (linux/arm64) — run (high): [emerg] open() /tmp/nginx/fastcgi_params failed (No such file or directory) in nginx.conf:41
 - #5687 feat(sia-daemon): add sia-daemon image — failing: Build Success, Build sia-daemon / Gate, Build sia-daemon / Test (linux/amd64), Build sia-daemon / Test (linux/arm64) — run (high): failed to parse input parameter; ...you must pass --disable-api-security to bind Siad to a non-localhost address
 - #5678 feat(pingvin-share): add pingvin-share image — failing: Build Success, Build pingvin-share / Gate, Build pingvin-share / Test (linux/amd64), Build pingvin-share / Test (linux/arm64) — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
-- #5650 feat(golinks): add golinks image — failing: Build Success, Build golinks / Gate, Build golinks / Test (linux/amd64), Build golinks / Test (linux/arm64) — run (high): flag provided but not defined: -baseURL; app prints usage and exits
 - #5647 feat(fivem): add fivem image — failing: Build Success, Build fivem / Gate, Build fivem / Test (linux/amd64) — run (high): "fivem: runtime not found in /config/server (run.sh missing); runtime download is not implemented yet"
 - #5629 feat(audiobookshelf): add audiobookshelf image — failing: Build Success, Build audiobookshelf / Gate, Build audiobookshelf / Test (linux/amd64), Build audiobookshelf / Test (linux/arm64) — run (high): Node.js crash requiring node_modules/jwa; container exited with code 1
 - #5628 feat(apt-cacher-ng): add apt-cacher-ng image — failing: Build Success, Build apt-cacher-ng / Gate, Build apt-cacher-ng / Test (linux/amd64), Build apt-cacher-ng / Test (linux/arm64) — run (high): "Error opening file /etc/apt-cacher-ng/security.conf (Permission denied), terminating."
