@@ -7,7 +7,7 @@ USER root
 ENV \
   HOME=/config \
   XDG_CONFIG_HOME=/config \
-  TMPDIR=/tmp
+  TMPDIR=/config/tmp
 
 # The release has no checksum file. The sha256 digest comes from the GitHub release API at build time and is compared with the downloaded file.
 # Do not use the musl assets (glibc ubuntu base).
