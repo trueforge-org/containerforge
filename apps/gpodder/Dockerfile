@@ -16,7 +16,9 @@ RUN \
   apt-get install -y --no-install-recommends \
     ffmpeg \
     pkg-config \
+    libcairo2-dev \
     libdbus-1-dev \
+    libgirepository-2.0-dev \
     libglib2.0-dev && \
   echo "**** install gpodder ${VERSION} ****" && \
   mkdir -p /tmp/gpodder-src && \
