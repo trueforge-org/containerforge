@@ -4,6 +4,7 @@ ARG VERSION
 USER root
 
 # The UI pins node-sass 6, which does not build on the base image Node (v26). The UI build runs on a Node 16 copy in /tmp.
+# node-gyp 8 needs distutils, which Python 3.12+ no longer ships, so node-gyp is overridden to ^10 in both package trees.
 # UNVERIFIED: the git+https dependency (bittrex-signalr-client) and the native sqlite3 build are not tested.
 ENV HOME=/tmp NPM_CONFIG_CACHE=/tmp/npm-cache
 
@@ -14,6 +15,7 @@ RUN echo "*** Fetching source and installing dependencies ***" && \
   curl -fsSL "https://github.com/aloysius-pgast/crypto-exchanges-gateway/archive/refs/tags/${VERSION}.tar.gz" \
     | tar xz -C /app/crypto-exchanges-gateway --strip-components=1 && \
   cd /app/crypto-exchanges-gateway && \
+  npm pkg set overrides.node-gyp=^10 && \
   npm install && \
   NODE16_ARCH=$(dpkg --print-architecture | sed 's/amd64/x64/') && \
   curl -fsSL -o /tmp/SHASUMS256.txt "https://nodejs.org/dist/latest-v16.x/SHASUMS256.txt" && \
@@ -23,7 +25,7 @@ RUN echo "*** Fetching source and installing dependencies ***" && \
   mkdir -p /tmp/node16 && \
   tar -xJf "/tmp/${NODE16_FILE}" -C /tmp/node16 --strip-components=1 && \
   rm -f "/tmp/${NODE16_FILE}" && \
-  (cd ui && export PATH="/tmp/node16/bin:${PATH}" npm_config_nodedir=/tmp/node16 && npm install && npm run build && rm -rf node_modules) && \
+  (cd ui && export PATH="/tmp/node16/bin:${PATH}" npm_config_nodedir=/tmp/node16 && npm pkg set overrides.node-gyp=^10 && npm install && npm run build && rm -rf node_modules) && \
   npm prune --omit=dev && \
   cp docker/config.docker.json config/config.json && \
   apt-get purge -y --auto-remove build-essential && \
