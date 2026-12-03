@@ -24,7 +24,8 @@ RUN echo "*** Installing gaps ${VERSION} ***" && \
   unzip -q /tmp/gaps/GapsAsJar.zip -d /tmp/gaps && \
   cp /tmp/gaps/GapsAsJar/gaps.jar /app/gaps/gaps.jar && \
   rm -rf /tmp/gaps && \
-  chown -R apps:apps /app && chmod -R 755 /app
+  chown -R apps:apps /app && chmod -R 755 /app && \
+  ln -s /config /usr/data
 
 USER apps
 COPY --chmod=0755 . /
