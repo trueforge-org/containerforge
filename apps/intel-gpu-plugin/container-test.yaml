@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+filePaths:
+- /app/intel_gpu_device_plugin
+- /usr/share/licenses/intel-gpu-plugin/LICENSE
+runners:
+# UNVERIFIED: the plugin's -h exit code. Using a file test instead of running the binary.
+- entrypoint: test -x /app/intel_gpu_device_plugin
+- entrypoint: /app/intel_gpu_device_plugin -h
+  # UNVERIFIED: guessed expected output for the plugin's -h help text; not run. The -h exit code is also unverified.
+  expectedOutput: "Usage"
