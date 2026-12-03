@@ -23,9 +23,9 @@ for _ in $(seq 1 30); do
     sleep 1
 done
 
-# UNVERIFIED: launch command. The upstream s6 run script is not ported, so this is a guess at launcher.pl usage.
+# Same launch as upstream's `npm start` (launcher.pl -f). -d daemonizes and would make this script exit.
 cd /app/lanraragi || exit 1
-perl ./script/launcher.pl -d ./script/lanraragi &
+perl ./script/launcher.pl -f ./script/lanraragi &
 APP_PID=$!
 
 # forward TERM and INT to both processes

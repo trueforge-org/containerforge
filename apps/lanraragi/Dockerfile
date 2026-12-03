@@ -33,7 +33,7 @@ RUN \
     /build --strip-components=1 && \
   cd /build && \
   echo "**** perl dependencies ****" && \
-  PERL_CPANM_HOME=/tmp/cpanm cpanm --notest --installdeps . -L /build/local && \
+  PERL_CPANM_HOME=/tmp/cpanm cpanm --notest --installdeps ./tools -L /build/local && \
   echo "**** frontend dependencies ****" && \
   npm_config_cache=/tmp/npm npm ci --omit=dev && \
   find /build -name '*.map' -delete && \
@@ -68,7 +68,6 @@ RUN \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /build /app/lanraragi
-COPY --from=build /build/LICENSE /usr/share/licenses/lanraragi/LICENSE
 
 RUN \
   echo "**** set ownership ****" && \
