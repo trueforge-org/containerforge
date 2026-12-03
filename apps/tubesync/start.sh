@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-mkdir -p /config/tubesync /config/state /tmp/cache
+mkdir -p /config/tubesync /config/state /config/downloads/cache /tmp/cache
 cd /app/tubesync || exit 1
 
 # Migrations run on every start. The SQLite database lives in /config.

@@ -44,7 +44,10 @@ RUN set -eux; \
     PIPENV_CACHE_DIR=/tmp/pipenv-cache /tmp/pipenv-venv/bin/pipenv requirements --from-pipfile > /tmp/requirements.txt; \
     rm -f /tmp/src/Pipfile.lock; \
     python -m venv /app/venv; \
-    PIP_NO_CACHE_DIR=1 PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install -r /tmp/requirements.txt
+    PIP_NO_CACHE_DIR=1 PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install -r /tmp/requirements.txt; \
+    SITE_PACKAGES="$(/app/venv/bin/python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"; \
+    cp -a /tmp/src/patches/yt_dlp/. "${SITE_PACKAGES}/yt_dlp/"; \
+    cp -a /tmp/src/patches/hat/. "${SITE_PACKAGES}/hat/"
 
 ############## runtime ##############
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
@@ -62,12 +65,16 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends libonig5; \
     rm -rf /var/lib/apt/lists/*
 
-COPY --from=build /tmp/src /app/tubesync
+COPY --from=build /tmp/src/tubesync /app/tubesync
 COPY --from=build /app/venv /app/venv
 
 RUN set -eux; \
-    mkdir -p /usr/share/licenses/tubesync; \
-    cp /app/tubesync/LICENSE /usr/share/licenses/tubesync/LICENSE
+    rm /app/tubesync/tubesync/local_settings.py.example; \
+    mv /app/tubesync/tubesync/local_settings.py.container /app/tubesync/tubesync/local_settings.py; \
+    sed -i "s|^DOWNLOADS_BASE_DIR = ROOT_DIR / 'downloads'\$|DOWNLOADS_BASE_DIR = CONFIG_BASE_DIR / 'downloads'|" /app/tubesync/tubesync/local_settings.py; \
+    grep -qx "DOWNLOADS_BASE_DIR = CONFIG_BASE_DIR / 'downloads'" /app/tubesync/tubesync/local_settings.py; \
+    mkdir -p /usr/share/licenses/tubesync
+COPY --from=build /tmp/src/LICENSE /usr/share/licenses/tubesync/LICENSE
 
 ENV PYTHONPATH=/app/tubesync \
     HOME=/config \
