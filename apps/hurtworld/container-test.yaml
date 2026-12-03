@@ -5,4 +5,9 @@ filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
 - /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: head
+  cmd: -n 1 /start.sh
+  expectedOutput: "#!/usr/bin/env bash"
 # UDP ports 12871 and 12881 have no probe: the tcp check is TCP-only.
