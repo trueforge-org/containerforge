@@ -43,6 +43,7 @@ RUN echo "*** Installing Xware ***" && \
     > /usr/share/licenses/xware/NOTICE && \
   echo "*** Cleaning Up ***" && \
   chown -R root:root /app && chmod -R a+rX /app && \
+  find /app/xware -type f \( -name portal -o -name vod_httpserver -o -name ETMDaemon -o -name EmbedThunderManager \) -exec chmod 0755 {} + && \
   rm -rf /tmp/*
 
 USER apps
