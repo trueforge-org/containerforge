@@ -11,9 +11,19 @@ ENV YARN_CACHE_FOLDER=/tmp/yarn \
 
 # UNVERIFIED: the ubuntu base ships Node and yarn; vue-cli 4 / webpack 4 need the legacy OpenSSL provider on modern Node.
 # UNVERIFIED: whether that flag still works on the Node in the base. Fallback: an older Node stage.
-RUN mkdir -p /build/chronos && \
+# node-sass 4.x is a native module that cannot compile on this Node (its bundled node-gyp 3.x also
+# fails under Python 3), so it is replaced by dart-sass, which sass-loader 8 accepts as its implementation.
+# renovate: datasource=npm depName=sass
+# hadolint ignore=DL3008
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        python3 \
+        python-is-python3 && \
+    mkdir -p /build/chronos && \
     curl -fsSL "https://github.com/simse/chronos/archive/refs/tags/${VERSION}.tar.gz" | tar xz -C /build/chronos --strip-components=1 && \
     cd /build/chronos/chronos-ui && \
+    sed -i 's/"node-sass": "[^"]*"/"sass": "1.32.13"/' package.json && \
     yarn install && \
     yarn build && \
     rm -rf /build/chronos/chronos-ui/node_modules /tmp/*
