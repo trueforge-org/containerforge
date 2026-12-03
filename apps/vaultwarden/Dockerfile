@@ -56,7 +56,7 @@ USER root
 ENV ROCKET_PROFILE=release \
   ROCKET_ADDRESS=0.0.0.0 \
   ROCKET_PORT=8080 \
-  DATA_FOLDER=/config \
+  DATA_FOLDER=/config/data \
   HOME=/config
 
 # Check the base first: ca-certificates and openssl may already be present.

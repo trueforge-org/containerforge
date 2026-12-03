@@ -10,7 +10,7 @@ env:
     default: "Etc/UTC"
     required: false
   - name: DATA_FOLDER
-    default: "/config"
+    default: "/config/data"
     required: false
   - name: ROCKET_PORT
     default: "8080"
