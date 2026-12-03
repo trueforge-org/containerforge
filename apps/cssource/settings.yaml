@@ -5,9 +5,6 @@ ports:
   - port: 27015
     protocol: udp
     required: true
-  - port: 27015
-    protocol: tcp
-    required: false
 env:
   - name: GAME_PARAMS
     default: ""
