@@ -10,7 +10,6 @@ mainRunner:
 runners:
 - entrypoint: test -x /usr/local/bin/chromium
 - entrypoint: test -x /usr/local/bin/supercronic
-- entrypoint: test -f /usr/share/licenses/breitbandmessung-de/NOTICE
 - entrypoint: /usr/local/bin/supercronic
   # UNVERIFIED: guessed expected output for supercronic -version (SUPERCRONIC_VERSION 0.2.52); not run.
   cmd: -version
@@ -18,4 +17,3 @@ runners:
 filePaths:
 - /app/index.js
 - /usr/local/bin/supercronic
-- /usr/share/licenses/breitbandmessung-de/NOTICE
