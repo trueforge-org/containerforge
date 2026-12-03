@@ -71,6 +71,8 @@
   "port-no-probe:unifi-network-application:8443",
   "port-no-probe:unifi-network-application:8843",
   "port-no-probe:unifi-network-application:8880",
+  "port-no-probe:volsync:8081",
+  "port-no-probe:volsync:8443",
   "port-no-probe:wg-easy:51821",
   "port-no-probe:xbackbone:443",
   "port-no-probe:your_spotify:443",
