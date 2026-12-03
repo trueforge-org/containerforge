@@ -6,8 +6,8 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/nimarion/promcord currentValue=master
-  // UNVERIFIED: replace "master" with a pinned commit SHA before the first build (plan section 1). Renovate tracks master.
-  default = "master"
+  // Pinned to the current master commit (2021-11-01). Renovate tracks master.
+  default = "d048169ddd6c7aff089a80b37b4422d8e3f8480a"
 }
 
 variable "LICENSE" {

@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: openjdk-17-jdk-headless and maven package names on ubuntu 26.04 (check with apt-cache policy).
 RUN \
   echo "**** install jdk and maven ****" && \
   apt-get update && \
@@ -18,6 +17,14 @@ RUN \
   tar xzf /tmp/promcord.tar.gz -C /tmp/src --strip-components=1 && \
   echo "**** build ****" && \
   cd /tmp/src && \
+  echo "**** jcenter is gone and JDA 4.2.0_247 was never mirrored: use the JDA repo and the nearest published 4.2.0 build ****" && \
+  sed -i \
+    -e 's#<id>jcenter</id>#<id>dv8tion</id>#' \
+    -e 's#<name>jcenter-bintray</name>#<name>dv8tion</name>#' \
+    -e 's#https://jcenter.bintray.com#https://m2.dv8tion.net/releases#' \
+    -e 's#<version>4.2.0_247</version>#<version>4.2.0_249</version>#' \
+    pom.xml && \
+  grep -q '4.2.0_249' pom.xml && \
   mvn -B -DskipTests -Dmaven.repo.local=/tmp/m2 package && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
@@ -30,7 +37,6 @@ ARG VERSION
 USER root
 
 COPY --from=build /tmp/src/target/promcord-*-SNAPSHOT-shaded.jar /app/promcord/promcord.jar
-COPY --from=build /tmp/src/LICENSE /usr/share/licenses/promcord/LICENSE
 RUN chown -R apps:apps /app/promcord && \
   chmod -R 755 /app/promcord
 
