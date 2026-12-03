@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 271 |
+| retry | 272 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 118 |
+| failed - run | 117 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5512 | feat(etesync): add etesync image | retry | fix pushed (b59720b), rerun CI |
 | #5629 | feat(audiobookshelf): add audiobookshelf image | retry | fix pushed (3113661), rerun CI |
 | #5761 | feat(h5ai): add h5ai image | retry | fix pushed (16201cd), rerun CI |
 | #5707 | feat(crafty-4): add crafty-4 image | retry | fix pushed (7c2aa23), rerun CI |
@@ -702,7 +703,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5534 feat(joplin-server): add joplin-server image — failing: Build joplin-server / Test (linux/amd64), Build joplin-server / Test (linux/arm64), Build joplin-server / Gate — run (high): "command not found: pm2" then exit on both arches
 - #5526 feat(guacamole): add guacamole image — failing: Build guacamole / Test (linux/amd64), Build guacamole / Test (linux/arm64), Build guacamole / Gate — run (high): "cp: cannot access '/usr/local/tomcat/conf': Permission denied"; container exited with code 1
 - #5518 feat(flame): add flame image — failing: Build flame / Test (linux/amd64), Build flame / Test (linux/arm64), Build flame / Gate — run (high): Node.js v26.13.1 uncaught require error with requireStack (container exited with code 1)
-- #5512 feat(etesync): add etesync image — failing: Build etesync / Test (linux/amd64), Build etesync / Test (linux/arm64), Build etesync / Gate — run (high): "TypeError: FastAPI.__init__() got an unexpected keyword argument 'externalDocs'" traceback
 - #5508 feat(dashmachine): add dashmachine image — failing: Build dashmachine / Test (linux/amd64), Build dashmachine / Test (linux/arm64), Build dashmachine / Gate — run (high): gunicorn "Worker failed to boot"; Shutting down: Master; container exited with code 3
 - #5507 feat(dailynotes): add dailynotes image — failing: Build dailynotes / Test (linux/amd64), Build dailynotes / Test (linux/arm64), Build dailynotes / Gate — run (high): Error: Failed to find Flask application in module server; No such command db; exited code 1
 - #5433 feat(googlephotossync): add googlephotossync image — failing: Build googlephotossync / Test (linux/amd64), Build googlephotossync / Test (linux/arm64), Build googlephotossync / Gate — run (medium): Printed version 3.2.5 then health wait: container exited with code 0
