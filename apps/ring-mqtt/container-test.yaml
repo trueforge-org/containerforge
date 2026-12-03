@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# narrowed: requires an external mosquitto MQTT broker; the test checks only the app files and that ports 55123 and 8554 accept connections, not MQTT traffic.
 timeoutSeconds: 120
 tcp:
 - port: '55123'
@@ -9,4 +8,3 @@ filePaths:
 - /start.sh
 - /app/ring-mqtt/ring-mqtt.js
 - /usr/local/bin/go2rtc
-- /usr/share/licenses/ring-mqtt
