@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 268 |
+| retry | 269 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 121 |
+| failed - run | 120 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5707 | feat(crafty-4): add crafty-4 image | retry | fix pushed (7c2aa23), rerun CI |
 | #5904 | feat(rdtclient): add rdtclient image | retry | fix pushed (ef3b02e), rerun CI |
 | #5667 | feat(maintainerr): add maintainerr image | retry | fix pushed (3f6a082), rerun CI |
 | #5646 | feat(etherpad): add etherpad image | retry | fix pushed (33a0cf5), rerun CI |
@@ -676,7 +677,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5725 feat(browserless-chrome): add browserless-chrome image — failing: Build browserless-chrome / Test (linux/amd64), Build browserless-chrome / Gate — run (high): Couldn't load route /chrome/bql due to missing browser binary for ChromeCDP; process finished and exited
 - #5715 feat(acestream): add acestream image — failing: Build acestream / Test (linux/amd64), Build acestream / Gate — run (high): "/start.sh: line 29: gunicorn: command not found"; container exited code 127
 - #5708 feat(external-dns): add external-dns image — failing: Build external-dns / Test (linux/amd64), Build external-dns / Test (linux/arm64), Build external-dns / Gate — run (high): "level=fatal msg=\"flag parsing error: required flag(s) '--provider', '--source' not provided\""
-- #5707 feat(crafty-4): add crafty-4 image — failing: Build crafty-4 / Test (linux/amd64), Build crafty-4 / Test (linux/arm64), Build crafty-4 / Gate — run (high): Traceback: FileNotFoundError: '/app/crafty/logs/auth_tracker.log'; container exited with code 1
 - #5706 feat(archiveteam-warrior): add archiveteam-warrior image — failing: Build archiveteam-warrior / Test (linux/amd64), Build archiveteam-warrior / Test (linux/arm64), Build archiveteam-warrior / Gate — run (high): AttributeError: module collections has no attribute MutableMapping; container exited code 1
 - #5705 feat(youtubedl-material): add youtubedl-material image — failing: Build youtubedl-material / Test (linux/amd64), Build youtubedl-material / Test (linux/arm64), Build youtubedl-material / Gate — run (high): "Node.js v26.13.1" stack trace from /app/node_modules/jwa/index.js (container exited with code 1)
 - #5695 feat(terraria-tshock): add terraria-tshock image — failing: Build terraria-tshock / Test (linux/amd64), Build terraria-tshock / Test (linux/arm64), Build terraria-tshock / Gate — run (high): /start.sh: line 23: exec: dotnet: not found; container exited with code 127
