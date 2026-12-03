@@ -5,6 +5,5 @@ timeoutSeconds: 240
 tcp:
 - port: '10611'
 
-filePaths:
-- /app/server/node_modules/@scrypted/server
-- /usr/share/licenses/scrypted/LICENSE
+healthCommands:
+- command: test -d /app/server/node_modules/@scrypted/server
