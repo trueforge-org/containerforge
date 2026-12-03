@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 254 |
+| retry | 255 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 135 |
+| failed - run | 134 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5625 | feat(quassel-web): add quassel-web image | retry | fix pushed (34bf604), rerun CI |
 | #5895 | feat(obsidian): add obsidian image | retry | fix pushed (6749677), rerun CI |
 | #5701 | feat(vaultwarden): add vaultwarden image | retry | fix pushed (573223d), rerun CI |
 | #5903 | feat(rapidphotodownloader): add rapidphotodownloader image | retry | fix pushed (446be76), rerun CI |
@@ -620,7 +621,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5647 feat(fivem): add fivem image — failing: Build Success, Build fivem / Gate, Build fivem / Test (linux/amd64) — run (high): "fivem: runtime not found in /config/server (run.sh missing); runtime download is not implemented yet"
 - #5629 feat(audiobookshelf): add audiobookshelf image — failing: Build Success, Build audiobookshelf / Gate, Build audiobookshelf / Test (linux/amd64), Build audiobookshelf / Test (linux/arm64) — run (high): Node.js crash requiring node_modules/jwa; container exited with code 1
 - #5628 feat(apt-cacher-ng): add apt-cacher-ng image — failing: Build Success, Build apt-cacher-ng / Gate, Build apt-cacher-ng / Test (linux/amd64), Build apt-cacher-ng / Test (linux/arm64) — run (high): "Error opening file /etc/apt-cacher-ng/security.conf (Permission denied), terminating."
-- #5625 feat(quassel-web): add quassel-web image — failing: Build Success, Build quassel-web / Gate, Build quassel-web / Test (linux/amd64), Build quassel-web / Test (linux/arm64) — run (high): quassel-web: SyntaxError: Unexpected identifier 'assert'; Node.js exits
 - #5617 feat(dillinger): add dillinger image — failing: Build Success, Build dillinger / Gate, Build dillinger / Test (linux/amd64), Build dillinger / Test (linux/arm64) — run (high): "TypeError: Cannot read properties of undefined (reading 'prototype')" then Node crash; container exited code 1
 - #5596 feat(strapi): add strapi image — failing: Build Success, Build strapi / Gate, Build strapi / Test (linux/amd64), Build strapi / Test (linux/arm64) — run (high): node: error while loading shared libraries: libatomic.so.1; exited code 127
 - #5592 feat(simply-shorten): add simply-shorten image — failing: Build Success, Build simply-shorten / Gate, Build simply-shorten / Test (linux/amd64), Build simply-shorten / Test (linux/arm64) — run (high): "no main manifest attribute, in /app/application.jar" (container exited with code 1)
