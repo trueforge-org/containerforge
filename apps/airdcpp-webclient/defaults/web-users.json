@@ -1,0 +1,15 @@
+{
+  "settings": {
+    "users": [
+      {
+        "last_login": 0,
+        "password": "FO4C3IEPCDCEGQAZDVZLO2ZZMBHJMPYL2YOZ7LQ",
+        "permissions": [
+          "admin"
+        ],
+        "username": "admin"
+      }
+    ]
+  },
+  "version": 1
+}

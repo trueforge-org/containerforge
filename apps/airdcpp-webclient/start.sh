@@ -3,9 +3,9 @@
 mkdir -p /config /config/Downloads /config/Share
 
 # Seed only missing files, never overwrite user state.
-# UNVERIFIED: defaults/web-users.json (default admin) is not written yet, because the upstream
-# password hash is not in the plan. Create the first user with airdcppd --add-user if needed.
-for f in DCPlusPlus.xml web-server.json; do
+# web-users.json holds a placeholder admin (admin / PLACEHOLDER-change-me). Without a user the
+# daemon prints "No valid configuration found" and exits 0. Change the password after first start.
+for f in DCPlusPlus.xml web-server.json web-users.json; do
   [[ -s /config/$f ]] || cp /defaults/$f /config/$f
 done
 
