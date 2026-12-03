@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 256 |
+| retry | 257 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 133 |
+| failed - run | 132 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5836 | feat(xware): add xware image | retry | fix pushed (1f57693), rerun CI |
 | #5650 | feat(golinks): add golinks image | retry | fix pushed (d3d5562), rerun CI |
 | #5625 | feat(quassel-web): add quassel-web image | retry | fix pushed (34bf604), rerun CI |
 | #5895 | feat(obsidian): add obsidian image | retry | fix pushed (6749677), rerun CI |
@@ -608,7 +609,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5859 feat(birdnet-go): add birdnet-go image — failing: Build Success, Build birdnet-go / Gate, Build birdnet-go / Test (linux/amd64), Build birdnet-go / Test (linux/arm64) — run (high): "/start.sh: line 12: /app/birdnet-go/birdnet-go: No such file or directory"
 - #5848 feat(firefox): add firefox image — failing: Build Success, Build firefox / Gate, Build firefox / Test (linux/amd64), Build firefox / Test (linux/arm64) — run (high): firefox: neither DISPLAY nor WAYLAND_DISPLAY is set; a display layer is required
 - #5837 feat(zerotier): add zerotier image — failing: Build Success, Build zerotier / Gate, Build zerotier / Test (linux/amd64), Build zerotier / Test (linux/arm64) — run (high): "Error: invalid ZeroTier network id: /start.sh"; container exits
-- #5836 feat(xware): add xware image — failing: Build Success, Build xware / Gate, Build xware / Test (linux/amd64) — run (high): /start.sh: line 16: ./portal: Permission denied (repeated); health wait context deadline exceeded
 - #5783 feat(nocodb): add nocodb image — failing: Build Success, Build nocodb / Gate, Build nocodb / Test (linux/amd64), Build nocodb / Test (linux/arm64) — run (high): Error: EACCES: permission denied, mkdir '/tmp/home/.cache/pkg/...'; Node.js exits; container exited with code 1
 - #5781 feat(nexus-oss): add nexus-oss image — failing: Build Success, Build nexus-oss / Gate, Build nexus-oss / Test (linux/amd64), Build nexus-oss / Test (linux/arm64) — run (high): Error: The unlock option must precede LogFile; Could not create the Java Virtual Machine; exited code 1
 - #5769 feat(kodi-headless): add kodi-headless image — failing: Build Success, Build kodi-headless / Gate, Build kodi-headless / Test (linux/amd64), Build kodi-headless / Test (linux/arm64) — run (high): /start.sh: line 31: exec: kodi: not found
