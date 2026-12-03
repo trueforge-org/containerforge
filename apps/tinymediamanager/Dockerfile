@@ -24,6 +24,7 @@ RUN echo "*** Installing tinyMediaManager ${VERSION} ***" && \
   tar -xJf /tmp/tmm.tar.xz -C /app && \
   cp /app/tinyMediaManager/LICENSE /usr/share/licenses/tinymediamanager/LICENSE && \
   rm -f /app/tinyMediaManager/.userdir && \
+  if [ "${TARGETARCH}" = "arm64" ]; then ln -s tinyMediaManager-arm /app/tinyMediaManager/tinyMediaManager; fi && \
   printf '%s\n' '-Dtmm.contentfolder=/config/data' '-Dtmm.noupdate=true' > /app/tinyMediaManager/extra.txt && \
   chmod -R a+rX /app && \
   rm -rf /tmp/*
