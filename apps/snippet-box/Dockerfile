@@ -36,6 +36,7 @@ RUN mkdir -p /app/snippet-box \
     && grep -q '"sass": "1.32.13"' client/package.json \
     && npm install --prefix=client --include=dev \
     && NODE_OPTIONS=--openssl-legacy-provider npm run build \
+    && mv /app/snippet-box/client/build /app/snippet-box/public \
     && npm prune --omit=dev \
     && rm -rf /app/snippet-box/client/node_modules
 
