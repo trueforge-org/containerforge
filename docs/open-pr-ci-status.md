@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 186 |
+| retry | 188 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 177 |
+| failed - run | 175 |
 | failed - test | 33 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5465 | feat(prometheus-pve-exporter): add prometheus-pve-exporter image | retry | app fix pushed (e84faa0), build and run checked |
+| #5467 | feat(recyclarr): add recyclarr image | retry | app fix pushed (989108d), build and run checked |
 | #5828 | feat(tonido): add tonido image | retry | test fix pushed (1af7fa2), rerun CI |
 | #5922 | feat(tasmoadmin): add tasmoadmin image | retry | test fix pushed (107329f), rerun CI |
 | #5917 | feat(sonsoftheforest): add sonsoftheforest image | retry | test fix pushed (bdb426e), rerun CI |
@@ -583,7 +585,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5488 feat(zurg): add zurg image — failing: Build Success, Build zurg / Gate, Build zurg / Test (linux/amd64), Build zurg / Test (linux/arm64) — run (high): "Update /config/config.yml with your Real-Debrid token, then rerun zurg." then container exited with code 0
 - #5477 feat(speedtest-exporter): add speedtest-exporter image — failing: Build Success, Build speedtest-exporter / Gate, Build speedtest-exporter / Test (linux/amd64), Build speedtest-exporter / Test (linux/arm64) — run (high): AttributeError: module 'pkgutil' has no attribute 'get_loader' (Flask traceback at startup)
 - #5471 feat(sftpgo): add sftpgo image — failing: Build Success, Build sftpgo / Gate, Build sftpgo / Test (linux/amd64) — run (medium): amd64 only: after "Executing /start.sh" no app output; health wait "container exited with code 0"
-- #5465 feat(prometheus-pve-exporter): add prometheus-pve-exporter image — failing: Build Success, Build prometheus-pve-exporter / Gate, Build prometheus-pve-exporter / Test (linux/amd64), Build prometheus-pve-exporter / Test (linux/arm64) — run (high): pve_exporter: error: unrecognized arguments: /start.sh; container exited with code 2
 - #5463 feat(pocket-id): add pocket-id image — failing: Build Success, Build pocket-id / Gate, Build pocket-id / Test (linux/amd64), Build pocket-id / Test (linux/arm64) — run (high): config error: ENCRYPTION_KEY must be at least 16 bytes long; exited code 1
 - #5438 feat(kiwix-serve): add kiwix-serve image — failing: Build Success, Build kiwix-serve / Gate, Build kiwix-serve / Test (linux/amd64), Build kiwix-serve / Test (linux/arm64) — run (high): No .zim file in /config. Place one there or set DOWNLOAD, then restart.
 - #5435 feat(homebox): add homebox image — failing: Build Success, Build homebox / Gate, Build homebox / Test (linux/amd64), Build homebox / Test (linux/arm64) — run (high): "panic: auth.api_key_pepper must be set to at least 32 bytes"
@@ -667,7 +668,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5507 feat(dailynotes): add dailynotes image — failing: Build dailynotes / Test (linux/amd64), Build dailynotes / Test (linux/arm64), Build dailynotes / Gate — run (high): Error: Failed to find Flask application in module server; No such command db; exited code 1
 - #5492 feat(airdcpp-webclient): add airdcpp-webclient image — failing: Build airdcpp-webclient / Test (linux/amd64), Build airdcpp-webclient / Test (linux/arm64), Build airdcpp-webclient / Gate — run (medium): amd64: No valid configuration found, run with --configure; arm64: /app/airdcpp-webclient/airdcppd: No such file
 - #5480 feat(storm): add storm image — failing: Build storm / Test (linux/amd64), Build storm / Test (linux/arm64), Build storm / Gate — run (high): "the required flag `-H, --hostname' was not specified"; container exited code 1
-- #5467 feat(recyclarr): add recyclarr image — failing: Build recyclarr / Test (linux/amd64), Build recyclarr / Test (linux/arm64), Build recyclarr / Gate — run (high): Error: Unknown command /start.sh; Exiting due to fatal error; container exited with code 1
 - #5433 feat(googlephotossync): add googlephotossync image — failing: Build googlephotossync / Test (linux/amd64), Build googlephotossync / Test (linux/arm64), Build googlephotossync / Gate — run (medium): Printed version 3.2.5 then health wait: container exited with code 0
 - #5423 feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image — failing: Build dell-idrac-fan-controller / Test (linux/amd64), Build dell-idrac-fan-controller / Test (linux/arm64), Build dell-idrac-fan-controller / Gate — run (high): "Invalid configuration, the container will not start. Add --device=/dev/ipmi0"
 - #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
