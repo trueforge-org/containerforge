@@ -11,7 +11,7 @@ ports:
   - port: 27015
     protocol: udp
     required: false
-  # UNVERIFIED: RCON default 27020 (written by start.sh as am_ark_RCONPort).
+  # UNVERIFIED: RCON default 27020 (written by start.sh as am_ark_RCONPort); not checked whether RCON is enabled by default.
   - port: 27020
     protocol: tcp
     required: false

@@ -1,7 +1,6 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a
+FROM ghcr.io/trueforge-org/steamcmd:20180105@sha256:cc4726c133e71f2936e8d31000cb55d810e76d3c3ab47e0044e8ac12c1cbb1ff
 
 ARG VERSION
-ARG STEAMCMD_VERSION
 
 USER root
 
@@ -9,20 +8,8 @@ ENV \
   HOME=/config \
   XDG_DATA_HOME=/config
 
-# Same SteamCMD install as apps/steamcmd (the steamcmd image is not published at its tag). Pinned to STEAMCMD_VERSION, not VERSION.
-RUN echo "*** Installing SteamCMD ${STEAMCMD_VERSION} ***" && \
-  dpkg --add-architecture i386 && \
-  apt-get update && \
-  add-apt-repository -y multiverse && \
-  apt-get update && \
-  echo steamcmd steam/question select "I AGREE" | debconf-set-selections && \
-  echo steamcmd steam/license note '' | debconf-set-selections && \
-  apt-get install -y --no-install-recommends steamcmd:i386=0~${STEAMCMD_VERSION} && \
-  mkdir -p /usr/local/share/steamcmd && \
-  ln -sf /usr/games/steamcmd /usr/local/share/steamcmd/steamcmd.sh && \
-  rm -rf /var/lib/apt/lists/*
-
 # arkmanager shells out to these tools. Not pinned: they are not the app version.
+# UNVERIFIED: package names on ubuntu 26.04, and whether the steamcmd base already has some of them (check dpkg -l).
 RUN echo "*** Installing arkmanager runtime deps ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -41,8 +28,11 @@ RUN echo "*** Installing arkmanager ${VERSION} ***" && \
   git clone --depth 1 --branch "v${VERSION}" https://github.com/arkmanager/ark-server-tools.git ast && \
   cd ast/tools && \
   ./install.sh apps && \
-  mkdir -p /usr/share/licenses/arksurvivalevolved && \
-  cp /tmp/ast/LICENSE /usr/share/licenses/arksurvivalevolved/LICENSE && \
+  # The instance file install.sh writes sets arkserverroot=/home/apps/ARK and is sourced after /config/.arkmanager.cfg,
+  # so it overrides it. Empty it: every setting comes from /config/.arkmanager.cfg, built by start.sh.
+  : > /etc/arkmanager/instances/main.cfg && \
+  mkdir -p /config && \
+  chown -R apps:apps /config && \
   echo "*** Cleaning Up ***" && \
   rm -rf /tmp/*
 
