@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external mongodb; the test checks only the app files and that port 3000 accepts connections, not a MongoDB connection.
 timeoutSeconds: 120
 tcp:
 - port: '3000'
