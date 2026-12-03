@@ -4,3 +4,8 @@ timeoutSeconds: 600
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: head
+  cmd: -n 1 /start.sh
+  expectedOutput: "#!/usr/bin/env bash"
