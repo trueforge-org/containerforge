@@ -19,11 +19,11 @@ env:
     default: "fleet"
     required: false
   - name: fleet_database_url
-    default: ""
-    required: true
+    default: "jdbc:mariadb://mariadb:3306/fleet"
+    required: false
   - name: fleet_database_password
-    default: ""
-    required: true
+    default: "changeme-fleet-db-password"
+    required: false
   - name: fleet_admin_secret
     default: ""
     required: false
