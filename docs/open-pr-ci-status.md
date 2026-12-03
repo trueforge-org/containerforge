@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 132 |
+| retry | 136 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 188 |
+| failed - run | 184 |
 | failed - test | 76 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,10 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5929 | feat(tubesync): add tubesync image | retry | Runtime fix pushed as 28b95c9 on 2026-12-03 (rebased on main). NOT verified: the container stays up but gunicorn never logs readiness and port 4848 resets connections. Needs a runtime check. |
+| #5933 | feat(wallos): add wallos image | retry | Runtime fix pushed as b1aa4fc on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
+| #5439 | feat(kms): add kms image | retry | Runtime fix pushed as 323a59a on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
+| #5541 | feat(lyrion-music-server): add lyrion-music-server image | retry | Runtime fix pushed as d62a14f on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
 | #5749 | feat(fireflyiii): add fireflyiii image | retry | Declared the hard database dependency in settings.yaml (lint passes on main). Rebased on main and pushed 29b3fc3 on 2026-12-03; rerun needed. |
 | #5920 | feat(streammaster): add streammaster image | retry | Declared the hard database dependency in settings.yaml (lint passes on main). Rebased on main and pushed 5b823fd on 2026-12-03; rerun needed. |
 | #5826 | feat(teslamate): add teslamate image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 44859c5 on 2026-12-03; rerun needed. |
@@ -544,8 +548,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5947 feat(invidious): add invidious image — failing: Build invidious / Test (linux/amd64), Build invidious / Test (linux/arm64), Build invidious / Gate — run (high): Config: Failed to load configuration file: 'config/config.yml': No such file or directory
 - #5940 feat(blender): add blender image — failing: Build blender / Test (linux/amd64), Build blender / Test (linux/arm64), Build blender / Gate — run (medium): amd64: "libXfixes.so.3: cannot open shared object file" and health "exited with code 127"; arm64 inconclusive
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
-- #5933 feat(wallos): add wallos image — failing: Build wallos / Test (linux/amd64), Build wallos / Test (linux/arm64), Build wallos / Gate — run (high): Could not open input file /app/wallos/db/createdatabase.php; container exited code 1
-- #5929 feat(tubesync): add tubesync image — failing: Build tubesync / Test (linux/amd64), Build tubesync / Test (linux/arm64), Build tubesync / Gate — run (high): "can't open file '/app/tubesync/manage.py': No such file or directory"; container exited code 2
 - #5928 feat(tsmuxer): add tsmuxer image — failing: Build tsmuxer / Test (linux/amd64), Build tsmuxer / Gate — run (high): "/start.sh: line 30: /app/tsmuxer/tsMuxerGUI: No such file or directory"
 - #5924 feat(tdarr): add tdarr image — failing: Build tdarr / Test (linux/amd64), Build tdarr / Test (linux/arm64), Build tdarr / Gate — run (medium): Tdarr_Node ECONNREFUSED to server; Received signal terminated; container exited with code 0
 - #5913 feat(shaarli): add shaarli image — failing: Build shaarli / Test (linux/amd64), Build shaarli / Test (linux/arm64), Build shaarli / Gate — run (high): nginx "[emerg] mkdir() /var/lib/nginx/uwsgi failed (13: Permission denied)" both arches
@@ -620,7 +622,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5492 feat(airdcpp-webclient): add airdcpp-webclient image — failing: Build airdcpp-webclient / Test (linux/amd64), Build airdcpp-webclient / Test (linux/arm64), Build airdcpp-webclient / Gate — run (medium): amd64: No valid configuration found, run with --configure; arm64: /app/airdcpp-webclient/airdcppd: No such file
 - #5480 feat(storm): add storm image — failing: Build storm / Test (linux/amd64), Build storm / Test (linux/arm64), Build storm / Gate — run (high): "the required flag `-H, --hostname' was not specified"; container exited code 1
 - #5467 feat(recyclarr): add recyclarr image — failing: Build recyclarr / Test (linux/amd64), Build recyclarr / Test (linux/arm64), Build recyclarr / Gate — run (high): Error: Unknown command /start.sh; Exiting due to fatal error; container exited with code 1
-- #5439 feat(kms): add kms image — failing: Build kms / Test (linux/amd64), Build kms / Test (linux/arm64), Build kms / Gate — run (high): "can't open file '/app/py-kms/pykms_Server.py': [Errno 2] No such file or directory" (exit code 2)
 - #5433 feat(googlephotossync): add googlephotossync image — failing: Build googlephotossync / Test (linux/amd64), Build googlephotossync / Test (linux/arm64), Build googlephotossync / Gate — run (medium): Printed version 3.2.5 then health wait: container exited with code 0
 - #5423 feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image — failing: Build dell-idrac-fan-controller / Test (linux/amd64), Build dell-idrac-fan-controller / Test (linux/arm64), Build dell-idrac-fan-controller / Gate — run (high): "Invalid configuration, the container will not start. Add --device=/dev/ipmi0"
 - #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
@@ -654,7 +655,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5608 feat(wekan): add wekan image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 6m0s (ports 8080/tcp) — run (high): WeKan: Error: Must pass options.rootUrl or set ROOT_URL in the server environment
 - #5553 feat(myspeed): add myspeed image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5216/tcp) — run (high): "Error: Cannot find module 'express'" then Node.js exits; container exited code 1
 - #5544 feat(mattermost): add mattermost image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8065/tcp) — run (high): "Error: failed to load configuration ... Config.IsValid: Unable to locate local socket file director..." both arches
-- #5541 feat(lyrion-music-server): add lyrion-music-server image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 3483/tcp, 9000/tcp, 9090/tcp) — run (high): "Can't open perl script /app/lyrion-music-server/slimserver.pl: No such file or directory"; container exited with code 2
 - #5452 feat(nebula-sync): add nebula-sync image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "ERROR: set PRIMARY (url|password) or PRIMARY_FILE" (container exited with code 1)
 - #5360 feat(storj-node): add storj-node image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 2m0s (ports 14002/tcp, 28967/tcp) — run (high): storj-node: no identity in /config/identity; app prints create-identity help; container exited code 1
 
