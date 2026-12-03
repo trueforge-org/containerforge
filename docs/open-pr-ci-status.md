@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 217 |
+| retry | 218 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 171 |
+| failed - run | 170 |
 | failed - test | 8 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5463 | feat(pocket-id): add pocket-id image | retry | fix pushed (3b56abb), rerun CI |
 | #5480 | feat(storm): add storm image | retry | fix pushed (f040945), rerun CI |
 | #5773 | feat(lemur-cfssl): add lemur-cfssl image | retry | fix pushed (24bb59e), rerun CI |
 | #5325 | feat(icloudpd): add icloudpd image | retry | fix pushed (c7d5c20), rerun CI |
@@ -613,7 +614,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5489 feat(openobserve): add openobserve image — failing: Build Success, Build openobserve / Gate, Build openobserve / Test (linux/amd64), Build openobserve / Test (linux/arm64) — run (high): Panic: ZO_ROOT_USER_EMAIL/PASSWORD not set; Error: backend job init failed; exited code 1
 - #5488 feat(zurg): add zurg image — failing: Build Success, Build zurg / Gate, Build zurg / Test (linux/amd64), Build zurg / Test (linux/arm64) — run (high): "Update /config/config.yml with your Real-Debrid token, then rerun zurg." then container exited with code 0
 - #5471 feat(sftpgo): add sftpgo image — failing: Build Success, Build sftpgo / Gate, Build sftpgo / Test (linux/amd64) — run (medium): amd64 only: after "Executing /start.sh" no app output; health wait "container exited with code 0"
-- #5463 feat(pocket-id): add pocket-id image — failing: Build Success, Build pocket-id / Gate, Build pocket-id / Test (linux/amd64), Build pocket-id / Test (linux/arm64) — run (high): config error: ENCRYPTION_KEY must be at least 16 bytes long; exited code 1
 - #5438 feat(kiwix-serve): add kiwix-serve image — failing: Build Success, Build kiwix-serve / Gate, Build kiwix-serve / Test (linux/amd64), Build kiwix-serve / Test (linux/arm64) — run (high): No .zim file in /config. Place one there or set DOWNLOAD, then restart.
 - #5435 feat(homebox): add homebox image — failing: Build Success, Build homebox / Gate, Build homebox / Test (linux/amd64), Build homebox / Test (linux/arm64) — run (high): "panic: auth.api_key_pepper must be set to at least 32 bytes"
 - #5432 feat(gonic): add gonic image — failing: Build Success, Build gonic / Gate, Build gonic / Test (linux/amd64), Build gonic / Test (linux/arm64) — run (high): "checking music dir /music: path does not exist, please provide one"
