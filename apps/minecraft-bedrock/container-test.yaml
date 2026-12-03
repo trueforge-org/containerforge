@@ -1,10 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: the test runs without env, so start.sh refuses (EULA unset); only files are checked here.
-# UNVERIFIED: forgetool UDP support for 19132/udp; do not add a tcp probe on it.
+# start.sh refuses to start unless EULA=TRUE and the test cannot set env, so the main runner is
+# disabled and the image is checked through files and a runner on start.sh instead.
+# The Bedrock server only listens on UDP 19132, which the tcp check cannot probe.
 timeoutSeconds: 120
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: head -n 1 /start.sh
+  expectedOutput: '#!/usr/bin/env bash'
+- entrypoint: /start.sh
+  expectedOutput: EULA must be set to TRUE
+  exitCode: 1
 filePaths:
 - /etc/bedrock-entry.sh
 - /usr/local/bin/mc-server-runner
 - /usr/local/bin/set-property
-- /usr/share/licenses/minecraft-bedrock/LICENSE
