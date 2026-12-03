@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 223 |
+| retry | 224 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 166 |
+| failed - run | 165 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5432 | feat(gonic): add gonic image | retry | fix pushed (0db9279), rerun CI |
 | #5481 | feat(survivethenights): add survivethenights image | retry | fix pushed (4442f50), rerun CI |
 | #5374 | feat(vikunja): add vikunja image | retry | fix pushed (0323c0b), rerun CI |
 | #5654 | feat(homepage): add homepage image | retry | fix pushed (9e6a5ce), rerun CI |
@@ -620,7 +621,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5471 feat(sftpgo): add sftpgo image — failing: Build Success, Build sftpgo / Gate, Build sftpgo / Test (linux/amd64) — run (medium): amd64 only: after "Executing /start.sh" no app output; health wait "container exited with code 0"
 - #5438 feat(kiwix-serve): add kiwix-serve image — failing: Build Success, Build kiwix-serve / Gate, Build kiwix-serve / Test (linux/amd64), Build kiwix-serve / Test (linux/arm64) — run (high): No .zim file in /config. Place one there or set DOWNLOAD, then restart.
 - #5435 feat(homebox): add homebox image — failing: Build Success, Build homebox / Gate, Build homebox / Test (linux/amd64), Build homebox / Test (linux/arm64) — run (high): "panic: auth.api_key_pepper must be set to at least 32 bytes"
-- #5432 feat(gonic): add gonic image — failing: Build Success, Build gonic / Gate, Build gonic / Test (linux/amd64), Build gonic / Test (linux/arm64) — run (high): "checking music dir /music: path does not exist, please provide one"
 - #5398 feat(authentik): add authentik image — failing: Build Success, Build authentik / Gate, Build authentik / Test (linux/amd64), Build authentik / Test (linux/arm64) — run (high): Error: environment variable AUTHENTIK_HOST not set; usage printed
 - #5949 feat(pinry): add pinry image — failing: Build pinry / Test (linux/amd64), Build pinry / Test (linux/arm64), Build pinry / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'find_loader'" (container exited with code 1)
 - #5947 feat(invidious): add invidious image — failing: Build invidious / Test (linux/amd64), Build invidious / Test (linux/arm64), Build invidious / Gate — run (high): Config: Failed to load configuration file: 'config/config.yml': No such file or directory
