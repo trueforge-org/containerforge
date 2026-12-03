@@ -51,7 +51,8 @@ RUN \
   PIP_CACHE_DIR=/tmp/pip /app/venv-arm/bin/pip install --no-cache-dir -r /app/arm/requirements.txt && \
   echo "**** seed config files for /config (UNVERIFIED paths in upstream setup/) ****" && \
   mkdir -p /defaults && \
-  cp /app/arm/setup/arm.yaml /app/arm/setup/apprise.yaml /app/arm/setup/abcde.conf /defaults/ && \
+  cp /app/arm/setup/arm.yaml /app/arm/setup/apprise.yaml /defaults/ && \
+  cp /app/arm/setup/.abcde.conf /defaults/abcde.conf && \
   echo "**** license ****" && \
   mkdir -p /usr/share/licenses/automatic-ripping-machine && \
   cp /app/arm/LICENSE /usr/share/licenses/automatic-ripping-machine/LICENSE && \
