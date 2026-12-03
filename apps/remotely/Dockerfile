@@ -31,7 +31,7 @@ RUN echo "*** Installing Remotely ***" && \
     mkdir -p /tmp/remotely-src && \
     tar -xzf /tmp/remotely-src.tar.gz -C /tmp/remotely-src --strip-components=1 && \
     rm /tmp/remotely-src.tar.gz && \
-    dotnet publish /tmp/remotely-src/Server/Server.csproj \
+    env -u VERSION dotnet publish /tmp/remotely-src/Server/Server.csproj \
       -c Release -r linux-arm64 --self-contained true -o /app && \
     rm -rf /tmp/remotely-src; \
   fi
