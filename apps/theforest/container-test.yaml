@@ -3,6 +3,10 @@
 # NARROWED: the game server is UDP only and needs a multi-GB SteamCMD download on first start,
 # so this suite checks files only. No tcp/http probe: the forgetool udp probe is UNVERIFIED.
 timeoutSeconds: 1800
+runners:
+- entrypoint: sh -c "command -v wine && command -v Xvfb"
+  # command -v prints the path of each binary, so the output contains the name (not run).
+  expectedOutput: "wine"
 filePaths:
 - /start.sh
 - /usr/games/steamcmd

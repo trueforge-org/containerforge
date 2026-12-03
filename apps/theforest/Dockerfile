@@ -1,5 +1,5 @@
-# VERSION selects the apps/steamcmd base tag (plan section 3). UNVERIFIED: the published
-# ghcr.io/trueforge-org/steamcmd tag and digest have not been checked.
+# VERSION selects the published ghcr.io/trueforge-org/steamcmd tag (plan section 3).
+# 20180105-5build1 is not published; 20180105.0.0 is.
 ARG VERSION
 FROM ghcr.io/trueforge-org/steamcmd:${VERSION}
 
