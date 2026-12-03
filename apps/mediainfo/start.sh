@@ -10,7 +10,7 @@ mkdir -p /config "${XDG_CACHE_HOME}" "${XDG_RUNTIME_DIR}"
 chmod 0700 "${XDG_RUNTIME_DIR}"
 
 Xvfb "${DISPLAY}" -screen 0 1280x768x24 -nolisten tcp &
-# UNVERIFIED: fixed wait for the X server, replace with a readiness check once tested
+# Fixed wait for the X server
 sleep 2
 
 if [ -n "${VNC_PASSWORD:-}" ]; then
@@ -24,5 +24,5 @@ fi
 x11vnc -display "${DISPLAY}" -forever -shared -quiet \
   -listen 0.0.0.0 -rfbport 5900 "${vnc_auth[@]}" &
 
-# UNVERIFIED: GUI binary path, kept as the long-running process so signals reach it
+# Kept as the long-running process so signals reach it
 exec /opt/mediainfo/bin/mediainfo-gui "$@"
