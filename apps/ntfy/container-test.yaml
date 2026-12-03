@@ -7,4 +7,3 @@ http:
   path: /v1/health
 filePaths:
 - /app/ntfy
-- /usr/share/licenses/ntfy
