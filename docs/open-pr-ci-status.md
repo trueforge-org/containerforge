@@ -9,9 +9,9 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Verified | 0 |
 | success - Weak | 0 |
 | closed (duplicate) | 4 |
-| retry  | 54 |
-| failed - build | 67 |
-| failed - lint | 29 |
+| retry  | 110 |
+| failed - build | 23 |
+| failed - lint | 14 |
 | failed - plan | 3 |
 | success - pending log review | 0 |
 | failed - run/test | 280 |
@@ -269,6 +269,62 @@ Refreshed 2026-12-02 from the live check runs on each PR's head. A PR stays here
 
 | PR | App | Result | Notes |
 | --- | --- | --- | --- |
+| #5321 | feat(guacd): add guacd image | retry | Pushed bc1afe96a. guacd: -Wno-deprecated-declarations for FreeRDP probe. Not built. |
+| #5388 | feat(americasarmy-pg): add americasarmy-pg image | retry | Pushed e8b705a52. americasarmy-pg: test -x health command for steamcmd. Lint passes locally. Not built. |
+| #5425 | feat(fistfuloffrags): add fistfuloffrags image | retry | Pushed 63653316c. fistfuloffrags: one-shot head -n 1 /start.sh runner check (shebang only, weak). Lint passes. |
+| #5436 | feat(hurtworld): add hurtworld image | retry | Pushed aef394c01. hurtworld: one-shot runner check (weak). Lint passes. |
+| #5437 | feat(insurgencysandstorm): add insurgencysandstorm image | retry | Pushed 2397e3889. insurgencysandstorm: steamcmd base pinned to published 20180105 tag. Not built. |
+| #5444 | feat(memories-of-mars): add memories-of-mars image | retry | Pushed d0c6e9dae. memories-of-mars: one-shot runner check (weak). Lint passes. |
+| #5453 | feat(necesse): add necesse image | retry | Pushed 1b17de15e. necesse: one-shot runner check (weak). Lint passes. |
+| #5458 | feat(openttd): add openttd image | retry | Pushed 0fd119bbd. openttd: license read from COPYING.md; tarball contents unchecked. Not built. |
+| #5459 | feat(palworld): add palworld image | retry | Pushed 732612f7c. palworld: one-shot ls runner check (weak). Lint passes. |
+| #5462 | feat(plextraktsync): add plextraktsync image | retry | Pushed 6eecea9fb. plextraktsync: license find limited to files. Not built. |
+| #5464 | feat(postscriptum): add postscriptum image | retry | Pushed aca322eee. postscriptum: one-shot ls runner check (weak). Lint passes. |
+| #5469 | feat(rust): add rust image | retry | Pushed f98c15b61. rust: one-shot ls runner check (weak). Lint passes. |
+| #5474 | feat(slskd): add slskd image | retry | Pushed e28bbe479. slskd: tcp probe 5031 added; lint passes. Build Test amd64/arm64 still fail (health wait timeout), not diagnosed. |
+| #5479 | feat(stationeers): add stationeers image | retry | Pushed b390c024c. stationeers: one-shot ls runner check (weak). Lint passes. |
+| #5481 | feat(survivethenights): add survivethenights image | retry | Pushed 6594bb7d5. survivethenights: steamcmd base pinned to published tag. Not built. |
+| #5498 | feat(cadquery-server): add cadquery-server image | retry | Pushed 9a657fc2f. cadquery-server: cadquery installed --no-deps with explicit deps. Not built; not rebased. |
+| #5499 | feat(chronos): add chronos image | retry | Pushed b043e2402. chronos: node-sass replaced with sass 1.32.13. Not built; not rebased. |
+| #5504 | feat(crypto-exchanges-gateway): add crypto-exchanges-gateway image | retry | Pushed 0fbb9470b. crypto-exchanges-gateway: LICENSE copy removed; setuptools on arm64. Not built; not rebased. |
+| #5523 | feat(go-playground): add go-playground image | retry | Pushed c9d316088. go-playground: corepack@0.36.0 installed before enable. Not built; not rebased. |
+| #5539 | feat(lingva): add lingva image | retry | Pushed 9b874b762. lingva: Node 22 on PATH for yarn. Not built. |
+| #5540 | feat(livestreamdvr): add livestreamdvr image | retry | Pushed dbfe8282f. livestreamdvr: libxml2/libxslt dev headers added. Not built. |
+| #5548 | feat(mininote): add mininote image | retry | Pushed 47d593ea0. mininote: YARN_VERSION bake variable 4.19.0. bake --print not run. |
+| #5555 | feat(nitter): add nitter image | retry | Pushed c2b9df660. nitter: build-essential added; Nim 2.2.6 to 2.4.2 (toolchain change, needs review). Not built. |
+| #5560 | feat(owi2plex): add owi2plex image | retry | Pushed 7ad059924. owi2plex: installed --no-deps after requirements. Not built. |
+| #5564 | feat(peppermint): add peppermint image | retry | Pushed 5d7f53174. peppermint: @types pins to upstream lock. Not built. |
+| #5566 | feat(photo-stream): add photo-stream image | retry | Pushed 4eb786cb6. photo-stream: jekyll 4.3.4. Not built. |
+| #5572 | feat(pretend-youre-xyzzy): add pretend-youre-xyzzy image | retry | Pushed f0808fb59. pretend-youre-xyzzy: --add-opens java.base/java.lang.reflect. Not built. |
+| #5574 | feat(protonmail-bridge): add protonmail-bridge image | retry | Pushed 74f30f5cb. protonmail-bridge: libcbor-dev added for arm64. Not built. |
+| #5581 | feat(remotely): add remotely image | retry | Pushed 31a602b4c. remotely: env -u VERSION for dotnet publish. Not built. |
+| #5582 | feat(rss-to-telegram): add rss-to-telegram image | retry | Pushed 1830dc253. rss-to-telegram: carbon-now-cli postinstall skipped, prisma rebuilt. Not built. |
+| #5586 | feat(seedsync): add seedsync image | retry | Pushed b225b6660. seedsync: runs upstream PyInstaller bundle; runtime model change, needs human review. Not built. |
+| #5588 | feat(serpbear): add serpbear image | retry | Pushed 13be41f6c. serpbear: pinned Node 24 on PATH for build. Not built. |
+| #5594 | feat(snippet-box): add snippet-box image | retry | Pushed bed5425ed. snippet-box: NODE_OPTIONS openssl legacy provider for build. Not built. |
+| #5599 | feat(tileserver-gl): add tileserver-gl image | retry | Pushed ab3f953f2. tileserver-gl: libwebp7 runtime dependency. Not built. |
+| #5627 | feat(agregarr): add agregarr image | retry | Pushed 10591e942. agregarr: pinned Node 20.19.5 tarball. Not built. |
+| #5643 | feat(dashy): add dashy image | retry | Pushed 4064937d7. dashy: build with NODE_ENV=development. Not built. |
+| #5645 | feat(double-take): add double-take image | retry | Pushed 7db9a1445. double-take: libjpeg-turbo8 runtime package. Not built. |
+| #5674 | feat(muse): add muse image | retry | Pushed 293bd8c40. muse: copy schema.prisma from root. Not built. |
+| #5679 | feat(pocketmine-mp): add pocketmine-mp image | retry | Pushed 3788727c0. pocketmine-mp: automake and libtool added. Not built. |
+| #5683 | feat(reubah): add reubah image | retry | Pushed 5ad3f3ab3. reubah: libheif-dev from bookworm-backports for build. Not built. |
+| #5684 | feat(rss-bridge): add rss-bridge image | retry | Pushed 300e24f38. rss-bridge: LICENSE copy removed. Not built. |
+| #5697 | feat(tracks): add tracks image | retry | Pushed c204502d3. tracks: bundle config without development/test; COPYING copy removed. Not built. |
+| #5698 | feat(tt-rss): add tt-rss image | retry | Pushed ef165ecc5. tt-rss: license install step removed. Not built. |
+| #5717 | feat(anonaddy): add anonaddy image | retry | Pushed dd49b9464. anonaddy: narrowed comment lowercased; APP_URL for vite build. Lint passes. Not built. |
+| #5720 | feat(automatic-ripping-machine): add automatic-ripping-machine image | retry | Pushed 8c3331d5e. automatic-ripping-machine: copies .abcde.conf dotfile. Not built. |
+| #5733 | feat(damselfly): add damselfly image | retry | Pushed b90bff58e. damselfly: python-is-python3 for arm64 emscripten. Not built. |
+| #5744 | feat(farmos): add farmos image | retry | Pushed 6590647ca. farmos: VERSION 3.5.12 for drupal/core. PHP 8.5 concern from plan.md still open. Not built. |
+| #5802 | feat(piaware): add piaware image | retry | Pushed 9b91557d3. piaware: make faup1090 added. Lint still fails: port-no-probe 30003 and 30005 (needs runtime change). |
+| #5804 | feat(post-recording): add post-recording image | retry | Pushed 82b89085b. post-recording: comskip SHA256 and comchap commit set; comchap HEAD not reviewed. Not built. |
+| #5832 | feat(weblate): add weblate image | retry | Pushed 2375232ef. weblate: liblz4-dev and libzstd-dev added. Not built. |
+| #5838 | feat(zilean): add zilean image | retry | Pushed 557bf0067. zilean: levenshtein split out of requirements. Not built. |
+| #5839 | feat(zoneminder): add zoneminder image | retry | Pushed 052033354. zoneminder: apt source line corrected. Not built. |
+| #5873 | feat(gpodder): add gpodder image | retry | Pushed c5e71f13c. gpodder: cairo and gobject-introspection headers added. Not built. |
+| #5884 | feat(linkwarden): add linkwarden image | retry | Pushed 54365ae2a. linkwarden: narrowed comment; lint passes. Build still fails in yarn postinstall/web build, cause unconfirmed. |
+| #5896 | feat(paperless-ngx): add paperless-ngx image | retry | Pushed 550dc360b. paperless-ngx: SOURCE_SHA256 pinned from GitHub digest; narrowed comment; lint passes. Not built. |
+| #5918 | feat(spegel): add spegel image | retry | Pushed 90b8d4fc1. spegel: tarball extract strip-components; arm64 layout unchecked. Not built. |
 | #5902 | feat(qwantify): add qwantify image | no checks | Failing: Build Success, Build qwantify / Gate, Build qwantify / Plan |
 | #5898 | feat(pihole): add pihole image | incomplete | Failing: Build Success, Build pihole / Build (linux/amd64), Build pihole / Build (linux/arm64), Build pihole / Gate |
 | #5893 | feat(neverwinternights-ee): add neverwinternights-ee image | retry | Lint fixed in 2b73baf69 (runner start.sh server binary error). Runtime not verified. |
@@ -326,115 +382,58 @@ Refreshed 2026-12-02 from the live check runs on each PR's head. A PR stays here
 
 ## failed - build
 
+Not open on 2026-12-03 and removed from the failed sections: #5304, #5309, #5313.
+
 Moved from retry after the check runs on the current head showed a failing Build job.
 
-- #5925 feat(tdarr-node): add tdarr-node image — failing: Build tdarr-node / Build (linux/amd64), Build tdarr-node / Build (linux/arm64), Build tdarr-node / Gate
-- #5918 feat(spegel): add spegel image — failing: Build spegel / Build (linux/amd64), Build spegel / Build (linux/arm64), Build spegel / Gate
-- #5912 feat(sd-webui): add sd-webui image — failing: Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate
-- #5888 feat(mkvcleaver): add mkvcleaver image — failing: Build mkvcleaver / Build (linux/amd64), Build mkvcleaver / Gate
-- #5886 feat(mediainfo): add mediainfo image — failing: Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate
-- #5882 feat(krusader): add krusader image — failing: Build krusader / Build (linux/arm64), Build krusader / Gate
-- #5873 feat(gpodder): add gpodder image — failing: Build gpodder / Build (linux/amd64), Build gpodder / Build (linux/arm64), Build gpodder / Gate
-- #5857 feat(avidemux): add avidemux image — failing: Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate
-- #5839 feat(zoneminder): add zoneminder image — failing: Build zoneminder / Build (linux/amd64), Build zoneminder / Build (linux/arm64), Build zoneminder / Gate
-- #5838 feat(zilean): add zilean image — failing: Build zilean / Build (linux/amd64), Build zilean / Build (linux/arm64), Build zilean / Gate
-- #5832 feat(weblate): add weblate image — failing: Build weblate / Build (linux/amd64), Build weblate / Build (linux/arm64), Build weblate / Gate
-- #5804 feat(post-recording): add post-recording image — failing: Build post-recording / Build (linux/amd64), Build post-recording / Build (linux/arm64), Build post-recording / Gate
-- #5797 feat(papermerge): add papermerge image — failing: Build papermerge / Build (linux/amd64), Build papermerge / Build (linux/arm64), Build papermerge / Gate
-- #5794 feat(openwebrxplus): add openwebrxplus image — failing: Build openwebrxplus / Build (linux/amd64), Build openwebrxplus / Build (linux/arm64), Build openwebrxplus / Gate
-- #5744 feat(farmos): add farmos image — failing: Build farmos / Build (linux/amd64), Build farmos / Build (linux/arm64), Build farmos / Gate
-- #5733 feat(damselfly): add damselfly image — failing: Build damselfly / Build (linux/arm64), Build damselfly / Gate
-- #5720 feat(automatic-ripping-machine): add automatic-ripping-machine image — failing: Build automatic-ripping-machine / Build (linux/amd64), Build automatic-ripping-machine / Build (linux/arm64), Build automatic-ripping-machine / Gate
-- #5700 feat(urban-terror): add urban-terror image — failing: Build urban-terror / Build (linux/amd64), Build urban-terror / Gate
-- #5699 feat(twtxt): add twtxt image — failing: Build twtxt / Build (linux/amd64), Build twtxt / Build (linux/arm64), Build twtxt / Gate
-- #5698 feat(tt-rss): add tt-rss image — failing: Build tt-rss / Build (linux/amd64), Build tt-rss / Build (linux/arm64), Build tt-rss / Gate
-- #5697 feat(tracks): add tracks image — failing: Build tracks / Build (linux/amd64), Build tracks / Build (linux/arm64), Build tracks / Gate
-- #5686 feat(shorturl): add shorturl image — failing: Build shorturl / Build (linux/amd64), Build shorturl / Build (linux/arm64), Build shorturl / Gate
-- #5684 feat(rss-bridge): add rss-bridge image — failing: Build rss-bridge / Build (linux/amd64), Build rss-bridge / Build (linux/arm64), Build rss-bridge / Gate
-- #5683 feat(reubah): add reubah image — failing: Build reubah / Build (linux/amd64), Build reubah / Build (linux/arm64), Build reubah / Gate
-- #5679 feat(pocketmine-mp): add pocketmine-mp image — failing: Build pocketmine-mp / Build (linux/amd64), Build pocketmine-mp / Build (linux/arm64), Build pocketmine-mp / Gate
-- #5674 feat(muse): add muse image — failing: Build muse / Build (linux/amd64), Build muse / Build (linux/arm64), Build muse / Gate
-- #5645 feat(double-take): add double-take image — failing: Build double-take / Build (linux/amd64), Build double-take / Build (linux/arm64), Build double-take / Gate
-- #5643 feat(dashy): add dashy image — failing: Build dashy / Build (linux/amd64), Build dashy / Build (linux/arm64), Build dashy / Gate
-- #5627 feat(agregarr): add agregarr image — failing: Build agregarr / Build (linux/amd64), Build agregarr / Build (linux/arm64), Build agregarr / Gate
-- #5600 feat(traccar): add traccar image — failing: Build traccar / Merge, Build traccar / Gate
-- #5599 feat(tileserver-gl): add tileserver-gl image — failing: Build tileserver-gl / Build (linux/amd64), Build tileserver-gl / Build (linux/arm64), Build tileserver-gl / Gate
-- #5594 feat(snippet-box): add snippet-box image — failing: Build snippet-box / Build (linux/amd64), Build snippet-box / Build (linux/arm64), Build snippet-box / Gate
-- #5588 feat(serpbear): add serpbear image — failing: Build serpbear / Build (linux/amd64), Build serpbear / Build (linux/arm64), Build serpbear / Gate
-- #5586 feat(seedsync): add seedsync image — failing: Build seedsync / Build (linux/amd64), Build seedsync / Gate
-- #5582 feat(rss-to-telegram): add rss-to-telegram image — failing: Build rss-to-telegram / Build (linux/amd64), Build rss-to-telegram / Build (linux/arm64), Build rss-to-telegram / Gate
-- #5581 feat(remotely): add remotely image — failing: Build remotely / Build (linux/arm64), Build remotely / Gate
-- #5574 feat(protonmail-bridge): add protonmail-bridge image — failing: Build protonmail-bridge / Build (linux/arm64), Build protonmail-bridge / Gate
-- #5573 feat(promcord): add promcord image — failing: Build promcord / Build (linux/amd64), Build promcord / Build (linux/arm64), Build promcord / Gate
-- #5572 feat(pretend-youre-xyzzy): add pretend-youre-xyzzy image — failing: Build pretend-youre-xyzzy / Build (linux/amd64), Build pretend-youre-xyzzy / Build (linux/arm64), Build pretend-youre-xyzzy / Gate
-- #5566 feat(photo-stream): add photo-stream image — failing: Build photo-stream / Build (linux/amd64), Build photo-stream / Build (linux/arm64), Build photo-stream / Gate
-- #5564 feat(peppermint): add peppermint image — failing: Build peppermint / Build (linux/amd64), Build peppermint / Build (linux/arm64), Build peppermint / Gate
-- #5560 feat(owi2plex): add owi2plex image — failing: Build owi2plex / Build (linux/amd64), Build owi2plex / Build (linux/arm64), Build owi2plex / Gate
-- #5555 feat(nitter): add nitter image — failing: Build nitter / Build (linux/amd64), Build nitter / Build (linux/arm64), Build nitter / Gate
-- #5554 feat(nightscout): add nightscout image — failing: Build nightscout / Build (linux/amd64), Build nightscout / Gate
-- #5548 feat(mininote): add mininote image — failing: Build mininote / Build (linux/amd64), Build mininote / Build (linux/arm64), Build mininote / Gate
-- #5540 feat(livestreamdvr): add livestreamdvr image — failing: Build livestreamdvr / Build (linux/amd64), Build livestreamdvr / Build (linux/arm64), Build livestreamdvr / Gate
-- #5539 feat(lingva): add lingva image — failing: Build lingva / Build (linux/amd64), Build lingva / Build (linux/arm64), Build lingva / Gate
-- #5523 feat(go-playground): add go-playground image — failing: Build go-playground / Build (linux/amd64), Build go-playground / Build (linux/arm64), Build go-playground / Gate
-- #5517 feat(filestash): add filestash image — failing: Build filestash / Build (linux/amd64), Build filestash / Gate
-- #5504 feat(crypto-exchanges-gateway): add crypto-exchanges-gateway image — failing: Build crypto-exchanges-gateway / Build (linux/amd64), Build crypto-exchanges-gateway / Build (linux/arm64), Build crypto-exchanges-gateway / Gate
-- #5499 feat(chronos): add chronos image — failing: Build chronos / Build (linux/amd64), Build chronos / Build (linux/arm64), Build chronos / Gate
-- #5498 feat(cadquery-server): add cadquery-server image — failing: Build cadquery-server / Build (linux/amd64), Build cadquery-server / Build (linux/arm64), Build cadquery-server / Gate
-- #5490 feat(tauticord): add tauticord image — failing: Build tauticord / Merge, Build tauticord / Gate
-- #5481 feat(survivethenights): add survivethenights image — failing: Build survivethenights / Build (linux/amd64), Build survivethenights / Gate
-- #5462 feat(plextraktsync): add plextraktsync image — failing: Build plextraktsync / Build (linux/amd64), Build plextraktsync / Build (linux/arm64), Build plextraktsync / Gate
-- #5460 feat(pavlovvr): add pavlovvr image — failing: Build pavlovvr / Build (linux/amd64), Build pavlovvr / Gate
-- #5458 feat(openttd): add openttd image — failing: Build openttd / Build (linux/amd64), Build openttd / Gate
-- #5440 feat(lastoasis): add lastoasis image — failing: Build lastoasis / Build (linux/amd64), Build lastoasis / Gate
-- #5437 feat(insurgencysandstorm): add insurgencysandstorm image — failing: Build insurgencysandstorm / Build (linux/amd64), Build insurgencysandstorm / Gate
-- #5427 feat(fossil): add fossil image — failing: Build fossil / Build (linux/amd64), Build fossil / Gate
-- #5383 feat(nntp2nntp): add nntp2nntp image — failing: Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate
-- #5372 feat(venstar2mqtt): add venstar2mqtt image — failing: Build venstar2mqtt / Build (linux/amd64), Build venstar2mqtt / Gate
-- #5347 feat(radarrsync): add radarrsync image — failing: Build radarrsync / Build (linux/amd64), Build radarrsync / Gate
-- #5341 feat(plex-auto-languages): add plex-auto-languages image — failing: Build plex-auto-languages / Build (linux/amd64), Build plex-auto-languages / Gate
-- #5321 feat(guacd): add guacd image — failing: Build guacd / Build (linux/amd64), Build guacd / Build (linux/arm64), Build guacd / Gate
-- #5313 feat(external-ip): add external-ip image — failing: Build external-ip / Build (linux/arm64), Build external-ip / Gate
-- #5304 feat(godaddy-ddns): add godaddy-ddns image — failing: Build godaddy-ddns / Build (linux/amd64), Build godaddy-ddns / Gate
+- #5925 feat(tdarr-node): add tdarr-node image — failing: Build tdarr-node / Build (linux/amd64), Build tdarr-node / Build (linux/arm64), Build tdarr-node / Gate — Unfixable: DATE empty, zip URL 404; correct value needs bucket access.
+- #5912 feat(sd-webui): add sd-webui image — failing: Build sd-webui / Build (linux/amd64), Build sd-webui / Build (linux/arm64), Build sd-webui / Gate — Unfixable: pinned stack has no cp315 wheels; re-pin is a design change.
+- #5888 feat(mkvcleaver): add mkvcleaver image — failing: Build mkvcleaver / Build (linux/amd64), Build mkvcleaver / Gate — Transient: vendor host returns 403 for the download. Rerun may not help.
+- #5886 feat(mediainfo): add mediainfo image — failing: Build mediainfo / Build (linux/amd64), Build mediainfo / Build (linux/arm64), Build mediainfo / Gate — Unfixable: CLI CMake path missing; GUI scope needs a decision with the user.
+- #5882 feat(krusader): add krusader image — failing: Build krusader / Build (linux/arm64), Build krusader / Gate — Push denied: write_package on ghcr.io/trueforge-org/krusader (permission, not code).
+- #5857 feat(avidemux): add avidemux image — failing: Build avidemux / Build (linux/amd64), Build avidemux / Build (linux/arm64), Build avidemux / Gate — Unfixable: avidemux packages absent from Ubuntu resolute/noble components.
+- #5797 feat(papermerge): add papermerge image — failing: Build papermerge / Build (linux/amd64), Build papermerge / Build (linux/arm64), Build papermerge / Gate — Unfixable: locked watchfiles 1.0.4 has no cp315 wheel; lock pin not verified.
+- #5794 feat(openwebrxplus): add openwebrxplus image — failing: Build openwebrxplus / Build (linux/amd64), Build openwebrxplus / Build (linux/arm64), Build openwebrxplus / Gate — Unfixable: openwebrx needs python3-csdr (<3.13) vs base Python 3.14; needs 3.12 spike.
+- #5700 feat(urban-terror): add urban-terror image — failing: Build urban-terror / Build (linux/amd64), Build urban-terror / Gate — Unfixable: placeholder SHA256; download URL returns HTML interstitial.
+- #5699 feat(twtxt): add twtxt image — failing: Build twtxt / Build (linux/amd64), Build twtxt / Build (linux/arm64), Build twtxt / Gate — Unfixable: source tag 0.1.1 returns 404; bake checksum empty.
+- #5686 feat(shorturl): add shorturl image — failing: Build shorturl / Build (linux/amd64), Build shorturl / Build (linux/arm64), Build shorturl / Gate — Unfixable: make deps uses GOPATH go get; vendored deps are empty submodules.
+- #5600 feat(traccar): add traccar image — failing: Build traccar / Merge, Build traccar / Gate — Transient: ghcr.io login EOF in Merge job. Rerun only.
+- #5573 feat(promcord): add promcord image — failing: Build promcord / Build (linux/amd64), Build promcord / Build (linux/arm64), Build promcord / Gate — Unfixable: net.dv8tion:JDA:4.2.0_247 not resolvable; fix needs JDA 5 port (out of scope).
+- #5554 feat(nightscout): add nightscout image — failing: Build nightscout / Build (linux/amd64), Build nightscout / Gate — Transient: ghcr.io login EOF. Rerun only.
+- #5517 feat(filestash): add filestash image — failing: Build filestash / Build (linux/amd64), Build filestash / Gate — Build succeeds; push denied: write_package on ghcr.io/trueforge-org/filestash (permission, not code).
+- #5490 feat(tauticord): add tauticord image — failing: Build tauticord / Merge, Build tauticord / Gate — Transient: ghcr.io login EOF in Merge job. Rerun only.
+- #5460 feat(pavlovvr): add pavlovvr image — failing: Build pavlovvr / Build (linux/amd64), Build pavlovvr / Gate — Transient: ghcr token EOF on pull. Rerun only.
+- #5440 feat(lastoasis): add lastoasis image — failing: Build lastoasis / Build (linux/amd64), Build lastoasis / Gate — Transient: ghcr.io EOF on pull. Rerun only.
+- #5427 feat(fossil): add fossil image — failing: Build fossil / Build (linux/amd64), Build fossil / Gate — Push denied: write_package on ghcr.io/trueforge-org/fossil (permission, not code).
+- #5383 feat(nntp2nntp): add nntp2nntp image — failing: Build nntp2nntp / Build (linux/amd64), Build nntp2nntp / Build (linux/arm64), Build nntp2nntp / Gate — Unfixable: upstream nntp2nntp 0.3 is Python 2 only; image BLOCKED pending a Python 3 source.
+- #5372 feat(venstar2mqtt): add venstar2mqtt image — failing: Build venstar2mqtt / Build (linux/amd64), Build venstar2mqtt / Gate — Transient: ghcr.io EOF. Rerun only; no code change.
+- #5347 feat(radarrsync): add radarrsync image — failing: Build radarrsync / Build (linux/amd64), Build radarrsync / Gate — Transient: ghcr.io login 503. Rerun only; no code change.
+- #5341 feat(plex-auto-languages): add plex-auto-languages image — failing: Build plex-auto-languages / Build (linux/amd64), Build plex-auto-languages / Gate — Transient: ghcr.io EOF during build. Rerun only; no code change.
 
 ## failed - lint
 
 Failing Validate container-test.yaml, or another lint step. Where a PR also fails a build or test job, it is listed here because lint runs first.
 
-- #5951 feat(minecraft-proxy): add minecraft-proxy image — failing: Validate container-test.yaml, Build minecraft-proxy / Test (linux/amd64), Build minecraft-proxy / Test (linux/arm64), Build minecraft-proxy / Gate
-- #5896 feat(paperless-ngx): add paperless-ngx image — failing: Validate container-test.yaml, Build paperless-ngx / Build (linux/amd64), Build paperless-ngx / Build (linux/arm64), Build paperless-ngx / Gate
-- #5884 feat(linkwarden): add linkwarden image — failing: Validate container-test.yaml, Build linkwarden / Build (linux/amd64), Build linkwarden / Build (linux/arm64), Build linkwarden / Gate
-- #5802 feat(piaware): add piaware image — failing: Validate container-test.yaml, Build piaware / Build (linux/amd64), Build piaware / Build (linux/arm64), Build piaware / Gate
-- #5727 feat(cannery): add cannery image — failing: Validate container-test.yaml, Build cannery / Build (linux/amd64), Build cannery / Build (linux/arm64), Build cannery / Gate
-- #5723 feat(baserow): add baserow image — failing: Validate container-test.yaml, Build baserow / Build (linux/amd64), Build baserow / Build (linux/arm64), Build baserow / Gate
-- #5717 feat(anonaddy): add anonaddy image — failing: Validate container-test.yaml, Build anonaddy / Build (linux/amd64), Build anonaddy / Build (linux/arm64), Build anonaddy / Gate
-- #5714 feat(volsync): add volsync image — failing: Validate container-test.yaml, Build volsync / Build (linux/amd64), Build volsync / Build (linux/arm64), Build volsync / Gate
-- #5672 feat(minecraft-bedrock): add minecraft-bedrock image — failing: Validate container-test.yaml, Build minecraft-bedrock / Test (linux/amd64), Build minecraft-bedrock / Gate
-- #5634 feat(bookorbit): add bookorbit image — failing: Validate container-test.yaml, Build bookorbit / Build (linux/amd64), Build bookorbit / Build (linux/arm64), Build bookorbit / Gate
-- #5633 feat(booklore): add booklore image — failing: Validate container-test.yaml, Build booklore / Test (linux/amd64), Build booklore / Test (linux/arm64), Build booklore / Gate
-- #5479 feat(stationeers): add stationeers image — failing: Validate container-test.yaml
-- #5474 feat(slskd): add slskd image — failing: Validate container-test.yaml, Build slskd / Test (linux/amd64), Build slskd / Test (linux/arm64), Build slskd / Gate
-- #5469 feat(rust): add rust image — failing: Validate container-test.yaml
-- #5464 feat(postscriptum): add postscriptum image — failing: Validate container-test.yaml
-- #5459 feat(palworld): add palworld image — failing: Validate container-test.yaml
-- #5453 feat(necesse): add necesse image — failing: Validate container-test.yaml
-- #5444 feat(memories-of-mars): add memories-of-mars image — failing: Validate container-test.yaml, Build memories-of-mars / Test (linux/amd64), Build memories-of-mars / Gate
-- #5441 feat(left4dead): add left4dead image — failing: Validate container-test.yaml
-- #5436 feat(hurtworld): add hurtworld image — failing: Validate container-test.yaml
-- #5434 feat(halflife2deathmatch): add halflife2deathmatch image — failing: Validate container-test.yaml
-- #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Validate container-test.yaml, Build fistfuloffrags / Test (linux/amd64), Build fistfuloffrags / Gate
-- #5414 feat(cssource): add cssource image — failing: Validate container-test.yaml
-- #5413 feat(csgo): add csgo image — failing: Validate container-test.yaml
-- #5412 feat(cs2): add cs2 image — failing: Validate container-test.yaml
-- #5389 feat(amule): add amule image — failing: Validate container-test.yaml, Build amule / Build (linux/amd64), Build amule / Build (linux/arm64), Build amule / Gate
-- #5388 feat(americasarmy-pg): add americasarmy-pg image — failing: Validate container-test.yaml
-- #5309 feat(cloudflared): add cloudflared image — failing: Validate container-test.yaml
-- #5308 feat(arksurvivalevolved): add arksurvivalevolved image — failing: Validate container-test.yaml
+- #5951 feat(minecraft-proxy): add minecraft-proxy image — failing: Validate container-test.yaml, Build minecraft-proxy / Test (linux/amd64), Build minecraft-proxy / Test (linux/arm64), Build minecraft-proxy / Gate — Unfixable: run-bungeecord.sh missing from image; needs upstream script pinning.
+- #5727 feat(cannery): add cannery image — failing: Validate container-test.yaml, Build cannery / Build (linux/amd64), Build cannery / Build (linux/arm64), Build cannery / Gate — Unfixable: Ubuntu Elixir 1.18.3 vs required 1.20.5; lint probe needs DB-free boot.
+- #5723 feat(baserow): add baserow image — failing: Validate container-test.yaml, Build baserow / Build (linux/amd64), Build baserow / Build (linux/arm64), Build baserow / Gate — Unfixable: netifaces needs python3-dev (candidate, not committed); lint port 8080 needs DB.
+- #5714 feat(volsync): add volsync image — failing: Validate container-test.yaml, Build volsync / Build (linux/amd64), Build volsync / Build (linux/arm64), Build volsync / Gate — Unfixable: build needs 'build' arg (candidate, not committed); lint needs Kubernetes API.
+- #5672 feat(minecraft-bedrock): add minecraft-bedrock image — failing: Validate container-test.yaml, Build minecraft-bedrock / Test (linux/amd64), Build minecraft-bedrock / Gate — Unfixable (lint): EULA=TRUE required; Bedrock is UDP, not probeable by schema.
+- #5634 feat(bookorbit): add bookorbit image — failing: Validate container-test.yaml, Build bookorbit / Build (linux/amd64), Build bookorbit / Build (linux/arm64), Build bookorbit / Gate — Unfixable (lint): start.sh needs JWT_SECRET, bootstrap token and database; no probe can pass.
+- #5633 feat(booklore): add booklore image — failing: Validate container-test.yaml, Build booklore / Test (linux/amd64), Build booklore / Test (linux/arm64), Build booklore / Gate — Unfixable (lint): start.sh needs DATABASE_PASSWORD; no probe can pass in test.
+- #5441 feat(left4dead): add left4dead image — failing: Validate container-test.yaml — Unfixable (lint): tcp 27015 never served in CI; dropping the entry is an owner decision.
+- #5434 feat(halflife2deathmatch): add halflife2deathmatch image — failing: Validate container-test.yaml — Unfixable (lint): tcp 27015 never served in CI; dropping the entry is an owner decision.
+- #5414 feat(cssource): add cssource image — failing: Validate container-test.yaml — Unfixable (lint): port 27015 optional, not served during test.
+- #5413 feat(csgo): add csgo image — failing: Validate container-test.yaml — Unfixable (lint): port 27015 optional, not served during test.
+- #5412 feat(cs2): add cs2 image — failing: Validate container-test.yaml — Unfixable (lint): port 27020 optional, not served during test.
+- #5389 feat(amule): add amule image — failing: Validate container-test.yaml, Build amule / Build (linux/amd64), Build amule / Build (linux/arm64), Build amule / Gate — Unfixable (lint): port 4712 optional, remote GUI not enabled; needs maintainer decision.
+- #5308 feat(arksurvivalevolved): add arksurvivalevolved image — failing: Validate container-test.yaml — Rebase conflict on FROM line (steamcmd vs ubuntu base); aborted, unchanged. Lint: port-no-probe 27020.
 
 ## failed - plan
 
-- #5952 feat(cloud9): add cloud9 image — failing: Build cloud9 / Plan, Build cloud9 / Gate
-- #5443 feat(longvinter): add longvinter image — failing: Build longvinter / Plan, Build longvinter / Gate
-- #5384 feat(pixapop): add pixapop image — failing: Build pixapop / Plan, Build pixapop / Gate
+- #5952 feat(cloud9): add cloud9 image — failing: Build cloud9 / Plan, Build cloud9 / Gate — Plan blocked: no bake file; licence check (upstream archived, NOASSERTION) and tooling decision.
+- #5443 feat(longvinter): add longvinter image — failing: Build longvinter / Plan, Build longvinter / Gate — Plan blocked: no bake file; Steam app ID unconfirmed (plan.md section 10).
+- #5384 feat(pixapop): add pixapop image — failing: Build pixapop / Plan, Build pixapop / Gate — Plan blocked: no docker-bake.hcl; upstream PHP 7 EOL and source 404; needs runtime decision.
 
 ## failed - run/test
 
