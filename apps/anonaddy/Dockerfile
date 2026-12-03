@@ -39,7 +39,7 @@ RUN \
   cd /build && \
   COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts --ignore-platform-req=php && \
   npm ci --ignore-scripts --no-audit --no-fund --cache /tmp/npm && \
-  npm run production && \
+  APP_URL=http://localhost npm run production && \
   rm -rf node_modules && \
   rm -rf /tmp/*
 
