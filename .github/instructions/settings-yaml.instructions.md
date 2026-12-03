@@ -22,6 +22,12 @@ paths:
 - `env`: every env var the app reads, with `name`, `default`, `required`. Defaults MUST match what `start.sh` and the upstream app expect.
 - `volumes`: every mountable path. `/config` MUST be listed when the app persists state.
 - `dependencies`: list other ContainerForge apps required at runtime (e.g. `postgresql`, `mariadb`).
+- `requires-kubernetes`: optional boolean, default `false`. Set it to `true` only when the app can run only on Kubernetes. Container tests run on plain docker, so CI skips them for these apps.
+
+## CI test skipping
+
+- The `plan` job in `.github/workflows/app-builder.yaml` skips container tests when `dependencies:` has at least one entry, or when `requires-kubernetes: true`.
+- A skipped run still passes the `test` job, and no `tested-pr` tag is created for that digest.
 
 ## Cross-file alignment
 

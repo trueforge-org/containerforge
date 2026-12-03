@@ -31,6 +31,7 @@ jobs:
       fork: ${{ steps.fork.outputs.fork }}
       sandbox-tag: ${{ steps.sandbox.outputs.tag }}
       promote-digest: ${{ steps.promote.outputs.digest }}
+      run-tests: ${{ steps.run-tests.outputs.run-tests }}
     steps:
       - name: Checkout
         uses: actions/checkout@0c366fd6a839edf440554fa01a7085ccba70ac98
@@ -76,6 +77,35 @@ jobs:
           if ! grep -Eq '^[[:space:]]*COPY[[:space:]]+--chmod=0?7[57]5[[:space:]]+\.\/?[[:space:]]+/[[:space:]]*$' "$dockerfile"; then
             echo "::error file=${dockerfile}::Missing required directive 'COPY --chmod=0755 . /' (or accepted variant copying the whole app context to /). See .github/instructions/dockerfile.instructions.md."
             exit 1
+          fi
+
+      - name: Check Whether Container Tests Can Run
+        id: run-tests
+        env:
+          APP: ${{ inputs.app }}
+        run: |-
+          # Container tests run on plain docker only. An app with hard dependencies needs other
+          # containers, and an app with requires-kubernetes: true needs a cluster, so both are skipped.
+          set -euo pipefail
+          settings="apps/${APP}/settings.yaml"
+          reason=""
+          if [[ -f "${settings}" ]]; then
+            reason="$(python3 -c '
+          import sys
+          import yaml
+          settings = yaml.safe_load(open(sys.argv[1], encoding="utf-8")) or {}
+          if settings.get("dependencies"):
+              names = ", ".join(str(dep.get("name", "?")) for dep in settings["dependencies"])
+              print(f"required dependencies: {names}")
+          elif settings.get("requires-kubernetes") is True:
+              print("requires-kubernetes is true")
+          ' "${settings}")"
+          fi
+          if [[ -n "${reason}" ]]; then
+            echo "::notice::Container tests skipped for ${APP}: ${reason}"
+            echo "run-tests=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "run-tests=true" >> "${GITHUB_OUTPUT}"
           fi
 
       - name: Get App Options
@@ -588,6 +618,7 @@ jobs:
           app: ${{ inputs.app }}
 
       - name: Run App Tests
+        if: ${{ needs.plan.outputs.run-tests != 'false' }}
         uses: ./.github/actions/app-tests
         with:
           app: ${{ inputs.app }}
@@ -595,7 +626,7 @@ jobs:
           version: ${{ steps.app-options.outputs.version }}
 
       - name: Upload Test Logs
-        if: ${{ always() }}
+        if: ${{ always() && needs.plan.outputs.run-tests != 'false' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: ${{ inputs.app }}-test-logs-${{ strategy.job-index }}
@@ -662,6 +693,7 @@ jobs:
           app: ${{ inputs.app }}
 
       - name: Run App Tests
+        if: ${{ needs.plan.outputs.run-tests != 'false' }}
         uses: ./.github/actions/app-tests
         with:
           app: ${{ inputs.app }}
@@ -669,7 +701,7 @@ jobs:
           version: ${{ steps.app-options.outputs.version }}
 
       - name: Upload Test Logs
-        if: ${{ always() }}
+        if: ${{ always() && needs.plan.outputs.run-tests != 'false' }}
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: ${{ inputs.app }}-test-logs-fork-${{ strategy.job-index }}
@@ -716,7 +748,7 @@ jobs:
           password: ${{ github.token }}
 
       - name: Mark Digest as Tested
-        if: ${{ needs.test.result == 'success' && github.event_name == 'pull_request' }}
+        if: ${{ needs.test.result == 'success' && github.event_name == 'pull_request' && needs.plan.outputs.run-tests != 'false' }}
         env:
           IMAGE: ghcr.io/${{ github.repository_owner }}/${{ inputs.app }}
           APP: ${{ inputs.app }}
