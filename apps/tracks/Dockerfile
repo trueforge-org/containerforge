@@ -40,14 +40,14 @@ RUN \
   cd /app && \
   cp config/database.docker.yml config/database.yml && \
   cp config/site.docker.yml config/site.yml && \
-  bundle install --without development test --jobs 4 && \
+  bundle config set without 'development test' && \
+  bundle install --jobs 4 && \
   SECRET_KEY_BASE=build-only-dummy bundle exec rails assets:precompile && \
   echo "**** make writable paths point at /tmp (app is read-only at runtime) ****" && \
   rm -rf /app/log /app/tmp && \
   ln -s /tmp/log /app/log && \
   ln -s /tmp/rails-tmp /app/tmp && \
   echo "**** cleanup ****" && \
-  install -D -m 0644 /app/COPYING /usr/share/licenses/tracks/COPYING && \
   apt-get clean && \
   rm -rf \
     /tmp/* \
