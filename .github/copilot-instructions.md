@@ -7,6 +7,7 @@
 - Treat this repo as **one app per folder** under `apps/<app>/` plus shared assets in `include/`.
 - Scope every change to the smallest possible surface area for the affected app. Most changes MUST stay inside the same `apps/<app>/` directory.
 - No unrelated refactors, no formatting-only edits, no dependency additions unless required for the task.
+- Do NOT add annotation comments such as `# UNVERIFIED:` or `# narrowed:` to Dockerfiles, start scripts, `docker-bake.hcl`, `settings.yaml` or `container-test.yaml`. Put open questions and what was not tested in the PR description instead.
 - Use Conventional Commits style for commit messages and PR titles.
 - Never commit secrets, tokens, or `.env` files.
 - Ignore everything under `porting/` — it is legacy tooling and not part of any agent workflow.
