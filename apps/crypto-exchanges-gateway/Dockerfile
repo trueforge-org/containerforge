@@ -9,7 +9,7 @@ ENV HOME=/tmp NPM_CONFIG_CACHE=/tmp/npm-cache
 
 RUN echo "*** Fetching source and installing dependencies ***" && \
   apt-get update && \
-  apt-get install -y --no-install-recommends build-essential git python3 sqlite3 && \
+  apt-get install -y --no-install-recommends build-essential git python3 python3-setuptools sqlite3 && \
   mkdir -p /app/crypto-exchanges-gateway && \
   curl -fsSL "https://github.com/aloysius-pgast/crypto-exchanges-gateway/archive/refs/tags/${VERSION}.tar.gz" \
     | tar xz -C /app/crypto-exchanges-gateway --strip-components=1 && \
@@ -29,10 +29,7 @@ RUN echo "*** Fetching source and installing dependencies ***" && \
   apt-get purge -y --auto-remove build-essential && \
   rm -rf /var/lib/apt/lists/* /tmp/*
 
-# UNVERIFIED: the license file name in the tarball; ISC per package.json on master.
-RUN install -D -m 0644 /app/crypto-exchanges-gateway/LICENSE \
-    /usr/share/licenses/crypto-exchanges-gateway/LICENSE && \
-  cd /app/crypto-exchanges-gateway && \
+RUN cd /app/crypto-exchanges-gateway && \
   rm -rf storage/db custom_config ssl && \
   mkdir -p storage && \
   ln -s /config/storage/db storage/db && \
