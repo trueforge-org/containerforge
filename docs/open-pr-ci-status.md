@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 142 |
+| retry | 143 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 178 |
+| failed - run | 177 |
 | failed - test | 76 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5390 | feat(anope): add anope image | retry | Runtime fix pushed as fd6e0ac on 2026-12-03 (inspircd3 chosen as the protocol module). Build and run on the remote amd64 host: container healthy, databases loaded, services start and retry the placeholder uplink. Real IRC link not tested. |
 | #5397 | feat(authelia): add authelia image | retry | Runtime fix pushed as 63cc3fc on 2026-12-03. Build and run on the remote amd64 host; /api/health returned OK from inside the container. Placeholder test user added (labelled). Branch was rebased on main twice; login with the placeholder not tested. |
 | #5404 | feat(blocky): add blocky image | retry | Runtime fix pushed as 7ed31f1 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
 | #5391 | feat(aria2): add aria2 image | retry | Runtime fix pushed as 9be68f4 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
@@ -629,7 +630,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
 - #5405 feat(calendarr): add calendarr image — failing: Build calendarr / Test (linux/amd64), Build calendarr / Test (linux/arm64), Build calendarr / Gate — run (high): "Configuration error. Invalid configuration. DISCORD_WEBHOOK_URL is required when USE_DISCORD is true"
 - #5400 feat(avorion): add avorion image — failing: Build avorion / Test (linux/amd64), Build avorion / Gate — run (high): "Error: Avorion Steam app id is not verified yet; refusing to start."; container exited with code 1
-- #5390 feat(anope): add anope image — failing: Build anope / Test (linux/amd64), Build anope / Test (linux/arm64), Build anope / Gate — run (high): Anope: Configuration file failed to validate
 - #5490 feat(tauticord): add tauticord image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 127 during startup — run (high): "/app/entrypoint.sh: 26: crond: not found"; "/app/entrypoint.sh: 23: crontab: not found"; container exited with code 127
 - #5600 feat(traccar): add traccar image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8082/tcp) — run (medium): Only Guice/JVM warnings in container logs, then "container exited with code 1"; no explicit error line
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
