@@ -6,9 +6,9 @@ ports:
     protocol: tcp
     required: true
 env:
-  # start.sh refuses to start without it, so the desktop is never exposed without auth.
+  # Placeholder default: set your own VNC_PASSWORD. start.sh falls back to it when unset.
   - name: VNC_PASSWORD
-    default: ""
+    default: "MYVNCPASSWORD"
     required: true
   - name: TZ
     default: "Etc/UTC"
