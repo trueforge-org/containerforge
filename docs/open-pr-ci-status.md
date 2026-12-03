@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 234 |
+| retry | 235 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 155 |
+| failed - run | 154 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5619 | feat(fleet): add fleet image | retry | fix pushed (309c88a), rerun CI |
 | #5488 | feat(zurg): add zurg image | retry | fix pushed (6786a3a), rerun CI |
 | #5423 | feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image | retry | fix pushed (b7414a5), rerun CI |
 | #5661 | feat(kromgo): add kromgo image | retry | fix pushed (dc28bdc), rerun CI |
@@ -681,7 +682,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5642 feat(counterstrike2d): add counterstrike2d image — failing: Build counterstrike2d / Test (linux/amd64), Build counterstrike2d / Gate — run (high): Error: Failed to load data package lighting.package; container exited with code 0
 - #5624 feat(photoshow): add photoshow image — failing: Build photoshow / Test (linux/amd64), Build photoshow / Test (linux/arm64), Build photoshow / Gate — run (high): nginx [emerg] open() /etc/photoshow/fastcgi_params failed; nginx FATAL, too many start retries
 - #5620 feat(headphones): add headphones image — failing: Build headphones / Test (linux/amd64), Build headphones / Test (linux/arm64), Build headphones / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'get_loader'"; container exited code 1
-- #5619 feat(fleet): add fleet image — failing: Build fleet / Test (linux/amd64), Build fleet / Test (linux/arm64), Build fleet / Gate — run (high): "/start.sh: line 4: fleet_database_url: fleet_database_url is required"
 - #5615 feat(booksonic-air): add booksonic-air image — failing: Build booksonic-air / Test (linux/amd64), Build booksonic-air / Test (linux/arm64), Build booksonic-air / Gate — run (high): Spring "Application run failed": BeanCreationException ldapContextSource; then Tomcat init errors
 - #5590 feat(shapeshifter-obfuscator): add shapeshifter-obfuscator image — failing: Build shapeshifter-obfuscator / Test (linux/amd64), Build shapeshifter-obfuscator / Test (linux/arm64), Build shapeshifter-obfuscator / Gate — run (high): Shapeshifter usage/flag help printed; "Specify transports"; container exited with code 2
 - #5579 feat(red-discordbot): add red-discordbot image — failing: Build red-discordbot / Test (linux/amd64), Build red-discordbot / Test (linux/arm64), Build red-discordbot / Gate — run (high): redbot: error: unrecognized arguments: --data-path /config/data
