@@ -2,8 +2,7 @@
 schema_version: 1
 upstream_env_url: "https://github.com/hoobs-org/HOOBS"
 ports:
-  # UNVERIFIED: web UI port, inferred from the draft (8581). Replace with the real port after running upstream.
-  - port: 8581
+  - port: 80
     protocol: tcp
     required: false
 env:
