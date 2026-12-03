@@ -4,9 +4,9 @@
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
-- /config
 
 runners:
+- entrypoint: test -d /config
 - entrypoint: ls
   cmd: /usr/local/share/steamcmd/steamcmd.sh
   expectedOutput: /usr/local/share/steamcmd/steamcmd.sh
