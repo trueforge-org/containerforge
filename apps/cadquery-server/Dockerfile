@@ -23,11 +23,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libsm6 \
   && rm -rf /var/lib/apt/lists/*
 
-# jupyter-cadquery 3.5.2 ships metadata uv cannot parse (cadquery==master), so it is capped below that release.
+# jupyter-cadquery 3.x declares `cadquery (==master)` under its prod extra, which uv cannot parse
+# (every 3.x release has it, so no version cap can avoid it). jupyter-cadquery and cadquery-server
+# are therefore installed with --no-deps, and their runtime dependencies are listed explicitly.
+# Runtime deps are taken from the cadquery-server 0.4.1 and jupyter-cadquery 3.5.1 metadata.
 RUN pip install uv \
   && uv python install 3.10 \
   && uv venv --python 3.10 /app/cq-venv \
-  && uv pip install --python /app/cq-venv/bin/python "cadquery-server[cadquery]==${VERSION}" "jupyter-cadquery<3.5.2" \
+  && uv pip install --python /app/cq-venv/bin/python \
+    "cadquery==2.2.0b0" "casadi>=3.5.6rc2,<4.0.0" "cadquery-massembly>=0.9.0,<0.10.0" \
+    "CairoSVG>=2.5.2,<3.0.0" "Flask>=2.2.2,<3.0.0" "matplotlib>=3.5.3,<4.0.0" "minify-html>=0.10.0,<0.11.0" \
+    "cad-viewer-widget~=1.4.0" "cachetools~=5.2.0" "numpy-quaternion==2022.4.1" "webcolors~=1.12" \
+  && uv pip install --python /app/cq-venv/bin/python --no-deps "cadquery-server==${VERSION}" "jupyter-cadquery==3.5.1" \
   && pip uninstall --yes uv \
   && rm -rf /root/.cache /tmp/* \
   && chown -R root:root /app/cq-venv && chmod -R 755 /app/cq-venv
