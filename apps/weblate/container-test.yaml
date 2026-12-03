@@ -12,4 +12,3 @@ filePaths:
   - /app/venv/bin/granian
   - /usr/sbin/nginx
   - /etc/weblate/nginx/nginx.conf
-  - /usr/share/licenses/weblate/LICENSE
