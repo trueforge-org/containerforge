@@ -27,7 +27,8 @@ RUN echo "*** Installing RDT Client v${VERSION} ***" && \
   mkdir -p /app && \
   unzip -q /tmp/RealDebridClient.zip -d /app && \
   rm /tmp/RealDebridClient.zip && \
-  chown -R apps:apps /app && chmod -R 755 /app
+  chown -R apps:apps /app && chmod -R 755 /app && \
+  install -d /data && ln -s /config/db /data/db
 
 # UNVERIFIED: the release zip has no LICENSE file, so it is fetched from the tag.
 RUN install -d /usr/share/licenses/rdtclient && \
