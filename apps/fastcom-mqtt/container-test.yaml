@@ -5,7 +5,9 @@
 healthCommands:
 - command: test -f /tmp/fastcom-mqtt.ready
 - command: mosquitto_pub --help
-  expectedExitCode: 0
+  expectedExitCode: 1
+  expectedContent: "Usage: mosquitto_pub"
+  matchContent: true
 - command: /app/fastcom/node_modules/.bin/fast --help
 
 filePaths:
