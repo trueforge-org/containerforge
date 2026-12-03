@@ -9,4 +9,3 @@ http:
 filePaths:
 - /start.sh
 - /defaults/openwebrx.conf
-- /usr/share/licenses/openwebrx/copyright

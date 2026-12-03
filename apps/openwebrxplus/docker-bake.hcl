@@ -5,15 +5,14 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // Must match the openwebrx package version in the Dockerfile (the OpenWebRX+ PPA tracks the app version).
+  // Must match owrx/version.py of the pinned OPENWEBRX_COMMIT in the Dockerfile (checked at build time).
   // renovate: datasource=docker depName=slechev/openwebrxplus-softmbe versioning=loose
   default = "1.2.132"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GitHub detects AGPL-3.0 for luarvique/openwebrx; or-later is not confirmed.
-  // Read /usr/share/doc/openwebrx/copyright from the package before changing this.
-  default = "AGPL-3.0-or-later"
+  // luarvique/openwebrx is AGPL-3.0 (LICENSE.txt, GAGPL in setup.py).
+  default = "AGPL-3.0-only"
 }
 
 variable "SOURCE" {
