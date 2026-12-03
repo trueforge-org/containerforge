@@ -1,3 +1,10 @@
 # Seeded to /config/users_database.yml on first start, only when missing.
-# UNVERIFIED: whether Authelia accepts an empty user list at startup. Add users here before use.
-users: {}
+# PLACEHOLDER: the "test" user below is a placeholder with the password "changeme" so Authelia can start. Delete it or change its password before use.
+users:
+  test:
+    disabled: false
+    displayname: 'Test User'
+    password: '$argon2id$v=19$m=65536,t=3,p=4$vLoSHWMDY7jpqjyqAu8deg$GEH059vMsKpbNmo22GbG9CR6qR3/SyqQJWzDlEkLe1g'
+    email: 'test@example.com'
+    groups:
+      - users

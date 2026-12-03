@@ -10,13 +10,14 @@ ENV HOME=/config \
     X_AUTHELIA_CONFIG=/config/configuration.yml
 
 # The release ships a tarball per architecture with a checksums.sha256 file. Only amd64 and arm64 are published.
+# The glibc build is used: the musl build needs /lib/ld-musl-*.so.1, which the Ubuntu base does not provide.
 # UNVERIFIED: the tar member layout, so the binary is located with find. Check it on the first build.
 # The release signature (checksums.sha256.sig) is not verified here.
 RUN echo "*** Installing Authelia ${VERSION} ***" && \
     case "${TARGETARCH}" in amd64|arm64) ;; *) echo "Unsupported TARGETARCH: ${TARGETARCH}" >&2; exit 1 ;; esac && \
     mkdir -p /tmp/authelia-dl/extract && \
     cd /tmp/authelia-dl && \
-    asset="authelia-v${VERSION}-linux-${TARGETARCH}-musl.tar.gz" && \
+    asset="authelia-v${VERSION}-linux-${TARGETARCH}.tar.gz" && \
     base="https://github.com/authelia/authelia/releases/download/v${VERSION}" && \
     curl -fsSL -o "${asset}" "${base}/${asset}" && \
     curl -fsSL -o checksums.sha256 "${base}/checksums.sha256" && \
