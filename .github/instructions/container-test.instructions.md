@@ -28,6 +28,7 @@ paths:
 ## What the test can't see
 
 - The test runs the image without any environment variables, and it has no key to set them. An image MUST still start without them, so code that only runs when a password is set is not tested at all. Add such files to `filePaths`, and run that path yourself per the build, run and test protocol.
+- A port that only opens with an external key or token (for example a tunnel token) MUST NOT get a `tcp` or `http` probe. Check the app's files in `filePaths` instead, and remove the port from `settings.yaml`.
 - `tcp` and `http` checks run against the container itself, so they pass when a server only listens on localhost. They do not prove that another container can connect.
 
 ## Timeouts
