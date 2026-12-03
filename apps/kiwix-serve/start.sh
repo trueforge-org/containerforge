@@ -17,9 +17,14 @@ fi
 shopt -s nullglob
 zims=(/config/*.zim)
 if [ "${#zims[@]}" -eq 0 ]; then
-    # Open question: an empty /config should start cleanly. Decide before merge.
-    echo "No .zim file in /config. Place one there or set DOWNLOAD, then restart." >&2
-    exit 1
+    # Empty /config: serve an empty library so the server starts. ZIM files added later are picked up on restart.
+    library="/config/library.xml"
+    if [ ! -s "${library}" ]; then
+        printf '%s\n' '<?xml version="1.0" encoding="UTF-8"?>' '<library version="20110515">' '</library>' > "${library}.part"
+        mv "${library}.part" "${library}"
+    fi
+    # Foreground server, PID 1 via exec.
+    exec kiwix-serve --port="${PORT:-8080}" --library "${library}"
 fi
 
 # Foreground server, PID 1 via exec. UNVERIFIED: default bind address is all interfaces.
