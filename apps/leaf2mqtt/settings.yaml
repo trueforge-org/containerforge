@@ -2,16 +2,16 @@
 schema_version: 1
 upstream_env_url: "https://github.com/mitsumaui/leaf2mqtt"
 ports: []
-# The four vars below are documented as required in the v0.6 README. They have no default, so start.sh warns when they are missing.
+# LEAF_USERNAME and LEAF_PASSWORD default to placeholders so the container starts without a NissanConnect account. Replace them with real values. LEAF_TYPE defaults to a valid model year region.
 env:
   - name: LEAF_USERNAME
-    default: ""
+    default: "placeholder-user"
     required: false
   - name: LEAF_PASSWORD
-    default: ""
+    default: "placeholder-password"
     required: false
   - name: LEAF_TYPE
-    default: ""
+    default: "newerThanMay2019"
     required: false
   - name: MQTT_HOST
     default: ""
