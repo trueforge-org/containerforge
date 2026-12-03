@@ -50,6 +50,9 @@ ENV NODE_ENV=production \
 COPY --from=build /app/etherpad/ /app/etherpad/
 COPY --from=build /usr/share/licenses/etherpad/ /usr/share/licenses/etherpad/
 
+# Etherpad keeps its state (plugin list, update state) in <root>/var. Link it to /config so nothing is written under /app.
+RUN ln -s /config/var /app/etherpad/var
+
 # add local files
 USER apps
 COPY --chmod=0755 . /
