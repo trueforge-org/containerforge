@@ -29,6 +29,11 @@ RUN set -eux; \
     # The systemplate is built at image build time so the runtime rootfs can stay read-only.
     coolwsd-systemplate-setup /opt/cool/systemplate /opt/collaboraoffice; \
     chmod 0644 /etc/coolwsd/coolwsd.xml; \
+    # coolwsd reads its WOPI proof key from a fixed path under /etc/coolwsd, which is read-only at runtime.
+    # Drop the key the package generated at build time (it would be shared by every image) and link the
+    # path to /config, where start.sh generates a key on first start.
+    rm -f /etc/coolwsd/proof_key /etc/coolwsd/proof_key.pub; \
+    ln -s /config/coolwsd/proof_key /etc/coolwsd/proof_key; \
     # Non-root without added capabilities: file-capability binaries fail to exec when the bounding set
     # lacks those caps, so drop their file caps. UNVERIFIED filenames.
     for f in /usr/bin/coolforkit-caps /usr/bin/coolmount; do \

@@ -10,15 +10,22 @@ CONFIG_DIR=/config/coolwsd
 CONFIG_FILE="${CONFIG_DIR}/coolwsd.xml"
 RUN_DIR=/tmp/cool
 
-mkdir -p "${CONFIG_DIR}" "${RUN_DIR}/child-roots" "${RUN_DIR}/cache"
+# child-roots is left for coolwsd to create. If it exists at startup, coolwsd tries to unmount it with
+# coolmount, which needs CAP_SYS_ADMIN.
+mkdir -p "${CONFIG_DIR}" "${RUN_DIR}/cache"
 
 # Seed the default config only when it is missing. Never overwrite user state.
 if [[ ! -s "${CONFIG_FILE}" ]]; then
   cp /etc/coolwsd/coolwsd.xml "${CONFIG_FILE}"
 fi
 
-# UNVERIFIED: WOPI proof key. coolwsd-generate-proof-key writes under /etc/coolwsd by default, which is
-# read-only here. Add a generate-if-missing step into /config/coolwsd once an output path is confirmed.
+# The image links /etc/coolwsd/proof_key to this file. Generate it once so each /config has its own key.
+PROOF_KEY="${CONFIG_DIR}/proof_key"
+if [[ ! -s "${PROOF_KEY}" ]]; then
+  umask 077
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "${PROOF_KEY}.tmp"
+  mv "${PROOF_KEY}.tmp" "${PROOF_KEY}"
+fi
 
 args=(
   "--o:ssl.enable=false"
