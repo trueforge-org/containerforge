@@ -25,3 +25,4 @@ env:
 volumes:
   - path: /config
     required: true
+requires-kubernetes: true
