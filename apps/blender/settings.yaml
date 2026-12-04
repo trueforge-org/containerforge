@@ -12,6 +12,9 @@ env:
   - name: TITLE
     default: "Blender"
     required: false
+  - name: VNC_PASSWORD
+    default: "changeme"
+    required: false
 volumes:
   - path: /config
     required: true
