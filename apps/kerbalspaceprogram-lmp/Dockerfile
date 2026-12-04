@@ -18,10 +18,10 @@ ENV \
   DOTNET_CLI_HOME=/tmp \
   DOTNET_CLI_TELEMETRY_OPTOUT=1 \
   DOTNET_NOLOGO=1 \
-  DOTNET_BUNDLE_EXTRACT_BASE_DIR=/tmp
+  DOTNET_BUNDLE_EXTRACT_BASE_DIR=/tmp \
+  DOTNET_ROOT=/usr/lib/dotnet
 
-# UNVERIFIED: the .NET version. 10.0 is the Ubuntu 26.04 package; the upstream wrapper uses 6.0.
-# Confirm the target framework of LMP 0.29.2 (runtimeconfig.json in the zip) and pin to it.
+# The .NET runtime from the Ubuntu 26.04 archive. The LMP 0.29.2 zip is a self-contained net6.0 publish, so start.sh runs its bundled apphost.
 RUN \
   echo "**** install packages ****" && \
   apt-get update && apt-get install -y --no-install-recommends \
@@ -37,9 +37,12 @@ RUN \
     "https://github.com/LunaMultiplayer/LunaMultiplayer/releases/download/${VERSION}/LunaMultiplayer-Server-linux-x64-Release.zip" && \
   unzip -q /tmp/lmp.zip -d /app/lmp && \
   chmod -R 755 /app/lmp && \
+  echo "**** link server write folders to /config ****" && \
+  for d in Config Universe Plugins logs; do \
+    ln -s "/config/${d}" "/app/lmp/LMPServer-linux-x64/${d}"; \
+  done && \
   echo "**** cleanup ****" && \
   rm -f /tmp/lmp.zip
-# UNVERIFIED: the server's write folders under /app/lmp are not known yet. Build-time symlinks to /config/<dir> go here once confirmed.
 # UNVERIFIED: the licence file in the zip. Upstream is MIT; copy it to /usr/share/licenses/kerbalspaceprogram-lmp/ once confirmed.
 
 USER apps
