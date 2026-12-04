@@ -13,7 +13,8 @@ ENV \
   DECONZ_APPDATA_DIR=/config \
   DECONZ_WEB_PORT=8080 \
   DECONZ_WS_PORT=8443 \
-  DECONZ_UPNP=0
+  DECONZ_UPNP=0 \
+  QT_QPA_PLATFORM=minimal
 
 # Vendor .deb installed with apt so apt resolves the Qt5 dependencies.
 # UNVERIFIED: the .deb is downloaded over plain HTTP; the sha256 pin is the only integrity check.
@@ -31,6 +32,7 @@ RUN set -eu; \
   curl -fL -o /tmp/deconz.deb "${deb_url}"; \
   echo "${deb_sha}  /tmp/deconz.deb" | sha256sum -c -; \
   apt-get install -y --no-install-recommends /tmp/deconz.deb; \
+  setcap -r /usr/bin/deCONZ; \
   rm -f /tmp/deconz.deb; \
   mkdir -p /config; \
   chown apps:apps /config; \
