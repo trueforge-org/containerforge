@@ -8,7 +8,7 @@ ports:
 env:
   - name: HOMEPAGE_ALLOWED_HOSTS
     # upstream README: required, may need port. Chart value is localhost.
-    default: "localhost"
+    default: "*"
     required: true
   - name: HOSTNAME
     default: "0.0.0.0"
