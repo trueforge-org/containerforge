@@ -34,7 +34,8 @@ RUN echo "*** Installing Tdarr ***" && \
 
 # /app is read-only at runtime. Upstream writes to /app/configs, /app/logs and /app/server, so these are symlinks into /config.
 # UNVERIFIED: the binaries use these absolute paths. The plan calls for a knob if they do not.
-RUN for d in configs logs server; do ln -s "/config/$d" "/app/$d"; done
+RUN for d in configs logs server; do ln -s "/config/$d" "/app/$d"; done && \
+  ln -s /tmp /temp
 
 # UNVERIFIED: the upstream LICENSE is not in the zips. Read it from the repo, then copy it to /usr/share/licenses/tdarr/.
 # The licence is NOASSERTION on GitHub, so it is not set in docker-bake.hcl yet.
