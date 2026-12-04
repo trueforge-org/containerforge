@@ -53,6 +53,10 @@ COPY --from=build /src/locales /app/invidious/locales
 COPY --from=build /src/config/sql /app/invidious/config/sql
 # Seed config. Upstream renames config.example.yml to config.yml. start.sh copies it into /config.
 COPY --from=build /src/config/config.example.yml /defaults/config.yml
+# Upstream refuses to start while hmac_key is the CHANGE_ME!! placeholder. Ship a labelled placeholder instead.
+RUN set -eux; \
+    sed -i 's/^hmac_key: "CHANGE_ME!!"/hmac_key: "placeholder-hmac-key-change-me"/' /defaults/config.yml; \
+    grep -q '^hmac_key: "placeholder-hmac-key-change-me"' /defaults/config.yml
 COPY --from=build /src/LICENSE /usr/share/licenses/invidious/LICENSE
 
 ENV HOME=/config
