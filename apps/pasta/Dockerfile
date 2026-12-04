@@ -26,7 +26,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2
 
 USER root
 
-RUN mkdir -p /app /config /usr/share/licenses/pasta
+RUN mkdir -p /app /config
 
 COPY --from=build /tmp/src/dist /app/dist
 COPY --from=build /tmp/src/src/shared /app/src/shared
@@ -34,7 +34,6 @@ COPY --from=build /tmp/src/server/src /app/server/src
 COPY --from=build /tmp/src/package.json /app/package.json
 # UNVERIFIED: runtime node_modules are needed by the server; drop this line if the image runs without them
 COPY --from=build /tmp/src/node_modules /app/node_modules
-COPY --from=build /tmp/src/LICENSE /usr/share/licenses/pasta/LICENSE
 
 RUN chown -R root:root /app \
  && chmod -R 755 /app
