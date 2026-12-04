@@ -6,13 +6,12 @@ ports:
     protocol: tcp
     required: true
 env:
-  # UNVERIFIED names, read from upstream pkg/docker/entrypoint.sh before use.
-  # No default password is shipped; the first-user setup is not implemented in start.sh yet.
-  - name: PGADMIN_DEFAULT_EMAIL
-    default: ""
+  # Initial admin account, created on first start. Placeholder defaults: change them.
+  - name: PGADMIN_SETUP_EMAIL
+    default: "admin@example.com"
     required: false
-  - name: PGADMIN_DEFAULT_PASSWORD
-    default: ""
+  - name: PGADMIN_SETUP_PASSWORD
+    default: "changeme-placeholder"
     required: false
   - name: TZ
     default: "Etc/UTC"
