@@ -56,7 +56,8 @@ docker logs -f <app>-probe   # tail until idle / startup complete
   2. Logs contain at least one positive readiness signal — e.g. `listening on`, `ready`, `started`, `serving HTTP`, `database connection established`, app's documented "ready" line, or the declared port is open (`ss -ltn` / TCP probe).
   3. Logs contain **no** fatal/critical errors, no repeated stack traces, no "exiting" / "shutting down" lines that aren't part of normal idle behavior.
 - **Fail action:** capture the first ~100 log lines, diagnose, fix the real cause inside `apps/<app>/` (commonly `start.sh` seeding, env defaults, `/config` first-run logic, read-only-rootfs writes), then retry from step 1.
-- **Always test empty-`/config` startup.** Use a fresh named volume per round; remove it between rounds.
+- **`/config` MUST be a mounted, read-write volume in every test run.** Always pass `-v <app>-probe-config:/config` (a named volume, read-write). Never rely on the image's own `/config` directory, and never run a probe without this mount, since the app writes its state there.
+- **Always test empty-`/config` startup.** `/config` is empty at container start. Use a fresh named volume per round; remove it between rounds.
 - **Cleanup:** `docker rm -f <app>-probe; docker volume rm <app>-probe-config`.
 
 ### 4. Test suite
