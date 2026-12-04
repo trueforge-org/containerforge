@@ -28,4 +28,5 @@ env:
 volumes:
   - path: /config
     required: false
-dependencies: []
+dependencies:
+  - name: postgresql
