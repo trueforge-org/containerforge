@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 317 |
+| retry | 318 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 72 |
+| failed - run | 71 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | retry | Fix pushed 2026-12-04 at bd3a39a (runs bundled LMP server apphost from /config). Probed on remote amd64: running, UDP 8800 bound. Container-test suite not run. Rerun needed. |
 | #5719 | feat(auto-yt-dl): add auto-yt-dl image | retry | Fix pushed 2026-12-04 at c741b51 (monitored files created at start). Probed on remote amd64: Flask 200 on /. Container-test suite not run. Rerun needed. |
 | #5647 | feat(fivem): add fivem image | retry | Pushed 2026-12-04 at 9dcf5e3: pinned Cfx runtime, placeholder SERVER_KEY, requires-kubernetes set so CI skips container tests. FXServer still needs a real Cfx license key to stay up. |
 | #5877 | feat(homarr): add homarr image | retry | Fix pushed 2026-12-04 at 291757d (migrations before start, certificate path on /config). Probed on remote amd64: healthy, /api/health/live 200. Container-test suite not run. Rerun needed. |
@@ -675,7 +676,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
 - #5924 feat(tdarr): add tdarr image — failing: Build tdarr / Test (linux/amd64), Build tdarr / Test (linux/arm64), Build tdarr / Gate — run (medium): Tdarr_Node ECONNREFUSED to server; Received signal terminated; container exited with code 0
 - #5907 feat(rstudio): add rstudio image — failing: Build rstudio / Test (linux/amd64), Build rstudio / Test (linux/arm64), Build rstudio / Gate — run (medium): Both arches: logs end at "Executing /start.sh" and "health wait docker healthcheck: container exited with code 1" (rserver exits, no output)
-- #5881 feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image — failing: Build kerbalspaceprogram-lmp / Test (linux/amd64), Build kerbalspaceprogram-lmp / Gate — run (high): ".NET SDK not found: aka.ms/dotnet/sdk-not-found" (container exited with code 155)
 - #5880 feat(jdownloader2): add jdownloader2 image — failing: Build jdownloader2 / Test (linux/amd64), Build jdownloader2 / Test (linux/arm64), Build jdownloader2 / Gate — run (medium): JDownloader self update successful then shutdown hooks finished and ExitThread; app exits, port 3129 never served
 - #5861 feat(chevereto): add chevereto image — failing: Build chevereto / Test (linux/amd64), Build chevereto / Test (linux/arm64), Build chevereto / Gate — run (high): apache2: Syntax error on line 80 of /etc/apache2/apache2.conf: DefaultRuntimeDir must be a valid directory
 - #5858 feat(backuppc): add backuppc image — failing: Build backuppc / Test (linux/amd64), Build backuppc / Test (linux/arm64), Build backuppc / Gate — run (high): "Error: could not find config file /etc/supervisord.conf"; container exited code 2
