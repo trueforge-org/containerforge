@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 305 |
+| retry | 306 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 84 |
+| failed - run | 83 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5848 | feat(firefox): add firefox image | retry | Fix pushed 2026-12-04 at 9a7cdff (Xvfb started in start.sh, X11/GTK libs added). Firefox runs under Xvfb; no port 3001 listener, so container-test tcp 3001 check will likely fail. Rerun needed. |
 | #5769 | feat(kodi-headless): add kodi-headless image | retry | Fix pushed 2026-12-04 at 57d3dec (kodi package added). Kodi runs and JSONRPC listens on 9090; HTTP 8080 did not listen in a 5 min probe, so container-test http checks likely still fail. Rerun needed. |
 | #5781 | feat(nexus-oss): add nexus-oss image | retry | Fix pushed 2026-12-04 at 54abb00. VERSION pinned to 3.98.3 because 3.99.0 archive 404s. Probed on remote amd64; container-test suite not run. Rerun needed. |
 | #5471 | feat(sftpgo): add sftpgo image | retry | Fix pushed 2026-12-04 at dfca536. Probed on remote amd64; container-test suite not run. Rerun needed. |
@@ -647,7 +648,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5942 feat(webtop): add webtop image — failing: Build Success, Build webtop / Gate, Build webtop / Test (linux/amd64), Build webtop / Test (linux/arm64) — run (high): "webtop: desktop stack not implemented in this draft" then container exited code 1
 - #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
-- #5848 feat(firefox): add firefox image — failing: Build Success, Build firefox / Gate, Build firefox / Test (linux/amd64), Build firefox / Test (linux/arm64) — run (high): firefox: neither DISPLAY nor WAYLAND_DISPLAY is set; a display layer is required
 - #5731 feat(collabora): add collabora image — failing: Build Success, Build collabora / Gate, Build collabora / Test (linux/amd64), Build collabora / Test (linux/arm64) — run (high): "cp: cannot open '/etc/coolwsd/coolwsd.xml' for reading: Permission denied"; container exited code 1
 - #5719 feat(auto-yt-dl): add auto-yt-dl image — failing: Build Success, Build auto-yt-dl / Gate, Build auto-yt-dl / Test (linux/amd64), Build auto-yt-dl / Test (linux/arm64) — run (high): "Traceback ... /app/pytubDef/__init__.py ... io.UnsupportedOperation: not readable" (app exits)
 - #5718 feat(aurora-files): add aurora-files image — failing: Build Success, Build aurora-files / Gate, Build aurora-files / Test (linux/amd64), Build aurora-files / Test (linux/arm64) — run (high): [emerg] open() /tmp/nginx/fastcgi_params failed (No such file or directory) in nginx.conf:41
