@@ -7,3 +7,4 @@ ports: []
 env: []
 volumes: []
 dependencies: []
+requires-kubernetes: true
