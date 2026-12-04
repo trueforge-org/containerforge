@@ -17,8 +17,9 @@ RUN mkdir -p /src && \
   npm run build && \
   rm -rf /tmp/photoview.tar.gz /tmp/npm
 
-# Go binaries are built in this stage only. Version tracks the go.mod of the pinned tag (UNVERIFIED).
-FROM golang:1.27-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS api
+# Go binaries are built in this stage only. Bookworm matches the upstream v2.4.0 build stage: the
+# libheif Go binding pinned by go.mod (v1.15.1) does not compile against trixie's libheif headers.
+FROM golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS api
 ARG VERSION
 ENV \
   CGO_ENABLED=1 \
@@ -26,13 +27,23 @@ ENV \
   GOMODCACHE=/tmp/gomodcache \
   GOPATH=/tmp/gopath
 ADD https://github.com/photoview/photoview/archive/refs/tags/v${VERSION}.tar.gz /tmp/photoview.tar.gz
-COPY --from=dependencies /usr/local/lib/ /usr/local/lib/
-RUN mkdir -p /src /out && \
+RUN echo "*** Installing Photoview build headers ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    libdlib-dev \
+    libblas-dev \
+    libatlas-base-dev \
+    liblapack-dev \
+    libheif-dev \
+    libjpeg-dev && \
+  rm -rf /var/lib/apt/lists/* && \
+  mkdir -p /src /out && \
   tar -xzf /tmp/photoview.tar.gz --strip-components=1 -C /src && \
   ldconfig && \
-  # UNVERIFIED: apply the go-face patch from the upstream Dockerfile here. It drops
-  # -march=native and -lcblas so the binary runs on other CPUs. The exact command is not in the plan.
   cd /src/api && \
+  go mod download && \
+  # Patch go-face as the upstream Dockerfile does: drop -march=native so the binary runs on other CPUs.
+  sed -i 's/-march=native//g' "$(go env GOMODCACHE)"/github.com/!kagami/go-face*/face.go && \
   go build -v -o /out/photoview . && \
   cp -r /src/api/data /out/data && \
   rm -rf /tmp/photoview.tar.gz /tmp/gocache /tmp/gomodcache
@@ -58,16 +69,25 @@ ENV \
 RUN echo "*** Installing Photoview runtime dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    ffmpeg && \
+    ffmpeg \
+    libblas3 \
+    liblapack3 \
+    libatlas3-base \
+    libgfortran5 && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=dependencies /usr/local/lib/ /usr/local/lib/
+# dlib and libjpeg are linked from the bookworm api stage at their Debian sonames, which Ubuntu does not ship.
+COPY --from=api /usr/lib/*-linux-gnu/libdlib.so.19.24.0 /usr/local/lib/
+COPY --from=api /usr/lib/*-linux-gnu/libjpeg.so.62.3.0 /usr/local/lib/
 COPY --from=api /out/photoview /app/photoview
 COPY --from=api /out/data /app/data
 COPY --from=ui /src/ui/dist /app/ui
-COPY --from=api /src/LICENSE.md /usr/share/licenses/photoview/LICENSE.md
+COPY --from=api /src/LICENSE.txt /usr/share/licenses/photoview/LICENSE.md
 
 RUN echo "*** Finalising ***" && \
+  ln -sf libdlib.so.19.24.0 /usr/local/lib/libdlib.so.19.1 && \
+  ln -sf libjpeg.so.62.3.0 /usr/local/lib/libjpeg.so.62 && \
   ldconfig && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
