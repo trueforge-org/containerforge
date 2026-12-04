@@ -15,9 +15,15 @@ RUN curl -fL -o /tmp/myspeed.zip \
   echo "${MYSPEED_ZIP_SHA256}  /tmp/myspeed.zip" | sha256sum -c - && \
   mkdir -p /app/myspeed && \
   python3 -m zipfile -e /tmp/myspeed.zip /app/myspeed && \
-  # UNVERIFIED: if the zip ships no built client or node_modules, run `npm ci --omit=dev` here with npm_config_cache=/tmp/npm
-  # Data lives in /config; the symlink is dangling until start.sh creates /config/data
+  # The release zip ships the built client but no node_modules, so install the runtime dependencies from its lock file.
+  # sqlite3 has no prebuilt binary for this Node.js and is compiled. Its node-gyp 8 needs distutils, which Python 3.12+ dropped,
+  # so setuptools is installed for the build and removed again. node-gyp caches headers under /tmp, not HOME (/config).
+  python3 -m pip install --no-cache-dir --root-user-action=ignore setuptools && \
+  npm_config_cache=/tmp/npm npm_config_devdir=/tmp/node-gyp npm ci --omit=dev --no-audit --no-fund --prefix /app/myspeed && \
+  python3 -m pip uninstall -y --root-user-action=ignore setuptools && \
+  # Data and downloaded speedtest binaries live in /config; the symlinks are dangling until start.sh creates the targets
   ln -s /config/data /app/myspeed/data && \
+  ln -s /config/bin /app/myspeed/bin && \
   chown -R apps:apps /app/myspeed && \
   chmod -R 755 /app/myspeed && \
   rm -rf /tmp/*
