@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 283 |
+| retry | 286 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 106 |
+| failed - run | 103 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,9 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5565 | feat(pgadmin): add pgadmin image | retry | fix pushed (0d8fb72), rerun CI |
+| #5615 | feat(booksonic-air): add booksonic-air image | retry | fix pushed (4ceb265), rerun CI |
+| #5544 | feat(mattermost): add mattermost image | retry | fix pushed (1291da4), rerun CI |
 | #5870 | feat(flashpaper): add flashpaper image | retry | fix pushed (97994e3), rerun CI |
 | #5868 | feat(firefox-syncserver): add firefox-syncserver image | retry | fix pushed (92aa9dd), rerun CI |
 | #5575 | feat(prpdf): add prpdf image | retry | fix pushed (e9457b9), rerun CI |
@@ -640,7 +643,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5678 feat(pingvin-share): add pingvin-share image — failing: Build Success, Build pingvin-share / Gate, Build pingvin-share / Test (linux/amd64), Build pingvin-share / Test (linux/arm64) — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5647 feat(fivem): add fivem image — failing: Build Success, Build fivem / Gate, Build fivem / Test (linux/amd64) — run (high): "fivem: runtime not found in /config/server (run.sh missing); runtime download is not implemented yet"
 - #5596 feat(strapi): add strapi image — failing: Build Success, Build strapi / Gate, Build strapi / Test (linux/amd64), Build strapi / Test (linux/arm64) — run (high): node: error while loading shared libraries: libatomic.so.1; exited code 127
-- #5565 feat(pgadmin): add pgadmin image — failing: Build Success, Build pgadmin / Gate, Build pgadmin / Test (linux/amd64), Build pgadmin / Test (linux/arm64) — run (high): Error: gunicorn_config.py doesn't exist; container exited with code 1
 - #5552 feat(mymediaforalexa): add mymediaforalexa image — failing: Build Success, Build mymediaforalexa / Gate, Build mymediaforalexa / Test (linux/amd64), Build mymediaforalexa / Test (linux/arm64) — run (high): /start.sh: line 8: /app/mymediaforalexa/mymedia: No such file or directory
 - #5535 feat(kapowarr): add kapowarr image — failing: Build Success, Build kapowarr / Gate, Build kapowarr / Test (linux/amd64), Build kapowarr / Test (linux/arm64) — run (high): ImportError: cannot import name '_MISSING_TYPE' from 'dataclasses' (Traceback); container exited with code 1
 - #5511 feat(emby-sync): add emby-sync image — failing: Build Success, Build emby-sync / Gate, Build emby-sync / Test (linux/amd64), Build emby-sync / Test (linux/arm64) — run (high): "Usage: flask ... Error: No such command 'db'." (container exited with code 2)
@@ -696,7 +698,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5642 feat(counterstrike2d): add counterstrike2d image — failing: Build counterstrike2d / Test (linux/amd64), Build counterstrike2d / Gate — run (high): Error: Failed to load data package lighting.package; container exited with code 0
 - #5624 feat(photoshow): add photoshow image — failing: Build photoshow / Test (linux/amd64), Build photoshow / Test (linux/arm64), Build photoshow / Gate — run (high): nginx [emerg] open() /etc/photoshow/fastcgi_params failed; nginx FATAL, too many start retries
 - #5620 feat(headphones): add headphones image — failing: Build headphones / Test (linux/amd64), Build headphones / Test (linux/arm64), Build headphones / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'get_loader'"; container exited code 1
-- #5615 feat(booksonic-air): add booksonic-air image — failing: Build booksonic-air / Test (linux/amd64), Build booksonic-air / Test (linux/arm64), Build booksonic-air / Gate — run (high): Spring "Application run failed": BeanCreationException ldapContextSource; then Tomcat init errors
 - #5590 feat(shapeshifter-obfuscator): add shapeshifter-obfuscator image — failing: Build shapeshifter-obfuscator / Test (linux/amd64), Build shapeshifter-obfuscator / Test (linux/arm64), Build shapeshifter-obfuscator / Gate — run (high): Shapeshifter usage/flag help printed; "Specify transports"; container exited with code 2
 - #5579 feat(red-discordbot): add red-discordbot image — failing: Build red-discordbot / Test (linux/amd64), Build red-discordbot / Test (linux/arm64), Build red-discordbot / Gate — run (high): redbot: error: unrecognized arguments: --data-path /config/data
 - #5577 feat(qbitrr): add qbitrr image — failing: Build qbitrr / Test (linux/amd64), Build qbitrr / Test (linux/arm64), Build qbitrr / Gate — run (high): "No module named 'qBitrr'" (ModuleNotFoundError at start); container exited code 1
@@ -724,7 +725,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5768 feat(kerio-connect): add kerio-connect image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 110/tcp, 143/tcp, 25/tcp, 4040/tcp, 443/tcp, 465/tcp, 587/tcp, 80/tcp, 993/tcp, 995/tcp) — run (high): "cp: cannot open '/usr/share/kerio-connect-dist/./GFIAgent/GFIAgentInstaller' for reading: Permission denied"; exit 1
 - #5736 feat(docker): add docker image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 2376/tcp) — run (high): rootlesskit: failed to start the child: fork/exec operation not permitted; container exited code 1
 - #5553 feat(myspeed): add myspeed image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 5216/tcp) — run (high): "Error: Cannot find module 'express'" then Node.js exits; container exited code 1
-- #5544 feat(mattermost): add mattermost image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8065/tcp) — run (high): "Error: failed to load configuration ... Config.IsValid: Unable to locate local socket file director..." both arches
 - #5452 feat(nebula-sync): add nebula-sync image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "ERROR: set PRIMARY (url|password) or PRIMARY_FILE" (container exited with code 1)
 
 ## failed - test
