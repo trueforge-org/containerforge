@@ -14,11 +14,13 @@ RUN test "${PACKAGE_VERSION%%-*}" = "${VERSION}" && \
     apt-get install -y --no-install-recommends \
         "apt-cacher-ng=${PACKAGE_VERSION}" \
     && sed -i \
-        -e 's|^ForeGround:.*|ForeGround: 1|' \
+        -e 's|^#\? *ForeGround:.*|ForeGround: 1|' \
         -e 's|^CacheDir:.*|CacheDir: /config/cache|' \
         -e 's|^LogDir:.*|LogDir: /config/log|' \
         /etc/apt-cacher-ng/acng.conf \
     && echo "PidFile: /tmp/apt-cacher-ng/pid" >> /etc/apt-cacher-ng/acng.conf \
+    && echo "SocketPath: /tmp/apt-cacher-ng/socket" >> /etc/apt-cacher-ng/acng.conf \
+    && chgrp apps /etc/apt-cacher-ng/security.conf \
     && mkdir -p /usr/share/licenses/apt-cacher-ng \
     && cp /usr/share/doc/apt-cacher-ng/copyright /usr/share/licenses/apt-cacher-ng/LICENSE \
     && apt-get purge -y --auto-remove \
