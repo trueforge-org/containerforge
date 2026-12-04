@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 272 |
+| retry | 274 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 117 |
+| failed - run | 115 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5728 | feat(channels-dvr): add channels-dvr image | retry | fix pushed (bc66c33), rerun CI |
+| #5526 | feat(guacamole): add guacamole image | retry | fix pushed (b5242a7), rerun CI |
 | #5512 | feat(etesync): add etesync image | retry | fix pushed (b59720b), rerun CI |
 | #5629 | feat(audiobookshelf): add audiobookshelf image | retry | fix pushed (3113661), rerun CI |
 | #5761 | feat(h5ai): add h5ai image | retry | fix pushed (16201cd), rerun CI |
@@ -625,7 +627,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5781 feat(nexus-oss): add nexus-oss image — failing: Build Success, Build nexus-oss / Gate, Build nexus-oss / Test (linux/amd64), Build nexus-oss / Test (linux/arm64) — run (high): Error: The unlock option must precede LogFile; Could not create the Java Virtual Machine; exited code 1
 - #5769 feat(kodi-headless): add kodi-headless image — failing: Build Success, Build kodi-headless / Gate, Build kodi-headless / Test (linux/amd64), Build kodi-headless / Test (linux/arm64) — run (high): /start.sh: line 31: exec: kodi: not found
 - #5731 feat(collabora): add collabora image — failing: Build Success, Build collabora / Gate, Build collabora / Test (linux/amd64), Build collabora / Test (linux/arm64) — run (high): "cp: cannot open '/etc/coolwsd/coolwsd.xml' for reading: Permission denied"; container exited code 1
-- #5728 feat(channels-dvr): add channels-dvr image — failing: Build Success, Build channels-dvr / Gate, Build channels-dvr / Test (linux/amd64), Build channels-dvr / Test (linux/arm64) — run (high): bolt.Open(): openfile error: open settings.db: permission denied; container exited with code 1
 - #5719 feat(auto-yt-dl): add auto-yt-dl image — failing: Build Success, Build auto-yt-dl / Gate, Build auto-yt-dl / Test (linux/amd64), Build auto-yt-dl / Test (linux/arm64) — run (high): "Traceback ... /app/pytubDef/__init__.py ... io.UnsupportedOperation: not readable" (app exits)
 - #5718 feat(aurora-files): add aurora-files image — failing: Build Success, Build aurora-files / Gate, Build aurora-files / Test (linux/amd64), Build aurora-files / Test (linux/arm64) — run (high): [emerg] open() /tmp/nginx/fastcgi_params failed (No such file or directory) in nginx.conf:41
 - #5687 feat(sia-daemon): add sia-daemon image — failing: Build Success, Build sia-daemon / Gate, Build sia-daemon / Test (linux/amd64), Build sia-daemon / Test (linux/arm64) — run (high): failed to parse input parameter; ...you must pass --disable-api-security to bind Siad to a non-localhost address
@@ -701,7 +702,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5547 feat(metatube): add metatube image — failing: Build metatube / Test (linux/amd64), Build metatube / Test (linux/arm64), Build metatube / Gate — run (high): "PermissionError: [Errno 13] Permission denied: '/app/metatube/src/migrations/versions'" (container exited with code 1)
 - #5542 feat(mailpile): add mailpile image — failing: Build mailpile / Test (linux/amd64), Build mailpile / Test (linux/arm64), Build mailpile / Gate — run (high): Python "SyntaxError: invalid syntax" traceback at startup; container exited code 1
 - #5534 feat(joplin-server): add joplin-server image — failing: Build joplin-server / Test (linux/amd64), Build joplin-server / Test (linux/arm64), Build joplin-server / Gate — run (high): "command not found: pm2" then exit on both arches
-- #5526 feat(guacamole): add guacamole image — failing: Build guacamole / Test (linux/amd64), Build guacamole / Test (linux/arm64), Build guacamole / Gate — run (high): "cp: cannot access '/usr/local/tomcat/conf': Permission denied"; container exited with code 1
 - #5518 feat(flame): add flame image — failing: Build flame / Test (linux/amd64), Build flame / Test (linux/arm64), Build flame / Gate — run (high): Node.js v26.13.1 uncaught require error with requireStack (container exited with code 1)
 - #5508 feat(dashmachine): add dashmachine image — failing: Build dashmachine / Test (linux/amd64), Build dashmachine / Test (linux/arm64), Build dashmachine / Gate — run (high): gunicorn "Worker failed to boot"; Shutting down: Master; container exited with code 3
 - #5507 feat(dailynotes): add dailynotes image — failing: Build dailynotes / Test (linux/amd64), Build dailynotes / Test (linux/arm64), Build dailynotes / Gate — run (high): Error: Failed to find Flask application in module server; No such command db; exited code 1
