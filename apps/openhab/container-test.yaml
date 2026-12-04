@@ -15,4 +15,3 @@ filePaths:
 - /app/openhab/runtime/bin
 - /app/openhab/start.sh
 - /defaults/conf
-- /usr/share/licenses/openhab

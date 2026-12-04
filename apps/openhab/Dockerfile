@@ -32,10 +32,9 @@ RUN set -eux; \
     tar -xzf /tmp/openhab/openhab.tar.gz -C /app/openhab; \
     find /app/openhab \( -name '*.bat' -o -name '*.ps1' -o -name '*.psm1' \) -delete; \
     mv /app/openhab/conf /defaults/conf; \
+    mv /app/openhab/userdata /defaults/userdata; \
     rm -rf /app/openhab/addons; \
     ln -s /config/addons /app/openhab/addons; \
-    mkdir -p /usr/share/licenses/openhab; \
-    cp /app/openhab/LICENSE /usr/share/licenses/openhab/; \
     chown -R root:root /app/openhab /defaults; \
     chmod -R 755 /app/openhab /defaults; \
     rm -rf /tmp/openhab

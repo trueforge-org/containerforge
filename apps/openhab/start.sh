@@ -9,7 +9,13 @@ if [ -z "$(ls -A /config/conf 2>/dev/null)" ]; then
   cp -a /defaults/conf/. /config/conf/
 fi
 
+# Karaf reads KARAF_ETC=$OPENHAB_USERDATA/etc and aborts if it is missing
+if [ ! -d /config/userdata/etc ]; then
+  cp -a /defaults/userdata/etc /config/userdata/etc
+fi
+
 cd /app/openhab
 
-# UNVERIFIED: the distro start.sh runs Karaf in the foreground and reads EXTRA_JAVA_OPTS. Confirm on the first run.
-exec ./start.sh
+# Karaf with no argument opens the interactive console, which exits on EOF without a TTY.
+# "run" keeps Karaf in the foreground with no local console and logs to stdout.
+exec ./start.sh run
