@@ -24,12 +24,15 @@ RUN \
     /app/flame --strip-components=1 && \
   cd /app/flame && \
   npm install --omit=dev && \
+  find node_modules -path '*/buffer-equal-constant-time/index.js' \
+    -exec sed -i "s/require('buffer').SlowBuffer;/(require('buffer').SlowBuffer || require('buffer').Buffer);/" {} + && \
   cd /app/flame/client && \
   npm install && \
   npm run build && \
   cd /app/flame && \
   mkdir -p public && \
   mv client/build/* public/ && \
+  ln -sf /tmp/flame.css /app/flame/public/flame.css && \
   rm -rf client && \
   ln -s /config/data /app/flame/data && \
   echo "**** install license ****" && \
