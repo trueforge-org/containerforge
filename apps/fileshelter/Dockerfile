@@ -81,7 +81,7 @@ RUN echo "*** Installing runtime dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     libarchive13t64 \
-    libconfig++9v5 \
+    libconfig++11 \
     libssl3t64 \
     zlib1g \
     libsqlite3-0 \
