@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 318 |
+| retry | 319 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 71 |
+| failed - run | 70 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5950 | feat(redmine): add redmine image | retry | Fix pushed 2026-12-04 at 6a7f4ba: postgresql dependency declared, DB placeholders, stub pg adapter at build. Probed on remote amd64 with a postgres sidecar: Puma listening, GET / 200. Container-test suite not run. Rerun needed. |
 | #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | retry | Fix pushed 2026-12-04 at bd3a39a (runs bundled LMP server apphost from /config). Probed on remote amd64: running, UDP 8800 bound. Container-test suite not run. Rerun needed. |
 | #5719 | feat(auto-yt-dl): add auto-yt-dl image | retry | Fix pushed 2026-12-04 at c741b51 (monitored files created at start). Probed on remote amd64: Flask 200 on /. Container-test suite not run. Rerun needed. |
 | #5647 | feat(fivem): add fivem image | retry | Pushed 2026-12-04 at 9dcf5e3: pinned Cfx runtime, placeholder SERVER_KEY, requires-kubernetes set so CI skips container tests. FXServer still needs a real Cfx license key to stay up. |
@@ -656,7 +657,6 @@ None. All entries moved to retry on 2026-12-03.
 The app does not run: its own container logs show it fails to start or exits, so the test never gets past startup.
 
 - #5954 feat(frigate): add frigate image — failing: Build Success, Build frigate / Gate, Build frigate / Test (linux/amd64), Build frigate / Test (linux/arm64) — run (high): ModuleNotFoundError: No module named 'ruamel' (Traceback); container exited with code 1
-- #5950 feat(redmine): add redmine image — failing: Build Success, Build redmine / Gate, Build redmine / Test (linux/amd64), Build redmine / Test (linux/arm64) — run (high): Container exited code 1; Ruby gem loader traceback at startup
 - #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
 - #5718 feat(aurora-files): add aurora-files image — failing: Build Success, Build aurora-files / Gate, Build aurora-files / Test (linux/amd64), Build aurora-files / Test (linux/arm64) — run (high): [emerg] open() /tmp/nginx/fastcgi_params failed (No such file or directory) in nginx.conf:41
