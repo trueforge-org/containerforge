@@ -46,10 +46,11 @@ docker buildx bake --set image-local.platform=linux/amd64 image-local
 
 ### 3. Run and parse logs
 ```sh
-docker run --rm -d --name <app>-probe --read-only --tmpfs /tmp \
+docker run --rm -d --name <app>-probe --read-only --tmpfs /tmp:rw,exec \
   -v <app>-probe-config:/config <image>:<version>
 docker logs -f <app>-probe   # tail until idle / startup complete
 ```
+- `/tmp` must be mounted with `rw,exec`. A plain `--tmpfs /tmp` is `noexec`, so bundled runtimes that load shared objects or native modules from `/tmp` (Mono, Node native addons) fail with "failed to map segment". Keep the probe on that mount so it matches how the image runs.
 - **Pass criterion ("indicates success"):** ALL of:
   1. Container is still running after a reasonable startup window (process did not exit).
   2. Logs contain at least one positive readiness signal — e.g. `listening on`, `ready`, `started`, `serving HTTP`, `database connection established`, app's documented "ready" line, or the declared port is open (`ss -ltn` / TCP probe).
@@ -107,7 +108,7 @@ When working on an existing PR branch:
 
 1. `docker buildx bake --print` exits 0.
 2. `image-local` build succeeds.
-3. Container starts on `--read-only --tmpfs /tmp` with an **empty** `/config` volume, and logs indicate success per step 3.
+3. Container starts on `--read-only --tmpfs /tmp:rw,exec` with an **empty** `/config` volume, and logs indicate success per step 3.
 4. `container-test.yaml` assertions all pass via the same mechanism CI uses.
 5. No assertion was weakened.
 6. Scratch containers/volumes were cleaned up.
