@@ -26,5 +26,5 @@ fi
 x11vnc -display "${DISPLAY}" -forever -shared -quiet \
   -listen 0.0.0.0 -rfbport 5900 "${vnc_auth[@]}" &
 
-# UNVERIFIED binary name, kept as the long-running process so signals reach it
-exec /app/tsmuxer/tsMuxerGUI "$@"
+# AppRun sets the bundled Qt library path before it starts tsMuxerGUI. It is kept as the long-running process so signals reach it
+exec /app/tsmuxer/squashfs-root/AppRun "$@"
