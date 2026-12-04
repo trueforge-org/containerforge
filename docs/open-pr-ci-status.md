@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 326 |
+| retry | 327 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 63 |
+| failed - run | 62 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5941 | feat(kdenlive): add kdenlive image | retry | Fix pushed 2026-12-04 at ef1e768: Xvfb, openbox, noVNC on 3001, kdenlive under dbus-run-session. Probed on remote amd64: healthy, HTTP 200 on noVNC. VNC_PASSWORD is a placeholder. Container-test suite not run. Rerun needed. |
 | #5398 | feat(authentik): add authentik image | retry | Fix pushed 2026-12-04 at 64827f5: placeholder outpost env defaults; the AUTHENTIK_HOST error is gone. Readiness still needs a reachable authentik server with an outpost token, so the health wait will likely fail in CI. Container-test suite not run. |
 | #5718 | feat(aurora-files): add aurora-files image | retry | Fix pushed 2026-12-04 at 514bc93 (nginx fastcgi include made absolute). Probed on remote amd64 with a read-write /config volume: ready, HTTP 200 on 8080. Container-test suite not run. Rerun needed. |
 | #5552 | feat(mymediaforalexa): add mymediaforalexa image | retry | Verified 2026-12-04 at 8c922bf: starts cleanly on remote amd64 with a read-write /config volume and answers on its port. Container-test suite not run. Rerun needed. |
@@ -664,7 +665,6 @@ None. All entries moved to retry on 2026-12-03.
 The app does not run: its own container logs show it fails to start or exits, so the test never gets past startup.
 
 - #5954 feat(frigate): add frigate image — failing: Build Success, Build frigate / Gate, Build frigate / Test (linux/amd64), Build frigate / Test (linux/arm64) — run (high): ModuleNotFoundError: No module named 'ruamel' (Traceback); container exited with code 1
-- #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
 - #5687 feat(sia-daemon): add sia-daemon image — failing: Build Success, Build sia-daemon / Gate, Build sia-daemon / Test (linux/amd64), Build sia-daemon / Test (linux/arm64) — run (high): failed to parse input parameter; ...you must pass --disable-api-security to bind Siad to a non-localhost address
 - #5678 feat(pingvin-share): add pingvin-share image — failing: Build Success, Build pingvin-share / Gate, Build pingvin-share / Test (linux/amd64), Build pingvin-share / Test (linux/arm64) — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
