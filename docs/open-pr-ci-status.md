@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 320 |
+| retry | 321 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 69 |
+| failed - run | 68 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5535 | feat(kapowarr): add kapowarr image | retry | Fix pushed 2026-12-04 at aa677cd (base moved to python 3.14, output paths under /config and /tmp). Probed on remote amd64 with plain tmpfs /tmp, not rw,exec: HTTP 200 on /. Container-test suite not run. Rerun needed. |
 | #5850 | feat(orcaslicer): add orcaslicer image | retry | Fix pushed 2026-12-04 at cf7062b (Xvfb started, GUI libs added). Probed on remote amd64: running, no fatal lines. Port 3001 not listening, so the container-test tcp check will likely fail. Rerun needed. |
 | #5950 | feat(redmine): add redmine image | retry | Fix pushed 2026-12-04 at 6a7f4ba: postgresql dependency declared, DB placeholders, stub pg adapter at build. Probed on remote amd64 with a postgres sidecar: Puma listening, GET / 200. Container-test suite not run. Rerun needed. |
 | #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | retry | Fix pushed 2026-12-04 at bd3a39a (runs bundled LMP server apphost from /config). Probed on remote amd64: running, UDP 8800 bound. Container-test suite not run. Rerun needed. |
@@ -665,7 +666,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5678 feat(pingvin-share): add pingvin-share image — failing: Build Success, Build pingvin-share / Gate, Build pingvin-share / Test (linux/amd64), Build pingvin-share / Test (linux/arm64) — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5596 feat(strapi): add strapi image — failing: Build Success, Build strapi / Gate, Build strapi / Test (linux/amd64), Build strapi / Test (linux/arm64) — run (high): node: error while loading shared libraries: libatomic.so.1; exited code 127
 - #5552 feat(mymediaforalexa): add mymediaforalexa image — failing: Build Success, Build mymediaforalexa / Gate, Build mymediaforalexa / Test (linux/amd64), Build mymediaforalexa / Test (linux/arm64) — run (high): /start.sh: line 8: /app/mymediaforalexa/mymedia: No such file or directory
-- #5535 feat(kapowarr): add kapowarr image — failing: Build Success, Build kapowarr / Gate, Build kapowarr / Test (linux/amd64), Build kapowarr / Test (linux/arm64) — run (high): ImportError: cannot import name '_MISSING_TYPE' from 'dataclasses' (Traceback); container exited with code 1
 - #5511 feat(emby-sync): add emby-sync image — failing: Build Success, Build emby-sync / Gate, Build emby-sync / Test (linux/amd64), Build emby-sync / Test (linux/arm64) — run (high): "Usage: flask ... Error: No such command 'db'." (container exited with code 2)
 - #5506 feat(cryptpad): add cryptpad image — failing: Build Success, Build cryptpad / Gate, Build cryptpad / Test (linux/amd64), Build cryptpad / Test (linux/arm64) — run (medium): cryptpad: Error at core.js:1266; TERMINATING; Child process stopped due to error
 - #5495 feat(blog): add blog image — failing: Build Success, Build blog / Gate, Build blog / Test (linux/amd64), Build blog / Test (linux/arm64) — run (high): nginx "[emerg] open() /tmp/fastcgi_params failed ... in /tmp/nginx.conf:49"
