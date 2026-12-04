@@ -15,21 +15,20 @@ env:
   - name: RUN_DB_MIGRATE
     default: "false"
     required: false
-  # REDMINE_DB_* names are plan names, not verified upstream names (plan section 6). Check the upstream entrypoint before commit and remove any that do not exist.
   - name: REDMINE_DB_POSTGRES
     default: "postgresql"
-    required: false
+    required: true
   - name: REDMINE_DB_DATABASE
-    default: "redmine"
-    required: false
+    default: "MYPOSTGRESDB"
+    required: true
   - name: REDMINE_DB_USERNAME
-    default: "redmine"
-    required: false
+    default: "MYPOSTGRESUSER"
+    required: true
   - name: REDMINE_DB_PASSWORD
-    default: ""
-    required: false
+    default: "MYPOSTGRESPASSWORD"
+    required: true
 volumes:
   - path: /config
     required: true
-opt_dependencies:
+dependencies:
   - name: postgresql
