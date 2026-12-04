@@ -3,10 +3,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 ARG TARGETARCH
 ARG CHANNEL=stable
-# UNVERIFIED: upstream publishes no checksum. These pins must be computed from the vendor .deb and filled in before merge.
-# The build fails while they are empty.
-ARG DECONZ_SHA256_AMD64=""
-ARG DECONZ_SHA256_ARM64=""
+# UNVERIFIED: upstream publishes no checksum. These are our own pins, computed from the vendor .deb (2.33.2, stable) fetched over HTTP.
+ARG DECONZ_SHA256_AMD64="d3afbeadfa29ccb2e19b2d9497799a8c6f484757ac30b9fb9912a8ea73a64225"
+ARG DECONZ_SHA256_ARM64="2f8fc34f2c5dd2e8b73faa3d636dec21be96e135fa238cb817a96524e2f27312"
 USER root
 
 ENV \
@@ -14,7 +13,8 @@ ENV \
   DECONZ_APPDATA_DIR=/config \
   DECONZ_WEB_PORT=8080 \
   DECONZ_WS_PORT=8443 \
-  DECONZ_UPNP=0
+  DECONZ_UPNP=0 \
+  QT_QPA_PLATFORM=minimal
 
 # Vendor .deb installed with apt so apt resolves the Qt5 dependencies.
 # UNVERIFIED: the .deb is downloaded over plain HTTP; the sha256 pin is the only integrity check.
@@ -32,6 +32,7 @@ RUN set -eu; \
   curl -fL -o /tmp/deconz.deb "${deb_url}"; \
   echo "${deb_sha}  /tmp/deconz.deb" | sha256sum -c -; \
   apt-get install -y --no-install-recommends /tmp/deconz.deb; \
+  setcap -r /usr/bin/deCONZ; \
   rm -f /tmp/deconz.deb; \
   mkdir -p /config; \
   chown apps:apps /config; \
