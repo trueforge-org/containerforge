@@ -10,7 +10,7 @@ env:
     default: "Etc/UTC"
     required: false
   - name: TITLE
-    default: "Ubuntu i3"
+    default: "Ubuntu Openbox"
     required: false
 volumes:
   - path: /config
