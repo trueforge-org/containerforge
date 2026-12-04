@@ -8,4 +8,3 @@ filePaths:
 - /start.sh
 - /app/ring-mqtt/ring-mqtt.js
 - /usr/local/bin/go2rtc
-- /usr/share/licenses/ring-mqtt
