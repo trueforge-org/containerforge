@@ -17,10 +17,10 @@ env:
   - name: VOLUMES_FILES
     default: "/config/files"
     required: false
-  - name: VOLUMES_IMAGES
+  - name: VOLUMES_MEDIA
     default: "/config/media"
     required: false
-  - name: VOLUMES_LOG
+  - name: VOLUMES_LOGS
     default: "/config/logs"
     required: false
   - name: DB_SYSTEM
