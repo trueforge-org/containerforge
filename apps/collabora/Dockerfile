@@ -28,6 +28,7 @@ RUN set -eux; \
     # UNVERIFIED: coolwsd-systemplate-setup path and arguments. Confirm with `dpkg -L coolwsd`.
     # The systemplate is built at image build time so the runtime rootfs can stay read-only.
     coolwsd-systemplate-setup /opt/cool/systemplate /opt/collaboraoffice; \
+    chmod 0644 /etc/coolwsd/coolwsd.xml; \
     # Non-root without added capabilities: file-capability binaries fail to exec when the bounding set
     # lacks those caps, so drop their file caps. UNVERIFIED filenames.
     for f in /usr/bin/coolforkit-caps /usr/bin/coolmount; do \
