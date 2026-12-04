@@ -10,6 +10,6 @@ export DATABASE_URL="${DATABASE_URL:-sqlite:////config/app.db}"
 export DOWNLOADS="${DOWNLOADS:-/downloads}"
 export FFMPEG="${FFMPEG:-/usr/bin}"
 
-cd /app/metatube
-# UNVERIFIED: the entrypoint module. Upstream runs config/metatube.py; confirm the file and [project.scripts] at the pinned commit.
-exec /app/venv/bin/python metatube.py
+cd /app/metatube/src
+# The entry point is metatube:main in src/metatube (no metatube.py upstream). config.py and youtubesearch are in src/, so run from there.
+exec /app/venv/bin/python -c "import metatube; metatube.main()"

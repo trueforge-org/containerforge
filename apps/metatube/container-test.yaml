@@ -7,6 +7,6 @@ http:
 - port: '5000'
   path: /
 filePaths:
-- /app/metatube/requirements.txt
+- /app/metatube/pyproject.toml
 - /app/venv/bin/python
 - /usr/share/licenses/metatube/LICENSE
