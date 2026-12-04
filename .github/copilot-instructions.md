@@ -13,6 +13,7 @@
 - Use Conventional Commits style for commit messages and PR titles.
 - Never commit secrets, tokens, or `.env` files.
 - Ignore everything under `porting/` — it is legacy tooling and not part of any agent workflow.
+- **`TEST_MODE` for CI tests.** An app MAY read a `TEST_MODE` env var to turn off auth or other security measures that block automated testing. Rules: it is OFF unless explicitly set (unset or `false` means normal, secure behaviour); it MUST NOT be set in the Dockerfile `ENV`, in `settings.yaml` defaults, or in `start.sh` defaults; it MUST NOT be the path a user gets by default; and the app's docs/PR notes MUST say what it disables. CI sets it only for testing.
 - **`/config` is EMPTY at container start.** It is mounted as a fresh, empty volume. Nothing baked into the image under `/config` is visible at runtime, so any file the app needs there (config, data dirs, keys, venv, seeded app code) MUST be created or copied by `start.sh` on first start. Every test run must start from an empty `/config`.
 
 ## Pull requests
