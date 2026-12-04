@@ -7,9 +7,9 @@ ARG NOCO_SHA256_AMD64
 ARG NOCO_SHA256_ARM64
 USER root
 
-# Caches and the packaged binary's scratch space go to /tmp; data goes to /config
+# HOME holds the packaged binary's extraction cache (node_sqlite3.node), so it must be exec-capable; /tmp may be noexec
 ENV \
-  HOME=/tmp/home \
+  HOME=/config \
   PORT=8080 \
   NC_APP_DATA_DIR=/config
 
@@ -30,8 +30,7 @@ RUN echo "*** Installing NocoDB ***" && \
   curl -fsSL -o \
     /usr/share/licenses/nocodb/LICENSE.md \
     "https://raw.githubusercontent.com/nocodb/nocodb/${VERSION}/LICENSE.md" && \
-  chown -R apps:apps /app && chmod -R 755 /app && \
-  mkdir -p /tmp/home
+  chown -R apps:apps /app && chmod -R 755 /app
 
 USER apps
 COPY --chmod=0755 . /
