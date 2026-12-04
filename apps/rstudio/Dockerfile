@@ -19,12 +19,18 @@ RUN \
     gdebi-core \
     r-base-core && \
   ARCH="$(dpkg --print-architecture)" && \
-  curl -fsSL -o /tmp/rstudio-server.deb \
-    "https://download2.rstudio.org/server/jammy/${ARCH}/rstudio-server-${VERSION}-${ARCH}.deb" && \
+  { curl -fsSL -o /tmp/rstudio-server.deb \
+      "https://download2.rstudio.org/server/jammy/${ARCH}/rstudio-server-${VERSION}-${ARCH}.deb" || \
+    curl -fsSL -o /tmp/rstudio-server.deb \
+      "https://s3.amazonaws.com/rstudio-ide-build/server/jammy/${ARCH}/rstudio-server-${VERSION}-${ARCH}.deb"; } && \
   gdebi -n /tmp/rstudio-server.deb && \
   rm -f /tmp/rstudio-server.deb && \
   apt-get clean && \
   rm -rf /tmp/* /var/lib/apt/lists/*
+
+# rserver logs to syslog by default, and there is no syslog socket in the container, so startup
+# failures were silent. Log to stderr so errors and the readiness line reach docker logs.
+RUN printf '[*]\nlog-level=info\nlogger-type=stderr\n' > /etc/rstudio/logging.conf
 
 COPY --chmod=0755 . /
 
