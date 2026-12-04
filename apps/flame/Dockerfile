@@ -10,6 +10,10 @@ ENV NODE_ENV=production \
 
 # UNVERIFIED: client build on the base Node version (upstream uses node:20); no client lockfile checked
 RUN \
+  echo "**** install build packages ****" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    build-essential && \
   echo "**** install flame ****" && \
   mkdir -p /app/flame && \
   curl -fL -o \
@@ -20,18 +24,25 @@ RUN \
     /app/flame --strip-components=1 && \
   cd /app/flame && \
   npm install --omit=dev && \
+  find node_modules -path '*/buffer-equal-constant-time/index.js' \
+    -exec sed -i "s/require('buffer').SlowBuffer;/(require('buffer').SlowBuffer || require('buffer').Buffer);/" {} + && \
   cd /app/flame/client && \
   npm install && \
   npm run build && \
   cd /app/flame && \
   mkdir -p public && \
   mv client/build/* public/ && \
+  ln -sf /tmp/flame.css /app/flame/public/flame.css && \
   rm -rf client && \
   ln -s /config/data /app/flame/data && \
   echo "**** install license ****" && \
   mkdir -p /usr/share/licenses/flame && \
   cp /app/flame/LICENSE.md /usr/share/licenses/flame/LICENSE && \
   echo "**** cleanup ****" && \
+  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
+    build-essential && \
+  apt-get autoremove -y && \
+  apt-get clean && \
   npm cache clean --force && \
   rm -rf \
     /tmp/* \
