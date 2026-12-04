@@ -15,6 +15,7 @@ RUN echo "*** Installing build packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     build-essential \
+    libatomic1 \
     python3 \
     python-is-python3 && \
   echo "*** Scaffolding Strapi ${VERSION} ***" && \
