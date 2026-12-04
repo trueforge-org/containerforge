@@ -35,6 +35,13 @@ RUN mkdir -p /app/www \
     && cp /app/www/LICENSE /usr/share/licenses/phpldapadmin/ \
     && rm -rf /tmp/composer /tmp/*
 
+# Let the login page render when no LDAP directory is reachable: a failed rootDSE fetch is logged instead of fatal.
+# The grep guards fail the build if upstream changes the line, so the patch cannot silently stop applying.
+RUN cd /app/www \
+    && grep -q 'self::rootDSE();' app/Classes/LDAP/Server.php \
+    && sed -i 's/\$this->rootDSE = self::rootDSE();/try { $this->rootDSE = self::rootDSE(); } catch (\\Throwable $e) { Log::warning(sprintf("%s:rootDSE unavailable: %s", self::LOGKEY, $e->getMessage())); }/' app/Classes/LDAP/Server.php \
+    && grep -q 'rootDSE unavailable' app/Classes/LDAP/Server.php
+
 # Laravel writes go to /tmp (ephemeral); start.sh creates the targets on every start.
 RUN cd /app/www \
     && rm -rf storage/framework/sessions storage/framework/cache storage/framework/views storage/logs bootstrap/cache \
