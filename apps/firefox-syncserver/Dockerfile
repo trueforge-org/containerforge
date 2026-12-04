@@ -21,6 +21,7 @@ RUN apk add --no-cache bash curl libffi libressl libstdc++ mariadb-client postgr
         | tar -xz --strip-components=1 -C /app \
     && cd /app \
     && pip install --no-cache-dir --upgrade -r requirements.txt \
+    && pip install --no-cache-dir --upgrade "requests==2.27.1" "urllib3==1.26.20" \
     && pip install --no-cache-dir psycopg2 pymysql \
     && python ./setup.py develop \
     && cp LICENSE /usr/share/licenses/firefox-syncserver/ \
