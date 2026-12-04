@@ -43,4 +43,6 @@ if [ ! -w /dev/net/tun ]; then
 fi
 
 # /var/lib/zerotier-one is a symlink to /config, so the default home is used.
-exec /usr/sbin/zerotier-one -p9993
+# -U skips the root check. The daemon runs as apps (uid 568) without NET_ADMIN, so it serves the local API
+# and UDP 9993; it cannot create a network interface.
+exec /usr/sbin/zerotier-one -U -p9993
