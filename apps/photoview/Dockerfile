@@ -69,16 +69,25 @@ ENV \
 RUN echo "*** Installing Photoview runtime dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    ffmpeg && \
+    ffmpeg \
+    libblas3 \
+    liblapack3 \
+    libatlas3-base \
+    libgfortran5 && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=dependencies /usr/local/lib/ /usr/local/lib/
+# dlib and libjpeg are linked from the bookworm api stage at their Debian sonames, which Ubuntu does not ship.
+COPY --from=api /usr/lib/*-linux-gnu/libdlib.so.19.24.0 /usr/local/lib/
+COPY --from=api /usr/lib/*-linux-gnu/libjpeg.so.62.3.0 /usr/local/lib/
 COPY --from=api /out/photoview /app/photoview
 COPY --from=api /out/data /app/data
 COPY --from=ui /src/ui/dist /app/ui
 COPY --from=api /src/LICENSE.txt /usr/share/licenses/photoview/LICENSE.md
 
 RUN echo "*** Finalising ***" && \
+  ln -sf libdlib.so.19.24.0 /usr/local/lib/libdlib.so.19.1 && \
+  ln -sf libjpeg.so.62.3.0 /usr/local/lib/libjpeg.so.62 && \
   ldconfig && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
