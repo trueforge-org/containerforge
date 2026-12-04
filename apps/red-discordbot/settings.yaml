@@ -3,8 +3,10 @@ schema_version: 1
 upstream_env_url: "https://github.com/Cog-Creators/Red-DiscordBot"
 # No port is confirmed in the source (plan section 10). Do not add one until it is.
 ports: []
-# UNVERIFIED: the variables below come from the upstream docker image README (PhasecoreX/docker-red-discordbot).
-# start.sh does not pass them to Red yet (plan section 7).
+# Discord is an external service that needs a real bot token, so there is no container to test against.
+dependencies:
+  - name: discord
+# start.sh does not pass the env variables below to Red yet (plan section 7).
 env:
   - name: OWNER
     default: ""

@@ -2,6 +2,10 @@
 
 # UNVERIFIED: starting value. The bot has no port, so there is no tcp or http probe.
 timeoutSeconds: 180
+runners:
+- entrypoint: /app/venv/bin/pip
+  cmd: show Red-DiscordBot
+  expectedOutput: "Name: Red-DiscordBot"
 filePaths:
 - /app/venv/bin/redbot
 - /app/venv/lib
