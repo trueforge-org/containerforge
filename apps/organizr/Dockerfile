@@ -11,24 +11,27 @@ RUN echo "*** Installing nginx and PHP ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     nginx \
-    php-fpm \
+    php8.5-fpm \
     php-curl \
     php-xml \
+    php-zip \
     php-mbstring \
     php-sqlite3 && \
   rm -rf /var/lib/apt/lists/*
 
 # No upstream checksum is published. The archive is pinned by tag over HTTPS.
 RUN echo "*** Installing Organizr ${VERSION} ***" && \
-  mkdir -p /app/organizr /tmp/php-sessions && \
+  mkdir -p /app/organizr /etc/organizr /tmp/php-sessions && \
   curl -fsSL -o /tmp/organizr.tar.gz \
     "https://github.com/causefx/Organizr/archive/refs/tags/${VERSION}.tar.gz" && \
   tar xzf /tmp/organizr.tar.gz -C /app/organizr --strip-components=1 && \
+  mv /app/organizr/config /etc/organizr/config-defaults && \
+  ln -s /config/config /app/organizr/config && \
+  sed -i 's/define(\$nest_prefix\.\$k, \$v, \$anyCase);/define($nest_prefix.$k, $v); if (!defined(strtoupper($nest_prefix.$k))) { define(strtoupper($nest_prefix.$k), $v); }/' /app/organizr/functions.php && \
+  grep -q 'define(strtoupper($nest_prefix' /app/organizr/functions.php && \
   chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
   rm -f /tmp/organizr.tar.gz
-# UNVERIFIED: writable Organizr paths (config, sqlite database, logs) are not yet traced.
-# Point them at /config with build-time symlinks, not in start.sh, because /app is read-only at runtime.
 # UNVERIFIED: Organizr license is not confirmed, so no license file is shipped yet.
 
 USER apps
