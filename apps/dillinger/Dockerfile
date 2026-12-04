@@ -21,6 +21,8 @@ RUN echo "**** install dillinger ****" && \
   ln -s /config/configs /app/dillinger/configs && \
   cd /app/dillinger && \
   PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm install --omit=dev && \
+  sed -i "s|require('buffer').SlowBuffer;|require('buffer').Buffer;|" /app/dillinger/node_modules/buffer-equal-constant-time/index.js && \
+  node -e "require('/app/dillinger/node_modules/buffer-equal-constant-time')" && \
   npm cache clean --force && \
   mkdir -p /usr/share/licenses/dillinger && \
   install -D /app/dillinger/LICENSE /usr/share/licenses/dillinger/LICENSE && \
