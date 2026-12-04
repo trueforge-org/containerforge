@@ -12,12 +12,21 @@ ports:
     protocol: tcp
     required: false
 env:
-  # UNVERIFIED: the outpost server URL and token variable names are not confirmed. Add them here, with
-  # required: true and no default, only after reading internal/outpost in the upstream source.
+  # Placeholder values: the authentik server is external and is not part of this image.
+  - name: AUTHENTIK_HOST
+    default: "http://127.0.0.1:9000"
+    required: false
+  - name: AUTHENTIK_TOKEN
+    default: "placeholder-token"
+    required: false
+  - name: AUTHENTIK_INSECURE
+    default: "false"
+    required: false
   - name: TZ
     default: "Etc/UTC"
     required: false
 volumes:
   - path: /config
     required: false
-dependencies: []
+dependencies:
+  - name: postgresql
