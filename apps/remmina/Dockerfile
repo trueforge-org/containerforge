@@ -18,7 +18,8 @@ RUN echo "*** Installing Remmina ***" && \
     remmina=${VERSION}+dfsg-0ubuntu0.26.04.2 \
     remmina-plugin-rdp \
     remmina-plugin-vnc \
-    librsvg2-common && \
+    librsvg2-common \
+    xvfb=2:21.1.22-1ubuntu1.3 && \
   echo "*** Installing license ***" && \
   mkdir -p /usr/share/licenses/remmina && \
   cp /usr/share/doc/remmina/copyright /usr/share/licenses/remmina/LICENSE && \
