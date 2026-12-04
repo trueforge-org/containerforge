@@ -6,6 +6,5 @@ tcp:
 http:
 - port: '7575'
   path: /api/health/live
-# UNVERIFIED: file paths depend on the tarball layout (see Dockerfile).
 filePaths:
-- /usr/share/licenses/homarr/LICENSE
+- /app/homarr/apps/nextjs/server.js
