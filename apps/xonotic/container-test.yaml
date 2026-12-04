@@ -8,3 +8,8 @@ filePaths:
 - /defaults/server.cfg
 # UNVERIFIED: exact license file name in the zip
 - /usr/share/licenses/xonotic
+
+runners:
+- entrypoint: /app/xonotic/xonotic-linux64-dedicated +quit
+  # UNVERIFIED: guessed expected output for the Xonotic dedicated binary with +quit; not run.
+  expectedOutput: "Xonotic"
