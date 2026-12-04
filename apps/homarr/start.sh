@@ -4,6 +4,10 @@ set -euo pipefail
 # Persistent state: SQLite database under /config (DB_URL in the Dockerfile).
 mkdir -p /config/db
 
+# Trusted certificates: the app defaults to /appdata/trusted-certificates, which does not exist here.
+export LOCAL_CERTIFICATE_PATH="${LOCAL_CERTIFICATE_PATH:-/config/trusted-certificates}"
+mkdir -p "${LOCAL_CERTIFICATE_PATH}"
+
 # Bundled Redis: ephemeral (no persistence), localhost only, state in /tmp.
 mkdir -p /tmp/redis
 redis-server \
@@ -27,8 +31,12 @@ if [[ -z "${SECRET_ENCRYPTION_KEY:-}" ]]; then
     export SECRET_ENCRYPTION_KEY
 fi
 
-# UNVERIFIED: the upstream scripts/run.sh (not read) renders nginx.conf and may
-# generate AUTH_SECRET with openssl. Neither step is reproduced here yet.
+# Apply the SQLite schema before the app starts, as the upstream run.sh does (DB_DIALECT=sqlite).
+# Without it the app fails with "no such table: session".
+cd /app/homarr
+DISABLE_REDIS_LOGS=true node /app/homarr/db/migrations/sqlite/migrate.cjs /app/homarr/db/migrations/sqlite
+
+# The upstream run.sh also renders nginx.conf and generates AUTH_SECRET. Neither step is reproduced here yet.
 # The release tarball keeps the Next.js standalone layout: server.js is at apps/nextjs/server.js.
 # UNVERIFIED: env names (PORT, HOSTNAME) are not checked against the app.
 # UNVERIFIED: Next.js writes .next/cache under /app, which is read-only at runtime.
