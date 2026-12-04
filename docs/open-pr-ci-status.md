@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 323 |
+| retry | 324 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 66 |
+| failed - run | 65 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5552 | feat(mymediaforalexa): add mymediaforalexa image | retry | Verified 2026-12-04 at 8c922bf: starts cleanly on remote amd64 with a read-write /config volume and answers on its port. Container-test suite not run. Rerun needed. |
 | #5495 | feat(blog): add blog image | retry | Fix pushed 2026-12-04 at 2324580. Probed on remote amd64: noVNC on 3001 returns 200 and blender runs. VNC_PASSWORD is a changeme placeholder. Container-test suite not run. Rerun needed. |
 | #5940 | feat(blender): add blender image | retry | Fix pushed 2026-12-04 at 3a98679. Probed on remote amd64: noVNC on 3001 returns 200 and blender runs. VNC_PASSWORD is a changeme placeholder. Container-test suite not run. Rerun needed. |
 | #5535 | feat(kapowarr): add kapowarr image | retry | Fix pushed 2026-12-04 at aa677cd (base moved to python 3.14, output paths under /config and /tmp). Probed on remote amd64 with plain tmpfs /tmp, not rw,exec: HTTP 200 on /. Container-test suite not run. Rerun needed. |
@@ -667,7 +668,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5687 feat(sia-daemon): add sia-daemon image — failing: Build Success, Build sia-daemon / Gate, Build sia-daemon / Test (linux/amd64), Build sia-daemon / Test (linux/arm64) — run (high): failed to parse input parameter; ...you must pass --disable-api-security to bind Siad to a non-localhost address
 - #5678 feat(pingvin-share): add pingvin-share image — failing: Build Success, Build pingvin-share / Gate, Build pingvin-share / Test (linux/amd64), Build pingvin-share / Test (linux/arm64) — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5596 feat(strapi): add strapi image — failing: Build Success, Build strapi / Gate, Build strapi / Test (linux/amd64), Build strapi / Test (linux/arm64) — run (high): node: error while loading shared libraries: libatomic.so.1; exited code 127
-- #5552 feat(mymediaforalexa): add mymediaforalexa image — failing: Build Success, Build mymediaforalexa / Gate, Build mymediaforalexa / Test (linux/amd64), Build mymediaforalexa / Test (linux/arm64) — run (high): /start.sh: line 8: /app/mymediaforalexa/mymedia: No such file or directory
 - #5511 feat(emby-sync): add emby-sync image — failing: Build Success, Build emby-sync / Gate, Build emby-sync / Test (linux/amd64), Build emby-sync / Test (linux/arm64) — run (high): "Usage: flask ... Error: No such command 'db'." (container exited with code 2)
 - #5506 feat(cryptpad): add cryptpad image — failing: Build Success, Build cryptpad / Gate, Build cryptpad / Test (linux/amd64), Build cryptpad / Test (linux/arm64) — run (medium): cryptpad: Error at core.js:1266; TERMINATING; Child process stopped due to error
 - #5491 feat(adguard-home): add adguard-home image — failing: Build Success, Build adguard-home / Gate, Build adguard-home / Test (linux/amd64), Build adguard-home / Test (linux/arm64) — run (high): "[error] this is the first launch of adguard home; you must run it as administrator."; container exited with code 1
