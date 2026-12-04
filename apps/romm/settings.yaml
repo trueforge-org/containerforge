@@ -30,9 +30,8 @@ env:
   - name: DB_USER
     default: "romm"
     required: false
-  # No default. The app cannot reach its database without it, so it is set by the user.
   - name: DB_PASSWD
-    default: ""
+    default: "MYPOSTGRESPASSWORD"
     required: false
   - name: REDIS_HOST
     default: ""
