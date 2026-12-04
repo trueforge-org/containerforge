@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-mkdir -p /config /tmp/home
+mkdir -p /config
 
 # Persist a JWT secret so sessions survive restarts when none is supplied
 if [[ -z "${NC_AUTH_JWT_SECRET:-}" ]]; then
