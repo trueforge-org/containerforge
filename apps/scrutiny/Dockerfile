@@ -16,7 +16,8 @@ RUN echo "*** Installing Scrutiny ***" && \
   apt-get update && apt-get install -y --no-install-recommends \
     smartmontools && \
   rm -rf /var/lib/apt/lists/* && \
-  mkdir -p /app/bin /app/web && \
+  mkdir -p /app/bin /app/web /opt/scrutiny && \
+  ln -s /config/config /opt/scrutiny/config && \
   curl -fL -o /app/bin/scrutiny-web \
     "https://github.com/AnalogJ/scrutiny/releases/download/v${VERSION}/scrutiny-web-linux-${TARGETARCH}" && \
   curl -fL -o /app/bin/scrutiny-collector-metrics \

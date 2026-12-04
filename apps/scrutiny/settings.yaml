@@ -13,4 +13,5 @@ env:
 volumes:
   - path: /config
     required: true
-dependencies: []
+dependencies:
+  - name: influxdb
