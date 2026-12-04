@@ -5,15 +5,14 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# UNVERIFIED: nginx, php-fpm, php-cli and php-curl package names and versions on ubuntu 26.04.
 # UNVERIFIED: the minimum PHP version required by FlashPaper; pin the packages after an apt-cache policy check.
 RUN \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     nginx \
-    php-fpm \
-    php-cli \
-    php-curl && \
+    php8.5-fpm \
+    php8.5-cli \
+    php8.5-curl && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
