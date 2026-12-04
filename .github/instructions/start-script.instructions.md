@@ -11,6 +11,7 @@ paths:
 
 ## Idempotency & empty-/config
 
+- **`/config` is EMPTY at container start**: it is mounted as a fresh, empty volume. Anything the app needs there must be created or copied by `start.sh` on first start. Files baked into the image under `/config` are not visible at runtime.
 - Scripts MUST run cleanly with an empty `/config` and on subsequent restarts.
 - Seed required files into `/config` only when missing/empty. Do NOT overwrite existing user state.
 
