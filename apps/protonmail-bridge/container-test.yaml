@@ -3,6 +3,10 @@
 # UNVERIFIED: no tcp or http probe yet, because no port is confirmed in settings.yaml.
 # Add one for each port once it is verified. Do not weaken this file to pass.
 timeoutSeconds: 180
+runners:
+- entrypoint: gpg
+  cmd: --version
+  expectedOutput: "gpg (GnuPG)"
 
 filePaths:
 - /app/protonmail-bridge/proton-bridge
