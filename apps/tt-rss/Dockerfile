@@ -21,7 +21,6 @@ RUN echo "**** install runtime packages ****" && \
     php8.5-intl \
     php8.5-mbstring \
     php8.5-pgsql \
-    php8.5-sodium \
     php8.5-xml \
     php8.5-zip && \
   rm -rf /var/lib/apt/lists/*
@@ -36,14 +35,17 @@ RUN echo "**** fetch tt-rss source ****" && \
   echo "**** fetch nginx_xaccel plugin ****" && \
   mkdir -p /app/tt-rss/plugins.local && \
   git clone --depth=1 https://github.com/tt-rss/tt-rss-plugin-nginx-xaccel /app/tt-rss/plugins.local/nginx_xaccel && \
-  rm -rf /app/tt-rss/plugins.local/nginx_xaccel/.git && \
-  echo "**** install license ****" && \
-  mkdir -p /usr/share/licenses/tt-rss && \
-  cp /app/tt-rss/LICENSE /usr/share/licenses/tt-rss/LICENSE
+  rm -rf /app/tt-rss/plugins.local/nginx_xaccel/.git
 
 # UNVERIFIED: the plugin is cloned at HEAD as upstream does. Pin a commit before merge.
 
 COPY --chmod=0644 defaults/www.conf /etc/php/8.5/fpm/pool.d/www.conf
+
+# The global error_log defaults to /var/log/php8.5-fpm.log, which the apps user cannot write. Send master logs to stderr.
+RUN sed -i \
+    -e 's|^;\?error_log =.*|error_log = /proc/self/fd/2|' \
+    -e 's|^;\?pid =.*|pid = /tmp/php-fpm.pid|' \
+    /etc/php/8.5/fpm/php-fpm.conf
 
 RUN chown -R apps:apps /app && \
   chmod -R 755 /app
