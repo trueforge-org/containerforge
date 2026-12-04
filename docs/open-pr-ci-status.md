@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 287 |
+| retry | 288 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 102 |
+| failed - run | 101 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5558 | feat(openhab): add openhab image | retry | fix pushed (dbe2cdf), rerun CI |
 | #5553 | feat(myspeed): add myspeed image | retry | fix pushed (39a28b0), rerun CI |
 | #5565 | feat(pgadmin): add pgadmin image | retry | fix pushed (0d8fb72), rerun CI |
 | #5615 | feat(booksonic-air): add booksonic-air image | retry | fix pushed (4ceb265), rerun CI |
@@ -704,7 +705,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5577 feat(qbitrr): add qbitrr image — failing: Build qbitrr / Test (linux/amd64), Build qbitrr / Test (linux/arm64), Build qbitrr / Gate — run (high): "No module named 'qBitrr'" (ModuleNotFoundError at start); container exited code 1
 - #5576 feat(pwm): add pwm image — failing: Build pwm / Test (linux/amd64), Build pwm / Test (linux/arm64), Build pwm / Gate — run (medium): Tomcat "Context [] startup failed due to previous errors" (SEVERE listener failure) while Tomcat itself starts; health deadline
 - #5569 feat(plant-it): add plant-it image — failing: Build plant-it / Test (linux/amd64), Build plant-it / Test (linux/arm64), Build plant-it / Gate — run (high): Java MySQL connection failure stack traces; container exited with code 1
-- #5558 feat(openhab): add openhab image — failing: Build openhab / Test (linux/amd64), Build openhab / Test (linux/arm64), Build openhab / Gate — run (high): "KARAF_ETC is not valid: /config/userdata/etc"; openHAB never launches; container exited code 1
 - #5542 feat(mailpile): add mailpile image — failing: Build mailpile / Test (linux/amd64), Build mailpile / Test (linux/arm64), Build mailpile / Gate — run (high): Python "SyntaxError: invalid syntax" traceback at startup; container exited code 1
 - #5534 feat(joplin-server): add joplin-server image — failing: Build joplin-server / Test (linux/amd64), Build joplin-server / Test (linux/arm64), Build joplin-server / Gate — run (high): "command not found: pm2" then exit on both arches
 - #5508 feat(dashmachine): add dashmachine image — failing: Build dashmachine / Test (linux/amd64), Build dashmachine / Test (linux/arm64), Build dashmachine / Gate — run (high): gunicorn "Worker failed to boot"; Shutting down: Master; container exited with code 3
