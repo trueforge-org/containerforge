@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 300 |
+| retry | 302 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 89 |
+| failed - run | 87 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,8 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5706 | feat(archiveteam-warrior): add archiveteam-warrior image | retry | Fix pushed 2026-12-04 at 460402c. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5539 | feat(lingva): add lingva image | retry | Fix pushed 2026-12-04 at da6dba9. Probed on remote amd64; container-test suite not run. Rerun needed. |
 | #5955 | feat(organizr): add organizr image | retry | Fix pushed 2026-12-04 at 8448301. Probed on remote amd64; container-test suite not run. Rerun needed. |
 | #5910 | feat(scrutiny): add scrutiny image | retry | Fix pushed 2026-12-04 at b1f085c. Probed on remote amd64; container-test suite not run. Rerun needed. |
 | #5859 | feat(birdnet-go): add birdnet-go image | retry | Fix pushed 2026-12-04 at 21170d4. Probed on remote amd64; container-test suite not run. Rerun needed. |
@@ -692,7 +694,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5725 feat(browserless-chrome): add browserless-chrome image — failing: Build browserless-chrome / Test (linux/amd64), Build browserless-chrome / Gate — run (high): Couldn't load route /chrome/bql due to missing browser binary for ChromeCDP; process finished and exited
 - #5715 feat(acestream): add acestream image — failing: Build acestream / Test (linux/amd64), Build acestream / Gate — run (high): "/start.sh: line 29: gunicorn: command not found"; container exited code 127
 - #5708 feat(external-dns): add external-dns image — failing: Build external-dns / Test (linux/amd64), Build external-dns / Test (linux/arm64), Build external-dns / Gate — run (high): "level=fatal msg=\"flag parsing error: required flag(s) '--provider', '--source' not provided\""
-- #5706 feat(archiveteam-warrior): add archiveteam-warrior image — failing: Build archiveteam-warrior / Test (linux/amd64), Build archiveteam-warrior / Test (linux/arm64), Build archiveteam-warrior / Gate — run (high): AttributeError: module collections has no attribute MutableMapping; container exited code 1
 - #5705 feat(youtubedl-material): add youtubedl-material image — failing: Build youtubedl-material / Test (linux/amd64), Build youtubedl-material / Test (linux/arm64), Build youtubedl-material / Gate — run (high): "Node.js v26.13.1" stack trace from /app/node_modules/jwa/index.js (container exited with code 1)
 - #5695 feat(terraria-tshock): add terraria-tshock image — failing: Build terraria-tshock / Test (linux/amd64), Build terraria-tshock / Test (linux/arm64), Build terraria-tshock / Gate — run (high): /start.sh: line 23: exec: dotnet: not found; container exited with code 127
 - #5688 feat(smtp-relay): add smtp-relay image — failing: Build smtp-relay / Test (linux/amd64), Build smtp-relay / Test (linux/arm64), Build smtp-relay / Gate — run (high): exim: permission denied; not admin; container exited with code 1
@@ -717,7 +718,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5600 feat(traccar): add traccar image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8082/tcp) — run (medium): Only Guice/JVM warnings in container logs, then "container exited with code 1"; no explicit error line
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
 - #5458 feat(openttd): add openttd image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 3979/tcp) — run (high): "libgomp.so.1: cannot open shared object file: No such file or directory" from /app/openttd/openttd
-- #5539 feat(lingva): add lingva image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): Lingva server starts then TypeError: Cannot read properties of undefined (reading 'prototype') in jsonwebtoken; Node crash
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
 - #5839 feat(zoneminder): add zoneminder image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8080/tcp) — run (high): "cp: cannot open '/usr/share/zoneminder/conf.d-default/01-system-paths.conf' for reading: Permission denied"; exit 1
 - #5893 feat(neverwinternights-ee): add neverwinternights-ee image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): neverwinternights-ee: server binary not packaged in this draft; container exited code 1
