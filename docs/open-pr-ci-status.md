@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 327 |
+| retry | 328 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 62 |
+| failed - run | 61 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5907 | feat(rstudio): add rstudio image | retry | Fix pushed 2026-12-04 at 1110a4d: database and state moved under /config, logging to stderr. Probed on remote amd64 with a read-write /config: healthy, HTTP 302 on 8787. Container-test suite not run. Rerun needed. |
 | #5941 | feat(kdenlive): add kdenlive image | retry | Fix pushed 2026-12-04 at ef1e768: Xvfb, openbox, noVNC on 3001, kdenlive under dbus-run-session. Probed on remote amd64: healthy, HTTP 200 on noVNC. VNC_PASSWORD is a placeholder. Container-test suite not run. Rerun needed. |
 | #5398 | feat(authentik): add authentik image | retry | Fix pushed 2026-12-04 at 64827f5: placeholder outpost env defaults; the AUTHENTIK_HOST error is gone. Readiness still needs a reachable authentik server with an outpost token, so the health wait will likely fail in CI. Container-test suite not run. |
 | #5718 | feat(aurora-files): add aurora-files image | retry | Fix pushed 2026-12-04 at 514bc93 (nginx fastcgi include made absolute). Probed on remote amd64 with a read-write /config volume: ready, HTTP 200 on 8080. Container-test suite not run. Rerun needed. |
@@ -676,7 +677,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5949 feat(pinry): add pinry image — failing: Build pinry / Test (linux/amd64), Build pinry / Test (linux/arm64), Build pinry / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'find_loader'" (container exited with code 1)
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
 - #5924 feat(tdarr): add tdarr image — failing: Build tdarr / Test (linux/amd64), Build tdarr / Test (linux/arm64), Build tdarr / Gate — run (medium): Tdarr_Node ECONNREFUSED to server; Received signal terminated; container exited with code 0
-- #5907 feat(rstudio): add rstudio image — failing: Build rstudio / Test (linux/amd64), Build rstudio / Test (linux/arm64), Build rstudio / Gate — run (medium): Both arches: logs end at "Executing /start.sh" and "health wait docker healthcheck: container exited with code 1" (rserver exits, no output)
 - #5880 feat(jdownloader2): add jdownloader2 image — failing: Build jdownloader2 / Test (linux/amd64), Build jdownloader2 / Test (linux/arm64), Build jdownloader2 / Gate — run (medium): JDownloader self update successful then shutdown hooks finished and ExitThread; app exits, port 3129 never served
 - #5861 feat(chevereto): add chevereto image — failing: Build chevereto / Test (linux/amd64), Build chevereto / Test (linux/arm64), Build chevereto / Gate — run (high): apache2: Syntax error on line 80 of /etc/apache2/apache2.conf: DefaultRuntimeDir must be a valid directory
 - #5858 feat(backuppc): add backuppc image — failing: Build backuppc / Test (linux/amd64), Build backuppc / Test (linux/arm64), Build backuppc / Gate — run (high): "Error: could not find config file /etc/supervisord.conf"; container exited code 2
