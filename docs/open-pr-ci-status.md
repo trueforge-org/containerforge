@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 310 |
+| retry | 314 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 79 |
+| failed - run | 75 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,10 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5894 | feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image | retry | Fix pushed 2026-12-04 at 99e72ea. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5891 | feat(neko): add neko image | retry | Fix pushed 2026-12-04 at 9014774. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5862 | feat(czkawka): add czkawka image | retry | Fix pushed 2026-12-04 at c365cd7. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5845 | feat(digikam): add digikam image | retry | Fix pushed 2026-12-04 at f99e9fb. Probed on remote amd64; container-test suite not run. Rerun needed. |
 | #5731 | feat(collabora): add collabora image | retry | Fix pushed 2026-12-04 at 43010d7 (coolwsd.xml readable, template and file_server paths set). Probed on remote amd64: 200 on /hosting/discovery. Open: proof_key not loadable, coolmount needs CAP_SYS_ADMIN. Container-test suite not run. Rerun needed. |
 | #5865 | feat(deconz): add deconz image | retry | Fix pushed 2026-12-04 at 6c322d4 (setcap removed, QT_QPA_PLATFORM=minimal). Probed on remote amd64: running, 8080 HTTP 301. Open: start.sh passes flags the binary does not list. Container-test suite not run. Rerun needed. |
 | #5942 | feat(webtop): add webtop image | retry | Fix pushed 2026-12-04 at 4d7bbe5 (Xvfb, openbox, noVNC on 3000). Probed on remote amd64: 200 on / and /vnc.html. Open: SOURCE and upstream_env_url still point at selkies; VNC has no password. Container-test suite not run. Rerun needed. |
@@ -670,18 +674,14 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
 - #5924 feat(tdarr): add tdarr image — failing: Build tdarr / Test (linux/amd64), Build tdarr / Test (linux/arm64), Build tdarr / Gate — run (medium): Tdarr_Node ECONNREFUSED to server; Received signal terminated; container exited with code 0
 - #5907 feat(rstudio): add rstudio image — failing: Build rstudio / Test (linux/amd64), Build rstudio / Test (linux/arm64), Build rstudio / Gate — run (medium): Both arches: logs end at "Executing /start.sh" and "health wait docker healthcheck: container exited with code 1" (rserver exits, no output)
-- #5894 feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image — failing: Build nvidia-gpu-exporter / Test (linux/amd64), Build nvidia-gpu-exporter / Test (linux/arm64), Build nvidia-gpu-exporter / Gate — run (high): "failed to set up the nvml backend: the nvml backend is not available in this build"; container exited code 1
-- #5891 feat(neko): add neko image — failing: Build neko / Test (linux/amd64), Build neko / Test (linux/arm64), Build neko / Gate — run (high): "Error: could not find config file /etc/neko/supervisord.conf"; exits
 - #5881 feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image — failing: Build kerbalspaceprogram-lmp / Test (linux/amd64), Build kerbalspaceprogram-lmp / Gate — run (high): ".NET SDK not found: aka.ms/dotnet/sdk-not-found" (container exited with code 155)
 - #5880 feat(jdownloader2): add jdownloader2 image — failing: Build jdownloader2 / Test (linux/amd64), Build jdownloader2 / Test (linux/arm64), Build jdownloader2 / Gate — run (medium): JDownloader self update successful then shutdown hooks finished and ExitThread; app exits, port 3129 never served
 - #5877 feat(homarr): add homarr image — failing: Build homarr / Test (linux/amd64), Build homarr / Test (linux/arm64), Build homarr / Gate — run (medium): SqliteError "no such table: session" / "cron_job_configuration"; health wait "container exited with code 1"
-- #5862 feat(czkawka): add czkawka image — failing: Build czkawka / Test (linux/amd64), Build czkawka / Test (linux/arm64), Build czkawka / Gate — run (high): "/app/czkawka/czkawka_cli: error while loading shared libraries: libheif.so.1: cannot open shared object file"
 - #5861 feat(chevereto): add chevereto image — failing: Build chevereto / Test (linux/amd64), Build chevereto / Test (linux/arm64), Build chevereto / Gate — run (high): apache2: Syntax error on line 80 of /etc/apache2/apache2.conf: DefaultRuntimeDir must be a valid directory
 - #5858 feat(backuppc): add backuppc image — failing: Build backuppc / Test (linux/amd64), Build backuppc / Test (linux/arm64), Build backuppc / Gate — run (high): "Error: could not find config file /etc/supervisord.conf"; container exited code 2
 - #5854 feat(anything-llm): add anything-llm image — failing: Build anything-llm / Test (linux/amd64), Build anything-llm / Test (linux/arm64), Build anything-llm / Gate — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5852 feat(sqlitebrowser): add sqlitebrowser image — failing: Build sqlitebrowser / Test (linux/amd64), Build sqlitebrowser / Test (linux/arm64), Build sqlitebrowser / Gate — run (high): linuxdeploy-plugin-qt-hook.sh: No such file or directory; container exited code 1 (arm64 134)
 - #5850 feat(orcaslicer): add orcaslicer image — failing: Build orcaslicer / Test (linux/amd64), Build orcaslicer / Test (linux/arm64), Build orcaslicer / Gate — run (high): orcaslicer: neither DISPLAY nor WAYLAND_DISPLAY is set; a display stack is required
-- #5845 feat(digikam): add digikam image — failing: Build digikam / Test (linux/amd64), Build digikam / Gate — run (high): "digikam: error while loading shared libraries: libX11.so.6: cannot open shared object file"
 - #5818 feat(splunk): add splunk image — failing: Build splunk / Test (linux/amd64), Build splunk / Gate — run (high): Splunk needs SPLUNK_START_ARGS=--accept-license and SPLUNK_PASSWORD to start
 - #5815 feat(slink): add slink image — failing: Build slink / Test (linux/amd64), Build slink / Test (linux/arm64), Build slink / Gate — run (high): "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/app/client/index.js'" both arches
 - #5808 feat(reaparr): add reaparr image — failing: Build reaparr / Test (linux/amd64), Build reaparr / Test (linux/arm64), Build reaparr / Gate — run (high): You intended to execute a .NET SDK command: No .NET SDKs were found
