@@ -47,6 +47,7 @@ USER root
 ENV \
   BIND__HOST=0.0.0.0 \
   BIND__PORT=8080 \
+  PUBLIC_URL=http://localhost:8080 \
   DB_URI=sqlite:///config/data/db.sqlite \
   ATTACHMENTS_PATH=/config/data/attachments \
   HOME=/config
