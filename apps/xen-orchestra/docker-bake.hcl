@@ -9,10 +9,10 @@ variable "VERSION" {
   default = "5.214.1"
 }
 
-// Commit of vatesfr/xen-orchestra that matches VERSION. UNVERIFIED: e9760747 is the master HEAD seen in the plan, which reports xo-server 5.214.0.
+// Commit of vatesfr/xen-orchestra that matches VERSION. 810e342d is the newest commit whose packages/xo-server reports 5.214.1.
 // Renovate does not bump this. Update it by hand with VERSION.
 variable "XO_REF" {
-  default = "e9760747f90b96c56e3d5fc1534ff3cd5a6d3ee6"
+  default = "810e342df2f5ebffbec53408b11344c12f2f5fab"
 }
 
 // UNVERIFIED: copied from apps/valkey, not checked against ubuntu 26.04 for this image.

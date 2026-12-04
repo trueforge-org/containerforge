@@ -8,7 +8,7 @@ ARG XO_REF
 USER root
 WORKDIR /app/xen-orchestra
 
-# UNVERIFIED: libfuse-dev is a guess for native modules. Check the upstream Dockerfile before merge.
+# libfuse-dev provides the headers and libfuse.so that fuse-native links against on arm64 (see the build step).
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -27,21 +27,34 @@ ENV HOME=/tmp \
     TURBO_TELEMETRY_DISABLED=1
 
 # The source is pinned to a commit, because the version tags do not match the xo-server package version.
-RUN curl -fsSL "https://github.com/vatesfr/xen-orchestra/archive/${XO_REF}.tar.gz" -o /tmp/xo.tar.gz && \
-    tar xzf /tmp/xo.tar.gz --strip-components=1 -C /app/xen-orchestra && \
-    rm -f /tmp/xo.tar.gz
+# A git checkout is used instead of a tarball, because the xo-server build runs `git rev-parse --short HEAD`.
+RUN git init -q /app/xen-orchestra && \
+    cd /app/xen-orchestra && \
+    git fetch -q --depth 1 https://github.com/vatesfr/xen-orchestra.git "${XO_REF}" && \
+    git checkout -q FETCH_HEAD
 
 # UNVERIFIED: yarn 1.22.22 may already be in the base. Install it only if it is missing.
 RUN command -v yarn >/dev/null 2>&1 || npm i -g yarn@1.22.22
 
 # Build. The paths are the same as in the final image, because the plugin symlinks use absolute targets.
+# fuse-shared-library-linux bundles an x86-64 libfuse.so, which fails to link on arm64 (fuse-native build).
+# On arm64 the install runs without scripts, the bundled library is replaced by the distro libfuse
+# (2.9.x, the same API as the bundled copy), and then the install scripts are run with npm rebuild.
 RUN yarn config set network-timeout 200000 && \
-    yarn install --frozen-lockfile && \
+    if [ "$(uname -m)" = "aarch64" ]; then \
+      yarn install --frozen-lockfile --ignore-scripts && \
+      FUSE_DIR=/app/xen-orchestra/node_modules/fuse-shared-library-linux/libfuse && \
+      rm -rf "${FUSE_DIR}/lib" "${FUSE_DIR}/include" && \
+      ln -s /usr/lib/aarch64-linux-gnu "${FUSE_DIR}/lib" && \
+      ln -s /usr/include/fuse "${FUSE_DIR}/include" && \
+      npm rebuild; \
+    else \
+      yarn install --frozen-lockfile; \
+    fi && \
     yarn build && \
-    rm -rf /tmp/*
+    rm -rf /tmp/* /app/xen-orchestra/.git
 
-# Fails when XO_REF is not the commit for VERSION (see docker-bake.hcl). UNVERIFIED: the commit
-# e9760747 reports xo-server 5.214.0, so this check will fail until XO_REF is changed to a 5.213.0 commit.
+# Fails when XO_REF is not the commit for VERSION (see docker-bake.hcl).
 RUN test "$(node -p "require('./packages/xo-server/package.json').version")" = "${VERSION}"
 
 # Plugins are symlinked into xo-server/node_modules, as upstream does.
@@ -72,7 +85,7 @@ RUN apt-get update && \
         cifs-utils \
         libfuse2t64 \
         libvhdi-utils \
-        libxml2 \
+        libxml2-16 \
         lvm2 \
         netbase \
         nfs-common \
@@ -87,6 +100,9 @@ COPY --from=build /app/xen-orchestra /app/xen-orchestra
 RUN mkdir -p /usr/share/licenses/xen-orchestra && \
     cp /app/xen-orchestra/README.md /usr/share/licenses/xen-orchestra/README.md && \
     if [ -f /usr/share/common-licenses/AGPL-3 ]; then cp /usr/share/common-licenses/AGPL-3 /usr/share/licenses/xen-orchestra/LICENSE; fi
+
+RUN mkdir -p /var/lib/xo-server && \
+    chown apps:apps /var/lib/xo-server
 
 ENV HOME=/config \
     HTTP_PORT=8080 \
