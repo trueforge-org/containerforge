@@ -5,4 +5,9 @@ filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
 - /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: head
+  cmd: -n 1 /start.sh
+  expectedOutput: "#!/usr/bin/env bash"
 # No ports are verified yet, so there are no probes. Narrow test: first start fails without STEAM_APP_IDS by design.
