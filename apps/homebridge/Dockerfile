@@ -13,7 +13,7 @@ ENV HOME=/config \
   npm_config_prefix=/config/npm \
   npm_config_cache=/tmp/npm \
   UIX_CUSTOM_PLUGIN_PATH=/config/node_modules \
-  PATH=/config/npm/bin:/config/node_modules/.bin:$PATH
+  PATH=/config/npm/bin:/config/node_modules/.bin:/var/lib/homebridge/node_modules/.bin:/opt/homebridge/bin:$PATH
 
 RUN \
   echo "**** check architecture ****" && \
