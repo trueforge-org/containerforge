@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 319 |
+| retry | 320 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 70 |
+| failed - run | 69 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5850 | feat(orcaslicer): add orcaslicer image | retry | Fix pushed 2026-12-04 at cf7062b (Xvfb started, GUI libs added). Probed on remote amd64: running, no fatal lines. Port 3001 not listening, so the container-test tcp check will likely fail. Rerun needed. |
 | #5950 | feat(redmine): add redmine image | retry | Fix pushed 2026-12-04 at 6a7f4ba: postgresql dependency declared, DB placeholders, stub pg adapter at build. Probed on remote amd64 with a postgres sidecar: Puma listening, GET / 200. Container-test suite not run. Rerun needed. |
 | #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | retry | Fix pushed 2026-12-04 at bd3a39a (runs bundled LMP server apphost from /config). Probed on remote amd64: running, UDP 8800 bound. Container-test suite not run. Rerun needed. |
 | #5719 | feat(auto-yt-dl): add auto-yt-dl image | retry | Fix pushed 2026-12-04 at c741b51 (monitored files created at start). Probed on remote amd64: Flask 200 on /. Container-test suite not run. Rerun needed. |
@@ -681,7 +682,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5858 feat(backuppc): add backuppc image — failing: Build backuppc / Test (linux/amd64), Build backuppc / Test (linux/arm64), Build backuppc / Gate — run (high): "Error: could not find config file /etc/supervisord.conf"; container exited code 2
 - #5854 feat(anything-llm): add anything-llm image — failing: Build anything-llm / Test (linux/amd64), Build anything-llm / Test (linux/arm64), Build anything-llm / Gate — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5852 feat(sqlitebrowser): add sqlitebrowser image — failing: Build sqlitebrowser / Test (linux/amd64), Build sqlitebrowser / Test (linux/arm64), Build sqlitebrowser / Gate — run (high): linuxdeploy-plugin-qt-hook.sh: No such file or directory; container exited code 1 (arm64 134)
-- #5850 feat(orcaslicer): add orcaslicer image — failing: Build orcaslicer / Test (linux/amd64), Build orcaslicer / Test (linux/arm64), Build orcaslicer / Gate — run (high): orcaslicer: neither DISPLAY nor WAYLAND_DISPLAY is set; a display stack is required
 - #5818 feat(splunk): add splunk image — failing: Build splunk / Test (linux/amd64), Build splunk / Gate — run (high): Splunk needs SPLUNK_START_ARGS=--accept-license and SPLUNK_PASSWORD to start
 - #5815 feat(slink): add slink image — failing: Build slink / Test (linux/amd64), Build slink / Test (linux/arm64), Build slink / Gate — run (high): "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/app/client/index.js'" both arches
 - #5808 feat(reaparr): add reaparr image — failing: Build reaparr / Test (linux/amd64), Build reaparr / Test (linux/arm64), Build reaparr / Gate — run (high): You intended to execute a .NET SDK command: No .NET SDKs were found
