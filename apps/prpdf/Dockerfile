@@ -27,10 +27,10 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 ARG VERSION=1.0.2
 
 ENV \
-    FLASK_APP=prpdf.py \
+    FLASK_APP=/app/prpdf/prpdf.py \
     FLASK_RUN_HOST=0.0.0.0 \
     FLASK_RUN_PORT=5000 \
-    WORKDIR=/app/prpdf
+    WORKDIR=/config
 
 USER root
 WORKDIR /app
@@ -59,6 +59,7 @@ RUN mkdir -p /tmp/src /app/prpdf \
     && /app/venv/bin/pip install --requirement /app/prpdf/requirements.txt \
     && install -Dm644 /tmp/src/LICENSE /usr/share/licenses/prpdf/LICENSE \
     && chown -R root:root /app && chmod -R 755 /app \
+    && ln -s /config/Archiv /Archiv \
     && rm -rf /tmp/*
 
 USER apps
