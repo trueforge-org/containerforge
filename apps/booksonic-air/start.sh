@@ -26,6 +26,7 @@ exec java \
     -Dairsonic.home="${BOOKSONIC_AIR_SETTINGS}" \
     -Djava.awt.headless=true \
     -Djava.io.tmpdir=/tmp \
+    --add-exports java.naming/com.sun.jndi.ldap=ALL-UNNAMED \
     -Dserver.servlet.contextPath="${URL_BASE}" \
     -Dserver.host=0.0.0.0 \
     -Dserver.port=4040 \

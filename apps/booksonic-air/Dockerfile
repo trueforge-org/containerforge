@@ -23,10 +23,6 @@ RUN \
   mkdir -p "${BOOKSONIC_AIR_HOME}" && \
   curl -fL -o "${BOOKSONIC_AIR_HOME}/booksonic.war" \
     "https://github.com/popeen/Booksonic-Air/releases/download/v${VERSION}/booksonic.war" && \
-  echo "**** install license ****" && \
-  mkdir -p /usr/share/licenses/booksonic-air && \
-  curl -fL -o /usr/share/licenses/booksonic-air/LICENSE \
-    "https://raw.githubusercontent.com/popeen/Booksonic-Air/v${VERSION}/LICENSE" && \
   echo "**** cleanup ****" && \
   apt-get clean && rm -rf /var/lib/apt/lists/* /tmp/*
 
