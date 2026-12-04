@@ -12,6 +12,7 @@ RUN V="${PACKAGE_VERSION#*:}" \
     && test "${V%%+*}" = "${VERSION}" \
     && apt-get update \
     && apt-get install -y --no-install-recommends \
+        "kodi=${PACKAGE_VERSION}" \
         "kodi-bin=${PACKAGE_VERSION}" \
         "kodi-data=${PACKAGE_VERSION}" \
         xvfb \
