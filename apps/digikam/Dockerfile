@@ -25,9 +25,26 @@ RUN echo "*** Installing digiKam ***" && \
   rm -f /tmp/digikam.appimage /tmp/digikam.appimage.sig && \
   chown -R apps:apps /app/digikam && chmod -R 755 /app/digikam
 
-# UNVERIFIED: the display stack (Xvfb plus a remote-desktop server on 3001) is not
-# chosen yet (plan section 10, blocker 1). Upstream also installs chromium, caja and
-# mariadb-server; they are left out until a test shows a missing dependency.
+# The AppImage bundles most Qt and KDE libraries but expects these system libraries
+# from the base image (ldd on usr/bin/digikam shows them missing). digiKam is a Qt GUI
+# app, so it runs against Xvfb, which start.sh launches. Upstream also installs chromium,
+# caja and mariadb-server; they are left out until a test shows a missing dependency.
+RUN echo "**** install X11 and Qt runtime libraries ****" && \
+  apt-get update && apt-get install -y --no-install-recommends \
+    libasound2t64 \
+    libdrm2 \
+    libharfbuzz0b \
+    libice6 \
+    libsm6 \
+    libx11-6 \
+    libxcb-dri3-0 \
+    libxcb1 \
+    xvfb && \
+  echo "**** cleanup ****" && \
+  apt-get clean && \
+  rm -rf \
+    /tmp/* \
+    /var/lib/apt/lists/*
 
 USER apps
 COPY --chmod=0755 . /
