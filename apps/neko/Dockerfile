@@ -36,7 +36,7 @@ ENV HOME=/config
 # UNVERIFIED: package names on ubuntu 26.04 (xorg, openbox, pulseaudio, supervisor) are not checked.
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \
-    xorg \
+    xvfb \
     openbox \
     pulseaudio \
     supervisor \
@@ -44,6 +44,7 @@ RUN apt-get update && \
     curl \
     libxrandr2 \
     libxtst6 \
+    libxcvt0 \
     libgtk-3-0t64 \
     libgstreamer1.0-0 \
     libgstreamer-plugins-base1.0-0 \
