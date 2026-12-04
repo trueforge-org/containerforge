@@ -10,7 +10,7 @@ ENV HOME=/config \
 
 # pin the Ubuntu archive package to the bake VERSION and fail if it drifts
 RUN apt-get update && \
-  apt-get install -y --no-install-recommends filezilla=${VERSION}-1 && \
+  apt-get install -y --no-install-recommends filezilla=${VERSION}-1 xvfb && \
   dpkg -s filezilla | grep -q "^Version: ${VERSION}-" && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
