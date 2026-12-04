@@ -10,6 +10,6 @@ env:
     default: "0.0.0.0:9835"
     required: false
   - name: COLLECT_BACKEND
-    default: "nvml"
+    default: "exec"
     required: false
 # No volumes: the exporter has no persistent state.
