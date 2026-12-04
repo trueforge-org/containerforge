@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/JVT038/MetaTube currentValue=master
-  // UNVERIFIED: short SHA of master at the time of the plan. Replace with the full 40-character SHA.
   default = "879a385"
 }
 
