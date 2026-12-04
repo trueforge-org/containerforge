@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 277 |
+| retry | 283 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 112 |
+| failed - run | 106 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,12 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5870 | feat(flashpaper): add flashpaper image | retry | fix pushed (97994e3), rerun CI |
+| #5868 | feat(firefox-syncserver): add firefox-syncserver image | retry | fix pushed (92aa9dd), rerun CI |
+| #5575 | feat(prpdf): add prpdf image | retry | fix pushed (e9457b9), rerun CI |
+| #5547 | feat(metatube): add metatube image | retry | fix pushed (ced22d7), rerun CI |
+| #5518 | feat(flame): add flame image | retry | fix pushed (f905dbd), rerun CI |
+| #5574 | feat(protonmail-bridge): add protonmail-bridge image | retry | fix pushed (59bd7f9), rerun CI |
 | #5549 | feat(modsecurity-crs): add modsecurity-crs image | retry | fix pushed (a792175), rerun CI |
 | #5507 | feat(dailynotes): add dailynotes image | retry | fix pushed (8509315), rerun CI |
 | #5559 | feat(openra): add openra image | retry | fix pushed (c5d6604), rerun CI |
@@ -621,8 +627,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
 - #5910 feat(scrutiny): add scrutiny image — failing: Build Success, Build scrutiny / Gate, Build scrutiny / Test (linux/amd64), Build scrutiny / Test (linux/arm64) — run (high): ConfigValidationError: Database parent directory does not exist (/opt/scrutiny/config)
-- #5870 feat(flashpaper): add flashpaper image — failing: Build Success, Build flashpaper / Gate, Build flashpaper / Test (linux/amd64), Build flashpaper / Test (linux/arm64) — run (high): "/start.sh: line 11: php-fpm: command not found"
-- #5868 feat(firefox-syncserver): add firefox-syncserver image — failing: Build Success, Build firefox-syncserver / Gate, Build firefox-syncserver / Test (linux/amd64), Build firefox-syncserver / Test (linux/arm64) — run (high): Worker failed to boot; Master shutting down; container exited with code 3
 - #5859 feat(birdnet-go): add birdnet-go image — failing: Build Success, Build birdnet-go / Gate, Build birdnet-go / Test (linux/amd64), Build birdnet-go / Test (linux/arm64) — run (high): "/start.sh: line 12: /app/birdnet-go/birdnet-go: No such file or directory"
 - #5848 feat(firefox): add firefox image — failing: Build Success, Build firefox / Gate, Build firefox / Test (linux/amd64), Build firefox / Test (linux/arm64) — run (high): firefox: neither DISPLAY nor WAYLAND_DISPLAY is set; a display layer is required
 - #5837 feat(zerotier): add zerotier image — failing: Build Success, Build zerotier / Gate, Build zerotier / Test (linux/amd64), Build zerotier / Test (linux/arm64) — run (high): "Error: invalid ZeroTier network id: /start.sh"; container exits
@@ -697,13 +701,10 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5579 feat(red-discordbot): add red-discordbot image — failing: Build red-discordbot / Test (linux/amd64), Build red-discordbot / Test (linux/arm64), Build red-discordbot / Gate — run (high): redbot: error: unrecognized arguments: --data-path /config/data
 - #5577 feat(qbitrr): add qbitrr image — failing: Build qbitrr / Test (linux/amd64), Build qbitrr / Test (linux/arm64), Build qbitrr / Gate — run (high): "No module named 'qBitrr'" (ModuleNotFoundError at start); container exited code 1
 - #5576 feat(pwm): add pwm image — failing: Build pwm / Test (linux/amd64), Build pwm / Test (linux/arm64), Build pwm / Gate — run (medium): Tomcat "Context [] startup failed due to previous errors" (SEVERE listener failure) while Tomcat itself starts; health deadline
-- #5575 feat(prpdf): add prpdf image — failing: Build prpdf / Test (linux/amd64), Build prpdf / Test (linux/arm64), Build prpdf / Gate — run (high): PermissionError: [Errno 13] Permission denied: '/app/prpdf/autosorter.log' (Traceback); container exited with code 1
 - #5569 feat(plant-it): add plant-it image — failing: Build plant-it / Test (linux/amd64), Build plant-it / Test (linux/arm64), Build plant-it / Gate — run (high): Java MySQL connection failure stack traces; container exited with code 1
 - #5558 feat(openhab): add openhab image — failing: Build openhab / Test (linux/amd64), Build openhab / Test (linux/arm64), Build openhab / Gate — run (high): "KARAF_ETC is not valid: /config/userdata/etc"; openHAB never launches; container exited code 1
-- #5547 feat(metatube): add metatube image — failing: Build metatube / Test (linux/amd64), Build metatube / Test (linux/arm64), Build metatube / Gate — run (high): "PermissionError: [Errno 13] Permission denied: '/app/metatube/src/migrations/versions'" (container exited with code 1)
 - #5542 feat(mailpile): add mailpile image — failing: Build mailpile / Test (linux/amd64), Build mailpile / Test (linux/arm64), Build mailpile / Gate — run (high): Python "SyntaxError: invalid syntax" traceback at startup; container exited code 1
 - #5534 feat(joplin-server): add joplin-server image — failing: Build joplin-server / Test (linux/amd64), Build joplin-server / Test (linux/arm64), Build joplin-server / Gate — run (high): "command not found: pm2" then exit on both arches
-- #5518 feat(flame): add flame image — failing: Build flame / Test (linux/amd64), Build flame / Test (linux/arm64), Build flame / Gate — run (high): Node.js v26.13.1 uncaught require error with requireStack (container exited with code 1)
 - #5508 feat(dashmachine): add dashmachine image — failing: Build dashmachine / Test (linux/amd64), Build dashmachine / Test (linux/arm64), Build dashmachine / Gate — run (high): gunicorn "Worker failed to boot"; Shutting down: Master; container exited with code 3
 - #5433 feat(googlephotossync): add googlephotossync image — failing: Build googlephotossync / Test (linux/amd64), Build googlephotossync / Test (linux/arm64), Build googlephotossync / Gate — run (medium): Printed version 3.2.5 then health wait: container exited with code 0
 - #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
@@ -713,7 +714,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
 - #5458 feat(openttd): add openttd image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 3979/tcp) — run (high): "libgomp.so.1: cannot open shared object file: No such file or directory" from /app/openttd/openttd
 - #5539 feat(lingva): add lingva image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): Lingva server starts then TypeError: Cannot read properties of undefined (reading 'prototype') in jsonwebtoken; Node crash
-- #5574 feat(protonmail-bridge): add protonmail-bridge image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): "chmod: changing permissions of '/config/.gnupg': Operation not permitted"; container exited code 1
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
 - #5839 feat(zoneminder): add zoneminder image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8080/tcp) — run (high): "cp: cannot open '/usr/share/zoneminder/conf.d-default/01-system-paths.conf' for reading: Permission denied"; exit 1
 - #5918 feat(spegel): add spegel image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): spegel "msg":"exit with error" from main.run, container exits on both arches
