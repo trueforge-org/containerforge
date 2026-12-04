@@ -5,4 +5,3 @@ tcp:
 - port: '10001'
 filePaths:
 - /app/tonido/tonidoconsole
-- /usr/share/licenses/tonido
