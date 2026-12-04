@@ -10,8 +10,8 @@ env:
     default: "immich"
     required: true
   - name: DB_PASSWORD
-    default: ""
-    required: true # start.sh refuses to start when this is unset
+    default: "PLACEHOLDER-set-a-real-db-password"
+    required: true
   - name: DB_DATABASE_NAME
     default: "immich"
     required: true
