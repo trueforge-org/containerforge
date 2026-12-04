@@ -6,7 +6,8 @@ tcp:
 http:
   - port: '5540'
     path: /
+healthCommands:
+  - command: test -d /app/redisinsight/redisinsight/ui/dist
 filePaths:
   - /app/redisinsight/redisinsight/api/dist/src/main.js
-  - /app/redisinsight/redisinsight/ui/dist
   - /usr/share/licenses/redisinsight/LICENSE
