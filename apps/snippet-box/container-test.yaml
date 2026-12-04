@@ -9,4 +9,3 @@ http:
   path: /
 filePaths:
 - /app/snippet-box/build/server.js
-- /usr/share/licenses/snippet-box/LICENSE.md
