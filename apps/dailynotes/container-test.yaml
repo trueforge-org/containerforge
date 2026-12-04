@@ -9,6 +9,6 @@ http:
 filePaths:
 - /app/server.py
 - /app/venv/bin/python
-- /app/venv/bin/gunicorn   # UNVERIFIED: depends on the flask/gunicorn install step
+- /app/venv/bin/uvicorn
 - /usr/share/licenses/dailynotes/LICENSE
 - /start.sh
