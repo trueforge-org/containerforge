@@ -41,5 +41,3 @@ USER apps
 COPY --chmod=0755 . /
 
 VOLUME /config
-
-CMD ["/start.sh"]
