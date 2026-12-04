@@ -6,8 +6,7 @@ mainRunner:
 runners:
 - entrypoint: test -x /app/czkawka/czkawka_cli
 - entrypoint: /app/czkawka/czkawka_cli --help
-  # UNVERIFIED: guessed expected output for czkawka_cli --help; not run.
-  expectedOutput: "Usage:"
+  expectedOutput: "USAGE:"
 filePaths:
 - /app/czkawka/czkawka_cli
 - /usr/share/licenses/czkawka/LICENSE
