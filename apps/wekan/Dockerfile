@@ -4,7 +4,8 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# The release zip ships its own Node binary, so no separate Node runtime is installed.
+# The release zip ships its own Node binary. It replaces the base image's /usr/local/bin/node,
+# because the upstream entrypoint runs bare `node`, so the bundle's Node must win on PATH.
 # The bundle goes to /build because the upstream entrypoint hardcodes /build paths.
 RUN echo "*** Installing WeKan ${VERSION} bundle ***" && \
   case "$TARGETARCH" in \
@@ -21,7 +22,7 @@ RUN echo "*** Installing WeKan ${VERSION} bundle ***" && \
   sha256sum -c "wekan-${VERSION}-${WEKAN_ARCH}.zip.sha256sum" && \
   unzip -q "wekan-${VERSION}-${WEKAN_ARCH}.zip" -d /tmp/wekan/unpacked && \
   cp -a /tmp/wekan/unpacked/bundle /build && \
-  ln -s /build/node /usr/local/bin/node
+  ln -sf /build/node /usr/local/bin/node
 
 # UNVERIFIED: the entrypoint and helper files come from the source tree at the tag (upstream copies them from releases/).
 # UNVERIFIED: exact paths of recovery-bridge.mjs and db-ready.mjs in the tree.
