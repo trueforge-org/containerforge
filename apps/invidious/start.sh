@@ -10,8 +10,8 @@ if [ ! -f /config/config.yml ]; then
     cp /defaults/config.yml /config/config.yml
 fi
 
-# UNVERIFIED: the binary reads config/config.yml relative to its working directory, not /config.
-# Wire the config path (env name UNVERIFIED, check src/invidious/config.cr) before merge.
+export INVIDIOUS_CONFIG_FILE=/config/config.yml
+
 # UNVERIFIED: upstream rewrites the DB host to invidious-db with sed. Apply DB host and password
 # from the environment on every start, and keep them out of the process list.
 
