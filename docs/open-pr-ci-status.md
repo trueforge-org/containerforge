@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 288 |
+| retry | 300 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 101 |
+| failed - run | 89 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,18 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5955 | feat(organizr): add organizr image | retry | Fix pushed 2026-12-04 at 8448301. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5910 | feat(scrutiny): add scrutiny image | retry | Fix pushed 2026-12-04 at b1f085c. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5859 | feat(birdnet-go): add birdnet-go image | retry | Fix pushed 2026-12-04 at 21170d4. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5837 | feat(zerotier): add zerotier image | retry | Fix pushed 2026-12-04 at fe848d6. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5783 | feat(nocodb): add nocodb image | retry | Fix pushed 2026-12-04 at 18fb8fe. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5947 | feat(invidious): add invidious image | retry | Fix pushed 2026-12-04 at 36571a1. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5928 | feat(tsmuxer): add tsmuxer image | retry | Fix pushed 2026-12-04 at 58f1d5f. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5879 | feat(immich): add immich image | retry | Fix pushed 2026-12-04 at 5fd4e84. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5840 | feat(audacity): add audacity image | retry | Fix pushed 2026-12-04 at e5ce248. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5745 | feat(ferdi-server): add ferdi-server image | retry | Fix pushed 2026-12-04 at 3167133. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5918 | feat(spegel): add spegel image | retry | Fix pushed 2026-12-04 at 4715943. Probed on remote amd64; container-test suite not run. Rerun needed. |
+| #5800 | feat(photoview): add photoview image | retry | Fix pushed 2026-12-04 at 8030ee5. Probed on remote amd64; container-test suite not run. Rerun needed. |
 | #5558 | feat(openhab): add openhab image | retry | fix pushed (dbe2cdf), rerun CI |
 | #5553 | feat(myspeed): add myspeed image | retry | fix pushed (39a28b0), rerun CI |
 | #5565 | feat(pgadmin): add pgadmin image | retry | fix pushed (0d8fb72), rerun CI |
@@ -625,17 +637,12 @@ None. All entries moved to retry on 2026-12-03.
 
 The app does not run: its own container logs show it fails to start or exits, so the test never gets past startup.
 
-- #5955 feat(organizr): add organizr image — failing: Build Success, Build organizr / Gate, Build organizr / Test (linux/amd64), Build organizr / Test (linux/arm64) — run (high): amd64+arm64: "/start.sh: line 8: php-fpm: command not found"; nginx "[emerg] open() /etc/organizr/nginx.conf failed"
 - #5954 feat(frigate): add frigate image — failing: Build Success, Build frigate / Gate, Build frigate / Test (linux/amd64), Build frigate / Test (linux/arm64) — run (high): ModuleNotFoundError: No module named 'ruamel' (Traceback); container exited with code 1
 - #5950 feat(redmine): add redmine image — failing: Build Success, Build redmine / Gate, Build redmine / Test (linux/amd64), Build redmine / Test (linux/arm64) — run (high): Container exited code 1; Ruby gem loader traceback at startup
 - #5942 feat(webtop): add webtop image — failing: Build Success, Build webtop / Gate, Build webtop / Test (linux/amd64), Build webtop / Test (linux/arm64) — run (high): "webtop: desktop stack not implemented in this draft" then container exited code 1
 - #5941 feat(kdenlive): add kdenlive image — failing: Build Success, Build kdenlive / Gate, Build kdenlive / Test (linux/amd64), Build kdenlive / Test (linux/arm64) — run (high): "kdenlive: desktop stack not implemented in this draft" then exit
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
-- #5910 feat(scrutiny): add scrutiny image — failing: Build Success, Build scrutiny / Gate, Build scrutiny / Test (linux/amd64), Build scrutiny / Test (linux/arm64) — run (high): ConfigValidationError: Database parent directory does not exist (/opt/scrutiny/config)
-- #5859 feat(birdnet-go): add birdnet-go image — failing: Build Success, Build birdnet-go / Gate, Build birdnet-go / Test (linux/amd64), Build birdnet-go / Test (linux/arm64) — run (high): "/start.sh: line 12: /app/birdnet-go/birdnet-go: No such file or directory"
 - #5848 feat(firefox): add firefox image — failing: Build Success, Build firefox / Gate, Build firefox / Test (linux/amd64), Build firefox / Test (linux/arm64) — run (high): firefox: neither DISPLAY nor WAYLAND_DISPLAY is set; a display layer is required
-- #5837 feat(zerotier): add zerotier image — failing: Build Success, Build zerotier / Gate, Build zerotier / Test (linux/amd64), Build zerotier / Test (linux/arm64) — run (high): "Error: invalid ZeroTier network id: /start.sh"; container exits
-- #5783 feat(nocodb): add nocodb image — failing: Build Success, Build nocodb / Gate, Build nocodb / Test (linux/amd64), Build nocodb / Test (linux/arm64) — run (high): Error: EACCES: permission denied, mkdir '/tmp/home/.cache/pkg/...'; Node.js exits; container exited with code 1
 - #5781 feat(nexus-oss): add nexus-oss image — failing: Build Success, Build nexus-oss / Gate, Build nexus-oss / Test (linux/amd64), Build nexus-oss / Test (linux/arm64) — run (high): Error: The unlock option must precede LogFile; Could not create the Java Virtual Machine; exited code 1
 - #5769 feat(kodi-headless): add kodi-headless image — failing: Build Success, Build kodi-headless / Gate, Build kodi-headless / Test (linux/amd64), Build kodi-headless / Test (linux/arm64) — run (high): /start.sh: line 31: exec: kodi: not found
 - #5731 feat(collabora): add collabora image — failing: Build Success, Build collabora / Gate, Build collabora / Test (linux/amd64), Build collabora / Test (linux/arm64) — run (high): "cp: cannot open '/etc/coolwsd/coolwsd.xml' for reading: Permission denied"; container exited code 1
@@ -655,17 +662,14 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5471 feat(sftpgo): add sftpgo image — failing: Build Success, Build sftpgo / Gate, Build sftpgo / Test (linux/amd64) — run (medium): amd64 only: after "Executing /start.sh" no app output; health wait "container exited with code 0"
 - #5398 feat(authentik): add authentik image — failing: Build Success, Build authentik / Gate, Build authentik / Test (linux/amd64), Build authentik / Test (linux/arm64) — run (high): Error: environment variable AUTHENTIK_HOST not set; usage printed
 - #5949 feat(pinry): add pinry image — failing: Build pinry / Test (linux/amd64), Build pinry / Test (linux/arm64), Build pinry / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'find_loader'" (container exited with code 1)
-- #5947 feat(invidious): add invidious image — failing: Build invidious / Test (linux/amd64), Build invidious / Test (linux/arm64), Build invidious / Gate — run (high): Config: Failed to load configuration file: 'config/config.yml': No such file or directory
 - #5940 feat(blender): add blender image — failing: Build blender / Test (linux/amd64), Build blender / Test (linux/arm64), Build blender / Gate — run (medium): amd64: "libXfixes.so.3: cannot open shared object file" and health "exited with code 127"; arm64 inconclusive
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
-- #5928 feat(tsmuxer): add tsmuxer image — failing: Build tsmuxer / Test (linux/amd64), Build tsmuxer / Gate — run (high): "/start.sh: line 30: /app/tsmuxer/tsMuxerGUI: No such file or directory"
 - #5924 feat(tdarr): add tdarr image — failing: Build tdarr / Test (linux/amd64), Build tdarr / Test (linux/arm64), Build tdarr / Gate — run (medium): Tdarr_Node ECONNREFUSED to server; Received signal terminated; container exited with code 0
 - #5907 feat(rstudio): add rstudio image — failing: Build rstudio / Test (linux/amd64), Build rstudio / Test (linux/arm64), Build rstudio / Gate — run (medium): Both arches: logs end at "Executing /start.sh" and "health wait docker healthcheck: container exited with code 1" (rserver exits, no output)
 - #5894 feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image — failing: Build nvidia-gpu-exporter / Test (linux/amd64), Build nvidia-gpu-exporter / Test (linux/arm64), Build nvidia-gpu-exporter / Gate — run (high): "failed to set up the nvml backend: the nvml backend is not available in this build"; container exited code 1
 - #5891 feat(neko): add neko image — failing: Build neko / Test (linux/amd64), Build neko / Test (linux/arm64), Build neko / Gate — run (high): "Error: could not find config file /etc/neko/supervisord.conf"; exits
 - #5881 feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image — failing: Build kerbalspaceprogram-lmp / Test (linux/amd64), Build kerbalspaceprogram-lmp / Gate — run (high): ".NET SDK not found: aka.ms/dotnet/sdk-not-found" (container exited with code 155)
 - #5880 feat(jdownloader2): add jdownloader2 image — failing: Build jdownloader2 / Test (linux/amd64), Build jdownloader2 / Test (linux/arm64), Build jdownloader2 / Gate — run (medium): JDownloader self update successful then shutdown hooks finished and ExitThread; app exits, port 3129 never served
-- #5879 feat(immich): add immich image — failing: Build immich / Test (linux/amd64), Build immich / Test (linux/arm64), Build immich / Gate — run (high): "/start.sh: line 3: DB_PASSWORD: DB_PASSWORD must be set"; container exited code 1
 - #5877 feat(homarr): add homarr image — failing: Build homarr / Test (linux/amd64), Build homarr / Test (linux/arm64), Build homarr / Gate — run (medium): SqliteError "no such table: session" / "cron_job_configuration"; health wait "container exited with code 1"
 - #5867 feat(filebot): add filebot image — failing: Build filebot / Test (linux/amd64), Build filebot / Test (linux/arm64), Build filebot / Gate — run (high): "/start.sh: line 20: ./filebot.sh: No such file or directory"; "AMC run failed"; app never starts
 - #5865 feat(deconz): add deconz image — failing: Build deconz / Test (linux/amd64), Build deconz / Test (linux/arm64), Build deconz / Gate — run (high): /start.sh: /usr/bin/deCONZ: Operation not permitted; container exited with code 126
@@ -676,7 +680,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5852 feat(sqlitebrowser): add sqlitebrowser image — failing: Build sqlitebrowser / Test (linux/amd64), Build sqlitebrowser / Test (linux/arm64), Build sqlitebrowser / Gate — run (high): linuxdeploy-plugin-qt-hook.sh: No such file or directory; container exited code 1 (arm64 134)
 - #5850 feat(orcaslicer): add orcaslicer image — failing: Build orcaslicer / Test (linux/amd64), Build orcaslicer / Test (linux/arm64), Build orcaslicer / Gate — run (high): orcaslicer: neither DISPLAY nor WAYLAND_DISPLAY is set; a display stack is required
 - #5845 feat(digikam): add digikam image — failing: Build digikam / Test (linux/amd64), Build digikam / Gate — run (high): "digikam: error while loading shared libraries: libX11.so.6: cannot open shared object file"
-- #5840 feat(audacity): add audacity image — failing: Build audacity / Test (linux/amd64), Build audacity / Test (linux/arm64), Build audacity / Gate — run (high): audacity4portable: error while loading shared libraries: libX11.so.6: cannot open shared object file; exit code 127
 - #5818 feat(splunk): add splunk image — failing: Build splunk / Test (linux/amd64), Build splunk / Gate — run (high): Splunk needs SPLUNK_START_ARGS=--accept-license and SPLUNK_PASSWORD to start
 - #5815 feat(slink): add slink image — failing: Build slink / Test (linux/amd64), Build slink / Test (linux/arm64), Build slink / Gate — run (high): "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/app/client/index.js'" both arches
 - #5808 feat(reaparr): add reaparr image — failing: Build reaparr / Test (linux/amd64), Build reaparr / Test (linux/arm64), Build reaparr / Gate — run (high): You intended to execute a .NET SDK command: No .NET SDKs were found
@@ -685,7 +688,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5782 feat(nginx-proxy-manager): add nginx-proxy-manager image — failing: Build nginx-proxy-manager / Test (linux/amd64), Build nginx-proxy-manager / Test (linux/arm64), Build nginx-proxy-manager / Gate — run (high): nginx: [emerg] "daemon" directive is duplicate in /etc/nginx/nginx.conf:2; container exited with code 1
 - #5756 feat(friendica): add friendica image — failing: Build friendica / Test (linux/amd64), Build friendica / Test (linux/arm64), Build friendica / Gate — run (high): "nginx [emerg] open() \"/defaults/fastcgi_params\" failed (2: No such file or directory)" (container exited with code 1)
 - #5747 feat(fileflows): add fileflows image — failing: Build fileflows / Test (linux/amd64), Build fileflows / Test (linux/arm64), Build fileflows / Gate — run (high): "Access to the path '/app/fileflows/Plugins' is denied" exception in InitPluginsDirectory; container exited code 0
-- #5745 feat(ferdi-server): add ferdi-server image — failing: Build ferdi-server / Test (linux/amd64), Build ferdi-server / Test (linux/arm64), Build ferdi-server / Gate — run (high): "cp: cannot open '/app/recipes-seed/./node_modules/.pnpm-workspace-state-v1.json' for reading: Permission denied"
 - #5738 feat(docuseal): add docuseal image — failing: Build docuseal / Test (linux/amd64), Build docuseal / Test (linux/arm64), Build docuseal / Gate — run (high): "Unable to load application: ActiveRecord::StatementInvalid: SQLite3::SQLException: unrecognized token" then bundler trace; exit 1
 - #5725 feat(browserless-chrome): add browserless-chrome image — failing: Build browserless-chrome / Test (linux/amd64), Build browserless-chrome / Gate — run (high): Couldn't load route /chrome/bql due to missing browser binary for ChromeCDP; process finished and exited
 - #5715 feat(acestream): add acestream image — failing: Build acestream / Test (linux/amd64), Build acestream / Gate — run (high): "/start.sh: line 29: gunicorn: command not found"; container exited code 127
@@ -718,10 +720,8 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5539 feat(lingva): add lingva image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): Lingva server starts then TypeError: Cannot read properties of undefined (reading 'prototype') in jsonwebtoken; Node crash
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
 - #5839 feat(zoneminder): add zoneminder image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8080/tcp) — run (high): "cp: cannot open '/usr/share/zoneminder/conf.d-default/01-system-paths.conf' for reading: Permission denied"; exit 1
-- #5918 feat(spegel): add spegel image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — container exited with code 1 during startup — run (high): spegel "msg":"exit with error" from main.run, container exits on both arches
 - #5893 feat(neverwinternights-ee): add neverwinternights-ee image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): neverwinternights-ee: server binary not packaged in this draft; container exited code 1
 - #5846 feat(doublecommander): add doublecommander image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): "./doublecmd: error while loading shared libraries: libgtk-x11-2.0.so.0: cannot open shared object file" (exit 127)
-- #5800 feat(photoview): add photoview image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 8080/tcp) — run (high): libdlib.so.19.1: cannot open shared object file; container exited with code 127
 - #5785 feat(notea): add notea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp, 9000/tcp) — run (high): Node require error in /app/notea/next.config.js, then "Exiting on signal: TERMINATED" (container exited with code 1)
 - #5768 feat(kerio-connect): add kerio-connect image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 110/tcp, 143/tcp, 25/tcp, 4040/tcp, 443/tcp, 465/tcp, 587/tcp, 80/tcp, 993/tcp, 995/tcp) — run (high): "cp: cannot open '/usr/share/kerio-connect-dist/./GFIAgent/GFIAgentInstaller' for reading: Permission denied"; exit 1
 - #5736 feat(docker): add docker image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 2376/tcp) — run (high): rootlesskit: failed to start the child: fork/exec operation not permitted; container exited code 1
