@@ -16,7 +16,17 @@ ENV \
 RUN echo "*** Installing display and web front end packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
+    libasound2t64 \
+    libatk1.0-0t64 \
+    libatk-bridge2.0-0t64 \
+    libatspi2.0-0t64 \
+    libcairo2 \
+    libcups2t64 \
+    libgtk-3-0t64 \
     libnss3 \
+    libpango-1.0-0 \
+    libxcomposite1 \
+    libxkbcommon0 \
     xvfb \
     x11vnc \
     novnc \
