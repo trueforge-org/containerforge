@@ -46,7 +46,8 @@ RUN set -eux; \
 RUN set -eux; \
     sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf; \
     sed -i 's#<VirtualHost \*:80>#<VirtualHost *:8080>#; s#/var/www/html#/app/chevereto#g; s#/var/www/#/app/#g' /etc/apache2/sites-available/000-default.conf; \
-    sed -i 's#/var/run/apache2#/tmp/apache#g; s#/var/lock/apache2#/tmp/apache#g; s#/var/log/apache2#/tmp/apache/log#g; s#APACHE_RUN_USER=www-data#APACHE_RUN_USER=apps#; s#APACHE_RUN_GROUP=www-data#APACHE_RUN_GROUP=apps#' /etc/apache2/envvars; \
+    sed -i 's#<Directory /var/www/>#<Directory /app/chevereto/>#' /etc/apache2/apache2.conf; \
+    sed -i 's#/run/apache2#/tmp/apache#g; s#/run/lock/apache2#/tmp/apache#g; s#/var/log/apache2#/tmp/apache/log#g; s#APACHE_RUN_USER=www-data#APACHE_RUN_USER=apps#; s#APACHE_RUN_GROUP=www-data#APACHE_RUN_GROUP=apps#' /etc/apache2/envvars; \
     a2enmod rewrite
 
 USER apps
