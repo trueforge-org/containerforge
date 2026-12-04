@@ -3,6 +3,8 @@ FROM ghcr.io/trueforge-org/java21:21.0.8@sha256:5651f46cebe5a42ff069da176dd7ab50
 # set version label
 ARG VERSION
 ARG GUACAMOLE_SHA256
+ARG TOMCAT_VERSION
+ARG TOMCAT_SHA512
 USER root
 
 # GUACAMOLE_HOME is persistent under /config. Tomcat runs from /tmp so /app stays read-only.
@@ -10,16 +12,21 @@ ENV \
   BAN_ENABLED=true \
   ENABLE_FILE_ENVIRONMENT_PROPERTIES=true \
   GUACAMOLE_HOME=/config/guacamole \
-  CATALINA_HOME=/usr/share/tomcat9 \
+  CATALINA_HOME=/usr/local/tomcat \
   CATALINA_BASE=/tmp/tomcat \
   CATALINA_TMPDIR=/tmp
 
-# UNVERIFIED: the tomcat9 package is not confirmed in the ubuntu 26.04 archive. Pin its version as apps/valkey does once known.
+# Tomcat 9 comes from the upstream tarball: the ubuntu 26.04 archive only ships tomcat10 and tomcat11.
 RUN \
-  echo "**** install tomcat 9 ****" && \
-  apt-get update && \
-  apt-get install -y --no-install-recommends \
-    tomcat9 && \
+  echo "**** install tomcat ${TOMCAT_VERSION} ****" && \
+  curl -fL -o \
+    /tmp/tomcat.tar.gz \
+    "https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
+  echo "${TOMCAT_SHA512}  /tmp/tomcat.tar.gz" | sha512sum -c - && \
+  mkdir -p /usr/local/tomcat && \
+  tar -xzf /tmp/tomcat.tar.gz -C /usr/local/tomcat --strip-components=1 && \
+  chmod -R a+rX /usr/local/tomcat && \
+  rm -f /tmp/tomcat.tar.gz && \
   echo "**** install guacamole ${VERSION} ****" && \
   mkdir -p /app/guacamole /usr/share/licenses/guacamole && \
   curl -fL -o \
