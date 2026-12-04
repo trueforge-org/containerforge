@@ -24,7 +24,8 @@ RUN mkdir -p /app/mattermost \
  && rm -f /tmp/mattermost.tar.gz
 
 # writable paths are symlinks into /config so /app stays read-only
-RUN rm -rf /app/mattermost/data /app/mattermost/logs /app/mattermost/plugins /app/mattermost/client/plugins \
+RUN rm -rf /app/mattermost/config /app/mattermost/data /app/mattermost/logs /app/mattermost/plugins /app/mattermost/client/plugins \
+ && ln -s /config/config /app/mattermost/config \
  && ln -s /config/data /app/mattermost/data \
  && ln -s /config/logs /app/mattermost/logs \
  && ln -s /config/plugins /app/mattermost/plugins \
@@ -40,6 +41,7 @@ RUN mkdir -p /usr/share/licenses/mattermost \
  && rm -rf /tmp/*
 
 ENV MM_SERVICESETTINGS_ENABLELOCALMODE=true \
+    MM_SERVICESETTINGS_LOCALMODESOCKETLOCATION=/tmp/mattermost_local.socket \
     MM_INSTALL_TYPE=docker
 
 # run as 568

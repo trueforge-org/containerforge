@@ -10,6 +10,9 @@ env:
   - name: MM_SERVICESETTINGS_ENABLELOCALMODE
     default: "true"
     required: false
+  - name: MM_SERVICESETTINGS_LOCALMODESOCKETLOCATION
+    default: "/tmp/mattermost_local.socket"
+    required: false
   - name: MM_INSTALL_TYPE
     default: "docker"
     required: false
