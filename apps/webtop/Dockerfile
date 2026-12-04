@@ -1,4 +1,3 @@
-# UNVERIFIED: the plan cited ubuntu digest f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a...; the repo's ubuntu:26.04 siblings use f01a4295... (used here).
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
@@ -6,12 +5,23 @@ ARG TARGETARCH
 
 USER root
 
-# BLOCKED: the desktop variant is not chosen yet (plan section 10). No desktop packages
-# are installed here. Add the chosen variant's apt packages in a RUN, pinned where practical.
-# No snap browser (snap does not run in the container).
+# Desktop stack: Xvfb (virtual X display), openbox (window manager), x11vnc (VNC server
+# on localhost only), websockify + novnc (browser client served on port 3000).
+RUN \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    novnc \
+    openbox \
+    websockify \
+    x11-xserver-utils \
+    x11vnc \
+    xfonts-base \
+    xvfb && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/*
 
 ENV HOME=/config \
-    TITLE="Ubuntu i3"
+    TITLE="Ubuntu Openbox"
 
 USER apps
 COPY --chmod=0755 . /
