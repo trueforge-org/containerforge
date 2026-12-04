@@ -6,8 +6,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# Build date the Backblaze zips are named with (upstream DATE build arg). UNVERIFIED value for this version.
-ARG DATE
 
 USER root
 # UNVERIFIED: package names on 26.04. x86 jellyfin-ffmpeg 6, the source-built HandBrake and Intel GPU drivers are dropped (plan section 10).
@@ -17,17 +15,17 @@ RUN echo "*** Installing Tdarr dependencies ***" && \
     unzip ffmpeg handbrake-cli mkvtoolnix libtesseract-dev && \
   rm -rf /var/lib/apt/lists/*
 
-# No checksum is published upstream. The build relies on HTTPS to the bucket.
-# UNVERIFIED: the zip names and whether this version exists in the dev/versions path.
+# No checksum is published upstream. The build relies on HTTPS to storage.tdarr.io.
+# Stable zip names come from https://storage.tdarr.io/versions.json (no date component).
 RUN echo "*** Installing Tdarr ***" && \
   case "${TARGETARCH}" in \
     amd64) TDARR_ARCH=linux_x64 ;; \
     arm64) TDARR_ARCH=linux_arm64 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
-  BASE_LINK="https://tdarrs.s3.us-west-000.backblazeb2.com/dev/versions/${VERSION}" && \
+  BASE_LINK="https://storage.tdarr.io/versions/${VERSION}" && \
   for MODULE in Tdarr_Server Tdarr_Node; do \
-    curl -fL -o "/tmp/${MODULE}.zip" "${BASE_LINK}/${TDARR_ARCH}/${MODULE}_${DATE}.zip" && \
+    curl -fL -o "/tmp/${MODULE}.zip" "${BASE_LINK}/${TDARR_ARCH}/${MODULE}.zip" && \
     mkdir -p "/app/${MODULE}" && \
     unzip -q "/tmp/${MODULE}.zip" -x '*.exe' -d "/app/${MODULE}" && \
     rm -f "/tmp/${MODULE}.zip"; \
@@ -36,7 +34,8 @@ RUN echo "*** Installing Tdarr ***" && \
 
 # /app is read-only at runtime. Upstream writes to /app/configs, /app/logs and /app/server, so these are symlinks into /config.
 # UNVERIFIED: the binaries use these absolute paths. The plan calls for a knob if they do not.
-RUN for d in configs logs server; do ln -s "/config/$d" "/app/$d"; done
+RUN for d in configs logs server; do ln -s "/config/$d" "/app/$d"; done && \
+  ln -s /tmp /temp
 
 # UNVERIFIED: the upstream LICENSE is not in the zips. Read it from the repo, then copy it to /usr/share/licenses/tdarr/.
 # The licence is NOASSERTION on GitHub, so it is not set in docker-bake.hcl yet.
