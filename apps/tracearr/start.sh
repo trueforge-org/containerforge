@@ -34,6 +34,10 @@ wait_for() {
   echo "warning: ${name} not reachable at ${host}:${port}, starting anyway" >&2
 }
 
+# placeholder credentials for first run; set DATABASE_URL to a real database
+export DATABASE_URL="${DATABASE_URL:-postgresql://tracearr:tracearr-placeholder@127.0.0.1:5432/tracearr}"
+export JWT_SECRET="${JWT_SECRET:-tracearr-placeholder-jwt-secret-change-me}"
+
 if [[ -n "${DATABASE_URL:-}" ]]; then
   read -r db_host db_port < <(parse_url "${DATABASE_URL}" 5432)
   wait_for postgresql "${db_host}" "${db_port}"

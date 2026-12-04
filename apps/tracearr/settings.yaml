@@ -8,7 +8,10 @@ ports:
 env:
   # DATABASE_URL and REDIS_URL are read by start.sh. The chart sets both. UNVERIFIED in the app source; confirm.
   - name: DATABASE_URL
-    default: ""
+    default: "postgresql://tracearr:tracearr-placeholder@127.0.0.1:5432/tracearr"
+    required: false
+  - name: JWT_SECRET
+    default: "tracearr-placeholder-jwt-secret-change-me"
     required: false
   - name: REDIS_URL
     default: ""
