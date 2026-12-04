@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 329 |
+| retry | 330 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 60 |
+| failed - run | 59 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5861 | feat(chevereto): add chevereto image | retry | Fix pushed 2026-12-04 at dfb963a (apache runtime dirs and docroot). Probed on remote amd64: Apache ready, HTTP 200, but PHP is not installed, so GET / returns index.php source. The app does not serve yet. Container-test suite not run. Rerun needed. |
 | #5489 | feat(openobserve): add openobserve image | retry | Fix pushed 2026-12-04 at fc294c9: placeholder root credentials set in start.sh and settings.yaml. Probed on remote amd64 with an empty /config: running, HTTP 200 on /web/. Container-test suite not run. Rerun needed. |
 | #5907 | feat(rstudio): add rstudio image | retry | Fix pushed 2026-12-04 at 1110a4d: database and state moved under /config, logging to stderr. Probed on remote amd64 with a read-write /config: healthy, HTTP 302 on 8787. Container-test suite not run. Rerun needed. |
 | #5941 | feat(kdenlive): add kdenlive image | retry | Fix pushed 2026-12-04 at ef1e768: Xvfb, openbox, noVNC on 3001, kdenlive under dbus-run-session. Probed on remote amd64: healthy, HTTP 200 on noVNC. VNC_PASSWORD is a placeholder. Container-test suite not run. Rerun needed. |
@@ -678,7 +679,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
 - #5924 feat(tdarr): add tdarr image — failing: Build tdarr / Test (linux/amd64), Build tdarr / Test (linux/arm64), Build tdarr / Gate — run (medium): Tdarr_Node ECONNREFUSED to server; Received signal terminated; container exited with code 0
 - #5880 feat(jdownloader2): add jdownloader2 image — failing: Build jdownloader2 / Test (linux/amd64), Build jdownloader2 / Test (linux/arm64), Build jdownloader2 / Gate — run (medium): JDownloader self update successful then shutdown hooks finished and ExitThread; app exits, port 3129 never served
-- #5861 feat(chevereto): add chevereto image — failing: Build chevereto / Test (linux/amd64), Build chevereto / Test (linux/arm64), Build chevereto / Gate — run (high): apache2: Syntax error on line 80 of /etc/apache2/apache2.conf: DefaultRuntimeDir must be a valid directory
 - #5858 feat(backuppc): add backuppc image — failing: Build backuppc / Test (linux/amd64), Build backuppc / Test (linux/arm64), Build backuppc / Gate — run (high): "Error: could not find config file /etc/supervisord.conf"; container exited code 2
 - #5854 feat(anything-llm): add anything-llm image — failing: Build anything-llm / Test (linux/amd64), Build anything-llm / Test (linux/arm64), Build anything-llm / Gate — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5852 feat(sqlitebrowser): add sqlitebrowser image — failing: Build sqlitebrowser / Test (linux/amd64), Build sqlitebrowser / Test (linux/arm64), Build sqlitebrowser / Gate — run (high): linuxdeploy-plugin-qt-hook.sh: No such file or directory; container exited code 1 (arm64 134)
