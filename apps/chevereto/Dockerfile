@@ -5,8 +5,8 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
-# UNVERIFIED: no upstream checksum for 1.6.2.zip. Compute it, pin it here, and mark it self-computed (trust on first use).
-ARG SHA256_CHEVERETO=""
+# Self-computed sha256 of 1.6.2.zip (trust on first use). Upstream publishes no checksum (GitHub digest is null).
+ARG SHA256_CHEVERETO="6662433b1cb6ed356b381033a514ccbf1e0d280c5a7d6f2ce4a08ec33f7ed9c9"
 
 USER root
 
@@ -46,7 +46,8 @@ RUN set -eux; \
 RUN set -eux; \
     sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf; \
     sed -i 's#<VirtualHost \*:80>#<VirtualHost *:8080>#; s#/var/www/html#/app/chevereto#g; s#/var/www/#/app/#g' /etc/apache2/sites-available/000-default.conf; \
-    sed -i 's#/var/run/apache2#/tmp/apache#g; s#/var/lock/apache2#/tmp/apache#g; s#/var/log/apache2#/tmp/apache/log#g; s#APACHE_RUN_USER=www-data#APACHE_RUN_USER=apps#; s#APACHE_RUN_GROUP=www-data#APACHE_RUN_GROUP=apps#' /etc/apache2/envvars; \
+    sed -i 's#<Directory /var/www/>#<Directory /app/chevereto/>#' /etc/apache2/apache2.conf; \
+    sed -i 's#/run/apache2#/tmp/apache#g; s#/run/lock/apache2#/tmp/apache#g; s#/var/log/apache2#/tmp/apache/log#g; s#APACHE_RUN_USER=www-data#APACHE_RUN_USER=apps#; s#APACHE_RUN_GROUP=www-data#APACHE_RUN_GROUP=apps#' /etc/apache2/envvars; \
     a2enmod rewrite
 
 USER apps
