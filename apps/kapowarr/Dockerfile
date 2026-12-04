@@ -1,5 +1,6 @@
 # Initial draft from plan.md. UNVERIFIED items are marked inline.
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+# Python 3.14: Kapowarr 1.3.2 imports dataclasses._MISSING_TYPE, which Python 3.15 no longer provides.
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
 ARG VERSION
 USER root
 WORKDIR /app

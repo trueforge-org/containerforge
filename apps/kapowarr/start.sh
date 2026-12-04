@@ -5,7 +5,12 @@ export TMPDIR=/tmp
 
 mkdir -p /config
 
-# App path (Kapowarr.py) and the data path (db, temp downloads) are UNVERIFIED until the V1.3.2 source is read.
-# Remap them to /config once confirmed (plan sections 7 and 9).
+mkdir -p /tmp/kapowarr-downloads
+
+# Kapowarr defaults the database, logs and temp downloads to folders under /app,
+# which is read-only at runtime. Point them at /config (persistent) and /tmp (scratch).
 cd /app/kapowarr
-exec /app/venv/bin/python /app/kapowarr/Kapowarr.py
+exec /app/venv/bin/python /app/kapowarr/Kapowarr.py \
+  --DatabaseFolder /config \
+  --LogFolder /config \
+  --TempDownloadFolder /tmp/kapowarr-downloads
