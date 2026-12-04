@@ -6,8 +6,8 @@ ports:
   []
 env:
   - name: STEAM_APP_IDS
-    default: ""
-    required: true
+    default: "1502300"
+    required: false
   - name: STEAM_APP_VALIDATE
     default: "false"
     required: false
