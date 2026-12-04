@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 328 |
+| retry | 329 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 61 |
+| failed - run | 60 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5489 | feat(openobserve): add openobserve image | retry | Fix pushed 2026-12-04 at fc294c9: placeholder root credentials set in start.sh and settings.yaml. Probed on remote amd64 with an empty /config: running, HTTP 200 on /web/. Container-test suite not run. Rerun needed. |
 | #5907 | feat(rstudio): add rstudio image | retry | Fix pushed 2026-12-04 at 1110a4d: database and state moved under /config, logging to stderr. Probed on remote amd64 with a read-write /config: healthy, HTTP 302 on 8787. Container-test suite not run. Rerun needed. |
 | #5941 | feat(kdenlive): add kdenlive image | retry | Fix pushed 2026-12-04 at ef1e768: Xvfb, openbox, noVNC on 3001, kdenlive under dbus-run-session. Probed on remote amd64: healthy, HTTP 200 on noVNC. VNC_PASSWORD is a placeholder. Container-test suite not run. Rerun needed. |
 | #5398 | feat(authentik): add authentik image | retry | Fix pushed 2026-12-04 at 64827f5: placeholder outpost env defaults; the AUTHENTIK_HOST error is gone. Readiness still needs a reachable authentik server with an outpost token, so the health wait will likely fail in CI. Container-test suite not run. |
@@ -673,7 +674,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5511 feat(emby-sync): add emby-sync image — failing: Build Success, Build emby-sync / Gate, Build emby-sync / Test (linux/amd64), Build emby-sync / Test (linux/arm64) — run (high): "Usage: flask ... Error: No such command 'db'." (container exited with code 2)
 - #5506 feat(cryptpad): add cryptpad image — failing: Build Success, Build cryptpad / Gate, Build cryptpad / Test (linux/amd64), Build cryptpad / Test (linux/arm64) — run (medium): cryptpad: Error at core.js:1266; TERMINATING; Child process stopped due to error
 - #5491 feat(adguard-home): add adguard-home image — failing: Build Success, Build adguard-home / Gate, Build adguard-home / Test (linux/amd64), Build adguard-home / Test (linux/arm64) — run (high): "[error] this is the first launch of adguard home; you must run it as administrator."; container exited with code 1
-- #5489 feat(openobserve): add openobserve image — failing: Build Success, Build openobserve / Gate, Build openobserve / Test (linux/amd64), Build openobserve / Test (linux/arm64) — run (high): Panic: ZO_ROOT_USER_EMAIL/PASSWORD not set; Error: backend job init failed; exited code 1
 - #5949 feat(pinry): add pinry image — failing: Build pinry / Test (linux/amd64), Build pinry / Test (linux/arm64), Build pinry / Gate — run (high): "AttributeError: module 'pkgutil' has no attribute 'find_loader'" (container exited with code 1)
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
 - #5924 feat(tdarr): add tdarr image — failing: Build tdarr / Test (linux/amd64), Build tdarr / Test (linux/arm64), Build tdarr / Gate — run (medium): Tdarr_Node ECONNREFUSED to server; Received signal terminated; container exited with code 0
