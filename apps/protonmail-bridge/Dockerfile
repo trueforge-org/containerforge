@@ -72,6 +72,9 @@ COPY --from=build /tmp/build/out/ /app/protonmail-bridge/
 COPY --from=build /tmp/build/LICENSE /usr/share/licenses/protonmail-bridge/LICENSE
 RUN chmod -R 755 /app/protonmail-bridge
 
+# The base image ships a root-owned /config/.gnupg, which the apps user cannot use
+RUN rm -rf /config/.gnupg
+
 # Keychain and bridge state live under /config
 ENV HOME=/config \
     GNUPGHOME=/config/.gnupg \
