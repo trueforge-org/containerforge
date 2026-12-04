@@ -10,10 +10,10 @@ USER root
 ENV \
   HOME=/config \
   TZ=Etc/UTC \
-  BIRDNET_MODELPATH=/app/birdnet-go/models
+  BIRDNET_MODELPATH=/app/birdnet-go/models \
+  LD_LIBRARY_PATH=/app/birdnet-go
 
 # UNVERIFIED: libasound2t64 name on ubuntu 26.04, and whether the base already has tzdata.
-# UNVERIFIED: tarball layout (--strip-components=1) and whether it bundles the ONNX/TFLite runtime libraries.
 RUN set -eu; \
   case "$TARGETARCH" in \
     amd64) birdnet_sha="${BIRDNET_SHA256_AMD64}" ;; \
@@ -33,12 +33,13 @@ RUN set -eu; \
     "https://github.com/tphakala/birdnet-go/releases/download/${VERSION}/birdnet-go-linux-${TARGETARCH}-${VERSION}.tar.gz"; \
   echo "${birdnet_sha}  /tmp/birdnet-go.tar.gz" | sha256sum -c -; \
   mkdir -p /app/birdnet-go; \
-  tar -xzf /tmp/birdnet-go.tar.gz -C /app/birdnet-go --strip-components=1; \
+  tar -xzf /tmp/birdnet-go.tar.gz -C /app/birdnet-go; \
   rm -f /tmp/birdnet-go.tar.gz; \
   curl -fL -o /tmp/birdnet-go.LICENSE "https://raw.githubusercontent.com/tphakala/birdnet-go/${VERSION}/LICENSE"; \
   install -D -m0644 /tmp/birdnet-go.LICENSE /usr/share/licenses/birdnet-go/LICENSE; \
   rm -f /tmp/birdnet-go.LICENSE; \
   mkdir -p /config /data/clips; \
+  ln -s /config /home/apps/.config; \
   chown apps:apps /config /data /data/clips
 
 USER apps
