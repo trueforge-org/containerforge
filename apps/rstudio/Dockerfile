@@ -28,6 +28,10 @@ RUN \
   apt-get clean && \
   rm -rf /tmp/* /var/lib/apt/lists/*
 
+# rserver logs to syslog by default, and there is no syslog socket in the container, so startup
+# failures were silent. Log to stderr so errors and the readiness line reach docker logs.
+RUN printf '[*]\nlog-level=info\nlogger-type=stderr\n' > /etc/rstudio/logging.conf
+
 COPY --chmod=0755 . /
 
 USER apps
