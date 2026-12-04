@@ -12,8 +12,41 @@ ENV \
   HOME=/config \
   XDG_CACHE_HOME=/tmp
 
-# UNVERIFIED: runtime libraries. The upstream linuxserver image installs libnss3, libatk1.0, libatk-bridge2.0, libportaudio2 and python3-xdg. Package names on 26.04 may need a t64 suffix. Confirm with ldd on the extracted binary and install only what is missing.
-RUN echo "*** Installing Audacity ***" && \
+RUN echo "*** Installing runtime libraries ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    libasound2t64 \
+    libatk1.0-0t64 \
+    libatk-bridge2.0-0t64 \
+    libdbus-1-3 \
+    libegl1 \
+    libfontconfig1 \
+    libgl1 \
+    libglx0 \
+    libnss3 \
+    libopengl0 \
+    libportaudio2 \
+    libwayland-client0 \
+    libwayland-cursor0 \
+    libwayland-egl1 \
+    libx11-6 \
+    libx11-xcb1 \
+    libxcb1 \
+    libxcb-cursor0 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-randr0 \
+    libxcb-render-util0 \
+    libxcb-shape0 \
+    libxcb-xinerama0 \
+    libxcb-xkb1 \
+    libxkbcommon0 \
+    libxkbcommon-x11-0 \
+    xauth \
+    xvfb && \
+  rm -rf /var/lib/apt/lists/* && \
+  echo "*** Installing Audacity ***" && \
   case "$TARGETARCH" in \
     amd64) AUDACITY_ARCH=x86_64; AUDACITY_SHA256="${SHA256_X86_64}" ;; \
     arm64) AUDACITY_ARCH=aarch64; AUDACITY_SHA256="${SHA256_AARCH64}" ;; \

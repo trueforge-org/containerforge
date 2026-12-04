@@ -1,10 +1,28 @@
 #!/usr/bin/env bash
 
-# BLOCKED (plan section 10): Audacity needs a display server, which this base does not provide.
-# Start the chosen display stack here before launching the app. Do not write under /app.
+# Audacity is a GUI application. No display server exists in this image, so run it
+# against a headless X server (Xvfb) on a fixed display. Do not write under /app.
 
-mkdir -p /config
+export DISPLAY=:99
+export XDG_RUNTIME_DIR=/tmp/runtime-apps
+
+mkdir -p /config "${XDG_RUNTIME_DIR}" /tmp/.X11-unix
+chmod 700 "${XDG_RUNTIME_DIR}"
+chmod 1777 /tmp/.X11-unix
+rm -f /tmp/.X99-lock
+
+Xvfb "${DISPLAY}" -screen 0 1280x1024x24 -nolisten tcp -ac +extension GLX +render -noreset >/tmp/xvfb.log 2>&1 &
+
+for _ in $(seq 1 50); do
+  [ -S /tmp/.X11-unix/X99 ] && break
+  sleep 0.2
+done
+if [ ! -S /tmp/.X11-unix/X99 ]; then
+  echo "Xvfb did not start on ${DISPLAY}:"
+  cat /tmp/xvfb.log
+  exit 1
+fi
+echo "Xvfb ready on ${DISPLAY}"
 
 cd /app/audacity
-# UNVERIFIED: AppRun is the AppImage entry point for 4.0.2
 exec ./AppRun
