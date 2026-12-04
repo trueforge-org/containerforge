@@ -3,10 +3,11 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: Dart 2.x SDK. The pubspec requires sdk <3.0.0. Version and sha256 are not confirmed; supply them through docker-bake.hcl.
+# Dart 2.x SDK. The pubspec requires sdk <3.0.0. Values come from docker-bake.hcl.
 ARG DART_SDK_VERSION
-ARG DART_SDK_SHA256
-# UNVERIFIED: sha256 of the v0.6 source tarball. Not published upstream; compute once and pin.
+ARG DART_SDK_SHA256_AMD64
+ARG DART_SDK_SHA256_ARM64
+# sha256 of the v0.6 source tarball, computed from the GitHub archive. Not published upstream.
 ARG LEAF2MQTT_SHA256
 
 USER root
@@ -16,15 +17,14 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends git ca-certificates curl unzip && \
     rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: the Dart archive URL and arch names for 2.x releases.
 RUN case "${TARGETARCH}" in \
-        amd64) DART_ARCH=x64 ;; \
-        arm64) DART_ARCH=arm64 ;; \
+        amd64) DART_ARCH=x64; DART_SHA256="${DART_SDK_SHA256_AMD64}" ;; \
+        arm64) DART_ARCH=arm64; DART_SHA256="${DART_SDK_SHA256_ARM64}" ;; \
         *) echo "unsupported arch ${TARGETARCH}" && exit 1 ;; \
     esac \
     && curl -fL -o /tmp/dartsdk.zip \
         "https://storage.googleapis.com/dart-archive/channels/stable/release/${DART_SDK_VERSION}/sdk/dartsdk-linux-${DART_ARCH}-release.zip" \
-    && echo "${DART_SDK_SHA256}  /tmp/dartsdk.zip" | sha256sum -c - \
+    && echo "${DART_SHA256}  /tmp/dartsdk.zip" | sha256sum -c - \
     && unzip -q /tmp/dartsdk.zip -d /usr/local \
     && rm -f /tmp/dartsdk.zip
 
