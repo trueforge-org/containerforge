@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Refuse to expose an unauthenticated desktop.
-if [[ -z "${VNC_PASSWORD:-}" ]]; then
-  echo "VNC_PASSWORD is not set; refusing to start an unauthenticated desktop" >&2
-  exit 1
+# Placeholder default so the container starts on its own. Set VNC_PASSWORD for real use.
+VNC_PASSWORD="${VNC_PASSWORD:-MYVNCPASSWORD}"
+if [[ "${VNC_PASSWORD}" == "MYVNCPASSWORD" ]]; then
+  echo "WARNING: VNC_PASSWORD not set; using the placeholder password MYVNCPASSWORD" >&2
 fi
 
 export HOME=/config
