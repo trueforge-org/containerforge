@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 308 |
+| retry | 309 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 81 |
+| failed - run | 80 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -404,6 +404,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
 | #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
 | #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
+| #5865 | feat(deconz): add deconz image | retry | Fix pushed 2026-12-04 at 6c322d4 (setcap removed, QT_QPA_PLATFORM=minimal). Probed on remote amd64: running, 8080 HTTP 301. Open: start.sh passes flags the binary does not list. Container-test suite not run. Rerun needed. |
 | #5942 | feat(webtop): add webtop image | retry | Fix pushed 2026-12-04 at 4d7bbe5 (Xvfb, openbox, noVNC on 3000). Probed on remote amd64: 200 on / and /vnc.html. Open: SOURCE and upstream_env_url still point at selkies; VNC has no password. Container-test suite not run. Rerun needed. |
 | #5867 | feat(filebot): add filebot image | retry | Fix pushed 2026-12-04 at d444546 (tar strip fixed, FILEBOT_OPTS to /config). Probed on remote amd64: stays healthy, AMC idle. Container-test suite not run. Rerun needed. |
 | #5848 | feat(firefox): add firefox image | retry | Fix pushed 2026-12-04 at 9a7cdff (Xvfb started in start.sh, X11/GTK libs added). Firefox runs under Xvfb; no port 3001 listener, so container-test tcp 3001 check will likely fail. Rerun needed. |
@@ -674,7 +675,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5881 feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image — failing: Build kerbalspaceprogram-lmp / Test (linux/amd64), Build kerbalspaceprogram-lmp / Gate — run (high): ".NET SDK not found: aka.ms/dotnet/sdk-not-found" (container exited with code 155)
 - #5880 feat(jdownloader2): add jdownloader2 image — failing: Build jdownloader2 / Test (linux/amd64), Build jdownloader2 / Test (linux/arm64), Build jdownloader2 / Gate — run (medium): JDownloader self update successful then shutdown hooks finished and ExitThread; app exits, port 3129 never served
 - #5877 feat(homarr): add homarr image — failing: Build homarr / Test (linux/amd64), Build homarr / Test (linux/arm64), Build homarr / Gate — run (medium): SqliteError "no such table: session" / "cron_job_configuration"; health wait "container exited with code 1"
-- #5865 feat(deconz): add deconz image — failing: Build deconz / Test (linux/amd64), Build deconz / Test (linux/arm64), Build deconz / Gate — run (high): /start.sh: /usr/bin/deCONZ: Operation not permitted; container exited with code 126
 - #5862 feat(czkawka): add czkawka image — failing: Build czkawka / Test (linux/amd64), Build czkawka / Test (linux/arm64), Build czkawka / Gate — run (high): "/app/czkawka/czkawka_cli: error while loading shared libraries: libheif.so.1: cannot open shared object file"
 - #5861 feat(chevereto): add chevereto image — failing: Build chevereto / Test (linux/amd64), Build chevereto / Test (linux/arm64), Build chevereto / Gate — run (high): apache2: Syntax error on line 80 of /etc/apache2/apache2.conf: DefaultRuntimeDir must be a valid directory
 - #5858 feat(backuppc): add backuppc image — failing: Build backuppc / Test (linux/amd64), Build backuppc / Test (linux/arm64), Build backuppc / Gate — run (high): "Error: could not find config file /etc/supervisord.conf"; container exited code 2
