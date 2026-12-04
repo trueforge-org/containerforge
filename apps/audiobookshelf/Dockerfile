@@ -28,8 +28,18 @@ RUN \
   echo "**** build server ****" && \
   cd /tmp/src && \
   npm ci --include=dev --ignore-scripts && \
+  echo "**** patch vendored buffer-equal-constant-time for Node 26 (SlowBuffer was removed) ****" && \
+  sed -i \
+    "s/require('buffer').SlowBuffer;/require('buffer').Buffer;/" \
+    /tmp/src/server/libs/jwa/buffer-equal-constant-time/index.js && \
+  ! grep -q "SlowBuffer;" /tmp/src/server/libs/jwa/buffer-equal-constant-time/index.js && \
   npm run build:server && \
   npm ci --omit=dev && \
+  echo "**** patch buffer-equal-constant-time for Node 26 (SlowBuffer was removed) ****" && \
+  sed -i \
+    "s/require('buffer').SlowBuffer;/require('buffer').Buffer;/" \
+    /tmp/src/node_modules/buffer-equal-constant-time/index.js && \
+  ! grep -q "SlowBuffer;" /tmp/src/node_modules/buffer-equal-constant-time/index.js && \
   echo "**** stage runtime tree ****" && \
   mkdir -p \
     /app/audiobookshelf/client && \
