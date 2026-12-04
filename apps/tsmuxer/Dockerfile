@@ -1,22 +1,19 @@
-# UNVERIFIED (initial draft): the release zip layout, the Qt5 and VNC package names on ubuntu 26.04 and the
-# binary names have not been checked by a build. arm64 is not built: upstream has no arm64 release asset.
+# arm64 is not built: upstream publishes no arm64 release asset.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
 ARG TARGETARCH
-# SHA-256 of tsMuxer-${VERSION}-linux.zip. Upstream publishes no checksum, so this was computed locally
-# from the GitHub release asset for 2.7.0. Update it together with VERSION.
-ARG SHA256_TSMUXER_AMD64="ceaaa181ab70e201685b1e45260d337d1cbdb0aba1408d4fbc47e232a7e4c987"
+# SHA-256 of tsMuxerGUI-${VERSION}-x86_64.AppImage. Upstream publishes no checksum, so this was computed from
+# the downloaded GitHub release asset for 2.7.0. Update it together with VERSION.
+ARG SHA256_TSMUXER_APPIMAGE_AMD64="ac818761a3571ef907f17a7a85e6ce0b050c005dcb3302d2124bf774857a6cf5"
 USER root
 
 RUN case "${TARGETARCH}" in amd64) ;; *) echo "tsmuxer: no upstream build for ${TARGETARCH}" >&2; exit 1 ;; esac
 
-# UNVERIFIED: Qt5 and Ubuntu 26.04 package names, and the desktop and VNC stack
 RUN \
   echo "*** Installing desktop and VNC runtime ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    unzip \
     xvfb \
     x11vnc \
     xkb-data \
@@ -27,15 +24,21 @@ RUN \
     adwaita-qt && \
   rm -rf /var/lib/apt/lists/*
 
+# The upstream AppImage is extracted at build time, so the runtime needs no FUSE and no exec on /tmp.
 RUN \
-  echo "*** Installing tsMuxer ${VERSION} ***" && \
-  curl -fL -o /tmp/tsmuxer.zip \
-    "https://github.com/justdan96/tsMuxer/releases/download/${VERSION}/tsMuxer-${VERSION}-linux.zip" && \
-  echo "${SHA256_TSMUXER_AMD64}  /tmp/tsmuxer.zip" | sha256sum -c - && \
+  echo "*** Installing tsMuxerGUI ${VERSION} ***" && \
+  mkdir -p /tmp/tsmuxer && \
+  cd /tmp/tsmuxer && \
+  curl -fL -o tsmuxer.AppImage \
+    "https://github.com/justdan96/tsMuxer/releases/download/${VERSION}/tsMuxerGUI-${VERSION}-x86_64.AppImage" && \
+  echo "${SHA256_TSMUXER_APPIMAGE_AMD64}  tsmuxer.AppImage" | sha256sum -c - && \
+  chmod +x tsmuxer.AppImage && \
+  ./tsmuxer.AppImage --appimage-extract && \
   mkdir -p /app/tsmuxer && \
-  unzip -q /tmp/tsmuxer.zip -d /app/tsmuxer && \
-  chmod -R 0755 /app/tsmuxer && \
-  rm -f /tmp/tsmuxer.zip
+  mv squashfs-root /app/tsmuxer/ && \
+  chmod -R a+rX /app/tsmuxer && \
+  cd / && \
+  rm -rf /tmp/tsmuxer
 
 # The release zip is binaries only, so the licence comes from the source tarball of the same tag.
 RUN \
