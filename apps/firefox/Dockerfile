@@ -11,6 +11,23 @@ ENV TITLE=Firefox \
 
 USER root
 
+# Xvfb is the display layer start.sh launches for Firefox. The base image does not ship it.
+# The libraries are the system libs the Mozilla tarball links against (ldd on libxul.so, libmozgtk.so).
+# hadolint ignore=DL3008
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends \
+        xvfb \
+        libgtk-3-0t64 \
+        libasound2t64 \
+        libxcomposite1 \
+        libxcursor1 \
+        libxdamage1 \
+        libxfixes3 \
+        libxi6; \
+    apt-get clean; \
+    rm -rf /var/lib/apt/lists/*
+
 # Install the Mozilla tarball for the target arch, checked against the SHA512SUMS of the release.
 # UNVERIFIED: runtime libraries for the bare tarball on Ubuntu 26.04. Run ldd at build time and add
 # only what is missing (candidates: libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libxt6t64 libx11-xcb1).
