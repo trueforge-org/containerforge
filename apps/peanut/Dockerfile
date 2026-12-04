@@ -11,12 +11,12 @@ ENV PNPM_HOME=/tmp/pnpm \
     NEXT_TELEMETRY_DISABLED=1 \
     NPM_CONFIG_CACHE=/tmp/npm-cache
 
-# UNVERIFIED: corepack in the python base (plan section 3). Fallback: npm install -g pnpm@10.25.0
+# The python base has no corepack (exit 127 in CI), so pin pnpm to the upstream packageManager version instead.
 # UNVERIFIED: the tag v6.1.2 points at commit 7ad39fd. Latest upstream release is v6.2.0 (see plan notes).
 RUN mkdir -p /tmp/src && \
     curl -fsSL "https://github.com/Brandawg93/PeaNUT/archive/refs/tags/${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1 && \
     cd /tmp/src && \
-    corepack enable && \
+    npm install -g pnpm@10.25.0 && \
     pnpm i --frozen-lockfile --ignore-scripts && \
     pnpm run next-ws && \
     pnpm run build && \
