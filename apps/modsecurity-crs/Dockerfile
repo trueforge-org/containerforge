@@ -33,7 +33,7 @@ RUN mkdir -p /app/owasp-crs /app/modsecurity /tmp/gnupg \
  # UNVERIFIED: the packaged paths under /etc/modsecurity on Ubuntu 26.04
  && install -m 0644 /etc/modsecurity/modsecurity.conf-recommended /app/modsecurity/modsecurity.conf \
  && install -m 0644 /etc/modsecurity/unicode.mapping /app/modsecurity/unicode.mapping \
- && sed -i 's|^SecUnicodeMapFile .*|SecUnicodeMapFile /app/modsecurity/unicode.mapping 20127|' /app/modsecurity/modsecurity.conf \
+ && sed -i -e 's|^SecUnicodeMapFile .*|SecUnicodeMapFile /app/modsecurity/unicode.mapping 20127|' -e 's|^SecAuditLog /var/log/.*|SecAuditLog /dev/stdout|' /app/modsecurity/modsecurity.conf \
  \
  && chown -R root:root /app \
  && chmod -R 755 /app \
