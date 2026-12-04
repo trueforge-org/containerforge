@@ -27,14 +27,13 @@ RUN \
   curl -fsSL -o \
     "/tmp/filebot/FileBot_${VERSION}-portable.tar.xz.sha256" \
     "https://get.filebot.net/filebot/FileBot_${VERSION}/FileBot_${VERSION}-portable.tar.xz.sha256" && \
-  # UNVERIFIED: the .sha256 file name and content must be checked at build time.
-  (cd /tmp/filebot && sha256sum -c "FileBot_${VERSION}-portable.tar.xz.sha256") && \
+  # Upstream .sha256 holds only the digest (no file name), so pair it with the archive name.
+  (cd /tmp/filebot && awk -v f="FileBot_${VERSION}-portable.tar.xz" '{print $1 "  " f}' "FileBot_${VERSION}-portable.tar.xz.sha256" > "FileBot_${VERSION}-portable.tar.xz.sha256.check" && sha256sum -c "FileBot_${VERSION}-portable.tar.xz.sha256.check") && \
   echo "**** extract filebot ****" && \
-  # UNVERIFIED: archive layout. Check with tar -tJf before relying on --strip-components=1.
+  # The archive has no top-level directory: filebot.sh, jar/ and lib/ sit at its root.
   tar -xJf \
     "/tmp/filebot/FileBot_${VERSION}-portable.tar.xz" \
-    -C /app/filebot \
-    --strip-components=1 && \
+    -C /app/filebot && \
   echo "**** license ****" && \
   mkdir -p \
     /usr/share/licenses/filebot && \
