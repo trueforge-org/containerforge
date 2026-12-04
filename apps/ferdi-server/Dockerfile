@@ -66,7 +66,8 @@ RUN git clone --depth 1 --branch main https://github.com/ferdium/ferdium-recipes
     npm i -gf "pnpm@$(node -p 'require("./package.json").engines.pnpm')" && \
     pnpm i && \
     pnpm package && \
-    rm -rf /app/recipes-seed/.git /tmp/*
+    rm -rf /app/recipes-seed/.git /app/recipes-seed/node_modules /tmp/* && \
+    chown -R apps:apps /app/recipes-seed
 
 # ---------------------------------------------------------------------------
 FROM ghcr.io/trueforge-org/python:3.15.2
