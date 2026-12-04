@@ -14,7 +14,7 @@ fi
 
 # Later -D flags win over bin/nexus.vmoptions. Temp files and the JVM log go to /tmp.
 # UNVERIFIED: that the install4j launcher honours this precedence; check the first run.
-export INSTALL4J_ADD_VM_PARAMS="${INSTALL4J_ADD_VM_PARAMS:--Xms1g -Xmx2g} -Djava.io.tmpdir=/tmp -XX:LogFile=/tmp/jvm.log -Djava.util.prefs.userRoot=/config/javaprefs"
+export INSTALL4J_ADD_VM_PARAMS="${INSTALL4J_ADD_VM_PARAMS:--Xms1g -Xmx2g} -Djava.io.tmpdir=/tmp -XX:+UnlockDiagnosticVMOptions -XX:LogFile=/tmp/jvm.log -Djava.util.prefs.userRoot=/config/javaprefs"
 
 cd /app/nexus
 exec /app/nexus/bin/nexus run
