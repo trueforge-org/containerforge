@@ -12,12 +12,12 @@ env:
   - name: ZO_DATA_DIR
     default: "/config/data"
     required: false
-  # Upstream docs mark these required. Optional here, with no default, so the image starts for the test.
+  # Upstream docs mark these required. The placeholder defaults let the image start on its own.
   - name: ZO_ROOT_USER_EMAIL
-    default: ""
+    default: "admin@example.com"
     required: false
   - name: ZO_ROOT_USER_PASSWORD
-    default: ""
+    default: "Placeholder-Change-Me1!"
     required: false
   - name: TZ
     default: "Etc/UTC"
