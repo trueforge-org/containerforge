@@ -29,9 +29,38 @@ RUN echo "*** Installing OrcaSlicer ***" && \
   echo "*** Cleaning Up ***" && \
   chown -R apps:apps /app/orcaslicer && chmod -R 755 /app/orcaslicer
 
-# UNVERIFIED: a display stack (Xvfb plus a remote-desktop server) is not chosen yet.
-# Ubuntu 26.04 package names for any GUI libraries are UNVERIFIED. Run ldd on
-# /app/orcaslicer/bin/orca-slicer and add only what is reported missing.
+RUN echo "*** Installing display stack and host runtime libraries ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    libatk1.0-0t64 \
+    libcairo-gobject2 \
+    libcairo2 \
+    libegl1 \
+    libgdk-pixbuf-2.0-0 \
+    libgl1 \
+    libgl1-mesa-dri \
+    libglx-mesa0 \
+    libglx0 \
+    libgstreamer-plugins-base1.0-0 \
+    libgtk-3-0t64 \
+    libharfbuzz0b \
+    libopengl0 \
+    libpango-1.0-0 \
+    libpangocairo-1.0-0 \
+    libpangoft2-1.0-0 \
+    libsecret-1-0 \
+    libsoup-3.0-0 \
+    libwayland-client0 \
+    libwayland-egl1 \
+    libwayland-server0 \
+    libwebkit2gtk-4.1-0 \
+    libx11-6 \
+    libxcb1 \
+    libxkbcommon0 \
+    libxkbcommon-x11-0 \
+    xauth \
+    xvfb && \
+  rm -rf /var/lib/apt/lists/*
 
 USER apps
 COPY --chmod=0755 . /
