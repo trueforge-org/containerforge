@@ -24,6 +24,24 @@ env:
   - name: APP_ACTUATOR_PASSWORD
     default: ""
     required: false   # generated into /config/secrets.env on first start when unset
+  - name: APP_AUTHENTICATION
+    default: "authRoot"
+    required: false
+  - name: APP_ACTIVE_PROFILES
+    default: "legacy,cache,static"
+    required: false
+  - name: APP_TIMEZONE
+    default: "Etc/UTC"
+    required: false
+  - name: APP_LOG_LEVEL
+    default: "error"
+    required: false
+  - name: AUTH_TOKEN_ANONYMOUS_VALIDFORDAYS
+    default: "3"
+    required: false
+  - name: APP_WHITELISTED_HOSTS
+    default: ""
+    required: false
   - name: TZ
     default: "Etc/UTC"
     required: false
