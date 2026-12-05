@@ -5,9 +5,6 @@ ports:
   - port: 19132
     protocol: udp
     required: true
-  - port: 19132
-    protocol: tcp
-    required: false
   - port: 19133
     protocol: udp
     required: false

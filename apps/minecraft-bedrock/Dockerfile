@@ -12,14 +12,12 @@ USER root
 
 # UNVERIFIED: fetched from the upstream tag without a checksum; plan says vendor or pin these
 RUN \
-  echo "**** fetch upstream entry script, property definitions and licence ****" && \
-  mkdir -p /tmp/bedrock /defaults /usr/share/licenses/minecraft-bedrock && \
+  echo "**** fetch upstream entry script and property definitions ****" && \
+  mkdir -p /tmp/bedrock /defaults && \
   curl -fL -o /tmp/bedrock/bedrock-entry.sh \
     "https://raw.githubusercontent.com/itzg/docker-minecraft-bedrock-server/${VERSION}/bedrock-entry.sh" && \
   curl -fL -o /tmp/bedrock/bds-property-definitions.json \
-    "https://raw.githubusercontent.com/itzg/docker-minecraft-bedrock-server/${VERSION}/property-definitions.json" && \
-  curl -fL -o /usr/share/licenses/minecraft-bedrock/LICENSE \
-    "https://raw.githubusercontent.com/itzg/docker-minecraft-bedrock-server/${VERSION}/LICENSE"
+    "https://raw.githubusercontent.com/itzg/docker-minecraft-bedrock-server/${VERSION}/property-definitions.json"
 
 # helper binaries, amd64 only (see docker-bake.hcl image-all)
 RUN \
@@ -53,20 +51,19 @@ RUN \
     unzip && \
   rm -rf /var/lib/apt/lists/*
 
-# add entry scripts, helpers and licence
+# add entry scripts and helpers
 COPY --from=buildstage --chmod=0755 /tmp/bedrock/bedrock-entry.sh /etc/bedrock-entry.sh
 COPY --from=buildstage /tmp/bedrock/bds-property-definitions.json /etc/bds-property-definitions.json
 COPY --from=buildstage /usr/local/bin/set-property /usr/local/bin/set-property
 COPY --from=buildstage /usr/local/bin/mc-server-runner /usr/local/bin/mc-server-runner
 COPY --from=buildstage /usr/local/bin/mc-monitor /usr/local/bin/mc-monitor
-COPY --from=buildstage /usr/share/licenses/minecraft-bedrock/ /usr/share/licenses/minecraft-bedrock/
 
 # add local files
 USER apps
 COPY --chmod=0755 . /
 
 # ports and volumes
-EXPOSE 19132/tcp 19132/udp 19133/udp
+EXPOSE 19132/udp 19133/udp
 
 ENV HOME=/config \
     TMPDIR=/tmp \
