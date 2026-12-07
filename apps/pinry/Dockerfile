@@ -68,8 +68,35 @@ RUN awk 'BEGIN { skip = 0 } \
  && chown -R root:root /app && chmod -R 755 /app \
  && rm -rf /tmp/*
 
-# DJANGO_SETTINGS_MODULE is set by the upstream image, but its module path is UNVERIFIED. Do not guess it here.
-ENV PYTHONPATH=/app/pinry \
+# django-filter 2.4.0 calls pkgutil.find_loader, which was removed in Python 3.14 (this base is 3.15).
+# Swap in importlib.util.find_spec for the same rest_framework check, and fail the build if the swap did not apply.
+RUN f=/app/venv/lib/python3.15/site-packages/django_filters/__init__.py \
+ && sed -i -e 's/^import pkgutil$/import pkgutil, importlib.util/' \
+    -e "s/pkgutil\.find_loader('rest_framework')/importlib.util.find_spec('rest_framework')/" "$f" \
+ && grep -q "importlib.util.find_spec('rest_framework')" "$f" \
+ && ! grep -q 'find_loader' "$f"
+
+# urllib3 1.22 ships a vendored six that fails on Python 3.15 (urllib3.packages.six.moves). markdown 3.1.1 imports
+# xml.etree.cElementTree, which Python 3.9 removed. Pin urllib3 1.26.20 (requests 2.27.1 accepts it) and markdown 3.3.7
+# with hashes from PyPI, the same way the legacy-cgi pin is installed.
+RUN printf '%s\n' 'urllib3==1.26.20 --hash=sha256:0ed14ccfbf1c30a9072c7ca157e4319b70d65f623e91e7b32fadb2853431016e --hash=sha256:40c2dc0c681e47eb8f90e7e27bf6ff7df2e677421fd46756da1161c39ca70d32' 'markdown==3.3.7 --hash=sha256:f5da449a6e1c989a4cea2631aa8ee67caa5a2ef855d551c88f9e309f4634c621 --hash=sha256:cbb516f16218e643d8e0a95b309f77eb118cb138d39a4f27851e6a63581db874' > /tmp/urllib3.txt \
+ && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir --require-hashes -r /tmp/urllib3.txt \
+ && rm -f /tmp/urllib3.txt
+
+# Without DJANGO_SETTINGS_MODULE, manage.py falls back to pinry.settings.development, which needs the dev-only
+# django_extensions package and DEBUG=True. Use the upstream docker settings module instead (as Dockerfile.autobuild does).
+# pinry.settings.docker imports pinry/settings/local_settings.py, which is written here: sqlite and media under /config,
+# matching the paths start.sh creates. The SECRET_KEY placeholder is read from the environment by pinry.settings.docker.
+RUN printf '%s\n' \
+    "import os" \
+    "DEBUG = False" \
+    "MEDIA_ROOT = '/config/media'" \
+    "DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': '/config/db/pinry.sqlite3'}}" \
+    > /app/pinry/pinry/settings/local_settings.py \
+ && grep -q "/config/db/pinry.sqlite3" /app/pinry/pinry/settings/local_settings.py
+
+ENV DJANGO_SETTINGS_MODULE=pinry.settings.docker \
+    PYTHONPATH=/app/pinry \
     PATH=/app/venv/bin:$PATH
 
 USER apps
