@@ -10,7 +10,12 @@
     <entry key='database.user'>sa</entry>
     <entry key='database.password' />
 
-    <!-- Web UI on the port the image exposes. UNVERIFIED: web.address key and its bind behaviour (must listen on all interfaces) -->
+    <!-- The process runs from /config, so the install-dir resources must be absolute paths -->
+    <entry key='database.changelog'>/app/traccar/schema/changelog-master.xml</entry>
+    <entry key='web.path'>/app/traccar/web</entry>
+    <entry key='templates.root'>/app/traccar/templates/</entry>
+
+    <!-- Web UI on the port the image exposes, bound on all interfaces -->
     <entry key='web.port'>8082</entry>
     <entry key='web.address'>0.0.0.0</entry>
 
