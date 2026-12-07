@@ -29,6 +29,8 @@ RUN echo "*** Installing JTS3ServerMod ***" && \
     /app/jts3servermod/changelog.txt && \
   find /app/jts3servermod -maxdepth 1 -iname 'readme*' -exec rm -rf {} + && \
   mv /app/jts3servermod/config /defaults/jts3servermod-config && \
+  sed -i 's/^bot_connect_forever = 0/bot_connect_forever = 1/' /defaults/jts3servermod-config/server1/JTS3ServerMod_server.cfg && \
+  grep -q '^bot_connect_forever = 1' /defaults/jts3servermod-config/server1/JTS3ServerMod_server.cfg && \
   ln -s /config/config /app/jts3servermod/config && \
   chmod -R a+rX /app/jts3servermod /defaults && \
   echo "*** Cleaning Up ***" && \
