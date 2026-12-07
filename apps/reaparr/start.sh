@@ -9,5 +9,4 @@ mkdir -p /config /tmp/dotnet
 export DOTNET_URLS="${DOTNET_URLS:-http://+:7000}"
 
 cd /app
-# UNVERIFIED: the entry assembly name (AppHost.dll), because UseAppHost is off in the publish step. Check the publish output.
-exec dotnet /app/AppHost.dll
+exec dotnet /app/Reaparr.AppHost.dll

@@ -5,7 +5,7 @@ tcp:
 - port: '7000'
 filePaths:
 - /start.sh
-- /app/AppHost.dll
+- /app/Reaparr.AppHost.dll
 - /usr/bin/ffmpeg
 - /usr/bin/MP4Box
 - /usr/bin/mkvmerge
