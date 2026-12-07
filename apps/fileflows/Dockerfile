@@ -25,7 +25,12 @@ RUN \
   grep -q "FileFlows.Server/${VERSION}\." /app/fileflows/Server/FileFlows.Server.deps.json && \
   echo "**** remap writable paths to /config and /tmp ****" && \
   ln -s /config/Data /app/fileflows/Data && \
+  rm -f /app/fileflows/server-upgrade.bat /app/fileflows/server-upgrade.sh && \
   ln -s /config/Logs /app/fileflows/Logs && \
+  ln -s /config/Plugins /app/fileflows/Plugins && \
+  ln -s /config/Templates /app/fileflows/Templates && \
+  ln -s /config/ManuallyAdded /app/fileflows/ManuallyAdded && \
+  ln -s /tmp/fileflows-temp /app/fileflows/Temp && \
   ln -s /config/DockerMods /app/DockerMods && \
   ln -s /config/common /app/common && \
   ln -s /tmp/startup.log /app/startup.log && \
@@ -43,7 +48,7 @@ ENV HOME=/config \
     DOTNET_CLI_HOME=/tmp \
     NUGET_PACKAGES=/tmp/nuget \
     DOTNET_EnableDiagnostics=0 \
-    ASPNETCORE_URLS=http://0.0.0.0:5000
+    ASPNETCORE_URLS=http://0.0.0.0:19200
 
 # /app stays root-owned and read-only for the runtime user
 USER apps
@@ -51,7 +56,7 @@ USER apps
 COPY --chmod=0755 . /
 
 # ports and volumes
-EXPOSE 5000
+EXPOSE 19200
 VOLUME /config
 
 WORKDIR /app/fileflows/Server
