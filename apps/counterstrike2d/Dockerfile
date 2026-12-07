@@ -6,6 +6,10 @@ ARG VERSION
 # SHA256 of cs2d_dedicated_linux.zip, cross-checked against the vendor hash published at
 # https://www.cs2d.com/hash.php?f=cs2d_dedicated_linux.zip&algo=sha256
 ARG CS2D_SHA256="a1b39e1f0aaca1903dc150dd9dfbfe67fcae67a264de56c3de1a7ba3b20ca7b0"
+# The dedicated zip ships only the binary. The server also needs sys/, maps/, bots/, logos/ and gfx/ (map transfer)
+# from the client zip.
+# SHA256 of the upstream-mirrored cs2d_1008_linux.zip, computed locally (the vendor does not publish it).
+ARG CS2D_CLIENT_SHA256="0a6d55499ca527e976e227d2a596ab9d5bed016d48593612509a6e2888e45dbd"
 ARG TARGETARCH
 USER root
 
@@ -23,9 +27,19 @@ RUN \
   unzip -q \
     /tmp/cs2d/cs2d_dedicated_linux.zip \
     -d /tmp/cs2d/server && \
+  echo "**** download cs2d game data ****" && \
+  curl -fL -o \
+    /tmp/cs2d/cs2d_client_linux.zip \
+    "https://github.com/ich777/docker-cs2d-server/raw/master/cs/cs2d_1008_linux.zip" && \
+  echo "${CS2D_CLIENT_SHA256}  /tmp/cs2d/cs2d_client_linux.zip" | sha256sum -c - && \
+  unzip -q \
+    /tmp/cs2d/cs2d_client_linux.zip \
+    'sys/*' 'maps/*' 'bots/*' 'logos/*' 'gfx/*' \
+    -d /tmp/cs2d/server && \
   echo "**** cleanup ****" && \
   rm -rf \
     /tmp/cs2d/cs2d_dedicated_linux.zip \
+    /tmp/cs2d/cs2d_client_linux.zip \
     /var/lib/apt/lists/*
 
 # runtime stage
@@ -37,9 +51,6 @@ USER root
 
 # environment variables.
 ENV HOME=/tmp
-
-# UNVERIFIED: the draft installs libgtk2.0-0:i386 (32-bit GTK 2). Run `ldd cs2d_dedicated` in the build
-# stage and add only the libraries it really needs, and do not add packages the base already has.
 
 COPY --from=build /tmp/cs2d/server/ /app/counterstrike2d/
 

@@ -13,6 +13,7 @@ if [ ! -x "${server_dir}/cs2d_dedicated" ]; then
 fi
 
 cd "${server_dir}"
+# The server reads its console from stdin. With stdin at EOF (/dev/null, as under docker run -d) it
+# loops on garbage input, so keep stdin open with a pipe that never closes.
 # GAME_PARAMS is word-split on purpose, as in the upstream launch line.
-# UNVERIFIED: the server may bind a fixed address in its config. Check it reaches all interfaces.
-exec ./cs2d_dedicated ${GAME_PARAMS:-}
+exec ./cs2d_dedicated ${GAME_PARAMS:-} < <(exec sleep infinity)
