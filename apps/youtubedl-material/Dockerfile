@@ -46,10 +46,11 @@ RUN \
   echo "**** install node dependencies ****" && \
   cd /app && \
   npm install --omit=dev --ignore-scripts && \
-  echo "**** point youtube-dl lib at yt-dlp (its postinstall binary download fails upstream) ****" && \
-  mkdir -p /app/node_modules/youtube-dl/bin && \
-  ln -s /app/venv/bin/yt-dlp /app/node_modules/youtube-dl/bin/youtube-dl && \
-  echo '{"exec":"youtube-dl"}' > /app/node_modules/youtube-dl/bin/details && \
+  echo "**** link youtube-dl bin dir into /config (its updater writes there; /app is read-only; targets are created in start.sh) ****" && \
+  rm -rf /app/node_modules/youtube-dl/bin && \
+  ln -s /config/ytdl-bin /app/node_modules/youtube-dl/bin && \
+  echo "**** replace buffer-equal-constant-time (jwa dependency; reads buffer.SlowBuffer, removed in Node 26) ****" && \
+  echo "module.exports = (a, b) => Buffer.isBuffer(a) && Buffer.isBuffer(b) && a.length === b.length && require('crypto').timingSafeEqual(a, b);" > /app/node_modules/buffer-equal-constant-time/index.js && \
   echo "**** link data paths into /config (targets are created in start.sh) ****" && \
   for d in appdata users subscriptions audio video; do \
     rm -rf /app/$d && \
