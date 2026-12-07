@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/java8:8@sha256:c3b5d515a5f2658b61680bbaff4cbb4a91b386f6e6f7ccab2eaafa5b7620d3ab
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8
 
 # set version label
 ARG VERSION
@@ -26,6 +26,7 @@ RUN \
   unzip -q /tmp/pwm/pwm.war -d /app/tomcat/webapps/ROOT && \
   echo "**** move tomcat writable dirs to /tmp ****" && \
   rm -rf /app/tomcat/logs /app/tomcat/work /app/tomcat/temp && \
+  mkdir -p /app/tomcat/conf/Catalina/localhost && \
   ln -s /tmp/tomcat/logs /app/tomcat/logs && \
   ln -s /tmp/tomcat/work /app/tomcat/work && \
   ln -s /tmp/tomcat/temp /app/tomcat/temp && \
