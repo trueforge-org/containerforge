@@ -25,6 +25,7 @@ RUN \
     samba-client \
     rrdtool \
     supervisor \
+    lighttpd \
     msmtp \
     pigz \
     par2 \
@@ -79,6 +80,19 @@ RUN \
     "/tmp/backuppc/BackupPC-${VERSION}.tar.gz" \
     -C /app/backuppc \
     --strip-components=1 && \
+  echo "**** fill install paths ****" && \
+  find /app/backuppc -type f ! -name configure.pl -exec sed -i \
+    -e 's|__INSTALLDIR__|/app/backuppc|g' \
+    -e 's|__CGIDIR__|/app/backuppc/cgi-bin|g' \
+    -e 's|__IMAGEDIRURL__|/BackupPC|g' \
+    -e 's|__IMAGEDIR__|/app/backuppc/images|g' \
+    -e 's|__CONFDIR__|/config/data/conf|g' \
+    -e 's|__TOPDIR__|/config/data|g' \
+    -e 's|__LOGDIR__|/config/data/log|g' \
+    -e 's|__RUNDIR__|/config/data/log|g' \
+    -e 's|__BACKUPPCUSER__|apps|g' \
+    {} + && \
+  sed -i "s|^\$Conf{BackupPCUser} = '';|\$Conf{BackupPCUser} = 'apps';|" /app/backuppc/conf/config.pl && \
   # UNVERIFIED: the LICENSE path inside the tarball.
   mkdir -p \
     /usr/share/licenses/backuppc && \

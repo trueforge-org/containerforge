@@ -10,6 +10,12 @@ env:
   - name: TZ
     default: "Etc/UTC"
     required: false
+  - name: BACKUPPC_WEB_USER
+    default: "backuppc"
+    required: false
+  - name: BACKUPPC_WEB_PASSWORD
+    default: "PLACEHOLDER-change-me"
+    required: false
 volumes:
   - path: /config
     required: true
