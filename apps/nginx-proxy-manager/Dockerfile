@@ -108,10 +108,13 @@ COPY --from=app /out/licenses/LICENSE /usr/share/licenses/nginx-proxy-manager/LI
 # Patch upstream paths at build time so runtime writes stay in /config and /tmp.
 # /data and /etc/letsencrypt become symlinks into the /config volume.
 RUN set -eux; \
-    sed -i -e '/^user /d' -e 's|^pid .*|pid /tmp/nginx/nginx.pid;|' /etc/nginx/nginx.conf; \
+    sed -i -e '/^user /d' -e '/^daemon /d' -e 's|^pid .*|pid /tmp/nginx/nginx.pid;|' -e 's|/var/lib/nginx/cache|/tmp/nginx/cache|g' /etc/nginx/nginx.conf; \
     { grep -rl '/var/cache/nginx' /etc/nginx || true; } | xargs -r sed -i 's|/var/cache/nginx|/tmp/nginx/cache|g'; \
+    rmdir /data; \
     ln -s /config/data /data; \
     ln -s /config/letsencrypt /etc/letsencrypt; \
+    mv /etc/nginx/conf.d/include/ip_ranges.conf /etc/nginx/ip_ranges.default.conf; \
+    ln -s /tmp/nginx/ip_ranges.conf /etc/nginx/conf.d/include/ip_ranges.conf; \
     chmod -R a+rX /app/npm /etc/nginx /usr/local/openresty /var/www/html
 
 # certbot in the base venv. start.sh seeds a writable copy at /config/venv for DNS plugins.

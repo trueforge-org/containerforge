@@ -20,6 +20,9 @@ mkdir -p \
   /config/letsencrypt \
   /tmp/nginx/body /tmp/nginx/proxy /tmp/nginx/fastcgi /tmp/nginx/uwsgi /tmp/nginx/scgi /tmp/nginx/cache
 
+# The IP ranges file is rewritten by the backend, so it lives in /tmp and is seeded from the image default.
+cp -f /etc/nginx/ip_ranges.default.conf /tmp/nginx/ip_ranges.conf
+
 # Seed a writable venv for certbot plugins. /app/venv itself stays read-only.
 if [[ ! -x /config/venv/bin/python ]]; then
   rm -rf /config/venv
