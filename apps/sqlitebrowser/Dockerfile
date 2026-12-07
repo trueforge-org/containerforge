@@ -13,7 +13,14 @@ ENV \
   XDG_CACHE_HOME=/tmp/cache \
   XDG_RUNTIME_DIR=/tmp/runtime
 
-# BLOCKED (plan section 10): sqlitebrowser is a Qt GUI and needs an X display. The display stack is not chosen.
+# sqlitebrowser is a Qt GUI and needs an X display. start.sh runs Xvfb on :99.
+# libegl1 and libharfbuzz0b are the shared libraries the AppImage build needs that the base image lacks.
+RUN echo "*** Installing Xvfb and Qt runtime libraries ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends xvfb libegl1 libharfbuzz0b && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/*
+
 RUN echo "*** Installing DB Browser for SQLite ***" && \
   if [ "$TARGETARCH" = "amd64" ]; then \
     curl -fsSL -o \
@@ -24,8 +31,9 @@ RUN echo "*** Installing DB Browser for SQLite ***" && \
     cd /tmp && /tmp/sqlitebrowser.AppImage --appimage-extract && \
     mv /tmp/squashfs-root /app/sqlitebrowser && \
     chown -R apps:apps /app/sqlitebrowser && chmod -R 755 /app/sqlitebrowser && \
-    # UNVERIFIED: AppRun is the AppImage entry point, and the link goes to AppRun so Qt libraries load
-    ln -s /app/sqlitebrowser/AppRun /usr/local/bin/sqlitebrowser ; \
+    # AppRun finds its libraries from the directory of $0, so a symlink to it breaks. Call it through a wrapper.
+    printf '#!/bin/sh\nexec /app/sqlitebrowser/AppRun "$@"\n' > /usr/local/bin/sqlitebrowser && \
+    chmod 0755 /usr/local/bin/sqlitebrowser ; \
   elif [ "$TARGETARCH" = "arm64" ]; then \
     apt-get update && \
     apt-get install -y --no-install-recommends sqlitebrowser=${VERSION}-1 && \
