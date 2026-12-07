@@ -3,7 +3,15 @@
 
 mkdir -p /config/sia
 
-# Upstream ENTRYPOINT passes --disable-api-security; it is not passed here, so the API keeps its auth (decision R2 in plan.md).
+# Secure default: the API binds to localhost and keeps its auth.
+# siad refuses a non-localhost API address unless --disable-api-security is passed.
+# TEST_MODE=true (CI only) binds the API to all interfaces and disables API security.
 # Gateway and RHP ports (9981-9983) use siad defaults (UNVERIFIED for this commit).
 # SIA_WALLET_PASSWORD is read from the environment by siad and is never echoed here.
-exec /app/siad/siad -d /config/sia --api-addr ":9980"
+api_addr="localhost:9980"
+extra_args=()
+if [ "${TEST_MODE}" = "true" ]; then
+  api_addr=":9980"
+  extra_args+=(--disable-api-security)
+fi
+exec /app/siad/siad -d /config/sia --api-addr "${api_addr}" "${extra_args[@]}"
