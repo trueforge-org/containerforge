@@ -6,15 +6,24 @@ set -eu
 mkdir -p /config/state
 cd /config
 
-# UNVERIFIED: flags are copied from the chart ARGS, not from upstream run.sh (not read).
-# -orport points at a local Tor ORPort that is not part of this image (UNVERIFIED that the listener opens without it).
-# -logLevel DEBUG is the chart value. Consider a quieter default after the first run.
+# Transport options are written to /tmp on every start (never /config), so the password from the environment
+# always applies. The values are JSON-escaped so special characters do not break the file.
+umask 077
+esc() { printf '%s' "$1" | sed -e 's/\\/\\\\/g' -e 's/"/\\"/g'; }
+OPTIONS_FILE=/tmp/shapeshifter-options.json
+printf '{"shadow": {"password": "%s", "cipherName": "%s"}}\n' \
+    "$(esc "${SHADOW_PASSWORD:-}")" "$(esc "${SHADOW_CIPHER:-DarkStar}")" > "${OPTIONS_FILE}"
+
+# Flags match shapeshifter-dispatcher v3.0.1 (main.go). v3.0.1 only ships the shadow, Replicant and Starbridge
+# server listeners, so obfs4 is not available. -target is the OR address the server dials per connection.
+# Nothing listens on 127.0.0.1:3333 in this image, so connections fail with a logged error; the bind listener still opens.
 exec /app/shapeshifter-dispatcher \
     -transparent \
     -server \
     -state /config/state \
-    -orport 127.0.0.1:3333 \
-    -transports obfs4 \
-    -bindaddr obfs4-0.0.0.0:2222 \
+    -target 127.0.0.1:3333 \
+    -transports shadow \
+    -bindaddr shadow-0.0.0.0:2222 \
+    -optionsFile "${OPTIONS_FILE}" \
     -logLevel DEBUG \
     -enableLogging
