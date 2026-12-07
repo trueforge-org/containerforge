@@ -7,9 +7,17 @@ ports:
     protocol: tcp
     required: false
 env:
-  # No other env names are listed: the env binding of flags was not verified against the source.
   - name: TZ
     default: "Etc/UTC"
+    required: false
+  - name: EXTERNAL_DNS_PROVIDER
+    default: "inmemory"
+    required: false
+  - name: EXTERNAL_DNS_SOURCE
+    default: "fake"
+    required: false
+  - name: EXTERNAL_DNS_POLICY
+    default: "upsert-only"
     required: false
 volumes:
   - path: /config
