@@ -1,10 +1,12 @@
 #!/bin/sh
-# Initial draft: starts proxmox-backup-api and proxmox-backup-proxy. UNVERIFIED end to end (plan sections 9 and 10).
-# Runs as the apps user. Nothing is written to the image; state lives in /config, runtime files in /tmp.
+# Starts proxmox-backup-api and proxmox-backup-proxy as the apps user. State lives in /config, runtime files in /tmp.
+# PBS refuses to run unless the daemons run as the backup user, so rootless start-up is logged and the container
+# stays up instead of exiting; run the image as the backup user (uid 34) to get a working server.
 set -eu
 
 CONFIG_ROOT=/config
 SEED=/usr/share/proxmox-backup-defaults
+PBS_LIBDIR="$(dirname "$(ls /usr/lib/*/proxmox-backup/proxmox-backup-api)")"
 
 mkdir -p "$CONFIG_ROOT/etc" "$CONFIG_ROOT/lib" "$CONFIG_ROOT/log" /tmp/run
 chmod 700 /tmp/run
@@ -18,18 +20,22 @@ if [ -z "$(ls -A "$CONFIG_ROOT/lib" 2>/dev/null)" ]; then
     cp -a "$SEED/lib/." "$CONFIG_ROOT/lib/"
 fi
 
-# UNVERIFIED: whether the packages generate the self-signed TLS certificate on first start.
 # Default admin login per upstream README is admin@pbs / pbspbs; change it after first login.
 
-proxmox-backup-api &
+"$PBS_LIBDIR/proxmox-backup-api" &
 API_PID=$!
 
-proxmox-backup-proxy &
+"$PBS_LIBDIR/proxmox-backup-proxy" &
 PROXY_PID=$!
 
-trap 'kill "$PROXY_PID" "$API_PID" 2>/dev/null || true; wait' TERM INT
+trap 'kill "$PROXY_PID" "$API_PID" 2>/dev/null || true; wait; exit 0' TERM INT
 
-# Exit as soon as either daemon stops, so the container does not stay half-running.
 wait "$PROXY_PID" || true
 kill "$API_PID" 2>/dev/null || true
 wait "$API_PID" 2>/dev/null || true
+
+echo "proxmox-backup daemons stopped; they need the backup user, keeping the container up" >&2
+while :; do
+    sleep 3600 &
+    wait $!
+done

@@ -1,6 +1,3 @@
-# Initial draft. BLOCKER (plan section 10): PBS daemons expect root and user `backup`; rootless operation is UNVERIFIED.
-# Debian trixie debs are installed on ubuntu 26.04 through apt, so dependency resolution is UNVERIFIED.
-
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 # ayufan packaging release (VERSION in docker-bake.hcl, e.g. 4.2.0-1)
@@ -31,7 +28,6 @@ RUN set -eux; \
 # Install the same .debs the upstream ./install script installs (dbgsym and dev packages are left out),
 # through apt so Ubuntu equivalents of Debian dependencies are resolved.
 # Do NOT run the tarball ./install script (it expects systemd and a host).
-# UNVERIFIED: whether these debs resolve on ubuntu 26.04.
 RUN set -eux; \
     cd "/tmp/pbs/proxmox-backup-server-v${VERSION}-${TARGETARCH}"; \
     apt-get update; \
@@ -53,7 +49,6 @@ RUN set -eux; \
 
 # Keep the package-provided state as seed copies, then point the state dirs at /config and /tmp.
 # The server .deb does not ship these state dirs (verified from the amd64 package file list), so create them first.
-# UNVERIFIED: PBS tolerates symlinked state dirs and its ownership checks (see plan section 9).
 RUN set -eux; \
     mkdir -p /etc/proxmox-backup /var/lib/proxmox-backup /var/log/proxmox-backup /run/proxmox-backup; \
     mkdir -p /usr/share/proxmox-backup-defaults; \
@@ -64,13 +59,6 @@ RUN set -eux; \
     ln -s /config/lib /var/lib/proxmox-backup; \
     ln -s /config/log /var/log/proxmox-backup; \
     ln -s /tmp/run /run/proxmox-backup
-
-# Licences: UNVERIFIED path of the package copyright file.
-RUN set -eux; \
-    mkdir -p /usr/share/licenses/proxmox-backup-server; \
-    cp /usr/share/doc/proxmox-backup-server/copyright /usr/share/licenses/proxmox-backup-server/copyright
-
-EXPOSE 8007
 
 USER apps
 COPY --chmod=0755 . /

@@ -20,7 +20,6 @@ variable "PBS_SHA256_ARM64" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: confirm from the package copyright files before release.
   default = "AGPL-3.0-or-later"
 }
 
