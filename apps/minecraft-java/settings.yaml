@@ -13,7 +13,7 @@ env:
     default: "LATEST"
     required: false
   - name: EULA
-    default: ""
+    default: "TRUE"
     required: true
   - name: MEMORY
     default: "1G"

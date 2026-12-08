@@ -1,5 +1,5 @@
-# Base as used by apps/airsonic-advanced and apps/nzbhydra2 (Java 21 matches the upstream default image).
-FROM ghcr.io/trueforge-org/java21:21.0.8@sha256:5651f46cebe5a42ff069da176dd7ab50f6b050169493fe06ebc1be2fe81cd15e
+# Base as used by apps/metabase and apps/stirling-pdf. Java 25 is needed because the default VERSION=LATEST is a Java 25 build.
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:3db5983d5bd504865ac842efb282bcbdbd286adbc116fc18645ec3c433eba44a
 
 # VERSION is the image release (CalVer tag), matching docker-bake.hcl. The Minecraft version is the ENV VERSION below.
 ARG VERSION
@@ -57,7 +57,7 @@ RUN set -eux; \
 # The Minecraft version (ENV VERSION) is separate from the image release (ARG VERSION).
 ENV TYPE=VANILLA \
     VERSION=LATEST \
-    EULA="" \
+    EULA="TRUE" \
     MEMORY=1G
 
 USER apps
