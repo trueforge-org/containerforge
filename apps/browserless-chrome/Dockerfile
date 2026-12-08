@@ -43,6 +43,14 @@ RUN \
   else \
     PLAYWRIGHT_BROWSERS_PATH=/app/browsers node node_modules/playwright-core/cli.js install chromium firefox webkit; \
   fi && \
+  if [ "${TARGETARCH}" = "amd64" ]; then \
+    echo "**** install google chrome stable (ChromeCDP routes need /usr/bin/google-chrome-stable) ****" && \
+    curl -fsSL -o /tmp/google-chrome-stable.deb \
+      "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb" && \
+    apt-get install -y /tmp/google-chrome-stable.deb && \
+    rm -f /tmp/google-chrome-stable.deb && \
+    google-chrome-stable --version; \
+  fi && \
   npm_config_cache=/tmp/npm npm prune --omit=dev && \
   echo "**** license ****" && \
   mkdir -p /usr/share/licenses/browserless-chrome && \
