@@ -9,10 +9,11 @@ ARG DL_URL=https://mirror2.urbanterror.info/UrbanTerror434_full.zip
 
 USER root
 
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
 # The server binary is x86_64 only (image-all lists linux/amd64 only). Fail early on other architectures.
 RUN test "${TARGETARCH}" = "amd64"
 
-# UNVERIFIED: curl and ca-certificates are assumed to come from the base image. Check with apt-cacher or dpkg -l.
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -27,7 +28,8 @@ RUN curl -fL -o /tmp/UrbanTerror.zip "${DL_URL}" && \
     echo "${SHA256}  /tmp/UrbanTerror.zip" | sha256sum -c - && \
     unzip -q /tmp/UrbanTerror.zip -d /tmp/urt \
         -x "UrbanTerror43/*.exe" "UrbanTerror43/*.i386" "UrbanTerror43/Quake3-UrT.app/*" "UrbanTerror43/Quake3-UrT.x86_64" && \
-    mv /tmp/urt/UrbanTerror43 /app && \
+    mkdir -p /app && \
+    cp -a /tmp/urt/UrbanTerror43/. /app/ && \
     rm -rf /tmp/UrbanTerror.zip /tmp/urt && \
     chown -R root:root /app && \
     chmod -R go-w /app && \
