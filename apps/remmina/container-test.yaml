@@ -4,3 +4,7 @@ timeoutSeconds: 120
 filePaths:
 - /usr/bin/remmina
 - /usr/share/licenses/remmina/LICENSE
+runners:
+- entrypoint: ls
+  cmd: /usr/share/licenses/remmina/
+  expectedOutput: LICENSE
