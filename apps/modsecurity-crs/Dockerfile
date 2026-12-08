@@ -27,7 +27,6 @@ RUN mkdir -p /app/owasp-crs /app/modsecurity /tmp/gnupg \
  && GNUPGHOME=/tmp/gnupg gpg --batch --import /tmp/security.asc \
  && GNUPGHOME=/tmp/gnupg gpg --batch --verify /tmp/crs.tar.gz.asc /tmp/crs.tar.gz \
  && tar -xzf /tmp/crs.tar.gz -C /app/owasp-crs --strip-components=1 \
- && install -D -m 0644 /app/owasp-crs/LICENSE /usr/share/licenses/modsecurity-crs/LICENSE \
  \
  # ModSecurity base config from the packaged recommended file; unicode map kept under /app
  # UNVERIFIED: the packaged paths under /etc/modsecurity on Ubuntu 26.04
