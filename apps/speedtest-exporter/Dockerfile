@@ -3,6 +3,10 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 ARG VERSION
 ARG TARGETARCH
 ARG SPEEDTEST_VERSION=1.2.0
+# renovate: datasource=pypi depName=Flask
+ARG FLASK_VERSION=3.1.2
+# renovate: datasource=pypi depName=Werkzeug
+ARG WERKZEUG_VERSION=3.1.3
 
 ENV \
   SPEEDTEST_PORT=9798 \
@@ -19,6 +23,10 @@ RUN echo "*** Installing Speedtest-Exporter ***" && \
   tar xzf /tmp/src.tar.gz -C /tmp/src --strip-components=1 && \
   cp -a /tmp/src/src/. /app/ && \
   cp /tmp/src/LICENSE /usr/share/licenses/speedtest-exporter/LICENSE && \
+  sed -i \
+    -e "s/^Flask==.*/Flask==${FLASK_VERSION}/" \
+    -e "s/^Werkzeug==.*/Werkzeug==${WERKZEUG_VERSION}/" \
+    /app/requirements.txt && \
   pip install --no-cache-dir -r /app/requirements.txt && \
   rm -f /app/requirements.txt
 
