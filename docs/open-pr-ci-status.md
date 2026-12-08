@@ -26,6 +26,19 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 - **success - Verified:** Build and every Test job succeeded, and the checks exercise the app's real behaviour (HTTP status on a live app, a real health command, or a runner whose output matches expectations).
 - **success - Weak:** Tests pass, but the checks only prove that a port is open, a file exists, an import works or a healthcheck is green. They do not show the software works.
 - **success - Issue:** The logs or config show a real problem: an app error the test ignores, a placeholder or UNVERIFIED check, a check that does not match the app, or a leaked credential.
+- **merged:** The PR was squash-merged. Its CI status was checked at merge, and the previous verdict is kept in the Verdict column.
+- **closed (duplicate):** The PR was closed because another PR covers the same app.
+- **closed (not merged):** The PR was closed without merging.
+- **retry:** A fix has been pushed, or the failure needs a CI rerun before it can be judged. Each row gives the fix, its sha and what was verified.
+- **failed - build:** The image build fails in CI, so no tests run.
+- **failed - lint:** A lint or validation check fails, such as `settings.yaml`, `container-test.yaml`, `docker-bake.hcl`, hadolint or markdownlint.
+- **failed - plan:** The CI plan job fails before any build or test starts.
+- **failed - transient:** The failure is infrastructure noise, such as a registry rate limit, attestation, a cancelled runner or a cache failure. It is expected to pass on rerun.
+- **success - pending log review:** CI is green, but the Test job logs have not been checked against the app yet.
+- **failed - run:** The image builds, but the container crashes, exits or fails its readiness check at runtime in CI.
+- **failed - test:** The container runs, but a `container-test.yaml` assertion fails.
+- **failed - unclear:** The logs do not show the cause of the failure.
+- **still going:** The PR is still in progress, or its CI is still running.
 - Verdicts come from reading each app's `container-test.yaml` and CI test-job logs. Sub-agent TSVs are in `/tmp/verify/result-0*.tsv` and `/tmp/verify/new-result-0*.tsv`.
 - #5362 and #5332 are amd64-only by design, per their `docker-bake.hcl` comments.
 
