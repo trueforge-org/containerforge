@@ -6,8 +6,7 @@ tcp:
 http:
 - port: '8080'
   path: /
-# UNVERIFIED: the server path depends on the zip layout.
 filePaths:
-- /app/livestreamdvr/server
+- /app/livestreamdvr/server/build/server.js
 - /app/venv/bin/python
 - /usr/local/bin/TwitchDownloaderCLI

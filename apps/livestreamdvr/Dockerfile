@@ -1,4 +1,3 @@
-# UNVERIFIED: the Pipfile python_version is not checked. If a dependency rejects 3.15, fall back to python:3.14.8 as apps/changedetection does.
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
@@ -23,7 +22,6 @@ RUN echo "*** Installing build packages ***" && \
     libxslt1-dev && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: the zip layout (built or source). The paths below assume a /tmp/src tree with the Pipfile and server sources.
 RUN echo "*** Downloading LiveStreamDVR ${VERSION} ***" && \
   curl -fsSL -o \
     /tmp/ldvr.zip \
@@ -38,9 +36,10 @@ RUN echo "*** Installing Python dependencies ***" && \
   cd /tmp/src && \
   /app/venv/bin/pipenv requirements > /tmp/requirements.txt && \
   # the Pipfile.lock pins lxml 5.3.0 and pillow 10.4.0 have no cp315 wheels and fail to build from source on Python 3.15 (lxml C API changes, pillow needs libjpeg headers); use the first releases with cp315 wheels for amd64 and arm64
-  sed -i -E 's/^lxml==[^ ;]+/lxml==6.2.1/; s/^pillow==[^ ;]+/pillow==13.0.0/' /tmp/requirements.txt && \
-  grep -E '^(lxml|pillow)==' /tmp/requirements.txt && \
-  /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt
+  # streamlink 7.0.0 requires lxml<6, so it moves to 7.6.0 (lxml<7). vcsi caps pillow below 11, so the lock file, which already lists every package, is installed with --no-deps
+  sed -i -E 's/^lxml==[^ ;]+/lxml==6.2.1/; s/^pillow==[^ ;]+/pillow==13.0.0/; s/^streamlink==[^ ;]+/streamlink==7.6.0/' /tmp/requirements.txt && \
+  grep -E '^(lxml|pillow|streamlink)==' /tmp/requirements.txt && \
+  /app/venv/bin/pip install --no-cache-dir --no-deps -r /tmp/requirements.txt
 
 # TwitchDownloaderCLI, as docker/fetch-tdl.sh does it. No checksum is published in that script.
 RUN echo "*** Installing TwitchDownloaderCLI ${TD_VERSION} ***" && \
@@ -92,6 +91,7 @@ COPY --from=build /usr/local/bin/TwitchDownloaderCLI /usr/local/bin/TwitchDownlo
 
 RUN echo "*** Redirecting data to /config ***" && \
   rm -rf /app/livestreamdvr/data && \
+  mkdir -p /app/livestreamdvr/public && \
   ln -s /config/data /app/livestreamdvr/data && \
   echo "*** Setting permissions ***" && \
   chown -R root:root /app && chmod -R 755 /app
