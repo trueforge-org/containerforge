@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external mariadb; the test checks only that the web port answers and the app files are present.
 # DB-dependency narrowing: requires external mariadb; full functional test not feasible in single-container suite.
 # UNVERIFIED: the HTTP status of / on a fresh /config (installer redirect) is not confirmed. Accept only the status the app
 # really returns after a real run.
