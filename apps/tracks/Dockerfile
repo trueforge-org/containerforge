@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# UNVERIFIED: the Ruby version shipped by ubuntu 26.04 must match the Ruby 3.3 the upstream Gemfile expects.
 # Single stage for this first draft; split into a runtime stage once the package set is verified.
 ENV RAILS_ENV=production \
     RAILS_LOG_TO_STDOUT=1 \
@@ -20,6 +19,7 @@ RUN \
     build-essential \
     git \
     libffi-dev \
+    libmariadb-dev \
     libpq-dev \
     libyaml-dev \
     netcat-openbsd \
