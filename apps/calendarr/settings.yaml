@@ -28,8 +28,7 @@ env:
     default: "AUTO"
     required: false
   - name: DISCORD_WEBHOOK_URL
-    # BLOCKED: upstream exits 1 without a webhook (USE_DISCORD defaults true). See plan section 10.
-    default: ""
+    default: "PLACEHOLDER-set-DISCORD_WEBHOOK_URL"
     required: false
 volumes:
   - path: /config
