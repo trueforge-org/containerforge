@@ -18,11 +18,10 @@ WORKDIR /src
 
 # Download the volsync source at the pinned tag (UNVERIFIED: tarball URL pattern and source tree layout)
 RUN set -eux; \
-    mkdir -p /src/volsync /out/bin /out/licenses/volsync; \
+    mkdir -p /src/volsync /out/bin; \
     curl -fsSL -o /tmp/volsync.tar.gz "https://github.com/backube/volsync/archive/refs/tags/${VERSION}.tar.gz"; \
     tar -xzf /tmp/volsync.tar.gz -C /src/volsync --strip-components=1; \
-    rm -f /tmp/volsync.tar.gz; \
-    cp /src/volsync/LICENSE /out/licenses/volsync/LICENSE
+    rm -f /tmp/volsync.tar.gz
 
 # Operator (manager). UNVERIFIED: main package path at the tag
 RUN set -eux; \
@@ -34,36 +33,28 @@ RUN set -eux; \
     git clone --depth 1 --branch "${RCLONE_VERSION}" https://github.com/rclone/rclone.git /src/rclone; \
     test "$(git -C /src/rclone rev-parse HEAD)" = "${RCLONE_GIT_HASH}"; \
     make -C /src/rclone rclone; \
-    install -m 0755 /src/rclone/rclone /out/bin/rclone; \
-    mkdir -p /out/licenses/third-party/rclone; \
-    cp /src/rclone/COPYING /out/licenses/third-party/rclone/
+    install -m 0755 /src/rclone/rclone /out/bin/rclone
 
 # syncthing mover, pinned by tag and commit hash
 RUN set -eux; \
     git clone --depth 1 --branch "${SYNCTHING_VERSION}" https://github.com/syncthing/syncthing.git /src/syncthing; \
     test "$(git -C /src/syncthing rev-parse HEAD)" = "${SYNCTHING_GIT_HASH}"; \
     cd /src/syncthing; \
-    go run build.go -no-upgrade; \
-    install -m 0755 /src/syncthing/syncthing /out/bin/syncthing; \
-    mkdir -p /out/licenses/third-party/syncthing; \
-    cp /src/syncthing/LICENSE /out/licenses/third-party/syncthing/
+    go run build.go -no-upgrade build; \
+    install -m 0755 /src/syncthing/syncthing /out/bin/syncthing
 
 # diskrsync, pinned by tag and commit hash. UNVERIFIED: upstream repo URL
 RUN set -eux; \
     git clone --depth 1 --branch "${DISKRSYNC_VERSION}" https://github.com/dop251/diskrsync.git /src/diskrsync; \
     test "$(git -C /src/diskrsync rev-parse HEAD)" = "${DISKRSYNC_GIT_HASH}"; \
     cd /src/diskrsync; \
-    go build -ldflags "-s -w" -o /out/bin/diskrsync .; \
-    mkdir -p /out/licenses/third-party/diskrsync; \
-    cp /src/diskrsync/LICENSE /out/licenses/third-party/diskrsync/
+    go build -ldflags "-s -w" -o /out/bin/diskrsync .
 
 # restic mover, built from the copy of restic in the volsync tree. UNVERIFIED: path and build steps at the tag
 RUN set -eux; \
     cd /src/volsync/mover-restic/restic; \
     go run build.go --enable-cgo; \
-    install -m 0755 ./restic /out/bin/restic; \
-    mkdir -p /out/licenses/third-party/restic; \
-    cp ./LICENSE /out/licenses/third-party/restic/
+    install -m 0755 ./restic /out/bin/restic
 
 # diskrsync-tcp helper from the volsync tree. UNVERIFIED: path at the tag
 RUN set -eux; \
@@ -92,7 +83,6 @@ RUN set -eux; \
 
 COPY --from=build /out/manager /manager
 COPY --from=build /out/bin/ /usr/local/bin/
-COPY --from=build /out/licenses/ /usr/share/licenses/volsync/
 
 USER apps
 COPY --chmod=0755 . /
