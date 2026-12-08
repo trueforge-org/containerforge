@@ -5,7 +5,6 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# UNVERIFIED: zerotier-one needs /dev/net/tun and CAP_NET_ADMIN; rootless apps cannot run it (see plan section 9)
 RUN \
   echo "**** add zerotier apt repository ****" && \
   curl -fsSL -o /usr/share/keyrings/zerotier-archive-keyring.asc \
@@ -24,13 +23,17 @@ RUN \
     arm64) arch="aarch64" ;; \
     *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
-  mkdir -p /tmp/ztncui-stage /opt/key-networks/ztncui && \
+  mkdir -p /tmp/ztncui-stage /tmp/ztncui-rootfs /opt/key-networks/ztncui && \
   curl -fL -o \
     /tmp/ztncui-aio.tar.zst \
     "https://github.com/kmahyyg/ztncui-aio/releases/download/v${VERSION}/ztncui-aio-${arch}.tar.zst" && \
   zstd -d -c /tmp/ztncui-aio.tar.zst | tar -x -C /tmp/ztncui-stage && \
-  # UNVERIFIED: tarball layout not inspected; assumes the archive root is the ztncui tree
-  cp -a /tmp/ztncui-stage/. /opt/key-networks/ztncui/ && \
+  echo "**** unpack the OCI image layers from the release ****" && \
+  for layer in $(grep -o '"Layers":\[[^]]*\]' /tmp/ztncui-stage/manifest.json | grep -o 'blobs/sha256/[0-9a-f]*'); do \
+    tar -x -C /tmp/ztncui-rootfs -f "/tmp/ztncui-stage/${layer}"; \
+  done && \
+  cp -a /tmp/ztncui-rootfs/opt/key-networks/ztncui/ztncui /tmp/ztncui-rootfs/opt/key-networks/ztncui/node_modules /opt/key-networks/ztncui/ && \
+  cp -a /tmp/ztncui-rootfs/usr/local/bin/argon2g /tmp/ztncui-rootfs/usr/local/bin/minica /tmp/ztncui-rootfs/usr/local/bin/ztmkworld /usr/local/bin/ && \
   echo "**** link state to config ****" && \
   rm -rf /var/lib/zerotier-one /etc/zt-mkworld /opt/key-networks/ztncui/etc && \
   ln -s /config/zerotier-one /var/lib/zerotier-one && \
