@@ -4,3 +4,8 @@ filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
 - /usr/local/share/steamcmd/steamcmd-init.sh
+
+runners:
+- entrypoint: ls
+  cmd: "/usr/local/share/steamcmd/steamcmd-init.sh"
+  expectedOutput: /usr/local/share/steamcmd/steamcmd-init.sh
