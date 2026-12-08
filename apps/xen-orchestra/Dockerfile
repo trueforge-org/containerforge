@@ -95,12 +95,6 @@ RUN apt-get update && \
 
 COPY --from=build /app/xen-orchestra /app/xen-orchestra
 
-# No LICENSE file exists upstream. AGPL-3.0 text is copied from the system copy if present.
-# UNVERIFIED: the plan suggests fetching the AGPL text from gnu.org with a checksum when the system copy is missing.
-RUN mkdir -p /usr/share/licenses/xen-orchestra && \
-    cp /app/xen-orchestra/README.md /usr/share/licenses/xen-orchestra/README.md && \
-    if [ -f /usr/share/common-licenses/AGPL-3 ]; then cp /usr/share/common-licenses/AGPL-3 /usr/share/licenses/xen-orchestra/LICENSE; fi
-
 RUN mkdir -p /var/lib/xo-server && \
     chown apps:apps /var/lib/xo-server
 
