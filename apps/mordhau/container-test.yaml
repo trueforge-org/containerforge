@@ -3,6 +3,13 @@
 timeoutSeconds: 600
 # Narrowed to file checks: the functional path needs a SteamCMD download from Steam (network, large).
 # No tcp or http probe: the game ports are UDP.
+# start.sh rejects a STEAM_INSTALL_DIR with whitespace before it calls SteamCMD, so this checks that guard without a download.
+runners:
+- entrypoint: /start.sh
+  env:
+    STEAM_INSTALL_DIR: /config/with space
+  expectedOutput: 'ERROR: STEAM_INSTALL_DIR must not contain whitespace.'
+  exitCode: 1
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
