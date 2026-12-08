@@ -1,3 +1,7 @@
+# Node 22 is the version upstream builds and runs with. The python base ships Node 26, which no longer
+# has SlowBuffer, so buffer-equal-constant-time (via jsonwebtoken/jwa) crashes at require time.
+FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS node22
+
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION=1.13.0
@@ -7,13 +11,19 @@ ENV npm_config_cache=/tmp/npm
 
 USER root
 
+# Node 22 lives in /opt/node22, next to the base image's Node 26, and is first on PATH.
+COPY --from=node22 /usr/local/bin/node /opt/node22/bin/node
+COPY --from=node22 /usr/local/lib/node_modules/npm /opt/node22/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /opt/node22/bin/npm \
+ && ln -s ../lib/node_modules/npm/bin/npx-cli.js /opt/node22/bin/npx
+ENV PATH=/opt/node22/bin:${PATH}
+
 # Fetch the source tree of the release tag. It includes reverse-proxy/ (Caddyfiles) and LICENSE.
 RUN mkdir -p /tmp/src \
  && curl -fsSL "https://github.com/stonith404/pingvin-share/archive/refs/tags/v${VERSION}.tar.gz" \
       | tar xz -C /tmp/src --strip-components=1
 
 # Same steps as the upstream builder stages.
-# UNVERIFIED: the Node major in python (upstream uses node:22). Confirm with `node --version` on the first build.
 RUN cd /tmp/src/frontend \
  && npm ci \
  && npm run build \
@@ -40,6 +50,13 @@ ENV NODE_ENV=docker \
     XDG_CONFIG_HOME=/tmp/caddy-config
 
 USER root
+
+# Node 22 for the runtime, same as the build stage.
+COPY --from=node22 /usr/local/bin/node /opt/node22/bin/node
+COPY --from=node22 /usr/local/lib/node_modules/npm /opt/node22/lib/node_modules/npm
+RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /opt/node22/bin/npm \
+ && ln -s ../lib/node_modules/npm/bin/npx-cli.js /opt/node22/bin/npx
+ENV PATH=/opt/node22/bin:${PATH}
 
 # UNVERIFIED: caddy package availability on this base. If it is missing, the routing decision in the PR is open (plan section 10).
 RUN apt-get update \
