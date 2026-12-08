@@ -2,4 +2,7 @@
 # UNVERIFIED: no tcp or http probe until a port is decided (see settings.yaml).
 filePaths:
 - /app/audacity/AppRun   # UNVERIFIED path for AppImage entry point in 4.0.2
-- /usr/share/licenses/audacity/
+runners:
+- entrypoint: ls
+  cmd: /app/audacity/
+  expectedOutput: AppRun
