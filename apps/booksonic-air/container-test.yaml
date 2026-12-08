@@ -10,4 +10,3 @@ http:
   path: /
 filePaths:
 - /app/booksonic-air/booksonic.war
-- /usr/share/licenses/booksonic-air/LICENSE
