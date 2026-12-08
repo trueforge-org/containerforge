@@ -5,9 +5,6 @@ ports:
   - port: 27015
     protocol: udp
     required: true
-  - port: 27015
-    protocol: tcp
-    required: false
 env:
   - name: STEAM_APP_IDS
     # UNVERIFIED: 232370 is the value the TrueCharts chart sets. Confirm it is the HL2:DM dedicated server on Steam before merging.
