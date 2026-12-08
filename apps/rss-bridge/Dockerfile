@@ -52,6 +52,8 @@ RUN \
 # rootless layout: /app is read-only at runtime, state lives in /config
 RUN \
   chown -R apps:apps /app && \
+  rm -rf /app/cache && \
+  ln -sfn /config/cache /app/cache && \
   ln -sfn /config/config.ini.php /app/config.ini.php && \
   ln -sfn /config/whitelist.txt /app/whitelist.txt
 
@@ -60,7 +62,6 @@ USER apps
 COPY --chmod=0755 . /
 
 ENV HOME=/tmp \
-    LD_PRELOAD=/usr/local/lib/curl-impersonate/libcurl-impersonate.so \
     CURL_IMPERSONATE=chrome131
 
 # ports and volumes
