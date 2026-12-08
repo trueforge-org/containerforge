@@ -19,13 +19,16 @@ ENV NEXT_TELEMETRY_DISABLED=1 \
     npm_config_update_notifier=false
 
 # build at image time so the runtime does not need a writable /app
+# the ubuntu base ships a yarn symlink at /usr/local/bin/yarn, so npm needs --force to replace it with the pinned yarn v1; upstream has no packageManager pin and yarn.lock is yarn v1
 RUN echo "*** Installing lingva-translate ${VERSION} ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends nodejs npm && \
+  npm install -g --force yarn@1.22.22 && \
   mkdir -p /tmp/src /app/lingva && \
   curl -fsSL -o /tmp/src.tgz "https://github.com/TheDavidDelta/lingva-translate/archive/${VERSION}.tar.gz" && \
   tar -xzf /tmp/src.tgz -C /tmp/src --strip-components=1 && \
   cd /tmp/src && \
-  # UNVERIFIED: that the repo pins yarn in package.json (packageManager); otherwise install the yarn the lockfile needs
-  corepack enable && \
+  export PATH="/usr/bin:${PATH}" && \
   yarn install --frozen-lockfile && \
   NEXT_PUBLIC_SITE_DOMAIN="${SITE_DOMAIN}" \
   NEXT_PUBLIC_FORCE_DEFAULT_THEME="${FORCE_DEFAULT_THEME}" \
