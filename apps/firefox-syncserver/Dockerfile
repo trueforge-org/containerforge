@@ -24,7 +24,6 @@ RUN apk add --no-cache bash curl libffi libressl libstdc++ mariadb-client postgr
     && pip install --no-cache-dir --upgrade "requests==2.27.1" "urllib3==1.26.20" \
     && pip install --no-cache-dir psycopg2 pymysql \
     && python ./setup.py develop \
-    && cp LICENSE/ \
     && apk del build-dependencies \
     && addgroup -g 568 apps \
     && adduser -u 568 -G apps -h /config -s /bin/bash -D apps \
