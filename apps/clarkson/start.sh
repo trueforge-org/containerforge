@@ -9,7 +9,7 @@ if [[ -z "${MYSQL_PASSWORD:-}" ]]; then
   echo "clarkson: MYSQL_PASSWORD is not set, database access will fail" >&2
 fi
 
-# UNVERIFIED: FLYWAY_* env vars are honoured by the bundled flyway, so the password stays off argv
+# FLYWAY_* env vars keep the password off argv
 export FLYWAY_USER="${MYSQL_USERNAME}"
 export FLYWAY_PASSWORD="${MYSQL_PASSWORD:-}"
 export FLYWAY_URL="jdbc:mysql://${MYSQL_HOST}"
