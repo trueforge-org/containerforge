@@ -45,7 +45,6 @@ RUN curl -fsSL -o /tmp/pcre.tar.bz2 "https://ftp.exim.org/pub/pcre/pcre-8.45.tar
 
 ENV PATH="/opt/nim/bin:/root/.nimble/bin:${PATH}"
 
-# UNVERIFIED: the source archive has no published checksum. The commit SHA in VERSION is the pin.
 RUN mkdir -p /tmp/src \
     && curl -fsSL -o /tmp/nitter.tar.gz "https://github.com/zedeus/nitter/archive/${VERSION}.tar.gz" \
     && tar -xzf /tmp/nitter.tar.gz -C /tmp/src --strip-components=1 \
