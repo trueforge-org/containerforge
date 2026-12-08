@@ -20,7 +20,7 @@ RUN echo "*** Installing runtime packages ***" && \
     libva-drm2 && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: no checksum is published, and the tarball's top-level layout is not confirmed.
+# UNVERIFIED: no checksum is published upstream.
 RUN echo "*** Installing ErsatzTV ${VERSION} ***" && \
   case "${TARGETARCH}" in \
     amd64) ETV_ARCH=x64 ;; \
@@ -30,7 +30,7 @@ RUN echo "*** Installing ErsatzTV ${VERSION} ***" && \
   mkdir -p /app && \
   curl -fsSL -o /tmp/ersatztv.tar.gz \
     "https://github.com/ErsatzTV/ErsatzTV/releases/download/v${VERSION}/ErsatzTV-v${VERSION}-linux-${ETV_ARCH}.tar.gz" && \
-  tar xzf /tmp/ersatztv.tar.gz -C /app && \
+  tar xzf /tmp/ersatztv.tar.gz -C /app --strip-components=1 && \
   chmod 0755 /app/ErsatzTV && \
   mkdir -p /usr/share/licenses/ersatztv && \
   curl -fsSL -o /usr/share/licenses/ersatztv/LICENSE \
