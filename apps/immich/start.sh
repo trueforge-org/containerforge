@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-: "${DB_PASSWORD:?DB_PASSWORD must be set}"
+: "${DB_PASSWORD:=PLACEHOLDER-set-a-real-db-password}"
 
 mkdir -p /config/data /tmp/immich
 
