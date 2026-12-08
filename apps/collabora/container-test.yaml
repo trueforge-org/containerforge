@@ -9,4 +9,4 @@ http:
   path: /hosting/discovery
 filePaths:
 - /usr/bin/coolwsd
-- /usr/share/licenses/collabora
+- /etc/coolwsd/coolwsd.xml

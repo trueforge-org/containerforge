@@ -39,8 +39,6 @@ RUN set -eux; \
     for f in /usr/bin/coolforkit-caps /usr/bin/coolmount; do \
         if [ -e "$f" ]; then setcap -r "$f"; fi; \
     done; \
-    mkdir -p /usr/share/licenses/collabora; \
-    cp /usr/share/doc/coolwsd/copyright /usr/share/licenses/collabora/COPYRIGHT; \
     apt-get clean; \
     rm -rf /var/lib/apt/lists/* /tmp/*
 
