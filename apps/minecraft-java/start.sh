@@ -17,11 +17,22 @@ export TMPDIR=/tmp
 
 cd /config
 
-# UNVERIFIED: the server jar download (TYPE / VERSION via mc-image-helper) is not ported in this draft.
-# The upstream scripts were not read; see plan.md sections 7 and 10. Until then the jar must already be in /config.
-if [[ ! -f /config/server.jar ]]; then
-    echo "server.jar is missing from /config. The download step is not implemented in this draft." >&2
+if [[ "${TYPE:-VANILLA}" != "VANILLA" ]]; then
+    echo "TYPE=${TYPE} is not supported by this image. Only TYPE=VANILLA is available." >&2
     exit 1
 fi
 
-exec java -Xms"${MEMORY}" -Xmx"${MEMORY}" -jar /config/server.jar nogui
+# Download or update the vanilla server jar into /config with mc-image-helper (shipped in this image).
+install_args=(install-vanilla --output-directory=/config --results-file=/tmp/install-vanilla.results)
+if [[ "${VERSION:-LATEST}" != "LATEST" ]]; then
+    install_args+=("--version=${VERSION}")
+fi
+mc-image-helper "${install_args[@]}"
+
+server_jar=$(sed -n 's/^SERVER="\(.*\)"$/\1/p' /tmp/install-vanilla.results)
+if [[ -z "${server_jar}" || ! -f "${server_jar}" ]]; then
+    echo "mc-image-helper did not produce a server jar in /config." >&2
+    exit 1
+fi
+
+exec java -Xms"${MEMORY}" -Xmx"${MEMORY}" -jar "${server_jar}" nogui
