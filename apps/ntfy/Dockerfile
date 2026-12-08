@@ -13,13 +13,13 @@ RUN echo "*** Installing ntfy ***" && \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   base="https://github.com/binwiederhier/ntfy/releases/download/v${VERSION}" && \
-  curl -fsSL -o /tmp/ntfy.tar.gz \
+  curl -fsSL -o "/tmp/ntfy_${VERSION}_linux_${TARGETARCH}.tar.gz" \
     "${base}/ntfy_${VERSION}_linux_${TARGETARCH}.tar.gz" && \
   curl -fsSL -o /tmp/checksums.txt \
     "${base}/checksums.txt" && \
   (cd /tmp && grep " ntfy_${VERSION}_linux_${TARGETARCH}\.tar\.gz\$" checksums.txt | sha256sum -c -) && \
   mkdir -p /tmp/ntfy && \
-  tar xzf /tmp/ntfy.tar.gz --strip-components=1 -C /tmp/ntfy && \
+  tar xzf "/tmp/ntfy_${VERSION}_linux_${TARGETARCH}.tar.gz" --strip-components=1 -C /tmp/ntfy && \
   install -m 0755 /tmp/ntfy/ntfy /app/ntfy && \
   mkdir -p /usr/share/licenses/ntfy && \
   cp /tmp/ntfy/LICENSE /usr/share/licenses/ntfy/LICENSE && \
