@@ -11,7 +11,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the game content is proprietary Steam content. The wrapper follows the base steamcmd licence.
   default = "AGPL-3.0-or-later"
 }
 

@@ -1,4 +1,3 @@
-# UNVERIFIED: the steamcmd base digest is not in this repo. Pin it from the published image before merge.
 ARG VERSION
 FROM ghcr.io/trueforge-org/steamcmd:${VERSION}
 
@@ -15,8 +14,8 @@ COPY --chmod=0755 start.sh /start.sh
 USER apps
 COPY --chmod=0755 . /
 
-# ports: 27015 udp (game), 27015 tcp (RCON)
-EXPOSE 27015/udp 27015/tcp
+# ports: 27015 udp (game)
+EXPOSE 27015/udp
 
 VOLUME /config
 

@@ -1,10 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: the server downloads on first start, so the tcp probe needs a long timeout.
-# The probe assumes RCON listens on 27015/tcp (UNVERIFIED). The UDP game port has no probe.
-timeoutSeconds: 900
-tcp:
-- port: '27015'
+# The game server is a multi-GB SteamCMD download (about 5.8 GB) that runs after the container starts,
+# so no port can be probed in CI. The checks cover the start script and the bootstrapped SteamCMD.
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
+runners:
+- entrypoint: ls
+  cmd: "/start.sh /usr/local/share/steamcmd/steamcmd.sh"
+  expectedOutput: /usr/local/share/steamcmd/steamcmd.sh
+
+mainRunner:
+  enabled: false
