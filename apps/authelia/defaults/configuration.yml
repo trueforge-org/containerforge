@@ -9,6 +9,9 @@ identity_validation:
     jwt_secret: 'AUTHELIA_GENERATED_JWT_SECRET'
 session:
   secret: 'AUTHELIA_GENERATED_SESSION_SECRET'
+  cookies:
+    - domain: 'example.com'
+      authelia_url: 'https://auth.example.com'
 storage:
   encryption_key: 'AUTHELIA_GENERATED_STORAGE_KEY'
   local:
@@ -20,4 +23,4 @@ notifier:
   filesystem:
     filename: '/config/notification.txt'
 access_control:
-  default_policy: 'deny'
+  default_policy: 'two_factor'
