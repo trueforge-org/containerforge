@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires an external mariadb; the test checks only the tcp port and health endpoint on 5198 and the binary, wwwroot and license files.
 # The health endpoint without MariaDB is UNVERIFIED. If the app fails without the DB, the DB-dependency rule
 # in the build-test protocol applies and the narrowed comment must be added (plan section 8).
 timeoutSeconds: 240

@@ -3,9 +3,9 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the v${VERSION} source tarball. Not published upstream: compute it once and pin it before the first build.
-# Empty on purpose, so the build fails closed until it is set (UNVERIFIED value).
-ARG SOURCE_SHA256=
+# sha256 of the v${VERSION} source tarball. Not published upstream: computed from the GitHub tag archive.
+# Must be updated together with VERSION in docker-bake.hcl.
+ARG SOURCE_SHA256=0237fda55b0f40588bc3b0d30c068e98706d4f708a2f666d862953440855be4b
 USER root
 
 ENV DOTNET_CLI_HOME=/tmp \
