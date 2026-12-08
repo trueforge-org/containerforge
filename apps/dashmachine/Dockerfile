@@ -15,11 +15,18 @@ RUN echo "*** Installing DashMachine ${VERSION} ***" && \
   curl -fL -o /tmp/dashmachine.tar.gz \
     "https://github.com/rmountjoy92/DashMachine/archive/refs/tags/${VERSION}.tar.gz" && \
   tar xzf /tmp/dashmachine.tar.gz -C /app/dashmachine --strip-components=1 && \
-  sed -i 's/^htmlmin$/htmlmin2==0.1.13/' /app/dashmachine/requirements.txt && \
+  sed -i -e 's/^htmlmin$/htmlmin2==0.1.13/' -e 's/^Flask-Caching$/Flask-Caching==2.4.1/' /app/dashmachine/requirements.txt && \
   /app/venv/bin/pip install -U --no-cache-dir -r /app/dashmachine/requirements.txt && \
   /app/venv/bin/pip install -U --no-cache-dir gunicorn && \
   rm -rf /app/dashmachine/dashmachine/user_data && \
   ln -s /config/user_data /app/dashmachine/dashmachine/user_data && \
+  ln -s /config /app/dashmachine/instance && \
+  sed -i 's/^dashmachine_init()$/with app.app_context():\n    dashmachine_init()/' /app/dashmachine/wsgi.py && \
+  ln -s /app/dashmachine/dashmachine/user_data/backgrounds /app/dashmachine/dashmachine/static/images/backgrounds && \
+  ln -s /app/dashmachine/dashmachine/user_data/icons /app/dashmachine/dashmachine/static/images/icons && \
+  mkdir -p /app/dashmachine/seed && \
+  mv /app/dashmachine/dashmachine/static/images/apps /app/dashmachine/seed/apps && \
+  ln -s /config/user_data/apps /app/dashmachine/dashmachine/static/images/apps && \
   mkdir -p /usr/share/licenses/dashmachine && \
   cp /app/dashmachine/License.md /usr/share/licenses/dashmachine/License.md && \
   echo "*** Cleaning Up ***" && \

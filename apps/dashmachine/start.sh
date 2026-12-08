@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-mkdir -p /config/user_data
+mkdir -p /config/user_data/apps /config/user_data/backgrounds /config/user_data/icons
+cp -r --update=none /app/dashmachine/seed/apps/. /config/user_data/apps/
 
 cd /app/dashmachine || exit 1
 
