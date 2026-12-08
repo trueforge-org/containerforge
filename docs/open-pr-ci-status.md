@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 330 |
+| retry | 360 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 59 |
-| failed - test | 7 |
+| failed - run | 32 |
+| failed - test | 4 |
 | failed - unclear | 0 |
 | still going | 0 |
 
