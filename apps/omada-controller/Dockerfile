@@ -27,19 +27,14 @@ RUN set -eux; \
     curl -fsSL -o /tmp/mongodb.tgz "${mongo_url}"; \
     echo "$(curl -fsSL "${mongo_url}.sha256" | cut -d ' ' -f 1)  /tmp/mongodb.tgz" | sha256sum -c -; \
     tar -xzf /tmp/mongodb.tgz -C /usr/local/bin --strip-components=2 --wildcards '*/bin/mongod'; \
-    mkdir -p /usr/share/licenses/mongodb; \
-    tar -xzf /tmp/mongodb.tgz -C /usr/share/licenses/mongodb --strip-components=1 --wildcards '*/LICENSE-Community.txt' '*/MPL-2' '*/THIRD-PARTY-NOTICES'; \
     mongod --version; \
     echo "**** install Omada Network Application ${VERSION} ****"; \
     curl -fsSL -o /tmp/omada.tgz "${OMADA_URL}"; \
     echo "${OMADA_SHA256}  /tmp/omada.tgz" | sha256sum -c -; \
-    mkdir -p /tmp/omada-src /app/omada /usr/share/licenses/omada-controller; \
+    mkdir -p /tmp/omada-src /app/omada; \
     tar -xzf /tmp/omada.tgz -C /tmp/omada-src; \
     src="$(echo /tmp/omada-src/Omada_Network_Application_*)"; \
     cp -a "${src}/bin" "${src}/data" "${src}/lib" "${src}/properties" /app/omada/; \
-    for f in "${src}"/LICENSE* "${src}"/EULA*; do \
-        if [ -f "$f" ]; then cp "$f" /usr/share/licenses/omada-controller/; fi; \
-    done; \
     mv /app/omada/properties /app/omada/properties.defaults; \
     tar -czf /app/omada/data-html.tar.gz -C /app/omada/data html; \
     rm -rf /app/omada/data; \

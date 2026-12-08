@@ -15,7 +15,6 @@ tcp:
 - port: '29816'
 - port: '29817'
 filePaths:
-- /app/omada/lib
+- /app/omada/bin/control.sh
 - /usr/local/bin/mongod
-- /usr/share/licenses/mongodb/LICENSE-Community.txt
 - /start.sh
