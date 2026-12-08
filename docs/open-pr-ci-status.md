@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 360 |
+| retry | 367 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 32 |
-| failed - test | 4 |
+| failed - run | 26 |
+| failed - test | 3 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -686,6 +686,13 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5596 | strapi | retry | Fix pushed 2026-12-08 (b050b81dd): Unverified: libatomic1 added. Build passes; probe never reached readiness in 4 min. |
 | #5604 | universal-media-server | retry | Fix pushed 2026-12-08 (b876f28a9): Partial: runs from /app/ums; web UI 200. tcp 5001 still refused on 127.0.0.1 (container IP bind). CI red. |
 | #5856 | archivebox | retry | Fix pushed 2026-12-08 (5f8308681): HEALTHCHECK added, sqlite search default, UNVERIFIED test comments removed. Probe healthy, /health/ 200. arm64 not verified. PR notes must mention the search-backend default change. |
+| #5854 | anything-llm | retry | Fix pushed 2026-12-08 (2949c5d07). Not built or run here. |
+| #5725 | browserless-chrome | retry | Fix pushed 2026-12-08 (039ff92db): google-chrome installed on amd64 only. Not built or run here. |
+| #5682 | retrobot | retry | Fix pushed 2026-12-08 (e562d6303): container-test.yaml only. Exec and log checks replace the live-process check, per the token rule. Not built or run here. |
+| #5673 | minecraft-java | retry | Fix pushed 2026-12-08 (e6aaf95c4): EULA=TRUE default, Java 25 base, mc-image-helper. Not built or run here. |
+| #5508 | dashmachine | retry | Fix pushed 2026-12-08 (2695320d7): Flask-Caching pinned to 2.4.1, instance and image dirs linked to /config. Probe on read-only rootfs with empty /config: Listening on 5000, healthy, no tracebacks. arm64 not built, forgetool not run. |
+| #5846 | doublecommander | retry | Fix pushed 2026-12-08 (c946ac275): runs on Xvfb with noVNC, --config-dir=/config/doublecmd. Not built or run here. |
+| #5356 | shortipy | retry | Fix pushed 2026-12-08 (3348c147f): tcp section moved before http in container-test.yaml, which works around the healthcheck.sh BASH_REMATCH bug. The shared healthcheck.sh bug is still open. Not built here. |
 
 
 ## closed (not merged)
@@ -715,31 +722,25 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5511 feat(emby-sync): add emby-sync image — failing: Build Success, Build emby-sync / Gate, Build emby-sync / Test (linux/amd64), Build emby-sync / Test (linux/arm64) — run (high): "Usage: flask ... Error: No such command 'db'." (container exited with code 2)
 - #5491 feat(adguard-home): add adguard-home image — failing: Build Success, Build adguard-home / Gate, Build adguard-home / Test (linux/amd64), Build adguard-home / Test (linux/arm64) — run (high): "[error] this is the first launch of adguard home; you must run it as administrator."; container exited with code 1
 - #5938 feat(ztcuui-aio): add ztcuui-aio image — failing: Build ztcuui-aio / Test (linux/amd64), Build ztcuui-aio / Test (linux/arm64), Build ztcuui-aio / Gate — run (high): "zerotier-one: must be run as root (uid 0)"; container exited with code 1
-- #5854 feat(anything-llm): add anything-llm image — failing: Build anything-llm / Test (linux/amd64), Build anything-llm / Test (linux/arm64), Build anything-llm / Gate — run (high): TypeError: Cannot read properties of undefined (reading 'prototype') in buffer-equal-constant-time; Node.js exits
 - #5818 feat(splunk): add splunk image — failing: Build splunk / Test (linux/amd64), Build splunk / Gate — run (high): Splunk needs SPLUNK_START_ARGS=--accept-license and SPLUNK_PASSWORD to start
 - #5815 feat(slink): add slink image — failing: Build slink / Test (linux/amd64), Build slink / Test (linux/arm64), Build slink / Gate — run (high): "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/app/client/index.js'" both arches
 - #5805 feat(proxmox-backup-server): add proxmox-backup-server image — failing: Build proxmox-backup-server / Test (linux/amd64), Build proxmox-backup-server / Test (linux/arm64), Build proxmox-backup-server / Gate — run (high): "/start.sh: 24: proxmox-backup-api: not found" and "proxmox-backup-proxy: not found"
 - #5790 feat(onlyoffice-document-server): add onlyoffice-document-server image — failing: Build onlyoffice-document-server / Test (linux/amd64), Build onlyoffice-document-server / Test (linux/arm64), Build onlyoffice-document-server / Gate — run (high): "cp: cannot open '/etc/onlyoffice/documentserver/default.json' for reading: Permission denied" (container exited with code 1)
 - #5782 feat(nginx-proxy-manager): add nginx-proxy-manager image — failing: Build nginx-proxy-manager / Test (linux/amd64), Build nginx-proxy-manager / Test (linux/arm64), Build nginx-proxy-manager / Gate — run (high): nginx: [emerg] "daemon" directive is duplicate in /etc/nginx/nginx.conf:2; container exited with code 1
 - #5738 feat(docuseal): add docuseal image — failing: Build docuseal / Test (linux/amd64), Build docuseal / Test (linux/arm64), Build docuseal / Gate — run (high): "Unable to load application: ActiveRecord::StatementInvalid: SQLite3::SQLException: unrecognized token" then bundler trace; exit 1
-- #5725 feat(browserless-chrome): add browserless-chrome image — failing: Build browserless-chrome / Test (linux/amd64), Build browserless-chrome / Gate — run (high): Couldn't load route /chrome/bql due to missing browser binary for ChromeCDP; process finished and exited
 - #5715 feat(acestream): add acestream image — failing: Build acestream / Test (linux/amd64), Build acestream / Gate — run (high): "/start.sh: line 29: gunicorn: command not found"; container exited code 127
 - #5688 feat(smtp-relay): add smtp-relay image — failing: Build smtp-relay / Test (linux/amd64), Build smtp-relay / Test (linux/arm64), Build smtp-relay / Gate — run (high): exim: permission denied; not admin; container exited with code 1
-- #5682 feat(retrobot): add retrobot image — failing: Build retrobot / Test (linux/amd64), Build retrobot / Test (linux/arm64), Build retrobot / Gate — run (high): "/start.sh: line 5: DISCORD_TOKEN: DISCORD_TOKEN is required (the Discord bot token)"
-- #5673 feat(minecraft-java): add minecraft-java image — failing: Build minecraft-java / Test (linux/amd64), Build minecraft-java / Test (linux/arm64), Build minecraft-java / Gate — run (medium): arm64: "The Minecraft EULA is not accepted. Set EULA=TRUE"; amd64 log has only a registry EOF during manifest pull
-- #5579 feat(red-discordbot): add red-discordbot image — failing: Build red-discordbot / Test (linux/amd64), Build red-discordbot / Test (linux/arm64), Build red-discordbot / Gate — run (high): redbot: error: unrecognized arguments: --data-path /config/data
+- #5579 feat(red-discordbot): add red-discordbot image — failing: Build red-discordbot / Test (linux/amd64), Build red-discordbot / Test (linux/arm64), Build red-discordbot / Gate — run (high): redbot: error: unrecognized arguments: --data-path /config/data Local commit 4b62a8622 is not pushed: the push was denied by the auto-mode classifier.
 - #5569 feat(plant-it): add plant-it image — failing: Build plant-it / Test (linux/amd64), Build plant-it / Test (linux/arm64), Build plant-it / Gate — run (high): Java MySQL connection failure stack traces; container exited with code 1
 - #5542 feat(mailpile): add mailpile image — failing: Build mailpile / Test (linux/amd64), Build mailpile / Test (linux/arm64), Build mailpile / Gate — run (high): Python "SyntaxError: invalid syntax" traceback at startup; container exited code 1
 - #5534 feat(joplin-server): add joplin-server image — failing: Build joplin-server / Test (linux/amd64), Build joplin-server / Test (linux/arm64), Build joplin-server / Gate — run (high): "command not found: pm2" then exit on both arches
-- #5508 feat(dashmachine): add dashmachine image — failing: Build dashmachine / Test (linux/amd64), Build dashmachine / Test (linux/arm64), Build dashmachine / Gate — run (high): gunicorn "Worker failed to boot"; Shutting down: Master; container exited with code 3
 - #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
 - #5400 feat(avorion): add avorion image — failing: Build avorion / Test (linux/amd64), Build avorion / Gate — run (high): "Error: Avorion Steam app id is not verified yet; refusing to start."; container exited with code 1
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
 - #5839 feat(zoneminder): add zoneminder image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8080/tcp) — run (high): "cp: cannot open '/usr/share/zoneminder/conf.d-default/01-system-paths.conf' for reading: Permission denied"; exit 1
 - #5893 feat(neverwinternights-ee): add neverwinternights-ee image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): neverwinternights-ee: server binary not packaged in this draft; container exited code 1
-- #5846 feat(doublecommander): add doublecommander image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp) — run (high): "./doublecmd: error while loading shared libraries: libgtk-x11-2.0.so.0: cannot open shared object file" (exit 127)
-- #5785 feat(notea): add notea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp, 9000/tcp) — run (high): Node require error in /app/notea/next.config.js, then "Exiting on signal: TERMINATED" (container exited with code 1)
+- #5785 feat(notea): add notea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp, 9000/tcp) — run (high): Node require error in /app/notea/next.config.js, then "Exiting on signal: TERMINATED" (container exited with code 1) Local commit f071550e1 is not pushed yet (DNS failure on push earlier), and GET / returns 307 where the test expects 200.
 - #5768 feat(kerio-connect): add kerio-connect image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 110/tcp, 143/tcp, 25/tcp, 4040/tcp, 443/tcp, 465/tcp, 587/tcp, 80/tcp, 993/tcp, 995/tcp) — run (high): "cp: cannot open '/usr/share/kerio-connect-dist/./GFIAgent/GFIAgentInstaller' for reading: Permission denied"; exit 1
 - #5736 feat(docker): add docker image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 2376/tcp) — run (high): rootlesskit: failed to start the child: fork/exec operation not permitted; container exited code 1
 
@@ -747,7 +748,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 
 The app runs: its container logs show it starting and serving (or waiting for a service it should reach), but the test or healthcheck fails.
 
-- #5356 feat(shortipy): add shortipy image — failing: Build Success, Build shortipy / Gate, Build shortipy / Test (linux/amd64), Build shortipy / Test (linux/arm64) — test (medium): uWSGI spawned workers; GET / => generated 4222 bytes (HTTP/1.1 200); wait failed on port 4321
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate — test (medium): HTTP GET / on 8080 expected 200, last observed 500; app serving but DB connection errors in log
 - #5611 feat(wordpress): add wordpress image — failing: Build wordpress / Test (linux/amd64), Build wordpress / Test (linux/arm64), Build wordpress / Gate — test (medium): App returns "GET / 500" repeatedly; then "health wait docker healthcheck: context deadline exceeded"
 - #5543 feat(maloja): add maloja image — failing: Build maloja / Test (linux/amd64), Build maloja / Test (linux/arm64), Build maloja / Gate — test (medium): arm64: Maloja Listening on *:42010 and running; health wait context deadline exceeded (amd64 log empty)
