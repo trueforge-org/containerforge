@@ -10,4 +10,3 @@ http:
   path: /healthz
 filePaths:
 - /app/external-dns
-- /usr/share/licenses/external-dns/LICENSE
