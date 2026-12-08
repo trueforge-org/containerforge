@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 # UNVERIFIED: no digest pin yet. Add the steamcmd image digest once it is confirmed.
 
 ARG VERSION
@@ -26,7 +26,7 @@ ENV \
 USER apps
 COPY --chmod=0755 . /
 
-EXPOSE 27015/udp 27015/tcp
+EXPOSE 27015/udp
 
 VOLUME /config
 WORKDIR /config
