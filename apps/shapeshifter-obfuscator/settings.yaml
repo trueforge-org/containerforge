@@ -9,6 +9,13 @@ env:
   - name: TZ
     default: "Etc/UTC"
     required: false
+  # PLACEHOLDER: replace with your own secret. Used as the shadow transport password.
+  - name: SHADOW_PASSWORD
+    default: "PLACEHOLDER-change-me"
+    required: true
+  - name: SHADOW_CIPHER
+    default: "DarkStar"
+    required: false
 volumes:
   - path: /config
     required: true

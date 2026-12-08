@@ -18,10 +18,18 @@ RUN set -eux; \
         https://github.com/OperatorFoundation/shapeshifter-dispatcher /src/shapeshifter-dispatcher; \
     test "$(git -C /src/shapeshifter-dispatcher rev-parse HEAD)" = "401e1869e211f3dfbf627cd5e4d327ad3f91ea67"
 
+# v3.0.1 transparent TCP server calls serverHandler with a nil connection when the shadow handshake fails
+# (any plain TCP connect, including the readiness probe), and then panics. Skip nil connections. Fail the build if the patch does not apply.
+RUN set -eux; \
+    f=/src/shapeshifter-dispatcher/modes/transparent_tcp/transparent_tcp.go; \
+    sed -i 's|^func serverHandler(name string, remote net.Conn, info \*pt.ServerInfo) {$|&\n\tif remote == nil {\n\t\treturn\n\t}|' "$f"; \
+    grep -q '^	if remote == nil {$' "$f"
+
 # UNVERIFIED: main package assumed at the repo root, as the upstream Dockerfile builds it (go build && go install).
+# Tag v3.0.1 ships no go.sum, so -mod=mod lets go add the missing checksums for the pinned go.mod versions (verified via GOSUMDB).
 RUN set -eux; \
     cd /src/shapeshifter-dispatcher; \
-    CGO_ENABLED=0 GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" \
+    GOFLAGS=-mod=mod CGO_ENABLED=0 GOARCH="${TARGETARCH}" go build -trimpath -ldflags="-s -w" \
         -o /out/shapeshifter-dispatcher .; \
     rm -rf /tmp/go-cache /tmp/go
 
