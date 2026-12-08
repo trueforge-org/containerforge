@@ -3,12 +3,12 @@
 FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 ARG VERSION
-# UNVERIFIED: the exact Ubuntu 26.04 apt version of prusa-slicer, from `apt-cache policy prusa-slicer`. Empty fails the build on purpose.
 ARG PACKAGE_VERSION
 USER root
 
 # hadolint ignore=DL3008,DL3015
-RUN test "${PACKAGE_VERSION%%-*}" = "${VERSION}" && \
+# Debian versions carry "+dfsg" before the "-revision", so strip both "+" and "-" to compare the upstream version.
+RUN test "${PACKAGE_VERSION%%[+-]*}" = "${VERSION}" && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
         "prusa-slicer=${PACKAGE_VERSION}" && \

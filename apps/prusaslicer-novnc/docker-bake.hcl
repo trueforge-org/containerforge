@@ -11,8 +11,8 @@ variable "VERSION" {
 }
 
 variable "PACKAGE_VERSION" {
-  // UNVERIFIED: exact apt version, must start with VERSION. Empty fails the build on purpose.
-  default = ""
+  // Exact resolute (Ubuntu 26.04) apt version of prusa-slicer, checked against the archive Packages index. Must start with VERSION.
+  default = "2.9.4+dfsg-4"
 }
 
 variable "LICENSE" {
