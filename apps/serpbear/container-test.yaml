@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/server.js
 - /app/cron.js
-- /usr/share/licenses/serpbear/LICENSE
