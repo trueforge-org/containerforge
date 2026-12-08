@@ -2,7 +2,7 @@
 
 timeoutSeconds: 240
 tcp:
-- port: '5000'
+- port: '19200'
 # UNVERIFIED: the root path may redirect (EULA or login). Confirm the probe shape before adding an http check.
 filePaths:
 - /app/fileflows/Server/FileFlows.Server.dll

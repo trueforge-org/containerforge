@@ -2,7 +2,7 @@
 schema_version: 1
 upstream_env_url: "https://fileflows.com/"
 ports:
-  - port: 5000
+  - port: 19200
     protocol: tcp
     required: false
 env:
