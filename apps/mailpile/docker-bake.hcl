@@ -14,7 +14,6 @@ variable "MAILPILE_SHA256" {
   default = "db4ee7d43b049fe8ffbd99225e9be7c9d66258bb7d30636c3361de1f2a08e0e0"
 }
 
-// UNVERIFIED: AGPLv3 per the upstream repo (COPYING.md); confirm -only or -or-later.
 variable "LICENSE" {
   default = "AGPL-3.0-only"
 }
