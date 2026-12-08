@@ -72,8 +72,7 @@ COPY --from=build --chown=apps:apps /app/misskey /app/misskey
 
 # Drive files go to /config (persistent). /app stays read-only at runtime.
 RUN rm -rf /app/misskey/files && \
-  ln -s /config/files /app/misskey/files && \
-  install -D /app/misskey/LICENSE /usr/share/licenses/misskey/LICENSE
+  ln -s /config/files /app/misskey/files
 
 USER apps
 COPY --chmod=0755 . /

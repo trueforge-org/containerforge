@@ -6,10 +6,9 @@ tcp:
 - port: '3000'
 filePaths:
 - /app/misskey/package.json
-- /app/misskey/built
+- /app/misskey/built/meta.json
 - /app/misskey/packages/backend/built/entry.js
 - /app/misskey/scripts/start.mjs
-- /usr/share/licenses/misskey/LICENSE
 runners:
 - entrypoint: node --version
 - entrypoint: test -x /usr/bin/ffmpeg

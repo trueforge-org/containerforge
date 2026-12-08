@@ -10,8 +10,8 @@ variable "VERSION" {
 }
 
 variable "SRC_SHA256" {
-  // UNVERIFIED: fill in the sha256 of the 2026.11.1 tag tarball before building. Bump by hand with VERSION.
-  default = ""
+  // sha256 of https://github.com/misskey-dev/misskey/archive/refs/tags/2026.11.1.tar.gz (computed locally; GitHub publishes no checksum). Bump by hand with VERSION.
+  default = "66a1eb8f952f073090fbb05335b234bdc1f874696c0e00dca337fe7c47a8a4d4"
 }
 
 variable "LICENSE" {
