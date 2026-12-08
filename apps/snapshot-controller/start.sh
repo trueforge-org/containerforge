@@ -9,5 +9,5 @@ if [[ -n "${LEADER_ELECTION_NAMESPACE:-}" ]]; then
   args+=("--leader-election-namespace=${LEADER_ELECTION_NAMESPACE}")
 fi
 
-cd /app/snapshot-controller
+cd /app/snapshot-controller || exit 1
 exec /app/snapshot-controller/snapshot-controller "${args[@]}"
