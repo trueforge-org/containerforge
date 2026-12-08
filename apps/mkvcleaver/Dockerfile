@@ -26,7 +26,8 @@ COPY --from=mkvcleaver-src /opt/autoit /opt/autoit
 ENV HOME=/config \
   WINEPREFIX=/tmp/wine \
   WINEDEBUG=-all \
-  DISPLAY=:0
+  DISPLAY=:0 \
+  WINEDLLOVERRIDES="mscoree,mshtml="
 
 USER apps
 COPY --chmod=0755 . /
