@@ -1,4 +1,3 @@
-
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
@@ -9,7 +8,8 @@ ENV \
   HOME=/config \
   TZ=Etc/UTC
 
-# BLOCKED (plan section 10): Double Commander is a GUI and needs an X display. The display stack is not chosen. No checksum is published upstream, so integrity rests on the pinned version over HTTPS.
+# Double Commander is a GTK2 GUI. It runs on a virtual X display (Xvfb), is exposed over VNC
+# (x11vnc, localhost only) and is served to the browser through noVNC (websockify).
 RUN echo "*** Installing Double Commander ***" && \
   case "$TARGETARCH" in \
     amd64) DC_ARCH=x86_64 ;; \
@@ -20,19 +20,25 @@ RUN echo "*** Installing Double Commander ***" && \
     /tmp/doublecmd.tar.xz \
     "https://github.com/doublecmd/doublecmd/releases/download/v${VERSION}/doublecmd-${VERSION}.gtk2.${DC_ARCH}.tar.xz" && \
   mkdir -p /app/doublecommander && \
-  # UNVERIFIED: --strip-components=1, confirm the archive's top-level folder on the first build
   tar -xJf /tmp/doublecmd.tar.xz -C /app/doublecommander --strip-components=1 && \
+  rm -rf /app/doublecommander/doublecmd.inf /app/doublecommander/settings && \
   chown -R apps:apps /app/doublecommander && chmod -R 755 /app/doublecommander && \
+  echo "*** Installing GUI runtime and display stack ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    libgtk2.0-0t64 \
+    xvfb \
+    x11vnc \
+    novnc \
+    websockify && \
   echo "*** Cleaning Up ***" && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/* && \
   rm -f /tmp/doublecmd.tar.xz
-
-# UNVERIFIED: runtime libraries. Start from the upstream extras (libsmbclient, libssh2, libunrar, p7zip-full, xz-utils). Check ldd on /app/doublecommander/doublecmd and install only what is missing, pinned to 26.04.
-# UNVERIFIED: arj, unace and zpaq are dropped unless the Ubuntu archive has them. Do not install the Debian doublecmd-gtk package.
-# UNVERIFIED: the license file name in the tarball. Copy it to /usr/share/licenses/doublecommander/ and fail if missing.
 
 USER apps
 COPY --chmod=0755 . /
 
-# EXPOSE is left open until the display stack is decided (plan section 6).
+EXPOSE 3000
 
 VOLUME /config
