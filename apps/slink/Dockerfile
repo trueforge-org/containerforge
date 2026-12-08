@@ -30,7 +30,7 @@ RUN npm install -g --force corepack@latest && \
     pnpm install --frozen-lockfile && \
     NODE_OPTIONS="--max-old-space-size=2048 --expose-gc" pnpm build && \
     mkdir -p /out/client && \
-    cp -a build /out/client/build && \
+    cp -a build/. /out/client/ && \
     cp package.json /out/client/package.json && \
     cp server.js /out/client/server.js && \
     pnpm install --prod --frozen-lockfile --ignore-scripts && \
@@ -114,7 +114,6 @@ COPY --from=source /src/services/api/.env.example /app/api/.env
 COPY --from=vendor /src/services/api/vendor /app/api/vendor
 COPY --from=client /out/client /app/client
 COPY --from=caddy /caddy-bin /app/caddy
-COPY --from=source /src/LICENSE /usr/share/licenses/slink/LICENSE
 
 # Symfony cache is warmed at build time so /app/api/var/cache is read-only at runtime.
 # Runtime cache and logs go to /tmp via APP_CACHE_DIR and APP_LOG_DIR.
