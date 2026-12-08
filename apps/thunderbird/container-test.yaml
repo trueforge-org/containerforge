@@ -5,7 +5,7 @@ tcp:
 - port: '8080'
 http:
 - port: '8080'
-  path: / # UNVERIFIED: noVNC root must return 200
+  path: /
 filePaths:
 - /start.sh
 - /app/thunderbird/thunderbird
