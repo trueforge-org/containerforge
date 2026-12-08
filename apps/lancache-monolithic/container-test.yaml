@@ -6,5 +6,5 @@ http:
 - port: '80'
   path: /lancache-heartbeat
   statusCode: 204 # UNVERIFIED: the schema key is not used by sibling apps; confirm it exists in forgetool
-filePaths:
-- /app/cachedomains
+healthCommands:
+- command: test -d /app/cachedomains
