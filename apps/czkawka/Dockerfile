@@ -12,7 +12,9 @@ RUN \
   echo "**** install runtime packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    ca-certificates && \
+    ca-certificates \
+    libdav1d7 \
+    libheif1 && \
   echo "**** fetch czkawka cli ****" && \
   case "${TARGETARCH}" in \
     amd64) asset="linux_czkawka_cli_heif_raw_avif_x86_64"; sha="${SHA256_AMD64}" ;; \
@@ -39,7 +41,6 @@ RUN \
     $HOME/.cache && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: ldd on the binary is not run yet; add apt libraries only if it reports missing ones
 ENV HOME=/config \
     XDG_CACHE_HOME=/tmp/.cache
 
