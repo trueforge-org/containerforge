@@ -18,7 +18,8 @@ RUN \
     "https://github.com/Xtrendence/Cryptofolio/releases/download/${VERSION}/API-And-Website.zip" && \
   curl -fL -o /tmp/cryptofolio/src.zip \
     "https://github.com/Xtrendence/Cryptofolio/archive/refs/tags/${VERSION}.zip" && \
-  unzip -q /tmp/cryptofolio/app.zip -d /app/cryptofolio && \
+  unzip -q /tmp/cryptofolio/app.zip -d /tmp/cryptofolio/extract && \
+  mv /tmp/cryptofolio/extract/API-And-Website/api /tmp/cryptofolio/extract/API-And-Website/website /app/cryptofolio/ && \
   mkdir -p /usr/share/licenses/cryptofolio && \
   unzip -q -j /tmp/cryptofolio/src.zip '*/LICENSE.md' -d /usr/share/licenses/cryptofolio && \
   echo "**** map writable data to /config ****" && \
