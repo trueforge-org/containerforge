@@ -31,9 +31,9 @@ RUN \
   unzip -q \
     /tmp/ytdl.zip -d \
     /tmp/ytdl && \
-  # UNVERIFIED: zip layout not inspected; this assumes the app root sits at the top of the archive.
+  # The release zip wraps everything in a single youtubedl-material/ directory.
   cp -a \
-    /tmp/ytdl/. \
+    /tmp/ytdl/youtubedl-material/. \
     /app/ && \
   echo "**** install python packages (yt-dlp, pycryptodomex) ****" && \
   python3 -m venv /app/venv && \
@@ -44,19 +44,18 @@ RUN \
     yt-dlp \
     pycryptodomex && \
   echo "**** install node dependencies ****" && \
-  # UNVERIFIED: skip if the release zip already ships node_modules and public/.
   cd /app && \
-  npm install --omit=dev && \
+  npm install --omit=dev --ignore-scripts && \
+  echo "**** link youtube-dl bin dir into /config (its updater writes there; /app is read-only; targets are created in start.sh) ****" && \
+  rm -rf /app/node_modules/youtube-dl/bin && \
+  ln -s /config/ytdl-bin /app/node_modules/youtube-dl/bin && \
+  echo "**** replace buffer-equal-constant-time (jwa dependency; reads buffer.SlowBuffer, removed in Node 26) ****" && \
+  echo "module.exports = (a, b) => Buffer.isBuffer(a) && Buffer.isBuffer(b) && a.length === b.length && require('crypto').timingSafeEqual(a, b);" > /app/node_modules/buffer-equal-constant-time/index.js && \
   echo "**** link data paths into /config (targets are created in start.sh) ****" && \
   for d in appdata users subscriptions audio video; do \
     rm -rf /app/$d && \
     ln -s /config/$d /app/$d; \
   done && \
-  echo "**** install license ****" && \
-  # UNVERIFIED: license path inside the zip; upstream backend/package.json declares MIT.
-  if [ -f /tmp/ytdl/LICENSE ]; then \
-    install -D -m 0644 /tmp/ytdl/LICENSE /usr/share/licenses/youtubedl-material/LICENSE; \
-  fi && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
   apt-get clean && \
