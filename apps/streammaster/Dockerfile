@@ -7,12 +7,18 @@ USER root
 ENV \
   DOTNET_CLI_HOME=/tmp \
   DOTNET_CLI_TELEMETRY_OPTOUT=1 \
-  NUGET_PACKAGES=/tmp/nuget
+  DOTNET_ROOT=/usr/local/share/dotnet \
+  NUGET_PACKAGES=/tmp/nuget \
+  PATH=/usr/local/share/dotnet:${PATH}
 
-# UNVERIFIED: dotnet-sdk-9.0, nodejs and npm in the 26.04 archive for amd64 and arm64.
+# The 26.04 archive has no dotnet-sdk-9.0, so the .NET 9 SDK comes from the official install script (as apps/webgrabplus does).
 RUN apt-get update && \
-  apt-get install -y --no-install-recommends dotnet-sdk-9.0 nodejs npm curl ca-certificates && \
-  rm -rf /var/lib/apt/lists/*
+  apt-get install -y --no-install-recommends libicu78 nodejs npm curl ca-certificates && \
+  rm -rf /var/lib/apt/lists/* && \
+  curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
+  chmod +x /tmp/dotnet-install.sh && \
+  /tmp/dotnet-install.sh -c 9.0 --install-dir /usr/local/share/dotnet && \
+  rm -f /tmp/dotnet-install.sh
 
 # No upstream checksum is published. The source is pinned by tag over HTTPS.
 RUN curl -fsSL -o /tmp/src.tar.gz \
@@ -24,7 +30,9 @@ RUN curl -fsSL -o /tmp/src.tar.gz \
 # UNVERIFIED: project paths for the web UI and the API project. The upstream template does not show them.
 # Upstream publishes -c Debug. Release is used here and is a deviation to note in the PR.
 # dotnet takes x64 or arm64, so TARGETARCH is mapped.
-RUN case "${TARGETARCH}" in amd64) DOTNET_ARCH=x64 ;; arm64) DOTNET_ARCH=arm64 ;; *) exit 1 ;; esac && \
+# ARG VERSION is also an env var here, and MSBuild reads it as the package version, which needs x.y.z without the leading v.
+RUN export VERSION="${VERSION#v}" && \
+  case "${TARGETARCH}" in amd64) DOTNET_ARCH=x64 ;; arm64) DOTNET_ARCH=arm64 ;; *) exit 1 ;; esac && \
   cd /tmp/src/src/StreamMaster.WebUI && npm install && npm run build && \
   mkdir -p /tmp/src/src/StreamMaster.API/wwwroot && \
   cp -r dist/. /tmp/src/src/StreamMaster.API/wwwroot/ && \
@@ -41,13 +49,19 @@ USER root
 
 ENV \
   DOTNET_RUNNING_IN_CONTAINER=true \
+  DOTNET_ROOT=/usr/local/share/dotnet \
+  PATH=/usr/local/share/dotnet:${PATH} \
   ASPNETCORE_URLS=http://0.0.0.0:7095 \
   HOME=/tmp
 
-# UNVERIFIED: aspnetcore-runtime-9.0 and ffmpeg in the 26.04 archive. Upstream uses a static BtbN ffmpeg, which may be needed for codecs.
+# The 26.04 archive has no aspnetcore-runtime-9.0, so the ASP.NET Core 9 runtime comes from the official install script. ffmpeg is from apt.
 RUN apt-get update && \
-  apt-get install -y --no-install-recommends aspnetcore-runtime-9.0 ffmpeg && \
-  rm -rf /var/lib/apt/lists/*
+  apt-get install -y --no-install-recommends libicu78 ffmpeg curl ca-certificates && \
+  rm -rf /var/lib/apt/lists/* && \
+  curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
+  chmod +x /tmp/dotnet-install.sh && \
+  /tmp/dotnet-install.sh -c 9.0 --runtime aspnetcore --install-dir /usr/local/share/dotnet && \
+  rm -rf /tmp/*
 
 COPY --from=build /tmp/publish /app
 COPY --from=build /tmp/publish-licenses/LICENSE /usr/share/licenses/streammaster/LICENSE
