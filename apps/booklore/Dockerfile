@@ -1,5 +1,5 @@
 # Build stage: compile the Angular UI and the Spring Boot jar (the UI is bundled into the jar as static resources).
-# Only the jar, the unrar helper and the LICENSE are copied into the runtime image.
+# Only the jar, and the unrar helper are copied into the runtime image.
 # hadolint ignore=DL3007
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS builder
 
@@ -8,7 +8,6 @@ ARG VERSION
 USER root
 
 # UNVERIFIED: openjdk-25-jdk-headless and nodejs (Node 24 is needed by booklore-ui) are not confirmed in the Ubuntu 26.04 archive.
-# UNVERIFIED: gradle 9.3.1 is not in the Ubuntu archive. Use the repo's gradle wrapper if booklore-api ships one.
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -43,7 +42,9 @@ RUN sed -i "s/version: 'development'/version: '${VERSION#v}'/" \
       /src/booklore-api/src/main/resources/application.yaml
 
 WORKDIR /src/booklore-api
-RUN gradle clean build -x test --no-daemon --parallel && \
+# booklore-api ships its Gradle wrapper (gradlew, pinned to Gradle 9.7.1). Gradle is not installed in the base image.
+RUN chmod 0755 ./gradlew && \
+    ./gradlew clean build -x test --no-daemon --parallel && \
     mkdir -p /build && \
     cp build/libs/booklore-api-0.0.1-SNAPSHOT.jar /build/app.jar
 
@@ -63,7 +64,6 @@ ENV JAVA_TOOL_OPTIONS="-XX:+UseG1GC -XX:+UseCompactObjectHeaders -XX:+UseStringD
 USER root
 
 COPY --from=builder /build/app.jar /app/app.jar
-COPY --from=builder /src/LICENSE /usr/share/licenses/booklore/LICENSE
 COPY --from=builder /src/docker/unrar/unrar-${TARGETARCH} /usr/local/bin/unrar
 
 # The app hard-codes /app/data and /bookdrop. Link them into /config at build time, so the
