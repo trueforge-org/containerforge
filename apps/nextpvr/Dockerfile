@@ -19,18 +19,23 @@ RUN apt-get update && \
         libcurl4t64 \
         libdvbv5-0 \
         libgdiplus \
+        libicu78 \
         libmediainfo0v5 \
         libssl3t64 \
         mediainfo \
         unzip \
     && rm -rf /var/lib/apt/lists/* /tmp/*
 
-# UNVERIFIED: the .NET 8 ASP.NET Core runtime is not confirmed for Ubuntu 26.04. Replace with a verified
-# install (apt package, or dotnet-install.sh with a checksum) if this package does not exist.
-# hadolint ignore=DL3008,DL3015
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends aspnetcore-runtime-8.0 && \
-    rm -rf /var/lib/apt/lists/* /tmp/*
+# The aspnetcore-runtime-8.0 apt package is not in the Ubuntu 26.04 archive, so the .NET 8 ASP.NET Core
+# runtime comes from Microsoft's dotnet-install.sh (same approach as apps/webgrabplus). The script
+# publishes no checksum, so this download is not checksum-verified. The runtime is linked into /usr/bin
+# so that `dotnet` is on PATH for start.sh and the container tests.
+RUN curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
+    chmod +x /tmp/dotnet-install.sh && \
+    /tmp/dotnet-install.sh -c 8.0 --runtime aspnetcore --install-dir /usr/share/dotnet && \
+    ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet && \
+    rm -f /tmp/dotnet-install.sh && \
+    rm -rf /tmp/*
 
 # The zip URL has no version and changes with each upstream release. NPVR_SHA256 must be bumped by hand.
 RUN curl -fL -o /tmp/NPVR.zip "http://nextpvr.com/stable/linux/NPVR.zip" && \
