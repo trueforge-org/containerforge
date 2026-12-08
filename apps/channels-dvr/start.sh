@@ -7,5 +7,5 @@ mkdir -p /config 2>/dev/null || true
 mkdir -p /shares/DVR 2>/dev/null || true
 
 # UNVERIFIED: the apps user needs the video and render groups for /dev/dri (hardware transcoding only).
-cd /app/channels-dvr/latest || exit 1
-exec ./channels-dvr
+cd /config || exit 1
+exec /app/channels-dvr/latest/channels-dvr
