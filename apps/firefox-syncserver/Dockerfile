@@ -16,7 +16,7 @@ USER root
 
 RUN apk add --no-cache bash curl libffi libressl libstdc++ mariadb-client postgresql-client tzdata \
     && apk add --no-cache --virtual build-dependencies build-base gcc libffi-dev libressl-dev mariadb-dev musl-dev postgresql-dev python-dev \
-    && mkdir -p /app /usr/share/licenses/firefox-syncserver \
+    && mkdir -p /app \
     && curl -fsSL "https://github.com/mozilla-services/syncserver/archive/${SYNCSERVER_COMMIT}.tar.gz" \
         | tar -xz --strip-components=1 -C /app \
     && cd /app \
@@ -24,7 +24,7 @@ RUN apk add --no-cache bash curl libffi libressl libstdc++ mariadb-client postgr
     && pip install --no-cache-dir --upgrade "requests==2.27.1" "urllib3==1.26.20" \
     && pip install --no-cache-dir psycopg2 pymysql \
     && python ./setup.py develop \
-    && cp LICENSE /usr/share/licenses/firefox-syncserver/ \
+    && cp LICENSE/ \
     && apk del build-dependencies \
     && addgroup -g 568 apps \
     && adduser -u 568 -G apps -h /config -s /bin/bash -D apps \
@@ -37,5 +37,6 @@ COPY --chmod=0755 . /
 USER apps
 WORKDIR /config
 EXPOSE 5000
+HEALTHCHECK --start-period=30s CMD ["/healthcheck.sh"]
 
 CMD ["/start.sh"]
