@@ -1,6 +1,6 @@
 
 # Fetch the prebuilt release tarball for the target arch and verify it against the release digest.
-# UNVERIFIED: the tarball layout (resources/headlamp-server, resources/frontend) is not confirmed; check with `tar tzf` in the build.
+# The tarball has one top-level directory (Headlamp-<version>-linux-<arch>/), stripped on extract.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS fetch
 ARG VERSION
 ARG TARGETARCH
@@ -17,11 +17,8 @@ RUN echo "*** Fetching Headlamp ${VERSION} (${TARGETARCH}) ***" && \
     "https://github.com/kubernetes-sigs/headlamp/releases/download/${VERSION}/Headlamp-${VERSION#v}-linux-${ARCH}.tar.gz" && \
   echo "${SHA256}  /tmp/headlamp.tar.gz" | sha256sum -c - && \
   mkdir -p /tmp/hl && \
-  tar xzf /tmp/headlamp.tar.gz -C /tmp/hl && \
+  tar xzf /tmp/headlamp.tar.gz -C /tmp/hl --strip-components=1 && \
   rm /tmp/headlamp.tar.gz && \
-  mkdir -p /usr/share/licenses/headlamp && \
-  find /tmp/hl -maxdepth 3 \( -iname 'LICENSE*' -o -iname 'NOTICE*' -o -iname 'THIRD*' \) \
-    -exec cp {} /usr/share/licenses/headlamp/ \; && \
   mkdir -p /tmp/out && \
   cp -a /tmp/hl/resources/headlamp-server /tmp/out/ && \
   cp -a /tmp/hl/resources/frontend /tmp/out/ && \
@@ -33,7 +30,6 @@ USER root
 
 COPY --from=fetch --chmod=0755 /tmp/out/headlamp-server /app/headlamp/headlamp-server
 COPY --from=fetch /tmp/out/frontend /app/headlamp/frontend
-COPY --from=fetch /usr/share/licenses/headlamp /usr/share/licenses/headlamp
 
 RUN chown -R apps:apps /app && \
   chmod -R 755 /app
