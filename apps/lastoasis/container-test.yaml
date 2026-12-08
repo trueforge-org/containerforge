@@ -1,5 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# start.sh rejects a non-numeric GAME_ID before it calls SteamCMD, so this runs without a download.
+runners:
+- entrypoint: /start.sh
+  env:
+    GAME_ID: not-a-number
+  expectedOutput: 'Error: GAME_ID must be numeric.'
+  exitCode: 1
 filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd-init
