@@ -10,6 +10,7 @@ RUN \
     apt-get update && \
     apt-get install -y --no-install-recommends \
         build-essential \
+        bzip2 \
         cmake \
         libasound2-dev \
         libfaad-dev \
@@ -45,6 +46,8 @@ RUN \
         zlib1g-dev && \
     rm -rf /var/lib/apt/lists/*
 
+# The bundled FFmpeg 4.4.2 inline asm in mathops.h gives GCC 15 a wrong shift count operand (a 32-bit register or a negative immediate), so it is patched to %b1 with a 0xFF mask.
+# The x265 encoder plugin assigns a strdup() pointer to rc.statFileName, which is a char array in current x265, so it copies instead.
 # Upstream publishes no checksum for the tarball, so this SHA-256 was computed from the 2.8.1 download. Update it with VERSION.
 RUN \
     echo "**** download and build avidemux ${VERSION} ****" && \
@@ -54,6 +57,12 @@ RUN \
     echo "77d9bdca8683ce57c192b69d207cfab7cf92a7759ce0f63fa37b5c8e42ad3da2  /tmp/avidemux.tar.gz" | sha256sum -c - && \
     tar xzf /tmp/avidemux.tar.gz -C /tmp/avidemux --strip-components=1 && \
     cd /tmp/avidemux && \
+    ( cd avidemux_core/ffmpeg_package && mkdir ff-src && tar xjf ffmpeg-*.tar.bz2 -C ff-src && \
+      sed -i -E 's/"(shr|sar)l %1, %0/"\1l %b1, %0/; s/"ic" \(\(uint8_t\)\(-s\)\)/"ic" (((uint8_t)(-s)) \& 0xFF)/' ff-src/*/libavcodec/x86/mathops.h && \
+      grep -q '0xFF' ff-src/*/libavcodec/x86/mathops.h && \
+      tar cjf ffmpeg-*.tar.bz2 -C ff-src "$(ls ff-src)" && rm -rf ff-src ) && \
+    sed -i -E 's/param\.rc\.statFileName ?= ?strdup\(([A-Za-z_]+)\);/strncpy(param.rc.statFileName, \1, sizeof(param.rc.statFileName) - 1);/' avidemux_plugins/ADM_videoEncoder/x265/ADM_x265Setup.cpp && \
+    ! grep -n 'statFileName *= *strdup' avidemux_plugins/ADM_videoEncoder/x265/ADM_x265Setup.cpp && \
     chmod +x bootStrap.bash && \
     CMAKE_POLICY_VERSION_MINIMUM=3.5 \
     CFLAGS="-fPIC -std=gnu17 -Wno-implicit-function-declaration -Wno-incompatible-pointer-types -Wno-int-conversion" \
