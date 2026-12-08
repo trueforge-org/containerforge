@@ -92,12 +92,11 @@ RUN echo "*** Installing runtime dependencies ***" && \
 # TODO (not in this draft): yt-dlp must be pinned to a release version and checksum (upstream uses unpinned `latest`).
 # Not resolved in this draft, so do not ship a `latest` download.
 
+COPY --from=build /usr/local/bin/node /usr/local/bin/node
 COPY --from=build /tmp/src /app
 
 # Custom fonts and the DOCKER marker live under /config at runtime; /app/config is a symlink to it.
-RUN mkdir -p /usr/share/licenses/agregarr && \
-  cp /app/LICENSE /usr/share/licenses/agregarr/LICENSE && \
-  rm -rf /app/config && \
+RUN rm -rf /app/config && \
   ln -s /config /app/config && \
   printf '<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n  <dir>/config/fonts</dir>\n</fontconfig>\n' \
     > /etc/fonts/conf.d/99-agregarr-custom-fonts.conf && \
