@@ -21,12 +21,14 @@ RUN set -eux; \
 
 FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1
 
+ARG VERSION
 ENV TZ=Etc/UTC
 
-# Static SPA files, read-only at runtime. The base image's CMD serves them with
-# /config/nginx.conf, and the site from defaults/default.conf is seeded by
-# docker-entrypoint.d/10-shlink.sh.
-COPY --from=fetch --chown=568:568 /tmp/dist /app/www
+# Static SPA files, read-only at runtime. The zip extracts into a top-level
+# shlink-web-client_${VERSION}_dist/ directory, so that directory is copied.
+# The base image's CMD serves them with /config/nginx.conf, and the site from
+# defaults/default.conf is seeded by docker-entrypoint.d/10-shlink.sh.
+COPY --from=fetch --chown=568:568 /tmp/dist/shlink-web-client_${VERSION}_dist /app/www
 
 USER apps
 COPY --chmod=0755 . /
