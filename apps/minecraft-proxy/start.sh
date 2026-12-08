@@ -26,8 +26,8 @@ esac
 # BUNGEE_HOME=/config (set in the Dockerfile) holds the proxy jar, config and plugins
 mkdir -p /config
 
-# UNVERIFIED: the upstream run-bungeecord.sh is not in the image yet (see the TODO in the Dockerfile); it is assumed to
-# read the variables above and BUNGEE_HOME. Velocity 4.3.1 build 45 sha256 (Fill API, for review):
-# 0844bcabdcdb4f5b875906fd4c3365bc1bb76918e42bc595ed88ad195258dd75. The helper downloads the jar at start.
+# /usr/bin/run-bungeecord.sh is the upstream script from itzg/docker-mc-proxy, patched in the Dockerfile to use
+# /config as the proxy home. It downloads the proxy jar at start (Velocity 4.3.1 build 45 sha256, for review:
+# 0844bcabdcdb4f5b875906fd4c3365bc1bb76918e42bc595ed88ad195258dd75).
 
 exec /usr/bin/run-bungeecord.sh
