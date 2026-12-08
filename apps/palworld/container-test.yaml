@@ -4,3 +4,9 @@ filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
 - /usr/local/share/steamcmd/steamcmd-init.sh
+
+# Only file checks for now: the game ports are not verified yet, so no tcp probe.
+runners:
+- entrypoint: ls
+  cmd: /start.sh /usr/local/bin/steamcmd /usr/local/share/steamcmd/steamcmd-init.sh
+  expectedOutput: /start.sh

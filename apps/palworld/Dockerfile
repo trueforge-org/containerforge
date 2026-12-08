@@ -1,5 +1,5 @@
-# UNVERIFIED: add @sha256:<digest> from `docker buildx imagetools inspect ghcr.io/trueforge-org/steamcmd:20180105-5build1` once the image is published.
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+# UNVERIFIED: add @sha256:<digest> from `docker buildx imagetools inspect ghcr.io/trueforge-org/steamcmd:20180105.0.0` once the image is published.
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 
 ARG VERSION
 
