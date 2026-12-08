@@ -8,7 +8,6 @@ USER root
 ENV NODE_ENV=production \
     NPM_CONFIG_CACHE=/tmp/npm-cache
 
-# UNVERIFIED: client build on the base Node version (upstream uses node:20); no client lockfile checked
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
@@ -35,9 +34,6 @@ RUN \
   ln -sf /tmp/flame.css /app/flame/public/flame.css && \
   rm -rf client && \
   ln -s /config/data /app/flame/data && \
-  echo "**** install license ****" && \
-  mkdir -p /usr/share/licenses/flame && \
-  cp /app/flame/LICENSE.md /usr/share/licenses/flame/LICENSE && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
     build-essential && \
