@@ -14,7 +14,7 @@ RUN echo "*** Installing NVIDIA GPU Exporter ${VERSION} ***" && \
     "https://github.com/utkuozdemir/nvidia_gpu_exporter/releases/download/v${VERSION}/checksums.txt" && \
   curl -fsSL -o /tmp/exporter.tar.gz \
     "https://github.com/utkuozdemir/nvidia_gpu_exporter/releases/download/v${VERSION}/nvidia_gpu_exporter_${VERSION}_linux_${ARCH}.tar.gz" && \
-  cd /tmp && grep " nvidia_gpu_exporter_${VERSION}_linux_${ARCH}.tar.gz$" checksums.txt | sha256sum -c - && \
+  cd /tmp && grep " nvidia_gpu_exporter_${VERSION}_linux_${ARCH}.tar.gz$" checksums.txt | awk '{print $1"  /tmp/exporter.tar.gz"}' | sha256sum -c - && \
   tar -xzf /tmp/exporter.tar.gz -C /tmp nvidia_gpu_exporter && \
   install -m 0755 /tmp/nvidia_gpu_exporter /app/nvidia_gpu_exporter && \
   echo "*** Cleaning Up ***" && \
