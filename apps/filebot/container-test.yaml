@@ -2,6 +2,10 @@
 
 timeoutSeconds: 180
 # No tcp or http probes: the headless image exposes no ports.
+runners:
+- entrypoint: /app/filebot/filebot.sh -version
+  # UNVERIFIED: guessed expected output for filebot.sh -version; not run.
+  expectedOutput: "5.3.0"
 filePaths:
 - /app/filebot/filebot.sh
 - /usr/share/licenses/filebot/NOTICE
