@@ -18,6 +18,9 @@ env:
   - name: FTLCONF_webserver_api_password
     default: ""
     required: false
+  - name: FTLCONF_webserver_port
+    default: "8080"
+    required: false
   - name: FTLCONF_dns_listeningMode
     default: "ALL"
     required: false
