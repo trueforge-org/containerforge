@@ -6,7 +6,8 @@ tcp:
 http:
 - port: '8000'
   path: /
+healthCommands:
+- command: test -d /app/plaxt/static
 filePaths:
 - /app/plaxt/plaxt
-- /app/plaxt/static
 - /usr/share/licenses/plaxt/LICENSE
