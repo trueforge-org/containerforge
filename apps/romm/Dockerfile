@@ -1,7 +1,8 @@
 
-# Frontend build. Upstream builds the frontend on node alpine. This stage uses the glibc python base instead.
+# Frontend build. Upstream builds the frontend on node alpine. romm's package.json requires node 24 and npm >=11.10,
+# which the python base does not provide (it ships node 26), so this stage uses the node 24 image instead.
 # UNVERIFIED: the frontend source path (frontend/) and the build output folder (dist/).
-FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend-build
+FROM node:24-alpine AS frontend-build
 
 ARG VERSION
 USER root
@@ -9,6 +10,8 @@ USER root
 # No upstream checksum is published on the release.
 # UNVERIFIED: the sha256 of this tarball must be self-computed and pinned before merge.
 RUN echo "*** Fetching romm ${VERSION} source for the frontend ***" && \
+  apk add --no-cache curl && \
+  npm install -g npm@11.20.0 && \
   mkdir -p /src && \
   curl -fsSL -o /tmp/romm.tar.gz \
     "https://github.com/rommapp/romm/archive/refs/tags/${VERSION}.tar.gz" && \
@@ -26,11 +29,15 @@ ARG VERSION
 ARG UV_VERSION=0.13.4
 USER root
 
-# UNVERIFIED: build headers for the Python wheels that need them (check the uv sync output and the python base).
+# Build headers for the Python wheels that compile against native libraries: libpq for psycopg, and
+# MariaDB Connector/C (provides mariadb_config) for the mariadb Python package. python3-dev supplies Python.h
+# for the C extension build (mariadb-python compiles against the system interpreter headers).
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \
     build-essential \
-    libpq-dev && \
+    libmariadb-dev \
+    libpq-dev \
+    python3-dev && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 

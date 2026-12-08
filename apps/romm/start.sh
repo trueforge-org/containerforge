@@ -2,6 +2,12 @@
 set -euo pipefail
 
 # Persistent state lives in /config. /app stays read-only.
+export ROMM_BASE_PATH=/config/romm
+export ROMM_DB_DRIVER="${ROMM_DB_DRIVER:-postgresql}"
+export DB_PORT="${DB_PORT:-5432}"
+export DB_NAME="${DB_NAME:-romm}"
+export DB_USER="${DB_USER:-romm}"
+export DB_PASSWD="${DB_PASSWD:-MYPOSTGRESPASSWORD}"
 for dir in library resources config assets; do
   mkdir -p "/config/romm/${dir}"
 done
@@ -44,5 +50,7 @@ if [ -n "${REDIS_HOST:-}" ]; then
 fi
 
 cd /app || exit 1
+# Migrations run here. Upstream only runs them from its dev entry point, which gunicorn does not use.
+(cd /app/backend && /app/venv/bin/alembic upgrade head)
 # UNVERIFIED: the gunicorn module path and the server entry point. Confirm against the 5.4.1 backend.
-exec /app/venv/bin/gunicorn --bind "0.0.0.0:${ROMM_PORT}" --chdir /app/backend main:app
+exec /app/venv/bin/gunicorn --bind "0.0.0.0:${ROMM_PORT}" -k uvicorn.workers.UvicornWorker --chdir /app/backend main:app
