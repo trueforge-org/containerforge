@@ -23,7 +23,6 @@ RUN \
     php8.5-bcmath \
     php8.5-mbstring \
     php8.5-curl \
-    php8.5-opcache \
     php-apcu \
     php-pear \
     snmp \
