@@ -42,8 +42,10 @@ RUN curl -fsSL -o /tmp/mediagoblin.tar.gz "https://git.sr.ht/~mediagoblin/mediag
     tar xzf /tmp/mediagoblin.tar.gz -C /tmp/src --strip-components=1 && \
     rm -f /tmp/mediagoblin.tar.gz
 
-# Venv with system site packages, so that python3-gi and GStreamer are visible.
-RUN python3 -m venv --system-site-packages /app/venv && \
+# The release tarball has no mediagoblin/_version.py. Upstream configure generates it from the .in template,
+# and setuptools needs it for the dynamic version (setup.cfg: attr: mediagoblin.__version__).
+RUN sed -e "s/@PACKAGE_VERSION@/${VERSION}/" /tmp/src/mediagoblin/_version.py.in > /tmp/src/mediagoblin/_version.py && \
+    python3 -m venv --system-site-packages /app/venv && \
     PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir "/tmp/src[audio]"
 
 # Defaults are taken from the upstream source tree, so no config text is invented here.
