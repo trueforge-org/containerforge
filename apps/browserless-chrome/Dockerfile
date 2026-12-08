@@ -36,7 +36,21 @@ RUN \
   # UNVERIFIED: script names (build, install:browsers) per upstream package.json; confirm on first build.
   npm_config_cache=/tmp/npm npm ci && \
   npm run build && \
-  PLAYWRIGHT_BROWSERS_PATH=/app/browsers npm run install:browsers && \
+  # Playwright's msedge installer exits on Linux arm64 (CI run 46736623045), and Edge is amd64-only upstream,
+  # so only install msedge on amd64. Other arches get the same browsers as install:browsers minus msedge.
+  if [ "${TARGETARCH}" = "amd64" ]; then \
+    PLAYWRIGHT_BROWSERS_PATH=/app/browsers npm run install:browsers; \
+  else \
+    PLAYWRIGHT_BROWSERS_PATH=/app/browsers node node_modules/playwright-core/cli.js install chromium firefox webkit; \
+  fi && \
+  if [ "${TARGETARCH}" = "amd64" ]; then \
+    echo "**** install google chrome stable (ChromeCDP routes need /usr/bin/google-chrome-stable) ****" && \
+    curl -fsSL -o /tmp/google-chrome-stable.deb \
+      "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb" && \
+    apt-get install -y /tmp/google-chrome-stable.deb && \
+    rm -f /tmp/google-chrome-stable.deb && \
+    google-chrome-stable --version; \
+  fi && \
   npm_config_cache=/tmp/npm npm prune --omit=dev && \
   echo "**** license ****" && \
   mkdir -p /usr/share/licenses/browserless-chrome && \
