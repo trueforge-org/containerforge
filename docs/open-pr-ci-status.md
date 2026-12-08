@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 370 |
+| retry | 371 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 24 |
+| failed - run | 23 |
 | failed - test | 2 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -703,6 +703,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5790 | onlyoffice-document-server | retry | Fix pushed 2026-12-08 (a5968ab8b): vendor configs made readable, local.json seeded as {} so log path is not overridden, rabbitmq-server added, nginx listens on 8083. Probe on read-only rootfs with empty /config: converter, docservice, nginx and rabbitmq running, /healthcheck 200. Probe ran with DB unreachable. arm64 not built. |
 | #5543 | maloja | retry | Pushed 1c560d327 (3.12.12 base, HEALTHCHECK). Local probe on empty /config: running, healthy, "Listening on *:42010". The earlier health failure came from a missing /healthcheck.sh in the local build; CI copies it from include/. CI rerun on head not yet seen. arm64 not built. |
 | #5417 | ctfd | retry | Fix pushed 2026-12-08 (92ef84e9d): werkzeug 2.3.8 pin; .data cache symlinked to /tmp/ctfd-data; ctfd.db symlinked to /config/ctfd.db; flask db upgrade --directory /app/CTFd/migrations. Probe on read-only rootfs with fresh /config: running, "Listening at: http://0.0.0.0:8000", workers booting. amd64 only; arm64, container-test and forgetool not run. |
+| #5839 | zoneminder | retry | Fix pushed 2026-12-08 (c38ee45e3): seeded conf.d files made readable, Apache envvars rewritten to writable /run paths, envvars sourced safely under set -u. Probe on read-only rootfs with empty /config: healthy, TCP 8080 open; log shows only the expected MariaDB wait. arm64, forgetool and the full MariaDB flow not run. |
 
 ## failed - build
 
@@ -739,7 +740,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5400 feat(avorion): add avorion image — failing: Build avorion / Test (linux/amd64), Build avorion / Gate — run (high): "Error: Avorion Steam app id is not verified yet; refusing to start."; container exited with code 1
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
-- #5839 feat(zoneminder): add zoneminder image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 8080/tcp) — run (high): "cp: cannot open '/usr/share/zoneminder/conf.d-default/01-system-paths.conf' for reading: Permission denied"; exit 1
 - #5893 feat(neverwinternights-ee): add neverwinternights-ee image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): neverwinternights-ee: server binary not packaged in this draft; container exited code 1
 - #5785 feat(notea): add notea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp, 9000/tcp) — run (high): Node require error in /app/notea/next.config.js, then "Exiting on signal: TERMINATED" (container exited with code 1) Local commit f071550e1 is not pushed yet (DNS failure on push earlier), and GET / returns 307 where the test expects 200.
 - #5768 feat(kerio-connect): add kerio-connect image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 110/tcp, 143/tcp, 25/tcp, 4040/tcp, 443/tcp, 465/tcp, 587/tcp, 80/tcp, 993/tcp, 995/tcp) — run (high): "cp: cannot open '/usr/share/kerio-connect-dist/./GFIAgent/GFIAgentInstaller' for reading: Permission denied"; exit 1
