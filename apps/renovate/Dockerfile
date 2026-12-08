@@ -6,7 +6,7 @@ FROM docker.io/renovate/renovate:${VERSION}-full
 ARG TARGETARCH
 ARG TARGETARCH=${TARGETARCH/arm64/ARM64}
 ARG TARGETARCH=${TARGETARCH/amd64/amd64}
-# renovate: datasource=github-releases depName=trueforge-org/forgetool versioning=loose extractVersion=^v(?<version>.+)$
+# renovate: datasource=github-releases depName=trueforge-org/forgetool versioning=loose
 ARG FORGETOOL_VERSION=4.3.0
 
 # Download and set up the forgetool binary
