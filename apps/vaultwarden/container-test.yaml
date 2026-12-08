@@ -5,4 +5,4 @@ tcp:
 - port: '8080'
 filePaths:
 - /app/vaultwarden
-- /app/web-vault
+- /app/web-vault/index.html
