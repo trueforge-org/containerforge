@@ -27,6 +27,12 @@ RUN echo "*** Installing CTFd Python dependencies ***" && \
       /app/venv/bin/python -m pip install --no-cache-dir -r "${req}"; \
     fi; \
   done && \
+  # CTFd pins werkzeug 2.2.3, which uses ast.Str (removed in Python 3.12). 2.3.8 uses ast.Constant.
+  /app/venv/bin/python -m pip install --no-cache-dir "werkzeug==2.3.8" && \
+  # CTFd's filesystem cache defaults to /app/CTFd/.data, which is read-only at runtime. start.sh creates the target under /tmp.
+  ln -s /tmp/ctfd-data /app/CTFd/.data && \
+  # CTFd's default SQLite database is /app/CTFd/CTFd/ctfd.db. Point it at /config so the data persists.
+  ln -s /config/ctfd.db /app/CTFd/CTFd/ctfd.db && \
   chown -R root:root /app && chmod -R 755 /app && \
   rm -rf /tmp/*
 

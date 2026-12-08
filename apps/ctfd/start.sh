@@ -19,6 +19,7 @@ WORKER_TEMP_DIR="${WORKER_TEMP_DIR:-/tmp}"
 SKIP_DB_PING="${SKIP_DB_PING:-false}"
 
 mkdir -p /config/uploads /config/logs
+mkdir -p /tmp/ctfd-data/filesystem_cache
 export UPLOAD_FOLDER="${UPLOAD_FOLDER:-/config/uploads}"
 export LOG_FOLDER="${LOG_FOLDER:-/config/logs}"
 
@@ -36,7 +37,7 @@ if [ "${SKIP_DB_PING}" = "false" ] || [ -z "${SKIP_DB_PING}" ]; then
     python /app/CTFd/ping.py
 fi
 
-flask db upgrade
+flask db upgrade --directory /app/CTFd/migrations
 
 echo "Starting CTFd"
 exec gunicorn 'CTFd:create_app()' \
