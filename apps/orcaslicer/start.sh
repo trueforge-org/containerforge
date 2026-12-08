@@ -27,5 +27,5 @@ if [ ! -S /tmp/.X11-unix/X99 ]; then
 fi
 echo "Xvfb ready on ${DISPLAY}"
 
-cd /config
+cd /config || exit 1
 exec /app/orcaslicer/AppRun
