@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The generic startup check needs a process that stays up. nebula-sync runs one sync against the
+# external Pi-hole instances and exits 1 when they are unreachable, so the image has no idle state.
+# The runner below checks the required-env path instead.
+mainRunner:
+  enabled: false
+
+filePaths:
+- /start.sh
+- /app/nebula-sync
+
+runners:
+- entrypoint: /start.sh
+  expectedOutput: "ERROR: set PRIMARY (url|password) or PRIMARY_FILE"
+  exitCode: 1
