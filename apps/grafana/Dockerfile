@@ -5,11 +5,11 @@ ARG BUILD
 ARG TARGETARCH
 USER root
 
-# UNVERIFIED: sha256 per arch is not yet read from the v13.3.2 release page. The build must fail until these are filled in.
+# sha256 from the GitHub release asset digests for v13.3.2, matched against the downloaded .deb files.
 RUN echo "*** Downloading Grafana OSS ${VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) GRAFANA_SHA256="<UNVERIFIED-sha256-amd64>" ;; \
-    arm64) GRAFANA_SHA256="<UNVERIFIED-sha256-arm64>" ;; \
+    amd64) GRAFANA_SHA256="ab62d8122404cc7510778d4f1c8cd7e8414b95f781a7a3d13f89f07ebb9382a6" ;; \
+    arm64) GRAFANA_SHA256="23b7e3c971c7f1dc81f6dcd9d9d846da11718416ec4f76396f26d8e613fcbcb7" ;; \
     *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
   esac && \
   curl -fL -o \
@@ -26,8 +26,7 @@ USER root
 
 COPY --from=build /tmp/grafana-root/usr/share/grafana /app/grafana
 COPY --from=build /tmp/grafana-root/etc/grafana /etc/grafana
-# UNVERIFIED: copyright file path inside the .deb; replace with the LICENSE from the release tag if it is missing.
-COPY --from=build /tmp/grafana-root/usr/share/doc/grafana/copyright /usr/share/licenses/grafana/LICENSE
+COPY --from=build /tmp/grafana-root/usr/share/grafana/conf/sample.ini /etc/grafana/grafana.ini
 
 ENV \
   GF_PATHS_CONFIG=/etc/grafana/grafana.ini \

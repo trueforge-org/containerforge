@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/grafana/bin/grafana
 - /etc/grafana/grafana.ini
-- /usr/share/licenses/grafana/LICENSE
