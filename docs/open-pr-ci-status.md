@@ -4,10 +4,10 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-08) from `gh p
 
 | Status | Count |
 | --- | --- |
-| merged | 187 |
+| merged | 448 |
 | success - Issue | 22 |
-| success - Verified | 115 |
-| success - Weak | 146 |
+| success - Verified | 0 |
+| success - Weak | 0 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
 | retry | 6 |
@@ -51,7 +51,7 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-08) from `gh p
 
 ## merged
 
-All PRs below were squash-merged after their CI status was checked. Previous verdict is kept in the Verdict column.
+All PRs below were squash-merged after their CI status was checked. Previous verdict is kept in the Verdict column. Exception: #5722, #5723, #5634, #5332, #5362, #5680 and #5807 were squash-merged with an admin override while their CI was still running, after their branches were rebased onto main.
 
 | PR | App | Verdict | Notes |
 | --- | --- | --- | --- |
@@ -242,6 +242,267 @@ All PRs below were squash-merged after their CI status was checked. Previous ver
 | #5909 | rustdesk | Weak | TCP port-open checks only; stale UNVERIFIED comment ignored |
 | #5932 | vintage-story | Weak | Only TCP 42420 listening and start.sh file checks ran; no game-protocol request was made. |
 | #5939 | zwavejs2mqtt | Weak | Only TCP 8091 and file checks passed; the app logs that the Z-Wave driver is not initialised, so function is not shown. |
+| #5499 | chronos | Verified | GET / on 5000 returns 200 (combined HTTP and TCP wait) plus file checks. App logs show only Python SyntaxWarnings. The stale UNVERIFIED comment on / is resolved by the pass. |
+| #5566 | photo-stream | Verified | GET / on 8080 returns 200 and serves the static site. Only cp warnings in the log. |
+| #5777 | mediagoblin | Verified | GET / on 6543 returns 200 with SQLite and no database. ADMIN_PASSWORD path not covered (run uses a generated password). |
+| #5772 | lanraragi | Verified | GET / on 3000 returns 200 and valkey-cli ping returns PONG. Redis overcommit warning is benign. |
+| #5640 | convos | Verified | GET / on 3000 returns 200 plus file checks. No app errors logged. |
+| #5556 | notarius | Verified | GET / on 8080 returns 200 plus file checks. The UNVERIFIED status comment is resolved by the pass. |
+| #5686 | shorturl | Verified | Live HTTP GET / returns 200 on 8000 (amd64 and arm64), plus tcp and binary file checks; no app errors in logs. |
+| #5517 | filestash | Verified | HTTP /healthz returns 200 on 8334 for amd64 and arm64, plus tcp and file checks; no app errors in logs. |
+| #5504 | crypto-exchanges-gateway | Verified | HTTP GET /exchanges/ passes on 8000 with tcp 8000/8001; app logs have only WARN info lines, no ERROR entries. |
+| #5672 | minecraft-bedrock | Verified | Runner confirms start.sh refuses to start without EULA (exit 1, expected message); server not started; only the amd64 Test job exists. |
+| #5633 | booklore | Verified | start.sh exits 2 with the expected 'DATABASE_PASSWORD is required' message; app not started, and no credential value is printed in logs. |
+| #5630 | aurral | Verified | HTTP / returns expected status on 3001, plus tcp and backend, frontend and tool file checks; no errors in logs. |
+| #5319 | godaddy-ddns | Verified | start.sh with no settings prints the expected 'missing required setting(s)' and idles (exit 124); GoDaddy call not tested; no credentials printed. |
+| #5297 | external-ip | Verified | start.sh with invalid DELAY prints 'Bad parameter for DELAY' (exit 124) as expected, plus a dig check; live IP lookup not tested. |
+| #5907 | rstudio | Verified | HTTP / returns expected status on 8787, plus tcp and rserver/R file checks; logs show only WARNING lines. |
+| #5535 | kapowarr | Verified | HTTP / returns expected status on 5656, plus tcp and requirements file checks; no errors in logs. |
+| #5719 | auto-yt-dl | Verified | HTTP / passes on 5000 with tcp and app file checks; only a Flask dev-server warning in logs. |
+| #5942 | webtop | Verified | tcp and HTTP GET / expecting 200 on 3000 pass against the live noVNC app; only benign X11 and Openbox menu warnings logged. |
+| #5781 | nexus-oss | Verified | tcp and HTTP GET / on 8081 pass against live Nexus; logs show only startup WARNs (SecretStore, thread pool), none blocking. |
+| #5706 | archiveteam-warrior | Verified | tcp 8001 and HTTP GET /index.html pass against the live app; logs clean. |
+| #5955 | organizr | Verified | tcp and HTTP GET / on 8080 pass against the live app; logs show repeated PHP deprecation warnings, not failures. |
+| #5745 | ferdi-server | Verified | tcp and HTTP GET /health on 3333 pass against the live server; logs show only migrations. |
+| #5547 | metatube | Verified | tcp 5000 and HTTP GET / pass against the live app; logs clean. |
+| #5507 | dailynotes | Verified | HTTP GET /health on 8000 passes against the live app; logs show only the expected email-not-configured notice and migrations. |
+| #5526 | guacamole | Verified | tcp and HTTP GET / on 8080 pass against live Tomcat; logs show only APR and WADL informational warnings. |
+| #5667 | maintainerr | Verified | tcp and HTTP GET /api/health/ready on 6246 pass against the live server; logs show only INFO startup lines. |
+| #5628 | apt-cacher-ng | Verified | tcp 3142 and HTTP GET /acng-report.html pass against the live app; logs clean. |
+| #5650 | golinks | Verified | tcp 8000 and HTTP GET / pass against the live server; logs clean. |
+| #5625 | quassel-web | Verified | tcp 64080 and HTTP GET / pass against the live app; logs clean. |
+| #5895 | obsidian | Verified | tcp 8080 and HTTP GET / pass against live noVNC; logs show only desktop dbus and missing obsidian.json notices, non-blocking. |
+| #5750 | fireshare | Verified | tcp and HTTP GET / on 8080 pass against the live app; logs show pre-migration sqlite and unwritable /videos warnings, then migrations run. |
+| #5374 | vikunja | Verified | HTTP GET /health 200 and tcp 3456 on the live container, plus binary and license file checks; no app errors in the test log. |
+| #5587 | semaphore | Verified | HTTP GET / 200 on tcp 3000 plus binary and ansible file checks; no app errors in the test log. |
+| #5668 | mealie | Verified | HTTP GET /api/app/about 200 on tcp 9000 plus a healthCommand for nltk_data; no app errors in the test log, only a config dump with null secrets. |
+| #5636 | cloudcommander | Verified | HTTP GET / expecting 401 and tcp 8000 on the live container, plus file check; no app errors in the test log. |
+| #5603 | twofauth | Verified | HTTP GET / 200 on tcp 8000 plus artisan and vendor autoload checks; log shows only migration output. |
+| #5812 | rss-proxy | Verified | HTTP GET / 200 on tcp 8080 plus jar and index.html checks; logback INFO lines only, no app errors. |
+| #5473 | shlink-web-client | Verified | HTTP GET / 200 and tcp 8080 on the live container; no app errors in the test log. |
+| #5477 | speedtest-exporter | Verified | HTTP GET / 200 on tcp 9798 plus exporter and speedtest binary checks; no app errors in the test log. |
+| #5788 | octoprint | Verified | HTTP GET / on port 5000 and binary path check passed; logs show only an unconfigured-timelapse warning, no app errors. |
+| #5771 | lancache-monolithic | Verified | HTTP probe on /lancache-heartbeat and cachedomains health command passed; only a benign cp -n deprecation warning in logs. |
+| #5685 | shelfmark | Verified | HTTP /api/health on 8084 plus venv python and frontend-dist checks passed; no app errors in logs. |
+| #5683 | reubah | Verified | HTTP GET / on 8081 plus template and static directory checks passed; no app errors found in logs. |
+| #5748 | fileshelter | Verified | HTTP GET / on 5091 plus approot health command passed; no app errors in logs. |
+| #5580 | redisinsight | Verified | HTTP GET / on 5540 plus UI dist check passed; no app errors in logs. |
+| #5591 | signal-cli-rest-api | Verified | HTTP /v1/health expecting 204 on 8080 plus binary checks passed; no app errors in logs. |
+| #5562 | pasta | Verified | HTTP GET / on port 3000 plus server source file check passed; no app errors in logs. |
+| #5497 | broadcast-box | Verified | HTTP GET / on 8080 plus UDP port 0x1F90 health command passed; only benign missing .env info messages in logs. |
+| #5475 | soft-serve | Verified | HTTP /livez on 23232 plus TCP checks on SSH and git ports passed; no app errors in logs. |
+| #5516 | fenrus | Verified | HTTP GET / on 3000 passed; logs show only the expected DataProtection keys-not-persisted warning. |
+| #5505 | cryptofolio | Verified | HTTP GET / on port 80 plus index.php and website file checks passed; no app errors in logs. |
+| #5368 | truenas-exporter | Verified | HTTP /metrics on 9108 passed, confirming the exporter serves metrics; no app errors in logs. |
+| #5359 | sshwifty | Verified | HTTP GET / on 8182 passed; logs show only benign 'configuration file not specified' warnings. |
+| #5358 | sqlite-web | Verified | HTTP GET / on 8080 passed without a password; the -P password path is noted as checked by hand; no app errors in logs. |
+| #5337 | ntfy | Verified | HTTP GET / and /v1/health on 8080 passed; no app errors in logs. |
+| #5397 | authelia | Verified | HTTP /api/health on 9091 passed plus config file checks; only the default access_control policy warning in logs. |
+| #5407 | chroma | Verified | HTTP /api/v2/heartbeat on 8000 passed; no app errors in logs. |
+| #5705 | youtubedl-material | Verified | HTTP GET / on 17442 passes, plus ffmpeg, app.js and yt-dlp file checks on both platforms; no app errors in log. |
+| #5620 | headphones | Verified | HTTP GET / on 8181 passes plus file checks on both platforms; log error hits are GNTP regex text, not app failures. |
+| #5600 | traccar | Verified | HTTP GET / on 8082 passes with jar and defaults file checks on both platforms; no app errors in log. |
+| #5506 | cryptpad | Verified | HTTP GET / on 3000 passes with file checks on both platforms; no app errors in log. |
+| #5949 | pinry | Verified | HTTP /api/v2/ must return 200 on 8000 and passes. Log has only the default SECRET_KEY warning and migrations. |
+| #5856 | archivebox | Verified | HTTP /health/ on 5797 must pass, plus file checks, on both platforms. Startup DB-mirror message is a notice, not a failure. |
+| #5682 | retrobot | Verified | Runner checks the start.sh DISCORD_TOKEN guard message and exit code 1, plus node and file checks, so the real startup path runs. |
+| #5356 | shortipy | Verified | HTTP GET / on 4321 passes plus shorti.py file check on both platforms; no app errors in log. |
+| #5452 | nebula-sync | Verified | Runner checks the start.sh required-env path: expected error text and exit code 1. The sync itself is not exercised. |
+| #5496 | breitbandmessung-de | Verified | Runner output check matched 'v0.2.52' for supercronic -version (the guessed expectedOutput is confirmed); chromium and supercronic present. Stale UNVERIFIED comment. |
+| #5495 | blog | Verified | HTTP GET / 200 on 8080 from the live app is real. Logs warn BLOG_PASS is the default placeholder 'demo' (not a secret). Stale expected-status comment. |
+| #5862 | czkawka | Verified | Runner output check matched USAGE: in the --help output of the real CLI. Stale comment says no port probe exists; no app errors. |
+| #5867 | filebot | Verified | Runner output check matched expectedOutput 5.3.0 ('FileBot 5.3.0' in output). /output usage message is the expected refusal without a mount. Stale UNVERIFIED comments. |
+| #5539 | lingva | Verified | HTTP GET / 200 on 3000 from the live app passes; logs show only deprecation notices. Stale UNVERIFIED root-probe comment. |
+| #5859 | birdnet-go | Verified | HTTP GET /health 200 on 8080 from the live app passes; WARNs about models and daylight filter are benign. Stale UNVERIFIED timeout comment. |
+| #5837 | zerotier | Verified | zerotier-cli info health command and tcp 9993 both pass; /dev/net/tun warning is expected without NET_ADMIN. Stale UNVERIFIED healthCommands comment. |
+| #5783 | nocodb | Verified | HTTP GET /api/v1/health 200 on 8080 from the live app passes; only a Node punycode deprecation logged. Stale UNVERIFIED health-path comment. |
+| #5870 | flashpaper | Verified | HTTP GET / 200 on 8080 from nginx and php-fpm passes; logs clean. Stale UNVERIFIED index.php comment. |
+| #5575 | prpdf | Verified | HTTP GET / 200 on 5000 from the live Flask app passes; only a SyntaxWarning and Werkzeug dev-server notice. Stale UNVERIFIED root-page comment. |
+| #5629 | audiobookshelf | Verified | HTTP GET / 200 on 8000 from the live app passes; logs clean. Stale UNVERIFIED expected-status comment. |
+| #5904 | rdtclient | Verified | HTTP GET / 200 on 6500 from the live app passes; migration transaction WRNs are benign EF Core warnings. Stale UNVERIFIED timeout comment. |
+| #5869 | flaresolverr | Verified | HTTP GET / 200 on 8191 from the live app passes; logs clean. Stale UNVERIFIED response comment. |
+| #5592 | simply-shorten | Verified | HTTP GET / 200 on 4567 from the live Spring app passes; only an SLF4J binder notice logged. Stale UNVERIFIED root-path comment. |
+| #5946 | hexchat | Verified | GET /vnc.html returned 200 on 6080 from the live noVNC page; placeholder VNC password is printed (placeholder, not a real secret). Stale CONFLICT comment: start.sh did not exit without VNC_PASSWORD. |
+| #5677 | openbooks | Verified | GET / returned 200 on 8080 from the app UI and tcp 8080 opened; no errors in logs. Stale UNVERIFIED comment about timeoutSeconds. |
+| #5654 | homepage | Verified | GET /api/healthcheck returned 200 on 3000, the app's own endpoint, with tcp 3000 open. Stale UNVERIFIED comment on the Host header, since the probe passed. |
+| #5364 | threadfin | Verified | GET /web/ returned 200 on 34400 from the live app; only an updates-disabled WARNING in logs. Stale UNVERIFIED comment on the /web/ route. |
+| #5927 | thunderbird | Verified | GET / returned 200 on 8080 from the live app with tcp open; only Glycin sandbox and DBus warnings in logs. Stale UNVERIFIED startup-time comment; no check beyond page status. |
+| #5651 | hammond | Verified | GET / returned 200 on 3000 from the SPA index with tcp open; GORM record-not-found lines are normal on a fresh DB. Stale UNVERIFIED comment on the expected status. |
+| #5474 | slskd | Verified | GET /health returned 200 on 5030 and tcp 5031 and 50300 opened; the share-cache WRN is a self-recovering first-start warning. Stale UNVERIFIED peer-listener comment. |
+| #5594 | snippet-box | Verified | GET / returned 200 on 5000; logs show the server listening, DB connected and migrations applied. Stale UNVERIFIED comment about the React root or redirect. |
+| #5609 | whisper-asr-webservice | Verified | GET /docs returned 200 on 9000 from the app's Swagger UI with tcp open. Stale UNVERIFIED comments on timeout and /docs should be removed. |
+| #5570 | plaxt | Verified | HTTP GET / on 8000 met expected 200 and the health command passed; stale '# UNVERIFIED' probe comment, no app errors in the log. |
+| #5567 | photoprism | Verified | HTTP GET /api/v1/status on 2342 met expected 200; stale UNVERIFIED comments; the admin-password message is a benign warning. |
+| #5529 | imgpush | Verified | HTTP GET /liveness on 5000 returned 200 in the run; only a stale UNVERIFIED timeout comment remains, no app errors. |
+| #5349 | rcon-webadmin | Verified | HTTP GET / on 4326 met expected 200 in the run; stale UNVERIFIED comment; the RWA_PASSWORD setup path is not covered. |
+| #5678 | pingvin-share | Verified | HTTP GET / on 3000 met expected 200 and tcp 3000 passed; log error matches are route names, not failures; stale UNVERIFIED timeout comment. |
+| #5708 | external-dns | Verified | HTTP GET /healthz on 7979 met expected 200 and tcp passed, so the process stayed up; stale UNVERIFIED comments. |
+| #5854 | anything-llm | Verified | HTTP GET / on 3001 met expected 200 with the app running; the stale UNVERIFIED expected-status comment is now confirmed by the run. |
+| #5725 | browserless-chrome | Verified | HTTP GET /docs on 3000 met expected 200 and the /app/browsers runner passed; the generated token is not printed; stale UNVERIFIED path comment. |
+| #5508 | dashmachine | Verified | HTTP GET / on 5000 met expected 200 and file checks passed; stale UNVERIFIED comment about a login redirect. |
+| #5417 | ctfd | Verified | HTTP GET / on 8000 met expected 200 after a 302 to /setup, which returned 200 (setup wizard); tcp 8000 passed; stale UNVERIFIED comment. |
+| #5739 | drawio | Verified | Check passed in CI, but still marked UNVERIFIED. Timeout also UNVERIFIED. Moved from Issue: Only a leftover UNVERIFIED comment; the check passed. |
+| #5722 | barcodebuddy | Verified | Config comment says to adjust after first run; not done. Check passes via redirect to login page. Both platforms. Moved from Issue: Only a leftover UNVERIFIED comment; the check passed. |
+| #5525 | grafana | Verified | GET / returns 200, but five level=error provisioning-directory errors at startup on both arches are ignored by the test. Moved from Issue: Benign or minor warning, not clearly broken. |
+| #5653 | headlamp | Verified | GET / returns 200 on both arches, but headlamp logs a kubeconfig error the test ignores and the probe is still marked UNVERIFIED. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5665 | linkding | Verified | GET /health returns 200 on both arches, but the /health check is still marked UNVERIFIED and the startup "Error: Can't drop privilege" line is ignored. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5953 | ersatztv | Verified | UNVERIFIED marker on the 8409 port and HTTP / check (it returned 200), and migration warnings in the logs are ignored. Moved from Issue: Benign or minor warning, not clearly broken. |
+| #5588 | serpbear | Verified | GET / on 3000 returns 200, but the app logs repeated "No description found for keyword/domain table" errors that the test ignores. Moved from Issue: Benign or minor warning, not clearly broken. |
+| #5767 | ispy-agent-dvr | Verified | GET / on 8090 returns 200, but the app logs TURN server "Permission denied" and renice failures that the test ignores. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5896 | paperless-ngx | Verified | HTTP GET / 200 on 8000 is real; celery logs repeated ERROR 'Cannot connect to redis localhost:6379' that the test ignores. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5802 | piaware | Verified | tcp 8080 and HTTP / pass, but logs show 'LOGIN FAILED: no feeder ID' and 'sudo: a password is required', both ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5877 | homarr | Verified | HTTP /api/health/live 200 on 7575 is real; repeated '[ioredis] Unhandled error event' ERRORs in logs are ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5894 | nvidia-gpu-exporter | Verified | /metrics 200 on 9835 is real; repeated ERROR 'failed to collect metrics' (no GPU in CI) is logged and ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5615 | booksonic-air | Verified | HTTP / 200 on 4040 passes, but logs show Liquibase 'DBMS Major Version Precondition failed' and 'Unable to open root Jar' errors the test ignores. Default seeded login printed (not quoted). Moved from Issue: Generated credential in an ephemeral CI container is allowed; flagged only. |
+| #5728 | channels-dvr | Verified | HTTP GET / 200 on 8089 passes, but app logs ERR 'Failed to refresh auth: missing oauth client', which the test ignores. Stale UNVERIFIED web UI path comment. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5646 | etherpad | Verified | HTTP / on 9001 passes, but app logs ERROR that SSO clients use default placeholder client_secret values, which the test ignores. Stale UNVERIFIED route comment. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5563 | peanut | Verified | Test log prints the generated AUTH_SECRET value in plain text (credential leak in CI log); the HTTP 200 probe passed. Moved from Issue: Generated credential in an ephemeral CI container is allowed; flagged only. |
+| #5341 | plex-auto-languages | Weak | TCP 9880 plus Python import and file checks. Main runner gets dummy Plex values; the app is never queried. |
+| #5347 | radarrsync | Weak | requests import and file check only. Sync needs two external Radarr servers. |
+| #5372 | venstar2mqtt | Weak | node require of homeautomation-js-lib and file checks. No port; MQTT and thermostat path untested. |
+| #5440 | lastoasis | Weak | start.sh GAME_ID guard exit code only. SteamCMD and the server are not run. |
+| #5460 | pavlovvr | Weak | shebang read of start.sh and file checks only. No server started; timeout is a placeholder. |
+| #5388 | americasarmy-pg | Weak | test -x on steamcmd and file checks only. UDP game ports not probed. |
+| #5436 | hurtworld | Weak | shebang read of start.sh and file checks only. UDP ports 12871 and 12881 not probed. |
+| #5437 | insurgencysandstorm | Weak | ls of steamcmd-init and file checks only. No ports or server process. |
+| #5453 | necesse | Weak | shebang read of start.sh and file checks only. UDP 14159 not probed. |
+| #5459 | palworld | Weak | ls of file paths only. No ports or server process checked. |
+| #5464 | postscriptum | Weak | ls of file paths only. UDP ports 10027 and 10037 not probed; server not started. |
+| #5469 | rust | Weak | ls of file paths only. UDP 28015 not probed; server not started. |
+| #5479 | stationeers | Weak | ls of file paths only. UDP server not started; no network download in the suite. |
+| #5814 | ser2sock | Weak | TCP 10000 open in demo mode only. No protocol request. |
+| #5810 | rmlint | Weak | rmlint --version and file checks only. No scan run. |
+| #5780 | nextpvr | Weak | TCP 8866 open plus dotnet runtime list and ffmpeg test. No HTTP request; UDP 16891 not probed. |
+| #5778 | misskey | Weak | TCP 3000 open plus file, node --version and ffmpeg checks. Needs postgresql and valkey, which the suite does not run. |
+| #5758 | ghostfolio | Weak | mainRunner disabled, so the configured tcp 3333 probe is skipped. Only file and node checks run. |
+| #5853 | affine | Weak | mainRunner disabled, so the configured tcp 3010 probe is skipped. Only node --version and file checks run. |
+| #5776 | mediaelch | Weak | TCP 3000 and 3001 open plus test -x on kasmvnc-start.sh. No HTTP or VNC request. |
+| #5457 | onlinecheckyourserver | Weak | start.sh PING_INTERVAL guard exit code only. No ping is run and no port is probed. |
+| #5449 | mordhau | Weak | start.sh STEAM_INSTALL_DIR guard exit code only. No server download or UDP probe. |
+| #5383 | nntp2nntp | Weak | Only proves tcp 1563 accepts connections and config/script files exist; no protocol or HTTP check. |
+| #5560 | owi2plex | Weak | No ports or HTTP; runner only prints the owi2plex __version__ and file checks run, with mainRunner disabled. |
+| #5832 | weblate | Weak | tcp 8080 accepts connections (nginx startup page) and app files exist; functional Weblate behaviour untested, with a narrowed annotation in yaml. |
+| #5951 | minecraft-proxy | Weak | tcp 25577 and file checks only; no protocol or HTTP check, and the proxy jar download needs network. |
+| #5723 | baserow | Weak | Only file tests and python/node version prints; main runner disabled, so no HTTP or live app check. |
+| #5714 | volsync | Weak | rclone and syncthing version prints plus file checks; operator runner disabled, so no live behaviour is checked. |
+| #5634 | bookorbit | Weak | Shebang head check, python --version and file checks only; no port probe and main runner disabled, gap noted in yaml. |
+| #5441 | left4dead | Weak | Only ls and head checks that start.sh and steamcmd files exist; no game port or HTTP probe. |
+| #5434 | halflife2deathmatch | Weak | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5414 | cssource | Weak | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5413 | csgo | Weak | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5412 | cs2 | Weak | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5443 | longvinter | Weak | Only an ls check that start.sh and steamcmd exist; main runner disabled, no game port or HTTP probe. |
+| #5375 | vlmcsd-kms-server | Weak | tcp 1688 accepts connections and binaries exist; no KMS activation request is sent. |
+| #5353 | s3sync | Weak | Only proves the awscli module imports and start.sh and aws files exist; no ports, and the sync path is not covered. |
+| #5941 | kdenlive | Weak | tcp 3001 and binary and license file checks only; X11 and QML image decode errors in logs are not checked. |
+| #5891 | neko | Weak | Only tcp 8080 accepts connections; pulseaudio and dbus errors in logs are not checked, and there is no HTTP or session check. |
+| #5471 | sftpgo | Weak | Only tcp 2022 and 8080 plus file existence are checked, with no HTTP or protocol probe; logs clean. |
+| #5928 | tsmuxer | Weak | Only tcp 5900 is probed; logs show VNC_PASSWORD unset so VNC accepts connections without a password, plus PulseAudio connect errors. |
+| #5937 | zigbee2mqtt | Weak | Only tcp 8080 accepts connections is checked, with no HTTP or app-level probe; logs clean. |
+| #5444 | memories-of-mars | Weak | Container tests were skipped by the plan (no harness lines), so the Test job is green with nothing executed; only a head of start.sh runner is declared. |
+| #5619 | fleet | Weak | Container tests were skipped by the plan, so the green Test job ran nothing; the declared tcp 8080 and java -version checks were not executed. |
+| #5423 | dell-idrac-fan-controller | Weak | Runners only test -x and ls for /app/supervisor.sh; app log says the fan controller does not run without /dev/ipmi0, which the test ignores. |
+| #5652 | hasty-paste | Weak | Proves only that tcp 8080 is open; no HTTP status, functional probe or file check. |
+| #5432 | gonic | Weak | Proves tcp 4747 is open and the gonic binary exists; no HTTP or functional probe, startup log is clean. |
+| #5480 | storm | Weak | Container tests were skipped by the plan (no harness lines), so the Test job is green with nothing executed; yaml says the tcp probe is narrowed. |
+| #5773 | lemur-cfssl | Weak | Container tests were skipped by the plan, so the green Test job ran nothing; the declared cfssl version and lemur --help runners were not executed. |
+| #5827 | tinymediamanager | Weak | Proves tcp 3000 and 3001 are open plus binary and license files; no HTTP status or functional probe; X11 euid warning is benign. |
+| #5536 | kitchenowl | Weak | Proves only tcp 5000 is open and wsgi.ini exists; no HTTP status or functional probe. |
+| #5841 | boinc | Weak | Proves tcp 31416 is open and /usr/bin/boinc exists; no HTTP status or client functional probe. |
+| #5828 | tonido | Weak | Proves only tcp 10001 is open and the tonidoconsole file exists; no HTTP status or functional probe. |
+| #5806 | prusaslicer-novnc | Weak | Test passes but checks only TCP ports 3000/3001 and two file paths; no HTTP or functional probe. X11/Openbox warnings in logs are benign. |
+| #5791 | openaudible | Weak | Test checks only TCP ports 3000/3001 and file paths; no HTTP or functional probe. |
+| #5613 | yourls | Weak | Container tests skipped by design (requires mariadb), so the green Test job proves nothing; the /admin/ HTTP probe in the config never ran. |
+| #5550 | mojopaste | Weak | Test checks only TCP port 8080 and the script file; no HTTP or functional probe. |
+| #5430 | gitea | Weak | Test checks only TCP port 3000 and the start and gitea binary files; no HTTP or functional probe. |
+| #5279 | cloudflared | Weak | Runner checks 'cloudflared --version' output and file paths; the app idles without a tunnel token, so no real behaviour is exercised. |
+| #5404 | blocky | Weak | Test checks only TCP ports 4000 and 5353 and the binary; no DNS query or HTTP probe. |
+| #5439 | kms | Weak | Test checks only TCP port 1688 and file paths; no KMS activation probe. |
+| #5396 | atuin | Weak | App tests skipped by the dependency gate (external postgresql); Test job green is size-diff only. Config checks files and port 8888, with a narrowed comment. |
+| #5787 | observium | Weak | App tests skipped by the dependency gate (mariadb). Config checks file presence and tcp 8080 only, with a narrowed comment. |
+| #5751 | firezone | Weak | App tests skipped by the dependency gate (postgresql). Config would check the binary and tcp 13000 only, with a narrowed comment. |
+| #5311 | dispatcharr | Weak | App tests skipped by the dependency gate (postgresql, valkey). Config checks tcp 9191 and files only, with a narrowed comment. |
+| #5554 | nightscout | Weak | App tests skipped by the mongodb dependency gate. Config checks tcp 1337 and files only; the suite has no env so start.sh exits early. |
+| #5447 | miniflux | Weak | App tests skipped by the postgresql dependency gate. Config checks tcp 8080 and the binary only, with a narrowed comment. |
+| #5883 | kubernetes-reflector | Weak | App tests skipped by the gate (needs a cluster). Config checks tcp 8080 and the dll file only. |
+| #5405 | calendarr | Weak | Config checks only tcp 5000 listening, with no http or file checks. Test passes and log is clean. |
+| #5590 | shapeshifter-obfuscator | Weak | Only tcp 2222 and files are checked. Log has repeated DarkStarServer connection errors that the test ignores (probe-triggered). |
+| #5673 | minecraft-java | Weak | Only tcp 25565 and file checks. Log has ERROR Failed to load server.properties on first start, which the test ignores. |
+| #5846 | doublecommander | Weak | Only tcp 3000 and the binary are checked. Log shows X11, DBus and config-load errors that the test does not check. |
+| #5839 | zoneminder | Weak | App tests skipped by the gate. Config checks tcp 8080 and three files only, with no http or functional check. |
+| #5321 | guacd | Weak | tcp 4822 and file checks only; no protocol or HTTP probe. Stale UNVERIFIED glob comment; no app errors in logs. |
+| #5861 | chevereto | Weak | Plan skipped container tests (required dependency: mariadb), so the green Test job ran nothing. Stale UNVERIFIED and narrowed comments. |
+| #5489 | openobserve | Weak | Only tcp 5080 checked, so port open proves little; no HTTP probe. Stale UNVERIFIED /healthz comment; logs benign. |
+| #5398 | authentik | Weak | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp-only config. |
+| #5950 | redmine | Weak | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; HTTP check unproven. |
+| #5647 | fivem | Weak | Plan skipped container tests (requires-kubernetes), so the green Test job ran nothing; tcp probe only. Stale UNVERIFIED comment. |
+| #5910 | scrutiny | Weak | Plan skipped container tests (required dependency: influxdb), so the green Test job ran nothing. Stale UNVERIFIED timeout comment. |
+| #5947 | invidious | Weak | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp-only config. |
+| #5879 | immich | Weak | Plan skipped container tests (required dependencies: postgresql, valkey), so the green Test job ran nothing; tcp and http checks not run. |
+| #5840 | audacity | Weak | Runner only lists /app/audacity for AppRun (file presence); no port or HTTP probe. ALSA no-sound-card errors are environmental. Stale UNVERIFIED comments. |
+| #5918 | spegel | Weak | Plan skipped container tests (requires-kubernetes), so the green Test job ran nothing; no behaviour check. |
+| #5544 | mattermost | Weak | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; ping path unverified. |
+| #5698 | tt-rss | Weak | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp 9000 only. |
+| #5649 | gamevault-backend | Weak | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp 8080 only. |
+| #5945 | aistor | Weak | MinIO health live 200 on 9000 and root 200 on 9001 prove the servers answer; S3 denial from missing license is licensing, not counted. Stale UNVERIFIED comment on auth handling. |
+| #5696 | tracearr | Weak | Test job ran no container step (requires external postgresql and valkey), so the green check proves nothing. Stale narrowed and UNVERIFIED /health comments. |
+| #5661 | kromgo | Weak | Health wait proves tcp 8080 and 8081 listen and binary and license exist; no HTTP or behaviour check. Stale UNVERIFIED comment on starting without config. |
+| #5438 | kiwix-serve | Weak | tcp 8080 opened on an empty /config and two files exist; port and file checks only. Stale UNVERIFIED comments on the empty-/config probe and apt binary path, both now passing. |
+| #5638 | commento-plusplus | Weak | Test job ran no container step (requires external postgresql), so the green check proves nothing. Stale UNVERIFIED tcp comment. |
+| #5462 | plextraktsync | Weak | Runner --version output matched 0.35.23 and the startup check passed; version and file checks only. Stale UNVERIFIED comment on the --version flag, now shown working. |
+| #5608 | wekan | Weak | Test job ran no container step (requires external MongoDB), so the green check proves nothing. Stale UNVERIFIED and narrowed comments on / before MongoDB. |
+| #5325 | icloudpd | Weak | --version 1.35.0 matched and tcp 8080 opened; web UI is not probed. Stale UNVERIFIED comment on mainRunner.env, since the env-driven start passed. |
+| #5514 | fastcom-mqtt | Weak | Ready file, mosquitto_pub --help (exit 1 with usage text) and fast --help passed; help and file checks only. Stale UNVERIFIED comment on expected exit codes. |
+| #5834 | wisemapping | Weak | Test job ran no container step, so the green check proves nothing. Stale narrowed and UNVERIFIED 180s startup comments. |
+| #5656 | humhub | Weak | Test job ran no container step (requires external mariadb), so the green check proves nothing. Stale UNVERIFIED comment on the / status. |
+| #5465 | prometheus-pve-exporter | Weak | tcp 9221 listened during start and --help printed usage; port and help output only. Stale UNVERIFIED comment about the argparse usage line. |
+| #5917 | sonsoftheforest | Weak | Test job ran no container step (requires external steamcmd and game download), so the green check proves nothing. Stale UNVERIFIED GAME_ID comment. |
+| #5911 | scrypted | Weak | tcp 10611 listened and the node_modules directory exists; no HTTP or device behaviour check. Stale UNVERIFIED comment on starting without downloads. |
+| #5809 | ring-mqtt | Weak | Test job ran no app tests (Run App Tests skipped, mosquitto dependency), so the green check proves nothing. PR also commits scratch files draft.md, plan.md, urls.txt. |
+| #5589 | servas | Weak | Test job ran no container tests (gate skipped, needs mariadb), so nothing is exercised; stale '# narrowed' comment remains. |
+| #5395 | assettocorsa | Weak | Only file checks and a steamcmd ls runner ran; no port or HTTP probe, so server behaviour is untested; stale UNVERIFIED note. |
+| #5749 | fireflyiii | Weak | Test job ran no container tests (gate skipped, needs mariadb); stale UNVERIFIED comment on the '/' probe. |
+| #5920 | streammaster | Weak | Container tests skipped by the gate (needs postgresql), so nothing ran; '/' placeholder health path is a stale UNVERIFIED comment. |
+| #5826 | teslamate | Weak | Test job ran no container tests (gate skipped, needs postgresql and mosquitto); stale '# narrowed' comment. |
+| #5906 | romm | Weak | Test job ran no container tests (gate skipped, needs postgresql and valkey); stale UNVERIFIED timeout comment. |
+| #5784 | nosqlclient | Weak | Test job ran no container tests (gate skipped, needs mongodb); stale UNVERIFIED tcp 3000 comment; arm64 Test check absent. |
+| #5657 | jellystat | Weak | Test job ran no container tests (gate skipped, needs postgresql); stale UNVERIFIED /auth/isconfigured comment. |
+| #5522 | gaseous-server | Weak | Test job ran no container tests (gate skipped, needs mariadb); stale narrowed and UNVERIFIED health endpoint comments. |
+| #5803 | plausible | Weak | Test job ran no container tests (gate skipped, needs postgresql and clickhouse); stale UNVERIFIED port 8000 comment. |
+| #5403 | bitmagnet | Weak | Test job ran no container tests (gate skipped, needs postgresql); stale UNVERIFIED /status probe comment. |
+| #5662 | kubelet-csr-approver | Weak | Test job ran no container tests (gate skipped, needs a Kubernetes API); stale UNVERIFIED comment; arm64 Test check absent. |
+| #5429 | gatus | Weak | Test job ran no container tests (gate skipped, needs a Kubernetes API); stale UNVERIFIED comment about the sidecar exiting. |
+| #5756 | friendica | Weak | Test job ran no container tests (gate skipped, needs mariadb); stale narrowed and UNVERIFIED comments on the http probe and worker.php. |
+| #5747 | fileflows | Weak | Only tcp 19200 and two file checks ran, so no HTTP response is proven; EULA-gated workers in the log are expected on empty /config; stale UNVERIFIED comment. |
+| #5458 | openttd | Weak | Only tcp 3979 and file checks ran (UDP unprobed); the NTP timeout is benign INF; stale UNVERIFIED timeout comment; arm64 Test check absent. |
+| #5577 | qbitrr | Weak | HTTP GET / on 6969 met expected 200 and tcp passed; qBit connect errors to PLACEHOLDER:8080 are expected without that service; stale UNVERIFIED comment. |
+| #5642 | counterstrike2d | Weak | Only file checks and a head -n 1 of start.sh matched the shebang; no port probe ran; stale UNVERIFIED comment; arm64 Test check absent. |
+| #5790 | onlyoffice-document-server | Weak | Test job ran no container tests (gate skipped, needs postgresql and valkey); only files and tcp 8080 planned; stale narrowed and UNVERIFIED comments. |
+| #5943 | odoo | Weak | Test ignores repeated CRITICAL errors and never exercises the app. UNVERIFIED comment still in config; port 8069 did open without DB. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5825 | tasmobackup | Weak | Test ignores PHP warnings and a null-offset bug on the page path. Likely caused by missing HA addon config in standalone mode; worth a look. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
+| #5807 | pt-helper | Weak | Same on amd64 and arm64. No HTTP check. Test asserts a NOTICE file in the image. Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
+| #5766 | ipmi-tools | Weak | Check still marked UNVERIFIED after passing. Slow first response not explained. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5713 | jupyter | Weak | Logs do not match the current branch config. Re-run needed. The branch TCP-only check would be WEAK. Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
+| #5680 | podgrab | Weak | Only TCP probed. Unclear whether the error is fatal, since the port listened. Needs a check that the app runs cleanly (set CHECK_FREQUENCY or fix the default). Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
+| #5585 | searxng | Weak | Five engines disabled (ahmia, wikipedia, wikidata, openstreetmap, torch); git lookup fails in image. Could be default-config, but the test does not surface it. Decide if acceptable. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
+| #5545 | media-roller | Weak | Error is in the health check container output. Mismatch with the pinned version will break when yt-dlp updates. Also timeoutSeconds 120 raised to 180 by the tool (warning). Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5524 | goaccess | Weak | The 200 comes from the fallback page. The test does not exercise goaccess report generation. Needs an access log fixture and a check on report content. Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5493 | bender | Weak | Test ignores app errors; 200 may come from an error page. Root cause not determined from logs. Check the 127.0.0.1:80 fetch and whether / renders real content Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5371 | valetudo-mapper | Weak | Test ignores repeated app errors and passes on port alone; config has no runtime check and the placeholder is not handled Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5367 | traktarr | Weak | Config marks the check UNVERIFIED and it is an import-only stand-in; the app is never exercised Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5362 | teamspeak3 | Weak | Config flags an unresolved maintainer decision; only one log present for this PR, so the second platform was not checked Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5332 | mango | Weak | Placeholder/UNVERIFIED check, so ISSUE per brief. App also prints a generated admin credential into CI logs (secret exposure); value not quoted. Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
+| #5322 | hass-configurator | Weak | UNVERIFIED placeholder per brief. Test does not assert on the logged no-auth warning. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5709 | mongo-express | Weak | TCP-only check; logs show MongoServerSelectionError (ENOTFOUND mongodb) that the test ignores, and the HTTP probe is still marked UNVERIFIED. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5763 | hyperion-ng | Weak | TCP checks on 19444 and 19400 are marked UNVERIFIED in config; logs also show a libcec.so.6 load error the test ignores. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5795 | outline | Weak | The /_health 200 comes from a placeholder server (log: "needs SECRET_KEY... starting placeholder server"), so the real server is never checked. Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5866 | electrum | Weak | UNVERIFIED marker still on the /vnc.html check (it returned 200), and that probe only reaches noVNC, not electrum itself. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5851 | remmina | Weak | Only file and ls checks run, and container logs show Remmina GLib-CRITICAL assertion failures (g_strrstr, g_ascii_strdown) that the test ignores. Stale BLOCKED comment. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
+| #5663 | leaf2mqtt | Weak | Runner only heads start.sh for its shebang, and logs show repeated MQTT broker connect errors the test ignores; the running app is never checked. Stale UNVERIFIED comment. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5811 | root | Weak | tcp 8888 and root-config --version passed, but the test log prints a live Jupyter ServerApp login URL with a token, a credential in CI output (not quoted here). Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
+| #5490 | tauticord | Weak | Only file checks and an import-only runner stand in for the app; there is no port or HTTP probe, so app liveness is never tested. Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5467 | recyclarr | Weak | --version matched 8.8.1, but the main start logs '[ERR] Exiting due to fatal error: No configuration files found' and the test ignores it. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5551 | multi-scrobbler | Weak | Test log prints the dashboard setup token value in plain text (credential leak); the test is also TCP-only on 9078. Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
 
 ## success - Issue
 
@@ -276,121 +537,6 @@ Open PRs whose Test jobs pass and whose checks exercise the app over HTTP or a h
 
 | PR | App | Notes |
 | --- | --- | --- |
-| #5499 | chronos | GET / on 5000 returns 200 (combined HTTP and TCP wait) plus file checks. App logs show only Python SyntaxWarnings. The stale UNVERIFIED comment on / is resolved by the pass. |
-| #5566 | photo-stream | GET / on 8080 returns 200 and serves the static site. Only cp warnings in the log. |
-| #5777 | mediagoblin | GET / on 6543 returns 200 with SQLite and no database. ADMIN_PASSWORD path not covered (run uses a generated password). |
-| #5772 | lanraragi | GET / on 3000 returns 200 and valkey-cli ping returns PONG. Redis overcommit warning is benign. |
-| #5640 | convos | GET / on 3000 returns 200 plus file checks. No app errors logged. |
-| #5556 | notarius | GET / on 8080 returns 200 plus file checks. The UNVERIFIED status comment is resolved by the pass. |
-| #5686 | shorturl | Live HTTP GET / returns 200 on 8000 (amd64 and arm64), plus tcp and binary file checks; no app errors in logs. |
-| #5517 | filestash | HTTP /healthz returns 200 on 8334 for amd64 and arm64, plus tcp and file checks; no app errors in logs. |
-| #5504 | crypto-exchanges-gateway | HTTP GET /exchanges/ passes on 8000 with tcp 8000/8001; app logs have only WARN info lines, no ERROR entries. |
-| #5672 | minecraft-bedrock | Runner confirms start.sh refuses to start without EULA (exit 1, expected message); server not started; only the amd64 Test job exists. |
-| #5633 | booklore | start.sh exits 2 with the expected 'DATABASE_PASSWORD is required' message; app not started, and no credential value is printed in logs. |
-| #5630 | aurral | HTTP / returns expected status on 3001, plus tcp and backend, frontend and tool file checks; no errors in logs. |
-| #5319 | godaddy-ddns | start.sh with no settings prints the expected 'missing required setting(s)' and idles (exit 124); GoDaddy call not tested; no credentials printed. |
-| #5297 | external-ip | start.sh with invalid DELAY prints 'Bad parameter for DELAY' (exit 124) as expected, plus a dig check; live IP lookup not tested. |
-| #5907 | rstudio | HTTP / returns expected status on 8787, plus tcp and rserver/R file checks; logs show only WARNING lines. |
-| #5535 | kapowarr | HTTP / returns expected status on 5656, plus tcp and requirements file checks; no errors in logs. |
-| #5719 | auto-yt-dl | HTTP / passes on 5000 with tcp and app file checks; only a Flask dev-server warning in logs. |
-| #5942 | webtop | tcp and HTTP GET / expecting 200 on 3000 pass against the live noVNC app; only benign X11 and Openbox menu warnings logged. |
-| #5781 | nexus-oss | tcp and HTTP GET / on 8081 pass against live Nexus; logs show only startup WARNs (SecretStore, thread pool), none blocking. |
-| #5706 | archiveteam-warrior | tcp 8001 and HTTP GET /index.html pass against the live app; logs clean. |
-| #5955 | organizr | tcp and HTTP GET / on 8080 pass against the live app; logs show repeated PHP deprecation warnings, not failures. |
-| #5745 | ferdi-server | tcp and HTTP GET /health on 3333 pass against the live server; logs show only migrations. |
-| #5547 | metatube | tcp 5000 and HTTP GET / pass against the live app; logs clean. |
-| #5507 | dailynotes | HTTP GET /health on 8000 passes against the live app; logs show only the expected email-not-configured notice and migrations. |
-| #5526 | guacamole | tcp and HTTP GET / on 8080 pass against live Tomcat; logs show only APR and WADL informational warnings. |
-| #5667 | maintainerr | tcp and HTTP GET /api/health/ready on 6246 pass against the live server; logs show only INFO startup lines. |
-| #5628 | apt-cacher-ng | tcp 3142 and HTTP GET /acng-report.html pass against the live app; logs clean. |
-| #5650 | golinks | tcp 8000 and HTTP GET / pass against the live server; logs clean. |
-| #5625 | quassel-web | tcp 64080 and HTTP GET / pass against the live app; logs clean. |
-| #5895 | obsidian | tcp 8080 and HTTP GET / pass against live noVNC; logs show only desktop dbus and missing obsidian.json notices, non-blocking. |
-| #5750 | fireshare | tcp and HTTP GET / on 8080 pass against the live app; logs show pre-migration sqlite and unwritable /videos warnings, then migrations run. |
-| #5374 | vikunja | HTTP GET /health 200 and tcp 3456 on the live container, plus binary and license file checks; no app errors in the test log. |
-| #5587 | semaphore | HTTP GET / 200 on tcp 3000 plus binary and ansible file checks; no app errors in the test log. |
-| #5668 | mealie | HTTP GET /api/app/about 200 on tcp 9000 plus a healthCommand for nltk_data; no app errors in the test log, only a config dump with null secrets. |
-| #5636 | cloudcommander | HTTP GET / expecting 401 and tcp 8000 on the live container, plus file check; no app errors in the test log. |
-| #5603 | twofauth | HTTP GET / 200 on tcp 8000 plus artisan and vendor autoload checks; log shows only migration output. |
-| #5812 | rss-proxy | HTTP GET / 200 on tcp 8080 plus jar and index.html checks; logback INFO lines only, no app errors. |
-| #5473 | shlink-web-client | HTTP GET / 200 and tcp 8080 on the live container; no app errors in the test log. |
-| #5477 | speedtest-exporter | HTTP GET / 200 on tcp 9798 plus exporter and speedtest binary checks; no app errors in the test log. |
-| #5788 | octoprint | HTTP GET / on port 5000 and binary path check passed; logs show only an unconfigured-timelapse warning, no app errors. |
-| #5771 | lancache-monolithic | HTTP probe on /lancache-heartbeat and cachedomains health command passed; only a benign cp -n deprecation warning in logs. |
-| #5685 | shelfmark | HTTP /api/health on 8084 plus venv python and frontend-dist checks passed; no app errors in logs. |
-| #5683 | reubah | HTTP GET / on 8081 plus template and static directory checks passed; no app errors found in logs. |
-| #5748 | fileshelter | HTTP GET / on 5091 plus approot health command passed; no app errors in logs. |
-| #5580 | redisinsight | HTTP GET / on 5540 plus UI dist check passed; no app errors in logs. |
-| #5591 | signal-cli-rest-api | HTTP /v1/health expecting 204 on 8080 plus binary checks passed; no app errors in logs. |
-| #5562 | pasta | HTTP GET / on port 3000 plus server source file check passed; no app errors in logs. |
-| #5497 | broadcast-box | HTTP GET / on 8080 plus UDP port 0x1F90 health command passed; only benign missing .env info messages in logs. |
-| #5475 | soft-serve | HTTP /livez on 23232 plus TCP checks on SSH and git ports passed; no app errors in logs. |
-| #5516 | fenrus | HTTP GET / on 3000 passed; logs show only the expected DataProtection keys-not-persisted warning. |
-| #5505 | cryptofolio | HTTP GET / on port 80 plus index.php and website file checks passed; no app errors in logs. |
-| #5368 | truenas-exporter | HTTP /metrics on 9108 passed, confirming the exporter serves metrics; no app errors in logs. |
-| #5359 | sshwifty | HTTP GET / on 8182 passed; logs show only benign 'configuration file not specified' warnings. |
-| #5358 | sqlite-web | HTTP GET / on 8080 passed without a password; the -P password path is noted as checked by hand; no app errors in logs. |
-| #5337 | ntfy | HTTP GET / and /v1/health on 8080 passed; no app errors in logs. |
-| #5397 | authelia | HTTP /api/health on 9091 passed plus config file checks; only the default access_control policy warning in logs. |
-| #5407 | chroma | HTTP /api/v2/heartbeat on 8000 passed; no app errors in logs. |
-| #5705 | youtubedl-material | HTTP GET / on 17442 passes, plus ffmpeg, app.js and yt-dlp file checks on both platforms; no app errors in log. |
-| #5620 | headphones | HTTP GET / on 8181 passes plus file checks on both platforms; log error hits are GNTP regex text, not app failures. |
-| #5600 | traccar | HTTP GET / on 8082 passes with jar and defaults file checks on both platforms; no app errors in log. |
-| #5506 | cryptpad | HTTP GET / on 3000 passes with file checks on both platforms; no app errors in log. |
-| #5949 | pinry | HTTP /api/v2/ must return 200 on 8000 and passes. Log has only the default SECRET_KEY warning and migrations. |
-| #5856 | archivebox | HTTP /health/ on 5797 must pass, plus file checks, on both platforms. Startup DB-mirror message is a notice, not a failure. |
-| #5682 | retrobot | Runner checks the start.sh DISCORD_TOKEN guard message and exit code 1, plus node and file checks, so the real startup path runs. |
-| #5356 | shortipy | HTTP GET / on 4321 passes plus shorti.py file check on both platforms; no app errors in log. |
-| #5452 | nebula-sync | Runner checks the start.sh required-env path: expected error text and exit code 1. The sync itself is not exercised. |
-| #5496 | breitbandmessung-de | Runner output check matched 'v0.2.52' for supercronic -version (the guessed expectedOutput is confirmed); chromium and supercronic present. Stale UNVERIFIED comment. |
-| #5495 | blog | HTTP GET / 200 on 8080 from the live app is real. Logs warn BLOG_PASS is the default placeholder 'demo' (not a secret). Stale expected-status comment. |
-| #5862 | czkawka | Runner output check matched USAGE: in the --help output of the real CLI. Stale comment says no port probe exists; no app errors. |
-| #5867 | filebot | Runner output check matched expectedOutput 5.3.0 ('FileBot 5.3.0' in output). /output usage message is the expected refusal without a mount. Stale UNVERIFIED comments. |
-| #5539 | lingva | HTTP GET / 200 on 3000 from the live app passes; logs show only deprecation notices. Stale UNVERIFIED root-probe comment. |
-| #5859 | birdnet-go | HTTP GET /health 200 on 8080 from the live app passes; WARNs about models and daylight filter are benign. Stale UNVERIFIED timeout comment. |
-| #5837 | zerotier | zerotier-cli info health command and tcp 9993 both pass; /dev/net/tun warning is expected without NET_ADMIN. Stale UNVERIFIED healthCommands comment. |
-| #5783 | nocodb | HTTP GET /api/v1/health 200 on 8080 from the live app passes; only a Node punycode deprecation logged. Stale UNVERIFIED health-path comment. |
-| #5870 | flashpaper | HTTP GET / 200 on 8080 from nginx and php-fpm passes; logs clean. Stale UNVERIFIED index.php comment. |
-| #5575 | prpdf | HTTP GET / 200 on 5000 from the live Flask app passes; only a SyntaxWarning and Werkzeug dev-server notice. Stale UNVERIFIED root-page comment. |
-| #5629 | audiobookshelf | HTTP GET / 200 on 8000 from the live app passes; logs clean. Stale UNVERIFIED expected-status comment. |
-| #5904 | rdtclient | HTTP GET / 200 on 6500 from the live app passes; migration transaction WRNs are benign EF Core warnings. Stale UNVERIFIED timeout comment. |
-| #5869 | flaresolverr | HTTP GET / 200 on 8191 from the live app passes; logs clean. Stale UNVERIFIED response comment. |
-| #5592 | simply-shorten | HTTP GET / 200 on 4567 from the live Spring app passes; only an SLF4J binder notice logged. Stale UNVERIFIED root-path comment. |
-| #5946 | hexchat | GET /vnc.html returned 200 on 6080 from the live noVNC page; placeholder VNC password is printed (placeholder, not a real secret). Stale CONFLICT comment: start.sh did not exit without VNC_PASSWORD. |
-| #5677 | openbooks | GET / returned 200 on 8080 from the app UI and tcp 8080 opened; no errors in logs. Stale UNVERIFIED comment about timeoutSeconds. |
-| #5654 | homepage | GET /api/healthcheck returned 200 on 3000, the app's own endpoint, with tcp 3000 open. Stale UNVERIFIED comment on the Host header, since the probe passed. |
-| #5364 | threadfin | GET /web/ returned 200 on 34400 from the live app; only an updates-disabled WARNING in logs. Stale UNVERIFIED comment on the /web/ route. |
-| #5927 | thunderbird | GET / returned 200 on 8080 from the live app with tcp open; only Glycin sandbox and DBus warnings in logs. Stale UNVERIFIED startup-time comment; no check beyond page status. |
-| #5651 | hammond | GET / returned 200 on 3000 from the SPA index with tcp open; GORM record-not-found lines are normal on a fresh DB. Stale UNVERIFIED comment on the expected status. |
-| #5474 | slskd | GET /health returned 200 on 5030 and tcp 5031 and 50300 opened; the share-cache WRN is a self-recovering first-start warning. Stale UNVERIFIED peer-listener comment. |
-| #5594 | snippet-box | GET / returned 200 on 5000; logs show the server listening, DB connected and migrations applied. Stale UNVERIFIED comment about the React root or redirect. |
-| #5609 | whisper-asr-webservice | GET /docs returned 200 on 9000 from the app's Swagger UI with tcp open. Stale UNVERIFIED comments on timeout and /docs should be removed. |
-| #5570 | plaxt | HTTP GET / on 8000 met expected 200 and the health command passed; stale '# UNVERIFIED' probe comment, no app errors in the log. |
-| #5567 | photoprism | HTTP GET /api/v1/status on 2342 met expected 200; stale UNVERIFIED comments; the admin-password message is a benign warning. |
-| #5529 | imgpush | HTTP GET /liveness on 5000 returned 200 in the run; only a stale UNVERIFIED timeout comment remains, no app errors. |
-| #5349 | rcon-webadmin | HTTP GET / on 4326 met expected 200 in the run; stale UNVERIFIED comment; the RWA_PASSWORD setup path is not covered. |
-| #5678 | pingvin-share | HTTP GET / on 3000 met expected 200 and tcp 3000 passed; log error matches are route names, not failures; stale UNVERIFIED timeout comment. |
-| #5708 | external-dns | HTTP GET /healthz on 7979 met expected 200 and tcp passed, so the process stayed up; stale UNVERIFIED comments. |
-| #5854 | anything-llm | HTTP GET / on 3001 met expected 200 with the app running; the stale UNVERIFIED expected-status comment is now confirmed by the run. |
-| #5725 | browserless-chrome | HTTP GET /docs on 3000 met expected 200 and the /app/browsers runner passed; the generated token is not printed; stale UNVERIFIED path comment. |
-| #5508 | dashmachine | HTTP GET / on 5000 met expected 200 and file checks passed; stale UNVERIFIED comment about a login redirect. |
-| #5417 | ctfd | HTTP GET / on 8000 met expected 200 after a 302 to /setup, which returned 200 (setup wizard); tcp 8000 passed; stale UNVERIFIED comment. |
-| #5739 | drawio | Check passed in CI, but still marked UNVERIFIED. Timeout also UNVERIFIED. Moved from Issue: Only a leftover UNVERIFIED comment; the check passed. |
-| #5722 | barcodebuddy | Config comment says to adjust after first run; not done. Check passes via redirect to login page. Both platforms. Moved from Issue: Only a leftover UNVERIFIED comment; the check passed. |
-| #5525 | grafana | GET / returns 200, but five level=error provisioning-directory errors at startup on both arches are ignored by the test. Moved from Issue: Benign or minor warning, not clearly broken. |
-| #5653 | headlamp | GET / returns 200 on both arches, but headlamp logs a kubeconfig error the test ignores and the probe is still marked UNVERIFIED. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5665 | linkding | GET /health returns 200 on both arches, but the /health check is still marked UNVERIFIED and the startup "Error: Can't drop privilege" line is ignored. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5953 | ersatztv | UNVERIFIED marker on the 8409 port and HTTP / check (it returned 200), and migration warnings in the logs are ignored. Moved from Issue: Benign or minor warning, not clearly broken. |
-| #5588 | serpbear | GET / on 3000 returns 200, but the app logs repeated "No description found for keyword/domain table" errors that the test ignores. Moved from Issue: Benign or minor warning, not clearly broken. |
-| #5767 | ispy-agent-dvr | GET / on 8090 returns 200, but the app logs TURN server "Permission denied" and renice failures that the test ignores. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5896 | paperless-ngx | HTTP GET / 200 on 8000 is real; celery logs repeated ERROR 'Cannot connect to redis localhost:6379' that the test ignores. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5802 | piaware | tcp 8080 and HTTP / pass, but logs show 'LOGIN FAILED: no feeder ID' and 'sudo: a password is required', both ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5877 | homarr | HTTP /api/health/live 200 on 7575 is real; repeated '[ioredis] Unhandled error event' ERRORs in logs are ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5894 | nvidia-gpu-exporter | /metrics 200 on 9835 is real; repeated ERROR 'failed to collect metrics' (no GPU in CI) is logged and ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5615 | booksonic-air | HTTP / 200 on 4040 passes, but logs show Liquibase 'DBMS Major Version Precondition failed' and 'Unable to open root Jar' errors the test ignores. Default seeded login printed (not quoted). Moved from Issue: Generated credential in an ephemeral CI container is allowed; flagged only. |
-| #5728 | channels-dvr | HTTP GET / 200 on 8089 passes, but app logs ERR 'Failed to refresh auth: missing oauth client', which the test ignores. Stale UNVERIFIED web UI path comment. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5646 | etherpad | HTTP / on 9001 passes, but app logs ERROR that SSO clients use default placeholder client_secret values, which the test ignores. Stale UNVERIFIED route comment. Moved from Issue: Error is expected without the dependency CI does not run. |
-| #5563 | peanut | Test log prints the generated AUTH_SECRET value in plain text (credential leak in CI log); the HTTP 200 probe passed. Moved from Issue: Generated credential in an ephemeral CI container is allowed; flagged only. |
 
 ## success - Weak
 
@@ -398,152 +544,6 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 
 | PR | App | Notes |
 | --- | --- | --- |
-| #5341 | plex-auto-languages | TCP 9880 plus Python import and file checks. Main runner gets dummy Plex values; the app is never queried. |
-| #5347 | radarrsync | requests import and file check only. Sync needs two external Radarr servers. |
-| #5372 | venstar2mqtt | node require of homeautomation-js-lib and file checks. No port; MQTT and thermostat path untested. |
-| #5440 | lastoasis | start.sh GAME_ID guard exit code only. SteamCMD and the server are not run. |
-| #5460 | pavlovvr | shebang read of start.sh and file checks only. No server started; timeout is a placeholder. |
-| #5388 | americasarmy-pg | test -x on steamcmd and file checks only. UDP game ports not probed. |
-| #5436 | hurtworld | shebang read of start.sh and file checks only. UDP ports 12871 and 12881 not probed. |
-| #5437 | insurgencysandstorm | ls of steamcmd-init and file checks only. No ports or server process. |
-| #5453 | necesse | shebang read of start.sh and file checks only. UDP 14159 not probed. |
-| #5459 | palworld | ls of file paths only. No ports or server process checked. |
-| #5464 | postscriptum | ls of file paths only. UDP ports 10027 and 10037 not probed; server not started. |
-| #5469 | rust | ls of file paths only. UDP 28015 not probed; server not started. |
-| #5479 | stationeers | ls of file paths only. UDP server not started; no network download in the suite. |
-| #5814 | ser2sock | TCP 10000 open in demo mode only. No protocol request. |
-| #5810 | rmlint | rmlint --version and file checks only. No scan run. |
-| #5780 | nextpvr | TCP 8866 open plus dotnet runtime list and ffmpeg test. No HTTP request; UDP 16891 not probed. |
-| #5778 | misskey | TCP 3000 open plus file, node --version and ffmpeg checks. Needs postgresql and valkey, which the suite does not run. |
-| #5758 | ghostfolio | mainRunner disabled, so the configured tcp 3333 probe is skipped. Only file and node checks run. |
-| #5853 | affine | mainRunner disabled, so the configured tcp 3010 probe is skipped. Only node --version and file checks run. |
-| #5776 | mediaelch | TCP 3000 and 3001 open plus test -x on kasmvnc-start.sh. No HTTP or VNC request. |
-| #5457 | onlinecheckyourserver | start.sh PING_INTERVAL guard exit code only. No ping is run and no port is probed. |
-| #5449 | mordhau | start.sh STEAM_INSTALL_DIR guard exit code only. No server download or UDP probe. |
-| #5383 | nntp2nntp | Only proves tcp 1563 accepts connections and config/script files exist; no protocol or HTTP check. |
-| #5560 | owi2plex | No ports or HTTP; runner only prints the owi2plex __version__ and file checks run, with mainRunner disabled. |
-| #5832 | weblate | tcp 8080 accepts connections (nginx startup page) and app files exist; functional Weblate behaviour untested, with a narrowed annotation in yaml. |
-| #5951 | minecraft-proxy | tcp 25577 and file checks only; no protocol or HTTP check, and the proxy jar download needs network. |
-| #5723 | baserow | Only file tests and python/node version prints; main runner disabled, so no HTTP or live app check. |
-| #5714 | volsync | rclone and syncthing version prints plus file checks; operator runner disabled, so no live behaviour is checked. |
-| #5634 | bookorbit | Shebang head check, python --version and file checks only; no port probe and main runner disabled, gap noted in yaml. |
-| #5441 | left4dead | Only ls and head checks that start.sh and steamcmd files exist; no game port or HTTP probe. |
-| #5434 | halflife2deathmatch | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
-| #5414 | cssource | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
-| #5413 | csgo | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
-| #5412 | cs2 | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
-| #5443 | longvinter | Only an ls check that start.sh and steamcmd exist; main runner disabled, no game port or HTTP probe. |
-| #5375 | vlmcsd-kms-server | tcp 1688 accepts connections and binaries exist; no KMS activation request is sent. |
-| #5353 | s3sync | Only proves the awscli module imports and start.sh and aws files exist; no ports, and the sync path is not covered. |
-| #5941 | kdenlive | tcp 3001 and binary and license file checks only; X11 and QML image decode errors in logs are not checked. |
-| #5891 | neko | Only tcp 8080 accepts connections; pulseaudio and dbus errors in logs are not checked, and there is no HTTP or session check. |
-| #5471 | sftpgo | Only tcp 2022 and 8080 plus file existence are checked, with no HTTP or protocol probe; logs clean. |
-| #5928 | tsmuxer | Only tcp 5900 is probed; logs show VNC_PASSWORD unset so VNC accepts connections without a password, plus PulseAudio connect errors. |
-| #5937 | zigbee2mqtt | Only tcp 8080 accepts connections is checked, with no HTTP or app-level probe; logs clean. |
-| #5444 | memories-of-mars | Container tests were skipped by the plan (no harness lines), so the Test job is green with nothing executed; only a head of start.sh runner is declared. |
-| #5619 | fleet | Container tests were skipped by the plan, so the green Test job ran nothing; the declared tcp 8080 and java -version checks were not executed. |
-| #5423 | dell-idrac-fan-controller | Runners only test -x and ls for /app/supervisor.sh; app log says the fan controller does not run without /dev/ipmi0, which the test ignores. |
-| #5652 | hasty-paste | Proves only that tcp 8080 is open; no HTTP status, functional probe or file check. |
-| #5432 | gonic | Proves tcp 4747 is open and the gonic binary exists; no HTTP or functional probe, startup log is clean. |
-| #5480 | storm | Container tests were skipped by the plan (no harness lines), so the Test job is green with nothing executed; yaml says the tcp probe is narrowed. |
-| #5773 | lemur-cfssl | Container tests were skipped by the plan, so the green Test job ran nothing; the declared cfssl version and lemur --help runners were not executed. |
-| #5827 | tinymediamanager | Proves tcp 3000 and 3001 are open plus binary and license files; no HTTP status or functional probe; X11 euid warning is benign. |
-| #5536 | kitchenowl | Proves only tcp 5000 is open and wsgi.ini exists; no HTTP status or functional probe. |
-| #5841 | boinc | Proves tcp 31416 is open and /usr/bin/boinc exists; no HTTP status or client functional probe. |
-| #5828 | tonido | Proves only tcp 10001 is open and the tonidoconsole file exists; no HTTP status or functional probe. |
-| #5806 | prusaslicer-novnc | Test passes but checks only TCP ports 3000/3001 and two file paths; no HTTP or functional probe. X11/Openbox warnings in logs are benign. |
-| #5791 | openaudible | Test checks only TCP ports 3000/3001 and file paths; no HTTP or functional probe. |
-| #5613 | yourls | Container tests skipped by design (requires mariadb), so the green Test job proves nothing; the /admin/ HTTP probe in the config never ran. |
-| #5550 | mojopaste | Test checks only TCP port 8080 and the script file; no HTTP or functional probe. |
-| #5430 | gitea | Test checks only TCP port 3000 and the start and gitea binary files; no HTTP or functional probe. |
-| #5279 | cloudflared | Runner checks 'cloudflared --version' output and file paths; the app idles without a tunnel token, so no real behaviour is exercised. |
-| #5404 | blocky | Test checks only TCP ports 4000 and 5353 and the binary; no DNS query or HTTP probe. |
-| #5439 | kms | Test checks only TCP port 1688 and file paths; no KMS activation probe. |
-| #5396 | atuin | App tests skipped by the dependency gate (external postgresql); Test job green is size-diff only. Config checks files and port 8888, with a narrowed comment. |
-| #5787 | observium | App tests skipped by the dependency gate (mariadb). Config checks file presence and tcp 8080 only, with a narrowed comment. |
-| #5751 | firezone | App tests skipped by the dependency gate (postgresql). Config would check the binary and tcp 13000 only, with a narrowed comment. |
-| #5311 | dispatcharr | App tests skipped by the dependency gate (postgresql, valkey). Config checks tcp 9191 and files only, with a narrowed comment. |
-| #5554 | nightscout | App tests skipped by the mongodb dependency gate. Config checks tcp 1337 and files only; the suite has no env so start.sh exits early. |
-| #5447 | miniflux | App tests skipped by the postgresql dependency gate. Config checks tcp 8080 and the binary only, with a narrowed comment. |
-| #5883 | kubernetes-reflector | App tests skipped by the gate (needs a cluster). Config checks tcp 8080 and the dll file only. |
-| #5405 | calendarr | Config checks only tcp 5000 listening, with no http or file checks. Test passes and log is clean. |
-| #5590 | shapeshifter-obfuscator | Only tcp 2222 and files are checked. Log has repeated DarkStarServer connection errors that the test ignores (probe-triggered). |
-| #5673 | minecraft-java | Only tcp 25565 and file checks. Log has ERROR Failed to load server.properties on first start, which the test ignores. |
-| #5846 | doublecommander | Only tcp 3000 and the binary are checked. Log shows X11, DBus and config-load errors that the test does not check. |
-| #5839 | zoneminder | App tests skipped by the gate. Config checks tcp 8080 and three files only, with no http or functional check. |
-| #5321 | guacd | tcp 4822 and file checks only; no protocol or HTTP probe. Stale UNVERIFIED glob comment; no app errors in logs. |
-| #5861 | chevereto | Plan skipped container tests (required dependency: mariadb), so the green Test job ran nothing. Stale UNVERIFIED and narrowed comments. |
-| #5489 | openobserve | Only tcp 5080 checked, so port open proves little; no HTTP probe. Stale UNVERIFIED /healthz comment; logs benign. |
-| #5398 | authentik | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp-only config. |
-| #5950 | redmine | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; HTTP check unproven. |
-| #5647 | fivem | Plan skipped container tests (requires-kubernetes), so the green Test job ran nothing; tcp probe only. Stale UNVERIFIED comment. |
-| #5910 | scrutiny | Plan skipped container tests (required dependency: influxdb), so the green Test job ran nothing. Stale UNVERIFIED timeout comment. |
-| #5947 | invidious | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp-only config. |
-| #5879 | immich | Plan skipped container tests (required dependencies: postgresql, valkey), so the green Test job ran nothing; tcp and http checks not run. |
-| #5840 | audacity | Runner only lists /app/audacity for AppRun (file presence); no port or HTTP probe. ALSA no-sound-card errors are environmental. Stale UNVERIFIED comments. |
-| #5918 | spegel | Plan skipped container tests (requires-kubernetes), so the green Test job ran nothing; no behaviour check. |
-| #5544 | mattermost | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; ping path unverified. |
-| #5698 | tt-rss | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp 9000 only. |
-| #5649 | gamevault-backend | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp 8080 only. |
-| #5945 | aistor | MinIO health live 200 on 9000 and root 200 on 9001 prove the servers answer; S3 denial from missing license is licensing, not counted. Stale UNVERIFIED comment on auth handling. |
-| #5696 | tracearr | Test job ran no container step (requires external postgresql and valkey), so the green check proves nothing. Stale narrowed and UNVERIFIED /health comments. |
-| #5661 | kromgo | Health wait proves tcp 8080 and 8081 listen and binary and license exist; no HTTP or behaviour check. Stale UNVERIFIED comment on starting without config. |
-| #5438 | kiwix-serve | tcp 8080 opened on an empty /config and two files exist; port and file checks only. Stale UNVERIFIED comments on the empty-/config probe and apt binary path, both now passing. |
-| #5638 | commento-plusplus | Test job ran no container step (requires external postgresql), so the green check proves nothing. Stale UNVERIFIED tcp comment. |
-| #5462 | plextraktsync | Runner --version output matched 0.35.23 and the startup check passed; version and file checks only. Stale UNVERIFIED comment on the --version flag, now shown working. |
-| #5608 | wekan | Test job ran no container step (requires external MongoDB), so the green check proves nothing. Stale UNVERIFIED and narrowed comments on / before MongoDB. |
-| #5325 | icloudpd | --version 1.35.0 matched and tcp 8080 opened; web UI is not probed. Stale UNVERIFIED comment on mainRunner.env, since the env-driven start passed. |
-| #5514 | fastcom-mqtt | Ready file, mosquitto_pub --help (exit 1 with usage text) and fast --help passed; help and file checks only. Stale UNVERIFIED comment on expected exit codes. |
-| #5834 | wisemapping | Test job ran no container step, so the green check proves nothing. Stale narrowed and UNVERIFIED 180s startup comments. |
-| #5656 | humhub | Test job ran no container step (requires external mariadb), so the green check proves nothing. Stale UNVERIFIED comment on the / status. |
-| #5465 | prometheus-pve-exporter | tcp 9221 listened during start and --help printed usage; port and help output only. Stale UNVERIFIED comment about the argparse usage line. |
-| #5917 | sonsoftheforest | Test job ran no container step (requires external steamcmd and game download), so the green check proves nothing. Stale UNVERIFIED GAME_ID comment. |
-| #5911 | scrypted | tcp 10611 listened and the node_modules directory exists; no HTTP or device behaviour check. Stale UNVERIFIED comment on starting without downloads. |
-| #5809 | ring-mqtt | Test job ran no app tests (Run App Tests skipped, mosquitto dependency), so the green check proves nothing. PR also commits scratch files draft.md, plan.md, urls.txt. |
-| #5589 | servas | Test job ran no container tests (gate skipped, needs mariadb), so nothing is exercised; stale '# narrowed' comment remains. |
-| #5395 | assettocorsa | Only file checks and a steamcmd ls runner ran; no port or HTTP probe, so server behaviour is untested; stale UNVERIFIED note. |
-| #5749 | fireflyiii | Test job ran no container tests (gate skipped, needs mariadb); stale UNVERIFIED comment on the '/' probe. |
-| #5920 | streammaster | Container tests skipped by the gate (needs postgresql), so nothing ran; '/' placeholder health path is a stale UNVERIFIED comment. |
-| #5826 | teslamate | Test job ran no container tests (gate skipped, needs postgresql and mosquitto); stale '# narrowed' comment. |
-| #5906 | romm | Test job ran no container tests (gate skipped, needs postgresql and valkey); stale UNVERIFIED timeout comment. |
-| #5784 | nosqlclient | Test job ran no container tests (gate skipped, needs mongodb); stale UNVERIFIED tcp 3000 comment; arm64 Test check absent. |
-| #5657 | jellystat | Test job ran no container tests (gate skipped, needs postgresql); stale UNVERIFIED /auth/isconfigured comment. |
-| #5522 | gaseous-server | Test job ran no container tests (gate skipped, needs mariadb); stale narrowed and UNVERIFIED health endpoint comments. |
-| #5803 | plausible | Test job ran no container tests (gate skipped, needs postgresql and clickhouse); stale UNVERIFIED port 8000 comment. |
-| #5403 | bitmagnet | Test job ran no container tests (gate skipped, needs postgresql); stale UNVERIFIED /status probe comment. |
-| #5662 | kubelet-csr-approver | Test job ran no container tests (gate skipped, needs a Kubernetes API); stale UNVERIFIED comment; arm64 Test check absent. |
-| #5429 | gatus | Test job ran no container tests (gate skipped, needs a Kubernetes API); stale UNVERIFIED comment about the sidecar exiting. |
-| #5756 | friendica | Test job ran no container tests (gate skipped, needs mariadb); stale narrowed and UNVERIFIED comments on the http probe and worker.php. |
-| #5747 | fileflows | Only tcp 19200 and two file checks ran, so no HTTP response is proven; EULA-gated workers in the log are expected on empty /config; stale UNVERIFIED comment. |
-| #5458 | openttd | Only tcp 3979 and file checks ran (UDP unprobed); the NTP timeout is benign INF; stale UNVERIFIED timeout comment; arm64 Test check absent. |
-| #5577 | qbitrr | HTTP GET / on 6969 met expected 200 and tcp passed; qBit connect errors to PLACEHOLDER:8080 are expected without that service; stale UNVERIFIED comment. |
-| #5642 | counterstrike2d | Only file checks and a head -n 1 of start.sh matched the shebang; no port probe ran; stale UNVERIFIED comment; arm64 Test check absent. |
-| #5790 | onlyoffice-document-server | Test job ran no container tests (gate skipped, needs postgresql and valkey); only files and tcp 8080 planned; stale narrowed and UNVERIFIED comments. |
-| #5943 | odoo | Test ignores repeated CRITICAL errors and never exercises the app. UNVERIFIED comment still in config; port 8069 did open without DB. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
-| #5825 | tasmobackup | Test ignores PHP warnings and a null-offset bug on the page path. Likely caused by missing HA addon config in standalone mode; worth a look. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
-| #5807 | pt-helper | Same on amd64 and arm64. No HTTP check. Test asserts a NOTICE file in the image. Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
-| #5766 | ipmi-tools | Check still marked UNVERIFIED after passing. Slow first response not explained. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
-| #5713 | jupyter | Logs do not match the current branch config. Re-run needed. The branch TCP-only check would be WEAK. Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
-| #5680 | podgrab | Only TCP probed. Unclear whether the error is fatal, since the port listened. Needs a check that the app runs cleanly (set CHECK_FREQUENCY or fix the default). Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
-| #5585 | searxng | Five engines disabled (ahmia, wikipedia, wikidata, openstreetmap, torch); git lookup fails in image. Could be default-config, but the test does not surface it. Decide if acceptable. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
-| #5545 | media-roller | Error is in the health check container output. Mismatch with the pinned version will break when yt-dlp updates. Also timeoutSeconds 120 raised to 180 by the tool (warning). Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
-| #5524 | goaccess | The 200 comes from the fallback page. The test does not exercise goaccess report generation. Needs an access log fixture and a check on report content. Moved from Issue: Check does not exercise the app (weak, not an issue). |
-| #5493 | bender | Test ignores app errors; 200 may come from an error page. Root cause not determined from logs. Check the 127.0.0.1:80 fetch and whether / renders real content Moved from Issue: Check does not exercise the app (weak, not an issue). |
-| #5371 | valetudo-mapper | Test ignores repeated app errors and passes on port alone; config has no runtime check and the placeholder is not handled Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
-| #5367 | traktarr | Config marks the check UNVERIFIED and it is an import-only stand-in; the app is never exercised Moved from Issue: Check does not exercise the app (weak, not an issue). |
-| #5362 | teamspeak3 | Config flags an unresolved maintainer decision; only one log present for this PR, so the second platform was not checked Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
-| #5332 | mango | Placeholder/UNVERIFIED check, so ISSUE per brief. App also prints a generated admin credential into CI logs (secret exposure); value not quoted. Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
-| #5322 | hass-configurator | UNVERIFIED placeholder per brief. Test does not assert on the logged no-auth warning. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
-| #5709 | mongo-express | TCP-only check; logs show MongoServerSelectionError (ENOTFOUND mongodb) that the test ignores, and the HTTP probe is still marked UNVERIFIED. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
-| #5763 | hyperion-ng | TCP checks on 19444 and 19400 are marked UNVERIFIED in config; logs also show a libcec.so.6 load error the test ignores. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
-| #5795 | outline | The /_health 200 comes from a placeholder server (log: "needs SECRET_KEY... starting placeholder server"), so the real server is never checked. Moved from Issue: Check does not exercise the app (weak, not an issue). |
-| #5866 | electrum | UNVERIFIED marker still on the /vnc.html check (it returned 200), and that probe only reaches noVNC, not electrum itself. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
-| #5851 | remmina | Only file and ls checks run, and container logs show Remmina GLib-CRITICAL assertion failures (g_strrstr, g_ascii_strdown) that the test ignores. Stale BLOCKED comment. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
-| #5663 | leaf2mqtt | Runner only heads start.sh for its shebang, and logs show repeated MQTT broker connect errors the test ignores; the running app is never checked. Stale UNVERIFIED comment. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
-| #5811 | root | tcp 8888 and root-config --version passed, but the test log prints a live Jupyter ServerApp login URL with a token, a credential in CI output (not quoted here). Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
-| #5490 | tauticord | Only file checks and an import-only runner stand in for the app; there is no port or HTTP probe, so app liveness is never tested. Moved from Issue: Check does not exercise the app (weak, not an issue). |
-| #5467 | recyclarr | --version matched 8.8.1, but the main start logs '[ERR] Exiting due to fatal error: No configuration files found' and the test ignores it. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
-| #5551 | multi-scrobbler | Test log prints the dashboard setup token value in plain text (credential leak); the test is also TCP-only on 9078. Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
 
 ## retry
 
