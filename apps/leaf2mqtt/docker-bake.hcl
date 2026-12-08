@@ -10,19 +10,24 @@ variable "VERSION" {
   default = "v0.6"
 }
 
-// UNVERIFIED: Dart 2.x SDK version (pubspec needs sdk <3.0.0). No renovate tracking. Fill in before the first build.
+// Dart 2.x SDK version (pubspec needs sdk <3.0.0, Dart 2.19.6 is the last 2.x release). No renovate tracking.
 variable "DART_SDK_VERSION" {
-  default = ""
+  default = "2.19.6"
 }
 
-// UNVERIFIED: sha256 of the Dart SDK zip for DART_SDK_VERSION, per arch. Fill in before the first build.
-variable "DART_SDK_SHA256" {
-  default = ""
+// sha256 of dartsdk-linux-x64-release.zip for DART_SDK_VERSION, from the Dart archive .sha256sum file.
+variable "DART_SDK_SHA256_AMD64" {
+  default = "0fdff25e6acba3d6094155a7e341634f8de3477e86c2fda4ad47232c1adf704f"
 }
 
-// UNVERIFIED: sha256 of the v0.6 source tarball. Fill in before the first build.
+// sha256 of dartsdk-linux-arm64-release.zip for DART_SDK_VERSION, from the Dart archive .sha256sum file.
+variable "DART_SDK_SHA256_ARM64" {
+  default = "6913b7c0b3b78bc141d372cd473da21771e57372b1ab45c977ce1550c8ff0b9c"
+}
+
+// sha256 of the v0.6 source tarball (GitHub archive for tag v0.6).
 variable "LEAF2MQTT_SHA256" {
-  default = ""
+  default = "7b013485c4e63f1348ca593117e7efd9a95784e6595e8876a6649d62fd638965"
 }
 
 variable "LICENSE" {
@@ -42,7 +47,8 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     DART_SDK_VERSION = "${DART_SDK_VERSION}"
-    DART_SDK_SHA256 = "${DART_SDK_SHA256}"
+    DART_SDK_SHA256_AMD64 = "${DART_SDK_SHA256_AMD64}"
+    DART_SDK_SHA256_ARM64 = "${DART_SDK_SHA256_ARM64}"
     LEAF2MQTT_SHA256 = "${LEAF2MQTT_SHA256}"
   }
   labels = {
