@@ -25,11 +25,18 @@ RUN \
   curl -fL "https://github.com/convos-chat/convos/archive/refs/tags/v${VERSION}.tar.gz" \
     | tar -xz -C /app --strip-components=1
 
+# The bundled script/cpanm (App::cpanminus 1.7044) calls CPAN::Meta::Prereqs with a quoted
+# version, which Perl 5.40+ rejects. Use the packaged cpanminus (1.7048) installed above instead.
+# 'convos install' exits with a stale $! errno (exit 0 + ($? || $!)) even after a successful
+# install, so judge success by its final "All dependencies are installed" line instead.
 # UNVERIFIED: whether 'convos install' writes into /app or needs PERL_CPANM_HOME
 RUN \
   echo "**** install convos dependencies ****" && \
   cd /app && \
-  CONVOS_DEPENDENCIES=all perl script/convos install --all && \
+  cp /usr/bin/cpanm /app/script/cpanm && \
+  CONVOS_DEPENDENCIES=all perl script/convos install --all > /tmp/convos-install.log 2>&1; \
+  cat /tmp/convos-install.log && \
+  grep -q 'All dependencies are installed' /tmp/convos-install.log && \
   echo "**** license ****" && \
   mkdir -p /usr/share/licenses/convos && \
   cp /app/LICENSE /usr/share/licenses/convos/LICENSE && \
