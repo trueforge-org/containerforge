@@ -30,12 +30,12 @@ RUN \
     VITE_GITHUB_URL="https://github.com/x1unix/go-playground" \
     VITE_WASM_API_VER="${WASM_API_VER}" \
     VITE_WASM_BASE_URL=/wasm \
-    COREPACK_HOME=/tmp/corepack && \
-  # upstream pins yarn 4 via package.json "packageManager"; the image only ships yarn 1
-  # the base Node no longer bundles corepack, so it is installed from npm first
-  # renovate: datasource=npm depName=corepack
-  npm install -g --force corepack@0.36.0 && \
-  corepack enable && \
+    SKIP_YARN_COREPACK_CHECK=1 && \
+  # upstream pins yarn 4.12.0 via package.json "packageManager"; yarn 4.12 crashes with
+  # "onCancel handler was attached after the promise settled" on Node 24+ (fixed in yarn 4.18.1),
+  # so a fixed newer yarn 4 is installed from npm and used instead of corepack
+  # renovate: datasource=npm depName=@yarnpkg/cli-dist
+  npm install -g --force @yarnpkg/cli-dist@4.18.1 && \
   yarn install --silent && \
   yarn build
 
