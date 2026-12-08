@@ -7,7 +7,7 @@ ARG TARGETARCH
 USER root
 
 # Static release tarballs from amule-org/amule, sha256 from the GitHub release asset digests.
-# Tarball layout is UNVERIFIED: binaries are located with find.
+# Binaries are located with find inside the extracted tarball.
 RUN \
   echo "**** fetch and verify ****" && \
   case "${TARGETARCH}" in \

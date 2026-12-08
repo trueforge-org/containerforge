@@ -15,6 +15,9 @@ ports:
     protocol: udp
     required: true
 env:
+  - name: AMULEAPI_ADMIN_PASSWORD
+    default: "changeme"
+    required: false
   - name: TZ
     default: "Etc/UTC"
     required: false
