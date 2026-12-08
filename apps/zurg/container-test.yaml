@@ -1,10 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# zurg only opens its WebDAV port 9999 once a Real-Debrid token is configured, and the test runs
+# without environment variables, so there is no port probe. File and binary checks run instead.
 timeoutSeconds: 120
-tcp:
-- port: '9999'
-http:
-- port: '9999'
-  path: /http/version.txt
 filePaths:
 - /app/zurg/zurg
+- /start.sh
+runners:
+- entrypoint: /app/zurg/zurg
+  cmd: version
+  expectedOutput: Built At
+mainRunner:
+  enabled: false
