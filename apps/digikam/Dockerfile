@@ -50,5 +50,4 @@ USER apps
 COPY --chmod=0755 . /
 
 WORKDIR /config
-EXPOSE 3001
 VOLUME /config
