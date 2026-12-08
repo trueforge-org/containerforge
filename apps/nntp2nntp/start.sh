@@ -9,5 +9,5 @@ if [[ ! -s "${CONFIG}" ]]; then
     cp /defaults/nntp2nntp.conf "${CONFIG}"
 fi
 
-# UNVERIFIED: installed script name (setup.py lists nntp2nntp.py under scripts)
-exec /app/venv/bin/nntp2nntp.py "${CONFIG}"
+# The Python 3 port of upstream nntp2nntp.py runs in the foreground and logs to stdout.
+exec /app/venv/bin/python /scripts/nntp2nntp.py "${CONFIG}"
