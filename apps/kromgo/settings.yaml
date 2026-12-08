@@ -9,9 +9,9 @@ ports:
     protocol: tcp
     required: false
 env:
-  # Upstream README marks this required. It is optional here so the image starts for the test with no env.
+  # Upstream README marks this required. start.sh falls back to a placeholder so the image starts with no env.
   - name: KROMGO_PROMETHEUS_URL
-    default: ""
+    default: "http://prometheus:9090"
     required: false
   - name: KROMGO_LOG_LEVEL
     default: "info"
