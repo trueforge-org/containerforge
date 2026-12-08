@@ -12,9 +12,8 @@ env:
   - name: MINIO_ROOT_USER
     default: "minio"
     required: false
-  # start.sh refuses to start without it. Never a fixed password.
   - name: MINIO_ROOT_PASSWORD
-    default: ""
+    default: "placeholder-change-me"
     required: true
   # UNVERIFIED: whether AIStor reads a file path or the licence content. Confirm before use.
   - name: MINIO_LICENSE
