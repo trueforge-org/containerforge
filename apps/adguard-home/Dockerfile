@@ -16,9 +16,8 @@ RUN case "${TARGETARCH}" in amd64|arm64) ;; *) echo "unsupported arch: ${TARGETA
   expected="$(awk -v f="./AdGuardHome_linux_${TARGETARCH}.tar.gz" '$2==f {print $1}' /tmp/checksums.txt)" && \
   echo "${expected}  /tmp/agh.tar.gz" | sha256sum -c - && \
   tar xzf /tmp/agh.tar.gz -C /tmp && \
-  mkdir -p /app /usr/share/licenses/adguard-home && \
+  mkdir -p /app && \
   mv /tmp/AdGuardHome/AdGuardHome /app/AdGuardHome && \
-  mv /tmp/AdGuardHome/LICENSE.txt /usr/share/licenses/adguard-home/ && \
   chown -R apps:apps /app && \
   chmod -R 755 /app && \
   rm -rf /tmp/*
@@ -27,7 +26,5 @@ RUN case "${TARGETARCH}" in amd64|arm64) ;; *) echo "unsupported arch: ${TARGETA
 USER apps
 COPY --chmod=0755 . /
 
-EXPOSE 3000/tcp
-# DNS ports open only after the setup wizard has written the config
-EXPOSE 53/tcp 53/udp
+EXPOSE 3000/tcp 5353/tcp 5353/udp
 VOLUME /config

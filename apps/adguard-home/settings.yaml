@@ -2,8 +2,10 @@
 schema_version: 1
 upstream_env_url: "https://github.com/AdguardTeam/AdGuardHome"
 ports:
-  # Only the setup wizard / admin UI port is open on an empty /config. DNS ports appear after the wizard.
   - port: 3000
+    protocol: tcp
+    required: false
+  - port: 5353
     protocol: tcp
     required: false
 env:
