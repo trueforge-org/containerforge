@@ -5,8 +5,8 @@ tcp:
 - port: '8000'
 http:
 - port: '8000'
-  path: /
+  path: /api/v2/
+  statusCode: 200
 filePaths:
 - /app/pinry/manage.py
 - /app/venv/bin/gunicorn
-- /usr/share/licenses/pinry/LICENSE
