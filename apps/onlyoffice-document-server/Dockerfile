@@ -8,7 +8,7 @@ ARG ONLYOFFICE_SHA256_ARM64
 USER root
 ENV DEBIAN_FRONTEND=noninteractive DS_DOCKER_INSTALLATION=true DS_PLUGIN_INSTALLATION=false
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl debconf-utils locales netcat-openbsd postgresql-client jq supervisor \
+    && apt-get install -y --no-install-recommends ca-certificates curl debconf-utils locales netcat-openbsd postgresql-client jq supervisor rabbitmq-server \
     && rm -rf /var/lib/apt/lists/*
 # Accept the msttcorefonts EULA non-interactively, as upstream does
 RUN echo "msttcorefonts msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections
@@ -28,7 +28,8 @@ RUN set -eux; \
 # UNVERIFIED: /etc/onlyoffice/documentserver/nginx/ds.conf and the listen directives in it
 RUN set -eux; \
     rm -f /etc/nginx/conf.d/default.conf /etc/nginx/sites-enabled/default; \
-    sed -i -E 's/(listen +(\[::\]:)?)80\b/\18080/' /etc/onlyoffice/documentserver/nginx/ds.conf; \
+    sed -i -E 's/(listen +([0-9.]+:|\[::\]:)?)(80|8083)\b/\18080/' /etc/onlyoffice/documentserver/nginx/ds.conf; \
+    chmod 0644 /etc/onlyoffice/documentserver/*.json; \
     rm -f /etc/onlyoffice/documentserver/local.json; \
     ln -s /config/ds/local.json /etc/onlyoffice/documentserver/local.json; \
     rm -rf /var/log/onlyoffice /var/lib/onlyoffice /var/www/onlyoffice/Data; \

@@ -1,12 +1,13 @@
 #!/bin/sh
 set -eu
 
-mkdir -p /config/ds /config/lib /config/data /config/logs /config/rabbitmq /config/fonts \
+mkdir -p /config/ds /config/lib /config/data /config/logs /config/logs/documentserver /config/logs/rabbitmq /config/rabbitmq /config/fonts \
   /tmp/nginx /tmp/supervisor /tmp/ds
 
-# Seed local.json only when missing. UNVERIFIED: vendor default file name.
+# Seed local.json only when missing. It starts as an empty override object: node-config loads it
+# last, so a copy of default.json would replace production-linux.json values such as log.filePath.
 if [ ! -s /config/ds/local.json ]; then
-  cp /etc/onlyoffice/documentserver/default.json /config/ds/local.json
+  printf '{}\n' > /config/ds/local.json
 fi
 
 # Generate secrets once and keep them in /config (mode 600). Env values win.

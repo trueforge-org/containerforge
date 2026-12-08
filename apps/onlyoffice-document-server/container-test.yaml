@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: requires external postgresql and valkey; the test checks only the app files and that port 8080 accepts connections, not document services backed by them.
 timeoutSeconds: 300
 tcp:
 - port: '8080'
