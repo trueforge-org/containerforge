@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 369 |
+| retry | 370 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 25 |
+| failed - run | 24 |
 | failed - test | 2 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -702,6 +702,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | #5902 | qwantify | Closed 2026-12-02 without merge. No build jobs ran on the head; reason not recorded. |
 | #5790 | onlyoffice-document-server | retry | Fix pushed 2026-12-08 (a5968ab8b): vendor configs made readable, local.json seeded as {} so log path is not overridden, rabbitmq-server added, nginx listens on 8083. Probe on read-only rootfs with empty /config: converter, docservice, nginx and rabbitmq running, /healthcheck 200. Probe ran with DB unreachable. arm64 not built. |
 | #5543 | maloja | retry | Pushed 1c560d327 (3.12.12 base, HEALTHCHECK). Local probe on empty /config: running, healthy, "Listening on *:42010". The earlier health failure came from a missing /healthcheck.sh in the local build; CI copies it from include/. CI rerun on head not yet seen. arm64 not built. |
+| #5417 | ctfd | retry | Fix pushed 2026-12-08 (92ef84e9d): werkzeug 2.3.8 pin; .data cache symlinked to /tmp/ctfd-data; ctfd.db symlinked to /config/ctfd.db; flask db upgrade --directory /app/CTFd/migrations. Probe on read-only rootfs with fresh /config: running, "Listening at: http://0.0.0.0:8000", workers booting. amd64 only; arm64, container-test and forgetool not run. |
 
 ## failed - build
 
@@ -735,7 +736,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5569 feat(plant-it): add plant-it image — failing: Build plant-it / Test (linux/amd64), Build plant-it / Test (linux/arm64), Build plant-it / Gate — run (high): Java MySQL connection failure stack traces; container exited with code 1
 - #5542 feat(mailpile): add mailpile image — failing: Build mailpile / Test (linux/amd64), Build mailpile / Test (linux/arm64), Build mailpile / Gate — run (high): Python "SyntaxError: invalid syntax" traceback at startup; container exited code 1
 - #5534 feat(joplin-server): add joplin-server image — failing: Build joplin-server / Test (linux/amd64), Build joplin-server / Test (linux/arm64), Build joplin-server / Gate — run (high): "command not found: pm2" then exit on both arches
-- #5417 feat(ctfd): add ctfd image — failing: Build ctfd / Test (linux/amd64), Build ctfd / Test (linux/arm64), Build ctfd / Gate — run (high): AttributeError: module ast has no attribute Str in werkzeug traceback; container exited code 1
 - #5400 feat(avorion): add avorion image — failing: Build avorion / Test (linux/amd64), Build avorion / Gate — run (high): "Error: Avorion Steam app id is not verified yet; refusing to start."; container exited with code 1
 - #5425 feat(fistfuloffrags): add fistfuloffrags image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): Error: the dedicated server Steam app ID is not set in start.sh yet
 - #5627 feat(agregarr): add agregarr image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 7171/tcp) — run (high): [error] TypeError: Cannot read properties of undefined (reading 'prototype') after Next.js warnings; container exited with code 1
