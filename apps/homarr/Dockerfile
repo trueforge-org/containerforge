@@ -21,12 +21,11 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends redis-server; \
     rm -rf /var/lib/apt/lists/*
 
-# Debian (glibc) release build. Checksums are the GitHub release digests from plan section 1.
-# UNVERIFIED: top-level layout of the tarball (extracted into /app/homarr).
+# Debian (glibc) release build. Checksums are the GitHub release digests for v2.15.0 (VERSION).
 RUN set -eux; \
     case "${TARGETARCH}" in \
-      amd64) sha256=120280ecdbd8af3fbfdeac3626a8f91f3541a0d34ccdb30bd2988f2ecad5157b ;; \
-      arm64) sha256=b8e73aa11bc87bf4819c376484bfe393da901cd22623dce244a63e7a75f7d4d5 ;; \
+      amd64) sha256=46177dcf74fdc172a52e85fd4308545f348ebaff12c4443396de8a7eb820490f ;; \
+      arm64) sha256=d32416f3a3ee7787280aeb45be086841c9a2e8152420a8edbb07a1d821851675 ;; \
       *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -fsSL -o /tmp/homarr.tar.gz \
@@ -36,10 +35,7 @@ RUN set -eux; \
     tar -xzf /tmp/homarr.tar.gz -C /app/homarr; \
     rm -f /tmp/homarr.tar.gz
 
-# UNVERIFIED: LICENSE file is present in the release tarball.
 RUN set -eux; \
-    mkdir -p /usr/share/licenses/homarr; \
-    cp /app/homarr/LICENSE /usr/share/licenses/homarr/LICENSE; \
     chown -R apps:apps /app; \
     chmod -R 755 /app; \
     mkdir -p /config; \
