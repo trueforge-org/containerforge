@@ -18,6 +18,10 @@ RUN mkdir -p /app/quassel-web \
  && cd /app/quassel-web \
  && npm ci --omit=dev \
  \
+ # Node 26 (ubuntu base) dropped the import assertion syntax; the JSON import needs "with"
+ && sed -i "s/ assert { type: 'json' }/ with { type: 'json' }/" app.js \
+ && grep -q "with { type: 'json' }" app.js \
+ \
  # license from the archive (MIT)
  && mkdir -p /usr/share/licenses/quassel-web \
  && cp /app/quassel-web/LICENSE-MIT /usr/share/licenses/quassel-web/LICENSE \
