@@ -2,7 +2,7 @@
 set -uo pipefail
 
 export HOME=/tmp/home
-mkdir -p /config /tmp/home /tmp/next-cache
+mkdir -p /config /tmp/home /tmp/next-cache /tmp/notea-logs
 
 # Random alphanumeric string of length $2, from urandom.
 rand() {

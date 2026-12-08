@@ -32,8 +32,8 @@ RUN \
   yarn --version && \
   yarn install --frozen-lockfile && \
   yarn build && \
-  yarn install --production --frozen-lockfile && \
   cp -r public .next node_modules package.json /out/notea/ && \
+  cp -r scripts /out/notea/ && \
   (cp /src/next.config.* /out/notea/ 2>/dev/null || true) && \
   cp LICENSE /out/licenses/notea-LICENSE && \
   rm -rf /tmp/*
@@ -81,6 +81,7 @@ COPY --from=minio /out/licenses/ /usr/share/licenses/minio/
 RUN \
   rm -rf /app/notea/.next/cache && \
   ln -s /tmp/next-cache /app/notea/.next/cache && \
+  ln -s /tmp/notea-logs /app/notea/logs && \
   chmod -R a+rX /app
 
 ENV HOME=/tmp/home \
