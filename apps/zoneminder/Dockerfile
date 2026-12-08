@@ -37,7 +37,9 @@ RUN \
   sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf && \
   sed -i \
     -e 's#/var/run/apache2#/tmp/apache2#g' \
+    -e 's#/run/apache2#/tmp/apache2#g' \
     -e 's#/var/lock/apache2#/tmp/apache2/lock#g' \
+    -e 's#/run/lock/apache2#/tmp/apache2/lock#g' \
     -e 's#/var/log/apache2#/tmp/apache2/log#g' \
     -e 's#^export APACHE_RUN_USER=.*#export APACHE_RUN_USER=apps#' \
     -e 's#^export APACHE_RUN_GROUP=.*#export APACHE_RUN_GROUP=apps#' \
@@ -51,6 +53,7 @@ RUN \
   echo "**** relocate zoneminder config and writable paths ****" && \
   mkdir -p /usr/share/zoneminder/conf.d-default && \
   cp -a /etc/zm/conf.d/. /usr/share/zoneminder/conf.d-default/ && \
+  chmod -R a+rX /usr/share/zoneminder/conf.d-default && \
   rm -rf /etc/zm/conf.d && \
   ln -s /config/zm/conf.d /etc/zm/conf.d && \
   rm -rf /var/log/zm && \

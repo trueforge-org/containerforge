@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: confirm the SPDX id against the upstream LICENSE before commit
   default = "GPL-2.0-or-later"
 }
 
