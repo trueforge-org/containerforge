@@ -59,9 +59,7 @@ ENV \
 
 COPY --from=builder /app/linkding /app/linkding
 
-RUN mkdir -p /usr/share/licenses/linkding && \
-  cp /app/linkding/LICENSE /usr/share/licenses/linkding/LICENSE && \
-  chown -R apps:apps /app/linkding && \
+RUN chown -R apps:apps /app/linkding && \
   chmod -R 755 /app/linkding
 
 USER apps
