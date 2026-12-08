@@ -9,9 +9,12 @@ ENV HOME="/config" \
   TORCH_HOME="/config/cache/torch" \
   HF_HOME="/config/cache/huggingface"
 
-# UNVERIFIED: PyTorch CPU wheels and IOPaint pins on this Python version; checked only at pip install time.
-# UNVERIFIED: libgl1 and libglib2.0-0 are not installed; add them only if the import fails.
 RUN \
+  echo "**** install runtime libraries for OpenCV ****" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    libgl1 \
+    libglib2.0-0t64 && \
   echo "**** install CPU PyTorch ****" && \
   /app/venv/bin/pip install --no-cache-dir \
     torch torchvision \
@@ -22,8 +25,11 @@ RUN \
   # current Pillow, and skip gradio: it is only imported by the optional `iopaint start-web-config` command.
   /app/venv/bin/pip install --no-cache-dir --no-deps "IOPaint==${VERSION}" && \
   /app/venv/bin/python -c 'import importlib.metadata as m, re; print("\n".join(r for r in (m.requires("IOPaint") or []) if "extra ==" not in r and not re.match(r"(?i)(pillow|gradio)\b", r)))' > /tmp/iopaint-requirements.txt && \
-  /app/venv/bin/pip install --no-cache-dir -r /tmp/iopaint-requirements.txt "Pillow>=10" && \
+  # IOPaint imports imghdr, which Python removed in 3.13; standard-imghdr is the PyPI backport
+  /app/venv/bin/pip install --no-cache-dir -r /tmp/iopaint-requirements.txt "Pillow>=10" standard-imghdr && \
   echo "**** cleanup ****" && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/* && \
   chown -R root:root /app && \
   chmod -R 755 /app && \
   rm -rf /tmp/*
