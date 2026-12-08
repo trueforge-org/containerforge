@@ -39,7 +39,7 @@ RUN apt-get update \
       python3-venv \
       python3-pyqt5 \
       python3-cryptography \
-      libsecp256k1-2 \
+      libsecp256k1-6 \
       xvfb \
       fluxbox \
       x11vnc \
@@ -52,11 +52,16 @@ COPY --from=build /tmp/electrum-src /tmp/electrum-src
 # Electrum is installed into a venv that sees the apt PyQt5. /app stays read-only at runtime.
 # UNVERIFIED: install path (no release assets for 4.8.4; install from the source tree) and
 # that the upstream source ships the licence file as LICENCE.
-RUN mkdir -p /app /usr/share/licenses/electrum \
+# electrum_ecc builds libsecp256k1 from source with autogen.sh, so the autotools and a C compiler
+# are needed for the pip install. They are purged in the same layer.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends autoconf automake libtool build-essential \
+ && mkdir -p /app /usr/share/licenses/electrum \
  && python3 -m venv --system-site-packages /app/venv \
  && /app/venv/bin/pip install --no-cache-dir /tmp/electrum-src \
  && install -Dm644 /tmp/electrum-src/LICENCE /usr/share/licenses/electrum/LICENSE \
- && rm -rf /tmp/electrum-src \
+ && apt-get purge -y --auto-remove autoconf automake libtool build-essential \
+ && rm -rf /var/lib/apt/lists/* /tmp/electrum-src \
  && chmod -R 755 /app /usr/share/licenses/electrum
 
 WORKDIR /config
