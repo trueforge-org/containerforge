@@ -10,14 +10,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 368 |
+| retry | 369 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
 | failed - run | 25 |
-| failed - test | 3 |
+| failed - test | 2 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -701,6 +701,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | --- | --- | --- |
 | #5902 | qwantify | Closed 2026-12-02 without merge. No build jobs ran on the head; reason not recorded. |
 | #5790 | onlyoffice-document-server | retry | Fix pushed 2026-12-08 (a5968ab8b): vendor configs made readable, local.json seeded as {} so log path is not overridden, rabbitmq-server added, nginx listens on 8083. Probe on read-only rootfs with empty /config: converter, docservice, nginx and rabbitmq running, /healthcheck 200. Probe ran with DB unreachable. arm64 not built. |
+| #5543 | maloja | retry | Pushed 1c560d327 (3.12.12 base, HEALTHCHECK). Local probe on empty /config: running, healthy, "Listening on *:42010". The earlier health failure came from a missing /healthcheck.sh in the local build; CI copies it from include/. CI rerun on head not yet seen. arm64 not built. |
 
 ## failed - build
 
@@ -750,7 +751,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate — test (medium): HTTP GET / on 8080 expected 200, last observed 500; app serving but DB connection errors in log
 - #5611 feat(wordpress): add wordpress image — failing: Build wordpress / Test (linux/amd64), Build wordpress / Test (linux/arm64), Build wordpress / Gate — test (medium): App returns "GET / 500" repeatedly; then "health wait docker healthcheck: context deadline exceeded"
-- #5543 feat(maloja): add maloja image — failing: Build maloja / Test (linux/amd64), Build maloja / Test (linux/arm64), Build maloja / Gate — test (medium): arm64: Maloja Listening on *:42010 and running; health wait context deadline exceeded (amd64 log empty)
 
 ## failed - unclear
 
