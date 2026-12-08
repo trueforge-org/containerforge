@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 | success - Weak | 22 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 367 |
+| retry | 368 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 26 |
+| failed - run | 25 |
 | failed - test | 3 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -700,6 +700,7 @@ Fixes for the former failed - build, failed - lint and failed - plan PRs were co
 | PR | App | Notes |
 | --- | --- | --- |
 | #5902 | qwantify | Closed 2026-12-02 without merge. No build jobs ran on the head; reason not recorded. |
+| #5790 | onlyoffice-document-server | retry | Fix pushed 2026-12-08 (a5968ab8b): vendor configs made readable, local.json seeded as {} so log path is not overridden, rabbitmq-server added, nginx listens on 8083. Probe on read-only rootfs with empty /config: converter, docservice, nginx and rabbitmq running, /healthcheck 200. Probe ran with DB unreachable. arm64 not built. |
 
 ## failed - build
 
@@ -725,7 +726,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5818 feat(splunk): add splunk image — failing: Build splunk / Test (linux/amd64), Build splunk / Gate — run (high): Splunk needs SPLUNK_START_ARGS=--accept-license and SPLUNK_PASSWORD to start
 - #5815 feat(slink): add slink image — failing: Build slink / Test (linux/amd64), Build slink / Test (linux/arm64), Build slink / Gate — run (high): "Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/app/client/index.js'" both arches
 - #5805 feat(proxmox-backup-server): add proxmox-backup-server image — failing: Build proxmox-backup-server / Test (linux/amd64), Build proxmox-backup-server / Test (linux/arm64), Build proxmox-backup-server / Gate — run (high): "/start.sh: 24: proxmox-backup-api: not found" and "proxmox-backup-proxy: not found"
-- #5790 feat(onlyoffice-document-server): add onlyoffice-document-server image — failing: Build onlyoffice-document-server / Test (linux/amd64), Build onlyoffice-document-server / Test (linux/arm64), Build onlyoffice-document-server / Gate — run (high): "cp: cannot open '/etc/onlyoffice/documentserver/default.json' for reading: Permission denied" (container exited with code 1)
 - #5782 feat(nginx-proxy-manager): add nginx-proxy-manager image — failing: Build nginx-proxy-manager / Test (linux/amd64), Build nginx-proxy-manager / Test (linux/arm64), Build nginx-proxy-manager / Gate — run (high): nginx: [emerg] "daemon" directive is duplicate in /etc/nginx/nginx.conf:2; container exited with code 1
 - #5738 feat(docuseal): add docuseal image — failing: Build docuseal / Test (linux/amd64), Build docuseal / Test (linux/arm64), Build docuseal / Gate — run (high): "Unable to load application: ActiveRecord::StatementInvalid: SQLite3::SQLException: unrecognized token" then bundler trace; exit 1
 - #5715 feat(acestream): add acestream image — failing: Build acestream / Test (linux/amd64), Build acestream / Gate — run (high): "/start.sh: line 29: gunicorn: command not found"; container exited code 127
