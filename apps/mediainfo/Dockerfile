@@ -40,6 +40,7 @@ RUN \
   cmake --install /tmp/build/zenlib && \
   echo "*** Building MediaInfoLib ***" && \
   cmake -S /tmp/src/MediaInfoLib-${MEDIAINFOLIB_VERSION}/Project/CMake -B /tmp/build/mediainfolib \
+    -DBUILD_SHARED_LIBS=ON \
     -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX=/opt/mediainfo \
@@ -58,6 +59,7 @@ RUN \
 
 # The GUI has no CMake project upstream, only qmake. The qmake file generates the translations with
 # lupdate and lrelease (Qt6 tools live in /usr/lib/qt6/bin) and finds MediaInfoLib and ZenLib through pkg-config.
+# The CLI is built with MEDIAINFO_CLI_STATIC=OFF and loads libmediainfo.so at runtime, so MediaInfoLib is built shared.
 RUN \
   echo "*** Building MediaInfo GUI ***" && \
   export PATH="/usr/lib/qt6/bin:${PATH}" \
