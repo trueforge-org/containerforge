@@ -11,5 +11,11 @@ export GONIC_CACHE_PATH="${GONIC_CACHE_PATH:-/config/cache}"
 export GONIC_PODCAST_PATH="${GONIC_PODCAST_PATH:-/config/podcasts}"
 export GONIC_PLAYLISTS_PATH="${GONIC_PLAYLISTS_PATH:-/config/playlists}"
 
-# UNVERIFIED: whether gonic starts with an empty or missing /music path (the test mounts nothing).
+# gonic exits when its music dir does not exist. /music is a user mount and the rootfs is read-only,
+# so when nothing is mounted there, use an empty library directory under /config instead.
+if [ ! -d "${GONIC_MUSIC_PATH}" ]; then
+  export GONIC_MUSIC_PATH=/config/music
+  mkdir -p "${GONIC_MUSIC_PATH}"
+fi
+
 exec /app/gonic/gonic
