@@ -4,4 +4,4 @@ tcp:
 - port: '1688'
 filePaths:
 - /start.sh
-- /app/py-kms/pykms_Server.py
+- /app/py-kms/py-kms/pykms_Server.py
