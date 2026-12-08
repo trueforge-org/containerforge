@@ -11,6 +11,7 @@ ENV DOTNET_CLI_HOME=/tmp \
     NUGET_PACKAGES=/tmp/nuget
 
 # UNVERIFIED: upstream setversion.sh stamps Globals.cs (VersionNumber, BuildNumber); not replicated yet
+# ARG VERSION is exported to RUN steps, and MSBuild reads it as the project Version (a commit SHA is not valid), so it is unset before dotnet runs
 RUN \
   echo "**** install dotnet sdk ****" && \
   apt-get update && apt-get install -y --no-install-recommends \
@@ -24,6 +25,7 @@ RUN \
     /tmp/fenrus.tar.gz -C \
     /tmp/src --strip-components=1 && \
   echo "**** compile fenrus ****" && \
+  unset VERSION && \
   cd /tmp/src && \
   dotnet restore && \
   dotnet publish Fenrus.csproj -c Release -o /tmp/build && \
