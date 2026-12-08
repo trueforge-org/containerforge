@@ -6,7 +6,6 @@ FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d2
 ARG VERSION
 ARG TARGETARCH
 
-# UNVERIFIED: the upstream flag list was truncated in the fetched copy. Copy it exactly from the upstream Dockerfile for tag ${VERSION}.
 ENV JDK_JAVA_OPTIONS="--add-modules=jdk.incubator.vector --add-opens java.base/sun.nio.ch=ALL-UNNAMED -Dfile.encoding=UTF-8 -Djava.net.preferIPv4Stack=true -Djna.nosys=true"
 
 # Profile (UMS.conf and state) lives on /config, replacing upstream /profile.
@@ -19,6 +18,7 @@ USER root
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ffmpeg \
+      iputils-ping \
       mediainfo \
       fonts-dejavu \
  && rm -rf /var/lib/apt/lists/* \

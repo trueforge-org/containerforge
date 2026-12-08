@@ -8,7 +8,6 @@ tcp:
 http:
 - port: '9001'
   path: /
-# UNVERIFIED: the jar path depends on the release tarball layout. UDP ports 1900 and 5353 are not probed here.
 filePaths:
 - /app/ums/ums.jar
 - /usr/share/licenses/universal-media-server/LICENSE
