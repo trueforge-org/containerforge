@@ -8,8 +8,6 @@ USER root
 ENV HOME="/config" \
   TZ="Etc/UTC"
 
-# UNVERIFIED: redis-server and build-essential package names and versions on this base; pin after checking the archive.
-# UNVERIFIED: build-essential is needed only if npm ci compiles native modules; purged again in this RUN.
 RUN \
   echo "**** install packages ****" && \
   apt-get update && \

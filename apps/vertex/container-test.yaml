@@ -5,7 +5,8 @@ tcp:
 - port: '3000'
 http:
 - port: '3000'
-  path: /
+  path: /api/user/get
+  statusCode: 401
 filePaths:
 - /app/vertex/package.json
 - /app/vertex/app/app.js
