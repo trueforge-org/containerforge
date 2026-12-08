@@ -9,5 +9,5 @@ export TAKEOFF_QUANT_TYPE="${TAKEOFF_QUANT_TYPE:-int8}"
 export TAKEOFF_MAX_BATCH_SIZE="${TAKEOFF_MAX_BATCH_SIZE:-32}"
 export TAKEOFF_DISABLE_BATCHING="${TAKEOFF_DISABLE_BATCHING:-true}"
 
-cd /app
+cd /app || exit 1
 exec python3 -m uvicorn app.main:app --host 0.0.0.0 --port 8080

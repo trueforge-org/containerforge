@@ -28,11 +28,24 @@ COPY --from=upstream /usr/local /usr/local
 # the Takeoff server application
 COPY --from=upstream /code/app /app/app
 
-# The server hardcodes /code/app and /code/models: keep /app read-only and point models at /config
+# libctranslate2 is linked with an executable stack, which the kernel refuses to enable
+# for a non-privileged, hardened runtime (ImportError: cannot enable executable stack)
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends patchelf; \
+    for lib in /usr/local/lib/python3.8/site-packages/ctranslate2*/libctranslate2*.so* /usr/local/lib/python3.8/site-packages/ctranslate2/*.so*; do \
+        [ -f "$lib" ] || continue; \
+        patchelf --clear-execstack "$lib"; \
+    done; \
+    apt-get purge -y --auto-remove patchelf; \
+    rm -rf /var/lib/apt/lists/*
+
+# The server hardcodes /code/app and /code/models: keep /app read-only and point models and the model cache index at /config
 RUN set -eux; \
     ldconfig; \
     ln -s /app /code; \
     ln -s /config/models /app/models; \
+    ln -sf /config/model_cache_mapping.json /app/app/model_cache_mapping.json; \
     chown -R root:root /app; \
     chmod -R a+rX /app
 
