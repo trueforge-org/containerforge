@@ -5,8 +5,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 # set version label
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: signing key URL for the ZoneMinder apt repository, confirm at https://zmrepo.zoneminder.com/
-ARG ZM_REPO_KEY_URL=""
+# Signing key for the ZoneMinder apt repository, as documented at https://zmrepo.zoneminder.com/
+ARG ZM_REPO_KEY_URL="https://zmrepo.zoneminder.com/debian/archive-keyring.gpg"
 USER root
 
 RUN \
@@ -19,7 +19,7 @@ RUN \
   test -n "${ZM_REPO_KEY_URL}" || { echo "ZM_REPO_KEY_URL is UNVERIFIED, set it before building"; exit 1; } && \
   install -d -m 0755 /etc/apt/keyrings && \
   curl -fsSL "${ZM_REPO_KEY_URL}" | gpg --dearmor -o /etc/apt/keyrings/zoneminder.gpg && \
-  echo "deb [signed-by=/etc/apt/keyrings/zoneminder.gpg] https://zmrepo.zoneminder.com/debian/release-1.38/resolute/ ./" \
+  echo "deb [signed-by=/etc/apt/keyrings/zoneminder.gpg] https://zmrepo.zoneminder.com/debian/release-1.38/ resolute/" \
     > /etc/apt/sources.list.d/zoneminder.list && \
   apt-get update && \
   echo "**** install runtime packages ****" && \
@@ -37,7 +37,9 @@ RUN \
   sed -i 's/^Listen 80$/Listen 8080/' /etc/apache2/ports.conf && \
   sed -i \
     -e 's#/var/run/apache2#/tmp/apache2#g' \
+    -e 's#/run/apache2#/tmp/apache2#g' \
     -e 's#/var/lock/apache2#/tmp/apache2/lock#g' \
+    -e 's#/run/lock/apache2#/tmp/apache2/lock#g' \
     -e 's#/var/log/apache2#/tmp/apache2/log#g' \
     -e 's#^export APACHE_RUN_USER=.*#export APACHE_RUN_USER=apps#' \
     -e 's#^export APACHE_RUN_GROUP=.*#export APACHE_RUN_GROUP=apps#' \
@@ -51,6 +53,7 @@ RUN \
   echo "**** relocate zoneminder config and writable paths ****" && \
   mkdir -p /usr/share/zoneminder/conf.d-default && \
   cp -a /etc/zm/conf.d/. /usr/share/zoneminder/conf.d-default/ && \
+  chmod -R a+rX /usr/share/zoneminder/conf.d-default && \
   rm -rf /etc/zm/conf.d && \
   ln -s /config/zm/conf.d /etc/zm/conf.d && \
   rm -rf /var/log/zm && \

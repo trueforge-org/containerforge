@@ -51,11 +51,13 @@ init_zm() {
       < /usr/share/zoneminder/db/zm_create.sql
   fi
 
-  # TODO: schema upgrades on version change via zmupdate.pl (UNVERIFIED flags)
   /usr/bin/zmpkg.pl start || echo "zmpkg.pl start failed, see logs"
 }
 init_zm &
 
+# envvars references APACHE_CONFDIR before defining it, which trips set -u
+set +u
 # shellcheck source=/dev/null
 source /etc/apache2/envvars
+set -u
 exec apache2 -DFOREGROUND
