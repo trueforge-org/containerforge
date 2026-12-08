@@ -2,7 +2,8 @@
 set -euo pipefail
 
 # UNVERIFIED: the key generation and JWT key commands. Upstream uses `adonis key:generate --force`, which writes /app/.env.
-# /app is read-only here, so this draft uses `node ace generate:key --show` and keeps the output in /config.
+# /app is read-only here, so this draft uses `node build/ace generate:key` and keeps the output in /config.
+# The root ace file loads the TypeScript sources (typescript: true), so ace runs from build/, the compiled tree.
 
 export NODE_ENV="${NODE_ENV:-production}"
 export HOST="${HOST:-0.0.0.0}"
@@ -23,7 +24,7 @@ key_file="$DATA_DIR/FERDIUM_APP_KEY.txt"
 if [[ -z "${APP_KEY:-}" ]]; then
   if [[ ! -s "$key_file" ]]; then
     umask 077
-    node ace generate:key --show > "$key_file.tmp"
+    node build/ace generate:key | sed -n '1p' > "$key_file.tmp"
     mv "$key_file.tmp" "$key_file"
   fi
   APP_KEY="$(cat "$key_file")"
@@ -36,7 +37,7 @@ if [[ "${JWT_USE_PEM:-}" == "true" ]]; then
   priv="$DATA_DIR/FERDIUM_JWT_PRIVATE_KEY.pem"
   if [[ ! -s "$pub" || ! -s "$priv" ]]; then
     umask 077
-    node ace jwt:generate-keys "$DATA_DIR"
+    node build/ace jwt:generate-keys "$DATA_DIR"
     mv "$DATA_DIR/public.pem" "$pub"
     mv "$DATA_DIR/private.pem" "$priv"
   fi
@@ -47,6 +48,6 @@ fi
 
 # Migrations run on every start. Migrations that were already applied are skipped.
 # The v4 to v5 script in the upstream entrypoint is not ported, because this image is for fresh installs.
-node ace migration:run --force
+node build/ace migration:run --force
 
 exec node build/server.js
