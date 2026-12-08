@@ -7,7 +7,6 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/caiguai/docker-xware versioning=loose
   // No upstream release exists. VERSION is a short commit sha and must prefix XWARE_REF (checked in the Dockerfile).
-  // UNVERIFIED: the final version string needs maintainer approval.
   default = "2ea1f2f"
 }
 
