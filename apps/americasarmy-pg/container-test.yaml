@@ -2,6 +2,8 @@
 
 # No tcp or http probe: the game ports are UDP. UNVERIFIED whether forgetool supports UDP probes.
 # timeoutSeconds: UNVERIFIED, set from the first measured start (the server download is large).
+healthCommands:
+- command: test -x /usr/local/share/steamcmd/steamcmd.sh
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
