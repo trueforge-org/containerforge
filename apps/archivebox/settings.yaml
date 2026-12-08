@@ -9,6 +9,12 @@ env:
   - name: TZ
     default: "Etc/UTC"
     required: false
+  - name: SEARCH_BACKEND_ENGINE
+    default: "sqlite"
+    required: false
+  - name: SEARCH_BACKEND_SONIC_ENABLED
+    default: "false"
+    required: false
 volumes:
   - path: /config
     required: true
