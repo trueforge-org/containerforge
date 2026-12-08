@@ -19,4 +19,4 @@ export DEBUG="${DEBUG:-False}"
 # UNVERIFIED: the upstream entrypoint.sh body was not read. It also removes the IPv6 bind from wsgi.ini when IPv6 is
 # unavailable. Copy that step if the container has no IPv6.
 cd /app/kitchenowl/backend
-exec /app/venv/bin/uwsgi wsgi.ini --gevent 200 --max-fd 1048576
+exec /app/venv/bin/uwsgi wsgi.ini --max-fd 1048576

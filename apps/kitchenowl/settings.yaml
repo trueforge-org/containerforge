@@ -2,13 +2,19 @@
 schema_version: 1
 upstream_env_url: "https://github.com/TomBursch/kitchenowl"
 ports:
-  - port: 8080
+  - port: 5000
     protocol: tcp
     required: false
 env:
-  # Host:port of the kitchenowl backend container. The name is a proposal, not verified (plan section 6).
-  - name: BACK_URL
-    default: "kitchenowl:8080"
+  - name: STORAGE_PATH
+    default: "/config/data"
+    required: false
+  - name: DEBUG
+    default: "False"
+    required: false
+  # Generated and kept in /config/jwt_secret_key by start.sh when empty or the upstream placeholder.
+  - name: JWT_SECRET_KEY
+    default: ""
     required: false
   - name: TZ
     default: "Etc/UTC"

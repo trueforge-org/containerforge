@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-BACK_URL="${BACK_URL:-kitchenowl:8080}"
+BACK_URL="${BACK_URL:-kitchenowl:5000}"
 
 mkdir -p /config/sites
 
