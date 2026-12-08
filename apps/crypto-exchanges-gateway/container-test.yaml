@@ -10,5 +10,3 @@ http:
   path: /exchanges/
 filePaths:
 - /app/crypto-exchanges-gateway/gateway.js
-# UNVERIFIED: license file name in the tarball.
-- /usr/share/licenses/crypto-exchanges-gateway/LICENSE
