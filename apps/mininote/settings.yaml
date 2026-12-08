@@ -2,7 +2,6 @@
 schema_version: 1
 upstream_env_url: "https://github.com/muety/mininote"
 ports:
-  # UNVERIFIED: 3000 comes from the upstream README Docker example, not from source
   - port: 3000
     protocol: tcp
     required: false

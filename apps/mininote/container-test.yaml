@@ -8,5 +8,4 @@ http:
   path: /
 filePaths:
 - /app/mininote/package.json
-# UNVERIFIED: webapp build output path, confirm from webapp/package.json
-- /app/mininote/webapp/build
+- /app/mininote/webapp/dist/index.html

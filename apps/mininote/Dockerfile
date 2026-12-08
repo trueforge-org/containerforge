@@ -23,7 +23,6 @@ RUN echo "*** Installing mininote ***" && \
     /app/mininote --strip-components=1 && \
   rm /tmp/mininote.tar.gz
 
-# UNVERIFIED: build steps follow upstream Dockerfile (yarn in /app, then webapp build)
 RUN echo "*** Building mininote ***" && \
   cd /app/mininote && \
   npm install -g --force corepack@${COREPACK_VERSION} && \
@@ -36,9 +35,8 @@ RUN echo "*** Building mininote ***" && \
   yarn vite build --base "${BASE_URL}" && \
   rm -rf /tmp/yarn /tmp/corepack
 
-# UNVERIFIED: upstream data path is /app/data (read-only at runtime); the native data location is not confirmed
 RUN echo "*** Redirecting data to /config ***" && \
-  mkdir -p /config/data && \
+  rm -rf /app/mininote/data && \
   ln -s /config/data /app/mininote/data
 
 RUN chown -R apps:apps /app/mininote && \

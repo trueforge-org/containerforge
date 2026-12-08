@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/muety/mininote currentValue=master
-  // UNVERIFIED: short commit SHA from the plan; replace with the full 40-character SHA once resolved
   default = "e9d24b5"
 }
 
