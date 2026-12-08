@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-# Mirrors upstream run.sh (verify, migrate, verify migrations, gunicorn on 0.0.0.0:8000)
+# Mirrors upstream run.sh (verify, migrate, verify migrations, uvicorn on 0.0.0.0:8000)
 # but calls the bundled venv explicitly so PATH does not matter. Writes only to /config and /tmp.
 mkdir -p /config
 cd /app || exit 1
@@ -21,8 +21,7 @@ if [ -f /config/.env ]; then
   set +a
 fi
 
-export FLASK_APP=server.py
-/app/venv/bin/flask db upgrade || exit 1
+/app/venv/bin/alembic -c migrations/alembic.ini upgrade head || exit 1
 /app/venv/bin/python verify_data_migrations.py || exit 1
 
-exec /app/venv/bin/gunicorn server:app -b 0.0.0.0:8000
+exec /app/venv/bin/uvicorn server:app --host 0.0.0.0 --port 8000 --timeout-keep-alive 0
