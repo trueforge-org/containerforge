@@ -13,6 +13,12 @@ env:
   - name: NODE_ENV
     default: "production"
     required: false
+  - name: PHOTO_PATH
+    default: "/config/photos"
+    required: false
+  - name: THUMBNAIL_PATH
+    default: "/config/thumbnails"
+    required: false
   - name: LOG_LEVEL
     default: "INFO"
     required: false
@@ -22,5 +28,4 @@ env:
 volumes:
   - path: /config
     required: true
-  # UNVERIFIED: /photos (read-only library) and /thumbnails from the draft chart; add once the data paths are confirmed
 dependencies: []

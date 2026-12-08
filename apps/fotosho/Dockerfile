@@ -1,5 +1,4 @@
 
-# BLOCKED (see plan.md section 10): port, Node version and license must be settled before this is built
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
@@ -12,8 +11,6 @@ ENV NPM_CONFIG_CACHE=/tmp/npm-cache \
 USER root
 
 # source build: client is built in place, server deps installed for production
-# UNVERIFIED: whether the server reads its built client from /client/dist or another path (check server/)
-# UNVERIFIED: sharp native build on this Node version and arm64
 RUN echo "**** install fotosho ****" && \
   mkdir -p /app/fotosho && \
   curl -fL -o /tmp/fotosho.tar.gz \
@@ -21,7 +18,7 @@ RUN echo "**** install fotosho ****" && \
   tar xzf /tmp/fotosho.tar.gz -C /app/fotosho --strip-components=1 && \
   cd /app/fotosho/client && \
   npm install --include=dev && \
-  npm run generate && \
+  NODE_OPTIONS=--openssl-legacy-provider npm run generate && \
   cd /app/fotosho && \
   npm install --omit=dev && \
   chown -R root:root /app && \
