@@ -1,23 +1,23 @@
 # Open PR CI status
 
-Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based on the check runs and status contexts attached to each PR's head commit. Successful PRs were then checked against their Test job logs and the app's `container-test.yaml`.
+Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-08) from `gh pr list --state open`. Status is based on the check runs and status contexts attached to each PR's head commit. Successful PRs were then checked against their Test job logs and the app's `container-test.yaml`.
 
 | Status | Count |
 | --- | --- |
 | merged | 187 |
-| success - Issue | 35 |
-| success - Verified | 6 |
-| success - Weak | 22 |
+| success - Issue | 22 |
+| success - Verified | 115 |
+| success - Weak | 146 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 371 |
-| failed - build | 0 |
+| retry | 6 |
+| failed - build | 23 |
 | failed - lint | 0 |
 | failed - plan | 0 |
-| failed - transient | 0 |
+| failed - transient | 18 |
 | success - pending log review | 0 |
-| failed - run | 23 |
-| failed - test | 2 |
+| failed - run | 122 |
+| failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
 
@@ -25,7 +25,14 @@ Generated 2026-12-01T21:39:45Z from `gh pr list --state open`. Status is based o
 
 - **success - Verified:** Build and every Test job succeeded, and the checks exercise the app's real behaviour (HTTP status on a live app, a real health command, or a runner whose output matches expectations).
 - **success - Weak:** Tests pass, but the checks only prove that a port is open, a file exists, an import works or a healthcheck is green. They do not show the software works.
-- **success - Issue:** The logs or config show a real problem: an app error the test ignores, a placeholder or UNVERIFIED check, a check that does not match the app, or a leaked credential.
+- **success - Issue:** The logs or config show a clearly broken thing that the test ignores: a real app error such as a missing binary, a permission failure, a failed bind or a broken feature.
+  - **Not an Issue (use Verified or Weak by what the check proves):**
+    - A check that proves little about the app, such as a placeholder page, an import or a port. That is Weak.
+    - An error that is expected because CI does not run the dependency (database, redis, MQTT broker, GPU, controller, cluster).
+    - A leftover `UNVERIFIED`, `narrowed` or placeholder comment on a check that passed.
+    - A generated credential or token printed in an ephemeral CI container. It is allowed. Mention it in the row.
+    - Benign or minor warnings, deprecations or anything not clearly broken.
+    - Tests the plan skipped because the app needs an external database or cluster. That is Weak.
 - **merged:** The PR was squash-merged. Its CI status was checked at merge, and the previous verdict is kept in the Verdict column.
 - **closed (duplicate):** The PR was closed because another PR covers the same app.
 - **closed (not merged):** The PR was closed without merging.
@@ -240,42 +247,28 @@ All PRs below were squash-merged after their CI status was checked. Previous ver
 
 | PR | App | Notes |
 | --- | --- | --- |
-| #5943 | odoo | Test ignores repeated CRITICAL errors and never exercises the app. UNVERIFIED comment still in config; port 8069 did open without DB. |
 | #5874 | gravity | Test ignores app's failed unix socket bind. Minor but real for rootless runtime. UNVERIFIED auth comment still in config. |
-| #5825 | tasmobackup | Test ignores PHP warnings and a null-offset bug on the page path. Likely caused by missing HA addon config in standalone mode; worth a look. |
-| #5807 | pt-helper | Same on amd64 and arm64. No HTTP check. Test asserts a NOTICE file in the image. |
 | #5775 | local-ai | UNVERIFIED comment still on the healthz check. ffmpeg WARN logged and ignored (audio conversion fails). |
-| #5766 | ipmi-tools | Check still marked UNVERIFIED after passing. Slow first response not explained. |
-| #5739 | drawio | Check passed in CI, but still marked UNVERIFIED. Timeout also UNVERIFIED. |
-| #5722 | barcodebuddy | Config comment says to adjust after first run; not done. Check passes via redirect to login page. Both platforms. |
-| #5713 | jupyter | Logs do not match the current branch config. Re-run needed. The branch TCP-only check would be WEAK. |
-| #5680 | podgrab | Only TCP probed. Unclear whether the error is fatal, since the port listened. Needs a check that the app runs cleanly (set CHECK_FREQUENCY or fix the default). |
 | #5664 | libredb-studio | Sample seeding and auth bootstrap both skipped because /app/data is not writable. Test passes anyway. Needs a writable /config or data path, or a check that these succeed. |
 | #5660 | komga | Dockerfile has no kepubify step, so Kobo kepub conversion is broken. Same on both platforms. |
-| #5585 | searxng | Five engines disabled (ahmia, wikipedia, wikidata, openstreetmap, torch); git lookup fails in image. Could be default-config, but the test does not surface it. Decide if acceptable. |
-| #5545 | media-roller | Error is in the health check container output. Mismatch with the pinned version will break when yt-dlp updates. Also timeoutSeconds 120 raised to 180 by the tool (warning). |
-| #5524 | goaccess | The 200 comes from the fallback page. The test does not exercise goaccess report generation. Needs an access log fixture and a check on report content. |
-| #5493 | bender | Test ignores app errors; 200 may come from an error page. Root cause not determined from logs. Check the 127.0.0.1:80 fetch and whether / renders real content |
-| #5371 | valetudo-mapper | Test ignores repeated app errors and passes on port alone; config has no runtime check and the placeholder is not handled |
-| #5367 | traktarr | Config marks the check UNVERIFIED and it is an import-only stand-in; the app is never exercised |
-| #5362 | teamspeak3 | Config flags an unresolved maintainer decision; only one log present for this PR, so the second platform was not checked |
-| #5332 | mango | Placeholder/UNVERIFIED check, so ISSUE per brief. App also prints a generated admin credential into CI logs (secret exposure); value not quoted. |
-| #5322 | hass-configurator | UNVERIFIED placeholder per brief. Test does not assert on the logged no-auth warning. |
 | #5461 | plexanisync | Startup traceback (IndexError in check_token_expiry, sync failed) on both arches is ignored; the passing check is only python --version. |
-| #5525 | grafana | GET / returns 200, but five level=error provisioning-directory errors at startup on both arches are ignored by the test. |
-| #5653 | headlamp | GET / returns 200 on both arches, but headlamp logs a kubeconfig error the test ignores and the probe is still marked UNVERIFIED. |
-| #5665 | linkding | GET /health returns 200 on both arches, but the /health check is still marked UNVERIFIED and the startup "Error: Can't drop privilege" line is ignored. |
-| #5709 | mongo-express | TCP-only check; logs show MongoServerSelectionError (ENOTFOUND mongodb) that the test ignores, and the HTTP probe is still marked UNVERIFIED. |
-| #5763 | hyperion-ng | TCP checks on 19444 and 19400 are marked UNVERIFIED in config; logs also show a libcec.so.6 load error the test ignores. |
-| #5795 | outline | The /_health 200 comes from a placeholder server (log: "needs SECRET_KEY... starting placeholder server"), so the real server is never checked. |
 | #5863 | dashdot | UNVERIFIED marker on the HTTP / check (it passed with 200), and container logs show app errors (missing speedtest module, os-release ENOENT) the test ignores. |
-| #5866 | electrum | UNVERIFIED marker still on the /vnc.html check (it returned 200), and that probe only reaches noVNC, not electrum itself. |
 | #5885 | makemkv | Container logs show makemkvcon failing to load libdriveio.so.0, which the test ignores; only HTTP, TCP and file checks ran. |
 | #5921 | tandoor-recipes | Django warns the Vite manifest is missing (frontend assets absent), which the test ignores; only /openapi 200 is checked. |
-| #5953 | ersatztv | UNVERIFIED marker on the 8409 port and HTTP / check (it returned 200), and migration warnings in the logs are ignored. |
-| #5588 | serpbear | GET / on 3000 returns 200, but the app logs repeated "No description found for keyword/domain table" errors that the test ignores. |
-| #5767 | ispy-agent-dvr | GET / on 8090 returns 200, but the app logs TURN server "Permission denied" and renice failures that the test ignores. |
-
+| #5733 | damselfly | HTTP GET / 200 on 6363 is real; log ERROR 'Unable to start process: magick' (binary missing) is ignored by the test. Timeout comment stale. |
+| #5451 | navidrome | /ping 200 on 4533 is real; logs warn transcoding will fail, ffmpeg is not installed in the image (Dockerfile), a genuinely broken feature. Stale /ping comment. |
+| #5865 | deconz | tcp 8080/8443 and HTTP / pass, but start.sh logs 'sh: 1: udevadm: not found' and the test ignores it. Stale UNVERIFIED path/status and timing comments. |
+| #5574 | protonmail-bridge | Runner only runs gpg --version; logs show 'failed to open dbus connection: dbus-launch not found' and keychain errors, a genuinely broken credential store the test ignores. |
+| #5903 | rapidphotodownloader | Container up and /vnc.html 200 on 8080, but app logs ERROR that default Photo and Video destinations (/config/Pictures, /config/Videos) are invalid and the test ignores it. |
+| #5922 | tasmoadmin | HTTP /login 200 and tcp 8080 passed, but PHP logs repeated session_start failures (missing /tmp/tasmoadmin/sessions) that the test ignores. |
+| #5770 | lancache-dns | dig NS on 127.0.0.1 and file checks passed, but bind logs repeated 'open: /etc/bind/rndc.key: permission denied' and the test ignores it. |
+| #5762 | hoobs | tcp 80 and file waits passed, but the app logs 'Unhandled Rejection: absolute srcpath does not exist' after listening, which the test ignores. Banned UNVERIFIED comment. |
+| #5312 | domoticz | HTTP 200 and TCP 8080 passed, but the log repeatedly shows 'PluginSystem: Failed dynamic library load, install libpython3.x' that the test ignores. |
+| #5343 | plex-utills | Log shows '[ERROR] PermissionError(1, Operation not permitted)' that the TCP-only test ignores; stale UNVERIFIED comment. |
+| #5933 | wallos | Log prints the database-restore setup token value in plain text (credential leak) and PHP 'Permission denied' writing setup_token.db, which the test ignores. |
+| #5924 | tdarr | HTTP / 200 and TCP passed, but logs show ERROR 'ffmpegPath not working', 'tdarr-ffmpeg: No such file' and ECONNREFUSED that the test ignores. |
+| #5596 | strapi | Log shows 'EACCES: permission denied, open /config/com.strapi/config.json' during command load, which the test ignores; stale UNVERIFIED comments. |
+| #5543 | maloja | Log prints the generated password value in plain text (credential leak); entrypoint.sh shows '[[: =568: syntax error' and '/docker-entrypoint.d' permission denied. |
 
 ## success - Verified
 
@@ -289,7 +282,115 @@ Open PRs whose Test jobs pass and whose checks exercise the app over HTTP or a h
 | #5772 | lanraragi | GET / on 3000 returns 200 and valkey-cli ping returns PONG. Redis overcommit warning is benign. |
 | #5640 | convos | GET / on 3000 returns 200 plus file checks. No app errors logged. |
 | #5556 | notarius | GET / on 8080 returns 200 plus file checks. The UNVERIFIED status comment is resolved by the pass. |
-
+| #5686 | shorturl | Live HTTP GET / returns 200 on 8000 (amd64 and arm64), plus tcp and binary file checks; no app errors in logs. |
+| #5517 | filestash | HTTP /healthz returns 200 on 8334 for amd64 and arm64, plus tcp and file checks; no app errors in logs. |
+| #5504 | crypto-exchanges-gateway | HTTP GET /exchanges/ passes on 8000 with tcp 8000/8001; app logs have only WARN info lines, no ERROR entries. |
+| #5672 | minecraft-bedrock | Runner confirms start.sh refuses to start without EULA (exit 1, expected message); server not started; only the amd64 Test job exists. |
+| #5633 | booklore | start.sh exits 2 with the expected 'DATABASE_PASSWORD is required' message; app not started, and no credential value is printed in logs. |
+| #5630 | aurral | HTTP / returns expected status on 3001, plus tcp and backend, frontend and tool file checks; no errors in logs. |
+| #5319 | godaddy-ddns | start.sh with no settings prints the expected 'missing required setting(s)' and idles (exit 124); GoDaddy call not tested; no credentials printed. |
+| #5297 | external-ip | start.sh with invalid DELAY prints 'Bad parameter for DELAY' (exit 124) as expected, plus a dig check; live IP lookup not tested. |
+| #5907 | rstudio | HTTP / returns expected status on 8787, plus tcp and rserver/R file checks; logs show only WARNING lines. |
+| #5535 | kapowarr | HTTP / returns expected status on 5656, plus tcp and requirements file checks; no errors in logs. |
+| #5719 | auto-yt-dl | HTTP / passes on 5000 with tcp and app file checks; only a Flask dev-server warning in logs. |
+| #5942 | webtop | tcp and HTTP GET / expecting 200 on 3000 pass against the live noVNC app; only benign X11 and Openbox menu warnings logged. |
+| #5781 | nexus-oss | tcp and HTTP GET / on 8081 pass against live Nexus; logs show only startup WARNs (SecretStore, thread pool), none blocking. |
+| #5706 | archiveteam-warrior | tcp 8001 and HTTP GET /index.html pass against the live app; logs clean. |
+| #5955 | organizr | tcp and HTTP GET / on 8080 pass against the live app; logs show repeated PHP deprecation warnings, not failures. |
+| #5745 | ferdi-server | tcp and HTTP GET /health on 3333 pass against the live server; logs show only migrations. |
+| #5547 | metatube | tcp 5000 and HTTP GET / pass against the live app; logs clean. |
+| #5507 | dailynotes | HTTP GET /health on 8000 passes against the live app; logs show only the expected email-not-configured notice and migrations. |
+| #5526 | guacamole | tcp and HTTP GET / on 8080 pass against live Tomcat; logs show only APR and WADL informational warnings. |
+| #5667 | maintainerr | tcp and HTTP GET /api/health/ready on 6246 pass against the live server; logs show only INFO startup lines. |
+| #5628 | apt-cacher-ng | tcp 3142 and HTTP GET /acng-report.html pass against the live app; logs clean. |
+| #5650 | golinks | tcp 8000 and HTTP GET / pass against the live server; logs clean. |
+| #5625 | quassel-web | tcp 64080 and HTTP GET / pass against the live app; logs clean. |
+| #5895 | obsidian | tcp 8080 and HTTP GET / pass against live noVNC; logs show only desktop dbus and missing obsidian.json notices, non-blocking. |
+| #5750 | fireshare | tcp and HTTP GET / on 8080 pass against the live app; logs show pre-migration sqlite and unwritable /videos warnings, then migrations run. |
+| #5374 | vikunja | HTTP GET /health 200 and tcp 3456 on the live container, plus binary and license file checks; no app errors in the test log. |
+| #5587 | semaphore | HTTP GET / 200 on tcp 3000 plus binary and ansible file checks; no app errors in the test log. |
+| #5668 | mealie | HTTP GET /api/app/about 200 on tcp 9000 plus a healthCommand for nltk_data; no app errors in the test log, only a config dump with null secrets. |
+| #5636 | cloudcommander | HTTP GET / expecting 401 and tcp 8000 on the live container, plus file check; no app errors in the test log. |
+| #5603 | twofauth | HTTP GET / 200 on tcp 8000 plus artisan and vendor autoload checks; log shows only migration output. |
+| #5812 | rss-proxy | HTTP GET / 200 on tcp 8080 plus jar and index.html checks; logback INFO lines only, no app errors. |
+| #5473 | shlink-web-client | HTTP GET / 200 and tcp 8080 on the live container; no app errors in the test log. |
+| #5477 | speedtest-exporter | HTTP GET / 200 on tcp 9798 plus exporter and speedtest binary checks; no app errors in the test log. |
+| #5788 | octoprint | HTTP GET / on port 5000 and binary path check passed; logs show only an unconfigured-timelapse warning, no app errors. |
+| #5771 | lancache-monolithic | HTTP probe on /lancache-heartbeat and cachedomains health command passed; only a benign cp -n deprecation warning in logs. |
+| #5685 | shelfmark | HTTP /api/health on 8084 plus venv python and frontend-dist checks passed; no app errors in logs. |
+| #5683 | reubah | HTTP GET / on 8081 plus template and static directory checks passed; no app errors found in logs. |
+| #5748 | fileshelter | HTTP GET / on 5091 plus approot health command passed; no app errors in logs. |
+| #5580 | redisinsight | HTTP GET / on 5540 plus UI dist check passed; no app errors in logs. |
+| #5591 | signal-cli-rest-api | HTTP /v1/health expecting 204 on 8080 plus binary checks passed; no app errors in logs. |
+| #5562 | pasta | HTTP GET / on port 3000 plus server source file check passed; no app errors in logs. |
+| #5497 | broadcast-box | HTTP GET / on 8080 plus UDP port 0x1F90 health command passed; only benign missing .env info messages in logs. |
+| #5475 | soft-serve | HTTP /livez on 23232 plus TCP checks on SSH and git ports passed; no app errors in logs. |
+| #5516 | fenrus | HTTP GET / on 3000 passed; logs show only the expected DataProtection keys-not-persisted warning. |
+| #5505 | cryptofolio | HTTP GET / on port 80 plus index.php and website file checks passed; no app errors in logs. |
+| #5368 | truenas-exporter | HTTP /metrics on 9108 passed, confirming the exporter serves metrics; no app errors in logs. |
+| #5359 | sshwifty | HTTP GET / on 8182 passed; logs show only benign 'configuration file not specified' warnings. |
+| #5358 | sqlite-web | HTTP GET / on 8080 passed without a password; the -P password path is noted as checked by hand; no app errors in logs. |
+| #5337 | ntfy | HTTP GET / and /v1/health on 8080 passed; no app errors in logs. |
+| #5397 | authelia | HTTP /api/health on 9091 passed plus config file checks; only the default access_control policy warning in logs. |
+| #5407 | chroma | HTTP /api/v2/heartbeat on 8000 passed; no app errors in logs. |
+| #5705 | youtubedl-material | HTTP GET / on 17442 passes, plus ffmpeg, app.js and yt-dlp file checks on both platforms; no app errors in log. |
+| #5620 | headphones | HTTP GET / on 8181 passes plus file checks on both platforms; log error hits are GNTP regex text, not app failures. |
+| #5600 | traccar | HTTP GET / on 8082 passes with jar and defaults file checks on both platforms; no app errors in log. |
+| #5506 | cryptpad | HTTP GET / on 3000 passes with file checks on both platforms; no app errors in log. |
+| #5949 | pinry | HTTP /api/v2/ must return 200 on 8000 and passes. Log has only the default SECRET_KEY warning and migrations. |
+| #5856 | archivebox | HTTP /health/ on 5797 must pass, plus file checks, on both platforms. Startup DB-mirror message is a notice, not a failure. |
+| #5682 | retrobot | Runner checks the start.sh DISCORD_TOKEN guard message and exit code 1, plus node and file checks, so the real startup path runs. |
+| #5356 | shortipy | HTTP GET / on 4321 passes plus shorti.py file check on both platforms; no app errors in log. |
+| #5452 | nebula-sync | Runner checks the start.sh required-env path: expected error text and exit code 1. The sync itself is not exercised. |
+| #5496 | breitbandmessung-de | Runner output check matched 'v0.2.52' for supercronic -version (the guessed expectedOutput is confirmed); chromium and supercronic present. Stale UNVERIFIED comment. |
+| #5495 | blog | HTTP GET / 200 on 8080 from the live app is real. Logs warn BLOG_PASS is the default placeholder 'demo' (not a secret). Stale expected-status comment. |
+| #5862 | czkawka | Runner output check matched USAGE: in the --help output of the real CLI. Stale comment says no port probe exists; no app errors. |
+| #5867 | filebot | Runner output check matched expectedOutput 5.3.0 ('FileBot 5.3.0' in output). /output usage message is the expected refusal without a mount. Stale UNVERIFIED comments. |
+| #5539 | lingva | HTTP GET / 200 on 3000 from the live app passes; logs show only deprecation notices. Stale UNVERIFIED root-probe comment. |
+| #5859 | birdnet-go | HTTP GET /health 200 on 8080 from the live app passes; WARNs about models and daylight filter are benign. Stale UNVERIFIED timeout comment. |
+| #5837 | zerotier | zerotier-cli info health command and tcp 9993 both pass; /dev/net/tun warning is expected without NET_ADMIN. Stale UNVERIFIED healthCommands comment. |
+| #5783 | nocodb | HTTP GET /api/v1/health 200 on 8080 from the live app passes; only a Node punycode deprecation logged. Stale UNVERIFIED health-path comment. |
+| #5870 | flashpaper | HTTP GET / 200 on 8080 from nginx and php-fpm passes; logs clean. Stale UNVERIFIED index.php comment. |
+| #5575 | prpdf | HTTP GET / 200 on 5000 from the live Flask app passes; only a SyntaxWarning and Werkzeug dev-server notice. Stale UNVERIFIED root-page comment. |
+| #5629 | audiobookshelf | HTTP GET / 200 on 8000 from the live app passes; logs clean. Stale UNVERIFIED expected-status comment. |
+| #5904 | rdtclient | HTTP GET / 200 on 6500 from the live app passes; migration transaction WRNs are benign EF Core warnings. Stale UNVERIFIED timeout comment. |
+| #5869 | flaresolverr | HTTP GET / 200 on 8191 from the live app passes; logs clean. Stale UNVERIFIED response comment. |
+| #5592 | simply-shorten | HTTP GET / 200 on 4567 from the live Spring app passes; only an SLF4J binder notice logged. Stale UNVERIFIED root-path comment. |
+| #5946 | hexchat | GET /vnc.html returned 200 on 6080 from the live noVNC page; placeholder VNC password is printed (placeholder, not a real secret). Stale CONFLICT comment: start.sh did not exit without VNC_PASSWORD. |
+| #5677 | openbooks | GET / returned 200 on 8080 from the app UI and tcp 8080 opened; no errors in logs. Stale UNVERIFIED comment about timeoutSeconds. |
+| #5654 | homepage | GET /api/healthcheck returned 200 on 3000, the app's own endpoint, with tcp 3000 open. Stale UNVERIFIED comment on the Host header, since the probe passed. |
+| #5364 | threadfin | GET /web/ returned 200 on 34400 from the live app; only an updates-disabled WARNING in logs. Stale UNVERIFIED comment on the /web/ route. |
+| #5927 | thunderbird | GET / returned 200 on 8080 from the live app with tcp open; only Glycin sandbox and DBus warnings in logs. Stale UNVERIFIED startup-time comment; no check beyond page status. |
+| #5651 | hammond | GET / returned 200 on 3000 from the SPA index with tcp open; GORM record-not-found lines are normal on a fresh DB. Stale UNVERIFIED comment on the expected status. |
+| #5474 | slskd | GET /health returned 200 on 5030 and tcp 5031 and 50300 opened; the share-cache WRN is a self-recovering first-start warning. Stale UNVERIFIED peer-listener comment. |
+| #5594 | snippet-box | GET / returned 200 on 5000; logs show the server listening, DB connected and migrations applied. Stale UNVERIFIED comment about the React root or redirect. |
+| #5609 | whisper-asr-webservice | GET /docs returned 200 on 9000 from the app's Swagger UI with tcp open. Stale UNVERIFIED comments on timeout and /docs should be removed. |
+| #5570 | plaxt | HTTP GET / on 8000 met expected 200 and the health command passed; stale '# UNVERIFIED' probe comment, no app errors in the log. |
+| #5567 | photoprism | HTTP GET /api/v1/status on 2342 met expected 200; stale UNVERIFIED comments; the admin-password message is a benign warning. |
+| #5529 | imgpush | HTTP GET /liveness on 5000 returned 200 in the run; only a stale UNVERIFIED timeout comment remains, no app errors. |
+| #5349 | rcon-webadmin | HTTP GET / on 4326 met expected 200 in the run; stale UNVERIFIED comment; the RWA_PASSWORD setup path is not covered. |
+| #5678 | pingvin-share | HTTP GET / on 3000 met expected 200 and tcp 3000 passed; log error matches are route names, not failures; stale UNVERIFIED timeout comment. |
+| #5708 | external-dns | HTTP GET /healthz on 7979 met expected 200 and tcp passed, so the process stayed up; stale UNVERIFIED comments. |
+| #5854 | anything-llm | HTTP GET / on 3001 met expected 200 with the app running; the stale UNVERIFIED expected-status comment is now confirmed by the run. |
+| #5725 | browserless-chrome | HTTP GET /docs on 3000 met expected 200 and the /app/browsers runner passed; the generated token is not printed; stale UNVERIFIED path comment. |
+| #5508 | dashmachine | HTTP GET / on 5000 met expected 200 and file checks passed; stale UNVERIFIED comment about a login redirect. |
+| #5417 | ctfd | HTTP GET / on 8000 met expected 200 after a 302 to /setup, which returned 200 (setup wizard); tcp 8000 passed; stale UNVERIFIED comment. |
+| #5739 | drawio | Check passed in CI, but still marked UNVERIFIED. Timeout also UNVERIFIED. Moved from Issue: Only a leftover UNVERIFIED comment; the check passed. |
+| #5722 | barcodebuddy | Config comment says to adjust after first run; not done. Check passes via redirect to login page. Both platforms. Moved from Issue: Only a leftover UNVERIFIED comment; the check passed. |
+| #5525 | grafana | GET / returns 200, but five level=error provisioning-directory errors at startup on both arches are ignored by the test. Moved from Issue: Benign or minor warning, not clearly broken. |
+| #5653 | headlamp | GET / returns 200 on both arches, but headlamp logs a kubeconfig error the test ignores and the probe is still marked UNVERIFIED. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5665 | linkding | GET /health returns 200 on both arches, but the /health check is still marked UNVERIFIED and the startup "Error: Can't drop privilege" line is ignored. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5953 | ersatztv | UNVERIFIED marker on the 8409 port and HTTP / check (it returned 200), and migration warnings in the logs are ignored. Moved from Issue: Benign or minor warning, not clearly broken. |
+| #5588 | serpbear | GET / on 3000 returns 200, but the app logs repeated "No description found for keyword/domain table" errors that the test ignores. Moved from Issue: Benign or minor warning, not clearly broken. |
+| #5767 | ispy-agent-dvr | GET / on 8090 returns 200, but the app logs TURN server "Permission denied" and renice failures that the test ignores. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5896 | paperless-ngx | HTTP GET / 200 on 8000 is real; celery logs repeated ERROR 'Cannot connect to redis localhost:6379' that the test ignores. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5802 | piaware | tcp 8080 and HTTP / pass, but logs show 'LOGIN FAILED: no feeder ID' and 'sudo: a password is required', both ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5877 | homarr | HTTP /api/health/live 200 on 7575 is real; repeated '[ioredis] Unhandled error event' ERRORs in logs are ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5894 | nvidia-gpu-exporter | /metrics 200 on 9835 is real; repeated ERROR 'failed to collect metrics' (no GPU in CI) is logged and ignored by the test. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5615 | booksonic-air | HTTP / 200 on 4040 passes, but logs show Liquibase 'DBMS Major Version Precondition failed' and 'Unable to open root Jar' errors the test ignores. Default seeded login printed (not quoted). Moved from Issue: Generated credential in an ephemeral CI container is allowed; flagged only. |
+| #5728 | channels-dvr | HTTP GET / 200 on 8089 passes, but app logs ERR 'Failed to refresh auth: missing oauth client', which the test ignores. Stale UNVERIFIED web UI path comment. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5646 | etherpad | HTTP / on 9001 passes, but app logs ERROR that SSO clients use default placeholder client_secret values, which the test ignores. Stale UNVERIFIED route comment. Moved from Issue: Error is expected without the dependency CI does not run. |
+| #5563 | peanut | Test log prints the generated AUTH_SECRET value in plain text (credential leak in CI log); the HTTP 200 probe passed. Moved from Issue: Generated credential in an ephemeral CI container is allowed; flagged only. |
 
 ## success - Weak
 
@@ -319,403 +420,212 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 | #5776 | mediaelch | TCP 3000 and 3001 open plus test -x on kasmvnc-start.sh. No HTTP or VNC request. |
 | #5457 | onlinecheckyourserver | start.sh PING_INTERVAL guard exit code only. No ping is run and no port is probed. |
 | #5449 | mordhau | start.sh STEAM_INSTALL_DIR guard exit code only. No server download or UDP probe. |
+| #5383 | nntp2nntp | Only proves tcp 1563 accepts connections and config/script files exist; no protocol or HTTP check. |
+| #5560 | owi2plex | No ports or HTTP; runner only prints the owi2plex __version__ and file checks run, with mainRunner disabled. |
+| #5832 | weblate | tcp 8080 accepts connections (nginx startup page) and app files exist; functional Weblate behaviour untested, with a narrowed annotation in yaml. |
+| #5951 | minecraft-proxy | tcp 25577 and file checks only; no protocol or HTTP check, and the proxy jar download needs network. |
+| #5723 | baserow | Only file tests and python/node version prints; main runner disabled, so no HTTP or live app check. |
+| #5714 | volsync | rclone and syncthing version prints plus file checks; operator runner disabled, so no live behaviour is checked. |
+| #5634 | bookorbit | Shebang head check, python --version and file checks only; no port probe and main runner disabled, gap noted in yaml. |
+| #5441 | left4dead | Only ls and head checks that start.sh and steamcmd files exist; no game port or HTTP probe. |
+| #5434 | halflife2deathmatch | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5414 | cssource | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5413 | csgo | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5412 | cs2 | Only asserts installed files exist via ls; game server downloads at first start, so no port or HTTP check. |
+| #5443 | longvinter | Only an ls check that start.sh and steamcmd exist; main runner disabled, no game port or HTTP probe. |
+| #5375 | vlmcsd-kms-server | tcp 1688 accepts connections and binaries exist; no KMS activation request is sent. |
+| #5353 | s3sync | Only proves the awscli module imports and start.sh and aws files exist; no ports, and the sync path is not covered. |
+| #5941 | kdenlive | tcp 3001 and binary and license file checks only; X11 and QML image decode errors in logs are not checked. |
+| #5891 | neko | Only tcp 8080 accepts connections; pulseaudio and dbus errors in logs are not checked, and there is no HTTP or session check. |
+| #5471 | sftpgo | Only tcp 2022 and 8080 plus file existence are checked, with no HTTP or protocol probe; logs clean. |
+| #5928 | tsmuxer | Only tcp 5900 is probed; logs show VNC_PASSWORD unset so VNC accepts connections without a password, plus PulseAudio connect errors. |
+| #5937 | zigbee2mqtt | Only tcp 8080 accepts connections is checked, with no HTTP or app-level probe; logs clean. |
+| #5444 | memories-of-mars | Container tests were skipped by the plan (no harness lines), so the Test job is green with nothing executed; only a head of start.sh runner is declared. |
+| #5619 | fleet | Container tests were skipped by the plan, so the green Test job ran nothing; the declared tcp 8080 and java -version checks were not executed. |
+| #5423 | dell-idrac-fan-controller | Runners only test -x and ls for /app/supervisor.sh; app log says the fan controller does not run without /dev/ipmi0, which the test ignores. |
+| #5652 | hasty-paste | Proves only that tcp 8080 is open; no HTTP status, functional probe or file check. |
+| #5432 | gonic | Proves tcp 4747 is open and the gonic binary exists; no HTTP or functional probe, startup log is clean. |
+| #5480 | storm | Container tests were skipped by the plan (no harness lines), so the Test job is green with nothing executed; yaml says the tcp probe is narrowed. |
+| #5773 | lemur-cfssl | Container tests were skipped by the plan, so the green Test job ran nothing; the declared cfssl version and lemur --help runners were not executed. |
+| #5827 | tinymediamanager | Proves tcp 3000 and 3001 are open plus binary and license files; no HTTP status or functional probe; X11 euid warning is benign. |
+| #5536 | kitchenowl | Proves only tcp 5000 is open and wsgi.ini exists; no HTTP status or functional probe. |
+| #5841 | boinc | Proves tcp 31416 is open and /usr/bin/boinc exists; no HTTP status or client functional probe. |
+| #5828 | tonido | Proves only tcp 10001 is open and the tonidoconsole file exists; no HTTP status or functional probe. |
+| #5806 | prusaslicer-novnc | Test passes but checks only TCP ports 3000/3001 and two file paths; no HTTP or functional probe. X11/Openbox warnings in logs are benign. |
+| #5791 | openaudible | Test checks only TCP ports 3000/3001 and file paths; no HTTP or functional probe. |
+| #5613 | yourls | Container tests skipped by design (requires mariadb), so the green Test job proves nothing; the /admin/ HTTP probe in the config never ran. |
+| #5550 | mojopaste | Test checks only TCP port 8080 and the script file; no HTTP or functional probe. |
+| #5430 | gitea | Test checks only TCP port 3000 and the start and gitea binary files; no HTTP or functional probe. |
+| #5279 | cloudflared | Runner checks 'cloudflared --version' output and file paths; the app idles without a tunnel token, so no real behaviour is exercised. |
+| #5404 | blocky | Test checks only TCP ports 4000 and 5353 and the binary; no DNS query or HTTP probe. |
+| #5439 | kms | Test checks only TCP port 1688 and file paths; no KMS activation probe. |
+| #5396 | atuin | App tests skipped by the dependency gate (external postgresql); Test job green is size-diff only. Config checks files and port 8888, with a narrowed comment. |
+| #5787 | observium | App tests skipped by the dependency gate (mariadb). Config checks file presence and tcp 8080 only, with a narrowed comment. |
+| #5751 | firezone | App tests skipped by the dependency gate (postgresql). Config would check the binary and tcp 13000 only, with a narrowed comment. |
+| #5311 | dispatcharr | App tests skipped by the dependency gate (postgresql, valkey). Config checks tcp 9191 and files only, with a narrowed comment. |
+| #5554 | nightscout | App tests skipped by the mongodb dependency gate. Config checks tcp 1337 and files only; the suite has no env so start.sh exits early. |
+| #5447 | miniflux | App tests skipped by the postgresql dependency gate. Config checks tcp 8080 and the binary only, with a narrowed comment. |
+| #5883 | kubernetes-reflector | App tests skipped by the gate (needs a cluster). Config checks tcp 8080 and the dll file only. |
+| #5405 | calendarr | Config checks only tcp 5000 listening, with no http or file checks. Test passes and log is clean. |
+| #5590 | shapeshifter-obfuscator | Only tcp 2222 and files are checked. Log has repeated DarkStarServer connection errors that the test ignores (probe-triggered). |
+| #5673 | minecraft-java | Only tcp 25565 and file checks. Log has ERROR Failed to load server.properties on first start, which the test ignores. |
+| #5846 | doublecommander | Only tcp 3000 and the binary are checked. Log shows X11, DBus and config-load errors that the test does not check. |
+| #5839 | zoneminder | App tests skipped by the gate. Config checks tcp 8080 and three files only, with no http or functional check. |
+| #5321 | guacd | tcp 4822 and file checks only; no protocol or HTTP probe. Stale UNVERIFIED glob comment; no app errors in logs. |
+| #5861 | chevereto | Plan skipped container tests (required dependency: mariadb), so the green Test job ran nothing. Stale UNVERIFIED and narrowed comments. |
+| #5489 | openobserve | Only tcp 5080 checked, so port open proves little; no HTTP probe. Stale UNVERIFIED /healthz comment; logs benign. |
+| #5398 | authentik | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp-only config. |
+| #5950 | redmine | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; HTTP check unproven. |
+| #5647 | fivem | Plan skipped container tests (requires-kubernetes), so the green Test job ran nothing; tcp probe only. Stale UNVERIFIED comment. |
+| #5910 | scrutiny | Plan skipped container tests (required dependency: influxdb), so the green Test job ran nothing. Stale UNVERIFIED timeout comment. |
+| #5947 | invidious | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp-only config. |
+| #5879 | immich | Plan skipped container tests (required dependencies: postgresql, valkey), so the green Test job ran nothing; tcp and http checks not run. |
+| #5840 | audacity | Runner only lists /app/audacity for AppRun (file presence); no port or HTTP probe. ALSA no-sound-card errors are environmental. Stale UNVERIFIED comments. |
+| #5918 | spegel | Plan skipped container tests (requires-kubernetes), so the green Test job ran nothing; no behaviour check. |
+| #5544 | mattermost | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; ping path unverified. |
+| #5698 | tt-rss | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp 9000 only. |
+| #5649 | gamevault-backend | Plan skipped container tests (required dependency: postgresql), so the green Test job ran nothing; tcp 8080 only. |
+| #5945 | aistor | MinIO health live 200 on 9000 and root 200 on 9001 prove the servers answer; S3 denial from missing license is licensing, not counted. Stale UNVERIFIED comment on auth handling. |
+| #5696 | tracearr | Test job ran no container step (requires external postgresql and valkey), so the green check proves nothing. Stale narrowed and UNVERIFIED /health comments. |
+| #5661 | kromgo | Health wait proves tcp 8080 and 8081 listen and binary and license exist; no HTTP or behaviour check. Stale UNVERIFIED comment on starting without config. |
+| #5438 | kiwix-serve | tcp 8080 opened on an empty /config and two files exist; port and file checks only. Stale UNVERIFIED comments on the empty-/config probe and apt binary path, both now passing. |
+| #5638 | commento-plusplus | Test job ran no container step (requires external postgresql), so the green check proves nothing. Stale UNVERIFIED tcp comment. |
+| #5462 | plextraktsync | Runner --version output matched 0.35.23 and the startup check passed; version and file checks only. Stale UNVERIFIED comment on the --version flag, now shown working. |
+| #5608 | wekan | Test job ran no container step (requires external MongoDB), so the green check proves nothing. Stale UNVERIFIED and narrowed comments on / before MongoDB. |
+| #5325 | icloudpd | --version 1.35.0 matched and tcp 8080 opened; web UI is not probed. Stale UNVERIFIED comment on mainRunner.env, since the env-driven start passed. |
+| #5514 | fastcom-mqtt | Ready file, mosquitto_pub --help (exit 1 with usage text) and fast --help passed; help and file checks only. Stale UNVERIFIED comment on expected exit codes. |
+| #5834 | wisemapping | Test job ran no container step, so the green check proves nothing. Stale narrowed and UNVERIFIED 180s startup comments. |
+| #5656 | humhub | Test job ran no container step (requires external mariadb), so the green check proves nothing. Stale UNVERIFIED comment on the / status. |
+| #5465 | prometheus-pve-exporter | tcp 9221 listened during start and --help printed usage; port and help output only. Stale UNVERIFIED comment about the argparse usage line. |
+| #5917 | sonsoftheforest | Test job ran no container step (requires external steamcmd and game download), so the green check proves nothing. Stale UNVERIFIED GAME_ID comment. |
+| #5911 | scrypted | tcp 10611 listened and the node_modules directory exists; no HTTP or device behaviour check. Stale UNVERIFIED comment on starting without downloads. |
+| #5809 | ring-mqtt | Test job ran no app tests (Run App Tests skipped, mosquitto dependency), so the green check proves nothing. PR also commits scratch files draft.md, plan.md, urls.txt. |
+| #5589 | servas | Test job ran no container tests (gate skipped, needs mariadb), so nothing is exercised; stale '# narrowed' comment remains. |
+| #5395 | assettocorsa | Only file checks and a steamcmd ls runner ran; no port or HTTP probe, so server behaviour is untested; stale UNVERIFIED note. |
+| #5749 | fireflyiii | Test job ran no container tests (gate skipped, needs mariadb); stale UNVERIFIED comment on the '/' probe. |
+| #5920 | streammaster | Container tests skipped by the gate (needs postgresql), so nothing ran; '/' placeholder health path is a stale UNVERIFIED comment. |
+| #5826 | teslamate | Test job ran no container tests (gate skipped, needs postgresql and mosquitto); stale '# narrowed' comment. |
+| #5906 | romm | Test job ran no container tests (gate skipped, needs postgresql and valkey); stale UNVERIFIED timeout comment. |
+| #5784 | nosqlclient | Test job ran no container tests (gate skipped, needs mongodb); stale UNVERIFIED tcp 3000 comment; arm64 Test check absent. |
+| #5657 | jellystat | Test job ran no container tests (gate skipped, needs postgresql); stale UNVERIFIED /auth/isconfigured comment. |
+| #5522 | gaseous-server | Test job ran no container tests (gate skipped, needs mariadb); stale narrowed and UNVERIFIED health endpoint comments. |
+| #5803 | plausible | Test job ran no container tests (gate skipped, needs postgresql and clickhouse); stale UNVERIFIED port 8000 comment. |
+| #5403 | bitmagnet | Test job ran no container tests (gate skipped, needs postgresql); stale UNVERIFIED /status probe comment. |
+| #5662 | kubelet-csr-approver | Test job ran no container tests (gate skipped, needs a Kubernetes API); stale UNVERIFIED comment; arm64 Test check absent. |
+| #5429 | gatus | Test job ran no container tests (gate skipped, needs a Kubernetes API); stale UNVERIFIED comment about the sidecar exiting. |
+| #5756 | friendica | Test job ran no container tests (gate skipped, needs mariadb); stale narrowed and UNVERIFIED comments on the http probe and worker.php. |
+| #5747 | fileflows | Only tcp 19200 and two file checks ran, so no HTTP response is proven; EULA-gated workers in the log are expected on empty /config; stale UNVERIFIED comment. |
+| #5458 | openttd | Only tcp 3979 and file checks ran (UDP unprobed); the NTP timeout is benign INF; stale UNVERIFIED timeout comment; arm64 Test check absent. |
+| #5577 | qbitrr | HTTP GET / on 6969 met expected 200 and tcp passed; qBit connect errors to PLACEHOLDER:8080 are expected without that service; stale UNVERIFIED comment. |
+| #5642 | counterstrike2d | Only file checks and a head -n 1 of start.sh matched the shebang; no port probe ran; stale UNVERIFIED comment; arm64 Test check absent. |
+| #5790 | onlyoffice-document-server | Test job ran no container tests (gate skipped, needs postgresql and valkey); only files and tcp 8080 planned; stale narrowed and UNVERIFIED comments. |
+| #5943 | odoo | Test ignores repeated CRITICAL errors and never exercises the app. UNVERIFIED comment still in config; port 8069 did open without DB. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5825 | tasmobackup | Test ignores PHP warnings and a null-offset bug on the page path. Likely caused by missing HA addon config in standalone mode; worth a look. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
+| #5807 | pt-helper | Same on amd64 and arm64. No HTTP check. Test asserts a NOTICE file in the image. Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
+| #5766 | ipmi-tools | Check still marked UNVERIFIED after passing. Slow first response not explained. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5713 | jupyter | Logs do not match the current branch config. Re-run needed. The branch TCP-only check would be WEAK. Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
+| #5680 | podgrab | Only TCP probed. Unclear whether the error is fatal, since the port listened. Needs a check that the app runs cleanly (set CHECK_FREQUENCY or fix the default). Moved from Issue: Check is TCP-only or incomplete; error unclear, so not clearly broken. |
+| #5585 | searxng | Five engines disabled (ahmia, wikipedia, wikidata, openstreetmap, torch); git lookup fails in image. Could be default-config, but the test does not surface it. Decide if acceptable. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
+| #5545 | media-roller | Error is in the health check container output. Mismatch with the pinned version will break when yt-dlp updates. Also timeoutSeconds 120 raised to 180 by the tool (warning). Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5524 | goaccess | The 200 comes from the fallback page. The test does not exercise goaccess report generation. Needs an access log fixture and a check on report content. Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5493 | bender | Test ignores app errors; 200 may come from an error page. Root cause not determined from logs. Check the 127.0.0.1:80 fetch and whether / renders real content Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5371 | valetudo-mapper | Test ignores repeated app errors and passes on port alone; config has no runtime check and the placeholder is not handled Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5367 | traktarr | Config marks the check UNVERIFIED and it is an import-only stand-in; the app is never exercised Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5362 | teamspeak3 | Config flags an unresolved maintainer decision; only one log present for this PR, so the second platform was not checked Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5332 | mango | Placeholder/UNVERIFIED check, so ISSUE per brief. App also prints a generated admin credential into CI logs (secret exposure); value not quoted. Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
+| #5322 | hass-configurator | UNVERIFIED placeholder per brief. Test does not assert on the logged no-auth warning. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5709 | mongo-express | TCP-only check; logs show MongoServerSelectionError (ENOTFOUND mongodb) that the test ignores, and the HTTP probe is still marked UNVERIFIED. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5763 | hyperion-ng | TCP checks on 19444 and 19400 are marked UNVERIFIED in config; logs also show a libcec.so.6 load error the test ignores. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5795 | outline | The /_health 200 comes from a placeholder server (log: "needs SECRET_KEY... starting placeholder server"), so the real server is never checked. Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5866 | electrum | UNVERIFIED marker still on the /vnc.html check (it returned 200), and that probe only reaches noVNC, not electrum itself. Moved from Issue: Only a leftover UNVERIFIED or placeholder comment; check type not re-verified, so kept as weak. |
+| #5851 | remmina | Only file and ls checks run, and container logs show Remmina GLib-CRITICAL assertion failures (g_strrstr, g_ascii_strdown) that the test ignores. Stale BLOCKED comment. Moved from Issue: Benign or minor warning, not clearly broken; check type not re-verified. |
+| #5663 | leaf2mqtt | Runner only heads start.sh for its shebang, and logs show repeated MQTT broker connect errors the test ignores; the running app is never checked. Stale UNVERIFIED comment. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5811 | root | tcp 8888 and root-config --version passed, but the test log prints a live Jupyter ServerApp login URL with a token, a credential in CI output (not quoted here). Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
+| #5490 | tauticord | Only file checks and an import-only runner stand in for the app; there is no port or HTTP probe, so app liveness is never tested. Moved from Issue: Check does not exercise the app (weak, not an issue). |
+| #5467 | recyclarr | --version matched 8.8.1, but the main start logs '[ERR] Exiting due to fatal error: No configuration files found' and the test ignores it. Moved from Issue: Error is expected without the dependency CI does not run; check only proves a port or process. |
+| #5551 | multi-scrobbler | Test log prints the dashboard setup token value in plain text (credential leak); the test is also TCP-only on 9078. Moved from Issue: Generated credential in an ephemeral CI container is allowed; check proves only a port or version. |
 
 ## retry
 
-Fixes for the former failed - build, failed - lint and failed - plan PRs were committed and pushed on 2026-12-03 and are not re-checked here. #5466 stays because no Pull Request workflow jobs have run on its head.
+Refreshed 2026-12-08 from the current CI state of each head commit (`gh pr view`). PRs listed here have no Pull Request workflow jobs on their head yet and need a CI rerun before they can be judged.
 
 | PR | App | Result | Notes |
 | --- | --- | --- | --- |
-| #5466 | feat(pvk-ii): add pvk-ii image | retry | Only GitGuardian ran on the head (2026-12-03). No Pull Request workflow jobs have run, so the PR stays here. Rerun needed. |
-| #5925 | tdarr-node | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5912 | sd-webui | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5886 | mediainfo | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5882 | krusader | retry (build) | Push denied (ghcr.io write_package), not code. Merged main only; rerun after package permission is granted. |
-| #5857 | avidemux | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5797 | papermerge | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5794 | openwebrxplus | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5700 | urban-terror | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5699 | twtxt | retry (build) | Switched source to successor git.mills.io/yarnsocial/yarn 0.16.0 (binary yarnd). Changes what the image runs; review. |
-| #5686 | shorturl | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5573 | promcord | retry (build) | Pinned commit, JDA 4.2.0_249 from m2.dv8tion.net. Merged remote branch changes before pushing. |
-| #5517 | filestash | retry (build) | Push denied (ghcr.io write_package) on amd64, not code. Merged main only; rerun after package permission is granted. |
-| #5427 | fossil | retry (build) | Push denied (ghcr.io write_package) on amd64, not code. Merged main only; rerun after package permission is granted. |
-| #5383 | nntp2nntp | retry (build) | Source ported to Python 3 (apps/nntp2nntp/scripts/nntp2nntp.py); nntppost not shipped. Untested. |
-| #5888 | mkvcleaver | retry (build) | Download blocked (403): binary now copied from the jlesage/mkvcleaver image pinned by digest. Untested. |
-| #5321 | guacd | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5498 | cadquery-server | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5504 | crypto-exchanges-gateway | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5523 | go-playground | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5540 | livestreamdvr | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5548 | mininote | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5555 | nitter | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5560 | owi2plex | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5564 | peppermint | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5572 | pretend-youre-xyzzy | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5581 | remotely | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5582 | rss-to-telegram | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5586 | seedsync | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5599 | tileserver-gl | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5643 | dashy | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5645 | double-take | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5674 | muse | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5679 | pocketmine-mp | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5684 | rss-bridge | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5697 | tracks | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5717 | anonaddy | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5733 | damselfly | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5744 | farmos | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5804 | post-recording | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5832 | weblate | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5838 | zilean | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5873 | gpodder | retry (build) | Push denied (ghcr.io write_package) on arm64, not code. Removed the license copy; rerun after package permission is granted. |
-| #5884 | linkwarden | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5896 | paperless-ngx | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5833 | website-shot | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5821 | standardnotes-web | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5820 | stackedit | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5607 | vertex | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5537 | lama-cleaner | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5520 | fotosho | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5519 | flowise | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5496 | breitbandmessung-de | retry (build) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5951 | minecraft-proxy | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5727 | cannery | retry (lint) | Elixir 1.20.5 builder image pinned; baseline entry port-no-probe:cannery:4000 added (needs PostgreSQL). |
-| #5723 | baserow | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5714 | volsync | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5672 | minecraft-bedrock | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5634 | bookorbit | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5633 | booklore | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5441 | left4dead | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5434 | halflife2deathmatch | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5414 | cssource | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5413 | csgo | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5412 | cs2 | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5389 | amule | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5308 | arksurvivalevolved | retry (lint) | Merged main; app files identical to main. Lint passes. |
-| #5802 | piaware | retry (lint) | Fix pushed 2026-12-03 from the CI logs. Lint passes locally; not built or run. |
-| #5952 | cloud9 | retry (plan) | Plan fixed: new apps/cloud9 built from c9/core commit. First start exits (not diagnosed). Non-commercial licence accepted. |
-| #5443 | longvinter | retry (plan) | Plan fixed: added docker-bake.hcl and settings.yaml, real Steam app ID 1639880. Game download untested. |
-| #5384 | pixapop | retry (plan) | Plan fixed: new apps/pixapop from the live gladiopeace fork, ported to PHP 8.5. Runtime stage untested. |
-| #5742 | fabulinus | retry (plan) | Plan fixed: new apps/fabulinus repackages the upstream tytn/fabulinus image (digest pinned, amd64 only). Untested; closed-source licence accepted. |
-| #5741 | ecodms | retry (plan) | Plan fixed: new apps/ecodms packages the vendor .deb with pinned checksums (amd64 only). Server behaviour untested. |
-| #5752 | flexo | retry (unclear) | Both arches: logs end at "Executing /start.sh" (exec /usr/bin/flexo) with no app output; healthcheck on 7878 times out, container not exited; cannot tell if flexo serves. Needs a rerun or manual check. |
-| #5734 | deepstack | retry (unclear) | Logs show 'DeepStack: Version 2022.01.01' and route list only, no listen/serve line; health wait on 5000 deadline exceeded (6m). Needs a rerun or manual check. |
-| #5451 | navidrome | retry (unclear) | Test step never ran: setup-forgetool download curl exit 22; test job failed before container start (arm64 Test passed). Needs a rerun or manual check. |
-| #5375 | vlmcsd-kms-server | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
-| #5849 | mysql-workbench | retry (unclear) | Infra: 'create container: No such image: ghcr.io/trueforge-org/mysql-workbench@sha256...' then testcontainers nil panic; only amd64 log. Needs a rerun or manual check. |
-| #5789 | omada-controller | retry (unclear) | Spring Boot banner printed then nothing; both arches health wait deadline exceeded; arm64 shows no app output; unknown if it reached serving. Needs a rerun or manual check. |
-| #5726 | bwapp | retry (unclear) | Both arches: log ends at 'Executing /start.sh' with no app output; healthcheck deadline exceeded; cannot tell if apache/php serves. Needs a rerun or manual check. |
-| #5630 | aurral | retry (unclear) | Infra: 'create container: No such image: ghcr.io/trueforge-org/aurral@sha256...' then testcontainers nil-pointer panic; only amd64 log, no app logs. Needs a rerun or manual check. |
-| #5616 | clarkson | retry (unclear) | "flyway: Unable to load ...jar", "flyway migrate failed ... continuing" (different jar per arch), then silence; cannot tell if app started. Needs a rerun or manual check. |
-| #5470 | sdtd | retry (unclear) | Logs end at "Executing /start.sh" with no output; docker healthcheck times out at 2m; no probe evidence of app state. Needs a rerun or manual check. |
-| #5428 | garrysmod | retry (unclear) | Log ends at 'Executing /start.sh' with no output; 27015 healthcheck deadline exceeded (16m timeout); amd64 only; no app evidence. Needs a rerun or manual check. |
-| #5418 | dayofdefeatsource | retry (unclear) | "No container logs were emitted for startup failure"; docker healthcheck timed out; no app evidence. Needs a rerun or manual check. |
-| #5411 | craftopia | retry (unclear) | 'No container logs were emitted for startup failure'; healthcheck deadline exceeded on 8787 (2m timeout); no app evidence. Needs a rerun or manual check. |
-| #5387 | alienswarm-reactivedrop | retry (unclear) | Log ends at 'Executing /start.sh' with no output; 27015 healthcheck deadline exceeded (21m timeout); amd64 only; no app evidence. Needs a rerun or manual check. |
-| #5386 | alienswarm | retry (unclear) | Logs end at "Executing /start.sh", no steamcmd/game output in 16m window; healthcheck never passes; amd64 only; cannot tell if app runs. Needs a rerun or manual check. |
-| #5353 | s3sync | retry (unclear) | amd64 only: "create container: No such image" at container create, then forgetool nil-pointer panic; infra, no app behaviour. Needs a rerun or manual check. |
-| #5319 | godaddy-ddns | retry (unclear) | Infra: ghcr.io token fetch '503 Service Unavailable' at create container (5s); app never started; only amd64 log. Needs a rerun or manual check. |
-| #5297 | external-ip | retry (unclear) | Only arm64 log, and it is "HTTP 503: 503 Egress is over the account limit" (CI infra); no app behaviour visible. Needs a rerun or manual check. |
-| #5861 | feat(chevereto): add chevereto image | retry | Fix pushed 2026-12-04 at dfb963a (apache runtime dirs and docroot). Probed on remote amd64: Apache ready, HTTP 200, but PHP is not installed, so GET / returns index.php source. The app does not serve yet. Container-test suite not run. Rerun needed. |
-| #5489 | feat(openobserve): add openobserve image | retry | Fix pushed 2026-12-04 at fc294c9: placeholder root credentials set in start.sh and settings.yaml. Probed on remote amd64 with an empty /config: running, HTTP 200 on /web/. Container-test suite not run. Rerun needed. |
-| #5907 | feat(rstudio): add rstudio image | retry | Fix pushed 2026-12-04 at 1110a4d: database and state moved under /config, logging to stderr. Probed on remote amd64 with a read-write /config: healthy, HTTP 302 on 8787. Container-test suite not run. Rerun needed. |
-| #5941 | feat(kdenlive): add kdenlive image | retry | Fix pushed 2026-12-04 at ef1e768: Xvfb, openbox, noVNC on 3001, kdenlive under dbus-run-session. Probed on remote amd64: healthy, HTTP 200 on noVNC. VNC_PASSWORD is a placeholder. Container-test suite not run. Rerun needed. |
-| #5398 | feat(authentik): add authentik image | retry | Fix pushed 2026-12-04 at 64827f5: placeholder outpost env defaults; the AUTHENTIK_HOST error is gone. Readiness still needs a reachable authentik server with an outpost token, so the health wait will likely fail in CI. Container-test suite not run. |
-| #5718 | feat(aurora-files): add aurora-files image | retry | Fix pushed 2026-12-04 at 514bc93 (nginx fastcgi include made absolute). Probed on remote amd64 with a read-write /config volume: ready, HTTP 200 on 8080. Container-test suite not run. Rerun needed. |
-| #5552 | feat(mymediaforalexa): add mymediaforalexa image | retry | Verified 2026-12-04 at 8c922bf: starts cleanly on remote amd64 with a read-write /config volume and answers on its port. Container-test suite not run. Rerun needed. |
-| #5495 | feat(blog): add blog image | retry | Fix pushed 2026-12-04 at 2324580. Probed on remote amd64: noVNC on 3001 returns 200 and blender runs. VNC_PASSWORD is a changeme placeholder. Container-test suite not run. Rerun needed. |
-| #5940 | feat(blender): add blender image | retry | Fix pushed 2026-12-04 at 3a98679. Probed on remote amd64: noVNC on 3001 returns 200 and blender runs. VNC_PASSWORD is a changeme placeholder. Container-test suite not run. Rerun needed. |
-| #5535 | feat(kapowarr): add kapowarr image | retry | Fix pushed 2026-12-04 at aa677cd (base moved to python 3.14, output paths under /config and /tmp). Probed on remote amd64 with plain tmpfs /tmp, not rw,exec: HTTP 200 on /. Container-test suite not run. Rerun needed. |
-| #5850 | feat(orcaslicer): add orcaslicer image | retry | Fix pushed 2026-12-04 at cf7062b (Xvfb started, GUI libs added). Probed on remote amd64: running, no fatal lines. Port 3001 not listening, so the container-test tcp check will likely fail. Rerun needed. |
-| #5950 | feat(redmine): add redmine image | retry | Fix pushed 2026-12-04 at 6a7f4ba: postgresql dependency declared, DB placeholders, stub pg adapter at build. Probed on remote amd64 with a postgres sidecar: Puma listening, GET / 200. Container-test suite not run. Rerun needed. |
-| #5881 | feat(kerbalspaceprogram-lmp): add kerbalspaceprogram-lmp image | retry | Fix pushed 2026-12-04 at bd3a39a (runs bundled LMP server apphost from /config). Probed on remote amd64: running, UDP 8800 bound. Container-test suite not run. Rerun needed. |
-| #5719 | feat(auto-yt-dl): add auto-yt-dl image | retry | Fix pushed 2026-12-04 at c741b51 (monitored files created at start). Probed on remote amd64: Flask 200 on /. Container-test suite not run. Rerun needed. |
-| #5647 | feat(fivem): add fivem image | retry | Pushed 2026-12-04 at 9dcf5e3: pinned Cfx runtime, placeholder SERVER_KEY, requires-kubernetes set so CI skips container tests. FXServer still needs a real Cfx license key to stay up. |
-| #5877 | feat(homarr): add homarr image | retry | Fix pushed 2026-12-04 at 291757d (migrations before start, certificate path on /config). Probed on remote amd64: healthy, /api/health/live 200. Container-test suite not run. Rerun needed. |
-| #5894 | feat(nvidia-gpu-exporter): add nvidia-gpu-exporter image | retry | Fix pushed 2026-12-04 at 99e72ea. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5891 | feat(neko): add neko image | retry | Fix pushed 2026-12-04 at 9014774. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5862 | feat(czkawka): add czkawka image | retry | Fix pushed 2026-12-04 at c365cd7. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5845 | feat(digikam): add digikam image | retry | Fix pushed 2026-12-04 at f99e9fb. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5731 | feat(collabora): add collabora image | retry | Fix pushed 2026-12-04 at d170cd6 (coolwsd.xml readable, template and file_server paths set). Probed on remote amd64: 200 on /hosting/discovery. Open: proof_key not loadable, coolmount needs CAP_SYS_ADMIN. Container-test suite not run. Rerun needed. |
-| #5865 | feat(deconz): add deconz image | retry | Fix pushed 2026-12-04 at 6c322d4 (setcap removed, QT_QPA_PLATFORM=minimal). Probed on remote amd64: running, 8080 HTTP 301. Open: start.sh passes flags the binary does not list. Container-test suite not run. Rerun needed. |
-| #5942 | feat(webtop): add webtop image | retry | Fix pushed 2026-12-04 at 4d7bbe5 (Xvfb, openbox, noVNC on 3000). Probed on remote amd64: 200 on / and /vnc.html. Open: SOURCE and upstream_env_url still point at selkies; VNC has no password. Container-test suite not run. Rerun needed. |
-| #5867 | feat(filebot): add filebot image | retry | Fix pushed 2026-12-04 at d444546 (tar strip fixed, FILEBOT_OPTS to /config). Probed on remote amd64: stays healthy, AMC idle. Container-test suite not run. Rerun needed. |
-| #5848 | feat(firefox): add firefox image | retry | Fix pushed 2026-12-04 at 9a7cdff (Xvfb started in start.sh, X11/GTK libs added). Firefox runs under Xvfb; no port 3001 listener, so container-test tcp 3001 check will likely fail. Rerun needed. |
-| #5769 | feat(kodi-headless): add kodi-headless image | retry | Fix pushed 2026-12-04 at 57d3dec (kodi package added). Kodi runs and JSONRPC listens on 9090; HTTP 8080 did not listen in a 5 min probe, so container-test http checks likely still fail. Rerun needed. |
-| #5781 | feat(nexus-oss): add nexus-oss image | retry | Fix pushed 2026-12-04 at 54abb00. VERSION pinned to 3.98.3 because 3.99.0 archive 404s. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5471 | feat(sftpgo): add sftpgo image | retry | Fix pushed 2026-12-04 at dfca536. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5706 | feat(archiveteam-warrior): add archiveteam-warrior image | retry | Fix pushed 2026-12-04 at 460402c. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5539 | feat(lingva): add lingva image | retry | Fix pushed 2026-12-04 at da6dba9. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5955 | feat(organizr): add organizr image | retry | Fix pushed 2026-12-04 at 8448301. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5910 | feat(scrutiny): add scrutiny image | retry | Fix pushed 2026-12-04 at b1f085c. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5859 | feat(birdnet-go): add birdnet-go image | retry | Fix pushed 2026-12-04 at 21170d4. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5837 | feat(zerotier): add zerotier image | retry | Fix pushed 2026-12-04 at fe848d6. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5783 | feat(nocodb): add nocodb image | retry | Fix pushed 2026-12-04 at 18fb8fe. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5947 | feat(invidious): add invidious image | retry | Fix pushed 2026-12-04 at 36571a1. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5928 | feat(tsmuxer): add tsmuxer image | retry | Fix pushed 2026-12-04 at 58f1d5f. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5879 | feat(immich): add immich image | retry | Fix pushed 2026-12-04 at 5fd4e84. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5840 | feat(audacity): add audacity image | retry | Fix pushed 2026-12-04 at e5ce248. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5745 | feat(ferdi-server): add ferdi-server image | retry | Fix pushed 2026-12-04 at 3167133. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5918 | feat(spegel): add spegel image | retry | Fix pushed 2026-12-04 at 4715943. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5800 | feat(photoview): add photoview image | retry | Fix pushed 2026-12-04 at 8030ee5. Probed on remote amd64; container-test suite not run. Rerun needed. |
-| #5558 | feat(openhab): add openhab image | retry | fix pushed (dbe2cdf), rerun CI |
-| #5553 | feat(myspeed): add myspeed image | retry | fix pushed (39a28b0), rerun CI |
-| #5565 | feat(pgadmin): add pgadmin image | retry | fix pushed (0d8fb72), rerun CI |
-| #5615 | feat(booksonic-air): add booksonic-air image | retry | fix pushed (4ceb265), rerun CI |
-| #5544 | feat(mattermost): add mattermost image | retry | fix pushed (1291da4), rerun CI |
-| #5870 | feat(flashpaper): add flashpaper image | retry | fix pushed (97994e3), rerun CI |
-| #5868 | feat(firefox-syncserver): add firefox-syncserver image | retry | fix pushed (92aa9dd), rerun CI |
-| #5575 | feat(prpdf): add prpdf image | retry | fix pushed (e9457b9), rerun CI |
-| #5547 | feat(metatube): add metatube image | retry | fix pushed (ced22d7), rerun CI |
-| #5518 | feat(flame): add flame image | retry | fix pushed (f905dbd), rerun CI |
-| #5574 | feat(protonmail-bridge): add protonmail-bridge image | retry | fix pushed (59bd7f9), rerun CI |
-| #5549 | feat(modsecurity-crs): add modsecurity-crs image | retry | fix pushed (a792175), rerun CI |
-| #5507 | feat(dailynotes): add dailynotes image | retry | fix pushed (8509315), rerun CI |
-| #5559 | feat(openra): add openra image | retry | fix pushed (c5d6604), rerun CI |
-| #5728 | feat(channels-dvr): add channels-dvr image | retry | fix pushed (bc66c33), rerun CI |
-| #5526 | feat(guacamole): add guacamole image | retry | fix pushed (b5242a7), rerun CI |
-| #5512 | feat(etesync): add etesync image | retry | fix pushed (b59720b), rerun CI |
-| #5629 | feat(audiobookshelf): add audiobookshelf image | retry | fix pushed (3113661), rerun CI |
-| #5761 | feat(h5ai): add h5ai image | retry | fix pushed (16201cd), rerun CI |
-| #5707 | feat(crafty-4): add crafty-4 image | retry | fix pushed (7c2aa23), rerun CI |
-| #5904 | feat(rdtclient): add rdtclient image | retry | fix pushed (ef3b02e), rerun CI |
-| #5667 | feat(maintainerr): add maintainerr image | retry | fix pushed (3f6a082), rerun CI |
-| #5646 | feat(etherpad): add etherpad image | retry | fix pushed (33a0cf5), rerun CI |
-| #5698 | feat(tt-rss): add tt-rss image | retry | fix pushed (44c6963), rerun CI |
-| #5649 | feat(gamevault-backend): add gamevault-backend image | retry | fix pushed (edf0d57), rerun CI |
-| #5869 | feat(flaresolverr): add flaresolverr image | retry | fix pushed (ddc6967), rerun CI |
-| #5617 | feat(dillinger): add dillinger image | retry | fix pushed (1c9eab8), rerun CI |
-| #5592 | feat(simply-shorten): add simply-shorten image | retry | fix pushed (1a82e4c), rerun CI |
-| #5628 | feat(apt-cacher-ng): add apt-cacher-ng image | retry | fix pushed (231387a), rerun CI |
-| #5913 | feat(shaarli): add shaarli image | retry | fix pushed (25ce445), rerun CI |
-| #5878 | feat(homebridge): add homebridge image | retry | fix pushed (517a167), rerun CI |
-| #5836 | feat(xware): add xware image | retry | fix pushed (1f57693), rerun CI |
-| #5650 | feat(golinks): add golinks image | retry | fix pushed (d3d5562), rerun CI |
-| #5625 | feat(quassel-web): add quassel-web image | retry | fix pushed (34bf604), rerun CI |
-| #5895 | feat(obsidian): add obsidian image | retry | fix pushed (6749677), rerun CI |
-| #5701 | feat(vaultwarden): add vaultwarden image | retry | fix pushed (573223d), rerun CI |
-| #5903 | feat(rapidphotodownloader): add rapidphotodownloader image | retry | fix pushed (446be76), rerun CI |
-| #5720 | feat(automatic-ripping-machine): add automatic-ripping-machine image | retry | fix pushed (1787ed9), rerun CI |
-| #5750 | feat(fireshare): add fireshare image | retry | fix pushed (05c2dbf), rerun CI |
-| #5946 | feat(hexchat): add hexchat image | retry | fix pushed (8bbd2c9), rerun CI |
-| #5937 | feat(zigbee2mqtt): add zigbee2mqtt image | retry | fix pushed (1d76efe), rerun CI |
-| #5908 | feat(rtorrent-rutorrent): add rtorrent-rutorrent image | retry | fix pushed (450e221), rerun CI |
-| #5704 | feat(xonotic): add xonotic image | retry | fix pushed (458a2d5), rerun CI |
-| #5842 | feat(calibre): add calibre image | retry | fix pushed (7eaa034), rerun CI |
-| #5945 | feat(aistor): add aistor image | retry | fix pushed (dc48009), rerun CI |
-| #5696 | feat(tracearr): add tracearr image | retry | fix pushed (f5b274a), rerun CI |
-| #5737 | feat(dockovpn): add dockovpn image | retry | fix pushed (c9150d0), rerun CI |
-| #5360 | feat(storj-node): add storj-node image | retry | fix pushed (e8dbfa8), rerun CI |
-| #5872 | feat(generic-device-plugin): add generic-device-plugin image | retry | fix pushed (ce74959), rerun CI |
-| #5847 | feat(filezilla): add filezilla image | retry | fix pushed (631143e), rerun CI |
-| #5871 | feat(fluttercoin-wallet): add fluttercoin-wallet image | retry | fix pushed (96fe71f), rerun CI |
-| #5851 | feat(remmina): add remmina image | retry | fix pushed (ebad41e), rerun CI |
-| #5444 | feat(memories-of-mars): add memories-of-mars image | retry | requires-kubernetes set (d328ee5), rerun CI |
-| #5619 | feat(fleet): add fleet image | retry | fix pushed (309c88a), rerun CI |
-| #5488 | feat(zurg): add zurg image | retry | fix pushed (6786a3a), rerun CI |
-| #5423 | feat(dell-idrac-fan-controller): add dell-idrac-fan-controller image | retry | fix pushed (b7414a5), rerun CI |
-| #5661 | feat(kromgo): add kromgo image | retry | fix pushed (dc28bdc), rerun CI |
-| #5663 | feat(leaf2mqtt): add leaf2mqtt image | retry | fix pushed (b680095), rerun CI |
-| #5652 | feat(hasty-paste): add hasty-paste image | retry | fix pushed (d45cb30), rerun CI |
-| #5438 | feat(kiwix-serve): add kiwix-serve image | retry | fix pushed (0ccad06), rerun CI |
-| #5638 | feat(commento-plusplus): add commento-plusplus image | retry | fix pushed (72a5d68), rerun CI |
-| #5677 | feat(openbooks): add openbooks image | retry | fix pushed (acf7abe), rerun CI |
-| #5462 | feat(plextraktsync): add plextraktsync image | retry | fix pushed (096e120), rerun CI |
-| #5435 | feat(homebox): add homebox image | retry | fix pushed (7f86bf1), rerun CI |
-| #5432 | feat(gonic): add gonic image | retry | fix pushed (0db9279), rerun CI |
-| #5481 | feat(survivethenights): add survivethenights image | retry | fix pushed (4442f50), rerun CI |
-| #5374 | feat(vikunja): add vikunja image | retry | fix pushed (0323c0b), rerun CI |
-| #5654 | feat(homepage): add homepage image | retry | fix pushed (9e6a5ce), rerun CI |
-| #5608 | feat(wekan): add wekan image | retry | fix pushed (1e2bf74), rerun CI |
-| #5587 | feat(semaphore): add semaphore image | retry | fix pushed (a1bf0d0), rerun CI |
-| #5463 | feat(pocket-id): add pocket-id image | retry | fix pushed (3b56abb), rerun CI |
-| #5480 | feat(storm): add storm image | retry | fix pushed (f040945), rerun CI |
-| #5773 | feat(lemur-cfssl): add lemur-cfssl image | retry | fix pushed (24bb59e), rerun CI |
-| #5325 | feat(icloudpd): add icloudpd image | retry | fix pushed (c7d5c20), rerun CI |
-| #5514 | feat(fastcom-mqtt): add fastcom-mqtt image | retry | fix pushed (364111c), rerun CI |
-| #5801 | feat(phpldapadmin): add phpldapadmin image | retry | fix pushed (c04a05e), rerun CI |
-| #5835 | feat(xen-orchestra): add xen-orchestra image | retry | fix pushed (80034ed), rerun CI |
-| #5823 | feat(tanoshi): add tanoshi image | retry | no change needed: GET / 200 on bfc9248, rerun CI |
-| #5827 | feat(tinymediamanager): add tinymediamanager image | retry | fix pushed (5a7a52b), rerun CI |
-| #5364 | feat(threadfin): add threadfin image | retry | fix pushed (64e5efb), rerun CI |
-| #5668 | feat(mealie): add mealie image | retry | fix pushed (0a9b472), rerun CI |
-| #5536 | feat(kitchenowl): add kitchenowl image | retry | fix pushed (a6b802e), rerun CI |
-| #5811 | feat(root): add root image | retry | fix pushed (11700ec), rerun CI |
-| #5834 | feat(wisemapping): add wisemapping image | retry | fix pushed (27ccfa8), rerun CI |
-| #5927 | feat(thunderbird): add thunderbird image | retry | fix pushed (f096c2b), rerun CI |
-| #5681 | feat(redm): add redm image | retry | fix pushed (e6d9c06), rerun CI |
-| #5636 | feat(cloudcommander): add cloudcommander image | retry | fix pushed (2fdba02), rerun CI |
-| #5603 | feat(twofauth): add twofauth image | retry | fix pushed (73e0851), rerun CI |
-| #5812 | feat(rss-proxy): add rss-proxy image | retry | fix pushed (75bacc3), rerun CI |
-| #5656 | feat(humhub): add humhub image | retry | fix pushed (beefcb8), rerun CI |
-| #5651 | feat(hammond): add hammond image | retry | fix pushed (4364596), rerun CI |
-| #5601 | feat(troddit): add troddit image | retry | fix pushed (463af80), rerun CI |
-| #5473 | feat(shlink-web-client): add shlink-web-client image | retry | fix pushed (d4db254), rerun CI |
-| #5474 | feat(slskd): add slskd image | retry | fix pushed (358ad81), rerun CI |
-| #5594 | feat(snippet-box): add snippet-box image | retry | fix pushed (8cea677), rerun CI |
-| #5841 | feat(boinc): add boinc image | retry | fix pushed (02703e3), rerun CI |
-| #5521 | feat(gaps): add gaps image | retry | fix pushed (48cfdef), rerun CI |
-| #5477 | feat(speedtest-exporter): add speedtest-exporter image | retry | app fix pushed (6c5589f), build and run checked |
-| #5492 | feat(airdcpp-webclient): add airdcpp-webclient image | retry | app fix pushed (df8323c), build and run checked |
-| #5490 | feat(tauticord): add tauticord image | retry | app fix pushed (4aca5b2), build and run checked |
-| #5465 | feat(prometheus-pve-exporter): add prometheus-pve-exporter image | retry | app fix pushed (e84faa0), build and run checked |
-| #5467 | feat(recyclarr): add recyclarr image | retry | app fix pushed (989108d), build and run checked |
-| #5828 | feat(tonido): add tonido image | retry | test fix pushed (1af7fa2), rerun CI |
-| #5922 | feat(tasmoadmin): add tasmoadmin image | retry | test fix pushed (107329f), rerun CI |
-| #5917 | feat(sonsoftheforest): add sonsoftheforest image | retry | test fix pushed (bdb426e), rerun CI |
-| #5911 | feat(scrypted): add scrypted image | retry | test fix pushed (8629e12), rerun CI |
-| #5809 | feat(ring-mqtt): add ring-mqtt image | retry | test fix pushed (1b4d476), rerun CI |
-| #5806 | feat(prusaslicer-novnc): add prusaslicer-novnc image | retry | test fix pushed (57f94da), rerun CI |
-| #5791 | feat(openaudible): add openaudible image | retry | test fix pushed (9a2e0d2), rerun CI |
-| #5788 | feat(octoprint): add octoprint image | retry | test fix pushed (37ae8ff), rerun CI |
-| #5771 | feat(lancache-monolithic): add lancache-monolithic image | retry | test fix pushed (cb4dba1), rerun CI |
-| #5762 | feat(hoobs): add hoobs image | retry | test fix pushed (89b5831), rerun CI |
-| #5685 | feat(shelfmark): add shelfmark image | retry | test fix pushed (f36debf), rerun CI |
-| #5683 | feat(reubah): add reubah image | retry | test fix pushed (7487cb0), rerun CI |
-| #5770 | feat(lancache-dns): add lancache-dns image | retry | test fix pushed (6b2fd11), rerun CI |
-| #5748 | feat(fileshelter): add fileshelter image | retry | test fix pushed (8a51bf7), rerun CI |
-| #5670 | feat(metube): add metube image | retry | test fix pushed (2b7d0a6), rerun CI |
-| #5613 | feat(yourls): add yourls image | retry | test fix pushed (8a5c795), rerun CI |
-| #5580 | feat(redisinsight): add redisinsight image | retry | test fix pushed (1a2a0e0), rerun CI |
-| #5609 | feat(whisper-asr-webservice): add whisper-asr-webservice image | retry | test fix pushed (c5373a4), rerun CI |
-| #5591 | feat(signal-cli-rest-api): add signal-cli-rest-api image | retry | test fix pushed (41f30a7), rerun CI |
-| #5589 | feat(servas): add servas image | retry | test fix pushed (bb28184), rerun CI |
-| #5570 | feat(plaxt): add plaxt image | retry | test fix pushed (aeed70a), rerun CI |
-| #5567 | feat(photoprism): add photoprism image | retry | test fix pushed (83aab58), rerun CI |
-| #5550 | feat(mojopaste): add mojopaste image | retry | test fix pushed (b198dbf), rerun CI |
-| #5529 | feat(imgpush): add imgpush image | retry | test fix pushed (fe7fb9a), rerun CI |
-| #5563 | feat(peanut): add peanut image | retry | test fix pushed (39b86b4), rerun CI |
-| #5562 | feat(pasta): add pasta image | retry | test fix pushed (03128c8), rerun CI |
-| #5557 | feat(ollama): add ollama image | retry | test fix pushed (6c2c208), rerun CI |
-| #5551 | feat(multi-scrobbler): add multi-scrobbler image | retry | test fix pushed (27a0b64), rerun CI |
-| #5497 | feat(broadcast-box): add broadcast-box image | retry | test fix pushed (2dd15e6), rerun CI |
-| #5475 | feat(soft-serve): add soft-serve image | retry | test fix pushed (919a492), rerun CI |
-| #5381 | feat(xmrig): add xmrig image | retry | test fix pushed (2e22225), rerun CI |
-| #5516 | feat(fenrus): add fenrus image | retry | test fix pushed (ea670b5), rerun CI |
-| #5505 | feat(cryptofolio): add cryptofolio image | retry | test fix pushed (3d54d9e), rerun CI |
-| #5395 | feat(assettocorsa): add assettocorsa image | retry | test fix pushed (1b0c343), rerun CI |
-| #5430 | feat(gitea): add gitea image | retry | test fix pushed (23bbe97), rerun CI |
-| #5368 | feat(truenas-exporter): add truenas-exporter image | retry | rebased onto main for the healthcheck.sh fix (c3e3d2a); rerun CI |
-| #5359 | feat(sshwifty): add sshwifty image | retry | rebased onto main for the healthcheck.sh fix (8fd8d1a); rerun CI |
-| #5358 | feat(sqlite-web): add sqlite-web image | retry | rebased onto main for the healthcheck.sh fix (f39edf9); rerun CI |
-| #5357 | feat(slack-invite): add slack-invite image | retry | rebased onto main for the healthcheck.sh fix (bb35398); rerun CI |
-| #5349 | feat(rcon-webadmin): add rcon-webadmin image | retry | rebased onto main for the healthcheck.sh fix (be2c369); rerun CI |
-| #5279 | feat(cloudflared): add cloudflared image | retry | rebased onto main for the healthcheck.sh fix (eec3a86); rerun CI |
-| #5312 | feat(domoticz): add domoticz image | retry | test fix pushed (dcc194f), not run locally |
-| #5337 | feat(ntfy): add ntfy image | retry | test fix pushed (abcf828), not run locally |
-| #5390 | feat(anope): add anope image | retry | Runtime fix pushed as fd6e0ac on 2026-12-03 (inspircd3 chosen as the protocol module). Build and run on the remote amd64 host: container healthy, databases loaded, services start and retry the placeholder uplink. Real IRC link not tested. |
-| #5397 | feat(authelia): add authelia image | retry | Runtime fix pushed as 63cc3fc on 2026-12-03. Build and run on the remote amd64 host; /api/health returned OK from inside the container. Placeholder test user added (labelled). Branch was rebased on main twice; login with the placeholder not tested. |
-| #5404 | feat(blocky): add blocky image | retry | Runtime fix pushed as 7ed31f1 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
-| #5391 | feat(aria2): add aria2 image | retry | Runtime fix pushed as 9be68f4 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
-| #5343 | feat(plex-utills): add plex-utills image | retry | Runtime fix pushed as c98d091 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
-| #5407 | feat(chroma): add chroma image | retry | Runtime fix pushed as 8e9e166 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
-| #5377 | feat(wdosg): add wdosg image | retry | Runtime fix pushed as dfa7228 on 2026-12-03 (rebased on main). Build and run on the remote amd64 host; the run output shows the app serving (readiness line or in-container HTTP response). |
-| #5929 | feat(tubesync): add tubesync image | retry | Runtime fix pushed as 28b95c9 on 2026-12-03 (rebased on main). NOT verified: the container stays up but gunicorn never logs readiness and port 4848 resets connections. Needs a runtime check. |
-| #5933 | feat(wallos): add wallos image | retry | Runtime fix pushed as b1aa4fc on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
-| #5439 | feat(kms): add kms image | retry | Runtime fix pushed as 323a59a on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
-| #5541 | feat(lyrion-music-server): add lyrion-music-server image | retry | Runtime fix pushed as d62a14f on 2026-12-03 (rebased on main). Build and probe ran on the remote amd64 host with an empty /config; output confirmed the app serves. |
-| #5749 | feat(fireflyiii): add fireflyiii image | retry | Declared the hard database dependency in settings.yaml (lint passes on main). Rebased on main and pushed 29b3fc3 on 2026-12-03; rerun needed. |
-| #5920 | feat(streammaster): add streammaster image | retry | Declared the hard database dependency in settings.yaml (lint passes on main). Rebased on main and pushed 5b823fd on 2026-12-03; rerun needed. |
-| #5826 | feat(teslamate): add teslamate image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 44859c5 on 2026-12-03; rerun needed. |
-| #5396 | feat(atuin): add atuin image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 6dc0520 on 2026-12-03; rerun needed. |
-| #5906 | feat(romm): add romm image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 8ec2efe on 2026-12-03; rerun needed. |
-| #5787 | feat(observium): add observium image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 9f165af on 2026-12-03; rerun needed. |
-| #5784 | feat(nosqlclient): add nosqlclient image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 5e7fb27 on 2026-12-03; rerun needed. |
-| #5751 | feat(firezone): add firezone image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 06f1f19 on 2026-12-03; rerun needed. |
-| #5657 | feat(jellystat): add jellystat image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 3ed21e8 on 2026-12-03; rerun needed. |
-| #5522 | feat(gaseous-server): add gaseous-server image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed 9132e54 on 2026-12-03; rerun needed. |
-| #5311 | feat(dispatcharr): add dispatcharr image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed d4ce0bd on 2026-12-03; rerun needed. |
-| #5554 | feat(nightscout): add nightscout image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed b22ddab on 2026-12-03; rerun needed. |
-| #5803 | feat(plausible): add plausible image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed d4be03d on 2026-12-03; rerun needed. |
-| #5447 | feat(miniflux): add miniflux image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed c8e68ad on 2026-12-03; rerun needed. |
-| #5403 | feat(bitmagnet): add bitmagnet image | retry | Dependency already declared in settings.yaml; the Test job still failed on the previous head. Rebased on main and force-pushed ff57935 on 2026-12-03; rerun needed. |
-| #5712 | feat(csi-addons-controller): add csi-addons-controller image | retry | Kubernetes-only app: unable to load in-cluster config. Set requires-kubernetes: true in settings.yaml and pushed 459e47a on 2026-12-03; CI skips container tests for this app. |
-| #5711 | feat(snapshot-controller): add snapshot-controller image | retry | Kubernetes-only app: KUBERNETES_SERVICE_HOST and KUBERNETES_SERVICE_PORT must be defined. Set requires-kubernetes: true in settings.yaml and pushed 53641ce on 2026-12-03; CI skips container tests for this app. |
-| #5890 | feat(multus-cni): add multus-cni image | retry | Kubernetes-only app: illegal path in server config path /etc/cni/net.d/multus.d. Set requires-kubernetes: true in settings.yaml and pushed 779bd5d on 2026-12-03; CI skips container tests for this app. |
-| #5662 | feat(kubelet-csr-approver): add kubelet-csr-approver image | retry | Kubernetes-only app: unable to load in-cluster config. Set requires-kubernetes: true in settings.yaml and pushed d30e1aa on 2026-12-03; CI skips container tests for this app. |
-| #5429 | feat(gatus): add gatus image | retry | Kubernetes-only app: load kubeconfig: ... no configuration has been provided. Set requires-kubernetes: true in settings.yaml and pushed d725f25 on 2026-12-03; CI skips container tests for this app. |
-| #5883 | feat(kubernetes-reflector): add kubernetes-reflector image | retry | Kubernetes-only app: arm64 "Connection refused (localhost:8080). Set requires-kubernetes: true in settings.yaml and pushed 15783d4 on 2026-12-03; CI skips container tests for this app. |
-| #5416 | feat(cstrikeconditionzero): add cstrikeconditionzero image | retry | Transient CI failure (Fatal Error: Steamcmd needs to be online to update.). Rebased on main and force-pushed 8f328ae on 2026-12-03 (lease-protected); rerun needed. |
-| #5415 | feat(cstrike1-6): add cstrike1-6 image | retry | Transient CI failure (Fatal Error: Steamcmd needs to be online). Rebased on main and force-pushed e93d877 on 2026-12-03 (lease-protected); rerun needed. |
-| #5931 | feat(valheim): add valheim image | retry | Transient CI failure (Steamcmd needs to be online to update). Rebased on main and force-pushed 9db496f on 2026-12-03 (lease-protected); rerun needed. |
-| #5930 | feat(v-rising): add v-rising image | retry | Transient CI failure (Steamcmd needs to be online to update). Rebased on main and force-pushed 1cede61 on 2026-12-03 (lease-protected); rerun needed. |
-| #5926 | feat(theforest): add theforest image | retry | Transient CI failure (Steamcmd needs to be online to update). Rebased on main and force-pushed 637721c on 2026-12-03 (lease-protected); rerun needed. |
-| #5899 | feat(pixark): add pixark image | retry | Transient CI failure (Steamcmd needs to be online to update). Rebased on main and force-pushed e4d0e51 on 2026-12-03 (lease-protected); rerun needed. |
-| #5817 | feat(spaceengineers): add spaceengineers image | retry | Transient CI failure (Steamcmd needs to be online to update). Rebased on main and force-pushed d95be0b on 2026-12-03 (lease-protected); rerun needed. |
-| #5409 | feat(colonysurvival): add colonysurvival image | retry | Transient CI failure (Fatal Error: Steamcmd needs to be online to update.). Rebased on main and force-pushed 2e3a79f on 2026-12-03 (lease-protected); rerun needed. |
-| #5393 | feat(arma3): add arma3 image | retry | Transient CI failure (Steamcmd needs to be online to update" fatal). Rebased on main and force-pushed d8d7d52 on 2026-12-03 (lease-protected); rerun needed. |
-| #5641 | feat(corekeeper): add corekeeper image | retry | Transient CI failure (Fatal Error: Steamcmd needs to be online to update). Rebased on main and force-pushed f59b849 on 2026-12-03 (lease-protected); rerun needed. |
-| #5354 | feat(satisfactory): add satisfactory image | retry | Transient CI failure (Steamcmd needs to be online to update). Rebased on main and force-pushed 5140053 on 2026-12-03 (lease-protected); rerun needed. |
-| #5740 | feat(dropbox-by-otherguy): add dropbox-by-otherguy image | retry | Transient CI failure (health wait docker healthcheck: context deadline exceeded" at ~1m12s). Rebased on main and force-pushed c355c81 on 2026-12-03 (lease-protected); rerun needed. |
-| #5721 | feat(baikal): add baikal image | retry | Transient CI failure (file wait exec inspect error at ~1m12s). Rebased on main and force-pushed 406e912 on 2026-12-03 (lease-protected); rerun needed. |
-| #5702 | feat(watcharr): add watcharr image | retry | Transient CI failure (file wait exec inspect / "context deadline exceeded" at ~1m20s, before 4m startupTimeout). Rebased on main and force-pushed 2fb69c4 on 2026-12-03 (lease-protected); rerun needed. |
-| #5691 | feat(starmade): add starmade image | retry | Transient CI failure (Downloaded checksums). Rebased on main and force-pushed 3115a4f on 2026-12-03 (lease-protected); rerun needed. |
-| #5798 | feat(passwordpusher): add passwordpusher image | retry | Transient CI failure (App running (Puma on 8080)). Rebased on main and force-pushed d65d584 on 2026-12-03 (lease-protected); rerun needed. |
-| #5729 | feat(clamav): add clamav image | retry | Transient CI failure (file wait exec inspect error at ~1m21s, under 6m startupTimeout). Rebased on main and force-pushed 502937f on 2026-12-03 (lease-protected); rerun needed. |
-| #5703 | feat(wizarr): add wizarr image | retry | Transient CI failure (file wait #2 "deadline exceeded" at ~1m19s). Rebased on main and force-pushed 9d34551 on 2026-12-03 (lease-protected); rerun needed. |
-| #5666 | feat(littlelink): add littlelink image | retry | Transient CI failure (Next.js Ready). Rebased on main and force-pushed c1743c3 on 2026-12-03 (lease-protected); rerun needed. |
-| #5659 | feat(kanboard): add kanboard image | retry | Transient CI failure (amd64 "No such image" at create). Rebased on main and force-pushed 00dd8fe on 2026-12-03 (lease-protected); rerun needed. |
-| #5924 | tdarr | retry | Fix pushed 2026-12-07 (55de0d6f2): server temp directory routed to writable tmp. Not built or run locally. |
-| #5756 | friendica | retry | Fix pushed 2026-12-07 (1ff3fe83d): absolute nginx fastcgi params path. Not built or run locally. |
-| #5678 | pingvin-share | retry | Fix pushed 2026-12-08 (3d4396f39): Node 22 instead of base Node 26 (SlowBuffer). Probe healthy, GET / 200. Not forgetool-tested, arm64 not built. |
-| #5808 | reaparr | retry | Fix pushed 2026-12-08 (14eaa74b6): start.sh runs Reaparr.AppHost.dll (AssemblyName). Probe listens on 7000. Not forgetool-tested. |
-| #5852 | sqlitebrowser | retry | Fix pushed 2026-12-08 (c9c2a2ece): Xvfb display, wrapper script, libegl1/libharfbuzz0b. Probe running with X socket. amd64 only. |
-| #5747 | fileflows | retry | Fix pushed 2026-12-08 (73d1d9a58): Runtime writes redirected to /config or /tmp; listens on 19200 (observed, not documented). Probe healthy. |
-| #5458 | openttd | retry | Fix pushed 2026-12-08 (139cf1b23): libgomp1 added; opengfx 8.0 fetched with checked sha256. Probe accepts clients on 3979. Not forgetool-tested. |
-| #5405 | calendarr | retry | Fix pushed 2026-12-08 (da21f0cb2): Placeholder Discord webhook default plus start.sh fallback. Probe /health 200. Real webhook needed. |
-| #5624 | photoshow | retry | Fix pushed 2026-12-08 (fab833864): nginx fastcgi_params path; PHP sessions moved to /tmp. Probe GET / 200. |
-| #5658 | jts3servermod | retry | Fix pushed 2026-12-08 (71f1c03cd): Runs from /config; bot_connect_forever=1. Probe stays up; UnknownHostException logged by design. |
-| #5705 | youtubedl-material | retry | Fix pushed 2026-12-08 (db23d43c1): timingSafeEqual shim for jwa; youtube-dl bin dir moved to /config. Probe HTTP 200. Updater network path untested. |
-| #5590 | shapeshifter-obfuscator | retry | Fix pushed 2026-12-08 (508226c07): Valid v3.0.1 flags, shadow transport, nil guard patched into upstream source at build. Probe listens on 2222. |
-| #5620 | headphones | retry | Fix pushed 2026-12-08 (bcfa9c153): Base moved to python 3.13.13 (vendored code needs removed APIs). Probe HTTP 303. Docker health unhealthy from base healthcheck.sh. |
-| #5600 | traccar | retry | Fix pushed 2026-12-08 (3172f4324): Absolute /app/traccar paths in traccar.xml. Probe HTTP 200 on 8082. |
-| #5506 | cryptpad | retry | Fix pushed 2026-12-08 (69a75f295): Seed infra bound to 0.0.0.0. Probe logs server ready. LICENSE copy and UNVERIFIED comments remain. |
-| #5858 | backuppc | retry | Fix pushed 2026-12-08 (7140b605c): supervisord config and lighttpd on 8080; placeholder web credentials. Probe stays up. |
-| #5695 | terraria-tshock | retry | Fix pushed 2026-12-08 (82ee3eafa): Pinned .NET 9 runtime; start.sh execs TShock.Server. Probe logs port 7777 listening. LICENSE copy and assertion conflict with repo rule. |
-| #5949 | pinry | retry | Fix pushed 2026-12-08 (91a7c812b): Production settings, patched find_loader, pinned urllib3/markdown. container-test path changed to /api/v2/ (needs decision). |
-| #5433 | googlephotossync | retry | Fix pushed 2026-12-08 (0172c20f4): One-shot CLI; mainRunner disabled in container-test, checks moved into runners (needs review). |
-| #5577 | qbitrr | retry | Fix pushed 2026-12-08 (e69d675b6): Runs venv python; seeds config with placeholder values on first start. Probe HTTP 200 on 6969. 17 placeholder ERROR lines. |
-| #5898 | pihole | retry | Fix pushed 2026-12-08 (96e621226): FTL setcap for port 53, web port 8080, logs to /tmp. Probe healthy, DNS answers. /admin check unverified. |
-| #5642 | counterstrike2d | retry | Fix pushed 2026-12-08 (fd2770989): Client zip from third-party mirror, sha256 pinned. Probe healthy. Source needs decision. |
-| #5708 | external-dns | retry | Fix pushed 2026-12-08 (961411a78): Placeholder provider/source/policy defaults (inmemory/fake). Probe /healthz OK. Not a real deployment default. |
-| #5687 | sia-daemon | retry | Fix pushed 2026-12-08 (601585ae8): Partial: API auth on by default, TEST_MODE disables it. Gateway ports 9981-9983 never listened in 4 min. |
-| #5880 | jdownloader2 | retry | Fix pushed 2026-12-08 (b41e95497): Partial: start.sh keeps container up after self-update. Still fails tcp 3129 (no listener); decide on check. |
-| #5576 | pwm | retry | Fix pushed 2026-12-08 (c0bb1283a): Partial: base moved to Java 17 for class file 55. Probe healthy. GET / 302 vs expected 200; decide. |
-| #5452 | nebula-sync | retry | Fix pushed 2026-12-08 (b38bf86e3): Unverified: mainRunner disabled in container-test; exits 1 without Pi-hole instances. |
-| #5596 | strapi | retry | Fix pushed 2026-12-08 (b050b81dd): Unverified: libatomic1 added. Build passes; probe never reached readiness in 4 min. |
-| #5604 | universal-media-server | retry | Fix pushed 2026-12-08 (b876f28a9): Partial: runs from /app/ums; web UI 200. tcp 5001 still refused on 127.0.0.1 (container IP bind). CI red. |
-| #5856 | archivebox | retry | Fix pushed 2026-12-08 (5f8308681): HEALTHCHECK added, sqlite search default, UNVERIFIED test comments removed. Probe healthy, /health/ 200. arm64 not verified. PR notes must mention the search-backend default change. |
-| #5854 | anything-llm | retry | Fix pushed 2026-12-08 (2949c5d07). Not built or run here. |
-| #5725 | browserless-chrome | retry | Fix pushed 2026-12-08 (039ff92db): google-chrome installed on amd64 only. Not built or run here. |
-| #5682 | retrobot | retry | Fix pushed 2026-12-08 (e562d6303): container-test.yaml only. Exec and log checks replace the live-process check, per the token rule. Not built or run here. |
-| #5673 | minecraft-java | retry | Fix pushed 2026-12-08 (e6aaf95c4): EULA=TRUE default, Java 25 base, mc-image-helper. Not built or run here. |
-| #5508 | dashmachine | retry | Fix pushed 2026-12-08 (2695320d7): Flask-Caching pinned to 2.4.1, instance and image dirs linked to /config. Probe on read-only rootfs with empty /config: Listening on 5000, healthy, no tracebacks. arm64 not built, forgetool not run. |
-| #5846 | doublecommander | retry | Fix pushed 2026-12-08 (c946ac275): runs on Xvfb with noVNC, --config-dir=/config/doublecmd. Not built or run here. |
-| #5356 | shortipy | retry | Fix pushed 2026-12-08 (3348c147f): tcp section moved before http in container-test.yaml, which works around the healthcheck.sh BASH_REMATCH bug. The shared healthcheck.sh bug is still open. Not built here. |
-
+| #5466 | pvk-ii | retry | Only GitGuardian and license/cla ran on head f0b5e921e; no build jobs. Rerun needed. Only GitGuardian ran on the head (2026-12-03). No Pull Request workflow jobs have run, so the PR stays here. Rerun needed. |
+| #5308 | arksurvivalevolved | retry | Only GitGuardian and license/cla ran on head feefe136b; no build jobs. Rerun needed. Merged main; app files identical to main. Lint passes. |
+| #5712 | csi-addons-controller | retry | Only GitGuardian and license/cla ran on head 459e47a27; no build jobs. Rerun needed. Kubernetes-only app: unable to load in-cluster config. Set requires-kubernetes: true in settings.yaml and pushed 459e47a on 2026-12-03; CI skips container tests for this app. |
+| #5711 | snapshot-controller | retry | Only GitGuardian and license/cla ran on head 53641ced2; no build jobs. Rerun needed. Kubernetes-only app: KUBERNETES_SERVICE_HOST and KUBERNETES_SERVICE_PORT must be defined. Set requires-kubernetes: true in settings.yaml and pushed 53641ce on 2026-12-03; CI skips container tests for this app. |
+| #5890 | multus-cni | retry | Only GitGuardian and license/cla ran on head 779bd5dd1; no build jobs. Rerun needed. Kubernetes-only app: illegal path in server config path /etc/cni/net.d/multus.d. Set requires-kubernetes: true in settings.yaml and pushed 779bd5d on 2026-12-03; CI skips container tests for this app. |
+| #5687 | sia-daemon | retry | Only GitGuardian and license/cla ran on head 601585ae8; no build jobs. Rerun needed. Fix pushed 2026-12-08 (601585ae8): Partial: API auth on by default, TEST_MODE disables it. Gateway ports 9981-9983 never listened in 4 min. |
 
 ## closed (not merged)
 
 | PR | App | Notes |
 | --- | --- | --- |
 | #5902 | qwantify | Closed 2026-12-02 without merge. No build jobs ran on the head; reason not recorded. |
-| #5790 | onlyoffice-document-server | retry | Fix pushed 2026-12-08 (a5968ab8b): vendor configs made readable, local.json seeded as {} so log path is not overridden, rabbitmq-server added, nginx listens on 8083. Probe on read-only rootfs with empty /config: converter, docservice, nginx and rabbitmq running, /healthcheck 200. Probe ran with DB unreachable. arm64 not built. |
-| #5543 | maloja | retry | Pushed 1c560d327 (3.12.12 base, HEALTHCHECK). Local probe on empty /config: running, healthy, "Listening on *:42010". The earlier health failure came from a missing /healthcheck.sh in the local build; CI copies it from include/. CI rerun on head not yet seen. arm64 not built. |
-| #5417 | ctfd | retry | Fix pushed 2026-12-08 (92ef84e9d): werkzeug 2.3.8 pin; .data cache symlinked to /tmp/ctfd-data; ctfd.db symlinked to /config/ctfd.db; flask db upgrade --directory /app/CTFd/migrations. Probe on read-only rootfs with fresh /config: running, "Listening at: http://0.0.0.0:8000", workers booting. amd64 only; arm64, container-test and forgetool not run. |
-| #5839 | zoneminder | retry | Fix pushed 2026-12-08 (c38ee45e3): seeded conf.d files made readable, Apache envvars rewritten to writable /run paths, envvars sourced safely under set -u. Probe on read-only rootfs with empty /config: healthy, TCP 8080 open; log shows only the expected MariaDB wait. arm64, forgetool and the full MariaDB flow not run. |
 
 ## failed - build
 
-None. All entries moved to retry on 2026-12-03.
+The image build fails in CI (head commit as of 2026-12-08).
+
+- #5857 avidemux (head 88583c6c9) — failing: Build avidemux / Build (linux/amd64); Build avidemux / Build (linux/arm64) — [Build avidemux / Build (linux/amd64): RUN download and build avidemux 2.8.1 (BUILD)] ** Failed at make, result in /tmp/logbuildCore** (bootStrap.bash failed; Dockerfile:49 RUN step exited)
+- #5925 tdarr-node (head 82c2d01a0) — failing: Build tdarr-node / Build (linux/amd64); Build tdarr-node / Build (linux/arm64) — [Build (linux/amd64)] Installing Tdarr Node step: update-alternatives: error: no alternatives for mkvinfo
+- #5912 sd-webui (head cf8d1d2b0) — failing: Build sd-webui / Build (linux/amd64); Build sd-webui / Build (linux/arm64) — [Build (linux/amd64)] pip: Cannot install requirements_versions.txt (line 5) and Pillow==10.4.0, conflicting dependencies
+- #5886 mediainfo (head 8dcf16c21) — failing: Build mediainfo / Build (linux/amd64); Build mediainfo / Build (linux/arm64) — [Build (linux/amd64)] MediaInfo GUI cmake: Unknown module(s) in QT: webenginewidgets
+- #5797 papermerge (head 564845068) — failing: Build papermerge / Build (linux/amd64); Build papermerge / Build (linux/arm64) — [Build (linux/amd64)] Installing Python dependencies step failed (poetry/yarn); last error line YN0007 esbuild must be built
+- #5794 openwebrxplus (head 598fbb1bf) — failing: Build openwebrxplus / Build (linux/amd64); Build openwebrxplus / Build (linux/arm64) — [Build openwebrxplus / Build (linux/amd64): RUN install runtime packages (BUILD)] E: Unable to locate package python3-pycryptodomex
+- #5700 urban-terror (head b0fe0427e) — failing: Build urban-terror / Build (linux/amd64) — [Build (linux/amd64)] download/unzip step: chmod: cannot access /app/Quake3-UrT-Ded.x86_64: No such file or directory (sha256 OK)
+- #5498 cadquery-server (head cb980705c) — failing: Build cadquery-server / Build (linux/arm64) — [Build (linux/arm64)] uv pip install: error: Failed to build nlopt==2.6.2
+- #5523 go-playground (head 64da2247f) — failing: Build go-playground / Build (linux/arm64) — [Build go-playground / Build (linux/arm64): RUN build ui (yarn) (BUILD)] Error: The `onCancel` handler was attached after the promise settled. (yarn 4.12.0 via corepack, Node 26.13.1)
+- #5540 livestreamdvr (head 768e5cfd4) — failing: Build livestreamdvr / Build (linux/amd64); Build livestreamdvr / Build (linux/arm64) — [Build (linux/amd64)] pipenv requirements step: Cannot install requirements.txt and lxml==6.2.1, conflicting dependencies
+- #5564 peppermint (head 6a819d560) — failing: Build peppermint / Build (linux/amd64); Build peppermint / Build (linux/arm64) — [Build (linux/amd64)] peppermint build step failed; last error line: YN0007 api@workspace must be built (yarn)
+- #5572 pretend-youre-xyzzy (head 286831c3b) — failing: Build pretend-youre-xyzzy / Build (linux/amd64); Build pretend-youre-xyzzy / Build (linux/arm64) — [Build (linux/amd64)] maven build step: fatal: not a git repository (Detecting the current branch failed)
+- #5582 rss-to-telegram (head 4399a9e64) — failing: Build rss-to-telegram / Build (linux/amd64); Build rss-to-telegram / Build (linux/arm64) — [Build (linux/amd64)] npm ci && prisma generate && npm run build: Error: Unknown binaryTarget debian-openssl-3.5.x
+- #5599 tileserver-gl (head 5f4b4fba7) — failing: Build tileserver-gl / Build (linux/amd64); Build tileserver-gl / Build (linux/arm64) — [Build tileserver-gl / Build (linux/amd64): RUN smoke test node main.js --help (BUILD)] terminate called after throwing an instance of 'std::runtime_error' / what(): libpng version mismatch: headers report 1.6.43, but library reports 1.6.37
+- #5645 double-take (head dc9bbea6c) — failing: Build double-take / Build (linux/amd64); Build double-take / Build (linux/arm64) — [Build (linux/amd64)] npm install canvas build: gyp ERR! `make` failed with exit code: 2
+- #5679 pocketmine-mp (head 3718851ae) — failing: Build pocketmine-mp / Build (linux/arm64) — [Build (linux/arm64)] PocketMine compile.sh (php build) failed: exit code 1
+- #5697 tracks (head d714bd88c) — failing: Build tracks / Build (linux/amd64); Build tracks / Build (linux/arm64) — [Build (linux/amd64)] bundler: Gem::Ext::BuildError: failed to build mysql2 (0.5.6) native extension
+- #5804 post-recording (head cb99964c6) — failing: Build post-recording / Build (linux/amd64); Build post-recording / Build (linux/arm64) — [Build (linux/amd64)] comskip build: mpeg2dec.c error: 'AVCodecContext' has no member named 'ticks_per_frame'
+- #5821 standardnotes-web (head c803c0e7b) — failing: Build standardnotes-web / Build (linux/amd64); Build standardnotes-web / Build (linux/arm64) — [Build (linux/amd64)] yarn install/build:web: YN0001 Error: invalid key core.autocrlf (exit code 1)
+- #5820 stackedit (head 1f2d75476) — failing: Build stackedit / Build (linux/amd64); Build stackedit / Build (linux/arm64) — [Build (linux/amd64)] npm install: phantomjs-prebuilt install.js failed (npm error code 1)
+- #5520 fotosho (head 0036a41a2) — failing: Build fotosho / Build (linux/amd64); Build fotosho / Build (linux/arm64) — [Build (linux/amd64)] fotosho install step: Error: error:0308010C:digital envelope routines::unsupported (node OpenSSL)
+- #5519 flowise (head 00f59aea9) — failing: Build flowise / Build (linux/amd64); Build flowise / Build (linux/arm64) — [Build (linux/amd64)] flowise npm install: gyp ERR! make failed with exit code 2; npm error command failed
+- #5727 cannery (head 72c96af0e) — failing: Build cannery / Build (linux/amd64); Build cannery / Build (linux/arm64) — [Build (linux/amd64)] mix assets build: Could not resolve "phoenix-colocated/cannery" (esbuild)
 
 ## failed - lint
 
-None. All entries moved to retry on 2026-12-03.
+None.
 
 ## failed - plan
 
-None. All entries moved to retry on 2026-12-03.
+None.
+
+## failed - transient
+
+Infrastructure noise: ghcr push denied (`write_package`), SteamCMD offline, network or registry errors. Expected to pass on rerun, or needs a permission or network fix.
+
+- #5581 remotely (head 7c4c55888) — failing: Build remotely / Build (linux/arm64) — [Build remotely / Build (linux/arm64): RUN Installing Remotely, dotnet publish (TRANSIENT)] libman.json : error LIB002: The "@msgpack/msgpack@3.0.0-beta2" library could not be resolved by the "unpkg" provider (retried 2x, then failed)
+- #5699 twtxt (head af0f3dd7f) — failing: Build twtxt / Test (linux/amd64); Build twtxt / Test (linux/arm64) — [Build / Test (linux/amd64)] container create failed: docker API panic: runtime error: invalid memory address or nil pointer dereference
+- #5555 nitter (head 0d8c7bae4) — failing: Build nitter / Build (linux/arm64) — [Build (linux/arm64)] push to ghcr.io/trueforge-org/nitter denied: permission_denied: write_package
+- #5744 farmos (head 8c89baf7f) — failing: Build farmos / Build (linux/amd64) — [Build (linux/amd64)] push to ghcr.io/trueforge-org/farmos denied: permission_denied: write_package
+- #5481 survivethenights (head 4442f50f9) — failing: Build survivethenights / Test (linux/amd64) — SteamCMD pre-update 'Steamcmd needs to be online to update' (network), health check container exited with code 1, stage Test (linux/amd64)
+- #5670 metube (head 2b7d0a648) — failing: Build metube / Build (linux/arm64) — curl (22) The requested URL returned error: 504 downloading ffmpeg in stage-1 RUN; cache import 'not found' also logged
+- #5557 ollama (head 6c2c208f6) — failing: Build ollama / Test (linux/amd64) — docker create container call hit context deadline exceeded after 4m0s
+- #5416 cstrikeconditionzero (head 8f328aeaf) — failing: Build cstrikeconditionzero / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5415 cstrike1-6 (head e93d8776e) — failing: Build cstrike1-6 / Test (linux/amd64) — Steamcmd needs to be online to update; SteamCMD failed to install or update app 90 (Test job)
+- #5931 valheim (head 9db496f95) — failing: Build valheim / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5930 v-rising (head 1cede6109) — failing: Build v-rising / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5926 theforest (head 637721cf8) — failing: Build theforest / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5899 pixark (head e4d0e51ab) — failing: Build pixark / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5817 spaceengineers (head d95be0bd0) — failing: Build spaceengineers / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5409 colonysurvival (head 2e3a79f31) — failing: Build colonysurvival / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5393 arma3 (head d8d7d5266) — failing: Build arma3 / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 254 in Test job
+- #5641 corekeeper (head f59b8499e) — failing: Build corekeeper / Test (linux/amd64) — Steamcmd needs to be online to update; SteamCMD failed to install app 1963720 (Test job)
+- #5354 satisfactory (head 514005315) — failing: Build satisfactory / Test (linux/amd64) — Steamcmd needs to be online to update (network); container exited code 1 in Test job
+
+## success - pending log review
+
+None. All 220 were reviewed on 2026-12-08 and moved to success - Verified, Weak or Issue.
 
 ## failed - run
 
@@ -744,6 +654,105 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5785 feat(notea): add notea image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 4m0s (ports 3000/tcp, 9000/tcp) — run (high): Node require error in /app/notea/next.config.js, then "Exiting on signal: TERMINATED" (container exited with code 1) Local commit f071550e1 is not pushed yet (DNS failure on push earlier), and GET / returns 307 where the test expects 200.
 - #5768 feat(kerio-connect): add kerio-connect image — failing: Build Success, Gate, Test (linux/amd64) — health/tcp wait timed out after 4m0s (ports 110/tcp, 143/tcp, 25/tcp, 4040/tcp, 443/tcp, 465/tcp, 587/tcp, 80/tcp, 993/tcp, 995/tcp) — run (high): "cp: cannot open '/usr/share/kerio-connect-dist/./GFIAgent/GFIAgentInstaller' for reading: Permission denied"; exit 1
 - #5736 feat(docker): add docker image — failing: Build Success, Gate, Test (linux/amd64), Test (linux/arm64) — health/tcp wait timed out after 5m0s (ports 2376/tcp) — run (high): rootlesskit: failed to start the child: fork/exec operation not permitted; container exited code 1
+- #5882 krusader (head 52580fbdc) — failing: Build krusader / Test (linux/amd64); Build krusader / Test (linux/arm64) — [Build / Test (linux/amd64)] container not ready: file wait test -f /usr/share/novnc, context deadline exceeded (startupTimeout 4m)
+- #5573 promcord (head 7bb1d11aa) — failing: Build promcord / Test (linux/amd64); Build promcord / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: container exited (startup timeout 2m) after 19s
+- #5427 fossil (head 0c060aefa) — failing: Build fossil / Test (linux/amd64); Build fossil / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: container exited with code (startup timeout 2m)
+- #5888 mkvcleaver (head b04459d79) — failing: Build mkvcleaver / Test (linux/amd64) — [Build / Test (linux/amd64)] file wait test -f /opt/mkvcleaver... never succeeded (wait 7/9), container startup timeout
+- #5548 mininote (head ae1fd7796) — failing: Build mininote / Test (linux/amd64); Build mininote / Test (linux/arm64) — [Build / Test (linux/amd64)] file wait test -f /app/mininote/webapp/build never succeeded, context deadline exceeded
+- #5586 seedsync (head 0aea1864b) — failing: Build seedsync / Test (linux/amd64) — [Build / Test (linux/amd64)] app logged 'Config is incomplete'; file wait test -f /app/seedsync never succeeded
+- #5643 dashy (head 19734336b) — failing: Build dashy / Test (linux/amd64); Build dashy / Test (linux/arm64) — [Build / Test (linux/amd64)] file wait test -f /app/dashy/dist never succeeded, context deadline exceeded
+- #5674 muse (head 3832da5bd) — failing: Build muse / Test (linux/amd64); Build muse / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: container exited with code 1 after 41s
+- #5684 rss-bridge (head e7c74270e) — failing: Build rss-bridge / Test (linux/amd64); Build rss-bridge / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: context deadline exceeded (startup timeout 4m)
+- #5717 anonaddy (head e86d09d03) — failing: Build anonaddy / Test (linux/amd64); Build anonaddy / Test (linux/arm64) — [Build / Test (linux/amd64)] nginx: [emerg] open() /etc/anonaddy/fastcgi_params failed: No such file or directory
+- #5838 zilean (head 5ecefb544) — failing: Build zilean / Test (linux/amd64); Build zilean / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: context deadline exceeded (startup timeout 4m)
+- #5873 gpodder (head 81e40485e) — failing: Build gpodder / Test (linux/amd64); Build gpodder / Test (linux/arm64) — [Build / Test (linux/amd64)] gpodder: error: no such option: --no-gui; container exited
+- #5884 linkwarden (head 4ad20b2b0) — failing: Build linkwarden / Test (linux/amd64); Build linkwarden / Test (linux/arm64) — [Build / Test (linux/amd64)] Prisma: Environment variable not found: DATABASE_URL; container exited at startup
+- #5833 website-shot (head 13cce81fc) — failing: Build website-shot / Test (linux/amd64); Build website-shot / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: context deadline exceeded (startup timeout 2m)
+- #5607 vertex (head c08fbb046) — failing: Build vertex / Test (linux/amd64); Build vertex / Test (linux/arm64) — [Build / Test (linux/amd64)] Error: ENOENT: no such file or directory, open /app/vertex/app/data/setting.json
+- #5537 lama-cleaner (head ddebe7459) — failing: Build lama-cleaner / Test (linux/amd64); Build lama-cleaner / Test (linux/arm64) — [Build / Test (linux/amd64)] ImportError: libGL.so.1: cannot open shared object file; container exited
+- #5389 amule (head 94d5e3340) — failing: Build amule / Test (linux/amd64); Build amule / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: container exited (startup timeout 6m) after 14s
+- #5952 cloud9 (head c9ca0806f) — failing: Build cloud9 / Test (linux/amd64); Build cloud9 / Test (linux/arm64) — [Build / Test (linux/amd64)] Error: Cannot find module 'amd-loader'; container exited at startup
+- #5384 pixapop (head f8617605c) — failing: Build pixapop / Test (linux/amd64); Build pixapop / Test (linux/arm64) — [Build / Test (linux/amd64)] PHP: Uncaught Error: Class Symfony\Component\String\LazyString not found
+- #5742 fabulinus (head 290d06bee) — failing: Build fabulinus / Test (linux/amd64) — [Build / Test (linux/amd64)] ImportError: libctranslate2 cannot enable executable stack as shared object requires
+- #5741 ecodms (head 58cd7e31c) — failing: Build ecodms / Test (linux/amd64) — [Build / Test (linux/amd64)] postgres: column buzzwords of relation systemordner already exists; then health wait timed out
+- #5752 flexo (head b93be0aa1) — failing: Build flexo / Test (linux/amd64); Build flexo / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: context deadline exceeded (startup timeout 4m)
+- #5734 deepstack (head 14fcadad6) — failing: Build deepstack / Test (linux/amd64) — [Build / Test (linux/amd64)] health wait docker healthcheck: context deadline exceeded (startup timeout 6m)
+- #5849 mysql-workbench (head d163b00f3) — failing: Build mysql-workbench / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/3] health wait docker healthcheck: container exited with code 1
+- #5789 omada-controller (head 6048cb86f) — failing: Build omada-controller / Test (linux/amd64); Build omada-controller / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[13/16] file wait #1 test -f /app/omada/lib: context deadline exceeded
+- #5726 bwapp (head aac3d49c0) — failing: Build bwapp / Test (linux/amd64); Build bwapp / Test (linux/arm64) — Test (linux/arm64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/5] health wait docker healthcheck: context deadline exceeded
+- #5616 clarkson (head 75dd8c122) — failing: Build clarkson / Test (linux/amd64); Build clarkson / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/7] health wait docker healthcheck: context deadline exceeded
+- #5470 sdtd (head 4c6b4f135) — failing: Build sdtd / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/6] health wait docker healthcheck: context deadline exceeded
+- #5428 garrysmod (head 1fab80d7b) — failing: Build garrysmod / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/5] health wait docker healthcheck: context deadline exceeded
+- #5418 dayofdefeatsource (head adbe5694c) — failing: Build dayofdefeatsource / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/5] health wait docker healthcheck: context deadline exceeded
+- #5411 craftopia (head ad5681eb4) — failing: Build craftopia / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/4] health wait docker healthcheck: context deadline exceeded
+- #5387 alienswarm-reactivedrop (head 9746e8fbf) — failing: Build alienswarm-reactivedrop / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/5] health wait docker healthcheck: context deadline exceeded
+- #5386 alienswarm (head e212c08b1) — failing: Build alienswarm / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/4] health wait docker healthcheck: context deadline exceeded
+- #5718 aurora-files (head 979cee5d9) — failing: Build aurora-files / Test (linux/amd64); Build aurora-files / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[8/8] file wait #6 test -f /usr/share/licenses/aurora-files: context deadline exceeded
+- #5552 mymediaforalexa (head 8c922bfc5) — failing: Build mymediaforalexa / Test (linux/amd64); Build mymediaforalexa / Test (linux/arm64) — Test (linux/arm64) container startup/readiness failed: start container: started hook: wait until ready: wait[4/5] file wait #1 test -f /app/mymediaforalexa: context deadline exceeded
+- #5940 blender (head 3a98679f6) — failing: Build blender / Test (linux/arm64) — Test (linux/arm64) container startup/readiness failed: start container: started hook: wait until ready: wait[3/3] file wait #1 test -f /app/blender/blender: context deadline exceeded
+- #5850 orcaslicer (head cf7062b98) — failing: Build orcaslicer / Test (linux/amd64); Build orcaslicer / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/3] health wait docker healthcheck: context deadline exceeded
+- #5881 kerbalspaceprogram-lmp (head bd3a39a1b) — failing: Build kerbalspaceprogram-lmp / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/1] file wait #1 test -f /app/lmp: container exec inspect: Get "http://%2Fvar%2Frun%2
+- #5845 digikam (head f99e9fb0b) — failing: Build digikam / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/3] health wait docker healthcheck: context deadline exceeded
+- #5731 collabora (head d170cd63c) — failing: Build collabora / Test (linux/amd64); Build collabora / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[6/6] file wait #2 test -f /usr/share/licenses/collabora: container exec inspect: Get "
+- #5848 firefox (head 9a7cdffc3) — failing: Build firefox / Test (linux/amd64); Build firefox / Test (linux/arm64) — Test (linux/arm64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/3] health wait docker healthcheck: context deadline exceeded
+- #5769 kodi-headless (head 57d3decaa) — failing: Build kodi-headless / Test (linux/amd64); Build kodi-headless / Test (linux/arm64) — Test (linux/arm64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/7] health wait docker healthcheck: context deadline exceeded
+- #5800 photoview (head 8030ee5ab) — failing: Build photoview / Test (linux/amd64); Build photoview / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[7/8] file wait #3 test -f /app/data/models: context deadline exceeded
+- #5558 openhab (head dbe2cdf49) — failing: Build openhab / Test (linux/amd64); Build openhab / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[5/7] file wait #1 test -f /app/openhab/runtime/bin: context deadline exceeded
+- #5553 myspeed (head 39a28b0db) — failing: Build myspeed / Test (linux/amd64); Build myspeed / Test (linux/arm64) — Test (linux/arm64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/5] health wait docker healthcheck: context deadline exceeded
+- #5565 pgadmin (head 0d8fb7276) — failing: Build pgadmin / Test (linux/amd64); Build pgadmin / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[6/7] file wait #2 test -f /app/pgadmin/venv/lib: context deadline exceeded
+- #5868 firefox-syncserver (head 92aa9dd3a) — failing: Build firefox-syncserver / Test (linux/amd64); Build firefox-syncserver / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/2] health wait docker healthcheck: context deadline exceeded
+- #5518 flame (head f905dbd5a) — failing: Build flame / Test (linux/amd64); Build flame / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[6/7] file wait #2 test -f /app/flame/public: container exec inspect: Get "http://%2Fva
+- #5549 modsecurity-crs (head a792175fc) — failing: Build modsecurity-crs / Test (linux/amd64); Build modsecurity-crs / Test (linux/arm64) — Test (linux/arm64) container startup/readiness failed: start container: started hook: wait until ready: wait[5/6] file wait #3 test -f /app/owasp-crs/rules: context deadline exceeded
+- #5559 openra (head c5d660444) — failing: Build openra / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[3/4] file wait #1 test -f /app/openra: context deadline exceeded
+- #5512 etesync (head b59720b10) — failing: Build etesync / Test (linux/amd64); Build etesync / Test (linux/arm64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[5/7] file wait #2 test -f /app/static: context deadline exceeded
+- #5761 h5ai (head 16201cd21) — failing: Build h5ai / Test (linux/amd64); Build h5ai / Test (linux/arm64) — file wait test -f /usr/share/licenses/h5ai timed out (context deadline exceeded), stage Test (linux/amd64)
+- #5707 crafty-4 (head 7c2aa23c9) — failing: Build crafty-4 / Test (linux/amd64); Build crafty-4 / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m18s), stage Test (linux/amd64)
+- #5617 dillinger (head 1c9eab870) — failing: Build dillinger / Test (linux/amd64); Build dillinger / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m25s), stage Test (linux/amd64)
+- #5913 shaarli (head 25ce445a5) — failing: Build shaarli / Test (linux/amd64); Build shaarli / Test (linux/arm64) — HTTP GET / on 8080/tcp got no response before timeout (context deadline exceeded), stage Test (linux/amd64)
+- #5878 homebridge (head 517a16798) — failing: Build homebridge / Test (linux/amd64); Build homebridge / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m25s), stage Test (linux/amd64)
+- #5836 xware (head 1f57693f4) — failing: Build xware / Test (linux/amd64) — docker healthcheck never healthy (context deadline exceeded after 1m15s), stage Test (linux/amd64)
+- #5701 vaultwarden (head 573223dfd) — failing: Build vaultwarden / Test (linux/amd64); Build vaultwarden / Test (linux/arm64) — file wait test -f /app/web-vault timed out (context deadline exceeded), stage Test (linux/amd64)
+- #5720 automatic-ripping-machine (head 1787ed9b0) — failing: Build automatic-ripping-machine / Test (linux/amd64); Build automatic-ripping-machine / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded); app log 'We Cant find any system drives!', stage Test (linux/amd64)
+- #5908 rtorrent-rutorrent (head 450e221d1) — failing: Build rtorrent-rutorrent / Test (linux/amd64); Build rtorrent-rutorrent / Test (linux/arm64) — file wait test -f /app/rutorrent/index.php timed out (context deadline exceeded), stage Test (linux/amd64)
+- #5704 xonotic (head 458a2d58e) — failing: Build xonotic / Test (linux/amd64) — file wait test -f /app/xonotic/data timed out (context deadline exceeded), stage Test (linux/amd64)
+- #5842 calibre (head 7eaa034a8) — failing: Build calibre / Test (linux/amd64); Build calibre / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m18s), stage Test (linux/amd64)
+- #5737 dockovpn (head c9150d0fe) — failing: Build dockovpn / Test (linux/amd64); Build dockovpn / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m23s), stage Test (linux/amd64)
+- #5360 storj-node (head e8dbfa8bb) — failing: Build storj-node / Test (linux/amd64); Build storj-node / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded), TCP waits on 28967 and 14002 timed out, stage Test (linux/amd64)
+- #5872 generic-device-plugin (head ce74959eb) — failing: Build generic-device-plugin / Test (linux/amd64); Build generic-device-plugin / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m23s), stage Test (linux/amd64)
+- #5847 filezilla (head 631143eac) — failing: Build filezilla / Test (linux/amd64); Build filezilla / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m24s), TCP wait 3000 timed out, stage Test (linux/amd64)
+- #5871 fluttercoin-wallet (head 96fe71f85) — failing: Build fluttercoin-wallet / Test (linux/amd64) — docker healthcheck never healthy (context deadline exceeded after 1m19s), TCP waits 7408/7474 timed out, stage Test (linux/amd64)
+- #5488 zurg (head 6786a3ab0) — failing: Build zurg / Test (linux/amd64); Build zurg / Test (linux/arm64) — docker healthcheck never healthy (context deadline exceeded after 1m20s), HTTP wait 9999 /http/version.txt timed out, stage Test (linux/amd64)
+- #5435 homebox (head 7f86bf102) — failing: Build homebox / Test (linux/amd64); Build homebox / Test (linux/arm64) — file wait test -f /usr/share/licenses/homebox timed out (context deadline exceeded), stage Test (linux/amd64)
+- #5801 phpldapadmin (head c04a05e73) — failing: Build phpldapadmin / Test (linux/amd64); Build phpldapadmin / Test (linux/arm64) — file wait test -f /usr/share/licenses/phpldapadmin timed out (context deadline exceeded), stage Test (linux/amd64)
+- #5835 xen-orchestra (head 80034ed5e) — failing: Build xen-orchestra / Test (linux/amd64); Build xen-orchestra / Test (linux/arm64) — file wait test -f /app/xen-orchestra/packages/xo-web/dist timed out; app error 'xenstore-read not found, xo-server must run inside an XCP-ng VM', stage Test (linux/amd64)
+- #5681 redm (head e6d9c0612) — failing: Build redm / Test (linux/amd64) — docker healthcheck reported container exited with code 1 after 26s, stage Test (linux/amd64)
+- #5601 troddit (head 463af80d2) — failing: Build troddit / Test (linux/amd64); Build troddit / Test (linux/arm64) — file wait test -f /app/troddit/.next/static timed out (context deadline exceeded), stage Test (linux/amd64)
+- #5521 gaps (head 48cfdef3c) — failing: Build gaps / Test (linux/amd64); Build gaps / Test (linux/arm64) — docker healthcheck context deadline exceeded (startupTimeout=4m0s)
+- #5492 airdcpp-webclient (head df8323c43) — failing: Build airdcpp-webclient / Test (linux/amd64); Build airdcpp-webclient / Test (linux/arm64) — docker healthcheck container exited with code 127 (amd64 timed out)
+- #5357 slack-invite (head bb35398b3) — failing: Build slack-invite / Test (linux/amd64); Build slack-invite / Test (linux/arm64) — readiness timeout; file wait /app/slack-invite/node_modules/express context deadline exceeded
+- #5390 anope (head fd6e0ace2) — failing: Build anope / Test (linux/amd64); Build anope / Test (linux/arm64) — readiness timeout; file wait /usr/bin/anope context deadline exceeded
+- #5391 aria2 (head 9be68f4b9) — failing: Build aria2 / Test (linux/amd64); Build aria2 / Test (linux/arm64) — docker healthcheck context deadline exceeded (startupTimeout=2m0s)
+- #5377 wdosg (head dfa722835) — failing: Build wdosg / Test (linux/amd64); Build wdosg / Test (linux/arm64) — readiness timeout; file wait /app/wdosg/node_modules/sqlite3 context deadline exceeded
+- #5929 tubesync (head 28b95c96b) — failing: Build tubesync / Test (linux/amd64); Build tubesync / Test (linux/arm64) — docker healthcheck context deadline exceeded (startupTimeout=4m0s)
+- #5541 lyrion-music-server (head d62a14f17) — failing: Build lyrion-music-server / Test (linux/amd64) — docker healthcheck context deadline exceeded (startupTimeout=4m0s); Gate failed downstream
+- #5740 dropbox-by-otherguy (head c355c81fd) — failing: Build dropbox-by-otherguy / Test (linux/amd64) — readiness: docker healthcheck context deadline exceeded (Test job)
+- #5721 baikal (head 406e912c6) — failing: Build baikal / Test (linux/amd64); Build baikal / Test (linux/arm64) — readiness: file wait test -f /usr/share/licenses/baikal timed out (context deadline exceeded) (Test job)
+- #5702 watcharr (head 2fb69c4d1) — failing: Build watcharr / Test (linux/amd64); Build watcharr / Test (linux/arm64) — readiness: file wait test -f /app/watcharr/ui timed out (context deadline exceeded) (Test job)
+- #5691 starmade (head 3115a4ffc) — failing: Build starmade / Test (linux/amd64); Build starmade / Test (linux/arm64) — readiness: docker healthcheck context deadline exceeded (Test job)
+- #5798 passwordpusher (head d65d5849e) — failing: Build passwordpusher / Test (linux/amd64); Build passwordpusher / Test (linux/arm64) — readiness: file wait test -f /app/passwordpusher/db/migrate timed out (context deadline exceeded) (Test job)
+- #5729 clamav (head 502937f1a) — failing: Build clamav / Test (linux/amd64); Build clamav / Test (linux/arm64) — readiness: file wait test -f /usr/bin/clamscan failed, docker exec inspect error (Test job)
+- #5703 wizarr (head 9d34551b3) — failing: Build wizarr / Test (linux/amd64); Build wizarr / Test (linux/arm64) — readiness: file wait test -f /app/wizarr/app timed out (context deadline exceeded) (Test job)
+- #5666 littlelink (head c1743c32e) — failing: Build littlelink / Test (linux/amd64); Build littlelink / Test (linux/arm64) — readiness: file wait test -f /app/.next/static timed out (context deadline exceeded) (Test job)
+- #5659 kanboard (head 00dd8fe1b) — failing: Build kanboard / Test (linux/amd64); Build kanboard / Test (linux/arm64) — readiness: file wait test -f /app/www/app timed out (context deadline exceeded) (Test job)
+- #5808 reaparr (head 14eaa74b6) — failing: Build reaparr / Test (linux/amd64); Build reaparr / Test (linux/arm64) — readiness: file wait test -f /usr/share/licenses/reaparr, docker exec inspect error (Test job)
+- #5852 sqlitebrowser (head c9c2a2ece) — failing: Build sqlitebrowser / Test (linux/amd64); Build sqlitebrowser / Test (linux/arm64) — readiness: file wait test -f /usr/share/licenses/sqlitebrowser/ timed out (context deadline exceeded) (Test job)
+- #5624 photoshow (head fab833864) — failing: Build photoshow / Test (linux/amd64); Build photoshow / Test (linux/arm64) — readiness: file wait test -f /defaults/photoshow/user timed out (context deadline exceeded) (Test job)
+- #5658 jts3servermod (head 71f1c03cd) — failing: Build jts3servermod / Test (linux/amd64); Build jts3servermod / Test (linux/arm64) — readiness: file wait test -f /defaults/jts3servermod-config timed out (context deadline exceeded) (Test job)
+- #5695 terraria-tshock (head 82ee3eafa) — failing: Build terraria-tshock / Test (linux/amd64); Build terraria-tshock / Test (linux/arm64) — readiness: docker healthcheck context deadline exceeded (Test job)
+- #5433 googlephotossync (head 0172c20f4) — failing: Build googlephotossync / Test (linux/amd64); Build googlephotossync / Test (linux/arm64) — startup failed, exec "--version": executable file not found in $PATH (Test job, container start)
+- #5880 jdownloader2 (head b41e95497) — failing: Build jdownloader2 / Test (linux/amd64); Build jdownloader2 / Test (linux/arm64) — readiness: docker healthcheck context deadline exceeded (Test job)
+- #5576 pwm (head c0bb1283a) — failing: Build pwm / Test (linux/amd64); Build pwm / Test (linux/arm64) — readiness: GET / on 8080 expected 200, no HTTP response before timeout; also localdb openLock error (Test job)
+- #5604 universal-media-server (head b876f28a9) — failing: Build universal-media-server / Test (linux/amd64); Build universal-media-server / Test (linux/arm64) — readiness: docker healthcheck context deadline exceeded; app log: Failed to write PID file /config/profile/data/UMS.pid (Test job)
 
 ## failed - test
 
@@ -751,11 +760,18 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 
 - #5944 feat(xwiki): add xwiki image — failing: Build xwiki / Test (linux/amd64), Build xwiki / Test (linux/arm64), Build xwiki / Gate — test (medium): HTTP GET / on 8080 expected 200, last observed 500; app serving but DB connection errors in log
 - #5611 feat(wordpress): add wordpress image — failing: Build wordpress / Test (linux/amd64), Build wordpress / Test (linux/arm64), Build wordpress / Gate — test (medium): App returns "GET / 500" repeatedly; then "health wait docker healthcheck: context deadline exceeded"
+- #5463 pocket-id (head 3b56abbc8) — failing: Build pocket-id / Test (linux/amd64); Build pocket-id / Test (linux/arm64) — HTTP GET /healthz on 1411/tcp expected status 200, last observed 204 (No Content), stage Test (linux/amd64)
+- #5823 tanoshi (head bfc92481a) — failing: Build tanoshi / Test (linux/amd64); Build tanoshi / Test (linux/arm64) — HTTP GET / on 8080/tcp expected status 200, last observed 404 (Not Found), stage Test (linux/amd64)
+- #5381 xmrig (head 2e22225e3) — failing: Build xmrig / Test (linux/amd64); Build xmrig / Test (linux/arm64) — container-test runner output check failed, expected "XMRig/" not found; output was "XMRig 6.25.0"
+- #5858 backuppc (head 7140b605c) — failing: Build backuppc / Test (linux/amd64); Build backuppc / Test (linux/arm64) — readiness HTTP GET / expected 200, last observed 401 Unauthorized (Test job)
+- #5898 pihole (head 96e621226) — failing: Build pihole / Test (linux/amd64); Build pihole / Test (linux/arm64) — readiness HTTP GET /admin/ expected 200, last observed 404 Not Found (Test job)
 
 ## failed - unclear
 
-None. All entries moved to retry on 2026-12-03.
+The logs do not show the cause of the failure.
+
+None. #5857 was resolved by re-fetching the full log (build failure).
 
 ## Still going
 
-
+None.
