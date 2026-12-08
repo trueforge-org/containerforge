@@ -12,7 +12,7 @@ mkdir -p /tmp/next-cache
 
 export HOSTNAME="${HOSTNAME:-0.0.0.0}"
 export PORT="${PORT:-3000}"
-export HOMEPAGE_ALLOWED_HOSTS="${HOMEPAGE_ALLOWED_HOSTS:-localhost}"
+export HOMEPAGE_ALLOWED_HOSTS="${HOMEPAGE_ALLOWED_HOSTS:-*}"
 export HOMEPAGE_BUILDTIME="${HOMEPAGE_BUILDTIME:-$(date +%s)}"
 
 cd /app
