@@ -4,9 +4,10 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: the vendor publishes no checksum. Record sha256 per arch and version at implementation time.
-ARG AGENT_SHA256_AMD64=""
-ARG AGENT_SHA256_ARM64=""
+# The vendor publishes no checksum. These sha256 values were computed from the 8.3.2.0 zips downloaded from
+# files.ispyconnect.com. They must be recomputed whenever VERSION changes.
+ARG AGENT_SHA256_AMD64="bf508204b8855ce2d87ebf6572c9a391cee63064f04a796dc19cc0bef62bc280"
+ARG AGENT_SHA256_ARM64="5ea6ece45bba30cd5a011f4b09649e7d903aabe90f2f88646d479e5df9e7c8d5"
 USER root
 
 # UNVERIFIED: package names on 26.04. ffmpeg is not installed here; decide after inspecting the vendor zip
