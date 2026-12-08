@@ -12,8 +12,8 @@ env:
   - name: TITLE
     default: "Kdenlive"
     required: false
-  - name: NO_GAMEPAD
-    default: "true"
+  - name: VNC_PASSWORD
+    default: "placeholder-change-me"
     required: false
 volumes:
   - path: /config

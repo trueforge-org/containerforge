@@ -14,17 +14,19 @@ RUN apt-get update \
       melt \
       frei0r-plugins \
       ffmpeg \
+      xvfb \
+      openbox \
+      x11vnc \
+      novnc \
+      websockify \
  && mkdir -p /usr/share/licenses/kdenlive \
  && cp /usr/share/doc/kdenlive/copyright /usr/share/licenses/kdenlive/COPYING \
  && apt-get clean \
  && rm -rf /var/lib/apt/lists/* /tmp/*
 
-# BLOCKED (plan section 10): display and web streaming layer not chosen yet.
-# The upstream selkies base is Arch-only and cannot be used.
-
+# start.sh runs Xvfb, openbox, x11vnc and websockify (noVNC on 3001), then kdenlive.
 ENV HOME=/config \
-    TITLE=Kdenlive \
-    NO_GAMEPAD=true
+    TITLE=Kdenlive
 
 USER apps
 COPY --chmod=0755 . /
