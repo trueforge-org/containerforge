@@ -3,6 +3,9 @@ set -euo pipefail
 
 export DATA_DIR=/config/data
 export XDG_CONFIG_HOME=/config/xdg/config
+# sonic is a prebuilt x86_64-only binary with no cargo fallback in this image, so its worker cannot start on arm64
+export SEARCH_BACKEND_ENGINE="${SEARCH_BACKEND_ENGINE:-sqlite}"
+export SEARCH_BACKEND_SONIC_ENABLED="${SEARCH_BACKEND_SONIC_ENABLED:-false}"
 
 mkdir -p "${DATA_DIR}" "${XDG_CONFIG_HOME}"
 cd "${DATA_DIR}"

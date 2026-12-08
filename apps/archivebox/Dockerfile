@@ -42,3 +42,4 @@ COPY --chmod=0755 . /
 # ports and volumes
 EXPOSE 5797
 VOLUME /config
+HEALTHCHECK --start-period=5m CMD ["/healthcheck.sh"]
