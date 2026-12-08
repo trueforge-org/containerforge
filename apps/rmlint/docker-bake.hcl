@@ -6,9 +6,10 @@ variable "APP" {
 
 variable "VERSION" {
   // NOTE: tied to the apt package of the ubuntu base image (PACKAGE_VERSION in the Dockerfile).
-  // Upstream is 2.11.0 but apt ships 2.10.2, so the renovate github-releases line is disabled here.
+  // Upstream is 2.11.0 (no release assets) but Ubuntu 26.04 (resolute) apt only ships 2.10.2, so VERSION
+  // follows the apt package and the renovate github-releases line is disabled here (it would propose 2.11.0).
   // renovate (disabled): datasource=github-releases depName=sahib/rmlint versioning=semver
-  default = "2.11.0"
+  default = "2.10.2"
 }
 
 variable "PACKAGE_VERSION" {
