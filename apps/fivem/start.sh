@@ -2,19 +2,19 @@
 set -euo pipefail
 
 SERVER_DIR="${SERVER_DIR:-/config/server}"
+RUNTIME_DIR="/opt/fivem-runtime"
 mkdir -p "${SERVER_DIR}"
 cd "${SERVER_DIR}"
 
-# UNVERIFIED: the runtime download. SRV_ADR returns the Cfx docs HTML rather than a listing, and the
-# artifact file name is not confirmed. Until the download is implemented, a runtime must already be
-# extracted into ${SERVER_DIR}. Without run.sh, fail with a clear message instead of a crash loop.
+# Seed the runtime baked into the image (pinned by sha256 in the Dockerfile) into /config only when it is
+# missing. The runtime writes next to itself, so it must live in /config, not in the read-only /opt.
 if [[ ! -x ./run.sh ]]; then
-  echo "fivem: runtime not found in ${SERVER_DIR} (run.sh missing); the runtime download is not implemented yet" >&2
-  exit 1
+  cp -R "${RUNTIME_DIR}/." "${SERVER_DIR}/"
 fi
 
-if [[ -z "${SERVER_KEY:-}" ]]; then
-  echo "fivem: SERVER_KEY is not set; the server will not start" >&2
+SERVER_KEY="${SERVER_KEY:-placeholder_fivem_license_key}"
+if [[ "${SERVER_KEY}" == "placeholder_fivem_license_key" ]]; then
+  echo "fivem: SERVER_KEY is the placeholder value; set a real key from https://portal.cfx.re/servers/registration-keys" >&2
 fi
 
 # Keep the key out of the process list: write it to a 0600 file under /tmp and exec the server with +exec.
@@ -28,6 +28,5 @@ keycfg="/tmp/fivem-key.cfg"
   printf 'set sv_licenseKey "%s"\n' "${escaped}" > "${keycfg}"
 )
 
-# UNVERIFIED: the launch command and bind addresses. Confirm that the server listens on 0.0.0.0:30120 (tcp and udp)
-# rather than localhost only.
+# Run in the foreground (exec, so signals reach the server).
 exec ./run.sh +exec "${keycfg}" +exec "${GAME_CONFIG:-server.cfg}" ${START_VARS:-}

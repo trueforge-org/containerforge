@@ -13,12 +13,8 @@ env:
     default: "server.cfg"
     required: false
   - name: SERVER_KEY
-    # secret, no default; start.sh warns when it is empty
-    default: ""
-    required: false
-  - name: SRV_ADR
-    # UNVERIFIED: the runtime index URL serves docs HTML, not a listing (see plan section 10)
-    default: "https://runtime.fivem.net/artifacts/fivem/build_proot_linux/master/"
+    # secret: placeholder default so the container starts; set a real key from portal.cfx.re
+    default: "placeholder_fivem_license_key"
     required: false
   - name: START_VARS
     default: ""
@@ -29,3 +25,4 @@ env:
 volumes:
   - path: /config
     required: true
+requires-kubernetes: true
