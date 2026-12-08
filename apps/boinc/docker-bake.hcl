@@ -6,12 +6,12 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: UNVERIFIED datasource for an Ubuntu archive pin; placeholder until confirmed
-  // UNVERIFIED: client version from the 26.04 archive; not yet known
-  default = "UNVERIFIED"
+  // Upstream client version of boinc-client in the ubuntu 26.04 (resolute) archive
+  default = "8.2.9"
 }
 
 variable "BOINC_VERSION" {
-  default = "UNVERIFIED" // UNVERIFIED: apt version string for boinc-client on 26.04, must match VERSION
+  default = "8.2.9+dfsg-1build1" // apt version string for boinc-client on 26.04 (amd64 and arm64), must match VERSION
 }
 
 variable "LICENSE" {
@@ -44,7 +44,6 @@ target "image-local" {
   tags = ["${APP}:${VERSION}"]
 }
 
-// UNVERIFIED: arm64 availability for boinc-client on 26.04 is not confirmed
 target "image-all" {
   inherits = ["image"]
   platforms = [

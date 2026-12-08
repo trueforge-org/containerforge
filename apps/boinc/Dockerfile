@@ -2,7 +2,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 
 # set version label
 ARG VERSION
-# UNVERIFIED: apt version of boinc-client in the 26.04 archive, set in docker-bake.hcl
+# apt version of boinc-client in the 26.04 archive, set in docker-bake.hcl
 ARG BOINC_VERSION
 ARG TARGETARCH
 USER root

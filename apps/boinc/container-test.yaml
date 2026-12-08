@@ -2,6 +2,6 @@
 
 timeoutSeconds: 120
 tcp:
-- port: '31416' # UNVERIFIED port, see settings.yaml
+- port: '31416'
 filePaths:
-- /usr/bin/boinc # UNVERIFIED path
+- /usr/bin/boinc
