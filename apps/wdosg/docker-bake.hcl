@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED conflict: LICENSE file is GPLv3, package.json says ISC. The LICENSE file is taken as authoritative.
   default = "GPL-3.0-only"
 }
 
