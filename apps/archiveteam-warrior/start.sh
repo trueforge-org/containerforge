@@ -31,7 +31,7 @@ PY
 fi
 
 # UNVERIFIED: the bind address of run-warrior3 (expected to listen on all interfaces on 8001).
-exec run-warrior3 \
+exec /app/warrior-venv/bin/run-warrior3 \
     --projects-dir "${PROJECTS_DIR}" \
     --data-dir "${DATA_DIR}" \
     --warrior-hq https://warriorhq.archiveteam.org \
