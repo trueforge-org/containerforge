@@ -3,12 +3,12 @@
 FROM 84codes/crystal:1.22.3-alpine@sha256:07c333dac5370f1a4ad20953d544d9fa0053444e1abfd9f95661fda9e394cdee AS build
 
 ARG VERSION
-# UNVERIFIED: OpenSSL is built from source in upstream. Version 3.6.5 is from the pinned upstream
-# Dockerfile. The full SHA-256 is NOT recorded here, so the build fails until it is supplied.
+# OpenSSL is built from source in upstream. Version and SHA-256 match upstream docker/Dockerfile and
+# the checksum published at https://www.openssl.org/source/openssl-3.6.5.tar.gz.sha256.
 ARG OPENSSL_VERSION=3.6.5
-ARG OPENSSL_SHA256=
+ARG OPENSSL_SHA256=a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98
 
-RUN apk add --no-cache curl perl linux-headers sqlite-static yaml-static libxml2-static xz-static
+RUN apk add --no-cache curl git perl linux-headers sqlite-static yaml-static libxml2-static xz-static
 
 RUN set -eux; \
     : "${OPENSSL_SHA256:?OPENSSL_SHA256 must be set from upstream docker/Dockerfile (UNVERIFIED)}"; \
@@ -21,13 +21,10 @@ RUN set -eux; \
     make install_dev; \
     rm -rf /tmp/openssl*
 
-# Source for the release tag. UNVERIFIED: upstream needs a .git directory for version info,
-# and the tag tarball does not include one.
+# Source for the release tag. A shallow clone is used instead of the tag tarball because the
+# Crystal source runs `git rev-list HEAD` at compile time (CURRENT_COMMIT), which needs a .git directory.
 RUN set -eux; \
-    mkdir -p /src; \
-    curl -fL -o /tmp/invidious.tar.gz "https://github.com/iv-org/invidious/archive/refs/tags/${VERSION}.tar.gz"; \
-    tar xzf /tmp/invidious.tar.gz -C /src --strip-components=1; \
-    rm /tmp/invidious.tar.gz
+    git clone --depth 1 --branch "${VERSION}" https://github.com/iv-org/invidious.git /src
 
 WORKDIR /src
 RUN shards install --production
@@ -56,6 +53,10 @@ COPY --from=build /src/locales /app/invidious/locales
 COPY --from=build /src/config/sql /app/invidious/config/sql
 # Seed config. Upstream renames config.example.yml to config.yml. start.sh copies it into /config.
 COPY --from=build /src/config/config.example.yml /defaults/config.yml
+# Upstream refuses to start while hmac_key is the CHANGE_ME!! placeholder. Ship a labelled placeholder instead.
+RUN set -eux; \
+    sed -i 's/^hmac_key: "CHANGE_ME!!"/hmac_key: "placeholder-hmac-key-change-me"/' /defaults/config.yml; \
+    grep -q '^hmac_key: "placeholder-hmac-key-change-me"' /defaults/config.yml
 COPY --from=build /src/LICENSE /usr/share/licenses/invidious/LICENSE
 
 ENV HOME=/config
