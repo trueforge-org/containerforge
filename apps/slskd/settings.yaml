@@ -37,10 +37,10 @@ env:
     required: false
   # Username name is taken from the docs/config.md example. The password name is UNVERIFIED.
   - name: SLSKD_SLSK_USERNAME
-    default: ""
+    default: "placeholder-user"
     required: false
   - name: SLSKD_SLSK_PASSWORD
-    default: ""
+    default: "PLACEHOLDER-change-me"
     required: false
   - name: TZ
     default: "Etc/UTC"
