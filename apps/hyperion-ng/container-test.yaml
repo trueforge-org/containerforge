@@ -12,4 +12,3 @@ http:
 filePaths:
 - /app/hyperion/bin/hyperiond
 - /start.sh
-- /usr/share/licenses/hyperion-ng
