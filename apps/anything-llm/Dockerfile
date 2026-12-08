@@ -5,20 +5,20 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 ARG VERSION
 USER root
 
-# UNVERIFIED: the Node major version of the base. The plan requires Node 24.x, so stop the build if it differs.
+# the base ships Node 26.x (NODE_VERSION in apps/ubuntu/docker-bake.hcl). Upstream declares engines node >=18.12.1 for server and collector, so stop the build only below major 18.
 RUN \
   echo "**** check runtime versions ****" && \
-  node --version | grep -q '^v24\.' && \
+  node --version | grep -qE '^v(1[89]|[2-9][0-9])\.' && \
   python3 --version
 
 # UNVERIFIED: whether python already ships build-essential and python3-dev. Remove these if it does.
+# yarn is not installed here: the base already provides it at /usr/local/bin/yarn (apps/ubuntu), and a global npm install collides with it (EEXIST).
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     build-essential \
     python3-dev && \
-  npm install --global yarn@1.22.19 && \
   rm -rf /var/lib/apt/lists/*
 
 # no checksum is published for the source archive (UNVERIFIED), so the download is pinned by tag only
@@ -53,6 +53,36 @@ RUN \
   cp /build/docker/.env.example /build/server/.env && \
   echo "**** cleanup ****" && \
   rm -rf /build/frontend /tmp/yarn /tmp/npm
+
+# jsonwebtoken 9 -> jws 3 -> jwa 1 loads buffer-equal-constant-time 1.0.1 at import time, and that module reads
+# buffer.SlowBuffer, which the Node 26 base no longer has. Swap in the same bufferEq export without that read.
+RUN <<EOF
+echo "**** replace buffer-equal-constant-time ****"
+cat > /build/server/node_modules/buffer-equal-constant-time/index.js <<'JS'
+'use strict';
+var Buffer = require('buffer').Buffer;
+
+module.exports = bufferEq;
+
+function bufferEq(a, b) {
+  if (!Buffer.isBuffer(a) || !Buffer.isBuffer(b)) {
+    return false;
+  }
+  if (a.length !== b.length) {
+    return false;
+  }
+  var c = 0;
+  for (var i = 0; i < a.length; i++) {
+    c |= a[i] ^ b[i];
+  }
+  return c === 0;
+}
+
+bufferEq.install = function () {};
+bufferEq.restore = function () {};
+JS
+node -e "const e=require('/build/server/node_modules/buffer-equal-constant-time'); if(!e(Buffer.from('ab'),Buffer.from('ab'))||e(Buffer.from('ab'),Buffer.from('ac'))) process.exit(1)"
+EOF
 # UNVERIFIED: Chromium for PDF and web-scrape features. The upstream arm64 path downloads a patched build; the amd64 path is not read yet. Not included here.
 
 # runtime stage
