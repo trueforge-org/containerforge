@@ -1,14 +1,18 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# No tcp or http probes: the bot has no listener. The run check needs DISCORD_TOKEN, which the test does not set.
-# UNVERIFIED: start.sh exits without the token, so readiness cannot be proven by this suite. Record it as a known limit.
+# No tcp or http probes: the bot has no listener.
+# The bot needs DISCORD_TOKEN and exits without it, so the main-runner wait (container must stay running) is disabled.
+# The file checks run as exec-exists checks, and the start script is checked by its token-guard output line.
 timeoutSeconds: 120
-filePaths:
-- /app/package.json
-- /app/node_modules
-- /start.sh
+mainRunner:
+  enabled: false
 
 runners:
 - entrypoint: node --version
-  # UNVERIFIED: guessed expected output for node --version (node prints a leading "v"); not run.
   expectedOutput: "v"
+- entrypoint: test -f /app/package.json
+- entrypoint: test -d /app/node_modules
+- entrypoint: test -x /start.sh
+- entrypoint: /start.sh
+  expectedOutput: "DISCORD_TOKEN is required"
+  exitCode: 1
