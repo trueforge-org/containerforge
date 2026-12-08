@@ -1,5 +1,5 @@
-# UNVERIFIED: golang:1.22 tag and digest are not pinned yet; 1.22 matches the upstream builder
-FROM golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
+# golang 1.22 matches the upstream go.mod (go 1.22.1); golang 1.27 cgo rejects the pinned libheif v1.16.2 binding
+FROM golang:1.22-bookworm@sha256:3d699e4d15d0f8f13c9195c0632a16702b8cbdece2955af1c23b37ae5d55a253 AS build
 
 # build variables
 ARG VERSION
@@ -10,17 +10,20 @@ ENV GOCACHE=/tmp/go-cache \
 
 RUN \
   echo "**** install build packages ****" && \
+  echo "deb http://deb.debian.org/debian bookworm-backports main" > /etc/apt/sources.list.d/bookworm-backports.list && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     gcc \
     g++ \
     libde265-dev \
-    libheif-dev \
     libwebp-dev \
     libx265-dev \
     nodejs \
     npm \
     pkg-config && \
+  # bookworm's libheif-dev is 1.15.1, which lacks the heif_suberror_Encoder_* names that the pinned
+  # go-libheif v1.16.2 binding needs; take libheif >= 1.16 from bookworm-backports (1.19.7).
+  apt-get install -y --no-install-recommends -t bookworm-backports libheif-dev && \
   echo "**** fetch source code ****" && \
   mkdir -p /src && \
   curl -fL \
@@ -63,7 +66,7 @@ RUN \
     libheif1 \
     libreoffice \
     libwebp7 \
-    libx265-199 && \
+    libx265-215 && \
   apt-get clean && \
   rm -rf \
     /tmp/* \

@@ -6,8 +6,9 @@ tcp:
 http:
 - port: '8081'
   path: /
+healthCommands:
+- command: test -d /app/templates
+- command: test -d /app/static
 filePaths:
 - /app/reubah
-- /app/templates
-- /app/static
 - /usr/share/licenses/reubah/LICENSE
