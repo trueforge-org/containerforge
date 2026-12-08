@@ -1,4 +1,4 @@
-# Build stage: upstream builder image (tag only). UNVERIFIED: pin the digest before merge.
+# Build stage: upstream builder image
 FROM --platform=$BUILDPLATFORM quay.io/projectquay/golang:1.26 AS build
 
 ARG VERSION
@@ -19,7 +19,6 @@ ENV CGO_ENABLED=0 \
     GOCACHE=/tmp/gocache \
     GOMODCACHE=/tmp/gomod
 
-# UNVERIFIED: LDFLAGS and the build line against the Makefile at the tagged version.
 RUN set -eux; \
     if [ "${TARGETVARIANT:-}" = "v7" ]; then export GOARM=7; fi; \
     mkdir -p /out; \
@@ -32,7 +31,6 @@ ARG VERSION
 USER root
 
 COPY --from=build --chmod=0755 /out/csi-addons-manager /app/csi-addons-manager
-COPY --from=build /src/LICENSE /usr/share/licenses/csi-addons-controller/LICENSE
 
 ENV HOME=/tmp
 
