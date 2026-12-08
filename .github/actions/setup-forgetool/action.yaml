@@ -8,7 +8,7 @@ inputs:
     description: forgetool release tag to install
     required: false
     # renovate: datasource=github-releases depName=trueforge-org/forgetool
-    default: v4.1.1
+    default: v4.3.0
 
 runs:
   using: composite

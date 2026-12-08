@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=trueforge-org/forgetool
-  default = "4.1.1"
+  default = "4.3.0"
 }
 
 variable "LICENSE" {
