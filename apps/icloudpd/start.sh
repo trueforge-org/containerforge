@@ -6,7 +6,7 @@ set -euo pipefail
 : "${ICLOUDPD_MFA_PROVIDER:=webui}"
 : "${ICLOUDPD_EXTRA_ARGS:=}"
 
-mkdir -p /config/cookies /data
+mkdir -p /config/cookies /config/tmp /data
 
 # Idle without a username so an empty /config and no env still starts cleanly (no crash loop).
 if [ -z "${ICLOUDPD_USERNAME:-}" ]; then
