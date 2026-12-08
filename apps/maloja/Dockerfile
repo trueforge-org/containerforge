@@ -44,4 +44,6 @@ VOLUME /config
 
 WORKDIR /config
 
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/healthcheck.sh"]
+
 CMD ["/start.sh"]
