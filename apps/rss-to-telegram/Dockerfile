@@ -14,14 +14,33 @@ RUN mkdir -p /app \
   && rm /tmp/rss.tar.gz
 
 # Keep devDependencies: the prisma CLI is run by start_bot.sh at runtime.
-# UNVERIFIED: Node 26 builds this Node 16 (NestJS 8, Prisma 3) project; if it fails, record it in the PR.
 WORKDIR /app
 # carbon-now-cli (dev dependency, not used at runtime) postinstall runs `playwright install --with-deps`, which calls apt
 # with package names that do not exist on this base. Skip all install scripts, rebuild only the prisma packages, then
 # generate the prisma client (normally done by the skipped @prisma/client postinstall) so tsc finds its types.
-RUN npm ci --ignore-scripts \
-  && npm rebuild @prisma/engines @prisma/client prisma \
-  && ./node_modules/.bin/prisma generate \
+#
+# Prisma 3 does not know OpenSSL 3.5 (Ubuntu 26.04): "native" resolves to debian-openssl-3.5.x and generate fails with
+# "Unknown binaryTarget". Pin the supported openssl-3.0.x engines (they run on the libssl3 of this base), download only
+# those, and hand them to prisma as custom engine files through the PRISMA_*_BINARY variables (set only after the download, as they disable it).
+RUN case "$(dpkg --print-architecture)" in \
+      arm64) PT=linux-arm64-openssl-3.0.x ;; \
+      *) PT=debian-openssl-3.0.x ;; \
+    esac \
+  && sed -i "s/binaryTargets = .*/binaryTargets = [\"${PT}\"]/" prisma/schema.prisma \
+  && grep -q "${PT}" prisma/schema.prisma \
+  && npm ci --ignore-scripts \
+  && PRISMA_CLI_BINARY_TARGETS="${PT}" npm rebuild @prisma/engines @prisma/client prisma \
+  && mkdir -p /app/prisma-engines \
+  && E=/app/node_modules/@prisma/engines \
+  && ln -s "${E}/libquery_engine-${PT}.so.node" /app/prisma-engines/query-engine.so.node \
+  && ln -s "${E}/migration-engine-${PT}" /app/prisma-engines/migration-engine \
+  && ln -s "${E}/introspection-engine-${PT}" /app/prisma-engines/introspection-engine \
+  && ln -s "${E}/prisma-fmt-${PT}" /app/prisma-engines/prisma-fmt \
+  && PRISMA_QUERY_ENGINE_LIBRARY=/app/prisma-engines/query-engine.so.node \
+     PRISMA_MIGRATION_ENGINE_BINARY=/app/prisma-engines/migration-engine \
+     PRISMA_INTROSPECTION_ENGINE_BINARY=/app/prisma-engines/introspection-engine \
+     PRISMA_FMT_BINARY=/app/prisma-engines/prisma-fmt \
+     ./node_modules/.bin/prisma generate \
   && npm run build \
   && rm -rf /tmp/npm
 
@@ -41,7 +60,11 @@ COPY --from=build /app /app
 RUN ln -sfn /config /app/config \
   && chown -R root:root /app && chmod -R 755 /app
 
-ENV HOME=/config TZ=Etc/UTC
+ENV HOME=/config TZ=Etc/UTC \
+    PRISMA_QUERY_ENGINE_LIBRARY=/app/prisma-engines/query-engine.so.node \
+    PRISMA_MIGRATION_ENGINE_BINARY=/app/prisma-engines/migration-engine \
+    PRISMA_INTROSPECTION_ENGINE_BINARY=/app/prisma-engines/introspection-engine \
+    PRISMA_FMT_BINARY=/app/prisma-engines/prisma-fmt
 
 USER apps
 COPY --chmod=0755 . /
