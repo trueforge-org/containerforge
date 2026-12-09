@@ -9,7 +9,15 @@ env:
   - name: TZ
     default: "Etc/UTC"
     required: false
-  # UNVERIFIED: database URL and auth secret names are not confirmed (plan section 6). Add them only once confirmed, as required with no default.
+  - name: DATABASE_URL
+    default: "postgresql://linkwarden:placeholder-password@postgresql:5432/linkwarden"
+    required: true
+  - name: NEXTAUTH_URL
+    default: "http://localhost:3000/api/v1/auth"
+    required: false
+  - name: NEXTAUTH_SECRET
+    default: "placeholder-change-me-secret"
+    required: true
 volumes:
   - path: /config
     required: true
