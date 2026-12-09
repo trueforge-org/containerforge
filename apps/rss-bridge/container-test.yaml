@@ -8,5 +8,5 @@ http:
   path: /
 filePaths:
 - /app/index.php
-- /app/lib
+- /app/lib/BridgeAbstract.php
 - /usr/local/lib/curl-impersonate/libcurl-impersonate.so
