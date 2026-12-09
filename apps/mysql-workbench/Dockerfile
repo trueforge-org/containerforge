@@ -21,7 +21,9 @@ RUN set -eux; \
 # The base is Ubuntu 24.04 to match the 24.04 deb: on 26.04 apt cannot resolve its dependencies (libmysqlclient21, libpython3.12t64, ...).
 # UNVERIFIED until built: confirm the deps resolve. Do not force with dpkg --force-depends.
 RUN apt-get update && \
-  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends /tmp/mysql-workbench.deb && \
+  DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    /tmp/mysql-workbench.deb \
+    xvfb && \
   dpkg -s mysql-workbench-community >/dev/null && \
   rm -f /tmp/mysql-workbench.deb && \
   rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*

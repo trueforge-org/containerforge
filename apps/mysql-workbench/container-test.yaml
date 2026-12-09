@@ -1,8 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: timeoutSeconds, take it from the chosen GUI sibling
+# mysql-workbench is a GUI app; headless CI cannot provide a real display, so it
+# starts under Xvfb (xvfb-run) and opens no listening port. Verify the binary is
+# installed instead of probing a port.
 timeoutSeconds: 180
-tcp:
-- port: '3001' # UNVERIFIED: depends on the display layer decision
 filePaths:
-- /usr/bin/mysql-workbench # UNVERIFIED path
+- /usr/bin/mysql-workbench
