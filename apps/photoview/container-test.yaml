@@ -9,5 +9,5 @@ http:
 filePaths:
 - /app/photoview
 - /app/ui/index.html
-- /app/data/models
+- /app/data/models/dlib_face_recognition_resnet_model_v1.dat
 - /usr/share/licenses/photoview/LICENSE.md
