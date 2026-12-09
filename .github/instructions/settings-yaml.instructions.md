@@ -23,10 +23,12 @@ paths:
 - `volumes`: every mountable path. `/config` MUST be listed when the app persists state.
 - `dependencies`: list other ContainerForge apps required at runtime (e.g. `postgresql`, `mariadb`).
 - `requires-kubernetes`: optional boolean, default `false`. Set it to `true` only when the app can run only on Kubernetes. Container tests run on plain docker, so CI skips them for these apps.
+  Also set it to `true` when the app cannot be tested on plain docker for another reason: it needs an external access token or account, or a dependency (database, other service) that CI cannot provide. Verify first that the image builds and starts (build, run, parse logs per `build-test-protocol.instructions.md`), then set the flag so CI skips the container tests instead of weakening them. Say in the PR notes what was verified locally and why the tests are skipped.
 
 ## CI test skipping
 
 - The `plan` job in `.github/workflows/app-builder.yaml` skips container tests when `dependencies:` has at least one entry, or when `requires-kubernetes: true`.
+- Setting `requires-kubernetes: true` is the accepted way to skip tests for an app that needs an external access token, an external account or a dependency CI cannot provide. Run the container locally first and record the result in the PR notes. Do not use it to hide a real crash, and keep real assertions in `container-test.yaml`.
 - A skipped run still passes the `test` job, and no `tested-pr` tag is created for that digest.
 
 ## Cross-file alignment
