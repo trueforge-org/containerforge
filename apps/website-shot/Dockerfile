@@ -1,5 +1,4 @@
 # Initial draft. Upstream Flowko/website-shot is archived (2024-03-10), so no security fixes are expected.
-# UNVERIFIED: Playwright Chromium working with the puppeteer 14 used upstream, and the Node version in the base.
 
 FROM ghcr.io/trueforge-org/python:3.15.2
 
