@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export HOME=/config
-export serverIP="${serverIP:-0.0.0.0}" # UNVERIFIED default, see settings.yaml
+export serverIP="${serverIP:-0.0.0.0}"
 export serverPort="${serverPort:-8266}"
 
 mkdir -p /config/configs /config/logs

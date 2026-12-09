@@ -1,6 +1,5 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# narrowed: the node needs an external Tdarr server, and settings.yaml lists no ports, so only file checks run here.
 # Tdarr_Node has no --help or --version flag and starts the node instead, so the runner lists the install folder.
 timeoutSeconds: 120
 runners:
