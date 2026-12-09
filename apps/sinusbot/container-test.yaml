@@ -1,13 +1,20 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# The test runs with no env vars, so the OVERRIDE_PASSWORD path is not covered. Run it by hand.
-# UNVERIFIED: the bot's startup time. The timeout is a starting value.
-timeoutSeconds: 300
-tcp:
-- port: '8087'
-http:
-- port: '8087'
-  path: /api/v1/botId
+# The bot downloads a library from dl.sinusbot.com on first start and exits without it, so the
+# main process cannot be relied on in CI. The main runner is off and one-shot runners assert the
+# installed files instead. The OVERRIDE_PASSWORD path is not covered. Run it by hand.
+timeoutSeconds: 120
+mainRunner:
+  enabled: false
+
 filePaths:
-- /config/config.ini
 - /app/sinusbot/sinusbot
+- /opt/sinusbot/TeamSpeak3-Client-linux_amd64/ts3client_linux_amd64
+
+runners:
+- entrypoint: ls
+  cmd: "/app/sinusbot/sinusbot /app/sinusbot/config.ini.dist /start.sh"
+  expectedOutput: /app/sinusbot/sinusbot
+- entrypoint: ls
+  cmd: "/opt/sinusbot/TeamSpeak3-Client-linux_amd64/ts3client_linux_amd64"
+  expectedOutput: ts3client_linux_amd64
