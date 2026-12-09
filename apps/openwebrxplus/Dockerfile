@@ -12,6 +12,8 @@ ARG CSDR_SHA256=e74bb3663aaaed429265109ec8502c367cdc05fbde2493ed158ced1b084213fd
 ARG PYCSDR_VERSION=0.18.45
 ARG PYCSDR_SHA256=703e27a286172063535b75de6c4220258e05a2d452c41c47c7a884d132c9422e
 ARG OWRX_CONNECTOR_VERSION=0.6.5
+# renovate: datasource=pypi depName=pycryptodomex
+ARG PYCRYPTODOMEX_VERSION=3.23.0
 ARG OWRX_CONNECTOR_SHA256=63a7bccf5beab0220136829850b46df56c79ddb4b6d77d9ea191d1fd527ed7ec
 
 USER root
@@ -56,13 +58,15 @@ RUN \
   cmake --install /tmp/build/csdr && \
   ldconfig && \
   echo "**** pycsdr ****" && \
-  pip install --no-cache-dir --no-deps --no-build-isolation --break-system-packages --prefix /usr/local /tmp/src/pycsdr && \
+  pip install --no-cache-dir --no-deps --no-build-isolation --break-system-packages /tmp/src/pycsdr && \
   echo "**** owrx_connector ****" && \
-  cmake -S /tmp/src/owrx_connector -B /tmp/build/owrx_connector -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local && \
+  cmake -S /tmp/src/owrx_connector -B /tmp/build/owrx_connector -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local && \
   cmake --build /tmp/build/owrx_connector -j"$(nproc)" && \
   cmake --install /tmp/build/owrx_connector && \
+  echo "**** pycryptodomex (Ubuntu only ships the Crypto namespace, OpenWebRX+ imports Cryptodome) ****" && \
+  pip install --no-cache-dir --break-system-packages "pycryptodomex==${PYCRYPTODOMEX_VERSION}" && \
   echo "**** openwebrx ****" && \
-  pip install --no-cache-dir --no-deps --no-build-isolation --break-system-packages --prefix /usr/local /tmp/src/openwebrx && \
+  pip install --no-cache-dir --no-deps --no-build-isolation --break-system-packages /tmp/src/openwebrx && \
   mkdir -p /usr/local/share/openwebrx.dist && \
   cd /tmp/src/openwebrx && \
   cp -a bands.json bands-r1.json bands-r2.json bands-r3.json bookmarks.d openwebrx.conf /usr/local/share/openwebrx.dist/
@@ -90,7 +94,6 @@ RUN \
     libusb-1.0-0 \
     python3 \
     python3-paho-mqtt \
-    python3-pycryptodomex \
     python3-setuptools \
     rtl-sdr \
     sox && \
