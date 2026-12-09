@@ -75,4 +75,4 @@ COPY --chmod=0755 . /
 # Volumes and Ports
 WORKDIR /opt/ecodms/ecodmsserver
 VOLUME /config
-EXPOSE 8080 8180 17001
+EXPOSE 8080 17001

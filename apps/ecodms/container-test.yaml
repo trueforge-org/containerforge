@@ -3,11 +3,13 @@
 timeoutSeconds: 300
 tcp:
 - port: '8080'
-- port: '8180'
 - port: '17001'
 http:
 - port: '8080'
   path: /
+  statusCode: 404
+healthCommands:
+- command: grep -q 'DMS Server startup completed' /config/log/dms_server.log
 filePaths:
 - /opt/ecodms/ecodmsserver/DMSService
 - /opt/ecodms/ecodmsserver/DMSServer.jar

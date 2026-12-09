@@ -5,9 +5,6 @@ ports:
   - port: 8080
     protocol: tcp
     required: true
-  - port: 8180
-    protocol: tcp
-    required: false
   - port: 17001
     protocol: tcp
     required: false

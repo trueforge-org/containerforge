@@ -29,7 +29,7 @@ fi
 postgres -D "${PGDATA}" "${PG_OPTS[@]}" &
 PG_PID=$!
 
-until pg_isready -q -h /tmp -p 5432; do
+until pg_isready -q -h /tmp -p 5432 -U postgres; do
     kill -0 "${PG_PID}" 2>/dev/null || { echo "[ecodms] PostgreSQL exited during startup"; exit 1; }
     sleep 1
 done
