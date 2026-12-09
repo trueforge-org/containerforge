@@ -640,7 +640,7 @@ Refreshed 2026-12-08 from the ci5 fix run. PRs listed here were processed: a fix
 
 The image build fails in CI (head commit as of 2026-12-08).
 
-- #5797 papermerge (head 564845068) — failing: Build papermerge / Build (linux/amd64); Build papermerge / Build (linux/arm64) — [Build (linux/amd64)] Installing Python dependencies step failed (poetry/yarn); last error line YN0007 esbuild must be built
+- #5797 papermerge (head 564845068) — failing: Build papermerge / Build (linux/amd64); Build papermerge / Build (linux/arm64) — [Build (linux/amd64)] Installing Python dependencies step failed (poetry/yarn); last error line YN0007 esbuild must be built [ci5: unfixable: The Poetry install on Python 3.15 still failed on greenlet and lxml. The Dockerfile now installs libxml2-dev and libxslt1-dev. It also re-locks greenlet and lxml for core, and greenlet for the auth-server, before `poetry install`. I made the edit only and ran no build.]
 - #5564 peppermint (head 6a819d560) — failing: Build peppermint / Build (linux/amd64); Build peppermint / Build (linux/arm64) — [Build (linux/amd64)] peppermint build step failed; last error line: YN0007 api@workspace must be built (yarn)
 - #5645 double-take (head dc9bbea6c) — failing: Build double-take / Build (linux/amd64); Build double-take / Build (linux/arm64) — [Build (linux/amd64)] npm install canvas build: gyp ERR! `make` failed with exit code: 2
 - #5679 pocketmine-mp (head 3718851ae) — failing: Build pocketmine-mp / Build (linux/arm64) — [Build (linux/arm64)] PocketMine compile.sh (php build) failed: exit code 1
