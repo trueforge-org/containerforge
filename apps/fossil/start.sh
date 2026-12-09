@@ -3,6 +3,7 @@ set -euo pipefail
 
 export HOME=/config
 export TMPDIR=/tmp
+export USER="${USER:-apps}"
 
 FOSSIL_PORT="${FOSSIL_PORT:-8080}"
 REPO_FILE="/config/repos/default.fossil"
@@ -14,6 +15,4 @@ if [ ! -f "${REPO_FILE}" ]; then
     fossil new "${REPO_FILE}"
 fi
 
-# UNVERIFIED: the exact fossil server flags are not confirmed for the Ubuntu build.
-# Confirm with `fossil help server` in the built image before relying on them.
-exec fossil server --port "${FOSSIL_PORT}" --ipaddr 0.0.0.0 "${REPO_FILE}"
+exec fossil server --port "${FOSSIL_PORT}" "${REPO_FILE}"
