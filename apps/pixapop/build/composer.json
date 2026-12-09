@@ -15,6 +15,8 @@
         "symfony/finder": "7.4.*",
         "symfony/framework-bundle": "7.4.*",
         "symfony/runtime": "7.4.*",
+        "symfony/string": "7.4.*",
+        "symfony/twig-bridge": "7.4.*",
         "symfony/twig-bundle": "7.4.*",
         "symfony/webpack-encore-bundle": "^2.2",
         "symfony/yaml": "7.4.*"
