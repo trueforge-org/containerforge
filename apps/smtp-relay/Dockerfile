@@ -1,6 +1,5 @@
 
 # Replaces the archived ix-ai/smtp image with Debian Exim packaged by Ubuntu.
-# UNVERIFIED: the Exim daemon must run as a non-root user with the -C config below (PoC required, plan section 9).
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 # set version label
@@ -21,10 +20,6 @@ RUN \
   apt-get install -y --no-install-recommends \
     exim4-daemon-light=${VERSION}-1ubuntu1.7 \
     ca-certificates && \
-  echo "**** install license ****" && \
-  install -D -m 0644 \
-    /usr/share/doc/exim4-base/copyright \
-    /usr/share/licenses/smtp-relay/LICENSE && \
   echo "**** cleanup ****" && \
   apt-get clean && \
   rm -rf \

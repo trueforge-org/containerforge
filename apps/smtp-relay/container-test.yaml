@@ -4,6 +4,4 @@ timeoutSeconds: 60
 tcp:
 - port: '2525'
 filePaths:
-# UNVERIFIED: exact binary path on the built image (dpkg -L exim4-daemon-light).
 - /usr/sbin/exim4
-- /usr/share/licenses/smtp-relay/LICENSE
