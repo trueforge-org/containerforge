@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-08) from `gh p
 | success - Weak | 0 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 54 |
+| retry | 55 |
 | failed - build | 10 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 15 |
 | success - pending log review | 0 |
-| failed - run | 90 |
+| failed - run | 89 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -605,6 +605,7 @@ Refreshed 2026-12-08 from the ci5 fix run. PRs listed here were processed: a fix
 | #5519 | flowise | retry | Fix pushed 2026-12-08 (ed85ae4f9...): The better-sqlite3 release that flowise pulls in does not compile against Node 26 headers, so an npm override now forces better-sqlite3 ^13.2.0 (with the existing C++20 flag). libatomic1 is kept explicitly because the build-package purge removed it and node would not start. Verified: amd64 build, read-only start with empty /config, Flowise listening on 3000, /healthcheck.sh passed, tcp and http 3000 returned 200, filePaths flowise binary exists. Arch tested: amd64 only (no arm64 emulation on the host). Post-push lint: pass: container-test lint 0 schema errors and 0 new findings, hadolint clean apart from DL3008 and DL3066, shellcheck. CI: waiting for CI on ed85ae4f9b363964a9c7215650f1459026ebdccd. Not tested: arm64 build not tested locally. Chromium for Puppeteer is not installed, so Puppeteer-based nodes were not tested. UNVERIFIED comments were removed from the Dockerfile, start.sh and container-test.yaml. |
 | #5573 | promcord | retry | Fix pushed 2026-12-08 (2e6d6c494...): The bot exited immediately without DISCORD_TOKEN, so the docker healthcheck saw the container exit. start.sh now idles without a token so the exec and file checks in container-test.yaml run. Verified: Built amd64 on the remote host, ran read-only with an empty /config: container healthy, /healthcheck.sh passed, jar present, java --version prints openjdk 17.0.16. Arch tested: amd64. Post-push lint: pass: lint_container_tests 0 schema errors 0 new findings, shellcheck, COPY chmod regex, bake print. CI: waiting for CI on 2e6d6c494bd496ab108732e161dfe6aaac8c2f9f. Not tested: Not tested: connecting to Discord with a real token, arm64 run. With no token the container idles and the checks are exec and file checks. |
 | #5954 | frigate | retry | Fix pushed 2026-12-08 (): No change made; build/run on remote host was denied by the classifier. CI: not pushed; docker build blocked by auto-mode classifier. |
+| #5715 | acestream | retry | Fix pushed 2026-12-08 (a0c8b9904...): gunicorn was not on PATH, so start.sh now calls /app/venv/bin/gunicorn; the missing search.py is vendored in scripts/, and the engine is started directly with its CPython 3.10 library, PYTHONHOME and PYTHONPATH, with engine_runtime.json symlinked into /tmp. Verified: Container healthy on read-only rootfs with empty /config; tcp 8080 via healthcheck.sh, the three filePaths and /search.m3u?help returning 200 were checked by hand. Arch tested: amd64 only (the engine has no arm64 build). Post-push lint: pass: container-test lint 0 schema errors and 0 new findings, hadolint no errors, shellcheck clean, COPY --chmod=0755. CI: waiting for CI on a0c8b990473a918908b4dd0e6510fdbfb8438b15. Not tested: Ace Stream engine licence terms and live stream playback were not tested; the search.py wrapper is written here because upstream's was not available, and only the help output of the search route was checked. |
 
 ## closed (not merged)
 
@@ -666,7 +667,6 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5916 feat(sinusbot): add sinusbot image — failing: Build Success, Build sinusbot / Gate, Build sinusbot / Test (linux/amd64) — run (high): "Could not find TeamSpeak 3 Client ... Sanity checks failed, unable to run."
 - #5818 feat(splunk): add splunk image — failing: Build splunk / Test (linux/amd64), Build splunk / Gate — run (high): Splunk needs SPLUNK_START_ARGS=--accept-license and SPLUNK_PASSWORD to start
 - #5738 feat(docuseal): add docuseal image — failing: Build docuseal / Test (linux/amd64), Build docuseal / Test (linux/arm64), Build docuseal / Gate — run (high): "Unable to load application: ActiveRecord::StatementInvalid: SQLite3::SQLException: unrecognized token" then bundler trace; exit 1
-- #5715 feat(acestream): add acestream image — failing: Build acestream / Test (linux/amd64), Build acestream / Gate — run (high): "/start.sh: line 29: gunicorn: command not found"; container exited code 127
 - #5688 feat(smtp-relay): add smtp-relay image — failing: Build smtp-relay / Test (linux/amd64), Build smtp-relay / Test (linux/arm64), Build smtp-relay / Gate — run (high): exim: permission denied; not admin; container exited with code 1 [ci5: push-failed: Fix committed locally in worktree .worktrees/ci5-pr-5688 (exim run as apps user with a generated config and a non-setuid copy of the binary) and verified on the remote docker host, but the push could not run because the command classifier was unavailable. Push with force-with-lease pinned to 33b0...]
 - #5579 feat(red-discordbot): add red-discordbot image — failing: Build red-discordbot / Test (linux/amd64), Build red-discordbot / Test (linux/arm64), Build red-discordbot / Gate — run (high): redbot: error: unrecognized arguments: --data-path /config/data Local commit 4b62a8622 is not pushed: the push was denied by the auto-mode classifier.
 - #5569 feat(plant-it): add plant-it image — failing: Build plant-it / Test (linux/amd64), Build plant-it / Test (linux/arm64), Build plant-it / Gate — run (high): Java MySQL connection failure stack traces; container exited with code 1
