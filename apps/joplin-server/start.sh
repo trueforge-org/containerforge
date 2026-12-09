@@ -3,6 +3,10 @@
 export APP_PORT="${APP_PORT:-22300}"
 export NODE_ENV="${NODE_ENV:-production}"
 
+# Joplin rejects requests whose Host differs from APP_BASE_URL ("Invalid origin", HTTP 404), so
+# the default must match the address the health probe uses. Set it to the public URL in real use.
+export APP_BASE_URL="${APP_BASE_URL:-http://127.0.0.1:${APP_PORT}}"
+
 # Scratch and caches go to /tmp; nothing is written to /app.
 export TMPDIR="${TMPDIR:-/tmp}"
 export YARN_CACHE_FOLDER="${YARN_CACHE_FOLDER:-/tmp/yarn-cache}"
