@@ -10,5 +10,5 @@ filePaths:
 - /start.sh
 - /app/tdarr-node/Tdarr_Node
 - /app/tdarr-node/rust/Tdarr_Node_Rust
-- /app/configs
-- /app/logs
+- /app/configs/Tdarr_Node_Config.json
+- /app/logs/Tdarr_Node_Log.txt
