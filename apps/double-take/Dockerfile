@@ -24,8 +24,15 @@ RUN mkdir -p /double-take && \
 WORKDIR /double-take/api
 # canvas 2.x (nan based) does not compile against current Node, canvas 3.x uses N-API.
 # jsdom's optional canvas peer range still says ^2, hence --legacy-peer-deps.
+# The lockfile pins better-sqlite3 9.3.0, whose sources do not compile against the V8 headers of
+# current Node (they need C++20), so install a release that supports it.
+# buffer-equal-constant-time (via jsonwebtoken/jwa) reads require('buffer').SlowBuffer, which was
+# removed in Node 26 and crashes at startup, so fall back to Buffer there.
 RUN sed -i 's|"canvas": "^2.11.2"|"canvas": "^3.1.0"|' package.json && \
-    npm install --omit=dev --legacy-peer-deps && \
+    npm install --omit=dev --legacy-peer-deps better-sqlite3@13.2.0 && \
+    sed -i "s|^var SlowBuffer = require('buffer').SlowBuffer;|var SlowBuffer = require('buffer').SlowBuffer \|\| Buffer;|" \
+      node_modules/buffer-equal-constant-time/index.js && \
+    grep -q 'SlowBuffer || Buffer' node_modules/buffer-equal-constant-time/index.js && \
     npm cache clean --force && \
     rm -rf /tmp/npm
 
