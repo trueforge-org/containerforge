@@ -5,7 +5,8 @@ ARG NODE_VERSION=22.14.0
 ARG TARGETARCH
 WORKDIR /tmp
 ENV HOME=/tmp \
-    YARN_CACHE_FOLDER=/tmp/.yarn-cache \
+    npm_config_ignore_engines=true \
+    npm_config_cache=/tmp/.npm \
     COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     PATH=/opt/node/bin:$PATH
 USER root
@@ -37,7 +38,10 @@ RUN apt-get update && \
 ADD https://github.com/standardnotes/app.git#@standardnotes/web@${VERSION} /tmp/src
 
 WORKDIR /tmp/src
-RUN corepack enable \
+# Yarn 3.2.1 passes "-c core.autocrlf=false" as one argument, which git 2.5x rejects as an invalid key, so split it.
+# The git dependencies are packed by yarn classic, whose engine check rejects Node 22 for decrypt, so it is ignored.
+RUN sed -i 's/"-c core.autocrlf=false"/"-c","core.autocrlf=false"/g' .yarn/releases/yarn-3.2.1.cjs \
+    && corepack enable \
     && corepack prepare yarn@3.2.1 --activate \
     && yarn install --immutable \
     && yarn build:web
