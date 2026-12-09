@@ -2,7 +2,9 @@
 
 # mysql-workbench is a GUI app; headless CI cannot provide a real display, so it
 # starts under Xvfb (xvfb-run) and opens no listening port. Verify the binary is
-# installed instead of probing a port.
+# installed and executable instead of probing a non-listening port.
 timeoutSeconds: 180
+healthCommands:
+- command: test -x /usr/bin/mysql-workbench
 filePaths:
 - /usr/bin/mysql-workbench
