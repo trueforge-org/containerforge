@@ -17,19 +17,30 @@ RUN echo "*** Downloading fonts, model and pdfium ***" && \
   curl -fsSL -o /out/licenses/noto-fonts-LICENSE.txt "https://raw.githubusercontent.com/notofonts/noto-fonts/refs/heads/main/LICENSE" && \
   curl -fsSL -o /out/model.onnx "https://github.com/docusealco/fields-detection/releases/download/2.0.0/model_704_int8.onnx"
 
-# Upstream pins only a musl build of pdfium, which cannot load on glibc, so the glibc build from bblanchon/pdfium-binaries is used.
+# Upstream pins the docusealco/pdfium-binaries fork, which exports FPDF_HasOnlyDSSChanges (needed by lib/pdfium.rb) but only ships musl builds.
+# The musl library links libc.so and imports atexit, so it is repointed to glibc (libc.so.6) and given a tiny shim that provides atexit.
 RUN echo "*** Installing pdfium ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends gcc libc6-dev patchelf unzip && \
+  rm -rf /var/lib/apt/lists/* && \
   case "${TARGETARCH}" in \
-    amd64) PDFIUM_ARCH=x64; PDFIUM_SHA256=36c4e0662cd8189e43a67632dc39ed895ff80d68d51213058f17cc2d186845d3 ;; \
-    arm64) PDFIUM_ARCH=arm64; PDFIUM_SHA256=b1277515589da87eff56325f56cbd2cf1c7e5a0cf9ab5ef82af46f3690d36792 ;; \
+    amd64) PDFIUM_ARCH=x86_64; PDFIUM_SHA256=bbca8a648dbd1ba81f9c6c223f21dc394cf1ad381c6c17d60c6dcc4a7d3a2ae0 ;; \
+    arm64) PDFIUM_ARCH=aarch64; PDFIUM_SHA256=73b72ed79b9bfdd494dee7e863482c24971a8d4b11f6cd1289aa170d31304a1f ;; \
     *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
-  curl -fsSL -o /tmp/pdfium.tgz "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium%2F8193/pdfium-linux-${PDFIUM_ARCH}.tgz" && \
-  echo "${PDFIUM_SHA256}  /tmp/pdfium.tgz" | sha256sum -c - && \
+  curl -fsSL -o /tmp/pdfium.zip "https://github.com/docusealco/pdfium-binaries/releases/download/20260920/pdfium-musl-${PDFIUM_ARCH}.zip" && \
+  echo "${PDFIUM_SHA256}  /tmp/pdfium.zip" | sha256sum -c - && \
   mkdir -p /tmp/pdfium && \
-  tar xzf /tmp/pdfium.tgz -C /tmp/pdfium && \
+  unzip -q /tmp/pdfium.zip -d /tmp/pdfium && \
+  printf '%s\n' \
+    'extern void *__dso_handle;' \
+    'int __cxa_atexit(void (*)(void *), void *, void *);' \
+    'int atexit(void (*f)(void)) { return __cxa_atexit((void (*)(void *))f, 0, __dso_handle); }' > /tmp/shim.c && \
+  gcc -shared -fPIC -o /tmp/pdfium/lib/libpdfium-shim.so /tmp/shim.c && \
+  patchelf --replace-needed libc.so libc.so.6 --add-needed libpdfium-shim.so --set-rpath '$ORIGIN' /tmp/pdfium/lib/libpdfium.so && \
   install -m 0644 /tmp/pdfium/lib/libpdfium.so /out/libpdfium.so && \
-  rm -rf /tmp/pdfium /tmp/pdfium.tgz
+  install -m 0644 /tmp/pdfium/lib/libpdfium-shim.so /out/libpdfium-shim.so && \
+  rm -rf /tmp/pdfium /tmp/pdfium.zip /tmp/shim.c
 
 # Ubuntu 26.04 only packages Ruby 3.3, but the upstream Gemfile pins ruby 4.0.10, so Ruby is built from the upstream source.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS ruby
@@ -159,6 +170,7 @@ RUN printf '%s\n' \
 
 COPY --from=build /app /app
 COPY --from=download /out/libpdfium.so /usr/lib/libpdfium.so
+COPY --from=download /out/libpdfium-shim.so /usr/lib/libpdfium-shim.so
 COPY --from=download /out/fonts/ /usr/share/fonts/docuseal/
 COPY --from=download /out/model.onnx /usr/share/docuseal/model.onnx
 
