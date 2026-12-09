@@ -8,3 +8,4 @@ http:
   path: /
 filePaths:
 - /app/cloud9/server.js
+- /app/cloud9/node_modules/amd-loader/amd-loader.js

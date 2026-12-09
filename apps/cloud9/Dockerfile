@@ -21,7 +21,10 @@ RUN \
     "https://github.com/c9/core/archive/${VERSION}.tar.gz" && \
   tar xf /tmp/c9.tar.gz -C /app/cloud9 --strip-components=1 && \
   cd /app/cloud9 && \
+  cp -a node_modules /tmp/c9-vendored && \
   npm install --omit=dev && \
+  cp -an /tmp/c9-vendored/. node_modules/ && \
+  test -f node_modules/amd-loader/amd-loader.js && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
