@@ -31,12 +31,12 @@ ENV MIX_ENV=prod \
     MIX_HOME=/tmp/mix \
     npm_config_cache=/tmp/npm
 
-# UNVERIFIED: upstream fetches rebar3 from GitHub with a SHA-512 check. The hash is not in plan.md; add it when pinned.
 # heroicons is a git dependency and is fetched from GitHub at build time.
 RUN set -eux; \
     mix local.hex --force; \
     mix local.rebar --force; \
     mix deps.get --only prod; \
+    mix compile; \
     npm --prefix ./assets ci --no-audit --loglevel=error; \
     mix assets.deploy; \
     mix release --overwrite; \
