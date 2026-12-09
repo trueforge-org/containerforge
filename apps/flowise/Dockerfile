@@ -3,7 +3,6 @@
 # BLOCKER (plan section 10): upstream installs Chromium with apk for Puppeteer. No working Chromium package on
 # ubuntu 26.04 is confirmed (a snap wrapper does not run in a container). This draft installs no browser.
 # Decide how to provide it before building.
-# UNVERIFIED: the base ships Node 26.13.1 and upstream uses Node 24. Native module compatibility is not checked.
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
@@ -16,8 +15,8 @@ ENV NPM_CONFIG_CACHE=/tmp/npm-cache \
     PUPPETEER_SKIP_DOWNLOAD=true \
     PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
 
-# Node 26 headers require C++20, and better-sqlite3 has no prebuilt binary for this Node, so node-gyp compiles it with
-# -std=c++20 (gcc defaults to an older standard).
+# Node 26 headers require C++20, so node-gyp compiles native modules with -std=c++20. The better-sqlite3 release that
+# flowise pulls in is too old for Node 26 headers, so an npm override forces a release that supports them.
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
@@ -26,9 +25,11 @@ RUN \
     python3 && \
   echo "**** install flowise ****" && \
   mkdir -p /app/flowise && \
+  echo '{"name":"flowise-app","private":true,"overrides":{"better-sqlite3":"^13.2.0"}}' > /app/flowise/package.json && \
   CXXFLAGS="-std=c++20" npm install --prefix /app/flowise flowise@${VERSION} && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
+  apt-get install -y --no-install-recommends libatomic1 && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
     build-essential \
     python3 && \
