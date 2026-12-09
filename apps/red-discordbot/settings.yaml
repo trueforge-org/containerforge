@@ -6,7 +6,7 @@ ports: []
 # Discord is an external service that needs a real bot token, so there is no container to test against.
 dependencies:
   - name: discord
-# start.sh does not pass the env variables below to Red yet (plan section 7).
+# start.sh passes TOKEN, OWNER and PREFIX to Red; STORAGE_TYPE is not used yet (json only).
 env:
   - name: OWNER
     default: ""

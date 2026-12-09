@@ -2,7 +2,6 @@
 # Red-DiscordBot 3.5.24 requires Python <3.12 (PyPI requires_python), and the python base is 3.15.2, so this image
 # uses the ubuntu base and builds CPython 3.11.15 from source into /usr/local. The tarball is pinned by sha256 below;
 # that hash matches the python.org release, whose detached GPG signature was checked against the Python release key.
-# UNVERIFIED: ship the GPL-3.0 LICENSE file (not fetched in context).
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
