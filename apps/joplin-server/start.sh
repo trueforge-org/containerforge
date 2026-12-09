@@ -7,7 +7,11 @@ export NODE_ENV="${NODE_ENV:-production}"
 export TMPDIR="${TMPDIR:-/tmp}"
 export YARN_CACHE_FOLDER="${YARN_CACHE_FOLDER:-/tmp/yarn-cache}"
 
-# UNVERIFIED: the upstream image runs under pm2 with a writable PM2_HOME; this plan runs yarn directly.
-# UNVERIFIED: whether the server writes any file at runtime; if it does, point it at /config or /tmp.
+# Joplin derives its log and temp dirs from the install dir (symlinked to /tmp), and the
+# default SQLite database must live on the writable /config volume.
+mkdir -p /tmp/joplin-logs /tmp/joplin-temp /config
+export SQLITE_DATABASE="${SQLITE_DATABASE:-/config/db.sqlite}"
+
+# The upstream image wraps the server in pm2; run node directly instead.
 cd /app/joplin/packages/server
-exec yarn start-prod
+exec node dist/app.js
