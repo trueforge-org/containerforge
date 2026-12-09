@@ -5,5 +5,5 @@ tcp:
 - port: '52051'
 - port: '52050'
 filePaths:
-- /app/mymediaforalexa
-- /usr/share/licenses/mymediaforalexa
+- /app/mymediaforalexa/MyMediaForAlexa
+- /start.sh

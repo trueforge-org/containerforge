@@ -7,12 +7,11 @@ USER root
 
 ENV HOME=/config
 
-# UNVERIFIED: no upstream checksum exists. Record the SHA-256 of each .deb in the PR.
 RUN case "${TARGETARCH}" in amd64|arm64) ;; *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; esac && \
   curl -fL -o /tmp/mymedia.deb \
     "https://bizmodeller.s3.amazonaws.com/MyMediaForAlexa/${VERSION}/linux/mymedia_${VERSION}-1_${TARGETARCH}.deb" && \
   dpkg -x /tmp/mymedia.deb /tmp/mymedia-root && \
-  mkdir -p /app/mymediaforalexa /usr/share/licenses/mymediaforalexa && \
+  mkdir -p /app/mymediaforalexa && \
   cp -a /tmp/mymedia-root/opt/mymedia/. /app/mymediaforalexa/ && \
   chown -R apps:apps /app && \
   chmod -R 755 /app && \
