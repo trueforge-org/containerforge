@@ -27,6 +27,7 @@ if [ -z "${STORE_END_POINT:-}" ]; then
   fi
   # Values are alphanumeric only, so sourcing the file is safe.
   set -a
+  # shellcheck source=/dev/null
   . "$creds"
   set +a
 
@@ -34,7 +35,6 @@ if [ -z "${STORE_END_POINT:-}" ]; then
   mkdir -p "/config/minio/${bucket}"
   minio server /config/minio --address :9000 --console-address 127.0.0.1:9001 &
   MINIO_PID=$!
-  # UNVERIFIED: /minio/health/live path for this MinIO release.
   for _ in $(seq 1 60); do
     curl -fs -o /dev/null http://127.0.0.1:9000/minio/health/live && break
     sleep 1
@@ -49,7 +49,7 @@ fi
 
 export COOKIE_SECURE="${COOKIE_SECURE:-false}"
 
-cd /app/notea
+cd /app/notea || exit 1
 node_modules/.bin/next start -H 0.0.0.0 -p 3000 &
 APP_PID=$!
 

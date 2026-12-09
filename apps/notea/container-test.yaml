@@ -7,6 +7,7 @@ tcp:
 http:
 - port: '3000'
   path: /
+  statusCode: 307
 filePaths:
 - /app/notea/node_modules/.bin/next
 - /usr/local/bin/minio
