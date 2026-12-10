@@ -1,8 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# The game download needs STEAM_APP_IDS and network, so CI checks files only.
+# The first start downloads the dedicated server from Steam and needs STEAM_APP_IDS and
+# network, which CI does not provide, so the server is never started here. The health
+# wait is disabled; file/runners entries below run as static checks only.
 timeoutSeconds: 120
-# forgetool splits cmd on whitespace, so the command is space-free.
+mainRunner:
+  enabled: false
 runners:
   - entrypoint: ls
     cmd: "-l /usr/local/bin/steamcmd"
