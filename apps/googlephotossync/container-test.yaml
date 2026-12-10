@@ -5,7 +5,8 @@
 # long-running container health wait would always fail. forgetool skips filePaths when
 # the main runner is disabled, so the files are checked by a runner instead.
 runners:
-- cmd: --version
+- entrypoint: gphotos-sync
+  cmd: --version
   expectedOutput: '3.2.5'
 - entrypoint: ls
   cmd: "/app/venv/bin/gphotos-sync"
