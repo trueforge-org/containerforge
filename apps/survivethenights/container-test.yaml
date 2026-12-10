@@ -1,8 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
 # The first start downloads the dedicated server from Steam and needs STEAM_APP_IDS and
-# network, which CI does not provide, so the server is never started here. The health
-# wait is disabled; file/runners entries below run as static checks only.
+# network, which CI does not provide, so the server is never started here. With
+# mainRunner disabled, filePaths are not checked, so the file checks run as runner
+# output checks. forgetool splits cmd on whitespace, so commands are kept space-free.
 timeoutSeconds: 120
 mainRunner:
   enabled: false
@@ -10,6 +11,18 @@ runners:
   - entrypoint: ls
     cmd: "-l /usr/local/bin/steamcmd"
     expectedOutput: /usr/local/bin/steamcmd
+  - entrypoint: find
+    cmd: "/ -maxdepth 1 -name start.sh"
+    expectedOutput: /start.sh
+  - entrypoint: find
+    cmd: "/usr/local/bin -name steamcmd"
+    expectedOutput: /usr/local/bin/steamcmd
+  - entrypoint: find
+    cmd: "/usr/local/share/steamcmd -name steamcmd.sh"
+    expectedOutput: /usr/local/share/steamcmd/steamcmd.sh
+  - entrypoint: find
+    cmd: "/scripts -name survivethenights-start.sh"
+    expectedOutput: /scripts/survivethenights-start.sh
 filePaths:
   - /start.sh
   - /usr/local/bin/steamcmd
