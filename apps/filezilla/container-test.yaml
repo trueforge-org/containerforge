@@ -8,4 +8,4 @@ filePaths:
 - /usr/share/licenses/filezilla/LICENSE
 runners:
 - entrypoint: dpkg -s filezilla
-  expectedOutput: Version: 3.69.6-1
+  expectedOutput: "Version: 3.69.6-1"
