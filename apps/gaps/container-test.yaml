@@ -5,7 +5,7 @@ tcp:
 - port: '8484'
 http:
 - port: '8484'
-  path: /   # UNVERIFIED: confirm / returns a status the probe accepts; do not weaken the probe
+  path: /
 filePaths:
 - /app/gaps/gaps.jar
 - /start.sh

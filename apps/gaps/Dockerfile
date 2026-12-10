@@ -34,4 +34,6 @@ WORKDIR /config
 
 EXPOSE 8484
 
+HEALTHCHECK CMD ["/healthcheck.sh"]
+
 VOLUME /config
