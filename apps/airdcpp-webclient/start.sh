@@ -10,6 +10,5 @@ for f in DCPlusPlus.xml web-server.json web-users.json; do
 done
 
 # -c overrides the portable dcppboot.xml (ConfigPath ./config/).
-# UNVERIFIED: if paths still resolve under /app/airdcpp-webclient, remove dcppboot.xml in the Dockerfile.
 exec /app/airdcpp-webclient/airdcppd -c=/config \
   --web-resources=/app/airdcpp-webclient/web-resources

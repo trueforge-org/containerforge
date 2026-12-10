@@ -7,7 +7,6 @@ USER root
 # amd64: upstream portable tarball, pinned by sha256 (computed from the download, no published checksum).
 # Update the checksum on every version bump.
 # arm64: no vendor tarball, so the daemon is compiled with CMake.
-# UNVERIFIED: the apt package list for the arm64 compile is inferred and not checked against CMakeLists.txt
 RUN echo "*** Installing airdcpp-webclient ***" && \
   mkdir -p /app && \
   if [ "$TARGETARCH" = "amd64" ]; then \
@@ -35,6 +34,8 @@ RUN echo "*** Installing airdcpp-webclient ***" && \
       -DCMAKE_INSTALL_PREFIX=/app/airdcpp-webclient .. && \
     make -j"$(nproc)" && \
     make install && \
+    ln -s bin/airdcppd /app/airdcpp-webclient/airdcppd && \
+    ln -s share/airdcpp/web-resources /app/airdcpp-webclient/web-resources && \
     rm -rf /tmp/airdcpp-src; \
   fi && \
   echo "*** Cleaning Up ***" && \
