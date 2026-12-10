@@ -18,7 +18,10 @@ RUN apt-get update && \
         iptables \
         openvpn \
         tzdata && \
-    rm -rf /var/lib/apt/lists/* /tmp/* /etc/openvpn/*.sh && \
+    rm -rf /var/lib/apt/lists/* /tmp/* /etc/openvpn && \
+    # gluetun writes its openvpn config/credentials to /etc/openvpn; keep that
+    # on /tmp (created by gluetun at startup) so a read-only rootfs works
+    ln -s /tmp/gluetun /etc/openvpn && \
     # gluetun calls openvpn by versioned name; Ubuntu ships one openvpn (2.6+)
     ln -s /usr/sbin/openvpn /usr/sbin/openvpn2.6 && \
     # gluetun manages DNS itself; stop openvpn 2.7 from rewriting /etc/resolv.conf
