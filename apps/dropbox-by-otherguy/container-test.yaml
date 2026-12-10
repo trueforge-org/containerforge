@@ -1,6 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
-# UNVERIFIED: the test has no network guarantee and no account link. If port 17500 does not open
-# before the account is linked, this tcp probe cannot pass. Escalate to maintainers, do not weaken it.
+# The Dropbox daemon needs an external account link before it serves on port 17500, and CI cannot
+# provide a Dropbox account. Container tests are skipped for this app (requires-kubernetes: true in
+# settings.yaml). The tcp probe is kept as documentation of the desired runtime behavior.
 timeoutSeconds: 240
 tcp:
 - port: '17500'
