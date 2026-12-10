@@ -42,5 +42,14 @@ export HOME=/config
 export TMPDIR=/tmp
 cd /app/arm || exit 1
 
-# UNVERIFIED: runui.py binds 0.0.0.0:8080; check the bind address on first run.
-exec /app/venv-arm/bin/python /app/arm/arm/runui.py
+exec /app/venv-arm/bin/python - <<'PY'
+import sys
+sys.path.insert(0, "/app/arm/arm")
+import runui
+from waitress import serve
+
+port = runui.cfg.arm_config["WEBSERVER_PORT"]
+runui.app.logger.info("Starting ARM-UI on interface address - 0.0.0.0:%s", port)
+runui.startup()
+serve(runui.app, host="0.0.0.0", port=port, threads=40)
+PY
