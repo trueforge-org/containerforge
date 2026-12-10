@@ -5,7 +5,7 @@
 # the file/process checks below. Port 19132/tcp is asserted with a tcp probe.
 timeoutSeconds: 180
 tcp:
-- port: 19132
+- port: "19132"
 filePaths:
 - /opt/pocketmine/PocketMine-MP.phar
 - /usr/local/bin/php
