@@ -14,4 +14,4 @@ http:
 filePaths:
 - /app/openhab/runtime/bin/update
 - /app/openhab/start.sh
-- /defaults/conf
+- /defaults/conf/services/addons.cfg
