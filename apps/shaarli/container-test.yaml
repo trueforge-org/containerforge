@@ -7,6 +7,7 @@ tcp:
 http:
 - port: '8080'
   path: /
+  statusCode: 302
 filePaths:
 - /app/shaarli/index.php
 - /app/shaarli/vendor/autoload.php
