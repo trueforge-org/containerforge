@@ -6,4 +6,4 @@ runners:
   expectedOutput: '#!/usr/bin/env bash'
 filePaths:
 - /app/jts3servermod/JTS3ServerMod.jar
-- /defaults/jts3servermod-config
+- /defaults/jts3servermod-config/server1/JTS3ServerMod_server.cfg
