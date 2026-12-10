@@ -36,20 +36,12 @@ RUN echo "*** Building Comskip V${VERSION} ***" && \
   mkdir -p /build/comskip && \
   tar -xzf /tmp/comskip.tar.gz -C /build/comskip --strip-components=1 && \
   cd /build/comskip && \
+  # Comskip V0.83 is incompatible with the FFmpeg in Ubuntu 26.04: AVCodecContext
+  # lost the ticks_per_frame member, and OutputFrame() was given an int parameter.
+  sed -E -i 's/[,*\/] *is->dec_ctxpar->ticks_per_frame//g; s/[,*\/] *is->dec_ctx->ticks_per_frame//g; /ticks_per_frame = 1;/d' mpeg2dec.c && \
+  sed -i 's/OutputFrame();/OutputFrame(int frame_number);/' comskip.c && \
   ./autogen.sh && \
   ./configure --prefix=/usr/local --disable-gui && \
-  make -j"$(nproc)" && \
-  make DESTDIR=/out install
-
-RUN echo "*** Fetching ccextractor ***" && \
-  git clone https://github.com/CCExtractor/ccextractor.git /build/ccextractor && \
-  git -C /build/ccextractor checkout 185631dcb0217b4ad09d43009cb69f0593996a5d
-
-WORKDIR /build/ccextractor/linux
-
-RUN echo "*** Building ccextractor ***" && \
-  ./autogen.sh && \
-  ./configure --prefix=/usr/local --without-rust && \
   make -j"$(nproc)" && \
   make DESTDIR=/out install
 
@@ -65,7 +57,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# ccextractor is not in the Ubuntu 26.04 archive, so it is built from source in the build stage.
 RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
