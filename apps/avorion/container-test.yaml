@@ -11,3 +11,6 @@ runners:
 - entrypoint: ls
   cmd: /scripts/avorion-start.sh
   expectedOutput: /scripts/avorion-start.sh
+
+mainRunner:
+  enabled: false
