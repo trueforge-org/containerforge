@@ -10,5 +10,5 @@ http:
   path: /
 filePaths:
 - /app/troddit/server.js
-- /app/troddit/.next/static
+- /app/troddit/.next/static/css/040107c353e32c6f.css
 - /usr/share/licenses/troddit/LICENSE
