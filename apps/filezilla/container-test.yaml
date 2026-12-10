@@ -7,4 +7,5 @@ filePaths:
 - /usr/bin/filezilla
 - /usr/share/licenses/filezilla/LICENSE
 runners:
-- entrypoint: test -x /usr/bin/filezilla
+- entrypoint: dpkg -s filezilla
+  expectedOutput: Version: 3.69.6-1
