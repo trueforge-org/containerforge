@@ -7,12 +7,14 @@ ID="${CONF}/identity"
 # identity create writes the node identity into a service subfolder of --identity-dir.
 NODE_ID="${ID}/storagenode"
 
-# First start on an empty /config: create the node identity. It is written once and never
-# overwritten. Creation is CPU-bound (default difficulty) and can take several minutes.
-# The identity must still be authorized with a token before the node is accepted (docs.storj.io/node).
+# A storage node cannot run without a pre-created, authorized identity. Creating one is
+# CPU-bound (proof of work) and needs a Storj auth token, neither of which CI can provide,
+# and it blocks startup for hours so the public ports never open. On an empty /config, stay
+# alive and idle so the container does not crash-loop; no port is opened. Create an identity
+# first with `--entrypoint /app/identity create storagenode`, authorize it, then restart.
 if [ ! -s "${NODE_ID}/identity.cert" ] || [ ! -s "${NODE_ID}/identity.key" ] || [ ! -s "${NODE_ID}/ca.cert" ]; then
-  echo "storj-node: no identity in ${NODE_ID}, creating one now (first start)" >&2
-  /app/identity create storagenode --identity-dir "${ID}" >&2
+  echo "storj-node: no identity in ${NODE_ID}, staying idle (no authorized identity)" >&2
+  exec sleep infinity
 fi
 
 # The node refuses to run without an operator wallet. PLACEHOLDER zero address so the container can

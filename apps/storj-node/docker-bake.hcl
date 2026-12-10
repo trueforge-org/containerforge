@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: AGPL-3.0-only (repo LICENSE); "or later" not confirmed
   default = "AGPL-3.0-only"
 }
 
