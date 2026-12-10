@@ -8,5 +8,5 @@ runners:
 - entrypoint: clamd --version
 - entrypoint: freshclam --version
 filePaths:
-# UNVERIFIED install path inside the vendor .deb (confirm with dpkg -c)
-- /usr/bin/clamscan
+# Vendor .deb installs binaries under /usr/local (confirmed with dpkg -L clamav)
+- /usr/local/bin/clamscan
