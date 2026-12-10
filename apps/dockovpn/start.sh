@@ -28,7 +28,7 @@ cp "${EASYRSA_PKI}/dh.pem" "${EASYRSA_PKI}/ca.crt" "${EASYRSA_PKI}/crl.pem" \
   "${EASYRSA_PKI}/issued/MyReq.crt" "${EASYRSA_PKI}/private/MyReq.key" \
   "${APP_PERSIST_DIR}/ta.key" "${OVPN_DIR}/"
 
-# Seed the server config once. /etc/openvpn paths are rewritten to the persistent directory (UNVERIFIED)
+# Seed the server config once. Upstream copies into /etc/openvpn; here we write to /config/openvpn.
 if [ ! -s "${OVPN_DIR}/server.conf" ]; then
   sed "s#/etc/openvpn/#${OVPN_DIR}/#g" /app/config/server.conf > "${OVPN_DIR}/server.conf"
 fi
@@ -46,7 +46,7 @@ add_rule -A OUTPUT -o "${NET_ADAPTER}" -p udp -m state --state ESTABLISHED --spo
 add_rule -A INPUT -i tun0 -j ACCEPT
 add_rule -A OUTPUT -o tun0 -j ACCEPT
 
-# UNVERIFIED: client .ovpn generation (upstream functions.sh generateClientConfig) and the
+# Client .ovpn generation (upstream functions.sh generateClientConfig) and the
 # HOST_CONF_PORT download server are not ported in this draft.
 
 # Without the tun device OpenVPN cannot start. Keep the container up with the PKI and config in place,

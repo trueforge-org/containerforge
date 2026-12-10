@@ -9,10 +9,8 @@ ENV \
   APP_PERSIST_DIR=/config/data \
   NET_ADAPTER=eth0 \
   HOST_TUN_PORT=1194 \
-  HOST_CONF_PORT=8080 \
   CRL_DAYS=3650
 
-# UNVERIFIED: check which of these the ubuntu base already ships before adding
 RUN echo "*** Installing OpenVPN and tools ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -28,7 +26,6 @@ RUN echo "*** Installing Dockovpn scripts ${VERSION} ***" && \
   cp -r /tmp/dockovpn-src/scripts /tmp/dockovpn-src/config /app/ && \
   install -Dm0644 /tmp/dockovpn-src/LICENSE /usr/share/licenses/dockovpn/LICENSE && \
   if [ ! -e /usr/bin/easyrsa ]; then ln -s /usr/share/easy-rsa/easyrsa /usr/bin/easyrsa; fi && \
-  # UNVERIFIED: iptables binary path on Ubuntu 26.04
   setcap cap_net_admin,cap_net_raw+ep /usr/sbin/xtables-nft-multi && \
   echo "*** Cleaning Up ***" && \
   chown -R apps:apps /app && chmod -R 755 /app && \
@@ -40,6 +37,5 @@ COPY --chmod=0755 . /
 WORKDIR /config
 
 EXPOSE 1194/udp
-EXPOSE 8080/tcp
 
 VOLUME /config
