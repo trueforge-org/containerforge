@@ -3,7 +3,7 @@
 timeoutSeconds: 60
 runners:
 - entrypoint: /usr/bin/xmrig --version
-  expectedOutput: XMRig/
+  expectedOutput: XMRig 6.25.0
 filePaths:
 - /usr/bin/xmrig
 - /usr/share/licenses/xmrig/copyright
