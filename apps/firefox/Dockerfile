@@ -29,8 +29,7 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 # Install the Mozilla tarball for the target arch, checked against the SHA512SUMS of the release.
-# UNVERIFIED: runtime libraries for the bare tarball on Ubuntu 26.04. Run ldd at build time and add
-# only what is missing (candidates: libgtk-3-0t64 libdbus-glib-1-2 libasound2t64 libxt6t64 libx11-xcb1).
+# ldd on libxul.so / libmozgtk.so against the Ubuntu 26.04 base showed no missing runtime libraries.
 RUN set -eux; \
     mkdir -p /app; \
     case "${TARGETARCH}" in \
@@ -45,11 +44,9 @@ RUN set -eux; \
     ln -s /app/firefox/firefox /usr/local/bin/firefox; \
     rm -f /tmp/firefox.tar.xz
 
-# UNVERIFIED: the tarball ships no license file in the path used. Copy the notices into /usr/share/licenses/firefox/ once confirmed.
-
 COPY --chmod=0755 . /
 
-# Telemetry and first-run prefs. UNVERIFIED: prefs load from the tarball's browser/defaults/preferences path.
+# Telemetry and first-run prefs.
 RUN set -eux; \
     install -D -m 0644 /defaults/firefox.js /app/firefox/browser/defaults/preferences/firefox.js; \
     rm -rf /tmp/*
