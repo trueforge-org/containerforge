@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+tcp:
+- port: '8000'
+http:
+- port: '8000'
+  path: /
+  statusCode: 401
+filePaths:
+- /app/cloudcommander/node_modules/cloudcmd/bin/cloudcmd.js
+- /usr/share/licenses/cloudcommander/LICENSE

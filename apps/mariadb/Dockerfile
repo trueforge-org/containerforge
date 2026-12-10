@@ -1,8 +1,9 @@
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 # set version label
 ARG VERSION
+ARG PACKAGE_VERSION
 ARG TARGETARCH
 USER root
 
@@ -12,14 +13,18 @@ ENV DATADIR="$MYSQL_DIR/databases"
 
 RUN \
     echo "**** install runtime packages ****" && \
+    package_version="${PACKAGE_VERSION#*:}" && \
+    test "${package_version%%-*}" = "${VERSION}" && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
         logrotate \
-        mariadb-server \
-        mariadb-backup \
-        mariadb-client \
-        mariadb-common \
-        mariadb-server-core && \
+        "mariadb-server=${PACKAGE_VERSION}" \
+        "mariadb-backup=${PACKAGE_VERSION}" \
+        "mariadb-client=${PACKAGE_VERSION}" \
+        "mariadb-common=${PACKAGE_VERSION}" \
+        "mariadb-server-core=${PACKAGE_VERSION}" && \
+    mkdir -p /run/mysqld && \
+    chown apps:apps /run/mysqld && \
     echo "**** cleanup ****" && \
     apt-get clean && \
     rm -rf \

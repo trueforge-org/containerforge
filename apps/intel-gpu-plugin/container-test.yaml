@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+filePaths:
+- /app/intel_gpu_device_plugin
+- /usr/share/licenses/intel-gpu-plugin/LICENSE
+runners:
+- entrypoint: test -x /app/intel_gpu_device_plugin
+- entrypoint: /app/intel_gpu_device_plugin -h
+  expectedOutput: "Usage"

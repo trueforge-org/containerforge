@@ -1,0 +1,132 @@
+# qinglong
+
+## Instructions
+
+- The container folder structure should be the same as the ones under `/app/containername`.
+- All agentic rules for these files and folders also apply to their output.
+
+## Overview
+
+- **Source**: GHCR
+- **Difficulty**: medium
+- **Chart**: qinglong
+- **Rows**: 1
+- **Hard dependency containers**: no
+- **Optional dependency containers**: no
+- **About**: one chart from `docs/project-fireball.md`, the list of container images that TrueCharts uses and ContainerForge does not have yet.
+
+## Links
+
+- **TrueCharts chart**: https://github.com/trueforge-org/truecharts/tree/master/charts/stable/qinglong
+- **Source repository**: https://github.com/whyour/qinglong
+- **Documentation**: https://qinglong.online/guide/getting-started/installation-guide
+- **Website**: https://qinglong.online
+
+## Potentially relevant resources
+
+- **Container image**: https://ghcr.io/whyour/qinglong
+
+## Base container
+
+- **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js and TypeScript panel with Python helpers; draft names the python sibling.
+
+## Package requirements
+
+Packages the Dockerfile will most likely need, inferred from this spec. `(inferred)` marks a guess.
+
+- apt: cron (inferred) | none
+- python/pip: helper packages, names not in draft (python base provides python)
+- node/npm: pnpm (inferred), Node/TypeScript deps from repo
+- other: git clone of source at build time
+
+## Ports
+
+Ports the software is likely to listen on inside the container (container side, not host-forwarded). `(inferred)` marks a guess.
+
+- ports: 5700/http (web panel and API, inferred)
+
+## Security expectations
+
+What the TrueCharts values.yaml (expanded from the common library defaults) suggests for this container. These are expectations to verify, not guarantees.
+
+- chart: charts/stable/qinglong
+- non-root: no - container override runAsUser 0, runAsGroup 0, runAsNonRoot false
+- read-only-rootfs: no - chart sets readOnlyRootFilesystem false
+- privileged: no - not set, common default false
+- other-security: none
+- extra-persistence: none beyond chart's own data at /ql/data
+- confidence: high
+
+## Other potential caveats
+
+Things to watch for beyond the security settings. `(inferred)` marks a guess; treat these as things to verify.
+
+- caveat: Source is git-cloned and built with pnpm at image build time, so the build needs network access and a repeatable clone point must be pinned (inferred).
+- caveat: Task scripts and their dependencies are typically installed at runtime from the web panel, so first start and each new task can be slow and need internet (inferred).
+- caveat: Cron and the web panel are separate processes that the entrypoint must supervise; they are not one service (inferred).
+
+## Fields
+### Chart / Role
+
+The TrueCharts chart, and whether the container is the chart's `main` image or a `sidecar` (the chart's values key is shown).
+
+- **Chart**: qinglong
+- **Role**: main
+
+### Container
+
+The image and tag the chart uses today.
+
+- **Container**: `ghcr.io/whyour/qinglong:2.24.0`
+
+### Dockerfile
+
+The file that builds that image, traced from image labels and upstream repos.
+
+- **Dockerfile**: [Dockerfile](https://github.com/whyour/qinglong/blob/6e26899a235a955713edfb490f6ae538d0baf612/docker/Dockerfile)
+
+### Application source
+
+The application's own source repository or project page.
+
+- **Application source**: [source](https://github.com/whyour/qinglong)
+
+### Application binary
+
+Where we can fetch the ready-made executable for each architecture ourselves: a release asset link, or `apt:`/`pip:`/`npm:` (package).
+
+- **Application binary**: [binary](https://github.com/whyour/qinglong/releases/tag/v2.24.0)
+
+### Difficulty
+
+`medium`: a Node/Python/Java/PHP/.NET stack ContainerForge already has, or a modest build.
+
+- **Difficulty**: medium
+
+### Reason
+
+- **Reason**: Node.js and TypeScript panel with Python helper packages, built from a git clone with pnpm in a builder stage. Port onto the python sibling, keep data under /config and runtime files under /tmp, and manage the cron and task processes in one entrypoint.
+
+### amd64 / arm64
+
+How we get the application for that architecture.
+
+- `yes`: we can fetch a ready-made executable ourselves, outside any `COPY --from`: a release asset, an official package, a pip/npm package, a JAR or a vendor download. Interpreted apps count as `yes`.
+
+- **amd64**: yes
+- **arm64**: yes
+
+### copy-from amd64 / copy-from arm64
+
+A separate option, always filled in, whatever the `amd64`/`arm64` columns say. It is a link to the container image the binary can be copied out of with `COPY --from=<image>` (the upstream Dockerfile compiled it, not us).
+
+The value is `no` when that image is not published for the architecture or is a musl (alpine) build, which does not run on glibc Ubuntu.
+
+- **copy-from amd64**: no
+- **copy-from arm64**: no
+
+### Dependency containers
+
+- **Dependency containers**: none

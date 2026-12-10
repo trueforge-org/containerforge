@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# No ports. The test runs without env vars, so the idle path runs.
+# The GoDaddy call path needs credentials and is checked by hand.
+filePaths:
+- /app/bin/godaddy-publicip-updater.py
+- /app/venv/bin/python
+# With no settings, start.sh prints "missing required setting(s)" to stderr and then sleeps forever,
+# so stop it with timeout (exit 124) after the message is printed.
+runners:
+- entrypoint: timeout
+  cmd: 5 /start.sh
+  exitCode: 124
+  expectedOutput: "missing required setting(s)"

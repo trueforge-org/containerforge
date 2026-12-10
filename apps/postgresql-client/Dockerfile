@@ -1,16 +1,18 @@
 # hadolint ignore=DL3007
-FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba
+FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG TARGETPLATFORM
 ARG VERSION
+ARG PACKAGE_VERSION
 ARG UMASK=022
 
 USER root
 
 # hadolint ignore=DL3008,DL3015,SC2086,SC2155
-RUN apt-get update && \
+RUN test "${PACKAGE_VERSION%%-*}" = "${VERSION}" && \
+    apt-get update && \
     apt-get install -y --no-install-recommends \
-        postgresql-client \
+        "postgresql-client-${VERSION%%.*}=${PACKAGE_VERSION}" \
     && case "${TARGETPLATFORM}" in \
          'linux/amd64') export ARCH='linux-x64' ;; \
        esac \

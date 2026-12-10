@@ -1,5 +1,5 @@
 # ---------- BASE STAGE ----------
-FROM ghcr.io/trueforge-org/node:24.22@sha256:7b7273ef83088a8ce734cd4933fe3ab1c1faf478173d2d04cb3a22ea1e7a3bf7 AS base
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS base
 
 ARG VERSION
 
@@ -22,6 +22,7 @@ FROM base AS corepack
 
 RUN PNPM_MAJOR=$(jq -r '.engines.pnpm' package.json | sed 's/^[^0-9]*\([0-9]\+\).*$/\1/') \
     && echo "pnpm engine set to: $PNPM_MAJOR" \
+    && npm install -g --force corepack@latest \
     && corepack enable \
     && corepack prepare "pnpm@$PNPM_MAJOR" --activate
 
@@ -53,7 +54,8 @@ RUN pnpm build \
 # ---------- FINAL RUNTIME IMAGE ----------
 FROM base
 
-ENV NODE_ENV=production
+ENV NODE_ENV=production \
+    CONFIG_DIRECTORY=/config
 
 WORKDIR /app
 

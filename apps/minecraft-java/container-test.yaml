@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 600
+tcp:
+- port: '25565'
+filePaths:
+- /usr/bin/mc-image-helper
+- /usr/local/bin/rcon-cli
+- /usr/local/bin/mc-monitor
+- /usr/share/licenses/minecraft-java/LICENSE
+- /start.sh

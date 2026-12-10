@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+runners:
+- entrypoint: /app/dotnet/dotnet --info
+  expectedOutput: Microsoft.NETCore.App 9.0
+filePaths:
+- /app/feedcord/FeedCord.dll
+- /app/dotnet/dotnet
+- /usr/share/licenses/feedcord/LICENSE

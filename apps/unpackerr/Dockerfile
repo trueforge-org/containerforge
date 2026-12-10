@@ -1,6 +1,6 @@
 
 
-FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba
+FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 ARG TARGETARCH
 ARG VENDOR
 ARG VERSION
@@ -8,8 +8,11 @@ ARG VERSION
 USER root
 WORKDIR /app
 
-RUN curl -fsSL "https://github.com/Unpackerr/unpackerr/releases/download/v${VERSION}/unpackerr.${TARGETARCH}.linux.gz" \
-        | gunzip > /app/unpackerr && \
+RUN curl -fsSL "https://github.com/Unpackerr/unpackerr/releases/download/v${VERSION}/unpackerr_${VERSION}_linux_${TARGETARCH}.tar.gz" \
+        -o /tmp/unpackerr.tar.gz && \
+    tar -xzf /tmp/unpackerr.tar.gz -C /tmp unpackerr && \
+    mv /tmp/unpackerr /app/unpackerr && \
+    rm /tmp/unpackerr.tar.gz && \
     chmod +x /app/unpackerr && \
     chmod -R u=rwX,go=rX /app && \
     chown -R apps:apps /app

@@ -1,7 +1,5 @@
 
-
-
-FROM docker.io/library/ubuntu:26.04@sha256:19fcd1bf268f02b60aca3bd30bd8a6d9a11759a430e32921833e65f16d87348a
+FROM docker.io/library/ubuntu:26.04@sha256:2431ef40ba297198424288808116592542a461063c4abe97e2bbe048582b8d49
 
 ARG VERSION
 ARG TARGETARCH
@@ -131,6 +129,9 @@ RUN if [ "${TARGETARCH}" = "amd64" ]; then \
          -LO https://github.com/intel/compute-runtime/releases/download/${NEO_LEGACY_VER}/intel-opencl-icd-legacy1_${NEO_LEGACY_VER}_amd64.deb; \
     \
     apt-get install --no-install-recommends --no-install-suggests -y ./*.deb; \
+    # amd64 only, so it cannot be a container-test filePaths entry (that also runs on arm64)
+    test -f /etc/OpenCL/vendors/intel.icd && test -f /etc/OpenCL/vendors/intel_legacy1.icd \
+        || { echo "Intel OpenCL ICD files are missing after installing the compute runtime" >&2; exit 1; }; \
     cd ..; \
     rm -rf intel-compute-runtime; \
     apt-get clean autoclean --yes; \
@@ -138,7 +139,106 @@ RUN if [ "${TARGETARCH}" = "amd64" ]; then \
     rm -rf /var/cache/apt/archives* /var/lib/apt/lists/*; \
     fi
 
+## Install Node
 
+ARG NODE_VERSION
+ARG YARN_VERSION
+
+USER root
+
+ARG TARGETARCH
+ARG TARGETARCH=${TARGETARCH/arm64/arm64}
+ARG TARGETARCH=${TARGETARCH/amd64/x64}
+
+
+RUN set -ex; \
+  mkdir -p /app/nodehome; \
+  chmod 777 /app/nodehome; \
+  # use pre-existing gpg directory, see https://github.com/nodejs/docker-node/pull/1895#issuecomment-1550389150
+  export GNUPGHOME="$(mktemp -d)" \
+  # gpg keys listed at https://github.com/nodejs/node#release-keys
+  && for key in \
+    5BE8A3F6C8A5C01D106C0AD820B1A390B168D356 \
+    DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7 \
+    CC68F5A3106FF448322E48ED27F5E38D5B0A215F \
+    8FCCA13FEF1D0C2E91008E09770F7A9A5AE15600 \
+    890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4 \
+    C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C \
+    108F52B48DB57BB0CC439B2997B01419BD92F80A \
+    A363A499291CBBC940DD62E41F10027AF002F8B0 \
+  ; do \
+      { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } || \
+      { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ; \
+  done \
+  && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$TARGETARCH.tar.xz" \
+  && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc" \
+  && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc \
+  && gpgconf --kill all \
+  && rm -rf "$GNUPGHOME" \
+  && grep " node-v$NODE_VERSION-linux-$TARGETARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c - \
+  && tar -xJf "node-v$NODE_VERSION-linux-$TARGETARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner \
+  && rm "node-v$NODE_VERSION-linux-$TARGETARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt \
+  && ln -s /usr/local/bin/node /usr/local/bin/nodejs \
+  && rm -rf /tmp/*
+
+RUN set -ex \
+  # use pre-existing gpg directory, see https://github.com/nodejs/docker-node/pull/1895#issuecomment-1550389150
+  export GNUPGHOME="$(mktemp -d)" \
+  && for key in \
+    6A010C5166006599AA17F08146C2130DFD2497F5 \
+  ; do \
+    { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } || \
+    { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ; \
+  done \
+  && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz" \
+  && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc" \
+  && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz \
+  && gpgconf --kill all \
+  && rm -rf "$GNUPGHOME" \
+  && mkdir -p /opt \
+  && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/ \
+  && echo "$YARN_VERSION" > /YARN_VERSION.txt \
+  && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn \
+  && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg \
+  && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz \
+  && rm -rf /tmp/*
+
+
+  ### Install GO
+
+ENV GOTOOLCHAIN=local
+
+ENV GOPATH=/config/go
+ENV GOCACHE=/tmp/go-build
+ENV PATH=/usr/local/go/bin:$GOPATH/bin:$PATH
+
+ENV PATH=/usr/local/go/bin:$PATH
+
+ARG GO_VERSION
+ARG TARGETARCH
+
+USER root
+
+RUN set -eux; \
+    url="https://dl.google.com/go/go${GO_VERSION}.linux-${TARGETARCH}.tar.gz"; \
+    wget -O go.tgz "$url"; \
+    wget -O go.tgz.asc "$url.asc"; \
+    GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; \
+    wget -O go.gpg https://dl.google.com/linux/linux_signing_key.pub; \
+    gpg --import go.gpg; \
+    gpg --batch --verify go.tgz.asc go.tgz; \
+    rm -rf "$GNUPGHOME" go.tgz.asc go.gpg; \
+    tar -C /usr/local -xzf go.tgz; \
+    rm go.tgz; \
+    mkdir -p /target/usr/local; \
+    mv /usr/local/go /target/usr/local/go; \
+    ln -svfT /target/usr/local/go /usr/local/go; \
+    go version; \
+    apt-get purge -y --auto-remove gnupg; \
+    rm -rf /var/lib/apt/lists/*
+
+# Fix /config permission issues
+RUN install -d -o apps -g apps /config
 
 # Use a safe non-root user
 # Note: nobody:nogroup does not map to the same uid:gid on every (host/share) distro!
@@ -146,7 +246,7 @@ USER apps
 COPY --chmod=0755 . /
 
 # Copy unrar binary from LinuxServer image
-COPY --from=ghcr.io/linuxserver/unrar:latest@sha256:48c0ce2609bb3c35764956bbd9395e95b177421e3c74b3628c3676029f24f2e0 /usr/bin/unrar-ubuntu /usr/bin/unrar
+COPY --from=ghcr.io/linuxserver/unrar:latest@sha256:9f1d78bb7c2439ae5938f73c294b17dbc2b9f61b8260eae91bd0a004c1de2198 /usr/bin/unrar-ubuntu /usr/bin/unrar
 
 #Copy root files
 COPY --chmod=0775 . /
@@ -154,7 +254,7 @@ COPY --chmod=0775  container-test.yaml /container-test.yaml
 
 WORKDIR /config
 
-HEALTHCHECK CMD ["/healthcheck.sh"]
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/healthcheck.sh"]
 
 # PID 1 with tini, handoff to entrypoint
 ENTRYPOINT ["/usr/bin/tini", "--", "/entrypoint.sh"]

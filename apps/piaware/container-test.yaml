@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The test runs without an RTL-SDR dongle, so start.sh runs dump1090-fa in network-only mode.
+timeoutSeconds: 120
+tcp:
+  - port: '8080'
+  - port: '30003'
+  - port: '30005'
+http:
+  - port: '8080'
+    path: /
+filePaths:
+  - /start.sh
+  - /usr/local/bin/dump1090-fa

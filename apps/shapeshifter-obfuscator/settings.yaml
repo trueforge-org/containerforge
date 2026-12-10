@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://github.com/OperatorFoundation/shapeshifter-dispatcher"
+ports:
+  - port: 2222
+    protocol: tcp
+    required: true
+env:
+  - name: TZ
+    default: "Etc/UTC"
+    required: false
+  # PLACEHOLDER: replace with your own secret. Used as the shadow transport password.
+  - name: SHADOW_PASSWORD
+    default: "PLACEHOLDER-change-me"
+    required: true
+  - name: SHADOW_CIPHER
+    default: "DarkStar"
+    required: false
+volumes:
+  - path: /config
+    required: true
+dependencies: []

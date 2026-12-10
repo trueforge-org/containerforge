@@ -1,6 +1,8 @@
 ---
-description: "Standardised build, run, and test protocol for all ContainerForge agents and AI runners. Per-container loop: build → fix → run → parse logs → fix → test → fix. Defines log-success criteria and the narrow exception for database-dependent apps. Applies to any work touching apps/<app>/."
+description: "Standardised build, run, and test protocol for all ContainerForge agents and AI runners. Per-container loop: build → fix → run → parse logs → fix → test → fix. Defines log-success criteria and the rules for apps whose container tests CI skips (hard dependencies or requires-kubernetes). Applies to any work touching apps/<app>/."
 applyTo: "apps/**"
+paths:
+  - "apps/**"
 ---
 
 # Build, Run & Test Protocol (apps/**)
@@ -44,16 +46,18 @@ docker buildx bake --set image-local.platform=linux/amd64 image-local
 
 ### 3. Run and parse logs
 ```sh
-docker run --rm -d --name <app>-probe --read-only --tmpfs /tmp \
+docker run --rm -d --name <app>-probe --read-only --tmpfs /tmp:rw,exec \
   -v <app>-probe-config:/config <image>:<version>
 docker logs -f <app>-probe   # tail until idle / startup complete
 ```
+- `/tmp` must be mounted with `rw,exec`. A plain `--tmpfs /tmp` is `noexec`, so bundled runtimes that load shared objects or native modules from `/tmp` (Mono, Node native addons) fail with "failed to map segment". Keep the probe on that mount so it matches how the image runs.
 - **Pass criterion ("indicates success"):** ALL of:
   1. Container is still running after a reasonable startup window (process did not exit).
   2. Logs contain at least one positive readiness signal — e.g. `listening on`, `ready`, `started`, `serving HTTP`, `database connection established`, app's documented "ready" line, or the declared port is open (`ss -ltn` / TCP probe).
   3. Logs contain **no** fatal/critical errors, no repeated stack traces, no "exiting" / "shutting down" lines that aren't part of normal idle behavior.
 - **Fail action:** capture the first ~100 log lines, diagnose, fix the real cause inside `apps/<app>/` (commonly `start.sh` seeding, env defaults, `/config` first-run logic, read-only-rootfs writes), then retry from step 1.
-- **Always test empty-`/config` startup.** Use a fresh named volume per round; remove it between rounds.
+- **`/config` MUST be a mounted, read-write volume in every test run.** Always pass `-v <app>-probe-config:/config` (a named volume, read-write). Never rely on the image's own `/config` directory, and never run a probe without this mount, since the app writes its state there.
+- **Always test empty-`/config` startup.** `/config` is empty at container start. Use a fresh named volume per round; remove it between rounds.
 - **Cleanup:** `docker rm -f <app>-probe; docker volume rm <app>-probe-config`.
 
 ### 4. Test suite
@@ -68,24 +72,17 @@ If `forgetool` is unavailable locally, run the container per step 3 and validate
 - **Pass:** all assertions pass.
 - **Fail:** fix the real cause. Never weaken an existing assertion. Retry from step 1 if the fix touched build artifacts, otherwise retry from step 3.
 
-## Database-dependent apps (narrow exception)
+## Apps with hard dependencies or requires-kubernetes (CI skips container tests)
 
-Some apps cannot fully self-test in a single container because they require an external database (postgresql, mariadb, valkey, etc.) declared under `dependencies:` / `opt_dependencies:` in `settings.yaml`. The exception below applies **only** to apps that meet ALL of:
-- Have a hard `dependencies:` entry on a database service, AND
-- Will not start (or will fail health) without that DB in the same network, AND
-- Are not feasible to wire up to a sidecar DB inside `container-test.yaml` with the available primitives.
+An app whose `settings.yaml` has a non-empty `dependencies:` list (for example postgresql, mariadb, valkey), or `requires-kubernetes: true`, cannot run its container tests on plain docker. `.github/workflows/app-builder.yaml` skips the container test run for these apps (plan job, step "Check Whether Container Tests Can Run"). `opt_dependencies:` never causes a skip.
 
 For these apps:
 
-1. **Step 3 (run + log parse) is mandatory and must indicate success** as defined above. The container is allowed to log "waiting for database" / connection-retry messages — that counts as a positive readiness signal **only** when paired with the process staying alive and no fatal exit.
-2. `container-test.yaml` MAY use minimal smoke assertions instead of full functional probes — for example: process is running, declared port is open, expected binary/file exists, startup-banner line appears in logs. These are still **real** assertions, just narrower in scope.
-3. You MUST NOT:
-   - Replace assertions with no-op / always-true checks.
-   - Disable test execution.
-   - Mark a test as skipped without an assertion the schema accepts.
-4. Add a brief comment in `container-test.yaml` near the narrowed assertions noting the DB dependency, e.g. `# narrowed: requires external <dep>; full functional test not feasible in single-container suite`.
+1. **Steps 1 and 2 (bake print, image build) are still mandatory.**
+2. Keep `container-test.yaml` as it is. Never weaken, remove or no-op an assertion to get a local run to pass.
+3. If a local run in step 3 fails only because the dependency or the cluster is missing, record that failure reason in the PR instead of changing the test. Any other failure is a real defect and goes through the normal loop.
 
-If the app does not meet all three criteria above, this exception does not apply — write proper functional tests.
+For all other apps, write proper functional tests as before.
 
 ## Failure classification (when triggered by CI)
 
@@ -112,8 +109,8 @@ When working on an existing PR branch:
 
 1. `docker buildx bake --print` exits 0.
 2. `image-local` build succeeds.
-3. Container starts on `--read-only --tmpfs /tmp` with an **empty** `/config` volume, and logs indicate success per step 3.
+3. Container starts on `--read-only --tmpfs /tmp:rw,exec` with an **empty** `/config` volume, and logs indicate success per step 3.
 4. `container-test.yaml` assertions all pass via the same mechanism CI uses.
-5. No assertion was weakened; any DB-dep narrowing is annotated and justified.
+5. No assertion was weakened.
 6. Scratch containers/volumes were cleaned up.
 7. (PR mode) The fix is committed and pushed in its own per-app commit.

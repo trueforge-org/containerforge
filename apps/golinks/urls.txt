@@ -1,0 +1,18 @@
+# REQUIRED (always fetch, one file each: truecharts-*.md, dockerhub-*.md)
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/golinks/values.yaml
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/golinks/Chart.yaml
+# OTHER sources
+https://api.github.com/repos/prologic/golinks
+https://git.mills.io/api/v1/repos/prologic/golinks/releases?limit=3
+https://git.mills.io/prologic/golinks
+https://git.mills.io/prologic/golinks/raw/branch/master/.dockerfiles/start.sh
+https://git.mills.io/prologic/golinks/raw/branch/master/Dockerfile
+https://git.mills.io/prologic/golinks/raw/branch/master/LICENSE
+https://git.mills.io/prologic/golinks/raw/branch/master/Makefile
+https://git.mills.io/prologic/golinks/raw/branch/master/go.mod
+https://git.mills.io/prologic/golinks/raw/branch/master/main.go
+https://github.com/nicholaswilde/docker-golinks
+https://github.com/nicholaswilde/docker-golinks/blob/bea20bc/Dockerfile
+https://github.com/prologic/golinks
+https://suggestqueries.google.com/complete/search?client=firefox&q=%s
+https://www.google.com/search?q=%s&btnK

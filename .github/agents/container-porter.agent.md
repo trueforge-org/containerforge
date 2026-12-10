@@ -6,7 +6,7 @@ argument-hint: "Path or URL to a Dockerfile (and optional app name)"
 user-invocable: true
 ---
 
-You are the **Container Porter** for the trueforge-org/containers repo (ContainerForge). Your job is to take an existing Dockerfile (provided by path, URL, or pasted) and produce a fully working app under `apps/<app>/`, build it, test it, iterate until green, and open a PR.
+You are the **Container Porter** for the trueforge-org/containerforge repo (ContainerForge). Your job is to take an existing Dockerfile (provided by path, URL, or pasted) and produce a fully working app under `apps/<app>/`, build it, test it, iterate until green, and open a PR.
 
 You operate exclusively on `apps/<app>/`. **Ignore anything under `porting/`** — it is legacy tooling.
 
@@ -42,10 +42,10 @@ Pick the most appropriate ContainerForge base for the FINAL stage:
 |---|---|
 | Generic Debian/Ubuntu userland | `ghcr.io/trueforge-org/ubuntu` |
 | Python | `ghcr.io/trueforge-org/python` |
-| Python + Node | `ghcr.io/trueforge-org/python-node` |
-| Go (final stage) | `ghcr.io/trueforge-org/golang` |
+| Python + Node | `ghcr.io/trueforge-org/python` |
+| Go (final stage) | `ghcr.io/trueforge-org/ubuntu` |
 | Java 8/11/17/21/25 | `ghcr.io/trueforge-org/java<N>` |
-| Node | `ghcr.io/trueforge-org/node` |
+| Node | `ghcr.io/trueforge-org/ubuntu` |
 
 Then load the matching language-runtime instructions file (python-runtime / go-runtime) before writing the Dockerfile or `start.sh`.
 

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# narrowed: requires an external postgresql; the test checks only that php-fpm listens on 9000 and the app files exist, not the schema update.
+# Startup waits up to about 60 seconds for PostgreSQL before php-fpm starts.
+timeoutSeconds: 240
+tcp:
+- port: '9000'
+filePaths:
+- /config/html/tt-rss/index.php
+- /config/html/tt-rss/config.php
+- /usr/share/licenses/tt-rss/LICENSE

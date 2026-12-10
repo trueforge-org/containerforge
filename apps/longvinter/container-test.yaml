@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The main process downloads the ~2 GB game from Steam and listens on UDP only, so the main runner is off.
+# Assert the installed tools with a one-shot runner instead.
+timeoutSeconds: 240
+mainRunner:
+  enabled: false
+
+runners:
+- entrypoint: ls /start.sh /usr/local/share/steamcmd/steamcmd.sh
+  expectedOutput: /usr/local/share/steamcmd/steamcmd.sh

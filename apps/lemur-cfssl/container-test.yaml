@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 180
+tcp:
+- port: '8888'
+filePaths:
+- /usr/local/bin/cfssl
+- /usr/local/bin/cfssljson
+- /app/venv/bin/lemur
+- /app/venv/bin/gunicorn
+- /defaults/lemur.conf.py
+- /defaults/cfssl/ca-config.json
+- /defaults/cfssl/ca-csr.json
+runners:
+- entrypoint: cfssl version
+- entrypoint: /app/venv/bin/lemur --help

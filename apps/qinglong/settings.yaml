@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://github.com/whyour/qinglong"
+ports:
+  - port: 5700
+    protocol: tcp
+    required: true
+# because start.sh does not run the upstream entrypoint. Add them back only once start.sh reads them.
+env: []
+volumes:
+  - path: /config
+    required: true
+dependencies: []

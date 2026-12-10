@@ -1,0 +1,13 @@
+# REQUIRED (always fetch, one file each: truecharts-*.md, dockerhub-*.md)
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/pgadmin/values.yaml
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/pgadmin/Chart.yaml
+https://hub.docker.com/v2/repositories/dpage/pgadmin4/
+https://hub.docker.com/v2/repositories/dpage/pgadmin4/tags?page_size=10
+# OTHER sources
+https://api.github.com/repos/pgadmin-org/pgadmin4
+https://github.com/pgadmin-org/pgadmin4
+https://github.com/pgadmin-org/pgadmin4/blob/REL-9_19/Dockerfile
+https://pypi.org/pypi/pgadmin4/json
+https://raw.githubusercontent.com/pgadmin-org/pgadmin4/REL-9_19/Dockerfile
+https://www.pgadmin.org
+https://www.pgadmin.org/docs

@@ -1,5 +1,5 @@
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 # set version label
 ARG VERSION
@@ -26,22 +26,10 @@ RUN \
   mkdir -p /app/www/public && \
   curl -fso \
     /tmp/projectsend.zip -L \
-    "https://github.com/projectsend/projectsend/releases/download/${VERSION}/projectsend-${VERSION}.zip" || \
-  curl -fso \
-    /tmp/projectsend.zip -L \
-    "https://github.com/projectsend/projectsend/releases/download/${VERSION}/projectsend.zip" && \
+    "https://github.com/projectsend/projectsend/releases/download/${VERSION}/projectsend-${VERSION#v}.zip" && \
   unzip \
     /tmp/projectsend.zip -d \
     /app/www/public && \
-  mv /app/www/public/upload /defaults/ && \
-  echo "**** download default lang files ****" && \
-  mkdir -p /defaults/lang && \
-  curl -fso \
-    /defaults/lang/en.mo -L \
-    "https://raw.githubusercontent.com/projectsend/projectsend/refs/heads/develop/templates/default/lang/en.mo" && \
-  curl -fso \
-    /defaults/lang/en.po -L \
-    "https://raw.githubusercontent.com/projectsend/projectsend/refs/heads/develop/templates/default/lang/en.po" && \
   echo "**** cleanup ****" && \
     rm -rf \
     /tmp/*

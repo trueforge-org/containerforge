@@ -1,0 +1,10 @@
+# REQUIRED (always fetch, one file each: truecharts-*.md, dockerhub-*.md)
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/xteve/values.yaml
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/xteve/Chart.yaml
+# OTHER sources
+https://github.com/k8s-at-home/container-images
+https://github.com/xteve-project/xTeVe
+https://github.com/xteve-project/xTeVe-Documentation/blob/master/en/configuration.md
+https://github.com/xteve-project/xTeVe-Downloads
+https://github.com/xteve-project/xTeVe-Downloads/blob/master/info.json
+https://raw.githubusercontent.com/xteve-project/xTeVe/master/LICENSE

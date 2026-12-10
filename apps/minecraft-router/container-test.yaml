@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 30
+tcp:
+- port: '25565'
+filePaths:
+- /app/mc-router
+- /start.sh
+- /usr/share/licenses/minecraft-router/LICENSE

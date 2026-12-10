@@ -1,0 +1,47 @@
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
+
+ARG VERSION
+ARG BUILD
+ARG TARGETARCH
+USER root
+
+# sha256 from the GitHub release asset digests for v13.3.2, matched against the downloaded .deb files.
+RUN echo "*** Downloading Grafana OSS ${VERSION} ***" && \
+  case "${TARGETARCH}" in \
+    amd64) GRAFANA_SHA256="ab62d8122404cc7510778d4f1c8cd7e8414b95f781a7a3d13f89f07ebb9382a6" ;; \
+    arm64) GRAFANA_SHA256="23b7e3c971c7f1dc81f6dcd9d9d846da11718416ec4f76396f26d8e613fcbcb7" ;; \
+    *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
+  esac && \
+  curl -fL -o \
+    /tmp/grafana.deb \
+    "https://github.com/grafana/grafana/releases/download/v${VERSION}/grafana_${VERSION}_${BUILD}_linux_${TARGETARCH}.deb" && \
+  echo "${GRAFANA_SHA256}  /tmp/grafana.deb" | sha256sum -c - && \
+  dpkg-deb -x /tmp/grafana.deb /tmp/grafana-root && \
+  rm /tmp/grafana.deb
+
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+
+ARG VERSION
+USER root
+
+COPY --from=build /tmp/grafana-root/usr/share/grafana /app/grafana
+COPY --from=build /tmp/grafana-root/etc/grafana /etc/grafana
+COPY --from=build /tmp/grafana-root/usr/share/grafana/conf/sample.ini /etc/grafana/grafana.ini
+
+ENV \
+  GF_PATHS_CONFIG=/etc/grafana/grafana.ini \
+  GF_PATHS_HOME=/app/grafana \
+  GF_PATHS_DATA=/config/data \
+  GF_PATHS_LOGS=/config/log \
+  GF_PATHS_PLUGINS=/config/plugins \
+  GF_PATHS_PROVISIONING=/etc/grafana/provisioning \
+  PATH=/app/grafana/bin:$PATH
+
+USER apps
+COPY --chmod=0755 . /
+
+EXPOSE 3000
+
+VOLUME /config
+
+WORKDIR /config

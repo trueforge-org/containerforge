@@ -1,6 +1,6 @@
 
 
-FROM ghcr.io/trueforge-org/devcontainer:4.1.1@sha256:712f7f473a88d81bd4129827187fc46bee90a44c265ebd57031c876fe863e01e
+FROM ghcr.io/trueforge-org/devcontainer:4.1.1@sha256:d661201ab8d6fad615551858d7c5f6547355b0df763a2c1211d4df0688a7c837
 
 USER root
 
@@ -24,9 +24,9 @@ RUN groupadd docker --gid 123 \
     && usermod -aG docker apps \
     && echo "%sudo   ALL=(ALL:ALL) NOPASSWD:ALL" > /etc/sudoers \
     && echo "Defaults env_keep += \"DEBIAN_FRONTEND\"" >> /etc/sudoers \
-    mkdir -p /home/runner /config /config/helm /go /config/go /tmp/go \
-    chown -R apps:docker /home/runner /config /config/helm /go /tmp/go /config/go \
-    chmod -R 777 /home/runner /config /config/helm /go /tmp/go /config/go
+    && mkdir -p /home/runner /config /config/helm /go /config/go /tmp/go \
+    && chown -R apps:docker /home/runner /config /config/helm /go /tmp/go /config/go \
+    && chmod -R 777 /home/runner /config /config/helm /go /tmp/go /config/go
 
 WORKDIR /home/runner
 
