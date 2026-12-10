@@ -5,12 +5,6 @@ ports:
   - port: 6800
     protocol: tcp
     required: false
-  - port: 6888
-    protocol: tcp
-    required: false
-  - port: 6888
-    protocol: udp
-    required: false
 env:
   - name: RPC_PORT
     default: "6800"
