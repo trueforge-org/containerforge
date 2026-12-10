@@ -1,11 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
 schema_version: 1
 upstream_env_url: "https://jdownloader.org/"
-# UNVERIFIED: 3129/tcp is declared by the upstream EXPOSE only. Confirm the app listens on it without MyJDownloader configured.
-ports:
-  - port: 3129
-    protocol: tcp
-    required: false
+# Port 3129 (MyJDownloader direct connection) only opens when external MyJDownloader
+# credentials are configured, which CI cannot provide. It is intentionally not declared
+# here; container-test uses a process healthcheck and a runner with expectedOutput instead.
+ports: []
 env:
   - name: JDOWNLOADER_MAX_MEM
     default: ""

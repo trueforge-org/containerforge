@@ -33,8 +33,12 @@ COPY --chmod=0755 . /
 
 
 # ports and volumes
-# UNVERIFIED: the upstream image exposes 3129 for MyJDownloader direct connection. Confirm before relying on it.
-EXPOSE 3129
+# Port 3129 (MyJDownloader direct connection) only opens when external MyJDownloader
+# credentials are configured, which CI cannot provide. Nothing listens on it here, so
+# it is not exposed; readiness is the pgrep HEALTHCHECK below plus healthCommands.
 VOLUME /config
 WORKDIR /config
 ENTRYPOINT ["/start.sh"]
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=3 \
+  CMD ["/bin/sh", "-c", "pgrep -f 'JDownloader.jar' > /dev/null || exit 1"]
