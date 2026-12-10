@@ -49,6 +49,8 @@ RUN \
 USER apps
 COPY --chmod=0755 . /
 
+HEALTHCHECK CMD ["/healthcheck.sh"]
+
 EXPOSE 3483/tcp 3483/udp 9000/tcp 9090/tcp
 
 VOLUME /config

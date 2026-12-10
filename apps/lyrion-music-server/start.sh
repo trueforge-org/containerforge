@@ -12,4 +12,5 @@ exec perl /app/lyrion-music-server/slimserver.pl \
   --prefsdir /config/prefs \
   --logdir /config/logs \
   --cachedir /tmp/lms-cache \
-  --httpport "${HTTP_PORT:-9000}"
+  --httpport "${HTTP_PORT:-9000}" \
+  --cliport "${CLI_PORT:-9090}"
