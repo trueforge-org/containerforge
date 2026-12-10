@@ -62,4 +62,13 @@ env:
     required: false
 volumes:
   - path: /config
-    required: true
+    required: false
+cap_add:
+  - CHOWN
+  - DAC_OVERRIDE
+  - NET_ADMIN
+  - SETGID
+  - SETUID
+compose:
+  devices:
+    - /dev/net/tun:/dev/net/tun
