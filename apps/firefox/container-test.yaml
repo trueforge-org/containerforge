@@ -1,7 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
 # Firefox is a desktop browser; it does not open a listening TCP port, so
-# there are no tcp/http probes here. Assert file presence instead.
+# there are no tcp/http probes here. Assert file presence and that the
+# binary runs.
 timeoutSeconds: 120
 filePaths:
 - /app/firefox/firefox
+runners:
+- entrypoint: /app/firefox/firefox
+  cmd: --version
+  expectedOutput: Mozilla Firefox 161.0
+  exitCode: 0
