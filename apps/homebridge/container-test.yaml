@@ -5,4 +5,4 @@ tcp:
 - port: '8581'
 filePaths:
 - /usr/share/licenses/homebridge/NOTICE
-- /config
+- /config/config.json
