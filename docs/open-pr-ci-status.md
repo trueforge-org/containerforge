@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-08) from `gh p
 | success - Weak | 0 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 1 |
-| retry | 82 |
+| retry | 84 |
 | failed - build | 6 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 12 |
 | success - pending log review | 0 |
-| failed - run | 69 |
+| failed - run | 67 |
 | failed - test | 7 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -633,6 +633,8 @@ Refreshed 2026-12-08 from the ci5 fix run. PRs listed here were processed: a fix
 | #5736 | docker | retry | Fix pushed 2026-12-08 (fd58f9572...): Rebased docker PR #5736 onto origin/main (HEAD changed e6903e251 -> fd58f957) and force-with-lease pushed to feat/docker-from-drafts; no code changes made per CI re-run instructions. Post-push lint: n/a: no code change. CI: waiting for the run on the new head. |
 | #5738 | docuseal | retry | Fix pushed 2026-12-08 (55489e66b): pdfium from the docusealco fork, repointed to glibc with patchelf. Post-push lint: pass. CI: green on 55489e66b: Build amd64/arm64 pass, Validate container-test pass. |
 | #5741 | ecodms | retry | Fix pushed 2026-12-08 (abba41e68): dropped the 8180 port and probe, pg_isready -U postgres, http 8080/ expects 404. Post-push lint: pass. CI: green on abba41e68: Build Success pass. |
+| #5643 | dashy | retry | Fix pushed 2026-12-08 (b82288420...): CI container test failed because container-test.yaml asserted test -f /app/dashy/dist, but dist is a directory so test -f returned non-zero and the readiness wait timed out. Changed the filePaths entry to /app/dashy/dist/index.html, which verifies the same frontend build output is present without weakening the assertion. Image builds, starts healthy with empty /config, and every container-test.yaml assertion passe. Verified: ['tcp 8080 pass', 'http GET / on 8080 returns 200', 'filePaths /app/dashy/server.js is a file', 'filePaths /app/dashy/dist/index.html is a file', 'container health = healthy', 'startup logs: Dashy 4.10.0 listening, no fatal errors', 'lint_container_tests.py: 0 schema errors, 0 new findings', 'had. Arch tested: amd64. Post-push lint: n/a. CI: Prepare pass; Validate container-test.yaml pass; Build dashy / Plan pass; Build (linux/amd64) pass; Build (linux/arm64) pass; Merge pass; Test fork skipped; Test (linux/amd64) pass; Test (linux/arm64) pass; Publish skipped; Gate pass; At. Not tested: Tests run on plain docker. arm64 run not tested locally (CI ran arm64 build+test, both green). TEST_MODE was never set; it remains OFF per app defaults and nothing in the PR enables it. Image starts locally with empty /config verified before pushing. |
+| #5849 | mysql-workbench | retry | Fix pushed 2026-12-08 (8402cb0a2): mysql-workbench is a desktop GUI app; start.sh exited with code 1 when no DISPLAY or WAYLAND_DISPLAY was set, causing CI's headless container start to fail the health wait. Fixed by installing xvfb in the Dockerfile and running mysql-workbench under xvfb-run when no real display is provided (falling back to the real DISPLAY otherwise). Removed the non-listening tcp:3001 probe from container-test.yaml/settings.yaml. Verified: ['Dockerfile installs xvfb alongside the Oracle deb', 'start.sh runs mysql-workbench under xvfb-run headlessly', 'container-test.yaml uses healthCommands (test -x /usr/bin/mysql-workbench) and filePaths', 'container-test.yaml lint passes (trivial-only resolved)', 'CI: Plan pass, Build amd64 pass,. Arch tested: amd64. Post-push lint: n/a. CI: Build mysql-workbench / Plan pass; Build mysql-workbench / Build (linux/amd64) pass; Build mysql-workbench / Test (linux/amd64) pass; Build mysql-workbench / Gate pass; Build mysql-workbench / Build Success pass; Validate container-test. Not tested: Local docker build/run could not be performed in this sandbox (docker commands timed out). Container test is functionally narrowed: mysql-workbench opens no listening port headlessly (it's a GUI under Xvfb), so assertions cover binary existence/executability via healthCommands and filePaths, not . |
 
 ## closed (not merged)
 
@@ -689,10 +691,8 @@ The app does not run: its own container logs show it fails to start or exits, so
 - #5893 feat(neverwinternights-ee): add neverwinternights-ee image — failing: Build Success, Gate, Test (linux/amd64) — container exited with code 1 during startup — run (high): neverwinternights-ee: server binary not packaged in this draft; container exited code 1
 - #5882 krusader (head 52580fbdc) — failing: Build krusader / Test (linux/amd64); Build krusader / Test (linux/arm64) — [Build / Test (linux/amd64)] container not ready: file wait test -f /usr/share/novnc, context deadline exceeded (startupTimeout 4m)
 - #5427 fossil (head 0c060aefa) — failing: Build fossil / Test (linux/amd64); Build fossil / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: container exited with code (startup timeout 2m)
-- #5643 dashy (head 19734336b) — failing: Build dashy / Test (linux/amd64); Build dashy / Test (linux/arm64) — [Build / Test (linux/amd64)] file wait test -f /app/dashy/dist never succeeded, context deadline exceeded
 - #5674 muse (head 3832da5bd) — failing: Build muse / Test (linux/amd64); Build muse / Test (linux/arm64) — [Build / Test (linux/amd64)] health wait docker healthcheck: container exited with code 1 after 41s
 - #5734 deepstack (head 14fcadad6) — failing: Build deepstack / Test (linux/amd64) — [Build / Test (linux/amd64)] health wait docker healthcheck: context deadline exceeded (startup timeout 6m)
-- #5849 mysql-workbench (head d163b00f3) — failing: Build mysql-workbench / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/3] health wait docker healthcheck: container exited with code 1
 - #5470 sdtd (head 4c6b4f135) — failing: Build sdtd / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/6] health wait docker healthcheck: context deadline exceeded
 - #5428 garrysmod (head 1fab80d7b) — failing: Build garrysmod / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/5] health wait docker healthcheck: context deadline exceeded
 - #5418 dayofdefeatsource (head adbe5694c) — failing: Build dayofdefeatsource / Test (linux/amd64) — Test (linux/amd64) container startup/readiness failed: start container: started hook: wait until ready: wait[1/5] health wait docker healthcheck: context deadline exceeded
