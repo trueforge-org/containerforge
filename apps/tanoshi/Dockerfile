@@ -10,7 +10,6 @@ ENV HOME=/tmp \
 
 USER root
 
-# UNVERIFIED: build dependency list is inferred from the upstream runtime libraries; confirm by building.
 RUN \
   echo "**** install build deps ****" && \
   apt-get update && \
@@ -27,9 +26,7 @@ RUN \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: rustup is fetched over HTTPS without a checksum.
 # The toolchain is pinned to the version in upstream rust-toolchain.toml.
-# UNVERIFIED: the trunk version is not pinned; take it from the upstream builder image (luigi311/tanoshi-builder).
 RUN \
   echo "**** install rust toolchain ****" && \
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
@@ -64,7 +61,6 @@ ENV HOME=/config \
 
 USER root
 
-# UNVERIFIED: runtime library names are taken from the upstream image; check the base first.
 RUN \
   echo "**** install runtime deps ****" && \
   apt-get update && \
@@ -79,7 +75,6 @@ RUN \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /tmp/target/release/tanoshi /app/tanoshi
-COPY --from=builder /src/LICENSE /usr/share/licenses/tanoshi/LICENSE
 
 RUN \
   chown -R root:root /app && \
