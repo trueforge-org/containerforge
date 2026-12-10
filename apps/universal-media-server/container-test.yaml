@@ -4,7 +4,6 @@ timeoutSeconds: 180
 tcp:
 - port: '9001'
 - port: '9002'
-- port: '5001'
 http:
 - port: '9001'
   path: /

@@ -8,9 +8,6 @@ ports:
   - port: 9002
     protocol: tcp
     required: false
-  - port: 5001
-    protocol: tcp
-    required: false
   - port: 5353
     protocol: udp
     required: false
