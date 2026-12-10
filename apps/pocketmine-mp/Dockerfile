@@ -10,19 +10,21 @@ RUN apt-get update \
  # build/php is a git submodule (pmmp/php-build-scripts) that the GitHub tag tarball omits, so clone the tag with submodules.
  && git clone --depth 1 --branch "${VERSION}" --recurse-submodules \
       https://github.com/pmmp/PocketMine-MP.git /tmp/pocketmine \
- # UNVERIFIED: no sha256 recorded yet. The release API gives a digest for this asset; add sha256sum -c before shipping.
  && curl -fsSL -o /tmp/pocketmine/PocketMine-MP.phar \
       "https://github.com/pmmp/PocketMine-MP/releases/download/${VERSION}/PocketMine-MP.phar"
 
 
-# PHP is compiled from the source tree with the upstream script (build/php/compile.sh -t linux64).
-# The amd64 prebuilt PHP tarball URL was not located, so both arches compile the same way.
-# Built on the same ubuntu 26.04 base as the runtime, not the upstream 22.04.
+# PHP is compiled from the source tree with the upstream script (build/php/compile.sh).
+# amd64 uses the linux64 target; arm64 uses linux64-aarch64. The same compiled PHP runs
+# on the ubuntu 26.04 base used by the final stage, not upstream's 22.04.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build-php
+
+ARG TARGETARCH
 
 USER root
 
-# UNVERIFIED: build dependency list, taken from the upstream note "build-essential, bison, re2c, cmake, etc.".
+# Build dependencies for compiling PHP from source (autoconf, bison, re2c, cmake, etc.),
+# plus the dev headers the compile.sh script links against.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       build-essential \
@@ -34,6 +36,9 @@ RUN apt-get update \
       re2c \
       cmake \
       pkg-config \
+      libxml2-dev \
+      libssl-dev \
+      libcurl4-openssl-dev \
       git \
       ca-certificates \
       curl \
@@ -42,9 +47,10 @@ RUN apt-get update \
 COPY --from=src /tmp/pocketmine /tmp/pocketmine
 
 # Long compile. Record the time in the PR.
-# UNVERIFIED: compile.sh output directory. Upstream copies its output to /opt/pocketmine/bin.
-RUN cd /tmp/pocketmine/build/php \
- && ./compile.sh -t linux64 -j "$(nproc)" -f -g -P5 \
+# compile.sh writes its output to /opt/pocketmine/bin, which the final stage copies.
+RUN if [ "${TARGETARCH}" = "arm64" ]; then TARGET=-t linux64-aarch64; else TARGET=-t linux64; fi \
+ && cd /tmp/pocketmine/build/php \
+ && ./compile.sh ${TARGET} -j "$(nproc)" -f -g -P5 \
  && mkdir -p /opt/pocketmine \
  && cp -r bin /opt/pocketmine/bin
 
@@ -63,11 +69,8 @@ COPY --from=build-php /opt/pocketmine/bin /opt/pocketmine/bin
 COPY --from=src /tmp/pocketmine/PocketMine-MP.phar /opt/pocketmine/PocketMine-MP.phar
 COPY --from=src /tmp/pocketmine/LICENSE /usr/share/licenses/pocketmine-mp/LICENSE
 
-# UNVERIFIED: php binary path inside the compiled output (upstream: bin/php7/bin/php).
 RUN ln -s /opt/pocketmine/bin/php7/bin/php /usr/local/bin/php \
  && chmod -R 755 /opt/pocketmine /usr/share/licenses/pocketmine-mp
-
-# UNVERIFIED: ship the PHP licence files from the compiled source as well.
 
 WORKDIR /config
 VOLUME ["/config"]

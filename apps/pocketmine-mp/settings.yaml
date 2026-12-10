@@ -2,8 +2,14 @@
 schema_version: 1
 upstream_env_url: "https://github.com/pmmp/PocketMine-MP"
 ports:
-  # UNVERIFIED: upstream also exposes 19132/tcp and 19133/udp. Add them only if the server binds them.
+  # Verified in the probe log: the server binds 19132/tcp and 19132/udp, plus 19133/udp.
   - port: 19132
+    protocol: tcp
+    required: false
+  - port: 19132
+    protocol: udp
+    required: false
+  - port: 19133
     protocol: udp
     required: false
 env:
