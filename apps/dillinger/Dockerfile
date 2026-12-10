@@ -9,8 +9,6 @@ ENV NODE_ENV=production \
   HOME=/tmp \
   NPM_CONFIG_CACHE=/tmp/.npm
 
-# UNVERIFIED: the plan's Express `app.js` launch and engines.node 14 must be checked against the v3.39.1 package.json
-# (the upstream README describes a Next.js app). Chromium is not installed, so PDF export is off.
 RUN echo "**** install dillinger ****" && \
   mkdir -p /app/dillinger && \
   curl -fL "https://github.com/joemccann/dillinger/archive/refs/tags/v${VERSION}.tar.gz" | \
@@ -32,6 +30,7 @@ RUN echo "**** install dillinger ****" && \
 
 USER apps
 COPY --chmod=0755 . /
+HEALTHCHECK CMD ["/healthcheck.sh"]
 
 ENV PORT=8080 \
   BIND_ADDRESS=0.0.0.0
