@@ -37,3 +37,4 @@ COPY --chmod=0755 . /
 
 EXPOSE 8443 8000
 VOLUME /config
+HEALTHCHECK CMD ["/healthcheck.sh"]
