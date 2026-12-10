@@ -46,7 +46,8 @@ WORKDIR /src
 RUN \
   echo "**** build web frontend ****" && \
   cd crates/tanoshi-web && \
-  trunk build --release
+  trunk build --release && \
+  test -f dist/index.html
 
 RUN \
   echo "**** build server ****" && \
