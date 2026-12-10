@@ -9,8 +9,6 @@ USER root
 # environment variables.
 ENV HOME=/config
 
-# UNVERIFIED: no checksum is published for the JAR. The image changes whenever the vendor changes the file.
-# UNVERIFIED: headless operation. The desktop/VNC stack of the upstream GUI image is not included in this draft.
 RUN \
   echo "**** download jdownloader ****" && \
   mkdir -p \
@@ -33,12 +31,9 @@ COPY --chmod=0755 . /
 
 
 # ports and volumes
-# Port 3129 (MyJDownloader direct connection) only opens when external MyJDownloader
-# credentials are configured, which CI cannot provide. Nothing listens on it here, so
-# it is not exposed; readiness is the pgrep HEALTHCHECK below plus healthCommands.
 VOLUME /config
 WORKDIR /config
 ENTRYPOINT ["/start.sh"]
 
 HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=3 \
-  CMD ["/bin/sh", "-c", "pgrep -f 'JDownloader.jar' > /dev/null || exit 1"]
+  CMD ["/bin/sh", "-c", "pgrep -f '[J]Downloader.jar' > /dev/null || exit 1"]

@@ -1,12 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
 timeoutSeconds: 120
-# Port 3129 (MyJDownloader direct connection) only opens when external MyJDownloader
-# credentials are configured, which CI cannot provide. It is intentionally not probed;
-# the process stays up once started, so we wait on the Java process via a health command
-# and verify the JAR runs through a runner with expectedOutput.
 healthCommands:
-- command: pgrep -f "JDownloader.jar"
+- command: pgrep -f "[J]Downloader.jar"
+filePaths:
+- /app/jdownloader/JDownloader.jar
+- /start.sh
 mounts:
 - path: /config
   chmod: "755"
