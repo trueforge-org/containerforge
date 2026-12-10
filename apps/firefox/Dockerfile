@@ -9,6 +9,8 @@ ENV TITLE=Firefox \
     MOZ_CRASHREPORTER_DISABLE=1 \
     MOZ_DISABLE_AUTO_SAFE_MODE=1
 
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
 USER root
 
 # Xvfb is the display layer start.sh launches for Firefox. The base image does not ship it.
