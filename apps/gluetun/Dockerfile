@@ -165,4 +165,4 @@ EXPOSE 8000/tcp 8888/tcp 8388/tcp 8388/udp
 # gluetun manages iptables, routes and the tun device itself and must run as root
 COPY --chmod=0755 . /
 HEALTHCHECK --interval=5s --timeout=5s --start-period=10s --retries=3 CMD ["/usr/local/bin/gluetun", "healthcheck"]
-ENTRYPOINT ["/usr/local/bin/gluetun"]
+ENTRYPOINT ["/start.sh"]
