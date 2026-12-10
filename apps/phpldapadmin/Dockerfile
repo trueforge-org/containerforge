@@ -31,8 +31,6 @@ RUN mkdir -p /app/www \
     && rm -f /tmp/pla.tar.gz \
     && cd /app/www \
     && COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction \
-    && mkdir -p /usr/share/licenses/phpldapadmin \
-    && cp /app/www/LICENSE /usr/share/licenses/phpldapadmin/ \
     && rm -rf /tmp/composer /tmp/*
 
 # Let the login page render when no LDAP directory is reachable: a failed rootDSE fetch is logged instead of fatal.
