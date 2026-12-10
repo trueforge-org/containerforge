@@ -18,7 +18,6 @@ for f in guisettings.xml advancedsettings.xml; do
 done
 
 # Stock Kodi needs a display: run it on a virtual X server
-# UNVERIFIED: Xvfb as a non-root user, and whether kodi --standalone runs headless on Kodi 21
 rm -f /tmp/.X99-lock
 Xvfb :99 -screen 0 1280x720x24 -nolisten tcp >/tmp/xvfb.log 2>&1 &
 
