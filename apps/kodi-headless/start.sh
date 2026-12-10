@@ -7,7 +7,8 @@ DEFAULTS=/defaults/userdata
 echo "[kodi-headless] preparing runtime directories"
 mkdir -p "${KODI_USERDATA}" /tmp/runtime /tmp/cache
 chmod 700 /tmp/runtime
-mkdir -p -m 1777 /tmp/.X11-unix
+mkdir -p /tmp/.X11-unix
+chmod 1777 /tmp/.X11-unix
 
 # Seed config only when missing, never overwrite user state
 for f in guisettings.xml advancedsettings.xml; do
