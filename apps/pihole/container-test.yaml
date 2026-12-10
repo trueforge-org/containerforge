@@ -6,6 +6,3 @@ healthCommands:
 tcp:
 - port: '53'
 - port: '8080'
-http:
-- port: '8080'
-  path: /admin/
