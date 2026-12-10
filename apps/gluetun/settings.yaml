@@ -66,9 +66,9 @@ volumes:
 cap_add:
   - CHOWN
   - DAC_OVERRIDE
+  # gluetun creates /dev/net/tun itself when OpenVPN or userspace WireGuard
+  # needs it, so no device mapping is required (kernel WireGuard needs none)
+  - MKNOD
   - NET_ADMIN
   - SETGID
   - SETUID
-compose:
-  devices:
-    - /dev/net/tun:/dev/net/tun
