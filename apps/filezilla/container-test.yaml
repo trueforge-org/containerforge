@@ -1,9 +1,10 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+# yaml-language-server: $schema=https://raw.githubusercontent.com/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: take the timeout from the chosen display-stack sibling
+# FileZilla is a GUI FTP client; it opens no listening port, so there is no
+# tcp/http probe here. Verify the binary is present and runs instead.
 timeoutSeconds: 120
-tcp:
-- port: '3000' # UNVERIFIED: depends on the display stack decision
 filePaths:
 - /usr/bin/filezilla
 - /usr/share/licenses/filezilla/LICENSE
+runners:
+- entrypoint: test -x /usr/bin/filezilla

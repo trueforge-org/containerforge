@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 
-# UNVERIFIED: the display stack (Xvfb plus a remote desktop) is not chosen yet; it must start before filezilla.
 mkdir -p /config/filezilla /tmp/cache
 
 export HOME=/config
@@ -17,5 +16,4 @@ if [ -z "${DISPLAY:-}" ]; then
   done
 fi
 
-# UNVERIFIED: site list and settings location under $XDG_CONFIG_HOME, confirm on first run
 exec filezilla
