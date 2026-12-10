@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://github.com/itzg/docker-mc-proxy"
+ports:
+  - port: 25577
+    protocol: tcp
+    required: true
+  # Velocity (TYPE=VELOCITY) listens on 25565 instead of 25577; the image EXPOSEs it, but it is not declared here
+  # because the default BungeeCord start serves only 25577 and the test runs without environment variables.
+env:
+  - name: TYPE
+    default: "BUNGEECORD"
+    required: false
+  - name: VELOCITY_VERSION
+    default: "latest"
+    required: false
+  - name: VELOCITY_BUILD_ID
+    default: "latest"
+    required: false
+  - name: MEMORY
+    default: "512m"
+    required: false
+  - name: TZ
+    default: "Etc/UTC"
+    required: false
+volumes:
+  - path: /config
+    required: true
+dependencies: []

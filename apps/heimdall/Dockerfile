@@ -1,5 +1,5 @@
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 # set version label
 ARG VERSION
@@ -40,10 +40,27 @@ RUN \
         /tmp/heimdall.tar.gz -L \
         "https://github.com/linuxserver/Heimdall/archive/v${VERSION}.tar.gz" && \
     mkdir -p \
-        /app/www-tmp && \
+        /app/www && \
     tar xf \
         /tmp/heimdall.tar.gz -C \
-        /app/www-tmp --strip-components=1 && \
+        /app/www --strip-components=1 && \
+    cp /app/www/storage/app/searchproviders.yaml /app/www/storage/app/searchproviders.yaml.orig && \
+    echo "**** link writable state to /config and /tmp ****" && \
+    for i in \
+        storage/app/public/avatars \
+        storage/app/public/backgrounds \
+        storage/app/public/icons \
+        storage/logs \
+        app/SupportedApps \
+        database/app.sqlite \
+        .env \
+        storage/app/searchproviders.yaml; do \
+        rm -rf "/app/www/${i}" && \
+        ln -s "/config/www/$(basename "${i}")" "/app/www/${i}"; \
+    done && \
+    rm -rf /app/www/storage/framework /app/www/bootstrap/cache && \
+    ln -s /tmp/heimdall/framework /app/www/storage/framework && \
+    ln -s /tmp/heimdall/bootstrap-cache /app/www/bootstrap/cache && \
     chown -R apps:apps /app && \
     echo "**** cleanup ****" && \
     rm -rf \

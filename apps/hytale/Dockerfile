@@ -1,6 +1,6 @@
 
 
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:c52daad6dad300089f949162d041491cf70748438d50548eb438507010e168e4
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:3db5983d5bd504865ac842efb282bcbdbd286adbc116fc18645ec3c433eba44a
 ARG VENDOR
 ARG VERSION
 

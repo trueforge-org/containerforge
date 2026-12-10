@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 180
+
+# HTTPS on 5031 is on by default with a generated self-signed certificate (seen in the startup log).
+tcp:
+- port: '5030'
+- port: '5031'
+# UNVERIFIED: confirm the peer listener opens without Soulseek credentials.
+- port: '50300'
+
+http:
+- port: '5030'
+  path: /health

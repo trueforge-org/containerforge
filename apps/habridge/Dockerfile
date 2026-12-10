@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/java8:8@sha256:acefd2b436c98e8e741eba8c570d86e4e5f9b0fe06f55fc349bb1f8ec2f003d7
+FROM ghcr.io/trueforge-org/java8:8@sha256:c3b5d515a5f2658b61680bbaff4cbb4a91b386f6e6f7ccab2eaafa5b7620d3ab
 
 # set version label
 ARG VERSION

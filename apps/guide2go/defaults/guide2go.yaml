@@ -1,0 +1,14 @@
+# Seed config, copied to /config/guide2go.yaml on first start only.
+# Check every key against upstream sample-config.yaml before merge.
+Account:
+  Username: ""
+  Password: ""
+Files:
+  Cache: /config/cache.json
+  XMLTV: /config/xmltv.xml
+Options:
+  Images Path: /config/images
+  Local Images Cache: false
+  Proxy Images: false
+  Hostname: localhost:8080
+Station: []

@@ -1,0 +1,13 @@
+# Seeded into /config/appdaemon.yaml only when missing. Based on upstream conf/appdaemon.yaml.example (4.5.16).
+# No plugins by default: an unreachable Home Assistant makes the HASS plugin log connection errors forever.
+# Set HA_URL (and TOKEN) and start.sh adds the HASS plugin.
+appdaemon:
+  latitude: 0
+  longitude: 0
+  elevation: 30
+  time_zone: Europe/Berlin
+http:
+  url: http://0.0.0.0:5050
+admin:
+api:
+hadashboard:

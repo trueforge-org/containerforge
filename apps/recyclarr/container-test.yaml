@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# No ports are exposed, so there are no tcp or http probes.
+# The executable bit (0755) is set in the Dockerfile; filePaths only checks existence.
+filePaths:
+- /app/recyclarr/recyclarr
+
+# UNVERIFIED: guessed expected output for recyclarr --version; not run.
+runners:
+- entrypoint: /app/recyclarr/recyclarr
+  cmd: --version
+  expectedOutput: 8.8.1

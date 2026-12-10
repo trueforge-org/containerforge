@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+tcp:
+- port: '8080'
+http:
+- port: '8080'
+  path: /v1/health
+  statusCode: 204
+filePaths:
+- /app/signal-cli-rest-api
+- /app/signal-cli-0.14.8/bin/signal-cli

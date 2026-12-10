@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+tcp:
+- port: '5900'
+filePaths:
+- /start.sh
+- /app/tsmuxer/squashfs-root/usr/bin/tsMuxerGUI
+- /usr/share/licenses/tsmuxer/LICENSE

@@ -18,7 +18,7 @@ jobs:
       group: default
     steps:
       - name: Generate Token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
           app-id: ${{ secrets.BOT_APP_ID }}
@@ -26,7 +26,7 @@ jobs:
           owner: ${{ github.repository_owner }}
 
       - name: Run Renovate
-        uses: codex-/return-dispatch@85e564d60eaec3cc4aca885373d510cfe4bd5b19 # v4.0.1
+        uses: codex-/return-dispatch@dd352db2be5d18e1b8e1731826d4a4c394e38b5f # v4.1.0
         id: dispatch
         with:
           token: ${{ steps.app-token.outputs.token }}
@@ -38,7 +38,7 @@ jobs:
             { "autodiscoverFilter": "${{ github.event.repository.name }}" }
 
       - name: Await Renovate Completion
-        uses: Codex-/await-remote-run@bb04140a0965ec5532845d826a74dc5f075f891b # v3.0.0
+        uses: Codex-/await-remote-run@b67ab68e99bd903f2a7d4792b055e5aec5a4f4f5 # v3.2.0
         with:
           token: ${{ steps.app-token.outputs.token }}
           owner: ${{ github.repository_owner }}

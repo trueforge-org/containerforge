@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# narrowed: requires an external PostgreSQL; a full functional test is not feasible in the single-container suite.
+# start.sh exits without JWT_SECRET, SETUP_BOOTSTRAP_TOKEN and POSTGRES_PASSWORD, by design, and the test
+# cannot set env, so the main runner is disabled and the image is checked through runners and files.
+# No tcp/http probe on 3000: the server does not listen without a database. Coverage gap noted for the PR.
+timeoutSeconds: 300
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: head -n 1 /start.sh
+  expectedOutput: '#!/bin/sh'
+- entrypoint: /opt/bookorbit-python/bin/python --version
+  expectedOutput: Python 3
+filePaths:
+- /app/dist/main.js
+- /app/bin/kepubify/kepubify-linux-64bit
+- /opt/bookorbit-python/bin/python
+- /start.sh

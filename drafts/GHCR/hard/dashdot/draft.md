@@ -1,0 +1,132 @@
+# dashdot
+
+## Instructions
+
+- The container folder structure should be the same as the ones under `/app/containername`.
+- All agentic rules for these files and folders also apply to their output.
+
+## Overview
+
+- **Source**: GHCR
+- **Difficulty**: hard
+- **Chart**: dashdot
+- **Rows**: 1
+- **Hard dependency containers**: no
+- **Optional dependency containers**: no
+- **About**: one chart from `docs/project-fireball.md`, the list of container images that TrueCharts uses and ContainerForge does not have yet.
+
+## Links
+
+- **TrueCharts chart**: https://github.com/trueforge-org/truecharts/tree/master/charts/stable/dashdot
+- **Source repository**: https://github.com/MauriceNino/dashdot
+- **Documentation**: https://getdashdot.com/docs
+- **Website**: https://getdashdot.com/
+
+## Potentially relevant resources
+
+- **Container image**: https://ghcr.io/mauricenino/dashdot
+
+## Base container
+
+- **Foundation**: [ubuntu](https://github.com/trueforge-org/containerforge/tree/main/apps/ubuntu) (`ghcr.io/trueforge-org/ubuntu`), which every ContainerForge runtime image is built on
+- **Runtime image**: `ghcr.io/trueforge-org/python`
+- **Reason**: Node.js server dashboard.
+
+## Package requirements
+
+Packages the Dockerfile will most likely need, inferred from this spec. `(inferred)` marks a guess.
+
+- apt: none
+- python/pip: none
+- node/npm: dashdot app deps and build from v6.3.4 source (inferred)
+- other: none
+
+## Ports
+
+Ports the software is likely to listen on inside the container (container side, not host-forwarded). `(inferred)` marks a guess.
+
+- ports: 3001/http (web dashboard)
+
+## Security expectations
+
+What the TrueCharts values.yaml (expanded from the common library defaults) suggests for this container. These are expectations to verify, not guarantees.
+
+- chart: charts/stable/dashdot
+- non-root: no - chart forces runAsUser 0 and runAsNonRoot false
+- read-only-rootfs: no - chart sets readOnlyRootFilesystem false
+- privileged: yes - chart sets privileged true and allowPrivilegeEscalation true
+- other-security: capabilities add SYS_ADMIN, SYS_RAWIO; hostPath "/" and /dev/mem mounted
+- extra-persistence: /mnt/host (hostPath /), /dev/mem (hostPath /dev/mem)
+- confidence: high
+
+## Other potential caveats
+
+Things to watch for beyond the security settings. `(inferred)` marks a guess; treat these as things to verify.
+
+- caveat: the host stats only show the real host when the host /proc, /sys and disk paths are mounted; without those mounts the dashboard reports the container (inferred).
+- caveat: the project is a single-maintainer Node dashboard at v6.3.4, so its update pace and upstream status should be checked before relying on it.
+- caveat: the Node build runs on the python base, so the first image build is slower than the runtime start (inferred).
+
+## Fields
+### Chart / Role
+
+The TrueCharts chart, and whether the container is the chart's `main` image or a `sidecar` (the chart's values key is shown).
+
+- **Chart**: dashdot
+- **Role**: main
+
+### Container
+
+The image and tag the chart uses today.
+
+- **Container**: `ghcr.io/mauricenino/dashdot:6.3.4`
+
+### Dockerfile
+
+The file that builds that image, traced from image labels and upstream repos.
+
+- **Dockerfile**: [Dockerfile](https://github.com/MauriceNino/dashdot/blob/24cc5d61e10f5255a44f85b5b35d333a3b9bc6d8/docker/Dockerfile)
+
+### Application source
+
+The application's own source repository or project page.
+
+- **Application source**: [source](https://github.com/MauriceNino/dashdot)
+
+### Application binary
+
+Where we can fetch the ready-made executable for each architecture ourselves: a release asset link, or `apt:`/`pip:`/`npm:` (package).
+
+- **Application binary**: [binary](https://github.com/MauriceNino/dashdot/archive/refs/tags/v6.3.4.tar.gz)
+
+### Difficulty
+
+`hard`: several services, musl-only, GPU, root/privileged, desktop/VNC, large stack, no public Dockerfile, or rework needed for rootless/read-only.
+
+- **Difficulty**: hard
+
+### Reason
+
+- **Reason**: Node.js server dashboard that runs privileged with host /proc, /sys and disk access for hardware stats. The app builds easily on the node base, but host-level access cannot run rootless or on a read-only root, so it is hard.
+
+### amd64 / arm64
+
+How we get the application for that architecture.
+
+- `yes`: we can fetch a ready-made executable ourselves, outside any `COPY --from`: a release asset, an official package, a pip/npm package, a JAR or a vendor download. Interpreted apps count as `yes`.
+
+- **amd64**: yes
+- **arm64**: yes
+
+### copy-from amd64 / copy-from arm64
+
+A separate option, always filled in, whatever the `amd64`/`arm64` columns say. It is a link to the container image the binary can be copied out of with `COPY --from=<image>` (the upstream Dockerfile compiled it, not us).
+
+The value is `no` when that image is not published for the architecture or is a musl (alpine) build, which does not run on glibc Ubuntu.
+
+- **copy-from amd64**: no
+- **copy-from arm64**: no
+
+### Dependency containers
+
+- **Dependency containers**: none

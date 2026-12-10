@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://github.com/citizenfx/fivem"
+ports:
+  - port: 30120
+    protocol: tcp
+    required: true
+  - port: 30120
+    protocol: udp
+    required: true
+env:
+  - name: GAME_CONFIG
+    default: "server.cfg"
+    required: false
+  - name: SERVER_KEY
+    # secret: placeholder default so the container starts; set a real key from portal.cfx.re
+    default: "placeholder_fivem_license_key"
+    required: false
+  - name: START_VARS
+    default: ""
+    required: false
+  - name: TZ
+    default: "Etc/UTC"
+    required: false
+volumes:
+  - path: /config
+    required: true
+requires-kubernetes: true

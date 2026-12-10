@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+tcp:
+- port: '5454'
+http:
+- port: '5454'
+  path: /
+filePaths:
+- /start.sh
+- /app/notifiarr
+- /usr/share/licenses/notifiarr/LICENSE

@@ -1,0 +1,19 @@
+# REQUIRED (always fetch, one file each: truecharts-*.md, dockerhub-*.md)
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/twofauth/values.yaml
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/twofauth/Chart.yaml
+https://hub.docker.com/v2/repositories/2fauth/2fauth/
+https://hub.docker.com/v2/repositories/2fauth/2fauth/tags?page_size=10
+# OTHER sources
+https://2fauth.app
+https://api.github.com/repos/Bubka/2FAuth
+https://api.github.com/repos/Bubka/2FAuth/contents/.env.example?ref=v9.0.3
+https://api.github.com/repos/Bubka/2FAuth/contents/Dockerfile?ref=v9.0.3
+https://api.github.com/repos/Bubka/2FAuth/contents/docker/entrypoint.sh?ref=v9.0.3
+https://api.github.com/repos/Bubka/2FAuth/contents/docker/nginx.conf?ref=v9.0.3
+https://api.github.com/repos/Bubka/2FAuth/releases/latest
+https://docs.2fauth.app
+https://github.com/Bubka/2FAuth
+https://github.com/Bubka/2FAuth/blob/2a19734/Dockerfile
+https://github.com/Bubka/2FAuth/releases/tag/v9.0.1
+https://github.com/Bubka/2fauth
+https://raw.githubusercontent.com/Bubka/2FAuth/v9.0.3/docker/supervisord.conf

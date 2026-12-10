@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+tcp:
+- port: '5053'
+healthCommands:
+- command: grep -qi ':13BD ' /proc/net/udp /proc/net/udp6
+filePaths:
+- /app/cloudflared
+- /usr/share/licenses/dns-doh-companion/LICENSE

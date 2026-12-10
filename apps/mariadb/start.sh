@@ -1,11 +1,30 @@
 #!/usr/bin/env bash
 
+# MARIADB_* are the documented names, MYSQL_* stay supported
+load_env() {
+    local name mariadb_name
+    for name in ROOT_PASSWORD USER PASSWORD DATABASE; do
+        mariadb_name="MARIADB_${name}"
+        if [[ -n "${!mariadb_name+x}" ]]; then
+            printf -v "MYSQL_${name}" '%s' "${!mariadb_name}"
+        fi
+    done
+}
+
+# Escape a value for a single quoted SQL string
+sql_string() {
+    local value="${1//\\/\\\\}"
+    printf '%s' "${value//\'/\'\'}"
+}
+
+load_env
+
 
 # make folders if required
 mkdir -p \
     "${DATADIR}" \
     /config/log/mysql \
-    /run/mysqld
+    /tmp/mysqld
 
 # copy custom cnf file
 if [[ ! -f /config/custom.cnf ]]; then
@@ -13,18 +32,18 @@ if [[ ! -f /config/custom.cnf ]]; then
 fi
 
 # remove orphan pid file
-if [[ -f /run/mysqld/mysqld.pid ]]; then
-    rm -f /run/mysqld/mysqld.pid
+if [[ -f /tmp/mysqld/mysqld.pid ]]; then
+    rm -f /tmp/mysqld/mysqld.pid
 fi
 
 
 # set start function used later
 start_mariadb() {
-    mariadbd --datadir="${DATADIR}" --init-file="${tempSqlFile}" --pid-file=/run/mysqld/mysqld.pid --user=apps &
+    mariadbd --datadir="${DATADIR}" --init-file="${tempSqlFile}" --pid-file=/tmp/mysqld/mysqld.pid --socket=/tmp/mysqld/mysqld.sock --user=apps &
     pid="$!"
     RET=1
     while [[ ${RET} -ne 0 ]]; do
-        mariadb -uroot -e "status" >/dev/null 2>&1
+        mariadb --socket=/tmp/mysqld/mysqld.sock -uroot -e "status" >/dev/null 2>&1
         RET=$?
         sleep 1
     done
@@ -36,6 +55,7 @@ if [[ ! -d "${DATADIR}/mysql" ]]; then
     if [[ -f "/config/env" ]]; then
 
         source /config/env
+        load_env
     fi
 
     # make temp sql init file
@@ -49,7 +69,7 @@ EOSQL
     if [[ "${#MYSQL_ROOT_PASSWORD}" -lt "4" ]]; then
         MYSQL_PASS="CREATE USER 'root'@'%' IDENTIFIED BY '' ;"
     else
-        MYSQL_PASS="CREATE USER 'root'@'%' IDENTIFIED BY '${MYSQL_ROOT_PASSWORD}' ;"
+        MYSQL_PASS="CREATE USER 'root'@'%' IDENTIFIED BY '$(sql_string "${MYSQL_ROOT_PASSWORD}")' ;"
     fi
 
     # Make sure all user and database settings are set and pass is more than 4 characters
@@ -60,8 +80,8 @@ EOSQL
         [[ "${#MYSQL_PASSWORD}" -gt "3" ]]; then
         read -r -d '' MYSQL_DB_SETUP <<-EOM
 CREATE DATABASE \`${MYSQL_DATABASE}\`;
-CREATE USER '${MYSQL_USER}'@'%' IDENTIFIED BY '${MYSQL_PASSWORD}';
-GRANT ALL PRIVILEGES ON \`${MYSQL_DATABASE}\`.* TO '${MYSQL_USER}'@'%';
+CREATE USER '$(sql_string "${MYSQL_USER}")'@'%' IDENTIFIED BY '$(sql_string "${MYSQL_PASSWORD}")';
+GRANT ALL PRIVILEGES ON \`${MYSQL_DATABASE}\`.* TO '$(sql_string "${MYSQL_USER}")'@'%';
 USE \`${MYSQL_DATABASE}\`;
 EOM
     fi
@@ -91,7 +111,7 @@ EONEWSQL
         done
     fi
 
-        chmod -R 777 /config/log/mysql /run/mysqld
+        chmod -R 777 /config/log/mysql /tmp/mysqld
 
     # initialise database structure
 
@@ -101,7 +121,7 @@ EONEWSQL
     start_mariadb
 
     # shut down after apply sql commands, waiting for pid to stop
-    mariadb-admin -u root shutdown
+    mariadb-admin --socket=/tmp/mysqld/mysqld.sock -u root shutdown
     wait "${pid}"
     echo "Database Setup Completed"
 
@@ -132,7 +152,7 @@ EOFPASS
 fi
 
 # check logrotate permissions
-if mariadb-admin -uroot --local version >/dev/null 2>&1; then
+if mariadb-admin --socket=/tmp/mysqld/mysqld.sock -uroot --local version >/dev/null 2>&1; then
     echo "Logrotate is enabled"
 else
     cat <<-EOFPASS
@@ -166,7 +186,7 @@ fi
 # check for upgrades
 if [[ "${#MYSQL_ROOT_PASSWORD}" -gt "3" ]]; then
     # display a message about upgrading database if needed
-    if mariadb-upgrade -u root -p"${MYSQL_ROOT_PASSWORD}" --check-if-upgrade-is-needed >/dev/null 2>&1; then
+    if mariadb-upgrade --socket=/tmp/mysqld/mysqld.sock -u root -p"${MYSQL_ROOT_PASSWORD}" --check-if-upgrade-is-needed >/dev/null 2>&1; then
         cat <<-EOF
 
 
@@ -188,11 +208,29 @@ EOF
         sleep 5s
     fi
 fi
+
+# Apply the passwords on every start, so changing them also works on existing data
+syncSqlFile=/tmp/mysqld/sync-passwords.sql
+(
+    umask 077
+    : >"${syncSqlFile}"
+    if [[ "${#MYSQL_ROOT_PASSWORD}" -gt "3" ]]; then
+        echo "ALTER USER IF EXISTS 'root'@'%' IDENTIFIED BY '$(sql_string "${MYSQL_ROOT_PASSWORD}")';" >>"${syncSqlFile}"
+    fi
+    if [[ -n "${MYSQL_USER:-}" ]] && [[ "${#MYSQL_PASSWORD}" -gt "3" ]]; then
+        echo "ALTER USER IF EXISTS '$(sql_string "${MYSQL_USER}")'@'%' IDENTIFIED BY '$(sql_string "${MYSQL_PASSWORD}")';" >>"${syncSqlFile}"
+    fi
+)
+
+# The packaged config only listens on localhost, this has to be reachable by other containers
 /usr/bin/mariadbd-safe \
         --defaults-extra-file=/config/custom.cnf \
         --datadir="${DATADIR}" \
-        --pid-file=/run/mysqld/mysqld.pid \
+        --pid-file=/tmp/mysqld/mysqld.pid \
+        --socket=/tmp/mysqld/mysqld.sock \
+        --init-file="${syncSqlFile}" \
         --skip-networking=OFF \
+        --bind-address='*' \
         --user=apps &
 
     wait

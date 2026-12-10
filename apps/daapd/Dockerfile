@@ -1,5 +1,5 @@
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba AS buildstage
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS buildstage
 ############## build stage ##############
 USER root
 ARG VERSION
@@ -55,6 +55,11 @@ RUN \
     /tmp/source/owntone --strip-components=1 && \
   export PATH="/tmp/source:$PATH" && \
   cd /tmp/source/owntone && \
+  echo "**** make mDNS optional when no avahi daemon is running ****" && \
+  sed -i \
+    -e '/^mdns_init(void)/,/^mdns_deinit/ s/return -1;/return 0;/' \
+    -e '/^mdns_\(register\|cname\|browse\)(/{n;s/^{$/{\n  if (!mdns_client)\n    return 0;/}' \
+    src/mdns_avahi.c && \
   autoreconf -i -v && \
   ./configure \
     --build=$CBUILD \
@@ -73,7 +78,7 @@ RUN \
   rm -rf /tmp/daapd-build/var
 
 ############## runtime stage ##############
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 # set version label
 ARG VERSION

@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 180
+tcp:
+- port: '8080'
+http:
+- port: '8080'
+  path: /
+filePaths:
+- /app/broadcast-box
+- /app/web/build/index.html
+healthCommands:
+- command: grep -qi ':1F90 ' /proc/net/udp /proc/net/udp6

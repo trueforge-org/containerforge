@@ -1,0 +1,2 @@
+# Launched by the openbox session. Seeded to /config/.config/openbox/autostart only when that file is missing.
+obs --disable-shutdown-check --multi &

@@ -1,0 +1,11 @@
+# Seed config, copied to /config/config.yml only when it is missing or empty.
+# No block lists are set here, so the container makes no outbound requests at start.
+ports:
+  dns: 5353
+  http: 4000
+
+# Blocky refuses to start without at least one default upstream resolver.
+upstreams:
+  groups:
+    default:
+      - 1.1.1.1

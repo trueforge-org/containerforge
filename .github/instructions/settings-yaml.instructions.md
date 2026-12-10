@@ -1,6 +1,8 @@
 ---
 description: "settings.yaml rules for ContainerForge apps: schema header, ports/env/volumes/dependencies declarations, and alignment with Dockerfile, container-test.yaml, and start.sh."
 applyTo: "apps/**/settings.yaml"
+paths:
+  - "apps/**/settings.yaml"
 ---
 
 # settings.yaml Rules (apps/**/settings.yaml)
@@ -20,6 +22,14 @@ applyTo: "apps/**/settings.yaml"
 - `env`: every env var the app reads, with `name`, `default`, `required`. Defaults MUST match what `start.sh` and the upstream app expect.
 - `volumes`: every mountable path. `/config` MUST be listed when the app persists state.
 - `dependencies`: list other ContainerForge apps required at runtime (e.g. `postgresql`, `mariadb`).
+- `requires-kubernetes`: optional boolean, default `false`. Set it to `true` only when the app can run only on Kubernetes. Container tests run on plain docker, so CI skips them for these apps.
+  Also set it to `true` when the app needs an external access token or account that CI cannot provide. If the app needs a database or another service that exists as a ContainerForge app (for example `postgresql`, `mariadb`, `valkey`), list it under `dependencies:` instead and do not use `requires-kubernetes`. Verify first that the image builds and starts (build, run, parse logs per `build-test-protocol.instructions.md`), then set the flag so CI skips the container tests instead of weakening them. Say in the PR notes what was verified locally and why the tests are skipped.
+
+## CI test skipping
+
+- The `plan` job in `.github/workflows/app-builder.yaml` skips container tests when `dependencies:` has at least one entry, or when `requires-kubernetes: true`.
+- For an app that needs a database or another service available as a ContainerForge app, list it under `dependencies:` (this skips the tests). Use `requires-kubernetes: true` only for an app that needs an external access token, an external account or something no ContainerForge app provides. Run the container locally first and record the result in the PR notes. Do not use it to hide a real crash, and keep real assertions in `container-test.yaml`.
+- A skipped run still passes the `test` job, and no `tested-pr` tag is created for that digest.
 
 ## Cross-file alignment
 

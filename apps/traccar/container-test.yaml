@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 240
+tcp:
+- port: '8082'
+http:
+- port: '8082'
+  path: /
+filePaths:
+- /app/traccar/tracker-server.jar
+- /defaults/traccar.xml

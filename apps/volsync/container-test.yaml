@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# narrowed: the operator (/manager) needs a Kubernetes API server and exits without one, so the main
+# runner is disabled and the tcp probes for 8081 (health) and 8443 (metrics) are not possible here.
+# The mover tools are checked through their version output and file checks.
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: rclone version
+  expectedOutput: rclone v
+- entrypoint: syncthing --version
+  expectedOutput: syncthing v
+filePaths:
+- /manager
+- /usr/local/bin/rclone
+- /usr/local/bin/restic
+- /usr/local/bin/syncthing
+- /usr/local/bin/diskrsync
+- /usr/local/bin/diskrsync-tcp

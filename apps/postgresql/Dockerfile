@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:9ec5de91a1fb401ba4739f36a6b8dfaf70fd8dc75735fdf608e23392f9be29ba
+FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG TARGETARCH
 ARG VENDOR
@@ -36,13 +36,15 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends \
       -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" \
       "postgresql-${PREV_MAJOR}" \
+      "postgresql-client-${PG_MAJOR}=${VERSION}*" \
       "postgresql-${PG_MAJOR}=${VERSION}*" \
-      postgresql-server-dev-${PG_MAJOR} && \
+      "postgresql-server-dev-${PG_MAJOR}=${VERSION}*" && \
     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false && \
     rm -rf /var/lib/apt/lists/* /var/cache/* /var/log/* && \
     echo "$PREV_MAJOR" >> /PREV_MAJOR
 
-ENV PATH="/usr/lib/postgresql/${PG_MAJOR}/bin:$PATH"
+ENV PATH="/usr/lib/postgresql/${PG_MAJOR}/bin:$PATH" \
+    PGHOST=/tmp
 
 # --- Install additions, extentions, other post-install deps and configure ---
 RUN apt-get update && \
@@ -78,4 +80,4 @@ COPY --chmod=0775 . /
 
 
 EXPOSE 5432
-CMD ["postgres"]
+CMD ["postgres", "-c", "unix_socket_directories=/tmp"]
