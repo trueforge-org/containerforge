@@ -9,7 +9,6 @@ USER root
 ENV TZ=Etc/UTC \
   HOME=/config
 
-# UNVERIFIED: unzip is not assumed present in the base, so the archive is extracted with Python's zipfile module.
 RUN curl -fL -o /tmp/myspeed.zip \
     "https://github.com/gnmyt/myspeed/releases/download/v${VERSION}/MySpeed-${VERSION}.zip" && \
   echo "${MYSPEED_ZIP_SHA256}  /tmp/myspeed.zip" | sha256sum -c - && \
