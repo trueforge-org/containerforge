@@ -1,4 +1,54 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# narrowed: gluetun exits at startup without the NET_ADMIN capability (it is
+# checked even with the firewall disabled), and the test harness cannot grant
+# capabilities or /dev/net/tun. The ports from settings.yaml (8000, 8388, 8888)
+# therefore cannot be probed here. The runners below exercise gluetun's real
+# config pipeline and every image-level fix it depends on instead.
+timeoutSeconds: 60
+readOnlyRootfs: true
+mounts:
+  - path: /config
+  - path: /tmp
+
 runners:
-- entrypoint: test -x /usr/local/bin/gluetun
+  # Full settings pipeline on the baked-in ENV defaults (default provider),
+  # and server data actually persisted to /gluetun -> /config. gluetun only
+  # warns when that write fails, so check the file itself. The harness splits
+  # cmd on whitespace, hence ${IFS} instead of spaces in the shell script.
+  - entrypoint: /bin/sh
+    cmd: -c gluetun${IFS}openvpnconfig>/dev/null&&test${IFS}-s${IFS}/gluetun/servers.json&&echo${IFS}servers-persisted
+    env:
+      OPENVPN_USER: test
+      OPENVPN_PASSWORD: test
+    expectedOutput: "servers-persisted"
+  # Provider-specific OpenVPN config generation.
+  - entrypoint: /usr/local/bin/gluetun
+    cmd: openvpnconfig
+    env:
+      VPN_SERVICE_PROVIDER: protonvpn
+      OPENVPN_USER: test
+      OPENVPN_PASSWORD: test
+    expectedOutput: "auth-user-pass /etc/openvpn/auth.conf"
+  # gluetun calls openvpn by versioned name.
+  - entrypoint: openvpn2.6
+    cmd: --version
+    expectedOutput: "OpenVPN 2."
+  - entrypoint: iptables
+    cmd: --version
+    expectedOutput: "iptables v1."
+  # gluetun refuses to start without /etc/alpine-release.
+  - entrypoint: cat
+    cmd: /etc/alpine-release
+    expectedOutput: "ubuntu"
+  # openvpn's dns-updown must not override gluetun's DNS.
+  - entrypoint: cat
+    cmd: /usr/libexec/openvpn/dns-updown
+    expectedOutput: "exit 0"
+  # State and openvpn files must land on writable mounts (read-only rootfs).
+  - entrypoint: readlink
+    cmd: /gluetun
+    expectedOutput: "/config"
+  - entrypoint: readlink
+    cmd: /etc/openvpn
+    expectedOutput: "/tmp/gluetun"
