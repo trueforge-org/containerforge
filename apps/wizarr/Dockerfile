@@ -73,10 +73,10 @@ ENV HOST=0.0.0.0 \
 COPY --from=backend /app/wizarr /app/wizarr
 COPY --from=backend /opt/default_wizard_steps /opt/default_wizard_steps
 
-# upstream writes the SQLite database under /data/database; point /data at /config/data
-# UNVERIFIED: the app's database path (plan section 10); confirm before merging
-RUN \
-  ln -s /config/data /data
+# upstream writes the SQLite database under /data/database; point /data at /config/data.
+# The base image ships an empty /data directory, so replace it with a symlink to the
+# writable /config volume; start.sh creates /config/data/database before the DB is opened.
+RUN rm -rf /data && ln -s /config/data /data
 
 # add local files
 USER apps

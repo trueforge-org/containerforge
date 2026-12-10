@@ -9,4 +9,4 @@ http:
   path: /health
 filePaths:
 - /app/wizarr/.venv/bin/gunicorn
-- /app/wizarr/app
+- /app/wizarr/run.py
