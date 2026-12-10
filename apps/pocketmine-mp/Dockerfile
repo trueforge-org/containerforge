@@ -48,7 +48,7 @@ COPY --from=src /tmp/pocketmine /tmp/pocketmine
 
 # Long compile. Record the time in the PR.
 # compile.sh writes its output to /opt/pocketmine/bin, which the final stage copies.
-RUN if [ "${TARGETARCH}" = "arm64" ]; then TARGET=-t linux64-aarch64; else TARGET=-t linux64; fi \
+RUN if [ "${TARGETARCH}" = "arm64" ]; then TARGET=; else TARGET=-t linux64; fi \
  && cd /tmp/pocketmine/build/php \
  && ./compile.sh ${TARGET} -j "$(nproc)" -f -g -P5 \
  && mkdir -p /opt/pocketmine \
