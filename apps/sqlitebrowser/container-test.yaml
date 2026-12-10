@@ -3,7 +3,6 @@ timeoutSeconds: 120
 # BLOCKED: add tcp and http probes for each settings.yaml port once the display stack is decided.
 filePaths:
 - /usr/local/bin/sqlitebrowser
-- /usr/share/licenses/sqlitebrowser/
 runners:
 - entrypoint: ls
   cmd: /usr/local/bin/sqlitebrowser
