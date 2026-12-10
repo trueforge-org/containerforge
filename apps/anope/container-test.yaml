@@ -3,7 +3,7 @@
 timeoutSeconds: 60
 filePaths:
 - /start.sh
-- /usr/bin/anope # UNVERIFIED path of the apt binary
+- /usr/sbin/anope
 - /defaults/services.conf
 - /usr/share/licenses/anope/copyright
 
