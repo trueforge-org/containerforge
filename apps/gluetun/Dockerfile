@@ -14,10 +14,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:ece8b52b33ca016ef131e8a3b28e4bc692
 USER root
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-        ca-certificates \
         iptables \
-        openvpn \
-        tzdata && \
+        openvpn && \
     rm -rf /var/lib/apt/lists/* /tmp/* /etc/openvpn && \
     # gluetun writes its openvpn config/credentials to /etc/openvpn; keep that
     # on /tmp (created by gluetun at startup) so a read-only rootfs works
