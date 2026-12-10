@@ -74,8 +74,8 @@ COPY --from=backend /app/wizarr /app/wizarr
 COPY --from=backend /opt/default_wizard_steps /opt/default_wizard_steps
 
 # upstream writes the SQLite database under /data/database; point /data at /config/data.
-# The base image ships an empty /data directory, so replace it with a symlink to the
-# writable /config volume; start.sh creates /config/data/database before the DB is opened.
+# The base image ships a real /data directory, so rm -rf it first to replace it with the
+# symlink (otherwise `ln -s` nests it at /data/data instead of replacing /data).
 RUN rm -rf /data && ln -s /config/data /data
 
 # add local files
