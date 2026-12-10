@@ -16,8 +16,6 @@ if ! grep -q '^rpcpassword=' "${CONF}" 2>/dev/null; then
   )
 fi
 
-# UNVERIFIED for this fork: -datadir, -printtoconsole and -bind are Bitcoin-style guesses.
-# -bind=0.0.0.0 is the flag the TrueCharts chart passes (EXTRA_PARAMS). Confirm with fluttercoind -help.
 exec /app/fluttercoin/bin/fluttercoind \
   -datadir=/config/data \
   -printtoconsole \
