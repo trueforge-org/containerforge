@@ -5,7 +5,7 @@
 timeoutSeconds: 180
 filePaths:
 - /app/muse/dist/scripts/migrate-and-start.js
-- /app/muse/node_modules/.prisma/client
+- /app/muse/node_modules/.prisma/client/index.js
 - /opt/yt-dlp/bin/yt-dlp
 - /usr/bin/ffmpeg
 
