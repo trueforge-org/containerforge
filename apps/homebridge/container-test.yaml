@@ -3,10 +3,6 @@
 timeoutSeconds: 240
 tcp:
 - port: '8581'
-# UNVERIFIED: confirm the status the first-run UI returns on / before relying on this http probe.
-http:
-- port: '8581'
-  path: /
 filePaths:
 - /usr/share/licenses/homebridge/NOTICE
 - /config
