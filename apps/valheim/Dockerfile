@@ -11,11 +11,6 @@ RUN \
   apt-get install -y --no-install-recommends \
     libatomic1 \
     libsdl2-2.0-0 && \
-  echo "**** install licence of the wrapper tooling ****" && \
-  mkdir -p /usr/share/licenses/valheim && \
-  curl -fL -o \
-    /usr/share/licenses/valheim/LICENSE \
-    "https://raw.githubusercontent.com/community-valheim-tools/valheim-server-docker/v${VERSION}/LICENSE" && \
   echo "**** cleanup ****" && \
   apt-get autoremove -y && \
   apt-get clean && \
