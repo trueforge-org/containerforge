@@ -9,4 +9,4 @@ http:
   path: /
 filePaths:
 - /app/dashy/server.js
-- /app/dashy/dist
+- /app/dashy/dist/index.html
