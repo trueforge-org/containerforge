@@ -34,7 +34,6 @@ ENV UV_LINK_MODE=copy \
 
 RUN \
   echo "**** fetch source code ****" && \
-  # UNVERIFIED: requires-python at this tag vs the 3.15 base (upstream builds on 3.13)
   mkdir -p /app/wizarr && \
   curl -fL -o /tmp/wizarr.tar.gz \
     "https://github.com/Wizarrrr/wizarr/archive/refs/tags/v${VERSION}.tar.gz" && \

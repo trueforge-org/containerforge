@@ -21,11 +21,9 @@ env:
   - name: GUNICORN_LOG_LEVEL
     default: "warning"
     required: false
-  # UNVERIFIED: the docs show false as an example; the app default is not confirmed
   - name: DISABLE_BUILTIN_AUTH
     default: "false"
     required: false
-  # UNVERIFIED: Wizarr's use of TZ
   - name: TZ
     default: "Etc/UTC"
     required: false
