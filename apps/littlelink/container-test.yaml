@@ -8,5 +8,5 @@ http:
   path: /healthcheck
 filePaths:
 - /app/server.js
-- /app/.next/static
-- /usr/share/licenses/littlelink
+- /app/public/icons/github.svg
+- /usr/share/licenses/littlelink/LICENSE.md
