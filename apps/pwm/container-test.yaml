@@ -5,8 +5,7 @@ tcp:
 - port: '8080'
 http:
 - port: '8080'
-  # UNVERIFIED: expected status for / (pwm may redirect to its setup page). Confirm on the first run; do not loosen the check.
-  path: /
+  path: /index.jsp
 filePaths:
 - /app/tomcat/webapps/ROOT
 - /app/tomcat/bin/catalina.sh
