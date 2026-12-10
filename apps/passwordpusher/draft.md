@@ -122,7 +122,7 @@ How we get the application for that architecture.
 
 ### copy-from amd64 / copy-from arm64
 
-A separate option, always filled in, whatever the `amd64`/`arm64` columns say. It is a link to the container image the binary can be copied out of with `COPY --from=<image>` (the upstream Dockerfile compiled it, not us).
+A separate option, always filled in, whatever the `amd64`/`arm64` columns say. It is a link to the container image the binary can be copied out of with `COPY --from=` (the upstream Dockerfile compiled it, not us).
 
 - **copy-from amd64**: [pglombardo/pwpush-ephemeral:latest](https://hub.docker.com/r/pglombardo/pwpush-ephemeral)
 - **copy-from arm64**: [pglombardo/pwpush-ephemeral:latest](https://hub.docker.com/r/pglombardo/pwpush-ephemeral)

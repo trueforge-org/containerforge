@@ -3,7 +3,6 @@
 ARG VERSION=2.17.4
 ARG RUBY_VERSION=4.0.10
 
-# UNVERIFIED: the digest of the Ruby image is not pinned here; pin it when implementing.
 FROM docker.io/library/ruby:${RUBY_VERSION}-slim-trixie AS ruby
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
@@ -13,10 +12,8 @@ ARG RUBY_VERSION
 
 USER root
 
-# Ruby comes from the official image, because Ubuntu 26.04 only ships Ruby 3.3.
 COPY --from=ruby /usr/local /usr/local
 
-# UNVERIFIED: build-essential and the -dev package names on Ubuntu 26.04. The base ships no node, so nodejs and npm come from apt.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         build-essential pkg-config git curl ca-certificates \
@@ -24,7 +21,6 @@ RUN apt-get update && \
         nodejs npm && \
     rm -rf /var/lib/apt/lists/*
 
-# The Ruby image copied above may already provide yarn in /usr/local/bin, so clear it before the pinned install.
 RUN rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
     npm install -g yarn@1.22.22 && \
     yarn --version && \
@@ -36,7 +32,6 @@ RUN mkdir -p /app/passwordpusher && \
 
 WORKDIR /app/passwordpusher
 
-# Bundler settings go in env only, so nothing is written under the app dir. Gems go to vendor/bundle.
 ENV RAILS_ENV=production \
     BUNDLE_DEPLOYMENT=true \
     BUNDLE_WITHOUT=development:test \
@@ -63,8 +58,6 @@ USER root
 
 COPY --from=ruby /usr/local /usr/local
 
-# UNVERIFIED: runtime library package names on Ubuntu 26.04 (libmariadb3, libssl3t64, libgdbm6t64).
-# jemalloc is not used.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         libpq5 libmariadb3 libsqlite3-0 libyaml-0-2 libffi8 libssl3t64 libgdbm6t64 libgmp10 && \

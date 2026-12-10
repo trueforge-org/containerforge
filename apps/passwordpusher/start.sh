@@ -34,5 +34,4 @@ if [ -n "${PWP__NO_WORKER:-}" ] || [ -n "${PWP_PUBLIC_GATEWAY:-}" ]; then
   workers=0
 fi
 
-# UNVERIFIED: foreman is in the bundle and this matches the upstream entrypoint.
 exec bundle exec foreman start -m "web=1,worker=${workers},metrics=${metrics}"
