@@ -8,5 +8,5 @@ http:
   path: /
 filePaths:
 - /app/domoticz
-- /app/www
+- /app/www/index.html
 - /usr/share/licenses/domoticz/License.txt
