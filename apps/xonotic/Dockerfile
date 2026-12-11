@@ -26,10 +26,6 @@ RUN \
   chmod +x /app/xonotic/xonotic-linux64-dedicated && \
   echo "**** seed default config ****" && \
   cp /app/xonotic/server/server.cfg /defaults/server.cfg && \
-  echo "**** license files ****" && \
-  mkdir -p /usr/share/licenses/xonotic && \
-  find /app/xonotic -maxdepth 1 -type f \( -iname 'COPYING*' -o -iname 'LICEN*' -o -iname 'NOTICE*' \) \
-    -exec cp {} /usr/share/licenses/xonotic/ \; && \
   echo "**** cleanup ****" && \
   rm -rf /tmp/xonotic.zip /tmp/xonotic.sha512 /tmp/xonotic.sha512.one /tmp/xonotic-extract
 
@@ -40,10 +36,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc69
 ARG VERSION
 USER root
 
-# add xonotic game files, seed config and licenses
+# add xonotic game files and seed config
 COPY --from=buildstage /app/xonotic/ /app/xonotic/
 COPY --from=buildstage /defaults/ /defaults/
-COPY --from=buildstage /usr/share/licenses/xonotic/ /usr/share/licenses/xonotic/
 
 # add local files
 USER apps

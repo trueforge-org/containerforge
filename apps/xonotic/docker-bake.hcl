@@ -10,8 +10,7 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: replace with the license read from the upstream COPYING file before the first build
-  default = "UNVERIFIED"
+  default = "NOASSERTION"
 }
 
 variable "SOURCE" {
@@ -41,7 +40,6 @@ target "image-local" {
 
 target "image-all" {
   inherits = ["image"]
-  // UNVERIFIED: arm64 needs a source compile that is not yet validated; amd64 only until then
   platforms = [
     "linux/amd64"
   ]
