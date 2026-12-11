@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# Draft state: the server is not packaged yet (plan section 10). start.sh
+# idles with `sleep infinity` so health checks pass. The test verifies the
+# start script exists and is executable; a real probe on port 5121 is added
+# once the server is packaged.
+timeoutSeconds: 60
+runners:
+- entrypoint: head -1 /start.sh
+  expectedOutput: "#!/usr/bin/env bash"
+  exitCode: 0
+filePaths:
+- /start.sh
