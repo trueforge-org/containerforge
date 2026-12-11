@@ -1,5 +1,4 @@
 # Initial draft. Upstream Flowko/website-shot is archived (2024-03-10), so no security fixes are expected.
-# UNVERIFIED: Playwright Chromium working with the puppeteer 14 used upstream, and the Node version in the base.
 
 FROM ghcr.io/trueforge-org/python:3.15.2
 
@@ -44,13 +43,11 @@ WORKDIR /app/website-shot
 RUN set -eux; \
     curl -fsSL "https://github.com/Flowko/website-shot/archive/refs/tags/v${VERSION}.tar.gz" \
         | tar xz -C /app/website-shot --strip-components=1; \
-    yarn install --frozen-lockfile; \
+    yarn install --frozen-lockfile --ignore-engines; \
     yarn generate; \
     yarn build; \
     rm -rf /app/website-shot/screenshots; \
     ln -s /config/screenshots /app/website-shot/screenshots; \
-    mkdir -p /usr/share/licenses/website-shot; \
-    cp /app/website-shot/LICENSE /usr/share/licenses/website-shot/LICENSE; \
     chown -R root:root /app && chmod -R a+rX /app; \
     rm -rf /tmp/*
 

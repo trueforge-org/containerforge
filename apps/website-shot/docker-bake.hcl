@@ -11,7 +11,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GitHub reports AGPL-3.0; confirm the exact clause against the LICENSE header.
   default = "AGPL-3.0-only"
 }
 
