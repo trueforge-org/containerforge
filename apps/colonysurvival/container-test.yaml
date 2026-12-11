@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The server is downloaded from Steam on first start, which CI cannot reach,
+# so only the tooling is tested.
+timeoutSeconds: 300
+filePaths:
+- /start.sh
+- /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: ls
+  cmd: /start.sh
+  expectedOutput: /start.sh
