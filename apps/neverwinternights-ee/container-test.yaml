@@ -6,8 +6,8 @@
 # once the server is packaged.
 timeoutSeconds: 60
 runners:
-- entrypoint: test -x /start.sh
-  expectedOutput: ""
+- entrypoint: head -1 /start.sh
+  expectedOutput: "#!/usr/bin/env bash"
   exitCode: 0
 filePaths:
 - /start.sh
