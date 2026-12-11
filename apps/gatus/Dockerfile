@@ -1,10 +1,10 @@
-# UNVERIFIED: the golang:1.27 tag and digest must be confirmed (go.mod declares go 1.27.0). Pin the digest before merge.
-FROM golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION
 ARG REVISION
+USER root
 
-# UNVERIFIED: the release tag is assumed to be plain "0.6.1" with no "v" prefix
+# The trueforge ubuntu base ships go and git, so the golang: image is not needed.
 RUN git clone --depth 1 --branch "${VERSION}" https://github.com/home-operations/gatus-sidecar.git /src
 
 WORKDIR /src
