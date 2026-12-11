@@ -8,5 +8,10 @@ export XDG_CACHE_HOME=/tmp/cache
 export HOME=/tmp
 
 cd /tmp || exit 1
-# UNVERIFIED: --no-gui is not confirmed as a headless run mode of gpodder 3.11.5; check gpodder --help on the first run
-exec /app/venv/bin/gpodder --no-gui "$@"
+
+# The gpodder GUI needs a display, so run the headless gpo CLI: refresh feeds and download new episodes on a loop
+while true; do
+  /app/venv/bin/gpo update || true
+  /app/venv/bin/gpo download || true
+  sleep "${GPODDER_UPDATE_INTERVAL:-3600}"
+done
