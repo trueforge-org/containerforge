@@ -5,9 +5,9 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-11) from `gh p
 | Status | Count |
 | --- | --- |
 | merged | 0 |
-| success - Issue | 22 |
-| success - Verified | 0 |
-| success - Weak | 0 |
+| success - Issue | 13 |
+| success - Verified | 64 |
+| success - Weak | 76 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 5 |
 | retry | 1 |
@@ -15,7 +15,7 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-11) from `gh p
 | failed - lint | 2 |
 | failed - plan | 0 |
 | failed - transient | 1 |
-| success - pending log review | 153 |
+| success - pending log review | 0 |
 | failed - run | 29 |
 | failed - test | 2 |
 | failed - unclear | 0 |
@@ -55,30 +55,23 @@ All PRs below were squash-merged after their CI status was checked. Previous ver
 
 ## success - Issue
 
+Open PRs whose Test jobs pass, but whose checks exercise the app's real behaviour with no app error — however a clearly broken thing is present in the logs or config that the test ignores: a real app error such as a missing binary, a permission failure, a failed bind or a broken feature.
+
 | PR | App | Notes |
 | --- | --- | --- |
-| #5874 | gravity | Test ignores app's failed unix socket bind. Minor but real for rootless runtime. UNVERIFIED auth comment still in config. |
-| #5775 | local-ai | UNVERIFIED comment still on the healthz check. ffmpeg WARN logged and ignored (audio conversion fails). |
-| #5664 | libredb-studio | Sample seeding and auth bootstrap both skipped because /app/data is not writable. Test passes anyway. Needs a writable /config or data path, or a check that these succeed. |
-| #5660 | komga | Dockerfile has no kepubify step, so Kobo kepub conversion is broken. Same on both platforms. |
-| #5461 | plexanisync | Startup traceback (IndexError in check_token_expiry, sync failed) on both arches is ignored; the passing check is only python --version. |
-| #5863 | dashdot | UNVERIFIED marker on the HTTP / check (it passed with 200), and container logs show app errors (missing speedtest module, os-release ENOENT) the test ignores. |
-| #5885 | makemkv | Container logs show makemkvcon failing to load libdriveio.so.0, which the test ignores; only HTTP, TCP and file checks ran. |
-| #5921 | tandoor-recipes | Django warns the Vite manifest is missing (frontend assets absent), which the test ignores; only /openapi 200 is checked. |
-| #5733 | damselfly | HTTP GET / 200 on 6363 is real; log ERROR 'Unable to start process: magick' (binary missing) is ignored by the test. Timeout comment stale. |
-| #5451 | navidrome | /ping 200 on 4533 is real; logs warn transcoding will fail, ffmpeg is not installed in the image (Dockerfile), a genuinely broken feature. Stale /ping comment. |
-| #5865 | deconz | tcp 8080/8443 and HTTP / pass, but start.sh logs 'sh: 1: udevadm: not found' and the test ignores it. Stale UNVERIFIED path/status and timing comments. |
-| #5574 | protonmail-bridge | Runner only runs gpg --version; logs show 'failed to open dbus connection: dbus-launch not found' and keychain errors, a genuinely broken credential store the test ignores. |
-| #5903 | rapidphotodownloader | Container up and /vnc.html 200 on 8080, but app logs ERROR that default Photo and Video destinations (/config/Pictures, /config/Videos) are invalid and the test ignores it. |
-| #5922 | tasmoadmin | HTTP /login 200 and tcp 8080 passed, but PHP logs repeated session_start failures (missing /tmp/tasmoadmin/sessions) that the test ignores. |
-| #5770 | lancache-dns | dig NS on 127.0.0.1 and file checks passed, but bind logs repeated 'open: /etc/bind/rndc.key: permission denied' and the test ignores it. |
-| #5762 | hoobs | tcp 80 and file waits passed, but the app logs 'Unhandled Rejection: absolute srcpath does not exist' after listening, which the test ignores. Banned UNVERIFIED comment. |
-| #5312 | domoticz | HTTP 200 and TCP 8080 passed, but the log repeatedly shows 'PluginSystem: Failed dynamic library load, install libpython3.x' that the test ignores. |
-| #5343 | plex-utills | Log shows '[ERROR] PermissionError(1, Operation not permitted)' that the TCP-only test ignores; stale UNVERIFIED comment. |
-| #5933 | wallos | Log prints the database-restore setup token value in plain text (credential leak) and PHP 'Permission denied' writing setup_token.db, which the test ignores. |
-| #5924 | tdarr | HTTP / 200 and TCP passed, but logs show ERROR 'ffmpegPath not working', 'tdarr-ffmpeg: No such file' and ECONNREFUSED that the test ignores. |
-| #5596 | strapi | Log shows 'EACCES: permission denied, open /config/com.strapi/config.json' during command load, which the test ignores; stale UNVERIFIED comments. |
-| #5543 | maloja | Log prints the generated password value in plain text (credential leak); entrypoint.sh shows '[[: =568: syntax error' and '/docker-entrypoint.d' permission denied. |
+| #5308 | arksurvivalevolved | No Test check run exists for this PR; only Build Success, Prepare, and GitGuardian ran. Zero test coverage of app behavior. |
+| #5387 | alienswarm-reactivedrop | SteamCMD fails to install the app: "ERROR: SteamCMD failed to install app 563560" and "Steamcmd needs to be online to update." The test ignores this and only checks file existence. |
+| #5389 | amule | App logs show real SSL/certificate errors: "error setting certificate file: /etc/ssl/cert.pem", can't download server list or nodes.dat. The test ignores these and only checks TCP ... |
+| #5393 | arma3 | SteamCMD fails: "Steamcmd needs to be online to update" and "steamcmd failed (attempt 1/3)". The test ignores this and only checks file existence. |
+| #5409 | colonysurvival | SteamCMD fails: "Steamcmd needs to be online to update" and "steamcmd failed (attempt 1/3), retrying in 5s...". The test ignores this and only checks file existence. |
+| #5611 | wordpress | no test job ran in CI (only GitGuardian security check present) |
+| #5645 | double-take | app logs "error: 2 validation errors: config requires property detectors; frigat" — broken config ignored by test |
+| #5687 | sia-daemon | no test job ran; only GitGuardian Security Checks succeeded |
+| #5711 | snapshot-controller | container test skipped: settings.yaml has requires-kubernetes: true, so no runtime behavior is exercised; broken app behavior would be ignored |
+| #5712 | csi-addons-controller | container test skipped: settings.yaml has requires-kubernetes: true, so no runtime behavior is exercised; broken app behavior would be ignored |
+| #5717 | anonaddy | container test skipped: settings.yaml has hard dependency mariadb, so no runtime behavior is exercised; broken app behavior would be ignored |
+| #5726 | bwapp | container test skipped: settings.yaml has hard dependency mariadb, so no runtime behavior is exercised; broken app behavior would be ignored |
+| #5727 | cannery | container test skipped: settings.yaml has hard dependency postgresql, so no runtime behavior is exercised; broken app behavior would be ignored |
 
 ## success - Verified
 
@@ -86,21 +79,153 @@ Open PRs whose Test jobs pass and whose checks exercise the app over HTTP or a h
 
 | PR | App | Notes |
 | --- | --- | --- |
+| #5354 | satisfactory | Build and Test job succeeded; runner output check `id -un` returns "apps" (expectedLen=4, actualLen=4, matched=true), and file existence of /start.sh and steamcmd.sh verified. |
+| #5357 | slack-invite | Build and Test jobs (amd64+arm64) succeeded; HTTP GET / on port 7879 returns status 200 on the live app, TCP port open, file existence verified. |
+| #5360 | storj-node | Build and Test jobs (amd64+arm64) succeeded; health check passes, runner output `/app/storagenode version` returns exit code 0 with real version info. |
+| #5377 | wdosg | Build and Test jobs (amd64+arm64) succeeded; TCP port 3001 open, container logs show "Application ready. Server listening on port 3001" — a real readiness signal. |
+| #5384 | pixapop | Build and Test jobs (amd64+arm64) succeeded; HTTP GET / on port 80 returns status 200 on the live PHP server, TCP port open, file existence verified. |
+| #5433 | googlephotossync | Test exercises real app behavior: `gphotos-sync --version` returns version output (3.2.5) and matches, plus runner output checks for the venv binary and start.sh. |
+| #5435 | homebox | Test exercises real app behavior: HTTP GET /api/v1/status on port 7745 returns expected status 200, plus TCP listen and file waits. (App logs show a background GitHub release-check... |
+| #5488 | zurg | Test exercises real app behavior: `/app/zurg/zurg version` runs the binary and its output matches expectations. |
+| #5518 | flame | Test exercises real app behavior: HTTP GET / on port 5005 returns expected status 200, plus TCP listen and file waits. |
+| #5520 | fotosho | Test exercises real app behavior: HTTP GET / on port 8080 returns expected status 200, plus TCP listen and file waits. |
+| #5523 | go-playground | Test exercises real app behavior: HTTP GET / on port 8000 returns expected status 200, plus TCP listen and file waits. |
+| #5537 | lama-cleaner | Test exercises real app behavior: HTTP GET / on port 8080 returns 200 OK (app server logs show GET / 200), plus TCP listen and file wait for iopaint binary. |
+| #5540 | livestreamdvr | Test exercises real app behavior: HTTP GET / on port 8080 returns 200 (app logs show LiveStreamDVR listening and GET / 200), plus TCP listen and file waits. |
+| #5548 | mininote | Test exercises real app behavior: HTTP GET / on port 3000 returns expected status 200, plus TCP listen and file waits. |
+| #5617 | dillinger | real app behavior exercised: container log shows "Express server listening on port 8080" and "GET / HTTP/1.1" 200 |
+| #5624 | photoshow | real app behavior exercised: amd64 container log shows supervisord, nginx and php-fpm entering RUNNING state, GET / returns 200 |
+| #5627 | agregarr | real app behavior exercised: container log shows "Starting Agregarr version 2.4.2" and "Server ready on port 7171" |
+| #5643 | dashy | real app behavior exercised: arm64 container log shows "Welcome to Dashy! Your new dashboard is now up and running" |
+| #5659 | kanboard | real app behavior exercised: container log shows php-fpm ready and "GET /healthcheck.php HTTP/1.1" 200 |
+| #5666 | littlelink | real app behavior exercised: container log shows "✓ Ready in 0ms" (Next.js on :3000) |
+| #5670 | metube | real app behavior exercised: container log shows "INFO:main:Listening on 0.0.0.0:8081" |
+| #5679 | pocketmine-mp | real app behavior exercised: container log shows PocketMine-MP 5.44.3 starting Minecraft Bedrock server v26.3 |
+| #5684 | rss-bridge | real app behavior exercised: container log shows php-fpm ready and "GET / HTTP/1.1" 200 |
+| #5688 | smtp-relay | real app behavior exercised: container log shows "exim 4.99.1 daemon started: pid=7, listening for SMTP on port 2525" |
+| #5695 | terraria-tshock | real app behavior exercised: container log shows "Terraria Server v1.4.5.8" and "Listening on port 7777" |
+| #5699 | twtxt | real app behavior exercised: tcp=1 (port 8000) + file check /app/yarnd |
+| #5700 | urban-terror | real app behavior exercised: runners=1 (custom script check) |
+| #5701 | vaultwarden | real app behavior exercised: tcp=1 + file checks |
+| #5702 | watcharr | real app behavior exercised: tcp=1 + file checks |
+| #5703 | wizarr | real app behavior exercised: http=1 tcp=1 + file checks |
+| #5704 | xonotic | real app behavior exercised: runners=1 (custom script check) |
+| #5707 | crafty-4 | real app behavior exercised: tcp=1 + file checks |
+| #5715 | acestream | real app behavior exercised: tcp=1 + file checks |
+| #5718 | aurora-files | real app behavior exercised: tcp=1 + file checks |
+| #5720 | automatic-ripping-machine | real app behavior exercised: tcp=1 runners=3 (custom script checks) |
+| #5721 | baikal | real app behavior exercised: tcp=1 + file checks |
+| #5731 | collabora | real app behavior exercised: http=1 tcp=1 + file checks |
+| #5734 | deepstack | real app behavior exercised: tcp=1 + file checks |
+| #5738 | docuseal | HTTP probe GET / on port 3000 expecting 200 succeeded, exercising the real Rails app, plus TCP port 3000 and file checks (/app/bin/bundle, LICENSE, libpdfium). Container logs confi... |
+| #5741 | ecodms | HTTP probe GET / on 8080 expecting 404 succeeded, TCP ports 8080/17001 listened, and a health command greps '/config/log/dms_server.log' for 'DMS Server startup completed', verifyi... |
+| #5742 | fabulinus | HTTP probe GET /docs on 8080 expecting 200 succeeded, exercising the real Python app, plus TCP 8080 and file checks (main.py, python3). |
+| #5744 | farmos | HTTP probe GET /core/install.php on 8080 expecting 200 succeeded (web installer), plus TCP 8080 and file checks (index.php, autoload.php). |
+| #5761 | h5ai | HTTP probe GET /_h5ai/public/index.php on 8080 expecting 200 succeeded, exercising the real PHP app, plus TCP 8080, file checks, and a php --version runner. |
+| #5769 | kodi-headless | HTTP probe GET / on 8080 expecting 401 (auth) succeeded, TCP ports 8080/9090 listened, and a health command checks UDP :2631 (kodi event server) in /proc/net/udp*, exercising real ... |
+| #5782 | nginx-proxy-manager | HTTP probe GET /api/ on port 81 expecting 200 succeeded, exercising the real Node backend, plus TCP 80/81/443 and file checks (index.js, nginx, LICENSE). |
+| #5794 | openwebrxplus | HTTP probe GET /metrics on 8073 expecting 200 succeeded, exercising the real app, plus TCP 8073 and file checks (start.sh, openwebrx.conf). |
+| #5798 | passwordpusher | HTTP probes GET / on 8080 and 5100 expecting 200 both succeeded, exercising the real Ruby app, plus TCP 8080/5100 and file checks (VERSION, Gemfile.lock, LICENSE). |
+| #5800 | photoview | HTTP probe GET / on 8080 expecting 200 succeeded, exercising the real app, plus TCP 8080 and file checks (photoview binary, ui/index.html, dlib model, LICENSE). |
+| #5801 | phpldapadmin | HTTP probe GET / on 8080 expecting 200 succeeded, exercising the real PHP/Laravel app, plus TCP 8080, file check (artisan), and php --version runner. |
+| #5815 | slink | HTTP probe GET /explore on 3000 expecting 200 succeeded, plus a health command curl to http://127.0.0.1:8080/api/health, TCP 3000, and file checks — exercising real app behavior. |
+| #5821 | standardnotes-web | Real app behavior exercised: HTTP GET / on port 8080 returned status 200 from nginx serving Standard Notes web content (GET / HTTP/1.1 200 2575 in container logs). |
+| #5833 | website-shot | Real app behavior exercised: Nuxt app listens on port 3000 and HTTP GET / returns status 200 ('Listening on: http://172.17.0.3:3000/'). |
+| #5835 | xen-orchestra | Real app behavior exercised: HTTP GET / on port 8080 returned status 200 from xo-web; container ready in ~42s. (xenstore-read/losetup errors are non-fatal XCP-ng-VM feature warning... |
+| #5842 | calibre | Real app behavior exercised: HTTP GET / on port 8080 returned status 200 from calibre-server; container ready in ~47s. |
+| #5857 | avidemux | Real app behavior exercised: HTTP GET / on port 5800 returned status 200; TCP 5800/5900 listeners up; container ready in ~26s. (libva errors are headless GPU warnings, non-fatal.) |
+| #5858 | backuppc | Real app behavior exercised: HTTP GET /BackupPC/0000000.gif on port 8080 returned status 200; TCP 8080 listener up; container ready in ~30s. |
+| #5872 | generic-device-plugin | Real app behavior exercised: the plugin binary actually runs (`generic-device-plugin --help`) and outputs 'Usage of...', confirming the binary executes and produces real output. |
+| #5873 | gpodder | Real app behavior exercised: the gpodder binary actually runs (`gpodder --version`) and outputs '3.11.5', confirming the app executes and reports its real version. |
+| #5880 | jdownloader2 | healthCommand pgrep confirms the JDownloader Java process is running, and a runner executes `java -version` asserting OpenJDK output; real app runtime behavior is exercised. |
+| #5881 | kerbalspaceprogram-lmp | A runner executes `/usr/bin/dotnet --list-runtimes` and asserts aspnetcore runtime output; real dotnet runtime behavior is exercised, not just file existence. |
+| #5898 | pihole | healthCommand runs `dig pi.hole @127.0.0.1` against the running Pi-hole DNS server, exercising real DNS resolution behavior, plus tcp ports 53/8080. |
+| #5899 | pixark | A runner executes `wine64 --version` and asserts wine output; real Wine runtime behavior is exercised, not just file existence. |
+| #5913 | shaarli | healthCommand curls http://127.0.0.1:8080/ and asserts a 302 response, exercising the running Shaarli web application; plus tcp port 8080 and file paths. |
+| #5952 | cloud9 | CI Test job passed on both linux/amd64 and linux/arm64. forgetool ran real runtime assertions against the built image: an HTTP GET / on port 8000 expecting status 200, a TCP listen... |
 
 ## success - Weak
 
-Open PRs whose Test jobs pass, but whose checks only show a port, a file, an import, a version or a guard exit code.
+Open PRs whose Test jobs pass, but whose checks only show a port, a file, an import, a version or a guard exit code. They do not show the software works.
 
 | PR | App | Notes |
 | --- | --- | --- |
-
-## retry
-
-Refreshed 2026-12-08 from the ci5 fix run. PRs listed here were processed: a fix or a rebase was pushed to the head (the sha is in the row) and the row records what was verified locally and the CI result of that head. Rows without a fix sha still need a CI rerun before they can be judged.
-
-| PR | App | Result | Notes |
-| --- | --- | --- | --- |
-| #5512 | etesync | retry | Fix pushed 2026-12-08 (b4f68d3cf...): Fixed the etesync container test that failed on the /app/static assertion. /app/static is a directory created by collectstatic at build time, but container-test.yaml checked it with test -f, which always fails on a directory and caused the test wait to time out. Changed the assertion to an actual static file (/app/static/admin/css/base.css). Committed and pushed to feat/etesync-from-drafts; CI (amd64 test, arm64 t. Verified: HTTP GET /api/v1/authentication/is_etebase/ on port 8000 returns 200; test -f /app/etesync/manage.py OK; test -f /app/static/admin/css/base.css OK (fixed); test -f /app/venv/bin/uvicorn OK; test -f /usr/share/licenses/etesync/LICENSE OK; container starts on --read-only --tmpfs /tmp:rw,exec with e. Arch tested: amd64. Post-push lint: python3 scripts/lint_container_tests.py: 0 schema errors, 0 new findings; docker buildx bake --print: OK; no UNVERIFI. CI: Build Success pass / Build etesync / Build (linux/amd64) pass / Build etesync / Build (linux/arm64) pass / Build etesync / Merge pass / Build etesync / Plan pass / Build etesync / Test (linux/amd64) pass / Build etesync / Test (linux/arm. Not tested: Tests run with no env vars, exercising the SQLite default. PostgreSQL and Valkey paths (optional dependencies) are not tested locally because they need external services; TEST_MODE is OFF (no auth disabled); assertion coverage is the HTTP probe plus file-path checks via test -f inside the contain. |
+| #5381 | xmrig | Tests pass but only prove healthcheck green and files exist (/usr/bin/xmrig, copyright). Logs show "XMRIG_URL not set; xmrig is idling against a closed local port" — the app cannot... |
+| #5386 | alienswarm | Tests pass but only prove container starts and files exist (/start.sh, steamcmd.sh). No verification that the game server actually starts or listens. |
+| #5391 | aria2 | Tests pass but only prove TCP port 6800 is open and files exist (/usr/bin/aria2c, aria2.conf, copyright). No actual RPC command is exercised to show aria2 works. |
+| #5400 | avorion | Tests pass but only prove a file exists (`ls /scripts/avorion-start.sh` returns the path). No verification that the game server actually starts or works. |
+| #5411 | craftopia | Tests pass but only prove files exist (/start.sh, steamcmd.sh) and `ls /usr/games/steamcmd` returns the path. No verification that the game server actually starts or works. |
+| #5416 | cstrikeconditionzero | Tests pass but only prove files exist (`ls /start.sh` and `ls /usr/local/share/steamcmd/steamcmd.sh`). No verification that the game server actually starts or works. |
+| #5418 | dayofdefeatsource | Tests pass but only prove files exist (/start.sh, /usr/local/bin/steamcmd, /usr/local/bin/steamcmd-base.sh). No verification that the game server actually starts or works. |
+| #5425 | fistfuloffrags | Tests pass but only prove container starts and files exist (/start.sh, steamcmd.sh). No verification that the game server actually starts or works. |
+| #5427 | fossil | Tests pass but only prove TCP port 8080 is open and files exist (/start.sh, /usr/bin/fossil). Logs show "Listening for HTTP requests on TCP port 8080" but no actual HTTP status is ... |
+| #5428 | garrysmod | Test job passed but only proves file existence via runner output check (`ls /start.sh /usr/local/bin/steamcmd /usr/local/share/steamcmd/steamcmd.sh` matched) and healthcheck/file w... |
+| #5463 | pocket-id | No Test job ran for this PR; only GitGuardian Security Checks succeeded. No app behavior (HTTP, file, port, runner output) was exercised by CI. |
+| #5466 | pvk-ii | Test passed but only proves file existence via runner output check (`ls /start.sh /usr/local/share/steamcmd/steamcmd.sh` matched). No HTTP status or real app behavior exercised. |
+| #5470 | sdtd | Test passed but primarily proves file existence and that /start.sh runs (runner output matched). No HTTP status or app-serving behavior exercised. |
+| #5481 | survivethenights | Test passed but only proves file existence via multiple `ls`/`find` runner output checks for steamcmd files and start.sh. No HTTP status or real app behavior exercised. |
+| #5491 | adguard-home | Test passed but only proves TCP ports listen (3000/tcp, 5353/tcp) and file existence (AdGuardHome binary, config). No HTTP status or real app behavior exercised. |
+| #5511 | emby-sync | Test passed but only proves TCP port listens (5000/tcp) and file existence (emby-sync.py, gunicorn, routes.py). No HTTP status or real app behavior exercised. |
+| #5542 | mailpile | Test passed but only proves file existence (mailpile mp, app.py, gpg, tor) plus runner output `ls /app/mailpile/` matched. No HTTP status or real app behavior exercised. |
+| #5549 | modsecurity-crs | Test passed but only proves TCP port listens (8080/tcp) and file existence (apache/modsecurity/owasp-crs files). No HTTP status or real app behavior exercised. |
+| #5552 | mymediaforalexa | Test passed but only proves TCP ports listen (52051/tcp, 52050/tcp) and file existence (MyMediaForAlexa binary, start.sh). No HTTP status or real app behavior exercised. |
+| #5553 | myspeed | only port/file/import/healthcheck green |
+| #5555 | nitter | only port/file/import/healthcheck green |
+| #5557 | ollama | only port/file/import/healthcheck green |
+| #5558 | openhab | only port/file/import/healthcheck green |
+| #5559 | openra | only port/file/import/healthcheck green |
+| #5565 | pgadmin | only port/file/import/healthcheck green |
+| #5569 | plant-it | only port/file/import/healthcheck green |
+| #5572 | pretend-youre-xyzzy | only port/file/import/healthcheck green |
+| #5573 | promcord | only port/file/import/healthcheck green |
+| #5576 | pwm | only port/file/import/healthcheck green |
+| #5579 | red-discordbot | only port/file/import/healthcheck green |
+| #5582 | rss-to-telegram | only port/file/import/healthcheck green |
+| #5586 | seedsync | only port/file/import/healthcheck green |
+| #5599 | tileserver-gl | only port/file/import/healthcheck green |
+| #5601 | troddit | only port/file/import/healthcheck green |
+| #5604 | universal-media-server | only port/file/import/healthcheck green |
+| #5607 | vertex | only port/file/import/healthcheck green |
+| #5616 | clarkson | only port/file/import/healthcheck green |
+| #5641 | corekeeper | only runner-output/file checks; real game server never runs in CI |
+| #5658 | jts3servermod | only shebang/file checks; app behavior not validated |
+| #5674 | muse | only binary/version checks; app idles without DISCORD_TOKEN |
+| #5681 | redm | only file-existence check; token-gated app not validated |
+| #5691 | starmade | only file-existence runner check |
+| #5697 | tracks | only port/file checks; db:prepare not exercised (needs external mariadb) |
+| #5737 | dockovpn | only file existence checks green (filePaths=3: /usr/sbin/openvpn etc.); no tcp/http port probed and no real app behavior exercised |
+| #5740 | dropbox-by-otherguy | Container tests are skipped (requires-kubernetes: true in settings.yaml); no real app behavior exercised — only the TCP probe on 17500 is documented, and no forgetool test output a... |
+| #5768 | kerio-connect | Only TCP port 4040 listened and file checks (start.sh, mailserver binary); no HTTP probe or app-behavior check, so only port/file green. |
+| #5789 | omada-controller | Only 11 TCP ports listened (8043, 8088, 8843, 8044, 29811-29817) and file checks (control.sh, mongod, start.sh); no HTTP probe or app-behavior check. |
+| #5804 | post-recording | Only file existence checks (start.sh, watch.sh, convert.sh, comskip, comchap, ffmpeg) and an ffmpeg -version runner; no recording/convert behavior is actually exercised. |
+| #5805 | proxmox-backup-server | Only file existence checks (start.sh, proxmox-backup-manager) and an ls runner; no real backup-server behavior exercised. |
+| #5808 | reaparr | Only TCP port 7000 listened and file checks (start.sh, Reaparr.AppHost.dll, ffmpeg, MP4Box, mkvmerge, LICENSE); no HTTP probe or app-behavior check. |
+| #5817 | spaceengineers | Only file existence checks (start.sh, steamcmd) and an ls runner; the server is downloaded from Steam on first start which CI cannot reach, so only tooling is tested — no real app ... |
+| #5818 | splunk | Test only asserts file presence (`ls` of /app/splunk binaries + filePaths) and the container starts; no real app behavior (Splunk itself is not exercised, it just prints that it ne... |
+| #5836 | xware | Test only asserts file presence (`ls /lib/ld-linux.so.2` + filePaths of xware binaries); port 9000 is explicitly not probed (32-bit socket syscalls unavailable in CI), so no app be... |
+| #5838 | zilean | mainRunner disabled (main process off, needs external PostgreSQL); test only asserts filePaths and `ls` of zilean-api/RTN files. No real app behavior. |
+| #5845 | digikam | Test only asserts file presence (`ls /app/digikam/` expectedOutput AppRun + filePaths of AppRun/digikam binaries). No app execution or behavior. |
+| #5847 | filezilla | Test only asserts package metadata (`dpkg -s filezilla` version) + file presence; GUI app has no listening port and is not actually launched/exercised. |
+| #5849 | mysql-workbench | Test only asserts the binary exists and is executable (`test -x /usr/bin/mysql-workbench`) + file presence; GUI app cannot run headless without a real display, so no app behavior. |
+| #5850 | orcaslicer | Test only asserts file presence (`ls` of AppRun/orca-slicer/Xvfb + filePaths); GUI app runs on Xvfb and serves no web UI, so no app behavior is exercised. |
+| #5852 | sqlitebrowser | Test only asserts file presence (`ls /usr/local/bin/sqlitebrowser` + filePaths); tcp/http probes blocked pending display-stack decision, so no app behavior. |
+| #5868 | firefox-syncserver | Test only asserts TCP port 5000 is listening (port green) with no HTTP content assertion and no filePaths. No real app behavior verified beyond the port being open. |
+| #5871 | fluttercoin-wallet | Test only asserts TCP ports 7408/7474 are listening (port green) + file presence of fluttercoind binary; no RPC/app behavior exercised. |
+| #5878 | homebridge | Test only asserts TCP port 8581 is listening (port green) + file presence (NOTICE, /config/config.json); no HTTP content or app behavior asserted. |
+| #5882 | krusader | Test only opens tcp port 8080, does an HTTP GET /, and checks file paths exist; no app-specific behavior or authentication is verified. |
+| #5886 | mediainfo | Test only probes tcp port 5900 and checks two binary file paths exist; no mediainfo conversion or CLI behavior is exercised. |
+| #5888 | mkvcleaver | Test only probes tcp ports 5800/5900 and HTTP GET / on 5800, plus file path checks; no MKV processing or Wine behavior is verified. |
+| #5890 | multus-cni | Test only runs `test -f` on three binaries and checks file paths exist; no CNI plugin behavior or networking is exercised. |
+| #5893 | neverwinternights-ee | Test only checks the start.sh shebang via `head -1` and that /start.sh exists; the server is not packaged and port 5121 is not probed (admitted coverage gap). |
+| #5908 | rtorrent-rutorrent | Test only opens tcp port 8080 and HTTP GET /rutorrent/, plus file path checks; no torrent client or web UI behavior beyond port binding is verified. |
+| #5916 | sinusbot | Main runner is disabled; one-shot runners only run `ls` against binaries with no meaningful behavior assertion; file path checks only. |
+| #5925 | tdarr-node | Runner runs `ls` on the install folder and checks directory listing output; no actual tdarr node processing or API behavior is exercised. |
+| #5926 | theforest | Runners only `ls` wine64 and Xvfb binaries and check file paths; game ports are UDP (not probed) and Steam download can't run in CI (admitted coverage gap). |
+| #5930 | v-rising | Test only checks file paths exist and runs `ls` on steamcmd; game ports are UDP (not probed) and Steam download can't run in CI (admitted coverage gap). |
+| #5931 | valheim | Main runner disabled; runners only run `test -f`, `test -x`, and `ls` on start.sh and steamcmd; game ports are UDP and not probed (admitted coverage gap). |
+| #5938 | ztcuui-aio | Test only probes tcp port 3443 and checks two file paths exist; no ZTNCUI controller or web UI behavior is exercised. |
+| #5940 | blender | Test only probes tcp port 3001 and checks /usr/bin/blender exists; no actual Blender rendering or CLI behavior is exercised. |
+| #5944 | xwiki | Test only probes tcp port 8080 and checks file paths (postgresql jar, soffice, LICENSE); full functional test is not feasible without external PostgreSQL (admitted coverage gap). |
 
 ## closed (not merged)
 
@@ -143,163 +268,7 @@ Infrastructure noise: ghcr push denied (`write_package`), SteamCMD offline, netw
 
 ## success - pending log review
 
-CI is green, but the Test job logs have not been checked against the app yet.
-
-| PR | App | Notes |
-| --- | --- | --- |
-| #5308 | arksurvivalevolved | CI green on head feefe136b; logs not yet reviewed against app. |
-| #5354 | satisfactory | CI green on head 514005315; logs not yet reviewed against app. |
-| #5357 | slack-invite | CI green on head bb35398b3; logs not yet reviewed against app. |
-| #5360 | storj-node | CI green on head 2cb92714b; logs not yet reviewed against app. |
-| #5377 | wdosg | CI green on head 314ef64e2; logs not yet reviewed against app. |
-| #5381 | xmrig | CI green on head f0d88a680; logs not yet reviewed against app. |
-| #5384 | pixapop | CI green on head 95653a28e; logs not yet reviewed against app. |
-| #5386 | alienswarm | CI green on head e212c08b1; logs not yet reviewed against app. |
-| #5387 | alienswarm-reactivedrop | CI green on head 9746e8fbf; logs not yet reviewed against app. |
-| #5389 | amule | CI green on head 8bb48b470; logs not yet reviewed against app. |
-| #5391 | aria2 | CI green on head 4f098bae5; logs not yet reviewed against app. |
-| #5393 | arma3 | CI green on head d8d7d5266; logs not yet reviewed against app. |
-| #5400 | avorion | CI green on head 5b10c3908; logs not yet reviewed against app. |
-| #5409 | colonysurvival | CI green on head 2e3a79f31; logs not yet reviewed against app. |
-| #5411 | craftopia | CI green on head ad5681eb4; logs not yet reviewed against app. |
-| #5416 | cstrikeconditionzero | CI green on head 8f328aeaf; logs not yet reviewed against app. |
-| #5418 | dayofdefeatsource | CI green on head adbe5694c; logs not yet reviewed against app. |
-| #5425 | fistfuloffrags | CI green on head commit; logs not yet reviewed against app. |
-| #5427 | fossil | CI green on head 0c060aefa; logs not yet reviewed against app. |
-| #5428 | garrysmod | CI green on head 1fab80d7b; logs not yet reviewed against app. |
-| #5433 | googlephotossync | CI green on head 43aee0958; logs not yet reviewed against app. |
-| #5435 | homebox | CI green on head 1c3885c5f; logs not yet reviewed against app. |
-| #5463 | pocket-id | CI green on head 9491bc721; logs not yet reviewed against app. |
-| #5466 | pvk-ii | CI green on head 596f43a5d; logs not yet reviewed against app. |
-| #5470 | sdtd | CI green on head 4c6b4f135; logs not yet reviewed against app. |
-| #5481 | survivethenights | CI green on head 4442f50f9; logs not yet reviewed against app. |
-| #5488 | zurg | CI green on head c9da64b9e; logs not yet reviewed against app. |
-| #5491 | adguard-home | CI green on head 0b2a05af8; logs not yet reviewed against app. |
-| #5511 | emby-sync | CI green on head b0a8f1d52; logs not yet reviewed against app. |
-| #5518 | flame | CI green on head 17e2d68d9; logs not yet reviewed against app. |
-| #5520 | fotosho | CI green on head 8a4ebf32b; logs not yet reviewed against app. |
-| #5523 | go-playground | CI green on head d6bbe97ca; logs not yet reviewed against app. |
-| #5537 | lama-cleaner | CI green on head 9e5d16cc6; logs not yet reviewed against app. |
-| #5540 | livestreamdvr | CI green on head 0a8703bb5; logs not yet reviewed against app. |
-| #5542 | mailpile | CI green on head 92f2f9f53; logs not yet reviewed against app. |
-| #5548 | mininote | CI green on head 4477b4fe5; logs not yet reviewed against app. |
-| #5549 | modsecurity-crs | CI green on head 6d47d3e23; logs not yet reviewed against app. |
-| #5552 | mymediaforalexa | CI green on head a1dc643d3; logs not yet reviewed against app. |
-| #5553 | myspeed | CI green on head 1fccd37ef; logs not yet reviewed against app. |
-| #5555 | nitter | CI green on head cc238ebb0; logs not yet reviewed against app. |
-| #5557 | ollama | CI green on head 770477031; logs not yet reviewed against app. |
-| #5558 | openhab | CI green on head a1381082b; logs not yet reviewed against app. |
-| #5559 | openra | CI green on head 643e27055; logs not yet reviewed against app. |
-| #5565 | pgadmin | CI green on head 47e9991ef; logs not yet reviewed against app. |
-| #5569 | plant-it | CI green on head 3643a9277; logs not yet reviewed against app. |
-| #5572 | pretend-youre-xyzzy | CI green on head 80f938b6a; logs not yet reviewed against app. |
-| #5573 | promcord | CI green on head 2e6d6c494; logs not yet reviewed against app. |
-| #5576 | pwm | CI green on head c0bb1283a; logs not yet reviewed against app. |
-| #5579 | red-discordbot | CI green on head 62db2ef76; logs not yet reviewed against app. |
-| #5582 | rss-to-telegram | CI green on head b6f3e3437; logs not yet reviewed against app. |
-| #5586 | seedsync | CI green on head eab63e070; logs not yet reviewed against app. |
-| #5599 | tileserver-gl | CI green on head 9b19b9f77; logs not yet reviewed against app. |
-| #5601 | troddit | CI green on head 463af80d2; logs not yet reviewed against app. |
-| #5604 | universal-media-server | CI green on head 30fc6b2fe; logs not yet reviewed against app. |
-| #5607 | vertex | CI green on head efb2b60cc; logs not yet reviewed against app. |
-| #5611 | wordpress | CI green on head 3ecebb379; logs not yet reviewed against app. |
-| #5616 | clarkson | CI green on head e4a08bd77; logs not yet reviewed against app. |
-| #5617 | dillinger | CI green on head 071e79ee6; logs not yet reviewed against app. |
-| #5624 | photoshow | CI green on head 883a5a5a3; logs not yet reviewed against app. |
-| #5627 | agregarr | CI green on head 45af0f4fe; logs not yet reviewed against app. |
-| #5641 | corekeeper | CI green on head f59b8499e; logs not yet reviewed against app. |
-| #5643 | dashy | CI green on head b82288420; logs not yet reviewed against app. |
-| #5645 | double-take | CI green on head b05d7ab96; logs not yet reviewed against app. |
-| #5658 | jts3servermod | CI green on head 58650ce01; logs not yet reviewed against app. |
-| #5659 | kanboard | CI green on head 9c263e37d; logs not yet reviewed against app. |
-| #5666 | littlelink | CI green on head 9b1ba9f01; logs not yet reviewed against app. |
-| #5670 | metube | CI green on head e14a7cf81; logs not yet reviewed against app. |
-| #5674 | muse | CI green on head fa29c26ea; logs not yet reviewed against app. |
-| #5679 | pocketmine-mp | CI green on head 3718851ae; logs not yet reviewed against app. |
-| #5681 | redm | CI green on head e6d9c0612; logs not yet reviewed against app. |
-| #5684 | rss-bridge | CI green on head cd25eb221; logs not yet reviewed against app. |
-| #5687 | sia-daemon | CI green on head 601585ae8; logs not yet reviewed against app. |
-| #5688 | smtp-relay | CI green on head fb06ec0b5; logs not yet reviewed against app. |
-| #5691 | starmade | CI green on head 3115a4ffc; logs not yet reviewed against app. |
-| #5695 | terraria-tshock | CI green on head 82ee3eafa; logs not yet reviewed against app. |
-| #5697 | tracks | CI green on head 51edb03d1; logs not yet reviewed against app. |
-| #5699 | twtxt | CI green on head 6ef8c5b61; logs not yet reviewed against app. |
-| #5700 | urban-terror | CI green on head 0e82a230f; logs not yet reviewed against app. |
-| #5701 | vaultwarden | CI green on head e69facf7c; logs not yet reviewed against app. |
-| #5702 | watcharr | CI green on head 2fb69c4d1; logs not yet reviewed against app. |
-| #5703 | wizarr | CI green on head 76fba6bc8; logs not yet reviewed against app. |
-| #5704 | xonotic | CI green on head 458a2d58e; logs not yet reviewed against app. |
-| #5707 | crafty-4 | CI green on head 60c6fb075; logs not yet reviewed against app. |
-| #5711 | snapshot-controller | CI green on head a0b8fa5bf; logs not yet reviewed against app. |
-| #5712 | csi-addons-controller | CI green on head ad5a67fa0; logs not yet reviewed against app. |
-| #5715 | acestream | CI green on head a0c8b9904; logs not yet reviewed against app. |
-| #5717 | anonaddy | CI green on head 6e014cf24; logs not yet reviewed against app. |
-| #5718 | aurora-files | CI green on head 979cee5d9; logs not yet reviewed against app. |
-| #5720 | automatic-ripping-machine | CI green on head 4afc4740b; logs not yet reviewed against app. |
-| #5721 | baikal | CI green on head 9eb1d62ad; logs not yet reviewed against app. |
-| #5726 | bwapp | CI green on head c97c9eeb1; logs not yet reviewed against app. |
-| #5727 | cannery | CI green on head 95f8b7bea; logs not yet reviewed against app. |
-| #5731 | collabora | CI green on head 9bcd1ecd5; logs not yet reviewed against app. |
-| #5734 | deepstack | CI green on head 14fcadad6; logs not yet reviewed against app. |
-| #5737 | dockovpn | CI green on head fa88070f6; logs not yet reviewed against app. |
-| #5738 | docuseal | CI green on head 55489e66b; logs not yet reviewed against app. |
-| #5740 | dropbox-by-otherguy | CI green on head 29faa59f7; logs not yet reviewed against app. |
-| #5741 | ecodms | CI green on head abba41e68; logs not yet reviewed against app. |
-| #5742 | fabulinus | CI green on head f18628caa; logs not yet reviewed against app. |
-| #5744 | farmos | CI green on head 8f96777ec; logs not yet reviewed against app. |
-| #5761 | h5ai | CI green on head b874f653f; logs not yet reviewed against app. |
-| #5768 | kerio-connect | CI green on head 82748b323; logs not yet reviewed against app. |
-| #5769 | unknown | CI green on head commit; logs not yet reviewed against app. |
-| #5782 | nginx-proxy-manager | CI green on head 96f9afe0b; logs not yet reviewed against app. |
-| #5789 | omada-controller | CI green on head 0b3351814; logs not yet reviewed against app. |
-| #5794 | openwebrxplus | CI green on head 4dff096e3; logs not yet reviewed against app. |
-| #5798 | passwordpusher | CI green on head a77aa7d3d; logs not yet reviewed against app. |
-| #5800 | photoview | CI green on head 360f51c0e; logs not yet reviewed against app. |
-| #5801 | phpldapadmin | CI green on head 5bb1d55eb; logs not yet reviewed against app. |
-| #5804 | post-recording | CI green on head 2deaa1067; logs not yet reviewed against app. |
-| #5805 | proxmox-backup-server | CI green on head 976551dbe; logs not yet reviewed against app. |
-| #5808 | reaparr | CI green on head 37bf7e35d; logs not yet reviewed against app. |
-| #5815 | slink | CI green on head 310f889c1; logs not yet reviewed against app. |
-| #5817 | spaceengineers | CI green on head d95be0bd0; logs not yet reviewed against app. |
-| #5818 | splunk | CI green on head 75446f04a; logs not yet reviewed against app. |
-| #5821 | standardnotes-web | CI green on head c8a915e3b; logs not yet reviewed against app. |
-| #5833 | website-shot | CI green on head 6e7f76afc; logs not yet reviewed against app. |
-| #5835 | xen-orchestra | CI green on head 80b5d6c2c; logs not yet reviewed against app. |
-| #5836 | xware | CI green on head 1f57693f4; logs not yet reviewed against app. |
-| #5838 | zilean | CI green on head 53b908d56; logs not yet reviewed against app. |
-| #5842 | calibre | CI green on head 45891c63e; logs not yet reviewed against app. |
-| #5845 | digikam | CI green on head 1cd98ba48; logs not yet reviewed against app. |
-| #5847 | filezilla | CI green on head 10623c4ee; logs not yet reviewed against app. |
-| #5849 | mysql-workbench | CI green on head 8402cb0a2; logs not yet reviewed against app. |
-| #5850 | orcaslicer | CI green on head 53b38df9b; logs not yet reviewed against app. |
-| #5852 | sqlitebrowser | CI green on head 1e4b8b122; logs not yet reviewed against app. |
-| #5857 | avidemux | CI green on head 797eca2ff; logs not yet reviewed against app. |
-| #5858 | backuppc | CI green on head aafa9b339; logs not yet reviewed against app. |
-| #5868 | firefox-syncserver | CI green on head 97697e899; logs not yet reviewed against app. |
-| #5871 | fluttercoin-wallet | CI green on head 96fe71f85; logs not yet reviewed against app. |
-| #5872 | generic-device-plugin | CI green on head 5917a34a2; logs not yet reviewed against app. |
-| #5873 | gpodder | CI green on head 1fabc0dc5; logs not yet reviewed against app. |
-| #5878 | homebridge | CI green on head c8d986326; logs not yet reviewed against app. |
-| #5880 | jdownloader2 | CI green on head b41e95497; logs not yet reviewed against app. |
-| #5881 | kerbalspaceprogram-lmp | CI green on head bd3a39a1b; logs not yet reviewed against app. |
-| #5882 | krusader | CI green on head 52580fbdc; logs not yet reviewed against app. |
-| #5886 | mediainfo | CI green on head 1da115dca; logs not yet reviewed against app. |
-| #5888 | mkvcleaver | CI green on head f58078e7f; logs not yet reviewed against app. |
-| #5890 | multus-cni | CI green on head 779bd5dd1; logs not yet reviewed against app. |
-| #5893 | neverwinternights-ee | CI green on head commit; logs not yet reviewed against app. |
-| #5898 | pihole | CI green on head 96e621226; logs not yet reviewed against app. |
-| #5899 | pixark | CI green on head e4d0e51ab; logs not yet reviewed against app. |
-| #5908 | rtorrent-rutorrent | CI green on head 5fed01dcd; logs not yet reviewed against app. |
-| #5913 | shaarli | CI green on head c4f444eca; logs not yet reviewed against app. |
-| #5916 | sinusbot | CI green on head 311dd0d09; logs not yet reviewed against app. |
-| #5925 | tdarr-node | CI green on head 3be8e4022; logs not yet reviewed against app. |
-| #5926 | theforest | CI green on head 637721cf8; logs not yet reviewed against app. |
-| #5930 | v-rising | CI green on head 1cede6109; logs not yet reviewed against app. |
-| #5931 | valheim | CI green on head 9db496f95; logs not yet reviewed against app. |
-| #5938 | ztcuui-aio | CI green on head ab5a8680a; logs not yet reviewed against app. |
-| #5940 | blender | CI green on head e4a28e03b; logs not yet reviewed against app. |
-| #5944 | xwiki | CI green on head 9be28a05a; logs not yet reviewed against app. |
-| #5952 | cloud9 | CI green on head c6499cd25; logs not yet reviewed against app. |
+None. All 153 green CI PRs were log-reviewed on 2026-12-11 and moved to success - Verified, Weak or Issue.
 
 ## failed - run
 
