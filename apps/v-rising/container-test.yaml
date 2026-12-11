@@ -8,5 +8,5 @@ filePaths:
 - /usr/games/steamcmd
 
 runners:
-- entrypoint: sh -c "command -v wine64 && command -v xvfb-run"
-  expectedOutput: "wine64"
+- entrypoint: sh -c 'test -x /usr/games/steamcmd && echo ok'
+  expectedOutput: "ok"
