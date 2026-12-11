@@ -37,9 +37,9 @@ RUN \
   tar xzf /tmp/anonaddy.tar.gz -C /build --strip-components=1 && \
   echo "**** install PHP and frontend dependencies ****" && \
   cd /build && \
-  COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts && \
+  COMPOSER_HOME=/tmp/composer composer install --no-dev --optimize-autoloader --no-interaction --no-progress --no-scripts --ignore-platform-req=php && \
   npm ci --ignore-scripts --no-audit --no-fund --cache /tmp/npm && \
-  npm run production && \
+  APP_URL=http://localhost npm run production && \
   rm -rf node_modules && \
   rm -rf /tmp/*
 
@@ -80,8 +80,6 @@ COPY --from=build /build /app/www
 
 RUN \
   echo "**** prepare application paths ****" && \
-  mkdir -p /usr/share/licenses/anonaddy && \
-  cp /app/www/LICENSE /usr/share/licenses/anonaddy/LICENSE && \
   rm -rf /app/www/.git /app/www/tests /app/www/storage /app/www/bootstrap/cache /app/www/.env && \
   ln -s /config/storage /app/www/storage && \
   ln -s /tmp/bootstrap-cache /app/www/bootstrap/cache && \
