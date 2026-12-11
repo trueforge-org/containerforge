@@ -49,7 +49,7 @@ RUN \
 USER apps
 COPY --chmod=0755 . /
 
-HEALTHCHECK CMD ["/healthcheck.sh"]
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/healthcheck.sh"]
 
 EXPOSE 3483/tcp 3483/udp 9000/tcp 9090/tcp
 

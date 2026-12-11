@@ -11,5 +11,5 @@ http:
 - port: '9000'
   path: /
 filePaths:
-- /app/lyrion-music-server
+- /app/lyrion-music-server/slimserver.pl
 - /usr/share/licenses/lyrion-music-server/copyright
