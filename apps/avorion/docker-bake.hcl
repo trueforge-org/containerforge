@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
   // UNVERIFIED: placeholder pinned to the steamcmd base version until the Avorion build id is decided.
-  default = "20180105-5build1"
+  default = "20180105"
 }
 
 // UNVERIFIED: Avorion license not yet read; set once checked against the Valve/Avorion EULA.
