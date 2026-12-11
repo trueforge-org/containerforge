@@ -5,5 +5,5 @@ timeoutSeconds: 180
 tcp:
 - port: '1234'
 filePaths:
-- /app/openra
-- /usr/share/licenses/openra/COPYING
+- /app/openra/AppRun
+- /app/openra/usr/lib/openra/OpenRA.Server
