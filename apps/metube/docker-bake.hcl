@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=alexta69/metube versioning=loose
-  default = "2026.11.24"
+  default = "2026.12.11"
 }
 
 variable "LICENSE" {
