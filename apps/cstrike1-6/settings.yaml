@@ -2,10 +2,9 @@
 schema_version: 1
 upstream_env_url: "https://store.steampowered.com/app/90"
 ports:
-  # 27015/tcp is the rcon port and 27015/udp is game and query, from the TrueCharts chart.
-  - port: 27015
-    protocol: tcp
-    required: true
+  # 27015/udp is the game and query port, from the TrueCharts chart.
+  # 27015/tcp is rcon and only opens when an rcon password is set, so it is not
+  # listed here (tests run with no env vars, and forgetool has no UDP probe).
   - port: 27015
     protocol: udp
     required: true

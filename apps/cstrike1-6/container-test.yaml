@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The game port (27015) is UDP and forgetool has no UDP probe, so it has no
+# port probe here (coverage gap, same as sibling Steam game servers).
+# The server is launched from start.sh after a SteamCMD install, which CI cannot
+# reach (no Steam network access), so this suite checks the installed files.
+filePaths:
+- /start.sh
+- /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: ls
+  cmd: /start.sh
+  expectedOutput: /start.sh
