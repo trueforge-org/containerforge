@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=home-operations/gatus-sidecar versioning=semver
-  default = "0.6.1"
+  default = "0.6.2"
 }
 
 variable "REVISION" {
