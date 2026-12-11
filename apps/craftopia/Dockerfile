@@ -15,6 +15,4 @@ COPY --chmod=0755 . /
 
 ENTRYPOINT ["/start.sh"]
 
-EXPOSE 8787/tcp 8787/udp
-
 VOLUME /config
