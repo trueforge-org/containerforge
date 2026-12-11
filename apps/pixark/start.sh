@@ -46,4 +46,4 @@ export DISPLAY=:99
 
 # TODO: SRV_PWD / SRV_ADMIN_PWD from the chart are not passed yet; add them once the server's
 # argument format is confirmed, and keep them out of the process list if possible
-exec wine "${SERVER_EXE}" "${MAP}${GAME_PARAMS}" ${GAME_PARAMS_EXTRA}
+exec wine64 "${SERVER_EXE}" "${MAP}${GAME_PARAMS}" ${GAME_PARAMS_EXTRA}

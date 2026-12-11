@@ -4,9 +4,9 @@
 # so this covers the scripts and binaries, not gameplay. UDP ports are not probed.
 timeoutSeconds: 600
 runners:
-- entrypoint: /usr/bin/wine --version
+- entrypoint: /usr/bin/wine64 --version
   expectedOutput: "wine-"
 filePaths:
 - /start.sh
 - /usr/games/steamcmd
-- /usr/bin/wine
+- /usr/bin/wine64
