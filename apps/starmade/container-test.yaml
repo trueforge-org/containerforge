@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# Only file and runner checks: the first start downloads the game from files.star-made.org, which
+# takes longer than the health wait, and the game port (tcp 4242) only opens after that download.
+# The game-port probe is dropped together with the port in settings.yaml.
+timeoutSeconds: 600
+filePaths:
+- /start.sh
+- /app/starmade/StarMade-Starter.jar
+
+runners:
+- entrypoint: ls /start.sh /app/starmade/StarMade-Starter.jar
+  expectedOutput: /app/starmade/StarMade-Starter.jar

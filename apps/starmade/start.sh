@@ -20,7 +20,7 @@ fi
 # Run the Starter from /config so it installs or updates the game in /config/StarMade.
 # UNVERIFIED: the Starter writes into the current directory and exits; check on a first run.
 cd /config
-java -jar "${STARTER_JAR}" -nogui
+java -Duser.home=/config -jar "${STARTER_JAR}" -nogui
 
 # Split the JVM and game parameters into arrays, so values with spaces stay intact.
 IFS=' ' read -r -a jvm_opts <<< "${EXTRA_JVM_PARAMS}" || true
@@ -28,6 +28,7 @@ IFS=' ' read -r -a game_opts <<< "${GAME_PARAMS}" || true
 
 cd "${GAME_DIR}"
 exec java \
+    -Duser.home=/config \
     "${jvm_opts[@]}" \
     "-Xmx${XMX_SIZE}M" \
     "-Xms${XMS_SIZE}M" \
