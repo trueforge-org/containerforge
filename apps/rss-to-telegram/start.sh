@@ -6,7 +6,9 @@ if [[ -z "${TOKEN:-}" || -z "${CHATID:-}" ]]; then
     exit 1
 fi
 
+export REDIS_PORT="${REDIS_PORT:-6379}"
+
 mkdir -p /config
 cd /app
-# start_bot.sh runs the prisma migrations, then starts node (it does not exec node itself: UNVERIFIED, may need a fix)
+# start_bot.sh runs the prisma migrations, then starts node
 exec ./start_bot.sh
