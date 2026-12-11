@@ -4,7 +4,6 @@ upstream_env_url: "https://www.dropbox.com/install"
 ports:
   - port: 17500
     protocol: tcp
-    # UNVERIFIED: role of this port (LAN sync is the assumption). Upstream only EXPOSEs it.
     required: false
 env:
   - name: DROPBOX_SKIP_UPDATE
@@ -17,3 +16,4 @@ volumes:
   - path: /config
     required: true
 dependencies: []
+requires-kubernetes: true

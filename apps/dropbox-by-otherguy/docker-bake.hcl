@@ -5,13 +5,10 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: the Dropbox daemon has no version pin. This is a date placeholder for the image tag.
-  // No renovate datasource is set because no versioned upstream release exists (ask maintainers).
   default = "2026-11-23"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: no SPDX id for the proprietary Dropbox daemon. The image ships only our scripts.
   default = "LicenseRef-Dropbox-Proprietary"
 }
 

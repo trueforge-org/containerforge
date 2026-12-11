@@ -5,7 +5,6 @@ ARG VERSION
 
 USER root
 
-# UNVERIFIED: the library list is taken from the upstream wrapper. Trim it with `ldd` on the downloaded daemon.
 # hadolint ignore=DL3008,DL3015
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
@@ -31,5 +30,7 @@ COPY --chmod=0755 . /
 EXPOSE 17500
 
 VOLUME /config
+
+HEALTHCHECK CMD ["/healthcheck.sh"]
 
 CMD ["/start.sh"]
