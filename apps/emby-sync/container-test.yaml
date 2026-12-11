@@ -6,4 +6,4 @@ tcp:
 filePaths:
 - /app/emby-sync/emby-sync.py
 - /app/venv/bin/gunicorn
-- /usr/share/licenses/emby-sync/LICENSE
+- /app/emby-sync/app/routes.py
