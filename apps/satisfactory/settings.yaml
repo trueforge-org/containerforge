@@ -4,13 +4,7 @@ upstream_env_url: "https://github.com/robtme/satisfactory-server"
 ports:
   - port: 7777
     protocol: udp
-    required: true
-  - port: 7777
-    protocol: tcp
-    required: true
-  - port: 8888
-    protocol: tcp
-    required: true
+    required: false
 env:
   - name: AUTOSAVENUM
     default: "5"

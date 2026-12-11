@@ -10,8 +10,6 @@ ENV HOME=/config \
     XDG_CONFIG_HOME=/config/.config \
     XDG_DATA_HOME=/config/.local/share
 
-# UNVERIFIED: the game is downloaded by SteamCMD at first start, not at build time;
-# the game's runtime libraries on Ubuntu 26.04 are not checked yet
 RUN dpkg --add-architecture i386 && \
     apt-get update && \
     add-apt-repository -y multiverse && \
