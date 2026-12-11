@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The first start runs SteamCMD to download the 7 Days to Die server, which needs internet access and
+# takes far longer than the test window. The main process stays in that download, so no tcp or http
+# probe can pass. The game ports are UDP and cannot be probed with tcp.
+# Assert the files and the start script guard rails with one-shot runners instead.
+timeoutSeconds: 180
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: bash -n /start.sh
+- entrypoint: ls /start.sh /usr/local/bin/steamcmd /usr/local/share/steamcmd/steamcmd.sh
+  expectedOutput: /usr/local/share/steamcmd/steamcmd.sh
+- entrypoint: /start.sh
+  env:
+    STEAM_INSTALL_DIR: "/config/steam apps"
+  exitCode: 1
+  expectedOutput: "STEAM_INSTALL_DIR must not contain whitespace"
+- entrypoint: /start.sh
+  env:
+    STEAM_APP_IDS: "abc"
+  exitCode: 1
+  expectedOutput: "invalid app id 'abc'"
+filePaths:
+- /start.sh
+- /usr/local/bin/steamcmd
+- /usr/local/share/steamcmd/steamcmd.sh
