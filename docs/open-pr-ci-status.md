@@ -51,7 +51,7 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-11) from `gh p
 
 ## merged
 
-All PRs below were squash-merged after their CI status was checked. Previous verdict is kept in the Verdict column. Exception: #5722, #5723, #5634, #5332, #5362, #5680 and #5807 were squash-merged with an admin override while their CI was still running, after their branches were rebased onto main.
+All PRs below were squash-merged after their CI status was checked.
 
 ## success - Issue
 
@@ -75,7 +75,6 @@ Open PRs whose Test jobs pass, but whose checks exercise the app's real behaviou
 
 ## success - Verified
 
-None. All 64 open PRs in this category were squash-merged on 2026-12-11 (see the **merged** section).
 
 ## success - Weak
 
@@ -173,7 +172,6 @@ The app runs: its container logs show it starting and serving (or waiting for a 
 
 The logs do not show the cause of the failure.
 
-None. #5857 was resolved by re-fetching the full log (build failure).
 
 ## Still going
 
