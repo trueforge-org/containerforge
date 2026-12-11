@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/ajanata/PretendYoureXyzzy currentValue=master
-  // UNVERIFIED: candidate master commit from the plan (committed 2026-10-23); confirm it is the commit to build
   default = "10525012c69c76d902148828ff946545563faf80"
 }
 
