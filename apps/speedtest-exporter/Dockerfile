@@ -4,7 +4,7 @@ ARG VERSION
 ARG TARGETARCH
 ARG SPEEDTEST_VERSION=1.2.0
 # renovate: datasource=pypi depName=Flask
-ARG FLASK_VERSION=3.1.2
+ARG FLASK_VERSION=3.1.3
 # renovate: datasource=pypi depName=Werkzeug
 ARG WERKZEUG_VERSION=3.1.3
 
