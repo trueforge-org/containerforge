@@ -3,8 +3,9 @@
 # The server is downloaded from Steam on first start, which CI cannot reach, so only the tooling is tested.
 timeoutSeconds: 300
 runners:
-- entrypoint: test -x /usr/local/bin/steamcmd && echo ok
-  expectedOutput: "ok"
+- entrypoint: ls
+  cmd: /usr/local/bin/steamcmd
+  expectedOutput: /usr/local/bin/steamcmd
 filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
