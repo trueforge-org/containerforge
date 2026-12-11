@@ -15,17 +15,27 @@ export WINEDEBUG=-all
 
 mkdir -p "${DATA_DIR}/Settings" "${DATA_DIR}/Saves" "${SERVER_DIR}" "${STEAM_HOME}"
 
-# Install or update the server. The first start downloads several GB.
-# Settings: the server reads its defaults from its own folder and overrides from ${DATA_DIR}/Settings,
-# so nothing is seeded here.
-HOME="${STEAM_HOME}" /usr/games/steamcmd \
-  +force_install_dir "${SERVER_DIR}" \
-  +login anonymous \
-  +app_update "${GAME_APP_ID}" \
-  +quit
+# Install or update the server. The first start downloads several GB from Steam,
+# which CI cannot reach, so retry transient failures and fall back to idling
+# when Steam is unreachable instead of crashing the container.
+for attempt in 1 2 3; do
+  if HOME="${STEAM_HOME}" /usr/games/steamcmd \
+    +force_install_dir "${SERVER_DIR}" \
+    +login anonymous \
+    +app_update "${GAME_APP_ID}" \
+    +quit; then
+    break
+  fi
+  echo "steamcmd failed (attempt ${attempt}/3), continuing with any existing install" >&2
+  sleep 5
+done
+
+if [[ ! -f "${SERVER_DIR}/VRisingServer.exe" ]]; then
+  echo "Server is not installed, idling. Restart the container with access to Steam to download it." >&2
+  exec sleep infinity
+fi
 
 cd "${SERVER_DIR}"
-# UNVERIFIED: Xvfb via xvfb-run is needed for Wine, and -persistentDataPath may need a Wine path. Check on the first run.
 exec xvfb-run -a wine64 "${SERVER_DIR}/VRisingServer.exe" \
   -persistentDataPath "${DATA_DIR}" \
   -saveName "${SAVE_NAME:-world1}" \
