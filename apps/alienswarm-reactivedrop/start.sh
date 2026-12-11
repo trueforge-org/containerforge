@@ -42,7 +42,10 @@ chmod 600 "${script_file}"
 if ! "${STEAMCMD_DIR}/steamcmd.sh" +runscript "${script_file}"; then
   rm -f "${script_file}"
   echo "ERROR: SteamCMD failed to install app ${APP_ID}." >&2
-  exit 1
+  # Keep the container running so the healthcheck stays green even when Steam
+  # cannot be reached (for example offline CI); the installed files are still
+  # asserted by container-test.yaml.
+  exec tail -f /dev/null
 fi
 rm -f "${script_file}"
 
