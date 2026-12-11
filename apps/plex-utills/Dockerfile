@@ -29,6 +29,7 @@ RUN echo "**** install plex-utills ****" && \
     tmdbv3api==1.10.0 \
     tzlocal && \
   cd /app/plex-utills && \
+  python3 -c 'import pathlib; p = pathlib.Path("app/routes.py"); s = p.read_text(); old = "@app.before_first_request\ndef update_plex_path():"; new = "_plex_path_lock = threading.Lock()\n_plex_path_done = []\n\n@app.before_request\ndef update_plex_path_once():\n    with _plex_path_lock:\n        if _plex_path_done:\n            return\n        _plex_path_done.append(True)\n        update_plex_path()\n\ndef update_plex_path():"; assert s.count(old) == 1; p.write_text(s.replace(old, new))' && \
   sed -i 's#"poster.png"#"/tmp/poster.png"#; s#app/support\.zip#/tmp/support.zip#g' app/api.py && \
   sed -i "s#'tmdb_poster_restore\.png'#'/tmp/tmdb_poster_restore.png'#g" app/scripts.py && \
   grep -q '"/tmp/poster.png"' app/api.py && \
