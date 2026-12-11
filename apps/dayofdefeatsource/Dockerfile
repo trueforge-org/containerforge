@@ -1,5 +1,4 @@
-# UNVERIFIED: pin the base digest once the steamcmd image digest is confirmed
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 
 ARG VERSION
 
@@ -18,6 +17,6 @@ COPY --chmod=0755 start.sh /start.sh
 USER apps
 COPY --chmod=0755 . /
 
-EXPOSE 27015/udp 27015/tcp
+EXPOSE 27015/udp
 VOLUME /config
 ENTRYPOINT ["/start.sh"]

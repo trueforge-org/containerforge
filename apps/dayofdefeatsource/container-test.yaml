@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The first start downloads the server from Steam, so the timeout is long.
+# Both game ports are UDP and the server opens no TCP port without an RCON password,
+# so there is no tcp check: the healthcheck would never pass.
+timeoutSeconds: 900
+filePaths:
+- /start.sh
+- /usr/local/bin/steamcmd
+- /usr/local/bin/steamcmd-base.sh
+
+runners:
+- entrypoint: ls
+  cmd: /usr/local/bin/steamcmd-base.sh
+  expectedOutput: /usr/local/bin/steamcmd-base.sh

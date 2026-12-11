@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: confirm the license of the server content and wrapper before merge
   default = "UNVERIFIED"
 }
 
