@@ -1,7 +1,7 @@
 
 # Build stage. Upstream pins golang:1.15.2, which cannot build go.mod's `go 1.25.0`, so a current Go image is used.
-# UNVERIFIED: digest for golang:1.27.4 is not resolved; pin it once confirmed. Debian-based so cgo links against glibc like the runtime.
-FROM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS buildstage
+# The trueforge ubuntu base ships go and git; gcc is added for the cgo sqlite driver.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS buildstage
 ARG VERSION
 ARG TARGETARCH
 USER root
@@ -9,6 +9,10 @@ ENV \
   GOCACHE=/tmp/go-cache \
   GOPATH=/tmp/go \
   GOMODCACHE=/tmp/go/pkg/mod
+
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends gcc && \
+  rm -rf /var/lib/apt/lists/*
 
 RUN echo "*** Fetching Podgrab source ***" && \
   mkdir -p /tmp/podgrab && \
