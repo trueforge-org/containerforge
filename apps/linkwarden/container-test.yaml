@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# Linkwarden needs an external PostgreSQL (dependencies: postgresql), so port 3000 only opens
+# once a database is reachable. Without one, check the built app, the tools and the Prisma CLI.
+timeoutSeconds: 300
+filePaths:
+- /app/linkwarden/apps/web/.next/BUILD_ID
+- /usr/local/bin/monolith
+runners:
+- entrypoint: /app/linkwarden/node_modules/.bin/prisma
+  cmd: "--version"
+  expectedOutput: "@prisma/client"
+
+mainRunner:
+  enabled: false
