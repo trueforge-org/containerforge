@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# Zilean needs an external PostgreSQL and exits without it, so the main process is off.
+# The files and the start script are asserted with one-shot runners instead.
+timeoutSeconds: 180
+mainRunner:
+  enabled: false
+
+filePaths:
+- /app/zilean-api
+- /app/python/RTN/__init__.py
+- /start.sh
+
+runners:
+- entrypoint: ls
+  cmd: /app/zilean-api /app/python/RTN/__init__.py
+  expectedOutput: /app/zilean-api
