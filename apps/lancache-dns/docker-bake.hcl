@@ -13,7 +13,7 @@ variable "VERSION" {
 variable "DNSTOOL_REF" {
   // renovate: datasource=git-refs depName=https://github.com/lancachenet/dnstool versioning=loose
   // UNVERIFIED: branch only, pin to a commit once read
-  default = "master"
+  default = "main"
 }
 
 variable "CACHE_DOMAINS_REF" {

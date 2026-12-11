@@ -6,7 +6,7 @@ tcp:
 # UNVERIFIED: dig may exit 0 on SERVFAIL, and expectedContent/matchContent are not used by any sibling. Check the forgetool schema.
 healthCommands:
 - command: dig +time=2 +tries=1 +norecurse @127.0.0.1 . NS
+- command: test -d /app/cache-domains
 filePaths:
 - /usr/local/bin/dnstool
-- /app/cache-domains
 - /usr/share/licenses/lancache-dns/LICENSE
