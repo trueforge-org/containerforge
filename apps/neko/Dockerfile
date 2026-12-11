@@ -3,7 +3,7 @@
 # and the base decision (plan section 3) is still open. Browser sidecars are separate apps.
 
 # Upstream publishes no release assets, so the client and the server are built from the tagged source.
-FROM node:24-trixie-slim AS client
+FROM node:24-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS client
 ARG VERSION
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 WORKDIR /src
@@ -14,7 +14,7 @@ RUN apt-get update && \
   npm_config_cache=/tmp/npm npm ci && \
   npm_config_cache=/tmp/npm npm run build
 
-FROM golang:1.25-trixie AS server
+FROM golang:1.25-trixie@sha256:2c4c60ef415fbfa5e90300722293bef36c5e63fae17570ce18f580af933dbd73 AS server
 ARG VERSION
 ENV GOCACHE=/tmp/go-build GOPATH=/tmp/go
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
