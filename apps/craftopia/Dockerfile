@@ -1,5 +1,5 @@
 # UNVERIFIED: the steamcmd base digest is not in the plan. Pin the sha256 digest at build time.
-FROM ghcr.io/trueforge-org/steamcmd:20180105-5build1
+FROM ghcr.io/trueforge-org/steamcmd:20180105.0.0
 
 ARG VERSION
 ARG VENDOR
@@ -14,7 +14,5 @@ USER apps
 COPY --chmod=0755 . /
 
 ENTRYPOINT ["/start.sh"]
-
-EXPOSE 8787/tcp 8787/udp
 
 VOLUME /config
