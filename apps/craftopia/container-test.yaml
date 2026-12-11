@@ -4,7 +4,8 @@
 # verified yet. Only the tooling and the idle container are tested, so no game-port probe is used.
 timeoutSeconds: 300
 runners:
-- entrypoint: sh -c 'test -x /usr/games/steamcmd && echo ok'
+- entrypoint: sh
+  cmd: -c 'test -x /usr/games/steamcmd && echo ok'
   expectedOutput: "ok"
 filePaths:
 - /start.sh
