@@ -23,7 +23,8 @@ RUN set -eux; \
     tar xzf /tmp/ace.tgz -C /app/engine; \
     cd /app/engine/lib; \
     for e in *.egg; do [ -e "$e" ] || break; unzip -q -o "$e"; rm -f "$e"; done; \
-    rm -f /tmp/ace.tgz
+    rm -f /tmp/ace.tgz; \
+    ln -s /tmp/ace/engine_runtime.json /app/engine/engine_runtime.json
 
 # CPython 3.10 for the engine via uv (python-build-standalone). UNVERIFIED: shared libpython3.10 is provided.
 RUN set -eux; \

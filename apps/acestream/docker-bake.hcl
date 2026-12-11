@@ -15,8 +15,8 @@ variable "ENGINE_VERSION" {
 }
 
 variable "ACESTREAM_SEARCH_REF" {
-  // UNVERIFIED: commit of vstavrinov/acestream_search to pin, not the moving HEAD
-  default = ""
+  // Pinned commit of vstavrinov/acestream_search (master tip when pinned), not the moving HEAD
+  default = "7e2a7b2a75072d01da7598932712d6f60229021a"
 }
 
 variable "LICENSE" {

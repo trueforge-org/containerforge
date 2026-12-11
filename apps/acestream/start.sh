@@ -12,7 +12,7 @@ ENTRY="${ENTRY:-}"
 ENTRY_SUFFIX=""
 [ -n "${ENTRY}" ] && ENTRY_SUFFIX=":${ENTRY}"
 
-# Engine state lives in /tmp (read-only rootfs). UNVERIFIED: the engine honours HOME for .ACEStream.
+# Engine state lives in /tmp (read-only rootfs)
 export HOME=/tmp/ace TMPDIR=/tmp/ace/tmp TMP=/tmp/ace/tmp
 mkdir -p /tmp/ace/.ACEStream /tmp/ace/tmp /tmp/nginx/conf.d /tmp/nginx/lib /tmp/nginx/logs
 
@@ -25,16 +25,20 @@ sed -e "s|__PORT__|${PORT}|g" \
 pids=()
 trap 'kill -TERM "${pids[@]}" 2>/dev/null || true' TERM INT
 
-# Search service (gunicorn) on localhost, behind nginx. UNVERIFIED: search.py must be vendored into /scripts.
-gunicorn --bind 127.0.0.1:3031 --chdir /scripts search:app &
+# Search service (gunicorn) on localhost, behind nginx
+/app/venv/bin/gunicorn --bind 127.0.0.1:3031 --chdir /scripts search:app &
 pids+=($!)
 
 nginx -c /etc/nginx/nginx.conf -g 'daemon off;' &
 pids+=($!)
 
 # The engine must start from its own directory. It runs in the background, so the script keeps supervising.
+# start-engine resets LD_LIBRARY_PATH, so run the binary directly with the CPython 3.10 runtime it embeds
+PY310=/opt/python310/cpython-3.10-linux-x86_64-gnu
 cd /app/engine
-./start-engine --client-console --live-cache-type memory &
+PYTHONHOME="${PY310}" PYTHONPATH=/app/engine/lib:/app/venv310/lib/python3.10/site-packages \
+    LD_LIBRARY_PATH="/app/engine/lib:${PY310}/lib" \
+    ./acestreamengine --client-console --live-cache-type memory &
 pids+=($!)
 
 # Three processes without a supervisor: exit as soon as one of them dies, so the container restarts
