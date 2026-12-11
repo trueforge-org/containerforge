@@ -150,7 +150,7 @@ ENV shellcheckVersion=0.11.0
 # renovate: datasource=github-releases depName=norwoodj/helm-docs
 ENV helmDocsVersion=1.15.1
 # renovate: datasource=github-releases depName=databus23/helm-diff
-ENV helmDiffVersion=3.15.15
+ENV helmDiffVersion=3.15.16
 # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
 ENV helmUnittestVersion=1.3.0
 
