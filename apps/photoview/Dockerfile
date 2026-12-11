@@ -19,7 +19,7 @@ RUN mkdir -p /src && \
 
 # Go binaries are built in this stage only. Bookworm matches the upstream v2.4.0 build stage: the
 # libheif Go binding pinned by go.mod (v1.15.1) does not compile against trixie's libheif headers.
-FROM golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS api
+FROM golang:1.27-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f AS api
 ARG VERSION
 ENV \
   CGO_ENABLED=1 \
