@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=beetbox/beets versioning=loose
-  default = "2.14.1"
+  default = "2.15.0"
 }
 
 variable "LICENSE" {
