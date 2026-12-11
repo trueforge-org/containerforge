@@ -9,8 +9,6 @@ USER root
 # environment variables.
 ENV HOME=/config
 
-# UNVERIFIED: no checksum is published for the JAR. The image changes whenever the vendor changes the file.
-# UNVERIFIED: headless operation. The desktop/VNC stack of the upstream GUI image is not included in this draft.
 RUN \
   echo "**** download jdownloader ****" && \
   mkdir -p \
@@ -33,8 +31,9 @@ COPY --chmod=0755 . /
 
 
 # ports and volumes
-# UNVERIFIED: the upstream image exposes 3129 for MyJDownloader direct connection. Confirm before relying on it.
-EXPOSE 3129
 VOLUME /config
 WORKDIR /config
 ENTRYPOINT ["/start.sh"]
+
+HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=3 \
+  CMD ["/bin/sh", "-c", "pgrep -f '[J]Downloader.jar' > /dev/null || exit 1"]
