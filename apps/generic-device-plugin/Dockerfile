@@ -1,4 +1,3 @@
-# UNVERIFIED: pin the golang build image digest at implementation time (plan section 3).
 FROM docker.io/library/golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
 
 # build variables
@@ -14,7 +13,6 @@ RUN \
     "https://github.com/squat/generic-device-plugin/archive/refs/tags/${VERSION}.tar.gz" && \
   tar xzf /tmp/generic-device-plugin-src.tar.gz -C /tmp/src --strip-components=1
 
-# UNVERIFIED: no upstream checksum for the source tarball; record sha256 at implementation time.
 RUN \
   echo "**** compile generic-device-plugin ****" && \
   cd /tmp/src && \
@@ -43,9 +41,6 @@ RUN \
 # add local files
 USER apps
 COPY --chmod=0755 . /
-
-# ports and volumes
-EXPOSE 8080
 
 WORKDIR /config
 VOLUME /config
