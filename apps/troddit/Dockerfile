@@ -17,12 +17,11 @@ RUN \
   tar xzf /tmp/troddit.tar.gz -C /app/troddit --strip-components=1 && \
   rm /tmp/troddit.tar.gz
 
-# UNVERIFIED: npm is present in python:3.15.2 and the Node version is >= 16.14 (Next 13 needs it).
+# python:3.15.2 ships Node and Yarn 1.x (/usr/local/bin/yarn), so yarn is not installed again here.
 # Upstream's alpine-only apk packages (libc6-compat, g++, make, py3-pip) are not needed on glibc.
 # Dev dependencies are needed for `next build`, so install them first, then prune.
 RUN \
   echo "**** build troddit ****" && \
-  npm install -g yarn@1.22.19 && \
   cd /app/troddit && \
   NODE_ENV=development yarn install --frozen-lockfile --network-timeout 600000 && \
   yarn build && \
