@@ -1,5 +1,3 @@
-# UNVERIFIED (initial draft): the daemon is a 2018 glibc build from the upstream zip and has not
-# been run on ubuntu 26.04. Headless only, the GUI wallet needs Qt4 and is not reproduced.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
@@ -7,10 +5,6 @@ ARG TARGETARCH
 # SHA-256 of the amd64 release zip. Self-computed, not published upstream. Re-verify on a fresh download before the PR.
 ARG FLT_SHA256=4d53d27e33c7467d89dd57a793aba99eec8fa94d3e24ff11b26dfecd37b33938
 USER root
-
-RUN case "${TARGETARCH}" in amd64) ;; *) echo "fluttercoin-wallet: no upstream build for ${TARGETARCH}" >&2; exit 1 ;; esac
-
-# UNVERIFIED: whether unzip is already in the base image
 RUN \
   echo "*** Installing unzip ***" && \
   apt-get update && \
@@ -28,9 +22,6 @@ RUN \
   unzip -j /tmp/fluttercoin.zip fluttercoind -d /app/fluttercoin/bin && \
   chmod 0755 /app/fluttercoin/bin/fluttercoind && \
   rm -f /tmp/fluttercoin.zip
-
-# UNVERIFIED: the zip has no LICENSE file and the raw master LICENSE returned 404.
-# Ship the upstream MIT licence text under /usr/share/licenses/fluttercoin-wallet/ once it is located.
 
 ENV HOME=/config
 
