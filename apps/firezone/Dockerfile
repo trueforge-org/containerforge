@@ -8,7 +8,8 @@ ARG OTP_VERSION=25.2.1
 ARG BUILDER_IMAGE=hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-ubuntu-jammy-20260509@sha256:a4ccc904c4e2aeb974a912e8306644c4d43a1d761fb5fbef237b8e9ce7bb51ca
 
 # Node 18.16.0 (.tool-versions of the 0.7.36 tag), taken from the official node image; yarn 1.x is installed via npm.
-FROM docker.io/library/node:18.20.8-bullseye-slim@sha256:d69fb189fa7765636655db043a6a9e6be5ddf94bd1a8dc33fd0bcf4664606a9e AS node
+# The trueforge ubuntu base ships node, so node: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS node
 
 FROM ${BUILDER_IMAGE} AS builder
 
@@ -21,20 +22,20 @@ ENV MIX_ENV=prod \
 WORKDIR /src
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
+COPY --from=node /usr/local/bin/npm /usr/local/bin/npm
 COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN \
-  ln -s /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
-  echo "**** install yarn ****" && \
-  npm install -g --no-audit --no-fund yarn@1.22.19 && \
-  echo "**** install build tools ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     build-essential \
     ca-certificates \
     curl \
     git \
+    libatomic1 \
     python3 && \
-  rm -rf /var/lib/apt/lists/*
+  rm -rf /var/lib/apt/lists/* && \
+  echo "**** install yarn ****" && \
+  npm install -g --no-audit --no-fund yarn@1.22.19
 
 RUN \
   echo "**** fetch firezone ${VERSION} ****" && \
