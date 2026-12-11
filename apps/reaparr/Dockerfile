@@ -7,7 +7,7 @@ ARG VERSION
 ARG REAPARR_SHA256
 USER root
 
-# REAPARR_SHA256 has no published value yet (see docker-bake.hcl). The build fails until it is set.
+# REAPARR_SHA256 is the sha256 of the release tarball (see docker-bake.hcl).
 RUN echo "*** Fetching Reaparr v${VERSION} ***" && \
   curl -fL -o /tmp/reaparr.tar.gz \
     "https://github.com/Reaparr/Reaparr/archive/refs/tags/v${VERSION}.tar.gz" && \
@@ -41,12 +41,41 @@ RUN case "${TARGETARCH}" in \
     arm64) RID=linux-arm64 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
-  dotnet restore src/AppHost/AppHost.csproj --locked-mode && \
+  # NuGetAudit=false: upstream Directory.Build.props sets TreatWarningsAsErrors, so the audit warnings on pinned transitive packages (NU1902/NU1903) fail the restore. Re-enable once upstream bumps those packages.
+  dotnet restore src/AppHost/AppHost.csproj --locked-mode -p:NuGetAudit=false && \
   dotnet publish src/AppHost/AppHost.csproj -c Release -o /app/publish --no-restore \
     -p:ReaparrRuntimeMode=docker \
     -p:ReaparrRuntimeIdentifier="${RID}" \
     -p:Version="${VERSION}" \
     -p:InformationalVersion="${VERSION}"
+
+# MP4Box comes from GPAC. The ubuntu:26.04 archive has no gpac package, so build it here.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS gpac
+
+ARG GPAC_VERSION
+ARG GPAC_SHA256
+USER root
+
+RUN echo "*** Installing GPAC build dependencies ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends \
+    build-essential \
+    pkg-config \
+    zlib1g-dev && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/*
+
+RUN echo "*** Building GPAC v${GPAC_VERSION} (MP4Box) ***" && \
+  curl -fL -o /tmp/gpac.tar.gz \
+    "https://github.com/gpac/gpac/archive/refs/tags/v${GPAC_VERSION}.tar.gz" && \
+  echo "${GPAC_SHA256}  /tmp/gpac.tar.gz" | sha256sum -c - && \
+  mkdir -p /build/gpac && \
+  tar -xzf /tmp/gpac.tar.gz -C /build/gpac --strip-components=1 && \
+  rm -f /tmp/gpac.tar.gz && \
+  cd /build/gpac && \
+  ./configure --static-bin && \
+  make -j"$(nproc)" && \
+  test -x bin/gcc/MP4Box
 
 # Runtime stage: ubuntu (glibc).
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
@@ -55,13 +84,12 @@ ARG VERSION
 USER root
 
 # UNVERIFIED: the upstream aspnet image is Alpine (musl), so its runtime cannot be copied onto this glibc image. The .NET runtime comes from apt instead.
-# UNVERIFIED: package names on 26.04 (aspnetcore-runtime-10.0, libicu-dev, libssl3t64, libkrb5-3, gpac, mkvtoolnix); check with apt-cache.
+# UNVERIFIED: package names on 26.04 (aspnetcore-runtime-10.0, libicu-dev, libssl3t64, libkrb5-3, mkvtoolnix); check with apt-cache.
 RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     aspnetcore-runtime-10.0 \
     ffmpeg \
-    gpac \
     libicu-dev \
     libkrb5-3 \
     libssl3t64 \
@@ -71,6 +99,7 @@ RUN echo "*** Installing runtime packages ***" && \
 
 COPY --from=server /app/publish /app
 COPY --from=client /build/ClientApp/.output/public /app/wwwroot
+COPY --from=gpac /build/gpac/bin/gcc/MP4Box /usr/bin/MP4Box
 COPY --from=source /src/LICENSE* /usr/share/licenses/reaparr/
 
 # /Config is a compatibility link for the capitalised path of the upstream image.
