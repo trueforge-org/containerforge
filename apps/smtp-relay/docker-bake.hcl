@@ -6,12 +6,10 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=deb depName=exim4-daemon-light versioning=deb
-  // UNVERIFIED: the deb datasource and its registry URL for the Ubuntu archive. Fall back to a manual bump if renovate cannot read it.
   default = "4.99.1"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: confirm against the Exim copyright file before commit.
   default = "GPL-2.0-or-later"
 }
 
