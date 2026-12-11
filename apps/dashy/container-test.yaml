@@ -9,5 +9,4 @@ http:
   path: /
 filePaths:
 - /app/dashy/server.js
-- /app/dashy/dist
-- /usr/share/licenses/dashy/LICENSE
+- /app/dashy/dist/index.html
