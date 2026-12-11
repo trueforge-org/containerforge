@@ -4,9 +4,12 @@
 # which the tcp check cannot probe. So this suite checks the tooling and files only.
 timeoutSeconds: 300
 runners:
-- entrypoint: sh -c "command -v wine64 && command -v Xvfb"
-  # command -v prints the path of each binary, so the output contains the name (not run).
-  expectedOutput: "wine64"
+- entrypoint: ls
+  cmd: /usr/bin/wine64
+  expectedOutput: /usr/bin/wine64
+- entrypoint: ls
+  cmd: /usr/bin/Xvfb
+  expectedOutput: /usr/bin/Xvfb
 filePaths:
 - /start.sh
 - /usr/games/steamcmd
