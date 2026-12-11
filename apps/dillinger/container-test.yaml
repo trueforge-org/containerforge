@@ -4,7 +4,7 @@ timeoutSeconds: 120
 tcp:
 - port: '8080'
 http:
-- port: '8080' # UNVERIFIED: that / returns 200 on first start
+- port: '8080'
   path: /
 filePaths:
 - /app/dillinger/app.js
