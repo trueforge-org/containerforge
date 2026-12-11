@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=@scrypted/server versioning=semver
-  default = "0.147.0"
+  default = "0.150.0"
 }
 
 // UNVERIFIED: npm metadata says ISC; confirm the SPDX id against the repository LICENSE file.
