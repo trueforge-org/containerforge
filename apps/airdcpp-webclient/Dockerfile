@@ -44,11 +44,22 @@ RUN echo "*** Installing airdcpp-webclient ***" && \
 FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
+ARG TARGETARCH
 USER root
 
 ENV HOME=/config
 
 COPY --from=buildstage /app /app
+
+# arm64 daemon is dynamically linked against the Ubuntu Boost/UPnP/NAT-PMP/MaxMind/TBB/LevelDB
+# runtime libraries. amd64 ships a self-contained portable tarball, so only arm64 installs them.
+RUN if [ "$TARGETARCH" = "arm64" ]; then \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+      libboost-regex1.90.0 libboost-thread1.90.0 libleveldb1d libmaxminddb0 \
+      libminiupnpc21 libnatpmp1t64 libtbb12 && \
+    rm -rf /var/lib/apt/lists/*; \
+  fi
 
 # No license file ships with the tarball or repo. The license comes from the GPL headers in the source.
 RUN mkdir -p /usr/share/licenses/airdcpp-webclient && \
