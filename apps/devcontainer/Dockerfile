@@ -112,7 +112,7 @@ ENV taskVersion=3.55.0
 # renovate: datasource=github-releases depName=cilium/cilium-cli
 ENV ciliumVersion=0.20.3
 # renovate: datasource=github-releases depName=cilium/hubble
-ENV hubbleVersion=1.20.4
+ENV hubbleVersion=1.20.5
 # renovate: datasource=github-releases depName=stern/stern
 ENV sternVersion=1.35.0
 # renovate: datasource=github-releases depName=cloudnative-pg/cloudnative-pg
