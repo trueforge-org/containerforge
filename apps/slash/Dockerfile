@@ -18,7 +18,7 @@ WORKDIR /frontend-build/frontend/web
 RUN corepack enable && pnpm i --frozen-lockfile && pnpm build
 
 # build stage: backend (Go). UNVERIFIED: pin golang:1.23-alpine by digest; confirm go.mod Go version.
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS backend
+FROM golang:1.27-alpine@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1 AS backend
 
 ARG VERSION
 ARG TARGETARCH
