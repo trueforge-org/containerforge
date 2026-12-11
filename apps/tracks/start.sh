@@ -8,7 +8,6 @@ mkdir -p /config /tmp/log /tmp/rails-tmp
 if [[ -z "${SECRET_KEY_BASE:-}" ]]; then
   if [[ ! -s /config/secret_key_base ]]; then
     umask 077
-    # openssl is assumed present in the base image (UNVERIFIED)
     openssl rand -hex 64 > /config/secret_key_base
   fi
   SECRET_KEY_BASE="$(cat /config/secret_key_base)"
@@ -28,6 +27,6 @@ export DATABASE_PASSWORD="${DATABASE_PASSWORD:-}"
 export RAILS_ENV=production
 cd /app
 
-bundle exec rails db:prepare
+bin/rails db:prepare
 
-exec bundle exec rails server -b 0.0.0.0 -p 3000
+exec bin/rails server -b 0.0.0.0 -p 3000
