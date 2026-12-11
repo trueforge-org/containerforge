@@ -5,9 +5,7 @@ tcp:
 - port: '5690'
 http:
 - port: '5690'
-  # /health is the upstream HEALTHCHECK path; its status with an empty database is UNVERIFIED
   path: /health
 filePaths:
 - /app/wizarr/.venv/bin/gunicorn
-- /app/wizarr/app
-- /usr/share/licenses/wizarr/LICENSE
+- /app/wizarr/run.py
