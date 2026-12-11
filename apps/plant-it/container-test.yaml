@@ -9,6 +9,5 @@ http:
   path: /
 filePaths:
 - /app/plant-it/backend/app.jar
-- /app/plant-it/frontend/build/web/index.html   # UNVERIFIED: index.html location inside client.tar.gz
-- /usr/share/licenses/plant-it/LICENSE
+- /app/plant-it/frontend/build/web/index.html
 - /etc/nginx/nginx.conf

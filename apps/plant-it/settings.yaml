@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://github.com/MDeLuise/plant-it"
+ports:
+  - port: 3000
+    protocol: tcp
+    required: false
+  - port: 8080
+    protocol: tcp
+    required: false
+env:
+  - name: TZ
+    default: "Etc/UTC"
+    required: false
+  - name: MYSQL_HOST
+    default: "mariadb"
+    required: false
+  - name: MYSQL_PORT
+    default: "3306"
+    required: false
+  - name: MYSQL_DATABASE
+    default: "plantit"
+    required: false
+  - name: MYSQL_USERNAME
+    default: "plantit"
+    required: false
+  - name: MYSQL_PSW
+    default: "placeholder-change-me"
+    required: false
+  - name: CACHE_HOST
+    default: "valkey"
+    required: false
+  - name: CACHE_PORT
+    default: "6379"
+    required: false
+  - name: JWT_SECRET
+    default: "placeholder-change-me-jwt-secret"
+    required: false
+dependencies:
+  - name: mariadb
+  - name: valkey
+volumes:
+  - path: /config
+    required: true

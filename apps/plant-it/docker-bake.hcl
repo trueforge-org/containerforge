@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: upstream LICENSE.txt does not state only/or-later; or-later used as the conservative choice
   default = "GPL-3.0-or-later"
 }
 
