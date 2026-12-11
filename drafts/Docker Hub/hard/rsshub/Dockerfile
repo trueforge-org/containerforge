@@ -1,6 +1,6 @@
 # Stage 1: build RSSHub from the tagged source. Upstream publishes no release assets or checksums (UNVERIFIED for this tag).
 # UNVERIFIED: no digest for node:26-trixie is in the repo yet; pin it from the upstream Dockerfile at implementation.
-FROM docker.io/library/node:26-trixie@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS build
+FROM docker.io/library/node:26-trixie@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS build
 
 ARG VERSION
 
