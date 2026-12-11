@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=radicale
-  default = "3.9.2"
+  default = "3.9.3"
 }
 
 variable "LICENSE" {
