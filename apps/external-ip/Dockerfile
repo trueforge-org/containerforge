@@ -2,7 +2,7 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 
 ARG VERSION
 # renovate: datasource=pypi depName=apprise
-ARG APPRISE_VERSION=2.3.0
+ARG APPRISE_VERSION=2.4.0
 
 ENV PATH=/app/venv/bin:$PATH
 
