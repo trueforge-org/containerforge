@@ -17,9 +17,14 @@ RUN echo "*** Fetching Reaparr v${VERSION} ***" && \
   rm -f /tmp/reaparr.tar.gz
 
 # UNVERIFIED: the Debian-based bun 1.4.0 tag (upstream uses the alpine variant); pin the digest at port time.
-FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS client
+# The trueforge ubuntu base ships node; bun is installed via its installer on ubuntu.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS client
 
 ARG VERSION
+USER root
+ENV BUN_VERSION=1.4.5
+RUN curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash -s "bun-v${BUN_VERSION}" && \
+  rm -rf /tmp/*
 COPY --from=source /src/src/AppHost/ClientApp /build/ClientApp
 WORKDIR /build/ClientApp
 
@@ -29,12 +34,18 @@ RUN bun install --frozen-lockfile && \
   bun run generate --fail-on-error
 
 # UNVERIFIED: the sdk tag 10.0 (upstream); pin the digest at port time.
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS server
+# .NET SDK 10.0 is installed from the Ubuntu repos on the trueforge ubuntu base.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS server
 
 ARG VERSION
 ARG TARGETARCH
-COPY --from=source /src /src
-WORKDIR /src
+USER root
+ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+    DOTNET_NOLOGO=1
+
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends dotnet-sdk-10.0 && \
+  rm -rf /var/lib/apt/lists/*
 
 RUN case "${TARGETARCH}" in \
     amd64) RID=linux-x64 ;; \
