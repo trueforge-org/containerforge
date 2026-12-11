@@ -1,5 +1,3 @@
-
-# UNVERIFIED base digest: the repo's trueforge ubuntu digest (shared with the other apps) is used here
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
 ARG VERSION
@@ -9,8 +7,6 @@ USER root
 ENV \
   HOME=/config
 
-# Upstream publishes no checksum file for these zips (UNVERIFIED: integrity relies on HTTPS only).
-# identity is shipped so the identity can be created with this same image.
 RUN echo "*** Installing storj storagenode and identity ***" && \
   base="https://github.com/storj/storj/releases/download/v${VERSION}" && \
   for bin in storagenode identity; do \
