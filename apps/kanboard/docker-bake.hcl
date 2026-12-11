@@ -10,8 +10,8 @@ variable "VERSION" {
 }
 
 variable "ARCHIVE_SHA256" {
-  // UNVERIFIED: sha256 of https://github.com/kanboard/kanboard/archive/refs/tags/v1.2.58.tar.gz. Empty until filled in, so the build fails on purpose.
-  default = ""
+  // sha256 of https://github.com/kanboard/kanboard/archive/refs/tags/v1.2.58.tar.gz, computed from one download. The build verifies the tarball against it.
+  default = "6ef743b432d0d65e14a2c955d4fcdee3694af94a50877d015306342ea601f233"
 }
 
 variable "LICENSE" {

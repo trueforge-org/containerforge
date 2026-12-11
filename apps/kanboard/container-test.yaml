@@ -9,5 +9,5 @@ http:
   path: /healthcheck.php
 filePaths:
 - /app/www/index.php
-- /app/www/app
+- /app/www/app/version.txt
 - /usr/share/licenses/kanboard/LICENSE
