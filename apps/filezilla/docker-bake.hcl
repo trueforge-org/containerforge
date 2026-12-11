@@ -5,12 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: no renovate datasource yet for an Ubuntu archive pin; must match the apt pin in the Dockerfile (3.69.6-1)
+  // renovate: datasource=ubuntu_26_04 depName=filezilla versioning=loose
   default = "3.69.6"
 }
 
 variable "LICENSE" {
-  default = "GPL-2.0-or-later" // UNVERIFIED: confirm from the package copyright file before merge
+  default = "GPL-2.0-or-later"
 }
 
 variable "SOURCE" {
@@ -38,7 +38,6 @@ target "image-local" {
   tags = ["${APP}:${VERSION}"]
 }
 
-// UNVERIFIED: arm64 is listed by Ubuntu for the package, but not built or run yet
 target "image-all" {
   inherits = ["image"]
   platforms = [

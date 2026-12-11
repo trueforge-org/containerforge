@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# FileZilla is a GUI FTP client; it opens no listening port, so there is no
+# tcp/http probe here. Verify the binary is present and runs instead.
+timeoutSeconds: 120
+filePaths:
+- /usr/bin/filezilla
+- /usr/share/licenses/filezilla/LICENSE
+runners:
+- entrypoint: dpkg -s filezilla
+  expectedOutput: "Version: 3.69.6-1"

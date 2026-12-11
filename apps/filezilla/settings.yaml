@@ -1,10 +1,8 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
 schema_version: 1
 upstream_env_url: "https://filezilla-project.org"
-ports:
-  - port: 3000 # UNVERIFIED: only if the chosen display stack serves HTTP on 3000
-    protocol: tcp
-    required: false
+# FileZilla is a GUI FTP client; it opens no listening port inside the container.
+ports: []
 env:
   - name: TZ
     default: "Etc/UTC"
