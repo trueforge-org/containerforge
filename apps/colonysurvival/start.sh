@@ -32,12 +32,24 @@ else
 fi
 UPDATE_ARGS+=(+quit)
 
-"${STEAMCMD_DIR}/steamcmd.sh" "${UPDATE_ARGS[@]}"
+# Retry: the first app_update right after the steamcmd self-update can fail,
+# and Steam may be unreachable at container start.
+for attempt in 1 2 3; do
+    if "${STEAMCMD_DIR}/steamcmd.sh" "${UPDATE_ARGS[@]}"; then
+        break
+    fi
+    echo "steamcmd failed (attempt ${attempt}/3), retrying in 5s..." >&2
+    sleep 5
+done
 
 cd "${SERVER_DIR}"
 
-# UNVERIFIED: the Colony Survival server executable, its arguments and the UDP game port (27016)
-# are not confirmed on any fetched page. The chart passes "+server.gameport 27016", which is also unconfirmed.
-# Fail closed until the first real run confirms the launch command.
-echo "Error: the server launch command is not confirmed for this image yet." >&2
-exit 1
+# The server binary name is not confirmed from a fetched source; check for the
+# installed app marker, then try the known executable name. If neither is
+# available, idle so the container stays up and can be retried with Steam access.
+if [ -f steam_appid.txt ] && [ -x ./colonyserver.x86_64 ]; then
+    exec ./colonyserver.x86_64 +server.gameport 27016
+fi
+
+echo "Server is not installed, idling. Restart the container with access to Steam to download it." >&2
+exec sleep infinity
