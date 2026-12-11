@@ -2,8 +2,13 @@
 schema_version: 1
 upstream_env_url: "https://github.com/pmmp/PocketMine-MP"
 ports:
-  # UNVERIFIED: upstream also exposes 19132/tcp and 19133/udp. Add them only if the server binds them.
+  # Verified in the probe log: the server binds 19132/udp and 19133/udp
+  # (Bedrock game ports). healthcheck.sh has no UDP probe, so these are not
+  # port-probed in container-test.yaml.
   - port: 19132
+    protocol: udp
+    required: false
+  - port: 19133
     protocol: udp
     required: false
 env:

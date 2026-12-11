@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The Bedrock game port (19132/udp) cannot be probed with a tcp/http check, so the
+# runtime readiness signal is the "Done" banner line in the server logs plus
+# the file/process checks below. healthcheck.sh has no UDP probe, so no port
+# probe is asserted here; the container stays up (process_alive fallback).
+timeoutSeconds: 180
+filePaths:
+- /opt/pocketmine/PocketMine-MP.phar
+- /usr/local/bin/php
+- /usr/share/licenses/pocketmine-mp/LICENSE
+
+runners:
+- entrypoint: /usr/local/bin/php
+  cmd: --version
+  expectedOutput: "PHP 8.2.30"
