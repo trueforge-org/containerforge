@@ -6,5 +6,5 @@ tcp:
 filePaths:
 - /etc/apache2/apache2.conf
 - /app/modsecurity/modsecurity.conf
-- /app/owasp-crs/rules
-- /usr/share/licenses/modsecurity-crs/LICENSE
+- /app/owasp-crs/rules/REQUEST-901-INITIALIZATION.conf
+- /app/owasp-crs/crs-setup.conf.example
