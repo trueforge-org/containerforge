@@ -34,12 +34,28 @@ RUN \
   tar xzf \
     /tmp/arm.tar.gz -C \
     /app/arm --strip-components=1 && \
+  # arm-dependencies is a git submodule (not in the tag tarball); requirements.txt includes it.
+  # Pinned to the commit recorded for tag 2.25.0 in ARM's .gitmodules; update together with VERSION.
+  curl -fsSL -o \
+    /tmp/arm-dependencies.tar.gz \
+    "https://github.com/automatic-ripping-machine/arm-dependencies/archive/6434891c8cbc8c351a4b7b4198043a67246a4672.tar.gz" && \
+  mkdir -p /app/arm/arm-dependencies && \
+  tar xzf \
+    /tmp/arm-dependencies.tar.gz -C \
+    /app/arm/arm-dependencies --strip-components=1 && \
+  # ARM pins greenlet==3.1.1, which does not compile on Python 3.15 (base image); 3.5.6 ships cp315 wheels.
+  sed -i 's/^greenlet==3\.1\.1$/greenlet==3.5.6/' /app/arm/arm-dependencies/requirements.txt && \
+  grep -qx 'greenlet==3.5.6' /app/arm/arm-dependencies/requirements.txt && \
+  # ARM pins SQLAlchemy 2.0.19, which fails to import on Python 3.15 (base image); 2.0.58 supports it.
+  sed -i 's/^SQLAlchemy==2\.0\.19$/SQLAlchemy==2.0.58/' /app/arm/arm-dependencies/requirements.txt && \
+  grep -qx 'SQLAlchemy==2.0.58' /app/arm/arm-dependencies/requirements.txt && \
   echo "**** python venv (read-only at runtime) ****" && \
   python3 -m venv /app/venv-arm && \
   PIP_CACHE_DIR=/tmp/pip /app/venv-arm/bin/pip install --no-cache-dir -r /app/arm/requirements.txt && \
   echo "**** seed config files for /config (UNVERIFIED paths in upstream setup/) ****" && \
   mkdir -p /defaults && \
-  cp /app/arm/setup/arm.yaml /app/arm/setup/apprise.yaml /app/arm/setup/abcde.conf /defaults/ && \
+  cp /app/arm/setup/arm.yaml /app/arm/setup/apprise.yaml /defaults/ && \
+  cp /app/arm/setup/.abcde.conf /defaults/abcde.conf && \
   echo "**** license ****" && \
   mkdir -p /usr/share/licenses/automatic-ripping-machine && \
   cp /app/arm/LICENSE /usr/share/licenses/automatic-ripping-machine/LICENSE && \

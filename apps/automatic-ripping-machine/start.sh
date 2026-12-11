@@ -19,6 +19,9 @@ if [[ ! -s "${ARM_CONFIG}/arm.yaml" ]]; then
     # point the path keys at /config on first seed
     # UNVERIFIED: these key names are placeholders; read the real keys from the seeded arm.yaml before enabling.
     sed -i \
+        -e 's|^\(INSTALLPATH:\).*|\1 /app/arm/|' \
+        -e 's|^\(ABCDE_CONFIG_FILE:\).*|\1 /config/arm/abcde.conf|' \
+        -e 's|^\(APPRISE:\).*|\1 /config/arm/apprise.yaml|' \
         -e 's|^\(RAW_PATH:\).*|\1 /config/media/raw|' \
         -e 's|^\(TRANSCODE_PATH:\).*|\1 /config/media/transcode|' \
         -e 's|^\(COMPLETED_PATH:\).*|\1 /config/media/completed|' \
@@ -32,11 +35,21 @@ for f in apprise.yaml abcde.conf; do
     fi
 done
 
-# UNVERIFIED: how ARM is pointed at ${ARM_CONFIG} (the upstream default is /etc/arm/config, which is read-only here).
+# ARM reads its config from ARM_CONFIG_FILE (default /etc/arm/config/arm.yaml, read-only here).
+export ARM_CONFIG_FILE="${ARM_CONFIG}/arm.yaml"
 # Udev-driven disc detection does not run rootless, so the UI is the only entry point in this draft.
 export HOME=/config
 export TMPDIR=/tmp
 cd /app/arm || exit 1
 
-# UNVERIFIED: runui.py binds 0.0.0.0:8080; check the bind address on first run.
-exec /app/venv-arm/bin/python /app/arm/arm/runui.py
+exec /app/venv-arm/bin/python - <<'PY'
+import sys
+sys.path.insert(0, "/app/arm/arm")
+import runui
+from waitress import serve
+
+port = runui.cfg.arm_config["WEBSERVER_PORT"]
+runui.app.logger.info("Starting ARM-UI on interface address - 0.0.0.0:%s", port)
+runui.startup()
+serve(runui.app, host="0.0.0.0", port=port, threads=40)
+PY
