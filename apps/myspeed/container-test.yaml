@@ -5,8 +5,6 @@ tcp:
 - port: '5216'
 http:
 - port: '5216'
-  # UNVERIFIED: path that returns 200 without setup; `/` is a guess. Drop the http probe if none does.
-  path: /
+  path: /api/config
 filePaths:
-- /app/myspeed
-- /usr/share/licenses/myspeed/LICENSE
+- /app/myspeed/server/index.js
