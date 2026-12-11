@@ -25,6 +25,8 @@ fi
 export APP_TIMEZONE="${APP_TIMEZONE:-UTC}"
 export LDAP_CACHE="${LDAP_CACHE:-false}"
 export CACHE_DRIVER="${CACHE_DRIVER:-file}"
+# Laravel defaults to the database session driver, but this image has no database; file sessions live in /tmp
+export SESSION_DRIVER="${SESSION_DRIVER:-file}"
 
 echo "[phpldapadmin] starting php-fpm"
 # php-fpm keeps the environment (clear_env = no in etc/phpldapadmin/php-fpm.conf)
