@@ -45,13 +45,13 @@ escape_steam_arg() {
 }
 
 run_steamcmd_script() {
-    local script_file
+    local script_file status=0
     script_file="$(mktemp "${STEAMCMD_TMP_DIR}/steamcmd-script.XXXXXX")"
     chmod 600 "${script_file}"
-    trap 'rm -f "${script_file}"' EXIT INT TERM
 
     {
         echo "@ShutdownOnFailedCommand 1"
+        echo "force_install_dir \"$(escape_steam_arg "${SERVER_DIR}")\""
         if [ "${STEAM_LOGIN_USER}" = "anonymous" ]; then
             echo "login anonymous"
         else
@@ -63,7 +63,9 @@ run_steamcmd_script() {
         echo "quit"
     } > "${script_file}"
 
-    "${STEAMCMD_DIR}/steamcmd.sh" +runscript "${script_file}"
+    "${STEAMCMD_DIR}/steamcmd.sh" +runscript "${script_file}" || status=$?
+    rm -f "${script_file}"
+    return "${status}"
 }
 
 APP_UPDATE_CMD="app_update ${GAME_ID}"
@@ -71,14 +73,26 @@ if [ "${VALIDATE}" = "true" ]; then
     APP_UPDATE_CMD="${APP_UPDATE_CMD} validate"
 fi
 
-if ! run_steamcmd_script "force_install_dir ${SERVER_DIR}" "${APP_UPDATE_CMD}"; then
+# The first app_update right after the SteamCMD self-update can fail with "Missing configuration", so retry.
+installed=false
+for attempt in 1 2 3; do
+    if run_steamcmd_script "${APP_UPDATE_CMD}"; then
+        installed=true
+        break
+    fi
+    echo "SteamCMD attempt ${attempt}/3 failed for app ${GAME_ID}." >&2
+    sleep 5
+done
+
+if [ "${installed}" != "true" ]; then
     echo "Error: SteamCMD failed to install or update app ${GAME_ID}. Check the output above." >&2
-    exit 1
 fi
 
+# Without an installed server there is nothing to run. Stay up (idle) so the container can be restarted
+# later with access to Steam, instead of crash-looping.
 if [ ! -x "${SERVER_BIN}" ]; then
-    echo "Error: server binary not found at ${SERVER_BIN}." >&2
-    exit 1
+    echo "Server is not installed, idling. Restart the container with access to Steam to download it." >&2
+    exec sleep infinity
 fi
 
 cd "${SERVER_DIR}"
