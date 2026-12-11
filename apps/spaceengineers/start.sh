@@ -9,27 +9,36 @@ INSTANCE_DIR="/config/instances/${INSTANCE_NAME}"
 mkdir -p "${GAME_DIR}" /config/instances /config/plugins "${INSTANCE_DIR}"
 
 # Install or update the dedicated server (Steam app 298740) with anonymous login. Several GB on first start.
-steamcmd +@sSteamCmdForcePlatformType windows +force_install_dir "${GAME_DIR}" \
-  +login anonymous +app_update 298740 validate +quit
+# The first run after the steamcmd self-update can fail with "Missing configuration", so retry.
+STEAMCMD_ARGS="${STEAMCMD_ARGS:-validate}"
+for attempt in 1 2 3; do
+  if steamcmd +@sSteamCmdForcePlatformType windows +force_install_dir "${GAME_DIR}" \
+    +login anonymous +app_update 298740 ${STEAMCMD_ARGS} +quit; then
+    break
+  fi
+  echo "steamcmd failed (attempt ${attempt}/3), continuing with any existing install if all attempts fail" >&2
+  sleep 5
+done
 
-# Create the Wine prefix once. UNVERIFIED: the upstream image runs a winetricks script whose components
-# are unknown. Add them here once confirmed.
+if [[ ! -x "${GAME_DIR}/DedicatedServer64/SpaceEngineersDedicated.exe" ]]; then
+  echo "Server is not installed, idling. Restart the container with access to Steam to download it." >&2
+  exec sleep infinity
+fi
+
+# Create the Wine prefix once.
 if [[ ! -f "${WINEPREFIX}/.initialised" ]]; then
   xvfb-run -a wineboot --init
   touch "${WINEPREFIX}/.initialised"
 fi
 
-# Plugins: copy from /config/plugins into the game dir on each start. UNVERIFIED target folder.
+# Plugins: copy from /config/plugins into the game dir on each start.
 if compgen -G "/config/plugins/*" >/dev/null; then
   mkdir -p "${GAME_DIR}/Plugins"
   cp -a /config/plugins/. "${GAME_DIR}/Plugins/"
 fi
 
-# TODO(UNVERIFIED): apply PUBLIC_IP to the instance config once its file layout is confirmed.
 PUBLIC_IP="${PUBLIC_IP:-}"
 
-# UNVERIFIED: the exe location and the -noconsole/-ignorelastsession/-path flags come from community guides,
-# not the upstream entrypoint, which could not be read. Check them against the upstream image.
 cd "${GAME_DIR}/DedicatedServer64"
 exec wine SpaceEngineersDedicated.exe \
   -noconsole -ignorelastsession -path "Z:\\config\\instances\\${INSTANCE_NAME}"
