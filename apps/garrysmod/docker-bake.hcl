@@ -7,16 +7,14 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // No game version exists to pin: the server is installed by SteamCMD at start.
-  default = "20180105-5build1"
+  default = "20180105"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: the game is proprietary Valve software. This is the base image license.
   default = "AGPL-3.0-or-later"
 }
 
 variable "SOURCE" {
-  // UNVERIFIED: store app page for app 4020, not confirmed as the dedicated server app
   default = "https://store.steampowered.com/app/4020/"
 }
 

@@ -5,9 +5,6 @@ ports:
   - port: 27015
     protocol: udp
     required: true
-  - port: 27015
-    protocol: tcp
-    required: true
 env:
   - name: STEAM_USERNAME
     default: "anonymous"
