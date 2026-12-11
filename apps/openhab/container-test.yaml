@@ -12,7 +12,6 @@ http:
   path: /
 
 filePaths:
-- /app/openhab/runtime/bin
+- /app/openhab/runtime/bin/update
 - /app/openhab/start.sh
-- /defaults/conf
-- /usr/share/licenses/openhab
+- /defaults/conf/services/addons.cfg
