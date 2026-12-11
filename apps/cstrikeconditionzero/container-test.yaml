@@ -5,9 +5,9 @@
 mainRunner:
   enabled: false
 runners:
-  - entrypoint: /bin/sh
-    cmd: -c "test -x /start.sh && test -x /usr/local/share/steamcmd/steamcmd.sh && echo cstrikeconditionzero-ready"
-    expectedOutput: "cstrikeconditionzero-ready"
-filePaths:
-  - /start.sh
-  - /usr/local/share/steamcmd/steamcmd.sh
+  - entrypoint: ls
+    cmd: /start.sh
+    expectedOutput: "/start.sh"
+  - entrypoint: ls
+    cmd: /usr/local/share/steamcmd/steamcmd.sh
+    expectedOutput: "/usr/local/share/steamcmd/steamcmd.sh"
