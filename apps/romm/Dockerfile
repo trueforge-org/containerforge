@@ -1,8 +1,8 @@
 
 # Frontend build. Upstream builds the frontend on node alpine. romm's package.json requires node 24 and npm >=11.10,
 # which the python base does not provide (it ships node 26), so this stage uses the node 24 image instead.
-# UNVERIFIED: the frontend source path (frontend/) and the build output folder (dist/).
-FROM node:24-alpine AS frontend-build
+# The trueforge ubuntu base ships node and git, so node: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS frontend-build
 
 ARG VERSION
 USER root
@@ -10,7 +10,8 @@ USER root
 # No upstream checksum is published on the release.
 # UNVERIFIED: the sha256 of this tarball must be self-computed and pinned before merge.
 RUN echo "*** Fetching romm ${VERSION} source for the frontend ***" && \
-  apk add --no-cache curl && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends curl && \
   npm install -g npm@11.20.0 && \
   mkdir -p /src && \
   curl -fsSL -o /tmp/romm.tar.gz \
@@ -20,7 +21,8 @@ RUN echo "*** Fetching romm ${VERSION} source for the frontend ***" && \
   cd /src/frontend && \
   npm ci --ignore-scripts --no-audit --no-fund && \
   npm run build && \
-  mv dist /front-dist
+  mv dist /front-dist && \
+  rm -rf /var/lib/apt/lists/*
 
 # Backend build: the Python dependencies go into /app/venv, outside the runtime path that is read-only at runtime.
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d AS build
