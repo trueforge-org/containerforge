@@ -6,7 +6,6 @@ FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d2
 ARG VERSION
 ARG TARGETARCH
 
-# UNVERIFIED: the upstream flag list was truncated in the fetched copy. Copy it exactly from the upstream Dockerfile for tag ${VERSION}.
 ENV JDK_JAVA_OPTIONS="--add-modules=jdk.incubator.vector --add-opens java.base/sun.nio.ch=ALL-UNNAMED -Dfile.encoding=UTF-8 -Djava.net.preferIPv4Stack=true -Djna.nosys=true"
 
 # Profile (UMS.conf and state) lives on /config, replacing upstream /profile.
@@ -19,31 +18,31 @@ USER root
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
       ffmpeg \
+      iputils-ping \
       mediainfo \
       fonts-dejavu \
  && rm -rf /var/lib/apt/lists/* \
  \
  # download the UMS release tarball for this architecture
- # UNVERIFIED: tarball internal layout (top-level folder, jar name); no checksum is published for this release
+ # the tarball wraps all files in a ums-${VERSION}/ folder (same for amd64 and arm64); no checksum is published for this release
  && case "${TARGETARCH}" in \
       amd64) arch=x86_64 ;; \
       arm64) arch=arm64 ;; \
       *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
- && mkdir -p /app/ums /tmp/ums-src \
+ && mkdir -p /app/ums \
  && curl -fsSL -o /tmp/ums.tgz \
       "https://github.com/UniversalMediaServer/UniversalMediaServer/releases/download/${VERSION}/UMS-Linux-${VERSION}-${arch}.tgz" \
- && tar -xzf /tmp/ums.tgz -C /tmp/ums-src \
- && cp -a /tmp/ums-src/. /app/ums/ \
- && rm -rf /tmp/ums.tgz /tmp/ums-src \
+ && tar -xzf /tmp/ums.tgz -C /app/ums --strip-components=1 \
+ && rm -f /tmp/ums.tgz \
  \
- # license: ship the upstream LICENSE with the software
+ # license: ship the upstream LICENSE.txt with the software
  && install -d /usr/share/licenses/universal-media-server \
- && if [ -f /app/ums/LICENSE ]; then \
-      cp /app/ums/LICENSE /usr/share/licenses/universal-media-server/LICENSE; \
+ && if [ -f /app/ums/LICENSE.txt ]; then \
+      cp /app/ums/LICENSE.txt /usr/share/licenses/universal-media-server/LICENSE; \
     else \
       curl -fsSL -o /usr/share/licenses/universal-media-server/LICENSE \
-        "https://raw.githubusercontent.com/UniversalMediaServer/UniversalMediaServer/${VERSION}/LICENSE"; \
+        "https://raw.githubusercontent.com/UniversalMediaServer/UniversalMediaServer/${VERSION}/LICENSE.txt"; \
     fi \
  \
  # permissions: /app stays read-only at runtime
@@ -57,4 +56,9 @@ COPY --chmod=0755 . /
 WORKDIR /config
 VOLUME ["/config"]
 
-EXPOSE 9001/tcp 9002/tcp 5001/tcp 5353/udp 1900/udp
+# UMS binds all interfaces; /healthcheck.sh (copied from include/) probes the
+# HTTP port declared in container-test.yaml so docker healthcheck turns healthy.
+HEALTHCHECK --start-period=60s --interval=10s --timeout=10s --retries=3 \
+  CMD ["/healthcheck.sh"]
+
+EXPOSE 9001/tcp 9002/tcp 5353/udp 1900/udp

@@ -9,7 +9,6 @@ variable "VERSION" {
   default = "15.9.0"
 }
 
-// UNVERIFIED: confirm GPL-2.0-only vs GPL-2.0-or-later against the LICENSE file in the repo
 variable "LICENSE" {
   default = "GPL-2.0-only"
 }
