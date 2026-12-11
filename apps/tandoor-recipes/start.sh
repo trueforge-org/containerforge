@@ -6,6 +6,8 @@ mkdir -p /config/mediafiles
 
 export MEDIA_ROOT="${MEDIA_ROOT:-/config/mediafiles}"
 export STATIC_ROOT="${STATIC_ROOT:-/tmp/staticfiles}"
+# An empty ALLOWED_HOSTS rejects every Host header, including the 127.0.0.1 healthcheck probe. Default it to "*" as settings.yaml does.
+export ALLOWED_HOSTS="${ALLOWED_HOSTS:-*}"
 
 # SECRET_KEY comes from the environment. If it is empty, generate it once into /config. The value is never printed.
 if [ -z "${SECRET_KEY:-}" ]; then
