@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=mescon/Muximux versioning=semver
-  default = "v3.7.4"
+  default = "v3.7.6"
 }
 
 variable "LICENSE" {
