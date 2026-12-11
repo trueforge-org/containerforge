@@ -10,6 +10,5 @@ http:
 filePaths:
   - /start.sh
   - /app/xen-orchestra/packages/xo-server/dist/cli.mjs
-  - /app/xen-orchestra/packages/xo-web/dist
+  - /app/xen-orchestra/packages/xo-web/dist/index.html
   - /defaults/config.toml.tmpl
-  - /usr/share/licenses/xen-orchestra

@@ -4,7 +4,10 @@ set -euo pipefail
 # Embedded valkey (used when XO_REDIS_URI is empty) and xo-server run in one container.
 # The final process is xo-server (exec), so valkey is a child of it, and tini (PID 1 in the base) forwards signals.
 
-config_dir="/config/.config/xo-server"
+# xo-server reads $XDG_CONFIG_HOME/xo-server/config.toml first. The base image sets XDG_CONFIG_HOME=/config,
+# so point it at the directory the config is rendered into.
+export XDG_CONFIG_HOME="/config/.config"
+config_dir="$XDG_CONFIG_HOME/xo-server"
 config_file="$config_dir/config.toml"
 mkdir -p /config/data /config/redis "$config_dir"
 
