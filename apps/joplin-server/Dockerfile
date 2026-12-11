@@ -19,30 +19,36 @@ RUN echo "*** Fetching Joplin Server ${VERSION} source ***" && \
   mkdir -p /tmp/joplin && \
   curl -fsSL "https://github.com/laurent22/joplin/archive/refs/tags/v${VERSION}.tar.gz" \
     | tar xz -C /tmp/joplin --strip-components=1 && \
-  sed -i '/onenote-converter/d' /tmp/joplin/packages/lib/package.json && \
-  sed -i 's/"postinstall": ".*"/"postinstall": ""/' /tmp/joplin/package.json /tmp/joplin/packages/*/package.json
+  sed -i '/onenote-converter/d' /tmp/joplin/packages/lib/package.json
 
-# UNVERIFIED: the upstream TypeScript build step before pruning was not captured; copy it from Dockerfile.server.
-# UNVERIFIED: a full monorepo install is large; upstream installs only the server workspaces.
+# The ubuntu base's Node (26.x) no longer bundles Corepack, and its Yarn 1 symlinks would shadow Yarn 4.
 RUN echo "*** Installing dependencies ***" && \
   cd /tmp/joplin && \
+  rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
+  npm install -g corepack@0.36.0 && \
   corepack enable && \
+  cd packages && \
+  ls | grep -vxE 'turndown|turndown-plugin-gfm|fork-htmlparser2|fork-sax|fork-uslug|htmlpack|renderer|tools|utils|lib|server' | xargs rm -rf && \
+  cd .. && \
   yarn config set cacheFolder /tmp/yarn-cache && \
   yarn install --inline-builds && \
+  sed -i 's/"postinstall": ".*"/"postinstall": ""/' package.json packages/*/package.json && \
   yarn workspaces focus --production --all
 
 RUN echo "*** Staging runtime tree ***" && \
   mkdir -p /app/joplin && \
   cp -a /tmp/joplin/. /app/joplin/ && \
-  install -D -m 0644 /tmp/joplin/LICENSE /usr/share/licenses/joplin-server/LICENSE && \
-  rm -rf /tmp/joplin /tmp/yarn-cache
+  rm -rf /tmp/joplin /tmp/yarn-cache && \
+  rm -rf /app/joplin/packages/server/logs /app/joplin/packages/server/temp && \
+  ln -s /tmp/joplin-logs /app/joplin/packages/server/logs && \
+  ln -s /tmp/joplin-temp /app/joplin/packages/server/temp
 
 FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
 USER root
 
-# Runtime libraries for node-canvas. UNVERIFIED: package names on this base.
+# Runtime libraries for node-canvas.
 RUN echo "*** Installing runtime libraries ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -54,7 +60,6 @@ RUN echo "*** Installing runtime libraries ***" && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=build --chown=apps:apps /app/joplin /app/joplin
-COPY --from=build /usr/share/licenses/joplin-server /usr/share/licenses/joplin-server
 
 ENV NODE_ENV=production
 

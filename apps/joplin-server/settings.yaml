@@ -10,6 +10,9 @@ env:
   - name: APP_PORT
     default: "22300"
     required: false
+  - name: APP_BASE_URL
+    default: "http://127.0.0.1:22300"
+    required: false
   - name: NODE_ENV
     default: "production"
     required: false
