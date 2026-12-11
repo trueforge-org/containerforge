@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=mongosh
-  default = "2.14.3"
+  default = "2.14.4"
 }
 
 variable "LICENSE" {
