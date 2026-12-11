@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=blakeblackshear/frigate versioning=semver
-  default = "0.18.3"
+  default = "0.18.4"
 }
 
 variable "LICENSE" {
