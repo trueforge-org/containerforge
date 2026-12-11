@@ -5,9 +5,6 @@ ports:
   - port: 4711
     protocol: tcp
     required: true
-  - port: 4712
-    protocol: tcp
-    required: false
   - port: 4662
     protocol: tcp
     required: true
@@ -18,6 +15,9 @@ ports:
     protocol: udp
     required: true
 env:
+  - name: AMULEAPI_ADMIN_PASSWORD
+    default: "changeme"
+    required: false
   - name: TZ
     default: "Etc/UTC"
     required: false
