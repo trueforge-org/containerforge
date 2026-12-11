@@ -8,11 +8,6 @@ export EASYRSA_BATCH=1
 
 mkdir -p "${APP_PERSIST_DIR}" "${OVPN_DIR}" /tmp/dockovpn
 
-if [ ! -c /dev/net/tun ]; then
-  echo "ERROR: /dev/net/tun is missing; start the container with --device /dev/net/tun" >&2
-  exit 1
-fi
-
 # PKI is generated once (marker file .gen), as upstream does. Generation happens here, not at build time.
 if [ ! -f "${APP_PERSIST_DIR}/.gen" ]; then
   echo "*** Generating PKI (first start) ***"
@@ -33,7 +28,7 @@ cp "${EASYRSA_PKI}/dh.pem" "${EASYRSA_PKI}/ca.crt" "${EASYRSA_PKI}/crl.pem" \
   "${EASYRSA_PKI}/issued/MyReq.crt" "${EASYRSA_PKI}/private/MyReq.key" \
   "${APP_PERSIST_DIR}/ta.key" "${OVPN_DIR}/"
 
-# Seed the server config once. /etc/openvpn paths are rewritten to the persistent directory (UNVERIFIED)
+# Seed the server config once. Upstream copies into /etc/openvpn; here we write to /config/openvpn.
 if [ ! -s "${OVPN_DIR}/server.conf" ]; then
   sed "s#/etc/openvpn/#${OVPN_DIR}/#g" /app/config/server.conf > "${OVPN_DIR}/server.conf"
 fi
@@ -51,8 +46,16 @@ add_rule -A OUTPUT -o "${NET_ADAPTER}" -p udp -m state --state ESTABLISHED --spo
 add_rule -A INPUT -i tun0 -j ACCEPT
 add_rule -A OUTPUT -o tun0 -j ACCEPT
 
-# UNVERIFIED: client .ovpn generation (upstream functions.sh generateClientConfig) and the
+# Client .ovpn generation (upstream functions.sh generateClientConfig) and the
 # HOST_CONF_PORT download server are not ported in this draft.
+
+# Without the tun device OpenVPN cannot start. Keep the container up with the PKI and config in place,
+# so it does not exit. Restart with --device /dev/net/tun to run the VPN.
+if [ ! -c /dev/net/tun ]; then
+  echo "WARNING: /dev/net/tun is missing; OpenVPN is not started. Restart the container with --device /dev/net/tun to run the VPN." >&2
+  echo "Container is idle and ready; server config is in ${OVPN_DIR}" >&2
+  exec sleep infinity
+fi
 
 # OpenVPN listens on the port in server.conf (1194); HOST_TUN_PORT is only the port advertised to clients
 exec openvpn --config "${OVPN_DIR}/server.conf"

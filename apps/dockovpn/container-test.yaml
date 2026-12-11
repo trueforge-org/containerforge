@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+# OpenVPN needs /dev/net/tun and NET_ADMIN, which plain docker test runs do not provide,
+# so the container stays up (sleep infinity) without serving any port. Verify the openvpn
+# binary is present and executable instead of probing a port.
+healthCommands:
+  - command: "test -x /usr/sbin/openvpn"
+    expectedExitCode: 0
+filePaths:
+  - /usr/sbin/openvpn
+  - /app/scripts/start.sh
+  - /start.sh

@@ -5,9 +5,6 @@ ports:
   - port: 1194
     protocol: udp
     required: true
-  - port: 8080
-    protocol: tcp
-    required: false
 env:
   - name: NET_ADAPTER
     default: "eth0"
@@ -18,9 +15,6 @@ env:
     required: false
   - name: HOST_TUN_PORT
     default: "1194"
-    required: false
-  - name: HOST_CONF_PORT
-    default: "8080"
     required: false
   - name: CRL_DAYS
     default: "3650"
