@@ -20,8 +20,7 @@ variable "ZENLIB_VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: set the SPDX id once the MediaInfo licence is confirmed from the repository
-  default = "UNVERIFIED"
+  default = "BSD-2-Clause"
 }
 
 variable "SOURCE" {

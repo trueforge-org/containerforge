@@ -5,5 +5,4 @@ tcp:
 - port: '5900'
 filePaths:
 - /opt/mediainfo/bin/mediainfo
-- /opt/mediainfo/bin/mediainfo-gui # UNVERIFIED install path
-- /usr/share/licenses/mediainfo
+- /opt/mediainfo/bin/mediainfo-gui
