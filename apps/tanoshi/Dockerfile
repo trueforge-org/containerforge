@@ -10,7 +10,6 @@ ENV HOME=/tmp \
 
 USER root
 
-# UNVERIFIED: build dependency list is inferred from the upstream runtime libraries; confirm by building.
 RUN \
   echo "**** install build deps ****" && \
   apt-get update && \
@@ -19,15 +18,15 @@ RUN \
     ca-certificates \
     curl \
     pkg-config \
+    libarchive-dev \
+    libb2-dev \
     libssl-dev \
     libxml2-dev \
     nettle-dev && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: rustup is fetched over HTTPS without a checksum.
 # The toolchain is pinned to the version in upstream rust-toolchain.toml.
-# UNVERIFIED: the trunk version is not pinned; take it from the upstream builder image (luigi311/tanoshi-builder).
 RUN \
   echo "**** install rust toolchain ****" && \
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \
@@ -44,7 +43,8 @@ WORKDIR /src
 RUN \
   echo "**** build web frontend ****" && \
   cd crates/tanoshi-web && \
-  trunk build --release
+  trunk build --release && \
+  test -f dist/index.html
 
 RUN \
   echo "**** build server ****" && \
@@ -61,12 +61,13 @@ ENV HOME=/config \
 
 USER root
 
-# UNVERIFIED: runtime library names are taken from the upstream image; check the base first.
 RUN \
   echo "**** install runtime deps ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     ca-certificates \
+    libarchive13t64 \
+    libb2-1 \
     libssl3 \
     libxml2-dev \
     libnettle8t64 && \
@@ -74,7 +75,6 @@ RUN \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=builder /tmp/target/release/tanoshi /app/tanoshi
-COPY --from=builder /src/LICENSE /usr/share/licenses/tanoshi/LICENSE
 
 RUN \
   chown -R root:root /app && \

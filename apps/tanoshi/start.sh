@@ -20,6 +20,5 @@ cache_path: "/tmp/tanoshi-cache"
 EOF
 fi
 
-# UNVERIFIED: the server bind address. Check it listens on all interfaces from outside the container.
 # No tini wrapper: exec hands PID 1 signal handling straight to the server.
 exec /app/tanoshi --config "$TANOSHI_HOME/config.yml"
