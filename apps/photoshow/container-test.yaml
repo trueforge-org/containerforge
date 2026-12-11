@@ -8,7 +8,7 @@ http:
 filePaths:
 - /app/photoshow/index.php
 - /app/photoshow/config.php
-- /defaults/photoshow/user
+- /defaults/photoshow/user/themes/Default/style.css
 - /etc/photoshow/nginx.conf
 - /etc/photoshow/supervisord.conf
 - /start.sh

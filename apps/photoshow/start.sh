@@ -2,7 +2,7 @@
 set -euo pipefail
 
 CONFIG_DIR=/config/photoshow
-mkdir -p "${CONFIG_DIR}/generated" /tmp/photoshow
+mkdir -p "${CONFIG_DIR}/generated" /tmp/photoshow/sessions
 
 # Seed user data only when missing (never overwrite user state).
 if [ ! -d "${CONFIG_DIR}/user" ]; then
@@ -22,6 +22,7 @@ listen = 127.0.0.1:9000
 pm = ondemand
 pm.max_children = 5
 clear_env = no
+php_admin_value[session.save_path] = /tmp/photoshow/sessions
 php_admin_value[upload_max_filesize] = 10M
 php_admin_value[post_max_size] = 10M
 php_admin_value[memory_limit] = 64M
