@@ -10,7 +10,6 @@ http:
 - port: '5100'
   path: /
 filePaths:
-- /app/passwordpusher/db/migrate
+- /app/passwordpusher/VERSION
 - /app/passwordpusher/Gemfile.lock
 - /usr/share/licenses/passwordpusher/LICENSE
-# UNVERIFIED: the /app/passwordpusher/VERSION file exists upstream. The / probe may redirect depending on PWP__HOST_PROTOCOL.
