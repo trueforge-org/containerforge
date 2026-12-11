@@ -11,6 +11,8 @@ ENV JAVA_HOME=/opt/java/openjdk \
 
 # Fetch the tagged source and check that the tag still points at the pinned commit.
 # Install the Python requirements into the bundled /app/venv at build time only.
+# orjson 3.11.4 and pillow 12.2.0 have no cp315 wheels and their source builds fail on Python 3.15,
+# so the pins are raised to releases that ship cp315 wheels. The greps fail the build if upstream changes these pins.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends git; \
@@ -18,6 +20,9 @@ RUN set -eux; \
     git clone --depth 1 --branch "v${VERSION}" https://gitlab.com/crafty-controller/crafty-4.git /tmp/crafty-src; \
     test "$(git -C /tmp/crafty-src rev-parse HEAD)" = "c5c08effa959d570075f951a364216ebd658ca22"; \
     cp -a /tmp/crafty-src /app/crafty; \
+    sed -i -E 's/^orjson==3\.11\.4\b/orjson==3.13.0/; s/^pillow==12\.2\.0\b/pillow==12.3.0/' /app/crafty/requirements.txt; \
+    grep -qE '^orjson==3\.13\.0\b' /app/crafty/requirements.txt; \
+    grep -qE '^pillow==12\.3\.0\b' /app/crafty/requirements.txt; \
     /app/venv/bin/pip install --no-cache-dir -r /app/crafty/requirements.txt; \
     mkdir -p /usr/local/share/crafty-4; \
     mv /app/crafty/app/config /usr/local/share/crafty-4/config_original; \
@@ -32,3 +37,4 @@ COPY --chmod=0755 . /
 
 EXPOSE 8443 8000
 VOLUME /config
+HEALTHCHECK CMD ["/healthcheck.sh"]
