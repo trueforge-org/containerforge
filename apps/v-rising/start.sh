@@ -10,7 +10,7 @@ SERVER_DIR="${DATA_DIR}/server"
 STEAM_HOME=/config/steam
 
 export HOME=/config
-export WINEPREFIX=/tmp/wine
+export WINEPREFIX=/config/wine
 export WINEDEBUG=-all
 
 mkdir -p "${DATA_DIR}/Settings" "${DATA_DIR}/Saves" "${SERVER_DIR}" "${STEAM_HOME}"
