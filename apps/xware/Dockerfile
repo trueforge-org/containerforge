@@ -11,7 +11,6 @@ USER root
 # No license exists upstream. See the NOTICE file written below and the plan's licensing blocker.
 ENV HOME=/tmp
 
-# UNVERIFIED: i386 package names on ubuntu 26.04 (libc6-i386, lib32z1) were not checked.
 RUN echo "*** Installing i386 runtime libraries ***" && \
   if [ "${TARGETARCH}" != "amd64" ]; then echo "xware binaries are x86 only"; exit 1; fi && \
   case "${XWARE_REF}" in "${VERSION}"*) ;; *) echo "VERSION must be a prefix of XWARE_REF"; exit 1 ;; esac && \
@@ -43,6 +42,7 @@ RUN echo "*** Installing Xware ***" && \
     > /usr/share/licenses/xware/NOTICE && \
   echo "*** Cleaning Up ***" && \
   chown -R root:root /app && chmod -R a+rX /app && \
+  find /app/xware -type f \( -name portal -o -name vod_httpserver -o -name ETMDaemon -o -name EmbedThunderManager \) -exec chmod 0755 {} + && \
   rm -rf /tmp/*
 
 USER apps

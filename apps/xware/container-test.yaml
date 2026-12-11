@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The Xunlei service on port 9000 needs 32-bit socket syscalls that the CI runner does not provide
+# (wget reports "socket: Function not implemented"), so port 9000 is not probed here.
+filePaths:
+- /app/xware/portal
+- /app/xware/lib/ETMDaemon
+- /app/xware/lib/EmbedThunderManager
+- /app/xware/lib/vod_httpserver
+- /usr/share/licenses/xware/NOTICE
+
+runners:
+- entrypoint: ls
+  cmd: /lib/ld-linux.so.2
+  expectedOutput: /lib/ld-linux.so.2
