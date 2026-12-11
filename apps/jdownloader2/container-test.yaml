@@ -6,10 +6,6 @@ healthCommands:
 filePaths:
 - /app/jdownloader/JDownloader.jar
 - /start.sh
-mounts:
-- path: /config
-  chmod: "755"
-  chown: "568:568"
 runners:
 - entrypoint: java -version
   expectedOutput: "OpenJDK Runtime Environment"
