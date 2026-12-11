@@ -3,7 +3,7 @@
 timeoutSeconds: 180
 filePaths:
 - /app/xonotic/xonotic-linux64-dedicated
-- /app/xonotic/data
+- /app/xonotic/data/xonotic-20230620-data.pk3
 - /defaults/server.cfg
 
 runners:
