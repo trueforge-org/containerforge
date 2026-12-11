@@ -6,9 +6,8 @@ ARG VERSION
 ARG TARGETARCH
 ARG BACKUPPC_XS_VERSION=0.62
 ARG RSYNC_BPC_COMMIT=1ad3f70
-# UNVERIFIED: SHA256 of BackupPC-${VERSION}.tar.gz. The release has no checksum file, so compute it once by hand and record it here.
-# The build fails while this is empty.
-ARG BACKUPPC_SHA256=""
+# SHA256 of BackupPC-${VERSION}.tar.gz. The upstream release publishes no checksum, so this was computed from the 4.4.0 release tarball (657309 bytes).
+ARG BACKUPPC_SHA256="8bc04cd513d47629508bd2fd6f455ced38316974913638e971f44e37786c6365"
 USER root
 
 # environment variables.
@@ -26,6 +25,7 @@ RUN \
     samba-client \
     rrdtool \
     supervisor \
+    lighttpd \
     msmtp \
     pigz \
     par2 \
@@ -80,6 +80,19 @@ RUN \
     "/tmp/backuppc/BackupPC-${VERSION}.tar.gz" \
     -C /app/backuppc \
     --strip-components=1 && \
+  echo "**** fill install paths ****" && \
+  find /app/backuppc -type f ! -name configure.pl -exec sed -i \
+    -e 's|__INSTALLDIR__|/app/backuppc|g' \
+    -e 's|__CGIDIR__|/app/backuppc/cgi-bin|g' \
+    -e 's|__IMAGEDIRURL__|/BackupPC|g' \
+    -e 's|__IMAGEDIR__|/app/backuppc/images|g' \
+    -e 's|__CONFDIR__|/config/data/conf|g' \
+    -e 's|__TOPDIR__|/config/data|g' \
+    -e 's|__LOGDIR__|/config/data/log|g' \
+    -e 's|__RUNDIR__|/config/data/log|g' \
+    -e 's|__BACKUPPCUSER__|apps|g' \
+    {} + && \
+  sed -i "s|^\$Conf{BackupPCUser} = '';|\$Conf{BackupPCUser} = 'apps';|" /app/backuppc/conf/config.pl && \
   # UNVERIFIED: the LICENSE path inside the tarball.
   mkdir -p \
     /usr/share/licenses/backuppc && \
