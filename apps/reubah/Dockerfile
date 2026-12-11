@@ -1,5 +1,6 @@
 # golang 1.22 matches the upstream go.mod (go 1.22.1); golang 1.27 cgo rejects the pinned libheif v1.16.2 binding
-FROM golang:1.22-bookworm@sha256:3d699e4d15d0f8f13c9195c0632a16702b8cbdece2955af1c23b37ae5d55a253 AS build
+# The trueforge ubuntu base ships go and git; dev libraries and node are installed for the cgo build.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 # build variables
 ARG VERSION
@@ -10,7 +11,6 @@ ENV GOCACHE=/tmp/go-cache \
 
 RUN \
   echo "**** install build packages ****" && \
-  echo "deb http://deb.debian.org/debian bookworm-backports main" > /etc/apt/sources.list.d/bookworm-backports.list && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     gcc \
@@ -20,10 +20,8 @@ RUN \
     libx265-dev \
     nodejs \
     npm \
-    pkg-config && \
-  # bookworm's libheif-dev is 1.15.1, which lacks the heif_suberror_Encoder_* names that the pinned
-  # go-libheif v1.16.2 binding needs; take libheif >= 1.16 from bookworm-backports (1.19.7).
-  apt-get install -y --no-install-recommends -t bookworm-backports libheif-dev && \
+    pkg-config \
+    libheif-dev && \
   echo "**** fetch source code ****" && \
   mkdir -p /src && \
   curl -fL \
