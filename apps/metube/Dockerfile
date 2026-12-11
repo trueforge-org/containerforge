@@ -1,23 +1,25 @@
-# UI build stage (thrown away). The digest is the one upstream pins because a floating
-# node:22-alpine tag failed under QEMU arm64.
-FROM docker.io/library/node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS ui
+# UI build stage (thrown away). The trueforge ubuntu base ships node, so node: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS ui
 
 ARG VERSION
 
+USER root
 RUN \
   echo "**** fetch source code ****" && \
-  apk add --no-cache curl && \
+  apt-get update && apt-get install -y --no-install-recommends curl && \
   mkdir -p /src && \
   curl -fL -o /tmp/metube-src.tar.gz \
     "https://github.com/alexta69/metube/archive/refs/tags/${VERSION}.tar.gz" && \
   tar xzf /tmp/metube-src.tar.gz -C /src --strip-components=1 && \
-  rm -f /tmp/metube-src.tar.gz
+  rm -f /tmp/metube-src.tar.gz && \
+  rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src/ui
 
 # UNVERIFIED: the build output path below (ui/dist/metube) must match upstream's build output; confirm in the build.
 RUN \
   echo "**** build ui ****" && \
+  npm install -g --force corepack@latest && \
   corepack enable && \
   corepack prepare pnpm --activate && \
   CI=true pnpm install && \
