@@ -10,6 +10,6 @@ http:
   path: /rutorrent/
 filePaths:
 - /start.sh
-- /app/rutorrent/index.php
+- /app/rutorrent/index.html
 - /usr/bin/rtorrent
 - /usr/share/licenses/rtorrent-rutorrent/rtorrent-copyright

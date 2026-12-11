@@ -17,6 +17,8 @@ RUN echo "*** Installing rTorrent and web stack ***" && \
     nginx \
     php-fpm php-xml php-mbstring php-curl \
     ffmpeg mediainfo sox && \
+  mkdir -p /var/lib/nginx/body /var/lib/nginx/fastcgi /var/lib/nginx/proxy /var/lib/nginx/scgi /var/lib/nginx/uwsgi && \
+  chown -R apps:apps /var/lib/nginx && \
   rm -rf /var/lib/apt/lists/*
 
 # UNVERIFIED: nginx and php-fpm versions are not pinned yet. Pin them against the 26.04 archive before the PR.
