@@ -9,7 +9,8 @@ ARG AUTH_SERVER_VERSION
 USER root
 ENV HOME=/tmp
 
-# Node 26 comes with the ubuntu base (upstream uses Node 20/25); yarn is pinned through corepack.
+# Node 26 comes with the ubuntu base (upstream uses Node 20/25). Node 25+ no longer bundles corepack,
+# so it is installed from npm at a pinned version; yarn is pinned through corepack.
 RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends ca-certificates curl && \
@@ -23,6 +24,7 @@ RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
 
 RUN echo "*** Building core UI ***" && \
   cd /src/core/frontend && \
+  npm install -g --force corepack@0.36.0 && \
   corepack enable && \
   yarn set version 4.9.2 && \
   yarn install --immutable && \
@@ -30,6 +32,7 @@ RUN echo "*** Building core UI ***" && \
 
 RUN echo "*** Building auth-server UI ***" && \
   cd /src/auth/ui2 && \
+  npm install -g --force corepack@0.36.0 && \
   corepack enable && \
   yarn install && \
   yarn build
@@ -71,6 +74,9 @@ COPY --from=ui /src/auth/ui2/dist /usr/share/nginx/html/auth_server
 
 # Core and auth-server each get their own venv. The base venv is read-only at runtime, so install at build time only.
 # --no-root is not used for core, because paper-cli comes from the root project itself.
+# The lock was resolved for 3.13, so some Rust extensions (rpds-py, watchfiles, ...) are built from source on 3.15.
+# PyO3 0.23 refuses interpreters newer than 3.13 unless the stable ABI (abi3) forward compatibility is enabled.
+ENV PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1
 RUN echo "*** Installing Python dependencies ***" && \
   python3 -m venv /tmp/poetry-venv && \
   /tmp/poetry-venv/bin/pip install --no-cache-dir poetry==2.0.1 && \
@@ -101,10 +107,7 @@ RUN echo "*** Configuring nginx ***" && \
     /usr/share/nginx/html/ui/index.html \
     /usr/share/nginx/html/auth_server/index.html
 
-RUN echo "*** Collecting licenses ***" && \
-  mkdir -p /usr/share/licenses/papermerge && \
-  cp /app/papermerge-core/LICENSE /usr/share/licenses/papermerge/LICENSE && \
-  cp /app/auth_server_app/LICENSE /usr/share/licenses/papermerge/LICENSE-auth-server && \
+RUN echo "*** Fixing permissions ***" && \
   chown -R root:root /app /usr/share/nginx && chmod -R a+rX /app /usr/share/nginx
 
 USER apps
