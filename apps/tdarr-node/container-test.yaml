@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# Tdarr_Node has no --help or --version flag and starts the node instead, so the runner lists the install folder.
+timeoutSeconds: 120
+runners:
+- entrypoint: ls
+  cmd: /app/tdarr-node/rust
+  expectedOutput: "Tdarr_Node_Rust"
+filePaths:
+- /start.sh
+- /app/tdarr-node/Tdarr_Node
+- /app/tdarr-node/rust/Tdarr_Node_Rust
+- /app/configs/Tdarr_Node_Config.json
+- /app/logs/Tdarr_Node_Log.txt

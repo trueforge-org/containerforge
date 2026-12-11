@@ -2,7 +2,7 @@
 set -euo pipefail
 
 export HOME=/config
-export serverIP="${serverIP:-0.0.0.0}" # UNVERIFIED default, see settings.yaml
+export serverIP="${serverIP:-0.0.0.0}"
 export serverPort="${serverPort:-8266}"
 
 mkdir -p /config/configs /config/logs
@@ -13,5 +13,5 @@ if [ ! -w /temp ]; then
 fi
 
 cd /app/tdarr-node
-# UNVERIFIED binary name, kept as the long-running process so signals reach it
+# Kept as the long-running process so signals reach it
 exec ./Tdarr_Node
