@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 180
+tcp:
+- port: '80'
+http:
+- port: '80'
+  path: /
+  statusCode: 200
+filePaths:
+- /app/www/public/index.php
+- /app/www/public/build/manifest.json
+- /app/www/vendor/autoload.php

@@ -1,0 +1,11 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    default_locale: '%locale%'
+    http_method_override: false
+    handle_all_throwables: true
+    assets:
+        json_manifest_path: '%kernel.project_dir%/public/build/manifest.json'
+    router:
+        utf8: true
+    php_errors:
+        log: true
