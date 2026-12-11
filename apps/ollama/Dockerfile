@@ -11,8 +11,8 @@ ENV \
   HOME=/config \
   TMPDIR=/tmp
 
-# Prebuilt binary with bundled libraries. The checksum comes from the upstream sha256sum.txt.
-# UNVERIFIED: the tarball layout (bin/ and lib/ollama/) and the relative library lookup
+# Prebuilt binary with bundled libraries. The checksum comes from the upstream sha256sum.txt,
+# which lists files as ./<name>. The tarball unpacks to bin/ and lib/ollama/, as upstream install.sh expects.
 RUN echo "*** Installing Ollama ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends zstd && \
@@ -25,16 +25,11 @@ RUN echo "*** Installing Ollama ***" && \
   base="https://github.com/ollama/ollama/releases/download/v${VERSION}" && \
   curl -fL -o /tmp/sha256sum.txt "${base}/sha256sum.txt" && \
   curl -fL -o "/tmp/ollama-linux-${ollama_arch}.tar.zst" "${base}/ollama-linux-${ollama_arch}.tar.zst" && \
-  (cd /tmp && grep " ollama-linux-${ollama_arch}.tar.zst\$" sha256sum.txt | sha256sum -c -) && \
+  (cd /tmp && grep " \./ollama-linux-${ollama_arch}.tar.zst\$" sha256sum.txt | sha256sum -c -) && \
   mkdir -p /app/ollama && \
   tar --zstd -xf "/tmp/ollama-linux-${ollama_arch}.tar.zst" -C /app/ollama && \
   rm -f /tmp/ollama-linux-*.tar.zst /tmp/sha256sum.txt && \
   chown -R root:root /app && chmod -R 755 /app
-
-# UNVERIFIED: the LICENSE path in the upstream repo at this tag
-RUN mkdir -p /usr/share/licenses/ollama \
-  && curl -fsSL -o /usr/share/licenses/ollama/LICENSE \
-    "https://raw.githubusercontent.com/ollama/ollama/v${VERSION}/LICENSE"
 
 USER apps
 COPY --chmod=0755 . /
