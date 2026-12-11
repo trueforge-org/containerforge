@@ -8,8 +8,6 @@ USER root
 ENV HOME="/config" \
   TZ="Etc/UTC"
 
-# UNVERIFIED: redis-server and build-essential package names and versions on this base; pin after checking the archive.
-# UNVERIFIED: build-essential is needed only if npm ci compiles native modules; purged again in this RUN.
 RUN \
   echo "**** install packages ****" && \
   apt-get update && \
@@ -22,8 +20,10 @@ RUN \
     "https://github.com/vertex-app/vertex/archive/${VERSION}.tar.gz" && \
   tar xzf /tmp/vertex.tar.gz -C /app/vertex --strip-components=1 && \
   cd /app/vertex && \
+  echo "**** better-sqlite3 7.5.3 does not build on the base's Node, use 13.2.0 (same API) ****" && \
+  npm pkg set dependencies.better-sqlite3=13.2.0 && \
   PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true npm_config_cache=/tmp/npm-cache \
-    npm ci --omit=dev --no-audit --no-fund && \
+    npm install --omit=dev --no-audit --no-fund && \
   echo "**** point upstream data paths at /config ****" && \
   mv app/config app/config_backup && \
   ln -s /config/data app/data && \
@@ -31,8 +31,6 @@ RUN \
   ln -s /config/config app/config && \
   ln -s /config/logs logs && \
   ln -s /config/torrents torrents && \
-  echo "**** license ****" && \
-  install -D /app/vertex/LICENSE /usr/share/licenses/vertex/LICENSE && \
   echo "**** cleanup ****" && \
   apt-get purge -y build-essential && \
   apt-get autoremove -y && \

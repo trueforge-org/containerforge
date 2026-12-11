@@ -1,8 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# UNVERIFIED: upstream docker/start.sh was not read; this is written from the plan and the upstream Dockerfile.
-# UNVERIFIED: config_backup contents (sql.db, *.yaml, json seeds) are assumed from the plan; check on first run.
 b=/app/vertex/app/config_backup
 
 # data folders the app writes to (mkdir -p is idempotent)
@@ -17,6 +15,16 @@ if [ ! -f /config/config/config.yaml ]; then
   cp "$b"/*.yaml /config/config/
   cp /config/config/config.example.yaml /config/config/config.yaml
 fi
+
+# json seeds the app reads at startup (setting.json is read before anything else)
+[ -f /config/data/setting.json ] || cp "$b/setting.json" /config/data/setting.json
+[ -f /config/data/link-mapping.json ] || echo '{}' > /config/data/link-mapping.json
+[ -f /config/data/bulk-link-history.json ] || echo '{}' > /config/data/bulk-link-history.json
+for f in torrent-history-setting torrent-mix-setting site-push-setting torrent-push-setting proxy; do
+  [ -f "/config/data/setting/$f.json" ] || cp "$b/$f.json" "/config/data/setting/$f.json"
+done
+# upstream refreshes the logger config on every start
+cp "$b/logger.yaml" /config/config/logger.yaml
 
 export PORT="${PORT:-3000}"
 export REDISPORT="${REDISPORT:-6379}"
