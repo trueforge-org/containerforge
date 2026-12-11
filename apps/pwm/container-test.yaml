@@ -5,7 +5,7 @@ tcp:
 - port: '8080'
 http:
 - port: '8080'
-  path: /index.jsp
+  path: /public/resources/favicon.png
 filePaths:
 - /app/tomcat/webapps/ROOT/META-INF/MANIFEST.MF
 - /app/tomcat/bin/catalina.sh
