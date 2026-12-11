@@ -5,23 +5,21 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-tags depName=https://git.mills.io/prologic/twtxt versioning=loose
-  // UNVERIFIED: 0.1.1 is the TrueCharts appVersion, not a checked upstream tag. Confirm before the first build.
-  default = "0.1.1"
+  // renovate: datasource=git-tags depName=https://git.mills.io/yarnsocial/yarn versioning=loose
+  default = "0.16.0"
 }
 
-// UNVERIFIED: sha256 of the source tarball for VERSION. Fill in once the archive URL is confirmed.
+// sha256 of the source tarball for VERSION.
 variable "CHECKSUM" {
-  default = ""
+  default = "60dcdfe96090235c77d4627081bc3e5e2590ce65bcaa55155b91862605a8573f"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: confirm against the LICENSE file in the tag
-  default = "MIT"
+  default = "AGPL-3.0-only"
 }
 
 variable "SOURCE" {
-  default = "https://git.mills.io/prologic/twtxt"
+  default = "https://git.mills.io/yarnsocial/yarn"
 }
 
 group "default" {
