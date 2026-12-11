@@ -75,8 +75,8 @@ if [ "${SKIPUPDATE:-false}" != "true" ] || [ ! -f "$GAME_DIR/FactoryServer.sh" ]
   chmod 600 "$script"
   {
     echo "@ShutdownOnFailedCommand 1"
-    echo "login anonymous"
     echo "force_install_dir $GAME_DIR"
+    echo "login anonymous"
     echo "app_update $GAME_APP_ID $beta_args validate"
     echo "quit"
   } > "$script"
