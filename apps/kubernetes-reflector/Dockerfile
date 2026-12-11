@@ -2,7 +2,7 @@
 # The .NET packages are installed by series name (10.0): the exact 10.0.x patch versions pinned
 # here previously were not in the CI apt index ("Version ... was not found"), so the archive's
 # current 10.0.x candidate is used instead.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:f01a4295f711d7b14378bedf91fc81b83835ba063493140e22fd08b030ce634a AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION
 
