@@ -19,6 +19,7 @@ RUN echo "*** Installing PHP, nginx and build tools ***" && \
     composer \
     git \
     nginx \
+    patch \
     php-geos \
     php8.5-bcmath \
     php8.5-cli \
@@ -27,7 +28,6 @@ RUN echo "*** Installing PHP, nginx and build tools ***" && \
     php8.5-gd \
     php8.5-intl \
     php8.5-mbstring \
-    php8.5-opcache \
     php8.5-pgsql \
     php8.5-xml \
     php8.5-zip \
@@ -36,6 +36,7 @@ RUN echo "*** Installing PHP, nginx and build tools ***" && \
   php -m | grep -E '^(bcmath|geos|gd|pdo_pgsql)$' && \
   rm -rf /var/lib/apt/lists/*
 
+# The `patch` package is required by cweagans/composer-patches to apply the Drupal core patches listed by farmos/farmos.
 # Same method as upstream build-farmOS.sh: composer-project (branch 3.x) requires farmos/farmos at the tag.
 # Plugin list copied from upstream. Note: 3.x is a floating branch, so consider pinning a commit.
 RUN echo "*** Building farmOS ${VERSION} ***" && \
@@ -59,11 +60,7 @@ RUN echo "*** Building farmOS ${VERSION} ***" && \
   ln -s /config/sites /app/farmos/web/sites && \
   rm -rf /app/farmos/.git
 
-RUN echo "*** Installing licenses ***" && \
-  mkdir -p /usr/share/licenses/farmos && \
-  curl -fsSL -o /usr/share/licenses/farmos/LICENSE.txt \
-    "https://raw.githubusercontent.com/farmOS/farmOS/${VERSION}/LICENSE.txt" && \
-  echo "*** Cleaning Up ***" && \
+RUN echo "*** Cleaning Up ***" && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   rm -rf /tmp/composer /var/cache/apt/archives/*.deb
 
