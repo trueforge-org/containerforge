@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# mysql-workbench is a GUI app; headless CI cannot provide a real display, so it
+# starts under Xvfb (xvfb-run) and opens no listening port. Verify the binary is
+# installed and executable instead of probing a non-listening port.
+timeoutSeconds: 180
+healthCommands:
+- command: test -x /usr/bin/mysql-workbench
+filePaths:
+- /usr/bin/mysql-workbench
