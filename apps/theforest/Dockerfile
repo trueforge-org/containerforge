@@ -12,8 +12,8 @@ RUN \
     echo "**** install wine and xvfb ****" && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
-        wine64 \
-        xvfb && \
+        wine64=10.0~repack-12ubuntu1 \
+        xvfb=2:21.1.22-1ubuntu1.3 && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 

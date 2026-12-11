@@ -56,4 +56,4 @@ done
 read -r -a GAME_ARGS <<< "${GAME_PARAMS:-}"
 
 # Final long-running process: the Windows server under Wine.
-exec wine "${SERVER_EXE}" -batchmode -nographics "${GAME_ARGS[@]}"
+exec wine64 "${SERVER_EXE}" -batchmode -nographics "${GAME_ARGS[@]}"
