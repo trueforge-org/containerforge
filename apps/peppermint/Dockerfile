@@ -8,6 +8,7 @@ USER root
 
 ENV NPM_CONFIG_CACHE=/tmp/npm \
     YARN_CACHE_FOLDER=/tmp/yarn \
+    COREPACK_HOME=/tmp/corepack \
     NEXT_TELEMETRY_DISABLED=1
 
 RUN \
@@ -23,12 +24,17 @@ RUN \
   tar xzf /tmp/peppermint.tar.gz -C /app/peppermint --strip-components=1 && \
   echo "**** build api ****" && \
   cd /app/peppermint/apps/api && \
-  npm install && \
+  npm install --legacy-peer-deps && \
+  npm install --legacy-peer-deps --no-save @types/imap@0.8.42 @types/mailparser@3.4.5 && \
   npx prisma generate && \
   npm run build && \
   echo "**** build client ****" && \
+  # upstream pins yarn 4 via package.json "packageManager"; the base Node no longer bundles corepack
+  # renovate: datasource=npm depName=corepack
+  npm install -g --force corepack@0.36.0 && \
+  corepack enable && \
   cd /app/peppermint/apps/client && \
-  yarn install --ignore-scripts && \
+  YARN_ENABLE_SCRIPTS=false yarn install && \
   yarn build && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
@@ -58,8 +64,6 @@ RUN \
 
 # application tree from the build stage, read-only for apps
 COPY --from=build /app/peppermint /app/peppermint
-# UNVERIFIED: LICENSE file name in the upstream repo
-COPY --from=build /app/peppermint/LICENSE /usr/share/licenses/peppermint/LICENSE
 
 # add local files
 USER apps
