@@ -7,5 +7,5 @@ tcp:
 - port: '5000'
 filePaths:
 - /app/server/server
-- /app/sharedfiles
+- /app/sharedfiles/yolov5m.pt
 - /usr/share/licenses/deepstack/LICENSE
