@@ -26,10 +26,11 @@ RUN npm install -g --force corepack@latest && \
   pnpm run build
 
 # Go build (upstream go-build stage). Static binary, so the alpine build image is not shipped.
-# UNVERIFIED: digest for golang:1.26-alpine not resolved; pin it once confirmed.
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS go-build
+# The trueforge ubuntu base ships go and git, so golang: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS go-build
 ARG TARGETOS
 ARG TARGETARCH
+USER root
 ENV GOCACHE=/tmp/go-cache \
   GOPATH=/tmp/go \
   GOMODCACHE=/tmp/go/pkg/mod

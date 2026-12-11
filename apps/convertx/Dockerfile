@@ -1,6 +1,11 @@
-# Build stage: upstream bun base, pinned by version (no digest is recorded in the plan)
+# Build stage: the trueforge ubuntu base ships node, so bun is installed on it.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 ARG BUN_VERSION=1.4.4
-FROM oven/bun:${BUN_VERSION}-slim AS build
+USER root
+ENV BUN_VERSION=${BUN_VERSION}
+
+RUN curl -fsSL https://bun.sh/install | BUN_INSTALL=/usr/local bash -s "bun-v${BUN_VERSION}" && \
+  rm -rf /tmp/*
 
 ARG VERSION
 

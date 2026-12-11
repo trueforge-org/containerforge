@@ -27,8 +27,10 @@ RUN mvn clean package -DskipTests -Dmaven.repo.local=/tmp/m2 \
     -Dgit.branch=unknown -Dgit.commit.id.abbrev=unknown -Dgit.commit.id.full=unknown -Dgit.commit.time=unknown
 
 # UNVERIFIED: pin the node:24 image digest at implementation time (no ContainerForge Node 24 base)
-FROM node:24-trixie-slim@sha256:83079001d4ca6bf276035aa1c7b819b9542fc87a858a4fdc52ccc014bbf92143 AS frontend-build
+# The trueforge ubuntu base ships node and git, so node: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS frontend-build
 ARG VERSION
+USER root
 ENV COREPACK_ENABLE_STRICT=0 NODE_OPTIONS=--max-old-space-size=4096 YARN_CACHE_FOLDER=/tmp/yarn COREPACK_HOME=/tmp/corepack
 ADD https://github.com/wisemapping/wisemapping-frontend/archive/refs/tags/${VERSION}.tar.gz /tmp/frontend.tar.gz
 RUN mkdir -p /build/frontend \
@@ -37,9 +39,10 @@ RUN mkdir -p /build/frontend \
 WORKDIR /build/frontend
 # Point the API base at the same origin, so nginx serves it
 RUN sed -i 's|"url": "http://localhost:3000/api/restful/app/config"|"url": "/api/restful/app/config"|' packages/webapp/config.prod.json
-# yarn version comes from the packageManager field of the repo (UNVERIFIED: 4.18.1 at 6.0.11)
-RUN corepack enable && yarn install
-RUN APP_CONFIG_TYPE=file:prod yarn build --concurrency 1
+RUN npm install -g --force corepack@latest && \
+  corepack enable && \
+  corepack prepare yarn@stable --activate && \
+  yarn install
 # Leave a <base> placeholder for the nginx sub_filter
 RUN sed -i -E 's|<base [^>]*>||; s|<head>|<head><base>|' packages/webapp/dist/index.html
 

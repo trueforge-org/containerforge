@@ -1,10 +1,11 @@
 # Build stage: compile the REST server from the upstream tag (no release binary is published)
-# UNVERIFIED: digest for golang:1.26-trixie not pinned; add it after lookup.
-FROM golang:1.27-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS build
+# The trueforge ubuntu base ships go and git; build tools are installed for cgo/dependencies.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION
 ARG SIGNAL_CLI_VERSION
 
+USER root
 RUN apt-get update && \
   apt-get install -y --no-install-recommends git ca-certificates wget unzip zip file build-essential libz-dev zlib1g-dev binutils && \
   rm -rf /var/lib/apt/lists/*

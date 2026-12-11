@@ -3,8 +3,10 @@
 # and the base decision (plan section 3) is still open. Browser sidecars are separate apps.
 
 # Upstream publishes no release assets, so the client and the server are built from the tagged source.
-FROM node:24-trixie-slim AS client
+# The trueforge ubuntu base ships node and go, so node:/golang: build images are not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS client
 ARG VERSION
+USER root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 WORKDIR /src
 RUN apt-get update && \
@@ -12,20 +14,24 @@ RUN apt-get update && \
   curl -fsSL "https://github.com/m1k1o/neko/archive/refs/tags/${VERSION}.tar.gz" | \
     tar xz --strip-components=2 --wildcards "*/client" && \
   npm_config_cache=/tmp/npm npm ci && \
-  npm_config_cache=/tmp/npm npm run build
+  npm_config_cache=/tmp/npm npm run build && \
+  rm -rf /var/lib/apt/lists/*
 
-FROM golang:1.25-trixie AS server
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS server
 ARG VERSION
+USER root
 ENV GOCACHE=/tmp/go-build GOPATH=/tmp/go
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 WORKDIR /src
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \
+    ca-certificates curl \
     libx11-dev libxrandr-dev libxtst-dev libgtk-3-dev libxcvt-dev \
     libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev && \
   curl -fsSL "https://github.com/m1k1o/neko/archive/refs/tags/${VERSION}.tar.gz" | \
     tar xz --strip-components=2 --wildcards "*/server" && \
-  GIT_TAG="${VERSION}" ./build core
+  GIT_TAG="${VERSION}" ./build core && \
+  rm -rf /var/lib/apt/lists/*
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 

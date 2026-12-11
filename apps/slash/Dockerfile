@@ -1,38 +1,47 @@
-# build stage: UI (Node 22). UNVERIFIED: pin node:22-alpine by digest once fetched.
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS frontend
+# build stage: UI (Node 22). The trueforge ubuntu base ships node, so node: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS frontend
 
 ARG VERSION
 WORKDIR /frontend-build
 
+USER root
 RUN \
-  apk add --no-cache curl && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends curl && \
   curl -fL -o \
     /tmp/slash.tar.gz \
     "https://github.com/yourselfhosted/slash/archive/refs/tags/v${VERSION}.tar.gz" && \
   tar xf \
     /tmp/slash.tar.gz -C \
     /frontend-build --strip-components=1 && \
-  rm -f /tmp/slash.tar.gz
+  rm -f /tmp/slash.tar.gz && \
+  rm -rf /var/lib/apt/lists/*
 
 WORKDIR /frontend-build/frontend/web
-RUN corepack enable && pnpm i --frozen-lockfile && pnpm build
-
-# build stage: backend (Go). UNVERIFIED: pin golang:1.23-alpine by digest; confirm go.mod Go version.
-FROM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS backend
+RUN npm install -g --force corepack@latest && \
+  corepack enable && \
+  corepack prepare pnpm --activate && \
+  pnpm i --frozen-lockfile && \
+  pnpm build
+# build stage: backend (Go). The trueforge ubuntu base ships go and git, so golang: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS backend
 
 ARG VERSION
 ARG TARGETARCH
+USER root
 WORKDIR /backend-build
 
 RUN \
-  apk add --no-cache curl && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends curl && \
   curl -fL -o \
     /tmp/slash.tar.gz \
     "https://github.com/yourselfhosted/slash/archive/refs/tags/v${VERSION}.tar.gz" && \
   tar xf \
     /tmp/slash.tar.gz -C \
     /backend-build --strip-components=1 && \
-  rm -f /tmp/slash.tar.gz
+  rm -f /tmp/slash.tar.gz && \
+  rm -rf /var/lib/apt/lists/*
 
 COPY --from=frontend /frontend-build/frontend/web/dist /backend-build/server/route/frontend/dist
 

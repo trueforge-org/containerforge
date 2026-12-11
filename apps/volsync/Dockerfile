@@ -1,5 +1,6 @@
-# UNVERIFIED: pin the golang:1.26 build image digest (resolve with docker buildx imagetools inspect)
-FROM golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
+# Build stage: volsync is a Go project; the trueforge ubuntu base ships go and git.
+# CGO is enabled so gcc is installed for the cgo-dependent movers.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION
 ARG RCLONE_VERSION
@@ -9,10 +10,15 @@ ARG SYNCTHING_GIT_HASH
 ARG DISKRSYNC_VERSION
 ARG DISKRSYNC_GIT_HASH
 
+USER root
 ENV GOCACHE=/tmp/go-cache \
     GOMODCACHE=/tmp/go-mod \
     GOFLAGS=-mod=readonly \
     CGO_ENABLED=1
+
+RUN apt-get update && \
+  apt-get install -y --no-install-recommends build-essential && \
+  rm -rf /var/lib/apt/lists/*
 
 WORKDIR /src
 

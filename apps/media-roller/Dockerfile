@@ -1,10 +1,11 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # Build stage: the Go binary is built from the pinned upstream commit (no releases or tags exist).
-# UNVERIFIED: pin golang:1.27.4 by digest before merge (docker buildx imagetools inspect).
-FROM golang:1.27.4@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 AS build
+# The trueforge ubuntu base ships go, so golang: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
 
 ARG VERSION
+USER root
 ENV GOCACHE=/tmp/go-cache \
     GOMODCACHE=/tmp/go-mod
 
