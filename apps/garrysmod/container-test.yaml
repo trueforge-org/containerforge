@@ -1,10 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: 900 is a guess. The first start downloads the game, so it is slow.
-timeoutSeconds: 900
-tcp:
-- port: '27015'
+# The game port is UDP and SteamCMD downloads the server on first start, so
+# there is no tcp/http probe. Assert the installed files and SteamCMD instead.
+timeoutSeconds: 240
 filePaths:
 - /start.sh
 - /usr/local/bin/steamcmd
 - /usr/local/share/steamcmd/steamcmd.sh
+
+runners:
+- entrypoint: ls /start.sh /usr/local/bin/steamcmd /usr/local/share/steamcmd/steamcmd.sh
+  expectedOutput: /start.sh

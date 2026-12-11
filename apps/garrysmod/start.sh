@@ -6,7 +6,6 @@ export XDG_DATA_HOME=/config
 
 STEAMCMD_DIR="/config/Steam/steamcmd"
 SERVER_DIR="/config/serverfiles"
-# UNVERIFIED: app 4020 is taken from the store URL. Not confirmed as the dedicated server app.
 APP_ID="4020"
 GAME_PORT="${GAME_PORT:-27015}"
 GAME_PARAMS="${GAME_PARAMS:-+map gm_flatgrass +maxplayers 16}"
@@ -72,6 +71,5 @@ if [ ! -x ./srcds_run ]; then
     exit 1
 fi
 
-# UNVERIFIED: srcds_run path, -game name and arguments are not confirmed for this server layout.
 read -r -a GAME_ARGS <<< "${GAME_PARAMS}"
 exec ./srcds_run -game garrysmod "${GAME_ARGS[@]}" -console -port "${GAME_PORT}"

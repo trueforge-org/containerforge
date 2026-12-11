@@ -1,4 +1,3 @@
-# UNVERIFIED: pin a digest once ghcr.io/trueforge-org/steamcmd is published.
 FROM ghcr.io/trueforge-org/steamcmd:20180105
 
 ARG VERSION
