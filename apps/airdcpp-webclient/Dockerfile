@@ -7,7 +7,6 @@ USER root
 # amd64: upstream portable tarball, pinned by sha256 (computed from the download, no published checksum).
 # Update the checksum on every version bump.
 # arm64: no vendor tarball, so the daemon is compiled with CMake.
-# UNVERIFIED: the apt package list for the arm64 compile is inferred and not checked against CMakeLists.txt
 RUN echo "*** Installing airdcpp-webclient ***" && \
   mkdir -p /app && \
   if [ "$TARGETARCH" = "amd64" ]; then \
@@ -25,7 +24,8 @@ RUN echo "*** Installing airdcpp-webclient ***" && \
       build-essential cmake git nodejs npm \
       libboost-all-dev libssl-dev libcurl4-openssl-dev libsqlite3-dev \
       libbz2-dev zlib1g-dev libicu-dev libminiupnpc-dev libnatpmp-dev \
-      libmaxminddb-dev libtbb-dev && \
+      libmaxminddb-dev libtbb-dev libleveldb-dev \
+      libwebsocketpp-dev nlohmann-json3-dev && \
     git clone --depth 1 --branch "${VERSION}" --recurse-submodules \
       https://github.com/airdcpp-web/airdcpp-webclient /tmp/airdcpp-src && \
     mkdir -p /tmp/airdcpp-src/build && \
@@ -34,6 +34,8 @@ RUN echo "*** Installing airdcpp-webclient ***" && \
       -DCMAKE_INSTALL_PREFIX=/app/airdcpp-webclient .. && \
     make -j"$(nproc)" && \
     make install && \
+    ln -s bin/airdcppd /app/airdcpp-webclient/airdcppd && \
+    ln -s share/airdcpp/web-resources /app/airdcpp-webclient/web-resources && \
     rm -rf /tmp/airdcpp-src; \
   fi && \
   echo "*** Cleaning Up ***" && \
@@ -42,11 +44,22 @@ RUN echo "*** Installing airdcpp-webclient ***" && \
 FROM ghcr.io/trueforge-org/python:3.15.2
 
 ARG VERSION
+ARG TARGETARCH
 USER root
 
 ENV HOME=/config
 
 COPY --from=buildstage /app /app
+
+# arm64 daemon is dynamically linked against the Ubuntu Boost/UPnP/NAT-PMP/MaxMind/TBB/LevelDB
+# runtime libraries. amd64 ships a self-contained portable tarball, so only arm64 installs them.
+RUN if [ "$TARGETARCH" = "arm64" ]; then \
+    apt-get update && \
+    apt-get install -y --no-install-recommends \
+      libboost-regex1.90.0 libboost-thread1.90.0 libleveldb1d libmaxminddb0 \
+      libminiupnpc21 libnatpmp1t64 libtbb12 && \
+    rm -rf /var/lib/apt/lists/*; \
+  fi
 
 # No license file ships with the tarball or repo. The license comes from the GPL headers in the source.
 RUN mkdir -p /usr/share/licenses/airdcpp-webclient && \
