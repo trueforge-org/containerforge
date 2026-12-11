@@ -1,8 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# NARROWED: the game server is UDP only and needs a multi-GB SteamCMD download on first start,
-# so this suite checks files only. No tcp/http probe: the forgetool udp probe is UNVERIFIED.
-timeoutSeconds: 1800
+# The server is downloaded from Steam on first start, which CI cannot reach, and both ports are UDP,
+# which the tcp check cannot probe. So this suite checks the tooling and files only.
+timeoutSeconds: 300
+runners:
+- entrypoint: sh -c "command -v wine && command -v Xvfb"
+  # command -v prints the path of each binary, so the output contains the name (not run).
+  expectedOutput: "wine"
 filePaths:
 - /start.sh
 - /usr/games/steamcmd
