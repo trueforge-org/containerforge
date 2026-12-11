@@ -1,14 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
 schema_version: 1
 upstream_env_url: "https://playvrising.com/"
+# No tcp/http probe: both game ports are UDP, which the tcp check cannot probe.
+# The first start downloads the server from Steam, which needs network and cannot run in CI.
 ports:
-  # UNVERIFIED: the vendor doc gives 27015 and 27016 only as examples, and the TrueCharts chart uses 9876 and 9877
-  - port: 27015
-    protocol: udp
-    required: true
-  - port: 27016
-    protocol: udp
-    required: true
+  []
 env:
   - name: SAVE_NAME
     default: "world1"

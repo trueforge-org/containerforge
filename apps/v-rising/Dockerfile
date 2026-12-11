@@ -23,7 +23,7 @@ RUN \
   rm -rf /var/lib/apt/lists/*
 
 ENV HOME=/config \
-    WINEPREFIX=/tmp/wine \
+    WINEPREFIX=/config/wine \
     WINEDEBUG=-all
 
 LABEL org.opencontainers.image.version="${VERSION}"

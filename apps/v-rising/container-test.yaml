@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# No tcp or http probe: both game ports are UDP and the first start downloads the
+# server from Steam, which needs network and cannot run in CI.
+timeoutSeconds: 900
+filePaths:
+- /start.sh
+- /usr/games/steamcmd
+
+runners:
+- entrypoint: ls
+  cmd: /usr/games/steamcmd
+  expectedOutput: /usr/games/steamcmd
