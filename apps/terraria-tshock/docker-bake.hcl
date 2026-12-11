@@ -14,7 +14,6 @@ variable "TERRARIA_VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: GPL-3.0 per the GitHub API. Confirm -only or -or-later in the repo LICENSE file.
   default = "GPL-3.0"
 }
 
