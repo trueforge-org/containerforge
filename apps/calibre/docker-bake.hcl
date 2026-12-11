@@ -6,11 +6,10 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=kovidgoyal/calibre versioning=loose
-  default = "9.19.0"
+  default = "9.20.0"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED in this fetch: taken from the GitHub API in the plan
   default = "GPL-3.0"
 }
 

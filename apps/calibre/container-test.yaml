@@ -4,7 +4,7 @@ tcp:
 - port: '8080'
 http:
 - port: '8080'
-  path: /   # UNVERIFIED: expected status code, confirm on first run
+  path: /
+  statusCode: 200
 filePaths:
 - /opt/calibre/calibre-server
-- /usr/share/licenses/calibre/
