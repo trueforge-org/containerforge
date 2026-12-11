@@ -8,5 +8,4 @@ http:
     path: /api/v1/status
 filePaths:
   - /app/homebox
-  - /usr/share/licenses/homebox
   - /start.sh
