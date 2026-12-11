@@ -4,11 +4,14 @@
 FROM photoview/dependencies:trixie@sha256:8c3e34eaa10310d7f2026ecee8ad525626dd6d02de8a0bb793b91d54da49b1cf AS dependencies
 
 # UNVERIFIED: the Node major is not pinned by the plan. Upstream uses node:18, which is EOL.
-FROM node:22-trixie-slim@sha256:f0960f8dc047f358e3fb428f36ccba21732194fa5f0cac849f401e63e62fb9e6 AS ui
+# The trueforge ubuntu base ships node, so node: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS ui
 ARG VERSION
 ENV UI_PUBLIC_URL=/ \
   npm_config_cache=/tmp/npm
 # No checksum is published for the tag archive, so none is verified here.
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 ADD https://github.com/photoview/photoview/archive/refs/tags/v${VERSION}.tar.gz /tmp/photoview.tar.gz
 RUN mkdir -p /src && \
   tar -xzf /tmp/photoview.tar.gz --strip-components=1 -C /src && \
@@ -19,16 +22,16 @@ RUN mkdir -p /src && \
 
 # Go binaries are built in this stage only. Bookworm matches the upstream v2.4.0 build stage: the
 # libheif Go binding pinned by go.mod (v1.15.1) does not compile against trixie's libheif headers.
-FROM golang:1.27-bookworm@sha256:ce59b41415e2524ae99926fe1f37ce48ba8c194dcbd2a56a65436cdcefa2bd34 AS api
+# The trueforge ubuntu base ships go and git, so golang: is not needed.
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS api
 ARG VERSION
+USER root
 ENV \
   CGO_ENABLED=1 \
   GOCACHE=/tmp/gocache \
   GOMODCACHE=/tmp/gomodcache \
   GOPATH=/tmp/gopath
-ADD https://github.com/photoview/photoview/archive/refs/tags/v${VERSION}.tar.gz /tmp/photoview.tar.gz
-RUN echo "*** Installing Photoview build headers ***" && \
-  apt-get update && \
+RUN apt-get update && \
   apt-get install -y --no-install-recommends \
     libdlib-dev \
     libblas-dev \
@@ -36,8 +39,9 @@ RUN echo "*** Installing Photoview build headers ***" && \
     liblapack-dev \
     libheif-dev \
     libjpeg-dev && \
-  rm -rf /var/lib/apt/lists/* && \
-  mkdir -p /src /out && \
+  rm -rf /var/lib/apt/lists/*
+ADD https://github.com/photoview/photoview/archive/refs/tags/v${VERSION}.tar.gz /tmp/photoview.tar.gz
+RUN mkdir -p /src /out && \
   tar -xzf /tmp/photoview.tar.gz --strip-components=1 -C /src && \
   ldconfig && \
   cd /src/api && \
