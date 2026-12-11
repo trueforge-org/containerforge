@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The server is downloaded from Steam on first start, which CI cannot reach, and both ports are UDP,
+# which the tcp check cannot probe. So this suite checks the tooling and files only.
+timeoutSeconds: 300
+runners:
+- entrypoint: ls
+  cmd: /usr/bin/wine64
+  expectedOutput: /usr/bin/wine64
+- entrypoint: ls
+  cmd: /usr/bin/Xvfb
+  expectedOutput: /usr/bin/Xvfb
+filePaths:
+- /start.sh
+- /usr/games/steamcmd
+- /usr/local/share/steamcmd/steamcmd.sh

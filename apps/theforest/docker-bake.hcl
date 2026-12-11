@@ -5,9 +5,9 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: UNVERIFIED no datasource for the game version. This is the apps/steamcmd base version
-  // (deb datasource) until a game feed is found. Re-check the value against apps/steamcmd/docker-bake.hcl.
-  default = "20180105-5build1"
+  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
+  // This is the published apps/steamcmd base tag (20180105-5build1 is not in the registry).
+  default = "20180105.0.0"
 }
 
 // UNVERIFIED: the game license is closed (Steam). Set LICENSE to the image's own license after checking the repo.

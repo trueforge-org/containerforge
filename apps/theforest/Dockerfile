@@ -1,5 +1,5 @@
-# VERSION selects the apps/steamcmd base tag (plan section 3). UNVERIFIED: the published
-# ghcr.io/trueforge-org/steamcmd tag and digest have not been checked.
+# VERSION selects the published ghcr.io/trueforge-org/steamcmd tag (plan section 3).
+# 20180105-5build1 is not published; 20180105.0.0 is.
 ARG VERSION
 FROM ghcr.io/trueforge-org/steamcmd:${VERSION}
 
@@ -12,8 +12,8 @@ RUN \
     echo "**** install wine and xvfb ****" && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
-        wine64 \
-        xvfb && \
+        wine64=10.0~repack-12ubuntu1 \
+        xvfb=2:21.1.22-1ubuntu1.3 && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
