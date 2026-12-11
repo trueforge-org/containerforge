@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "GO_VERSION" {
   // renovate: datasource=docker depName=docker.io/library/golang
-  default = "1.27.4"
+  default = "1.27.5"
 }
 
 
