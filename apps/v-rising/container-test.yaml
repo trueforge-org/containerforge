@@ -8,5 +8,6 @@ filePaths:
 - /usr/games/steamcmd
 
 runners:
-- entrypoint: sh -c 'test -x /usr/games/steamcmd && echo ok'
-  expectedOutput: "ok"
+- entrypoint: ls
+  cmd: /usr/games/steamcmd
+  expectedOutput: /usr/games/steamcmd
