@@ -24,6 +24,5 @@ if [ ! -x ./srcds_run ]; then
 fi
 
 # Launch line taken from the upstream ich777 start-server.sh.
-# UNVERIFIED: whether DoD:S needs the 32-bit steamclient libs under /config/.steam/sdk32.
 # shellcheck disable=SC2086
 exec ./srcds_run -game "${GAME_NAME}" ${GAME_PARAMS} -console +port "${GAME_PORT}"
