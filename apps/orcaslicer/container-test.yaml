@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# OrcaSlicer is a desktop GUI that runs on a headless Xvfb display and serves no web UI,
+# so there is no port to probe. Assert the installed files and the main process instead.
+timeoutSeconds: 120
+filePaths:
+- /app/orcaslicer/AppRun
+- /app/orcaslicer/bin/orca-slicer
+- /start.sh
+runners:
+- entrypoint: ls
+  cmd: "/app/orcaslicer/AppRun /app/orcaslicer/bin/orca-slicer /usr/bin/Xvfb"
+  expectedOutput: /usr/bin/Xvfb
