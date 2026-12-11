@@ -2,11 +2,11 @@
 
 timeoutSeconds: 120
 tcp:
-- port: '80'   # must match the final port in settings.yaml
+- port: '8080'
 http:
-- port: '80'
+- port: '8080'
   path: /
 filePaths:
 - /app/fotosho/index.js
-- /app/fotosho/server
-- /app/fotosho/static
+- /app/fotosho/server/Server.js
+- /app/fotosho/static/Logo.png
