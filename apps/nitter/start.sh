@@ -6,10 +6,12 @@ if [[ "${1:-}" == "/start.sh" ]]; then
 fi
 
 # Seed the config only when it is missing, so user edits are kept.
-cp -n /defaults/nitter.conf /config/nitter.conf
+[[ -f /config/nitter.conf ]] || cp /defaults/nitter.conf /config/nitter.conf
+# nitter exits at start when its sessions file is missing. Seed an empty one; add real account sessions to it.
+[[ -f /config/sessions.jsonl ]] || : > /config/sessions.jsonl
+export NITTER_SESSIONS_FILE=/config/sessions.jsonl
 
 # /app is read-only at runtime. Build a scratch run directory in /tmp that links to the read-only app files and the /config config.
-# UNVERIFIED: that nitter reads nitter.conf and public/ from its working directory. If it takes a flag instead, use that.
 run_dir=/tmp/nitter-run
 rm -rf "${run_dir}"
 mkdir -p "${run_dir}"
