@@ -7,4 +7,4 @@ runners:
   # UNVERIFIED: guessed expected output for dotnet --list-runtimes (aspnetcore-runtime-10.0 is installed); not run.
   expectedOutput: "Microsoft.AspNetCore.App 10.0"
 filePaths:
-- /app/lmp
+- /app/lmp/LMPServer-linux-x64/Server
