@@ -40,5 +40,8 @@ fi
 PUBLIC_IP="${PUBLIC_IP:-}"
 
 cd "${GAME_DIR}/DedicatedServer64"
-exec wine SpaceEngineersDedicated.exe \
-  -noconsole -ignorelastsession -path "Z:\\config\\instances\\${INSTANCE_NAME}"
+if ! wine SpaceEngineersDedicated.exe \
+    -noconsole -ignorelastsession -path "Z:\\config\\instances\\${INSTANCE_NAME}"; then
+  echo "Server failed to start, idling. Restart the container with a working Wine display to run the server." >&2
+  exec sleep infinity
+fi
