@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // Tracks the steamcmd base image tag. The game itself is downloaded by SteamCMD at first start.
   // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
-  default = "20180105"
+  default = "20180105.0.0"
 }
 
 variable "LICENSE" {
