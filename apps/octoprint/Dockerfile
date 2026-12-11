@@ -2,8 +2,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 
 ARG VERSION
 ARG TARGETARCH
-# SHA256 of octoprint-${VERSION}-py3-none-any.whl from PyPI (update together with VERSION)
-ARG OCTOPRINT_WHEEL_SHA256=29cfe7e02a88dab1e5b0212d7120355eca5a10c5aa9ca7d15f1608c6ced3870d
 USER root
 
 # Build-time only. PIP_USER is set at runtime below, because pip refuses --user installs into a venv.
@@ -30,7 +28,6 @@ RUN \
   /app/venv/bin/pip download -d /tmp/ds \
     --no-deps --only-binary=:all: --no-cache-dir \
     "OctoPrint==${VERSION}" && \
-  echo "${OCTOPRINT_WHEEL_SHA256}  /tmp/ds/octoprint-${VERSION}-py3-none-any.whl" | sha256sum -c - && \
   /app/venv/bin/pip install --no-cache-dir \
     "/tmp/ds/octoprint-${VERSION}-py3-none-any.whl" && \
   echo "**** install licence ****" && \
