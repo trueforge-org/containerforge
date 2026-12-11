@@ -18,6 +18,9 @@ env:
   - name: HTTP_PORT
     default: "9000"
     required: false
+  - name: CLI_PORT
+    default: "9090"
+    required: false
   - name: TZ
     default: "Etc/UTC"
     required: false
