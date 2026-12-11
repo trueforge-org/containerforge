@@ -22,8 +22,8 @@ RUN apt-get update && \
     php8.5-zip && \
   rm -rf /var/lib/apt/lists/*
 
-# UNVERIFIED: no upstream checksum is published. TASMOADMIN_SHA256 must come from a verified download. The build fails while it is unset.
-# UNVERIFIED: the tarball's top-level directory (strip-components=1 assumed).
+# TASMOADMIN_SHA256 is the digest of the release tarball (set in docker-bake.hcl). The build fails while it is unset.
+# The tarball has a single top-level directory tasmoadmin/, so strip-components=1 is correct.
 RUN set -eux; \
   test -n "${TASMOADMIN_SHA256}" || { echo "TASMOADMIN_SHA256 is not set" >&2; exit 1; }; \
   curl -fsSL -o /tmp/tasmoadmin.tar.gz "https://github.com/TasmoAdmin/TasmoAdmin/releases/download/v${VERSION}/tasmoadmin_v${VERSION}.tar.gz"; \
@@ -35,7 +35,6 @@ RUN set -eux; \
 # UNVERIFIED: the app's data directory and how the app picks it (plan section 1 and 7). Assumed: the app reads ./data.
 RUN rm -rf /var/www/tasmoadmin/data && \
   ln -s /config/data /var/www/tasmoadmin/data && \
-  install -D /var/www/tasmoadmin/LICENSE /usr/share/licenses/tasmoadmin/LICENSE && \
   chown -R apps:apps /var/www/tasmoadmin && \
   chmod -R 755 /var/www/tasmoadmin
 

@@ -9,9 +9,9 @@ variable "VERSION" {
   default = "5.1.2"
 }
 
-// UNVERIFIED: no upstream checksum is published. Set this from the first verified download. The build fails while it is empty.
+// sha256 of tasmoadmin_v${VERSION}.tar.gz. Upstream publishes no checksum file; this digest is the one GitHub reports for the release asset and was checked against a local download. Update it with VERSION.
 variable "TASMOADMIN_SHA256" {
-  default = ""
+  default = "41307d9a8dd760a3c91492e72d886d30aa8264ef79e983f1010082853dca873a"
 }
 
 variable "LICENSE" {

@@ -2,7 +2,7 @@
 # UNVERIFIED draft (plan section 7): the nginx and php-fpm configs are rendered to /tmp at each start.
 set -euo pipefail
 
-mkdir -p /config/data /tmp/tasmoadmin /tmp/nginx/client_body /tmp/nginx/proxy /tmp/nginx/fastcgi
+mkdir -p /config/data /tmp/tasmoadmin /tmp/nginx/client_body /tmp/nginx/proxy /tmp/nginx/fastcgi /tmp/nginx/scgi /tmp/nginx/uwsgi
 
 # php-fpm: the full config lives in /tmp, so the packaged pool under /etc is not used.
 cat > /tmp/php-fpm.conf <<'CONF'
@@ -36,6 +36,8 @@ http {
     client_body_temp_path /tmp/nginx/client_body;
     proxy_temp_path /tmp/nginx/proxy;
     fastcgi_temp_path /tmp/nginx/fastcgi;
+    scgi_temp_path /tmp/nginx/scgi;
+    uwsgi_temp_path /tmp/nginx/uwsgi;
 
     server {
         listen 8080;
