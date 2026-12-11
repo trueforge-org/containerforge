@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=a-sync/game-server-watcher versioning=semver
-  default = "3.1.26"
+  default = "3.1.27"
 }
 
 variable "LICENSE" {
