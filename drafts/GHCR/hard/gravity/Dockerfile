@@ -4,7 +4,7 @@
 ARG VERSION="v0.34.0"
 
 ############## web UI build ##############
-FROM docker.io/library/node:26@sha256:6d0ae40489ede3f88e546051a5cfb39e4f84390909f8966590da1956b37ad65c AS web
+FROM docker.io/library/node:26@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS web
 ARG VERSION
 ENV NODE_ENV=production \
     npm_config_cache=/tmp/npm
