@@ -5,10 +5,10 @@ tcp:
   - port: '3000'
 http:
   - port: '3000'
-    path: /
+    path: /explore
 healthCommands:
   - command: curl -fsS http://127.0.0.1:8080/api/health
 filePaths:
   - /start.sh
   - /app/client/server.js
-  - /usr/share/licenses/slink/LICENSE
+  - /app/client/index.js

@@ -24,11 +24,13 @@ WORKDIR /src/services/client
 COPY --from=source /src /src
 
 # Mirrors upstream build-client and deps-client-prod (docker/Dockerfile.prod).
-RUN corepack enable && \
+# The ubuntu base ships Node 26, which no longer bundles corepack, so install it from npm first (as apps/seerr does).
+RUN npm install -g --force corepack@latest && \
+    corepack enable && \
     pnpm install --frozen-lockfile && \
     NODE_OPTIONS="--max-old-space-size=2048 --expose-gc" pnpm build && \
     mkdir -p /out/client && \
-    cp -a build /out/client/build && \
+    cp -a build/. /out/client/ && \
     cp package.json /out/client/package.json && \
     cp server.js /out/client/server.js && \
     pnpm install --prod --frozen-lockfile --ignore-scripts && \
@@ -103,7 +105,8 @@ RUN apt-get update && \
         php8.5-xml \
         php8.5-zip \
         libvips42 \
-        "valkey-server=${VALKEY_PACKAGE_VERSION}" && \
+        "valkey-server=${VALKEY_PACKAGE_VERSION}" \
+        "valkey-tools=${VALKEY_PACKAGE_VERSION}" && \
     rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
 COPY --from=source /src/services/api /app/api
@@ -111,7 +114,6 @@ COPY --from=source /src/services/api/.env.example /app/api/.env
 COPY --from=vendor /src/services/api/vendor /app/api/vendor
 COPY --from=client /out/client /app/client
 COPY --from=caddy /caddy-bin /app/caddy
-COPY --from=source /src/LICENSE /usr/share/licenses/slink/LICENSE
 
 # Symfony cache is warmed at build time so /app/api/var/cache is read-only at runtime.
 # Runtime cache and logs go to /tmp via APP_CACHE_DIR and APP_LOG_DIR.
