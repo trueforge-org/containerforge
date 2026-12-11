@@ -4,7 +4,10 @@ set -euo pipefail
 GAME_APP_ID=1829350 # Steam app id of the V Rising dedicated server (default branch)
 DATA_DIR=/config/vrising
 SERVER_DIR="${DATA_DIR}/server"
-STEAM_HOME=/tmp/steam-home # SteamCMD state stays out of /config
+# SteamCMD re-execs itself from below its state dir, so it must live on an
+# exec-capable filesystem. /tmp is noexec under forgetool's plain --tmpfs /tmp,
+# so SteamCMD state lives in /config (a mounted RW volume) instead.
+STEAM_HOME=/config/steam
 
 export HOME=/config
 export WINEPREFIX=/tmp/wine

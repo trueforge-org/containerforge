@@ -1,11 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: forgetool may not support udp probes, so ports 27015 and 27016 (udp) have no probe here.
-# The first start downloads the server, which can take longer than a CI run.
-timeoutSeconds: 1200
-runners:
-- entrypoint: sh -c "command -v wine64 && command -v xvfb-run"
-  # command -v prints the path of each binary, so the output contains the name (not run).
-  expectedOutput: "wine64"
+# No tcp or http probe: both game ports are UDP and the first start downloads the
+# server from Steam, which needs network and cannot run in CI.
+timeoutSeconds: 900
 filePaths:
 - /start.sh
+- /usr/games/steamcmd
+
+runners:
+- entrypoint: sh -c "command -v wine64 && command -v xvfb-run"
+  expectedOutput: "wine64"
