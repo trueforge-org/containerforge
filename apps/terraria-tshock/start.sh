@@ -3,7 +3,7 @@ set -euo pipefail
 
 WORLD_NAME="${TERRARIA_WORLD_NAME:-world}"
 MAX_PLAYERS="${TERRARIA_MAX_PLAYERS:-8}"
-WORLD_SIZE="${TERRARIA_WORLD_SIZE:-2}"
+WORLD_SIZE="${TERRARIA_WORLD_SIZE:-1}"
 
 # All state goes under /config. /app/tshock is read-only at runtime.
 mkdir -p /config/worlds /config/tshock
