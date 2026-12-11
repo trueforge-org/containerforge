@@ -10,4 +10,3 @@ http:
 filePaths:
 - /start.sh
 - /usr/bin/avidemux3_qt5
-- /usr/share/licenses/avidemux/LICENSE
