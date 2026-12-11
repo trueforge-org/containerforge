@@ -4,12 +4,13 @@ set -euo pipefail
 # Persistent state lives in /config. Ephemeral state lives in /tmp (read-only rootfs). Nothing writes to /app.
 RUN=/tmp/wallos
 mkdir -p /config/db /config/uploads/logos \
-  "$RUN/nginx/client" "$RUN/nginx/proxy" "$RUN/nginx/fastcgi" "$RUN/sessions" "$RUN/uploads"
+  "$RUN/nginx/client" "$RUN/nginx/proxy" "$RUN/nginx/fastcgi" "$RUN/nginx/uwsgi" "$RUN/nginx/scgi" "$RUN/sessions" "$RUN/uploads"
 
 # One-time database setup, run before the web servers start.
 # UNVERIFIED: script paths (upstream startup.sh was read only partly). Existing data is not overwritten.
-php8.5 /app/wallos/db/createdatabase.php
-php8.5 /app/wallos/db/migrate.php
+cd /app/wallos
+php8.5 endpoints/cronjobs/createdatabase.php
+php8.5 endpoints/db/migrate.php
 
 # UNVERIFIED: cron jobs (endpoints/cronjobs) are not run. cron needs root, so v1 drops it (plan section 7).
 cat > "$RUN/php-fpm.conf" <<'EOF'
@@ -50,6 +51,8 @@ http {
   client_body_temp_path /tmp/wallos/nginx/client;
   proxy_temp_path /tmp/wallos/nginx/proxy;
   fastcgi_temp_path /tmp/wallos/nginx/fastcgi;
+  uwsgi_temp_path /tmp/wallos/nginx/uwsgi;
+  scgi_temp_path /tmp/wallos/nginx/scgi;
   client_max_body_size 256M;
 
   server {
