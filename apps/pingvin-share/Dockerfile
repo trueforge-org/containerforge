@@ -1,6 +1,6 @@
 # Node 22 is the version upstream builds and runs with. The python base ships Node 26, which no longer
 # has SlowBuffer, so buffer-equal-constant-time (via jsonwebtoken/jwa) crashes at require time.
-FROM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS node22
+FROM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS node22
 
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
