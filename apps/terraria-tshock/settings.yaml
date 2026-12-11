@@ -13,7 +13,7 @@ env:
     default: "8"
     required: false
   - name: TERRARIA_WORLD_SIZE
-    default: "2"
+    default: "1"
     required: false
   - name: TZ
     default: "Etc/UTC"
