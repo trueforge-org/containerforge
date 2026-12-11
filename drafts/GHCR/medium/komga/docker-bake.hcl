@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=gotson/komga versioning=semver
-  default = "1.30.2"
+  default = "1.30.3"
 }
 
 variable "JAR_SHA256" {
