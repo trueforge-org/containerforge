@@ -4,6 +4,9 @@ upstream_env_url: "https://github.com/k8snetworkplumbingwg/multus-cni"
 ports:
   []
 env:
+  - name: CNI_BIN_DIR
+    default: "/host/opt/cni/bin"
+    required: false
   - name: MULTUS_NODE_NAME
     default: ""
     required: false
@@ -11,3 +14,4 @@ volumes:
   - path: /config
     required: false
 dependencies: []
+requires-kubernetes: true
