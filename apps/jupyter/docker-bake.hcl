@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "JUPYTERLAB_VERSION" {
   // renovate: datasource=pypi depName=jupyterlab versioning=pep440
-  default = "4.6.6"
+  default = "4.6.7"
 }
 
 variable "LICENSE" {
