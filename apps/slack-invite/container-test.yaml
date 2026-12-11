@@ -7,5 +7,5 @@ tcp:
 - port: '7879'
 filePaths:
 - /app/slack-invite/bin/www
-- /app/slack-invite/node_modules/express
+- /app/slack-invite/node_modules/express/package.json
 # The POST /invite path calls Slack and needs a token, so it is tested by hand only.
