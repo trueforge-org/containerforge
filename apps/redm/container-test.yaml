@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# RedM is token-gated (needs a Cfx.re licence key) and downloads its runtime at first
+# start, so there is no live server process to probe in CI. No tcp/http probes are used.
+# Assert the shipped start script, the runtime binary and that the container stays alive
+# via a one-shot runner.
+timeoutSeconds: 600
+filePaths:
+- /start.sh
+- /config/serverfiles/run.sh
+
+runners:
+- entrypoint: ls
+  cmd: /start.sh
+  expectedOutput: /start.sh
