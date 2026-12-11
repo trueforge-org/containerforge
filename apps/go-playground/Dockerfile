@@ -16,7 +16,7 @@ RUN \
   mkdir -p /tmp/go-playground && \
   curl -fL -o \
     /tmp/src.tar.gz \
-    "https://github.com/x1unix/go-playground/archive/refs/tags/${VERSION}.tar.gz" && \
+    "https://github.com/x1unix/go-playground/archive/refs/tags/v${VERSION}.tar.gz" && \
   tar xzf \
     /tmp/src.tar.gz -C \
     /tmp/go-playground --strip-components=1
@@ -29,7 +29,13 @@ RUN \
     VITE_VERSION="${VERSION}" \
     VITE_GITHUB_URL="https://github.com/x1unix/go-playground" \
     VITE_WASM_API_VER="${WASM_API_VER}" \
-    VITE_WASM_BASE_URL=/wasm && \
+    VITE_WASM_BASE_URL=/wasm \
+    SKIP_YARN_COREPACK_CHECK=1 && \
+  # upstream pins yarn 4.12.0 via package.json "packageManager"; yarn 4.12 crashes with
+  # "onCancel handler was attached after the promise settled" on Node 24+ (fixed in yarn 4.18.1),
+  # so a fixed newer yarn 4 is installed from npm and used instead of corepack
+  # renovate: datasource=npm depName=@yarnpkg/cli-dist
+  npm install -g --force @yarnpkg/cli-dist@4.18.1 && \
   yarn install --silent && \
   yarn build
 
@@ -79,9 +85,6 @@ ENV GOROOT=/usr/local/go \
     APP_GTAG_ID=""
 
 COPY --from=build /app/go-playground/ /app/go-playground/
-
-# add license from the build stage
-COPY --from=build /tmp/go-playground/LICENSE /usr/share/licenses/go-playground/LICENSE
 
 # add local files
 USER apps
