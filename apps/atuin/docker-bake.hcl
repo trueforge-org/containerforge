@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=atuinsh/atuin versioning=semver
-  default = "18.25.1"
+  default = "18.27.0"
 }
 
 variable "LICENSE" {
