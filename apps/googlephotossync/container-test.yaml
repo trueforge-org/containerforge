@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# No tcp or http probes: the tool is a one-shot CLI that does not listen.
+# The main runner is disabled because the CLI prints its version and exits 0, so a
+# long-running container health wait would always fail. forgetool skips filePaths when
+# the main runner is disabled, so the files are checked by a runner instead.
+runners:
+- entrypoint: gphotos-sync
+  cmd: --version
+  expectedOutput: '3.2.5'
+- entrypoint: ls
+  cmd: "/app/venv/bin/gphotos-sync"
+  expectedOutput: /app/venv/bin/gphotos-sync
+- entrypoint: ls
+  cmd: "/start.sh"
+  expectedOutput: /start.sh
+
+mainRunner:
+  enabled: false
