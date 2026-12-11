@@ -24,10 +24,9 @@ RUN set -eux; \
     echo "${SPLUNK_SHA512}  /tmp/splunk.tgz" | sha512sum -c -; \
     tar xzf /tmp/splunk.tgz -C /app; \
     rm -f /tmp/splunk.tgz; \
-    /app/splunk/bin/splunk version --accept-license | grep -q "${VERSION}"
+    grep -q "^VERSION=${VERSION}" /app/splunk/etc/splunk.version
 
 # Keep the pristine config for first-start seeding, and point etc and var at /config (persistent, /app is read-only at runtime).
-# UNVERIFIED: the license file names in the tarball; copy whatever license and credits files it ships.
 RUN set -eux; \
     mv /app/splunk/etc /app/splunk/etc.dist; \
     rm -rf /app/splunk/var; \
@@ -35,7 +34,6 @@ RUN set -eux; \
     ln -s /config/var /app/splunk/var; \
     install -d -m 0755 /usr/share/licenses/splunk; \
     cp /app/splunk/license-eula.txt /usr/share/licenses/splunk/license-eula.txt; \
-    cp /app/splunk/third-party-credits.txt /usr/share/licenses/splunk/third-party-credits.txt; \
     chown -R apps:apps /app/splunk
 
 USER apps

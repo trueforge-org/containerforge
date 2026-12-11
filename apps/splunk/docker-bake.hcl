@@ -14,9 +14,9 @@ variable "SPLUNK_BUILD" {
   default = "10.6.2.5-b07ce3b48d58"
 }
 
-// UNVERIFIED placeholder: copy the sha512 value from the .sha512 file next to the tarball. The build fails while this is empty.
+// From the .sha512 file published next to the tarball (splunk-10.6.2.5-b07ce3b48d58-linux-amd64.tgz.sha512). Bump together with VERSION.
 variable "SPLUNK_SHA512" {
-  default = ""
+  default = "f858f2a3f5a44f0a672945f8fd90fded21d0dab40524605a2137abe7642d37cc0504bca4b4646e74874ce95cbe453de00baedc092aff1a40c77a5b887eb0fd92"
 }
 
 // Proprietary Splunk General Terms. Redistribution in a public image is not confirmed (see drafts plan).

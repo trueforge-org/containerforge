@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 600
+runners:
+- entrypoint: ls
+  cmd: /app/splunk/bin/splunk /app/splunk/etc.dist/splunk.version /defaults/inputs.conf /start.sh
+  expectedOutput: /app/splunk/bin/splunk
+filePaths:
+- /start.sh
+- /app/splunk/bin/splunk
+- /app/splunk/etc.dist/splunk.version
+- /defaults/inputs.conf
