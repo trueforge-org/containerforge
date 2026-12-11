@@ -1,11 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# The game server is downloaded on first start, so no game port is open in the test window; assert the installed files instead.
+# The game server is downloaded from Steam on first start, so no game port is
+# open during the container test window; assert the installed files instead.
+mainRunner:
+  enabled: false
+runners:
+  - entrypoint: /bin/sh
+    cmd: -c "test -x /start.sh && test -x /usr/local/share/steamcmd/steamcmd.sh && echo cstrikeconditionzero-ready"
+    expectedOutput: "cstrikeconditionzero-ready"
 filePaths:
   - /start.sh
   - /usr/local/share/steamcmd/steamcmd.sh
-
-runners:
-  - entrypoint: ls
-    cmd: /start.sh
-    expectedOutput: /start.sh
