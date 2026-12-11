@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=glances
-  default = "4.5.9"
+  default = "4.5.10"
 }
 
 variable "LICENSE" {
