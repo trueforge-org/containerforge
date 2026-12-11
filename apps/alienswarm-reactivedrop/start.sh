@@ -16,9 +16,12 @@ PASSWRD="${PASSWRD:-}"
 
 mkdir -p "${SERVER_DIR}" "${STEAMCMD_DIR}/linux32" /tmp/steamcmd
 
-# Seed the SteamCMD launcher into /config only when missing.
-if [[ ! -f "${STEAMCMD_DIR}/steamcmd.sh" ]]; then
-  cp /usr/local/share/steamcmd/steamcmd.sh "${STEAMCMD_DIR}/"
+# Seed the SteamCMD launcher and binary into /config only when missing.
+# /usr/local/share/steamcmd/steamcmd.sh is a symlink to the Debian wrapper, which re-execs itself
+# forever under /config. The real launcher and binary live in /usr/lib/games/steam.
+if [[ ! -x "${STEAMCMD_DIR}/linux32/steamcmd" ]]; then
+  cp /usr/lib/games/steam/steamcmd.sh "${STEAMCMD_DIR}/"
+  cp /usr/lib/games/steam/steamcmd "${STEAMCMD_DIR}/linux32/"
 fi
 
 # Install or update the server. The script goes to /tmp with mode 600.
