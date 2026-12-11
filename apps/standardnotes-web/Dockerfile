@@ -46,7 +46,7 @@ RUN sed -i 's/"-c core.autocrlf=false"/"-c","core.autocrlf=false"/g' .yarn/relea
     && yarn install --immutable \
     && yarn build:web
 
-FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:3a862278083a33d9ff969e987ee3a6ab24d2b928c35df07b2e69fa6f5d4e6cc1
+FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
 
 USER root
 COPY --from=builder --chown=568:568 /tmp/src/packages/web/dist/ /usr/share/nginx/html
