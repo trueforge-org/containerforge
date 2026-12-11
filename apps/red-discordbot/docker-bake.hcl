@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: confirm GPL-3.0 against the LICENSE file (GitHub reports GPL-3.0)
   default = "GPL-3.0"
 }
 

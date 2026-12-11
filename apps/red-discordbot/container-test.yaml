@@ -1,7 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: starting value. The bot has no port, so there is no tcp or http probe.
 timeoutSeconds: 180
+runners:
+- entrypoint: /app/venv/bin/pip
+  cmd: show Red-DiscordBot
+  expectedOutput: "Name: Red-DiscordBot"
 filePaths:
 - /app/venv/bin/redbot
 - /app/venv/lib
