@@ -8,12 +8,13 @@ tcp:
 http:
 - port: '8080'
   path: /
-  # UNVERIFIED: expected status; 401 once web auth is enforced (no sibling uses a statusCode key, check the schema)
+  statusCode: 401
 
 filePaths:
 - /usr/bin/kodi
 - /defaults/userdata/guisettings.xml
 
-# The schema has no udp probe: check that 9777/udp is bound (0x2631 in /proc/net/udp)
+# The schema has no udp probe: check that 9777/udp is bound (0x2631 in /proc/net/udp or /proc/net/udp6).
+# Kodi binds its event server on IPv6, so both inet families must be checked.
 healthCommands:
-- command: sh -c 'grep -q ":2631" /proc/net/udp'
+- command: grep -q :2631 /proc/net/udp /proc/net/udp6

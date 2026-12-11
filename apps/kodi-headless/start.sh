@@ -7,7 +7,8 @@ DEFAULTS=/defaults/userdata
 echo "[kodi-headless] preparing runtime directories"
 mkdir -p "${KODI_USERDATA}" /tmp/runtime /tmp/cache
 chmod 700 /tmp/runtime
-mkdir -p -m 1777 /tmp/.X11-unix
+mkdir -p /tmp/.X11-unix
+chmod 1777 /tmp/.X11-unix
 
 # Seed config only when missing, never overwrite user state
 for f in guisettings.xml advancedsettings.xml; do
@@ -18,7 +19,6 @@ for f in guisettings.xml advancedsettings.xml; do
 done
 
 # Stock Kodi needs a display: run it on a virtual X server
-# UNVERIFIED: Xvfb as a non-root user, and whether kodi --standalone runs headless on Kodi 21
 rm -f /tmp/.X99-lock
 Xvfb :99 -screen 0 1280x720x24 -nolisten tcp >/tmp/xvfb.log 2>&1 &
 

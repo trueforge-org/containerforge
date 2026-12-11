@@ -10,12 +10,10 @@ variable "VERSION" {
 }
 
 variable "PACKAGE_VERSION" {
-  // UNVERIFIED: apt version of kodi-bin/kodi-data on ubuntu 26.04; read with apt-cache policy kodi-bin
   default = "2:21.3+dfsg-1ubuntu1"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: plan says GPL-2.0-or-later; xbmc README says GPLv2; confirm against LICENSE.md
   default = "GPL-2.0-or-later"
 }
 
