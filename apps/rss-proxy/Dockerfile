@@ -7,7 +7,7 @@ ARG SOURCE_PLATFORM=linux/amd64
 # renovate: datasource=docker depName=damoeb/rss-proxy versioning=semver
 FROM --platform=$SOURCE_PLATFORM docker.io/damoeb/rss-proxy:2.1.1@sha256:c51cf8bf000822ee73de3d7e02b961f0aa34c18270bdb7f7af081a78df6bf0da AS source
 
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:efdc903d9ce0436b6207bc5a4e732d24a27231851975c999770fd8709a8316b8
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 ARG VERSION
 ARG TARGETARCH
