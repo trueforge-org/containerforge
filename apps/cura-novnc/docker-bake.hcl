@@ -7,7 +7,7 @@ variable "APP" {
 // VERSION applies to the amd64 AppImage only. arm64 installs Ubuntu's cura 5.0.0 package.
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Ultimaker/Cura versioning=loose
-  default = "5.14.0"
+  default = "5.14.1"
 }
 
 variable "LICENSE" {
