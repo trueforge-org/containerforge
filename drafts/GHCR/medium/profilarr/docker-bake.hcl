@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "DENO_VERSION" {
   // renovate: datasource=github-releases depName=denoland/deno versioning=semver
-  default = "2.9.8"
+  default = "2.9.9"
 }
 
 variable "LICENSE" {
