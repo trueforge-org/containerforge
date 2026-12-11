@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# The main process runs start.sh, which downloads the server from Steam on first start.
+# CI has no Steam access, so the main runner is disabled and the install is checked by one-shot runners.
+# The game ports are UDP and no probe here covers UDP, so there are no tcp or http checks.
+timeoutSeconds: 120
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: test -f /start.sh
+- entrypoint: test -x /usr/local/bin/steamcmd
+- entrypoint: test -f /usr/local/share/steamcmd/steamcmd.sh
+- entrypoint: ls
+  cmd: /start.sh
+  expectedOutput: /start.sh
+- entrypoint: ls
+  cmd: /usr/local/bin/steamcmd
+  expectedOutput: /usr/local/bin/steamcmd
