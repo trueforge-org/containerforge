@@ -8,7 +8,7 @@ ARG OTP_VERSION=25.2.1
 ARG BUILDER_IMAGE=hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-ubuntu-jammy-20260509@sha256:a4ccc904c4e2aeb974a912e8306644c4d43a1d761fb5fbef237b8e9ce7bb51ca
 
 # Node 18.16.0 (.tool-versions of the 0.7.36 tag), taken from the official node image; yarn 1.x is installed via npm.
-FROM docker.io/library/node:18.20.8-bullseye-slim@sha256:d69fb189fa7765636655db043a6a9e6be5ddf94bd1a8dc33fd0bcf4664606a9e AS node
+FROM docker.io/library/node:26.8.1-bullseye-slim@sha256:ce69d6017624735163d253581f6bfa3c8bf6c1eb1640ca71393be122c0716838 AS node
 
 FROM ${BUILDER_IMAGE} AS builder
 
