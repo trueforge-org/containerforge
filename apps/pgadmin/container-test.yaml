@@ -9,5 +9,5 @@ http:
   path: /misc/ping
 filePaths:
 - /app/pgadmin/venv/bin/gunicorn
-- /app/pgadmin/venv/lib
+- /app/pgadmin/venv/lib/python3.15/site-packages/pgadmin4/setup.py
 - /usr/share/licenses/pgadmin/LICENSE
