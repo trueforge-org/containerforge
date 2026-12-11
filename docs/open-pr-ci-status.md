@@ -53,18 +53,6 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-11) from `gh p
 
 All PRs below were squash-merged after their CI status was checked. Previous verdict is kept in the Verdict column. Exception: #5722, #5723, #5634, #5332, #5362, #5680 and #5807 were squash-merged with an admin override while their CI was still running, after their branches were rebased onto main.
 
-### Squash-merged 2026-12-11 (success - Verified, 64 PRs)
-
-#5354 satisfactory, #5357 slack-invite, #5360 storj-node, #5377 wdosg, #5384 pixapop, #5433 googlephotossync, #5435 homebox, #5488 zurg, #5518 flame, #5520 fotosho, #5523 go-playground, #5537 lama-cleaner, #5540 livestreamdvr, #5548 mininote, #5617 dillinger, #5624 photoshow, #5627 agregarr, #5643 dashy, #5659 kanboard, #5666 littlelink, #5670 metube, #5679 pocketmine-mp, #5684 rss-bridge, #5688 smtp-relay, #5695 terraria-tshock, #5699 twtxt, #5700 urban-terror, #5701 vaultwarden, #5702 watcharr, #5703 wizarr, #5704 xonotic, #5707 crafty-4, #5715 acestream, #5718 aurora-files, #5720 automatic-ripping-machine, #5721 baikal, #5731 collabora, #5734 deepstack, #5738 docuseal, #5741 ecodms, #5742 fabulinus, #5744 farmos, #5761 h5ai, #5769 kodi-headless, #5782 nginx-proxy-manager, #5794 openwebrxplus, #5798 passwordpusher, #5800 photoview, #5801 phpldapadmin, #5815 slink, #5821 standardnotes-web, #5833 website-shot, #5835 xen-orchestra, #5842 calibre, #5857 avidemux, #5858 backuppc, #5872 generic-device-plugin, #5873 gpodder, #5880 jdownloader2, #5881 kerbalspaceprogram-lmp, #5898 pihole, #5899 pixark, #5913 shaarli, #5952 cloud9.
-
-### Squash-merged 2026-12-11 (success - Weak, 75 PRs)
-
-#5381 xmrig, #5386 alienswarm, #5391 aria2, #5400 avorion, #5411 craftopia, #5416 cstrikeconditionzero, #5418 dayofdefeatsource, #5425 fistfuloffrags, #5427 fossil, #5428 garrysmod, #5466 pvk-ii, #5470 sdtd, #5481 survivethenights, #5491 adguard-home, #5511 emby-sync, #5542 mailpile, #5549 modsecurity-crs, #5552 mymediaforalexa, #5553 myspeed, #5555 nitter, #5557 ollama, #5558 openhab, #5559 openra, #5565 pgadmin, #5569 plant-it, #5572 pretend-youre-xyzzy, #5573 promcord, #5576 pwm, #5579 red-discordbot, #5582 rss-to-telegram, #5586 seedsync, #5599 tileserver-gl, #5601 troddit, #5604 universal-media-server, #5607 vertex, #5616 clarkson, #5641 corekeeper, #5658 jts3servermod, #5674 muse, #5681 redm, #5691 starmade, #5697 tracks, #5737 dockovpn, #5740 dropbox-by-otherguy, #5768 kerio-connect, #5789 omada-controller, #5804 post-recording, #5805 proxmox-backup-server, #5808 reaparr, #5817 spaceengineers, #5818 splunk, #5836 xware, #5838 zilean, #5845 digikam, #5847 filezilla, #5849 mysql-workbench, #5850 orcaslicer, #5852 sqlitebrowser, #5868 firefox-syncserver, #5871 fluttercoin-wallet, #5878 homebridge, #5882 krusader, #5886 mediainfo, #5888 mkvcleaver, #5890 multus-cni, #5893 neverwinternights-ee, #5908 rtorrent-rutorrent, #5916 sinusbot, #5925 tdarr-node, #5926 theforest, #5930 v-rising, #5931 valheim, #5938 ztcuui-aio, #5940 blender, #5944 xwiki.
-
-### Not merged
-
-#5463 pocket-id — squash merge blocked by merge conflicts with `main`. Left open for the author to rebase.
-
 ## success - Issue
 
 Open PRs whose Test jobs pass, but whose checks exercise the app's real behaviour with no app error — however a clearly broken thing is present in the logs or config that the test ignores: a real app error such as a missing binary, a permission failure, a failed bind or a broken feature.
