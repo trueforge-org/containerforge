@@ -10,6 +10,6 @@ http:
   path: /
 filePaths:
 - /start.sh
-- /opt/mkvcleaver/MKVCleaver.exe
-- /opt/mkvtoolnix
-- /opt/autoit
+- /opt/mkvcleaver/source/64 bit/Portable/MKVcleaver.au3
+- /opt/mkvtoolnix/mkvmerge.exe
+- /opt/autoit/AutoIt3_x64.exe

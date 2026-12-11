@@ -32,11 +32,17 @@ x11vnc -display "$DISPLAY" -rfbport "$VNC_LISTENING_PORT" -forever -shared -list
 # Web GUI (noVNC) on all interfaces. UNVERIFIED: /usr/share/novnc is the Debian/Ubuntu path.
 websockify --web /usr/share/novnc "$WEB_LISTENING_PORT" "localhost:${VNC_LISTENING_PORT}" &
 
-cd /opt/mkvcleaver
-wine /opt/mkvcleaver/MKVCleaver.exe &
+# MKVCleaver ships as an AutoIt script (there is no MKVCleaver.exe), so it is run with the AutoIt interpreter, as upstream does.
+if [ -d /storage ] && [ -w /storage ]; then
+  cd /storage
+else
+  cd /config
+fi
+wine "Z:\\opt\\autoit\\AutoIt3_x64.exe" "Z:\\opt\\mkvcleaver\\source\\64 bit\\Portable\\MKVcleaver.au3" &
 
 # Process model: documented exception. Several GUI services run side by side, so a supervisor waits for any to exit.
 trap 'kill -TERM $(jobs -p) 2>/dev/null || true' TERM INT
 wait -n || true
+# shellcheck disable=SC2046
 kill -TERM $(jobs -p) 2>/dev/null || true
 wait || true
