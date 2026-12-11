@@ -4,6 +4,8 @@ set -euo pipefail
 # app config lands in /config/.config/Rapid Photo Downloader (persistent)
 export HOME=/config
 mkdir -p "${HOME}/.config/Rapid Photo Downloader"
+# app data (job/download database) lives in ~/.local/share and must exist before launch
+mkdir -p "${HOME}/.local/share/rapid-photo-downloader"
 
 # runtime scratch on /tmp, which is a tmpfs under --read-only
 export XDG_CACHE_HOME=/tmp/cache
@@ -26,6 +28,12 @@ x11vnc -display "${DISPLAY}" -forever -shared -nopw -rfbport 5900 -localhost -q 
 
 # noVNC on all interfaces so other containers and the browser can reach it
 websockify --web=/usr/share/novnc 0.0.0.0:8080 localhost:5900 &
+
+# the app queries UDisks over the system bus at startup; there is no system bus in the container,
+# so run a private one on /tmp and point GIO at it
+mkdir -p /tmp/dbus
+dbus-daemon --session --fork --nopidfile --address=unix:path=/tmp/dbus/system-bus
+export DBUS_SYSTEM_BUS_ADDRESS=unix:path=/tmp/dbus/system-bus
 
 # the app is the last process so signals reach it; the container stops when it exits
 exec rapid-photo-downloader
