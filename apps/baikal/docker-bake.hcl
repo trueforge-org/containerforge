@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=sabre-io/Baikal versioning=semver
-  default = "0.13.0"
+  default = "0.13.1"
 }
 
 variable "LICENSE" {
