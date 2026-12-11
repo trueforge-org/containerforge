@@ -3,6 +3,10 @@
 timeoutSeconds: 120
 runners:
 - entrypoint: test -x /app/venv/bin/python
+# UNVERIFIED: guessed expected output for `/app/venv/bin/python --version`; not run. The version is from the base image tag.
+- entrypoint: /app/venv/bin/python
+  cmd: --version
+  expectedOutput: 'Python 3.15.2'
 
 filePaths:
 - /app/plexanisync/PlexAniSync.py
