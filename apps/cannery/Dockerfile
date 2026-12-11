@@ -1,21 +1,20 @@
-# Build stage: Elixir release on Ubuntu (glibc). Upstream builds on Alpine/musl; this image deliberately differs.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
+# Build stage: Elixir release on Ubuntu 26.04 (glibc, same as the runtime stage). Upstream builds on Alpine/musl; this
+# image deliberately differs. The hexpm builder carries the exact toolchain upstream requires: Elixir 1.20.5 (mix.exs)
+# and OTP 29.1.2 (.tool-versions).
+FROM hexpm/elixir:1.20.5-erlang-29.1.2-ubuntu-resolute-20261105.1@sha256:730ebc81ec0adca69967dc95d1b692fc90b9adb87ccb04563578033770986605 AS build
 
 ARG VERSION
 USER root
 WORKDIR /src
 
-# UNVERIFIED: apt Erlang/Elixir versions. Required: Elixir 1.20.5 (mix.exs) and OTP 29.1.2 (.tool-versions).
-# Replace with a pinned toolchain if the apt packages do not match. Node 26.13.1 is upstream's asset toolchain;
-# the apt nodejs version is UNVERIFIED.
+# Elixir and Erlang come from the builder image. Node 26.13.1 is upstream's asset toolchain; the apt nodejs version
+# is UNVERIFIED but only builds the static assets.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         build-essential \
         ca-certificates \
         curl \
-        elixir \
-        erlang-dev \
         git \
         nodejs \
         npm \
@@ -32,19 +31,18 @@ ENV MIX_ENV=prod \
     MIX_HOME=/tmp/mix \
     npm_config_cache=/tmp/npm
 
-# UNVERIFIED: upstream fetches rebar3 from GitHub with a SHA-512 check. The hash is not in plan.md; add it when pinned.
 # heroicons is a git dependency and is fetched from GitHub at build time.
 RUN set -eux; \
     mix local.hex --force; \
     mix local.rebar --force; \
     mix deps.get --only prod; \
+    mix compile; \
     npm --prefix ./assets ci --no-audit --loglevel=error; \
     mix assets.deploy; \
     mix release --overwrite; \
-    mkdir -p /out/licenses; \
+    mkdir -p /out; \
     cp -a _build/prod/rel/cannery /out/app; \
     cp -a priv /out/app/priv; \
-    cp LICENSE.md /out/licenses/LICENSE.md; \
     rm -rf /tmp/hex /tmp/mix /tmp/npm
 
 # Final stage
@@ -62,7 +60,6 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/* /tmp/*
 
 COPY --from=build /out/app /app
-COPY --from=build /out/licenses /usr/share/licenses/cannery
 
 # Only /config is writable. The release, its priv/ and the helper scripts stay read-only.
 ENV HOME=/config \

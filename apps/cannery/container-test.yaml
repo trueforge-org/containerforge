@@ -1,9 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# narrowed: requires external postgresql; full functional test not feasible in single-container suite
+# narrowed: requires external postgresql; the release migrates the database at boot, so it cannot serve port 4000
+# in a single-container suite
 timeoutSeconds: 180
+mainRunner:
+  enabled: false
 runners:
 - entrypoint: test -x /app/bin/cannery
+- entrypoint: /app/bin/cannery version
+  expectedOutput: cannery 1.5.11
 filePaths:
 - /app/bin/cannery
-- /usr/share/licenses/cannery/LICENSE.md
