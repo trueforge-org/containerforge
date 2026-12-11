@@ -9,5 +9,4 @@ http:
   path: /
 filePaths:
 - /app/dashdot/server/dist/index.cjs
-- /app/dashdot/view/dist
-- /usr/share/licenses/dashdot/LICENSE
+- /app/dashdot/view/dist/index.html
