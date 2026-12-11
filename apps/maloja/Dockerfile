@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.12.12@sha256:e74029ab61cb0eba60993b7a08086ad6aa40b1b587a367844fa709f70e9654eb
 
 # set version label
 ARG VERSION
@@ -43,5 +43,7 @@ EXPOSE 42010
 VOLUME /config
 
 WORKDIR /config
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/healthcheck.sh"]
 
 CMD ["/start.sh"]
