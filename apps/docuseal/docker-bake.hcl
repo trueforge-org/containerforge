@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=docusealco/docuseal versioning=semver
-  default = "3.4.1"
+  default = "3.4.2"
 }
 
 // UNVERIFIED: README says "AGPLv3 License with Section 7(b) Additional Terms" (LICENSE_ADDITIONAL_TERMS). Confirm the SPDX expression at review.
