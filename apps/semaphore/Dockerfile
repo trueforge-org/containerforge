@@ -9,7 +9,7 @@ ARG TERRAFORM_VERSION=1.17.3
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt
 ARG TERRAGRUNT_VERSION=0.99.5
 # renovate: datasource=pypi depName=ansible
-ARG ANSIBLE_VERSION=13.8.0
+ARG ANSIBLE_VERSION=15.1.0
 ARG TARGETARCH
 
 ENV \
