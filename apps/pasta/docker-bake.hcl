@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=cglatot/pasta versioning=semver
-  default = "3.0.0"
+  default = "3.1.0"
 }
 
 variable "LICENSE" {
