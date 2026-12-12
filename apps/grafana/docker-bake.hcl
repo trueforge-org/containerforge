@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=grafana/grafana versioning=semver
-  default = "13.3.2"
+  default = "13.4.0"
 }
 
 variable "BUILD" {
