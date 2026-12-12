@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=drakkan/sftpgo versioning=semver
-  default = "2.7.6"
+  default = "2.8.0"
 }
 
 variable "LICENSE" {
