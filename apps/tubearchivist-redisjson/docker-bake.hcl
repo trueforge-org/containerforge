@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=redis/redis versioning=semver
-  default = "8.12.0"
+  default = "8.12.2"
 }
 
 // Exact apt package version from packages.redis.io (resolute, amd64 and arm64). Includes the "6:" epoch.
