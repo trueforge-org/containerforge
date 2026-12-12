@@ -17,7 +17,7 @@ variable "GUACAMOLE_SHA256" {
 
 variable "TOMCAT_VERSION" {
   // renovate: datasource=maven depName=org.apache.tomcat:tomcat versioning=semver
-  default = "9.0.124"
+  default = "9.0.125"
 }
 
 // sha512 of apache-tomcat-${TOMCAT_VERSION}.tar.gz from https://downloads.apache.org/tomcat/tomcat-9/v9.0.124/bin/apache-tomcat-9.0.124.tar.gz.sha512
