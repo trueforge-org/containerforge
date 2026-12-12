@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=recyclarr/recyclarr versioning=semver
-  default = "8.8.1"
+  default = "9.0.0"
 }
 
 variable "LICENSE" {
