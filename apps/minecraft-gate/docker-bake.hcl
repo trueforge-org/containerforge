@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=minekube/gate versioning=semver
-  default = "0.83.4"
+  default = "0.84.0"
 }
 
 variable "LICENSE" {
