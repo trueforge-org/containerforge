@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=mealie-recipes/mealie versioning=semver
-  default = "3.31.0"
+  default = "3.32.0"
 }
 
 // License from upstream pyproject.toml (AGPL-3.0-only).
