@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=VictoriaMetrics/VictoriaMetrics versioning=semver
-  default = "1.157.0"
+  default = "1.158.0"
 }
 
 variable "LICENSE" {
