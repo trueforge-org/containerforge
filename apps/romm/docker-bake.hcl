@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=rommapp/romm versioning=semver
-  default = "5.4.1"
+  default = "5.5.2"
 }
 
 variable "LICENSE" {
