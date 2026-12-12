@@ -2,7 +2,7 @@
 # UNVERIFIED: Node and Yarn versions in the python base (plan section 3). Check before relying on them.
 
 ############## build ##############
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -68,7 +68,7 @@ RUN set -eux; \
     yarn
 
 ############## runtime ##############
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 USER root
 

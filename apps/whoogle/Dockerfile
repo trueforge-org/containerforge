@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 # Upstream: https://github.com/benbusby/whoogle-search (archived; last release v1.2.4)
 
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 ARG VERSION
 # Upstream publishes no checksum for the tag archive; this pins the sha256 of https://github.com/benbusby/whoogle-search/archive/refs/tags/v1.2.4.tar.gz
 ARG WHOOGLE_SHA256="66db11d022f91c5a68c1690aed4c3c2663cbc9f524e6ce385ce0feeaca82a7ff"

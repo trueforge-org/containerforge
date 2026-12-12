@@ -1,5 +1,5 @@
 # Build stage: Node with python3 and a compiler for native modules.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS builder
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS builder
 
 ARG VERSION
 

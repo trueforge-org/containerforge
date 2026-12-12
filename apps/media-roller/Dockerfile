@@ -19,7 +19,7 @@ RUN set -eux; \
     go build -o /tmp/build/media-roller ./src
 
 # Python base provides python3 and pip on the same ubuntu userland (yt-dlp needs python3).
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 ARG YTDLP_VERSION=2026.11.23
 # Checksum of the yt-dlp zipapp for YTDLP_VERSION, from the release SHA2-256SUMS file.

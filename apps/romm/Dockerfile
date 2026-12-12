@@ -25,7 +25,7 @@ RUN echo "*** Fetching romm ${VERSION} source for the frontend ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # Backend build: the Python dependencies go into /app/venv, outside the runtime path that is read-only at runtime.
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION
 ARG UV_VERSION=0.13.4
@@ -59,7 +59,7 @@ RUN echo "*** Installing Python dependencies with uv ***" && \
   install -Dm644 /src/LICENSE /usr/share/licenses/romm/LICENSE
 
 # Runtime stage. The python base already runs as apps.
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 ARG VERSION
 USER root

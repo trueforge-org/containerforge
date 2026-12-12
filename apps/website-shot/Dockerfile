@@ -1,6 +1,6 @@
 # Initial draft. Upstream Flowko/website-shot is archived (2024-03-10), so no security fixes are expected.
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 # Upstream website-shot release tag (VERSION in docker-bake.hcl)
 ARG VERSION

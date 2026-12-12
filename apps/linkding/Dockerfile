@@ -1,6 +1,6 @@
 
 # Frontend build (Node) and source fetch. Node comes from the python base, which is only used in this stage.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS frontend
 
 ARG VERSION
 USER root
@@ -22,7 +22,7 @@ RUN npm ci && \
   rm -rf node_modules
 
 # Python dependencies in a project venv inside /app/linkding (the base /app/venv is never touched).
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d AS builder
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS builder
 
 USER root
 
@@ -46,7 +46,7 @@ RUN uv sync --frozen --no-dev && \
 
 # UNVERIFIED: upstream compiles libicu.so for SQLite ICU collation (compile-icu stage). Not ported yet.
 
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 ARG VERSION
 USER root

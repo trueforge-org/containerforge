@@ -2,7 +2,7 @@
 # Build stage: upstream release has no binary assets, so the tag archive is built from source.
 # Node is pinned to 20.19.5 (upstream's build runtime). The distro nodejs package is Node 26, which breaks
 # next's bundled jsonwebtoken during "Collecting page data" (Buffer.SlowBuffer removed).
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 ARG VERSION
 ARG COMMIT_TAG
 ARG TARGETARCH
@@ -56,7 +56,7 @@ RUN echo "*** Building Agregarr ***" && \
   printf '{"commitTag":"%s"}\n' "${COMMIT_TAG}" > committag.json && \
   rm -rf /tmp/.cache /tmp/.yarn
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 USER root
 

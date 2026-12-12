@@ -1,7 +1,7 @@
 # UNVERIFIED: base is python per the draft; the porter table maps Node to ubuntu. Reviewer decides.
 # UNVERIFIED: runtime env vars, listen addresses and cache paths are not yet read from upstream source.
 
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION
 USER root
@@ -38,7 +38,7 @@ RUN \
     /tmp/* \
     /var/lib/apt/lists/*
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 # set version label
 ARG VERSION

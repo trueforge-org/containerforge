@@ -1,7 +1,7 @@
 
 # Build stage: pnpm and turbo build from the tagged source.
 # Upstream builds on node:26-alpine. Here the python base is used (Node 26 match UNVERIFIED: check node -v before finishing).
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 # set version label
 ARG VERSION
@@ -38,7 +38,7 @@ RUN \
   pnpm install --prod --frozen-lockfile --ignore-scripts --filter @tracearr/server...
 
 # final stage
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 USER root
 

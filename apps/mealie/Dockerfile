@@ -2,7 +2,7 @@
 # Adapted: ContainerForge python bases (3.14, required by requires-python), /config data via symlink, USER apps.
 
 # Source fetched once by tag and shared by the later stages.
-FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232 AS source
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS source
 
 ARG VERSION
 USER root
@@ -14,7 +14,7 @@ RUN mkdir -p /src && \
   rm /tmp/mealie.tar.gz
 
 # Frontend build. UNVERIFIED: upstream uses node 26; the node major in this base is not confirmed.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS frontend
 
 USER root
 ENV npm_config_cache=/tmp/npm
@@ -29,7 +29,7 @@ RUN npm install -g pnpm@12.18.0 && \
   cp -a dist /out/dist && \
   rm -rf /tmp/*
 
-FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 USER root
@@ -70,7 +70,7 @@ RUN mkdir -p /nltk_data && \
   chmod -R a+rX /nltk_data && \
   rm -rf /tmp/*
 
-FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 USER root

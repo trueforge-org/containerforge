@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 # The base ships Node 26 (ubuntu base NODE_VERSION), which no longer bundles corepack, so it is installed here.
 ARG VERSION
