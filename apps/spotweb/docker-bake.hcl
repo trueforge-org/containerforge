@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=spotweb/spotweb versioning=loose
-  default = "1.5.8"
+  default = "1.5.9"
 }
 
 variable "LICENSE" {
