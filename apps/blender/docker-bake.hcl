@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=blender/blender versioning=semver-coerced
-  default = "5.3.0"
+  default = "5.3.1"
 }
 
 variable "LICENSE" {
