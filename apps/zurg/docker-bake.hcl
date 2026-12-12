@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=debridmediamanager/zurg-public versioning=semver
-  default = "1.0.0"
+  default = "1.0.2"
 }
 
 variable "LICENSE" {
