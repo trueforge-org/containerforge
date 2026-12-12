@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=docker.io/tailscale/tailscale
-  default = "v1.104.7"
+  default = "v1.106.5"
 }
 
 variable "LICENSE" {
