@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 USER root
@@ -19,7 +19,7 @@ RUN mkdir -p /tmp/ql && \
     pnpm install --prod --frozen-lockfile --store-dir /tmp/pnpm-store && \
     rm -rf /tmp/pnpm-store /tmp/npm-cache
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 USER root

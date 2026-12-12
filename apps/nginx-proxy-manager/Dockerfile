@@ -47,7 +47,7 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/* /tmp/openresty
 
 # Backend and frontend build. The python base keeps the Node runtime the same as the final stage.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS app
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS app
 
 ARG VERSION
 USER root
@@ -78,7 +78,7 @@ RUN set -eux; \
     rm -rf /tmp/yarn /tmp/npm
 
 # Final stage
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 ARG CERTBOT_VERSION

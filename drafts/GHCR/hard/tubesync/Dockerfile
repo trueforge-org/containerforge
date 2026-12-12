@@ -3,7 +3,7 @@
 # TODO (plan section 1): upstream FFmpeg download is incomplete (FFMPEG_DATE and SHA256_FFMPEG_* are undefined upstream). Not added yet.
 
 ############## build ##############
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 # UNVERIFIED: the source tarball has no published checksum. Compute and pin it (self-computed).
@@ -32,7 +32,7 @@ RUN set -eux; \
     PIP_NO_CACHE_DIR=1 PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install -r /tmp/src/requirements.txt
 
 ############## runtime ##############
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 

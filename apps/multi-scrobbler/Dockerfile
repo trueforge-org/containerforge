@@ -1,7 +1,7 @@
 # UNVERIFIED: the python base must provide Node >=24.14.0 (upstream engine). Check before build.
 # UNVERIFIED: upstream paths below follow the Dockerfile at d164f568; re-check at tag ${VERSION}.
 
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 USER root
@@ -24,7 +24,7 @@ RUN \
   npm ci --omit=dev && \
   npm cache clean --force
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 # set version label
 ARG VERSION

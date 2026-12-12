@@ -1,7 +1,7 @@
 
 # Build stage: download the upstream Debian package for the target arch, verify it and unpack it. The package is not installed.
 # UNVERIFIED: the package layout (src/ entry file, var/ writes) must be confirmed in the first build.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -34,7 +34,7 @@ RUN \
 
 ############## runtime stage ##############
 # UNVERIFIED: python is used because it provides Node 24, which the .deb requires (nodejs >= 24). Plain ubuntu has no Node.
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 ARG TARGETARCH

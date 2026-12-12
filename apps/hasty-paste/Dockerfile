@@ -12,7 +12,7 @@ RUN echo "*** Fetching Hasty Paste source ***" && \
 
 # Frontend build (upstream node-base + node-build stages).
 # UNVERIFIED: exact Node major in python; confirm with `node -v`.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS web-build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS web-build
 USER root
 ENV HOME=/tmp \
   PNPM_HOME=/tmp/pnpm \
