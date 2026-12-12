@@ -21,7 +21,7 @@ variable "OPENRESTY_SHA256" {
 
 variable "CERTBOT_VERSION" {
   // renovate: datasource=pypi depName=certbot versioning=pep440
-  default = "5.10.0"
+  default = "5.11.0"
 }
 
 variable "LICENSE" {
