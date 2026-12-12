@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=pgadmin4 versioning=pep440
-  default = "9.19"
+  default = "9.20"
 }
 
 variable "LICENSE" {
