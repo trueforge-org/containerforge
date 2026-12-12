@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=ronivay/xen-orchestra versioning=loose
-  default = "5.214.1"
+  default = "5.214.2"
 }
 
 // Commit of vatesfr/xen-orchestra that matches VERSION. 810e342d is the newest commit whose packages/xo-server reports 5.214.1.
