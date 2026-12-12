@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=notebook versioning=pep440
-  default = "7.6.5"
+  default = "7.6.6"
 }
 
 variable "JUPYTERLAB_VERSION" {
