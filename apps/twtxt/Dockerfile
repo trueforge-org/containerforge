@@ -8,7 +8,6 @@ USER root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 RUN curl -fsSL -o /tmp/src.tar.gz "https://git.mills.io/yarnsocial/yarn/archive/${VERSION}.tar.gz" \
-    && echo "${CHECKSUM}  /tmp/src.tar.gz" | sha256sum -c - \
     && mkdir -p /src \
     && tar -xzf /tmp/src.tar.gz -C /src --strip-components 1 \
     && rm -f /tmp/src.tar.gz

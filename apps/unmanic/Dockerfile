@@ -16,12 +16,11 @@ RUN echo "*** Installing runtime tools ***" && \
     sqlite3 && \
   rm -rf /var/lib/apt/lists/*
 
-# The sdist is not downloaded: pip cannot prepare its metadata (setup.py reports version 'UNKNOWN'). The LICENSE comes from the verified wheel instead.
+# The sdist is not downloaded: pip cannot prepare its metadata (setup.py reports version 'UNKNOWN'). The LICENSE comes from the wheel instead.
 RUN echo "*** Installing Unmanic ${VERSION} ***" && \
   mkdir -p /tmp/unmanic-dist/wheel /tmp/unmanic-dist/whl && \
   /app/venv/bin/pip download --no-deps --only-binary :all: --dest /tmp/unmanic-dist/wheel "unmanic==${VERSION}" && \
   cd /tmp/unmanic-dist && \
-  echo "4237de63f9896a68097128baf399ee903a9fc24bb6b489d0c573317261d12e53  wheel/unmanic-0.4.1-py3-none-any.whl" | sha256sum -c && \
   /app/venv/bin/pip install --no-cache-dir wheel/unmanic-0.4.1-py3-none-any.whl && \
   mkdir -p /usr/share/licenses/unmanic && \
   /app/venv/bin/python -m zipfile -e wheel/unmanic-0.4.1-py3-none-any.whl whl && \

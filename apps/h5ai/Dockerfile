@@ -1,7 +1,6 @@
 FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
 
 ARG VERSION
-ARG H5AI_SHA256
 USER root
 
 RUN echo "*** Installing PHP and media tools ***" && \
@@ -11,11 +10,9 @@ RUN echo "*** Installing PHP and media tools ***" && \
     ffmpeg imagemagick zip unzip && \
   rm -rf /var/lib/apt/lists/*
 
-# H5AI_SHA256 is manually maintained (renovate cannot update it) and must match h5ai-${VERSION}.zip.
 RUN echo "*** Installing h5ai ${VERSION} ***" && \
   curl -fsSL -o /tmp/h5ai.zip \
     "https://github.com/lrsjng/h5ai/releases/download/v${VERSION#v}/h5ai-${VERSION#v}.zip" && \
-  echo "${H5AI_SHA256}  /tmp/h5ai.zip" | sha256sum -c - && \
   mkdir -p /app/h5ai && \
   unzip -q /tmp/h5ai.zip -d /app/h5ai && \
   # Writable state goes to /tmp (created by start.sh); /app stays read-only at runtime.

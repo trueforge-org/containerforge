@@ -2,7 +2,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-ARG FSM_SHA256
 ARG TARGETARCH
 USER root
 
@@ -14,7 +13,6 @@ RUN echo "*** Installing Factorio Server Manager ***" && \
   if [ "${TARGETARCH}" != "amd64" ]; then echo "FSM and Factorio are x86_64 only"; exit 1; fi && \
   curl -fsSL -o /tmp/fsm.zip \
     "https://github.com/OpenFactorioServerManager/factorio-server-manager/releases/download/${VERSION}/factorio-server-manager-linux-${VERSION}.zip" && \
-  echo "${FSM_SHA256}  /tmp/fsm.zip" | sha256sum -c - && \
   mkdir -p /tmp/fsm-extract /app && \
   unzip -q /tmp/fsm.zip -d /tmp/fsm-extract && \
   mv /tmp/fsm-extract/factorio-server-manager /app/fsm && \

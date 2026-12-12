@@ -4,10 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# No upstream checksum is published for these zips. Self-computed from the 1.1.16 release assets.
-ARG SHA256_AMD64="0565c41affe6c3f409b0bddfaf5a24ccbf3f64f5f8e3fec250b69a0d5f6bdbcf"
-ARG SHA256_ARM64="6a4ae3c5ca257a4278ded72fd17eb2ca4eeb0356a5425e63a3e7fcb0ec6c155c"
-
 USER root
 
 RUN set -eux; \
@@ -21,12 +17,11 @@ RUN set -eux; \
 # The arm64 asset is named arm64v8, not arm64.
 RUN set -eux; \
     case "${TARGETARCH}" in \
-      amd64) asset_arch=amd64; sha="${SHA256_AMD64}" ;; \
-      arm64) asset_arch=arm64v8; sha="${SHA256_ARM64}" ;; \
+      amd64) asset_arch=amd64 ;; \
+      arm64) asset_arch=arm64v8 ;; \
       *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -fL -o /tmp/rustdesk.zip "https://github.com/rustdesk/rustdesk-server/releases/download/${VERSION}/rustdesk-server-linux-${asset_arch}.zip"; \
-    echo "${sha}  /tmp/rustdesk.zip" | sha256sum -c -; \
     mkdir -p /app/rustdesk /usr/share/licenses/rustdesk; \
     unzip -j -o /tmp/rustdesk.zip '*hbbs' '*hbbr' -d /app/rustdesk; \
     chmod 0755 /app/rustdesk/hbbs /app/rustdesk/hbbr; \

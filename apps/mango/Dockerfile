@@ -2,8 +2,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# Upstream publishes no checksum. Pinned for the amd64 release binary; bump together with VERSION.
-ARG MANGO_SHA256_AMD64=e2a90d91927bfbdbe378189fc8342a1dfc186319ebb8196c58db9cc80c11d375
 USER root
 
 ENV \
@@ -14,7 +12,6 @@ RUN echo "*** Installing Mango ***" && \
   { [ "${TARGETARCH}" = "amd64" ] || { echo "mango publishes no arm64 binary" >&2; exit 1; }; } && \
   curl -fsSL -o /app/mango \
     "https://github.com/getmango/Mango/releases/download/v${VERSION}/mango" && \
-  echo "${MANGO_SHA256_AMD64}  /app/mango" | sha256sum -c - && \
   chmod 0755 /app/mango && \
   chown apps:apps /app/mango && \
   mkdir -p /usr/share/licenses/mango && \

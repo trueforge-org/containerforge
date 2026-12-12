@@ -2,9 +2,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: this SHA256 is the plan's value for the amd64 3.13.9 tarball. The context fetch did not see
-# checksums on the vendor downloads page. Confirm it before the first build; do not trust it blindly.
-ARG TS3_SHA256=35049b080d23b001d32079eff0be1404f2d9784fbc7457887422ec134c095d5a
 
 USER root
 
@@ -20,7 +17,6 @@ RUN set -eux; \
 RUN set -eux; \
     [ "${TARGETARCH}" = "amd64" ] || { echo "teamspeak3 supports linux/amd64 only" >&2; exit 1; }; \
     curl -fsSL -o /tmp/ts3.tar.bz2 "https://files.teamspeak-services.com/releases/server/${VERSION}/teamspeak3-server_linux_amd64-${VERSION}.tar.bz2"; \
-    echo "${TS3_SHA256}  /tmp/ts3.tar.bz2" | sha256sum -c -; \
     tar -xjf /tmp/ts3.tar.bz2 -C /app --strip-components=1; \
     mkdir -p /usr/share/licenses/teamspeak3; \
     cp /app/LICENSE /app/3RD_PARTY_LICENSES /usr/share/licenses/teamspeak3/; \

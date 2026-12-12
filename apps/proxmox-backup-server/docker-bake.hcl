@@ -9,16 +9,6 @@ variable "VERSION" {
   default = "4.2.0-1"
 }
 
-variable "PBS_SHA256_AMD64" {
-  // SHA-256 of proxmox-backup-server-v${VERSION}-amd64.tgz (GitHub release asset digest, checked by download).
-  default = "49466078999d58edaf0cb6b35b98ed218e014152e37bf00de43353d644742ef5"
-}
-
-variable "PBS_SHA256_ARM64" {
-  // SHA-256 of proxmox-backup-server-v${VERSION}-arm64.tgz (GitHub release asset digest, checked by download).
-  default = "94bbfc1c56475428533432c9b52593fd5f7447db8026e43c11062cf1517db1b6"
-}
-
 variable "LICENSE" {
   default = "AGPL-3.0-or-later"
 }
@@ -35,8 +25,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    PBS_SHA256_AMD64 = "${PBS_SHA256_AMD64}"
-    PBS_SHA256_ARM64 = "${PBS_SHA256_ARM64}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

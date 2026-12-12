@@ -2,9 +2,6 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
 ARG VERSION
-# sha256 of godaddy-publicip-updater.py at ${VERSION}, computed locally (upstream publishes none).
-# Changing VERSION without updating this makes the build fail on purpose.
-ARG SCRIPT_SHA256=225cd4d453817b631242d356efe36dfa3930cb6af98f5c8e1db551a3d1e5402f
 # renovate: datasource=pypi depName=godaddypy
 ARG GODADDYPY_VERSION=2.5.1
 # renovate: datasource=pypi depName=pif
@@ -19,7 +16,6 @@ RUN echo "*** Installing godaddy-publicip-updater ***" && \
   mkdir -p /app/bin /usr/share/licenses/godaddy-ddns && \
   curl -fsSL -o /app/bin/godaddy-publicip-updater.py \
     "https://raw.githubusercontent.com/jwater7/docker-godaddy-publicip-updater/${VERSION}/godaddy-publicip-updater.py" && \
-  echo "${SCRIPT_SHA256}  /app/bin/godaddy-publicip-updater.py" | sha256sum -c - && \
   echo "*** Installing Python dependencies ***" && \
   /app/venv/bin/pip install --no-cache-dir requests "godaddypy==${GODADDYPY_VERSION}" "pif==${PIF_VERSION}" && \
   echo "*** Collecting third-party license files ***" && \

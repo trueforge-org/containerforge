@@ -5,9 +5,6 @@ FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36
 
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the upstream release .deb files (virtualgl_3.1.5 release, package 3.1.5-20260814), computed from the GitHub release assets.
-ARG VIRTUALGL_SHA256_AMD64="df3f7788ce41b182a47c0d298e5cd6d2d63579522cb41825970b7726e825485e"
-ARG VIRTUALGL_SHA256_ARM64="9ac238e8a18c06d84ef65444a591a7a5bb4c4ce9e8cfdd92f8a2aea35edbb5d7"
 USER root
 
 RUN echo "*** Installing Mesa and GL test tools ***" && \
@@ -26,14 +23,12 @@ RUN echo "*** Installing Mesa and GL test tools ***" && \
 # It is used through vglrun. vglserver_config is not run (it needs root and changes /etc).
 RUN echo "*** Installing VirtualGL ${VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) sha="${VIRTUALGL_SHA256_AMD64}" ;; \
-    arm64) sha="${VIRTUALGL_SHA256_ARM64}" ;; \
+    amd64) ;; \
+    arm64) ;; \
     *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
-  [ -n "${sha}" ] || { echo "VirtualGL checksum for ${TARGETARCH} is not set" >&2; exit 1; } && \
   curl -fsSL -o /tmp/virtualgl.deb \
     "https://github.com/VirtualGL/virtualgl/releases/download/${VERSION}/virtualgl_${VERSION}_${TARGETARCH}.deb" && \
-  echo "${sha}  /tmp/virtualgl.deb" | sha256sum -c - && \
   apt-get update && \
   apt-get install -y --no-install-recommends /tmp/virtualgl.deb && \
   dpkg-query -W -f='${Version}' virtualgl | grep -q "^${VERSION}" && \

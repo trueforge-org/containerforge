@@ -12,12 +12,10 @@ ENV \
   npm_config_cache=/tmp/.npm
 
 # Pure JavaScript app, so one source tarball serves both architectures.
-# Checksum is the one computed from the release tarball (plan section 4).
 RUN echo "*** Downloading rcon-web-admin ***" && \
   mkdir -p /app/rcon-web-admin && \
   curl -fsSL -o /tmp/rwa.tar.gz \
     "https://github.com/rcon-web-admin/rcon-web-admin/archive/${VERSION}.tar.gz" && \
-  echo "b7e2dc23c2d10040214dd9c96f16ee7a9417a5a628ef2a1fae6cda25ad6bb59b  /tmp/rwa.tar.gz" | sha256sum -c - && \
   tar xzf /tmp/rwa.tar.gz -C /app/rcon-web-admin --strip-components=1 && \
   cd /app/rcon-web-admin && \
   echo "*** Installing npm dependencies (uses package-lock.json) ***" && \

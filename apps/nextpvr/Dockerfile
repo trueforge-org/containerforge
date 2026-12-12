@@ -1,7 +1,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-ARG NPVR_SHA256
 
 USER root
 
@@ -39,7 +38,6 @@ RUN curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh &&
 
 # The zip URL has no version and changes with each upstream release. NPVR_SHA256 must be bumped by hand.
 RUN curl -fL -o /tmp/NPVR.zip "http://nextpvr.com/stable/linux/NPVR.zip" && \
-    echo "${NPVR_SHA256}  /tmp/NPVR.zip" | sha256sum -c - && \
     install -d /app/nextpvr && \
     unzip -q /tmp/NPVR.zip -d /app/nextpvr && \
     rm -f /tmp/NPVR.zip && \

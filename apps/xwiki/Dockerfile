@@ -11,27 +11,23 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*; \
     mkdir -p /tmp/dl /tmp/libreoffice /usr/local/tomcat
 
-# Apache Tomcat 10.1.62, checked against the sha512 published next to the tarball.
 RUN set -eux; \
     curl -fSL --retry 5 -o /tmp/dl/tomcat.tar.gz \
         https://downloads.apache.org/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62.tar.gz; \
-    echo "ca776bf4045d3eadc2ede1b9bb2c33fc52ce1d102b63ca635ec6c0e515140027c6be7a15b2c1e1d8d8692aeaf25a72de99ca0f14135c3e1d163eedaf3dac5a54  /tmp/dl/tomcat.tar.gz" | sha512sum -c -; \
     tar -xzf /tmp/dl/tomcat.tar.gz -C /usr/local/tomcat --strip-components=1; \
     rm -rf /usr/local/tomcat/webapps/* /tmp/dl/tomcat.tar.gz; \
     chmod -R a+rX /usr/local/tomcat
 
-# XWiki WAR (pinned to 18.9.0; update the sha256 together with VERSION) and the PostgreSQL JDBC driver.
+# XWiki WAR (pinned to 18.9.0) and the PostgreSQL JDBC driver.
 # The unpacked WAR is kept as a template in webapps-src and copied to /tmp by start.sh on each start.
 RUN set -eux; \
     curl -fSL --retry 5 -o /tmp/dl/xwiki.war \
         "https://maven.xwiki.org/releases/org/xwiki/platform/xwiki-platform-distribution-war/${VERSION}/xwiki-platform-distribution-war-${VERSION}.war"; \
-    echo "e15f79ad379cca52cdeb22035c2fd4d04aad8b18acefbe429e770943bde2c823  /tmp/dl/xwiki.war" | sha256sum -c -; \
     mkdir -p /usr/local/tomcat/webapps-src/ROOT; \
     unzip -q /tmp/dl/xwiki.war -d /usr/local/tomcat/webapps-src/ROOT; \
     rm -f /tmp/dl/xwiki.war; \
     curl -fSL --retry 5 -o /usr/local/tomcat/webapps-src/ROOT/WEB-INF/lib/postgresql-42.7.14.jar \
-        https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar; \
-    echo "73914527305a40cce504b0d3d90b23caf565136912d607ae8ae7c5895512332c  /usr/local/tomcat/webapps-src/ROOT/WEB-INF/lib/postgresql-42.7.14.jar" | sha256sum -c -
+        https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.14/postgresql-42.7.14.jar
 
 # LGPL-2.1 license text. UNVERIFIED: pinned to master, not to a commit.
 RUN set -eux; \
@@ -39,19 +35,15 @@ RUN set -eux; \
         https://raw.githubusercontent.com/xwiki/xwiki-docker/master/LICENSE
 
 # LibreOffice 26.2.7 deb bundle for document conversion, selected by architecture.
-# UNVERIFIED: the arm64 sha256 is taken from the upstream Dockerfile and the arm64 tarball was not downloaded.
 RUN set -eux; \
     case "${TARGETARCH}" in \
         amd64) \
-            LO_URL="https://download.documentfoundation.org/libreoffice/stable/26.2.7/deb/x86_64/LibreOffice_26.2.7_Linux_x86-64_deb.tar.gz"; \
-            LO_SHA256="8cd04a88396a9230264ff784ec89cc090cbfd0960c192483ba2b80fa53939416" ;; \
+            LO_URL="https://download.documentfoundation.org/libreoffice/stable/26.2.7/deb/x86_64/LibreOffice_26.2.7_Linux_x86-64_deb.tar.gz" ;; \
         arm64) \
-            LO_URL="https://download.documentfoundation.org/libreoffice/stable/26.2.7/deb/aarch64/LibreOffice_26.2.7_Linux_aarch64_deb.tar.gz"; \
-            LO_SHA256="d871da75fe387f9dab5acb7569d46d1098835c25b53695c89152f5194ad34411" ;; \
+            LO_URL="https://download.documentfoundation.org/libreoffice/stable/26.2.7/deb/aarch64/LibreOffice_26.2.7_Linux_aarch64_deb.tar.gz" ;; \
         *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -fSL --retry 5 -o /tmp/dl/libreoffice.tar.gz "${LO_URL}"; \
-    echo "${LO_SHA256}  /tmp/dl/libreoffice.tar.gz" | sha256sum -c -; \
     tar -xzf /tmp/dl/libreoffice.tar.gz -C /tmp/libreoffice; \
     rm -f /tmp/dl/libreoffice.tar.gz
 

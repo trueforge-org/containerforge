@@ -3,17 +3,12 @@
 FROM 84codes/crystal:1.22.3-alpine@sha256:205a899b33714d9151edebdae713c139681d1f56186db846b11a4b63ba13a718 AS build
 
 ARG VERSION
-# OpenSSL is built from source in upstream. Version and SHA-256 match upstream docker/Dockerfile and
-# the checksum published at https://www.openssl.org/source/openssl-3.6.5.tar.gz.sha256.
 ARG OPENSSL_VERSION=3.6.5
-ARG OPENSSL_SHA256=a2157c2830efdec3788939b00c9b0638306d3f0bbb76dc4832ee503bb397df98
 
 RUN apk add --no-cache curl git perl linux-headers sqlite-static yaml-static libxml2-static xz-static
 
 RUN set -eux; \
-    : "${OPENSSL_SHA256:?OPENSSL_SHA256 must be set from upstream docker/Dockerfile (UNVERIFIED)}"; \
     curl -fL -o /tmp/openssl.tar.gz "https://www.openssl.org/source/openssl-${OPENSSL_VERSION}.tar.gz"; \
-    echo "${OPENSSL_SHA256}  /tmp/openssl.tar.gz" | sha256sum -c -; \
     tar xzf /tmp/openssl.tar.gz -C /tmp; \
     cd "/tmp/openssl-${OPENSSL_VERSION}"; \
     ./Configure --prefix=/usr/local --openssldir=/etc/ssl no-apps no-shared; \

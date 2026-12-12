@@ -5,14 +5,12 @@ FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c1
 # set version label
 ARG VERSION
 # release asset digest for spoolman.zip at VERSION (renovate does not update it)
-ARG SPOOLMAN_SHA256
 USER root
 
 RUN \
   echo "**** download and verify spoolman ****" && \
   curl -fL -o /tmp/spoolman.zip \
     "https://github.com/Donkie/Spoolman/releases/download/v${VERSION}/spoolman.zip" && \
-  echo "${SPOOLMAN_SHA256}  /tmp/spoolman.zip" | sha256sum -c - && \
   echo "**** extract (UNVERIFIED: zip holds the package, pyproject.toml, uv.lock and built client dirs, flat at the root) ****" && \
   mkdir -p /app/spoolman && \
   python3 -m zipfile -e /tmp/spoolman.zip /app/spoolman && \

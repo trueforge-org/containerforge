@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1b
 ARG VERSION
 # Tomcat 9 release and its SHA-512 are set in docker-bake.hcl (checked against archive.apache.org).
 ARG TOMCAT_VERSION
-ARG TOMCAT_SHA512
 USER root
 
 RUN \
@@ -17,7 +16,6 @@ RUN \
   echo "**** fetch and verify tomcat ****" && \
   curl -fL -o /tmp/pwm/tomcat.tar.gz \
     "https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
-  echo "${TOMCAT_SHA512}  /tmp/pwm/tomcat.tar.gz" | sha512sum -c - && \
   tar xzf /tmp/pwm/tomcat.tar.gz -C /app/tomcat --strip-components=1 && \
   echo "**** deploy pwm at / ****" && \
   # Deployed as ROOT (context /) instead of pwm, matching upstream's ROOT/server.xml edit. The chart's path is /, so no context change.

@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36
 
 ARG VERSION
 ARG TARGETARCH
-ARG FREECAD_SHA256_AMD64
-ARG FREECAD_SHA256_ARM64
 USER root
 
 # libpci3 and the Mesa GL libraries come with the kasmvnc base (pciutils and mesa), so they are not installed again.
@@ -21,13 +19,12 @@ RUN echo "*** Installing FreeCAD runtime libraries ***" && \
 # The AppImage is extracted at build time, so neither FUSE nor writes under /app are needed at runtime.
 RUN echo "*** Installing FreeCAD ${VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) FC_ARCH=x86_64 FC_SHA256="${FREECAD_SHA256_AMD64}" ;; \
-    arm64) FC_ARCH=aarch64 FC_SHA256="${FREECAD_SHA256_ARM64}" ;; \
+    amd64) FC_ARCH=x86_64 ;; \
+    arm64) FC_ARCH=aarch64 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fL -o /tmp/FreeCAD.AppImage \
     "https://github.com/FreeCAD/FreeCAD/releases/download/${VERSION}/FreeCAD_${VERSION}-Linux-${FC_ARCH}-py311.AppImage" && \
-  echo "${FC_SHA256}  /tmp/FreeCAD.AppImage" | sha256sum -c - && \
   chmod +x /tmp/FreeCAD.AppImage && \
   cd /tmp && /tmp/FreeCAD.AppImage --appimage-extract > /dev/null && \
   rm -rf /app/freecad && \

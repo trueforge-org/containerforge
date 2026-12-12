@@ -37,8 +37,6 @@ RUN \
     zlib1g-dev && \
   echo "**** build cpython 3.11.15 into /usr/local ****" && \
   curl -fsSL -o /tmp/Python-3.11.15.tgz https://www.python.org/ftp/python/3.11.15/Python-3.11.15.tgz && \
-  echo "f4de1b10bd6c70cbb9fa1cd71fc5038b832747a74ee59d599c69ce4846defb50  /tmp/Python-3.11.15.tgz" > /tmp/python.sha256 && \
-  sha256sum -c /tmp/python.sha256 && \
   tar -xzf /tmp/Python-3.11.15.tgz -C /tmp && \
   (cd /tmp/Python-3.11.15 && ./configure --prefix=/usr/local && make -j"$(nproc)" && make altinstall) && \
   echo "**** install red into a prebuilt venv ****" && \

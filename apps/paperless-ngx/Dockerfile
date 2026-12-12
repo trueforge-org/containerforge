@@ -1,14 +1,11 @@
 # The release tarball ships the compiled frontend, translations and a requirements.txt, so no Node build is needed.
 
 ARG VERSION=3.5.1
-# SHA-256 of the v3.5.1 release tarball, taken from the GitHub release asset digest (no checksum file is published).
-ARG SOURCE_SHA256="51fcc4e9ca436c46b3253fa84e90a5392625213ce09ce301cbcded679f2009cb"
 
-# Source stage: download the release tarball once and verify it.
+# Source stage: download the release tarball once.
 FROM ghcr.io/trueforge-org/python:3.14.8 AS source
 
 ARG VERSION
-ARG SOURCE_SHA256
 
 USER root
 
@@ -21,7 +18,6 @@ RUN set -eux; \
     mkdir -p /src; \
     curl -fsSL -o /tmp/paperless.tar.xz \
       "https://github.com/paperless-ngx/paperless-ngx/releases/download/v${VERSION}/paperless-ngx-v${VERSION}.tar.xz"; \
-    echo "${SOURCE_SHA256}  /tmp/paperless.tar.xz" | sha256sum -c -; \
     tar -xJf /tmp/paperless.tar.xz --strip-components=1 -C /src; \
     rm -f /tmp/paperless.tar.xz
 

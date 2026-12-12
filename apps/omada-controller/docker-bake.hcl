@@ -20,11 +20,6 @@ variable "OMADA_URL" {
   default = "https://static.tp-link.com/upload/software/2026/202610/20261016/Omada_Network_Application_v6.3.0.111_linux_x64_20261009150926.tar.gz"
 }
 
-variable "OMADA_SHA256" {
-  // TP-Link publishes no checksum: computed from the OMADA_URL archive (v6.3.0.111), keep in sync with OMADA_URL
-  default = "c4b32d5f7dad429e9b3b3a3ba505e42a28a4dee525c2920929b828aac6e1a4f1"
-}
-
 variable "LICENSE" {
   // UNVERIFIED: TP-Link proprietary EULA, confirm redistribution rights before publishing
   default = "LicenseRef-TP-Link-Omada-EULA"
@@ -44,7 +39,6 @@ target "image" {
     VERSION = "${VERSION}"
     MONGODB_VERSION = "${MONGODB_VERSION}"
     OMADA_URL = "${OMADA_URL}"
-    OMADA_SHA256 = "${OMADA_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

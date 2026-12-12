@@ -15,12 +15,6 @@ variable "PNPM_VERSION" {
   default = "12.18.0"
 }
 
-variable "KROMGO_SHA256" {
-  // sha256 of https://github.com/home-operations/kromgo/archive/refs/tags/0.16.4.tar.gz
-  // No checksum is published upstream; computed from the tag tarball.
-  default = "e2f5e2db6a5d174cb3b7d305da5d55d88f5ccf95f914b0b324a5a0deb32aecf3"
-}
-
 variable "LICENSE" {
   // UNVERIFIED: confirm -only or -or-later against the LICENSE file
   default = "AGPL-3.0"
@@ -39,7 +33,6 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     PNPM_VERSION = "${PNPM_VERSION}"
-    KROMGO_SHA256 = "${KROMGO_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

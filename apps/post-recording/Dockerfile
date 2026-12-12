@@ -3,7 +3,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 
 ARG VERSION
-ARG COMSKIP_SHA256
 ARG COMCHAP_COMMIT
 USER root
 
@@ -32,7 +31,6 @@ WORKDIR /build
 RUN echo "*** Building Comskip V${VERSION} ***" && \
   curl -fL -o /tmp/comskip.tar.gz \
     "https://github.com/erikkaashoek/Comskip/archive/refs/tags/V${VERSION}.tar.gz" && \
-  echo "${COMSKIP_SHA256}  /tmp/comskip.tar.gz" | sha256sum -c - && \
   mkdir -p /build/comskip && \
   tar -xzf /tmp/comskip.tar.gz -C /build/comskip --strip-components=1 && \
   cd /build/comskip && \

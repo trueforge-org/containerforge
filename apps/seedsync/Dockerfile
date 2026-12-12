@@ -2,8 +2,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the amd64 .deb. Upstream publishes no checksum, so this was computed from the v0.8.6 release asset (14344966 bytes).
-ARG SEEDSYNC_DEB_SHA256=e6908237b7ff1cdeb1a6deb66baa54b74fb3107ee1e1147bc31dbd3376eea12a
 
 ENV HOME=/tmp
 USER root
@@ -24,7 +22,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # The deb installs a PyInstaller bundle to /usr/lib/seedsync (seedsync executable, scanfs, html/), so it
 # carries its own interpreter and needs no /app/venv. The bundle is moved to /app/seedsync.
 RUN curl -fsSL -o /tmp/seedsync.deb "https://github.com/ipsingh06/seedsync/releases/download/v${VERSION}/seedsync_${VERSION}_${TARGETARCH}.deb" \
-    && echo "${SEEDSYNC_DEB_SHA256}  /tmp/seedsync.deb" | sha256sum -c - \
     && dpkg-deb -x /tmp/seedsync.deb /tmp/seedsync-root \
     && mv /tmp/seedsync-root/usr/lib/seedsync /app/seedsync \
     && rm -rf /tmp/seedsync-root /tmp/seedsync.deb

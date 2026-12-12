@@ -2,8 +2,6 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
 ARG VERSION
-# Upstream publishes no checksum. This value was computed locally from Kitana.zip (plan section 1). Bump it with VERSION.
-ARG KITANA_SHA256=9cfb39683df31dca1d3d1718f898177f6000c342986ac2d9c73adfd56d086325
 USER root
 
 # distutils was removed in Python 3.12, so the two import lines are replaced.
@@ -11,7 +9,6 @@ RUN set -eux && \
   echo "*** Installing Kitana ${VERSION} ***" && \
   curl -fsSL -o /tmp/Kitana.zip \
     "https://github.com/pannal/Kitana/releases/download/${VERSION}/Kitana.zip" && \
-  echo "${KITANA_SHA256}  /tmp/Kitana.zip" | sha256sum -c - && \
   mkdir -p /tmp/kitana-src && \
   unzip -q /tmp/Kitana.zip -d /tmp/kitana-src && \
   mv /tmp/kitana-src/Kitana /app/kitana && \

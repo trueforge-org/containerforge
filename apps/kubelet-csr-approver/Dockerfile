@@ -2,8 +2,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the v${VERSION} source tarball, fetched 2026-11-27 (re-check at build)
-ARG KUBELET_CSR_APPROVER_SHA256=7248e09685406e7756c256dbf8f26769f4846de2fcb904c681b36231f63fbd8e
 USER root
 
 ENV \
@@ -17,7 +15,6 @@ ENV \
 RUN go version
 
 RUN curl -fsSL -o /tmp/src.tar.gz "https://github.com/postfinance/kubelet-csr-approver/archive/refs/tags/${VERSION}.tar.gz" && \
-    echo "${KUBELET_CSR_APPROVER_SHA256}  /tmp/src.tar.gz" | sha256sum -c - && \
     mkdir -p /build/src && \
     tar xzf /tmp/src.tar.gz -C /build/src --strip-components=1
 

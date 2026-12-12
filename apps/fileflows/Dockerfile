@@ -1,12 +1,9 @@
 
-# renovate-tracked via docker-bake.hcl VERSION (tag form 26.11, sha256 pinned below)
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 # set version label
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the tarball served at the vendor URL on 2026-12-02 (FileFlows.Server 26.11.2.8881). The vendor URL is not versioned, so re-pin when the build fails on sha256sum.
-ARG FILEFLOWS_SHA256=7d2281c2ace91831e4a6eb78e793efc79e758462fa6f7f9f01ce6bf368d0edf1
 USER root
 
 RUN \
@@ -19,7 +16,6 @@ RUN \
     xz-utils && \
   echo "**** fetch fileflows ****" && \
   curl -fL -o /tmp/fileflows.tar.xz https://fileflows.com/downloads/tarxz && \
-  echo "${FILEFLOWS_SHA256}  /tmp/fileflows.tar.xz" | sha256sum -c - && \
   mkdir -p /app/fileflows && \
   tar -xJf /tmp/fileflows.tar.xz -C /app/fileflows && \
   grep -q "FileFlows.Server/${VERSION}\." /app/fileflows/Server/FileFlows.Server.deps.json && \

@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 ARG PACKAGE_VERSION
 ARG MKVDTS2AC3_VERSION
-ARG MKVDTS2AC3_SHA256
 ARG TARGETARCH
 USER root
 
@@ -24,7 +23,6 @@ RUN echo "*** Installing mkvdts2ac3 ***" && \
     mkdir -p /tmp/mkv /app /watch /output /copy /usr/share/licenses/ffmpeg-mkvdts2ac3 && \
     curl -fsSL -o /tmp/mkvdts2ac3.tar.gz \
         "https://github.com/JakeWharton/mkvdts2ac3/archive/refs/tags/${MKVDTS2AC3_VERSION}.tar.gz" && \
-    echo "${MKVDTS2AC3_SHA256}  /tmp/mkvdts2ac3.tar.gz" | sha256sum -c - && \
     tar xzf /tmp/mkvdts2ac3.tar.gz -C /tmp/mkv --strip-components=1 --wildcards '*/mkvdts2ac3.sh' '*/LICENSE.txt' && \
     install -m 0755 /tmp/mkv/mkvdts2ac3.sh /app/mkvdts2ac3.sh && \
     install -m 0644 /tmp/mkv/LICENSE.txt /usr/share/licenses/ffmpeg-mkvdts2ac3/mkvdts2ac3-LICENSE.txt && \

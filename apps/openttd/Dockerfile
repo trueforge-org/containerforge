@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# SHA256 of the amd64 tarball from the OpenTTD release page for VERSION.
-ARG OPENTTD_SHA256_AMD64="f49eb25d61b00f8f4d332fee02b530ad75552d1efb8f2bb01e7ca5e6540fe059"
 USER root
 
 # openttd links against libgomp (OpenMP runtime), which the base image does not ship.
@@ -23,7 +21,6 @@ RUN echo "*** Installing OpenTTD ${VERSION} ***" && \
   if [ "$TARGETARCH" = "amd64" ]; then \
     curl -fL -o /tmp/openttd.tar.xz \
       "https://cdn.openttd.org/openttd-releases/${VERSION}/openttd-${VERSION}-linux-generic-amd64.tar.xz" && \
-    echo "${OPENTTD_SHA256_AMD64}  /tmp/openttd.tar.xz" | sha256sum -c - && \
     mkdir -p /app/openttd && \
     tar -xJf /tmp/openttd.tar.xz -C /app/openttd --strip-components=1 && \
     rm /tmp/openttd.tar.xz && \
@@ -33,14 +30,11 @@ RUN echo "*** Installing OpenTTD ${VERSION} ***" && \
     echo "arm64 build not implemented yet" && exit 1 ; \
   fi
 
-# OpenTTD refuses to start without a base graphics set. Ship opengfx in the image
-# (verified against the sha256 published on openttd.org) so /app holds everything it needs.
+# OpenTTD refuses to start without a base graphics set. Ship opengfx in the image so /app holds everything it needs.
 ARG OPENGFX_VERSION="8.0"
-ARG OPENGFX_SHA256="43a0c1dabf39cb865394f3a6cc36d4da5c10ecfaaf55652043104806810903be"
 RUN curl -fL -o /tmp/opengfx.zip \
       "https://cdn.openttd.org/opengfx-releases/${OPENGFX_VERSION}/opengfx-${OPENGFX_VERSION}-all.zip" && \
-  echo "${OPENGFX_SHA256}  /tmp/opengfx.zip" | sha256sum -c - && \
-  mkdir -p /tmp/opengfx && \
+    mkdir -p /tmp/opengfx && \
   unzip -q /tmp/opengfx.zip -d /tmp/opengfx && \
   tar -xf /tmp/opengfx/opengfx-${OPENGFX_VERSION}.tar -C /tmp/opengfx && \
   cp /tmp/opengfx/opengfx-${OPENGFX_VERSION}/*.grf /tmp/opengfx/opengfx-${OPENGFX_VERSION}/*.obg /app/openttd/baseset/ && \

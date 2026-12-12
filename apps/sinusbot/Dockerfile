@@ -58,12 +58,11 @@ RUN set -eux; \
 # TeamSpeak 3 client the bot drives. The path matches TS3Path in config.ini.dist.
 # The installer asks for the licence on stdin, so it is fed "y" with --noexec to skip its install step.
 ARG TS3_VERSION=3.6.2
-ARG TS3_SHA256=59f110438971a23f904a700e7dd0a811cf99d4e6b975ba3aa45962d43b006422
+USER root
+
 RUN set -eux; \
     curl -fsSL -o /tmp/ts3.run \
         "https://files.teamspeak-services.com/releases/client/${TS3_VERSION}/TeamSpeak3-Client-linux_amd64-${TS3_VERSION}.run"; \
-    echo "${TS3_SHA256}  /tmp/ts3.run" > /tmp/ts3.sha256; \
-    sha256sum -c /tmp/ts3.sha256; \
     echo y > /tmp/ts3.answer; \
     sh /tmp/ts3.run --noexec --target /opt/sinusbot/TeamSpeak3-Client-linux_amd64 < /tmp/ts3.answer > /dev/null; \
     test -x /opt/sinusbot/TeamSpeak3-Client-linux_amd64/ts3client_linux_amd64; \

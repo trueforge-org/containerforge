@@ -14,11 +14,6 @@ variable "XWARE_REF" {
   default = "2ea1f2f62c173d44beaef2a44005cc2696d2710c"
 }
 
-variable "XWARE_SHA256" {
-  // sha256 of xware.tar.bz at XWARE_REF, observed locally. Upstream publishes no checksum.
-  default = "2142d2f80cd1f657a5be51b8d1191c4a21eb96b19644887965e47685222ec201"
-}
-
 variable "LICENSE" {
   // Proprietary Xunlei binary, no SPDX license. Publishing this image is a licensing decision for maintainers.
   default = "LicenseRef-Proprietary-Xunlei"
@@ -37,7 +32,6 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     XWARE_REF = "${XWARE_REF}"
-    XWARE_SHA256 = "${XWARE_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

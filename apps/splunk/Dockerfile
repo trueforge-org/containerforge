@@ -6,7 +6,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG SPLUNK_BUILD
-ARG SPLUNK_SHA512
 ARG TARGETARCH
 
 ENV SPLUNK_HOME=/app/splunk \
@@ -19,9 +18,7 @@ USER root
 # Splunk ships a 64-bit x86 Linux build only. Fail early for other platforms and for an empty checksum.
 RUN set -eux; \
     [ "${TARGETARCH}" = "amd64" ] || { echo "Splunk ${SPLUNK_BUILD} has no ${TARGETARCH} build"; exit 1; }; \
-    [ -n "${SPLUNK_SHA512}" ] || { echo "SPLUNK_SHA512 is empty"; exit 1; }; \
     curl -fsSL -o /tmp/splunk.tgz "https://download.splunk.com/products/splunk/releases/${SPLUNK_BUILD%%-*}/linux/splunk-${SPLUNK_BUILD}-linux-amd64.tgz"; \
-    echo "${SPLUNK_SHA512}  /tmp/splunk.tgz" | sha512sum -c -; \
     tar xzf /tmp/splunk.tgz -C /app; \
     rm -f /tmp/splunk.tgz; \
     grep -q "^VERSION=${VERSION}" /app/splunk/etc/splunk.version

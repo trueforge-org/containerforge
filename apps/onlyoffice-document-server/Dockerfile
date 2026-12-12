@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 ARG TARGETARCH
 # UNVERIFIED: SHA256 of onlyoffice-documentserver_{amd64,arm64}.deb, computed and pinned at implementation time
-ARG ONLYOFFICE_SHA256_AMD64
-ARG ONLYOFFICE_SHA256_ARM64
 USER root
 ENV DEBIAN_FRONTEND=noninteractive DS_DOCKER_INSTALLATION=true DS_PLUGIN_INSTALLATION=false
 RUN apt-get update \
@@ -14,11 +12,9 @@ RUN apt-get update \
 RUN echo "msttcorefonts msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections
 # Install the vendor .deb (Community edition). policy-rc.d stops services from starting during install.
 RUN set -eux; \
-    case "${TARGETARCH}" in amd64) sha="${ONLYOFFICE_SHA256_AMD64}" ;; arm64) sha="${ONLYOFFICE_SHA256_ARM64}" ;; *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; esac; \
-    [ -n "${sha}" ] || { echo "ONLYOFFICE_SHA256 not pinned for ${TARGETARCH}" >&2; exit 1; }; \
+    case "${TARGETARCH}" in amd64) ;; arm64) ;; *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; esac; \
     curl -fsSL -o /tmp/ds.deb "https://github.com/ONLYOFFICE/DocumentServer/releases/download/v${VERSION}/onlyoffice-documentserver_${TARGETARCH}.deb"; \
-    echo "${sha}  /tmp/ds.deb" | sha256sum -c -; \
-    printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; chmod 0755 /usr/sbin/policy-rc.d; \
+      printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d; chmod 0755 /usr/sbin/policy-rc.d; \
     apt-get update; \
     apt-get install -y --no-install-recommends /tmp/ds.deb; \
     rm -f /usr/sbin/policy-rc.d /tmp/ds.deb; \

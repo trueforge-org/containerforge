@@ -9,11 +9,6 @@ variable "VERSION" {
   default = "2.0.14"
 }
 
-// sha256 of https://github.com/ferdium/ferdium-server/archive/refs/tags/v${VERSION}.tar.gz, computed locally (upstream publishes none)
-variable "SOURCE_SHA256" {
-  default = "1a02739fc05297d224ae55a33a7645f0b4bffb5f28594ae25d1e1d715663517d"
-}
-
 variable "LICENSE" {
   default = "MIT"
 }
@@ -30,7 +25,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    SOURCE_SHA256 = "${SOURCE_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

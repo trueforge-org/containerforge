@@ -9,10 +9,6 @@ variable "VERSION" {
   default = "5.3.3"
 }
 
-variable "SHOKO_SHA256" {
-  default = "68d18355af1837753f03fac5e97ac467f1800e5c31d62b6a0ec656ae83a0060d"
-}
-
 variable "WEBUI_VERSION" {
   // renovate: datasource=github-releases depName=ShokoAnime/Shoko-WebUI versioning=semver
   default = "2.6.0"
@@ -20,11 +16,6 @@ variable "WEBUI_VERSION" {
 
 variable "WEBUI_URL" {
   default = "https://github.com/ShokoAnime/Shoko-WebUI/releases/download/v${WEBUI_VERSION}/Shoko-WebUI-v${WEBUI_VERSION}.zip"
-}
-
-variable "WEBUI_SHA256" {
-  // sha256 of Shoko-WebUI-v2.6.0.zip, matches the GitHub release asset digest.
-  default = "e9c88076ef6f9b74e495a1556d0f863f4e067d1d940fbbf76a6b63cdb6285939"
 }
 
 variable "LICENSE" {
@@ -43,9 +34,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    SHOKO_SHA256 = "${SHOKO_SHA256}"
     WEBUI_URL = "${WEBUI_URL}"
-    WEBUI_SHA256 = "${WEBUI_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

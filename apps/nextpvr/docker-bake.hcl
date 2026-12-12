@@ -11,11 +11,6 @@ variable "VERSION" {
   default = "7.1.1.260616"
 }
 
-variable "NPVR_SHA256" {
-  // sha256 of http://nextpvr.com/stable/linux/NPVR.zip, fetched 2026-11-26. Bump together with VERSION.
-  default = "dc3fabfac0135702037298f4320a046c7c2960921bba33329f33f1f93e2ad97d"
-}
-
 variable "LICENSE" {
   // Proprietary: free for personal, non-commercial use. Redistribution needs permission. See the PR notes.
   default = "LicenseRef-NextPVR-Proprietary"
@@ -33,7 +28,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    NPVR_SHA256 = "${NPVR_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

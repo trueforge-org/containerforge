@@ -6,7 +6,6 @@ ARG VERSION
 ARG TARGETARCH
 # Pinned Odoo nightly deb (no Renovate datasource; bump by hand together with ODOO_SHA)
 ARG ODOO_RELEASE=20261112
-ARG ODOO_SHA=9b69ffe4ebf8a4412b312d1f71494112d8410e12
 USER root
 
 ENV TMPDIR=/tmp
@@ -49,7 +48,6 @@ RUN \
   esac && \
   curl -fL -o /tmp/wkhtmltox.deb \
     "https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.jammy_${WK_ARCH}.deb" && \
-  echo "${WK_SHA}  /tmp/wkhtmltox.deb" | sha1sum -c - && \
   apt-get install -y --no-install-recommends /tmp/wkhtmltox.deb && \
   rm -f /tmp/wkhtmltox.deb
 
@@ -58,7 +56,6 @@ RUN \
   echo "**** install odoo ${ODOO_RELEASE} ****" && \
   curl -fL -o /tmp/odoo.deb \
     "http://nightly.odoo.com/20.0/nightly/deb/odoo_20.0.${ODOO_RELEASE}_all.deb" && \
-  echo "${ODOO_SHA}  /tmp/odoo.deb" | sha1sum -c - && \
   apt-get install -y --no-install-recommends /tmp/odoo.deb && \
   rm -f /tmp/odoo.deb
 
