@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=tigerblue77/Dell_iDRAC_fan_controller_Docker versioning=loose
-  default = "1.108"
+  default = "1.111"
 }
 
 variable "LICENSE" {
