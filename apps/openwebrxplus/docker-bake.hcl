@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // Must match owrx/version.py of the pinned OPENWEBRX_COMMIT in the Dockerfile (checked at build time).
   // renovate: datasource=docker depName=slechev/openwebrxplus-softmbe versioning=loose
-  default = "1.2.132"
+  default = "1.2.133"
 }
 
 variable "LICENSE" {
