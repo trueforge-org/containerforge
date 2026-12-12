@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "COREPACK_VERSION" {
   // renovate: datasource=npm depName=corepack
-  default = "0.36.0"
+  default = "0.37.0"
 }
 
 // Yarn berry version for the root and webapp projects. Pinned so both use the same version; "stable" resolved 4.19.0 at root and 4.5.3 in webapp, and 4.5.3 rejects the approvedGitRepositories key in .yarnrc.yml.
