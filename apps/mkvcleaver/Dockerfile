@@ -1,7 +1,7 @@
 # MKVCleaver is a Windows x64 app run under Wine. There is no arm64 build (plan section 1).
 # Upstream is the jlesage Alpine GUI base with s6. This image runs as apps on the trueforge Ubuntu base (plan section 3).
 
-FROM jlesage/mkvcleaver:v26.11.2@sha256:b021b93269019be70dc301f626e9aac179be9261eab7c49e4a94cb1caab020b8 AS mkvcleaver-src
+FROM jlesage/mkvcleaver:v26.12.1@sha256:012f14750a2413da5ff974616b16693763f61ca5c69c5729aed2633c78e6fc17 AS mkvcleaver-src
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
 
