@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "PLAYWRIGHT_VERSION" {
   // renovate: datasource=npm depName=playwright
-  default = "1.65.2"
+  default = "1.66.0"
 }
 
 variable "LICENSE" {
