@@ -7,7 +7,7 @@ ARG TOFU_VERSION=1.13.11
 # renovate: datasource=github-releases depName=hashicorp/terraform
 ARG TERRAFORM_VERSION=1.17.3
 # renovate: datasource=github-releases depName=gruntwork-io/terragrunt
-ARG TERRAGRUNT_VERSION=0.99.5
+ARG TERRAGRUNT_VERSION=1.2.4
 # renovate: datasource=pypi depName=ansible
 ARG ANSIBLE_VERSION=13.8.0
 ARG TARGETARCH
