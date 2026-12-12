@@ -88,7 +88,7 @@ ENV chartReleaserVersion=1.10.1
 # renovate: datasource=github-releases depName=helm/chart-testing
 ENV chartTestingVersion=3.15.0
 # renovate: datasource=github-releases depName=derailed/k9s
-ENV k9sVersion=0.51.0
+ENV k9sVersion=0.60.0
 # renovate: datasource=github-releases depName=starship/starship
 ENV starshipVersion=1.27.0
 # renovate: datasource=github-releases depName=trueforge-org/clustertool
