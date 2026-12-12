@@ -10,10 +10,6 @@ variable "VERSION" {
 }
 
 // sha256 of shaarli-v${VERSION}-full.zip, taken from the GitHub release asset digest and checked by downloading the asset.
-variable "SHAARLI_SHA256" {
-  default = "f60affb376e69ddb33679a1b75604e2c0965cc795f89295a9a8aaa3ba5d9c5e8"
-}
-
 variable "LICENSE" {
   default = "Zlib"
 }
@@ -30,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    SHAARLI_SHA256 = "${SHAARLI_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

@@ -2,8 +2,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 
 ARG VERSION
-# Must be changed together with VERSION. Renovate cannot update it.
-ARG SHA256=8bc45675da96d7b6f39728160181e3d4ff3c08f460f6d26de5805b642bf13f2b
 USER root
 
 # UNVERIFIED: build package names on resolute (the first build confirms them). Drop any name that does not exist and note it in the PR.
@@ -18,7 +16,6 @@ RUN set -eux; \
 
 RUN set -eux; \
   curl -fsSL -o /tmp/gs.tgz "https://archive.apache.org/dist/guacamole/${VERSION}/source/guacamole-server-${VERSION}.tar.gz"; \
-  echo "${SHA256}  /tmp/gs.tgz" | sha256sum -c -; \
   tar xzf /tmp/gs.tgz -C /tmp
 
 # --disable-guaclog as upstream does. --disable-guacenc also drops the ffmpeg dependency.

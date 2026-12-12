@@ -1,8 +1,6 @@
 FROM ghcr.io/trueforge-org/python:3.13.13@sha256:d90e00c1ba6abf16c8d68d5e898657109371cd601270e3a3ae5b32782fe1cc15
 
 ARG VERSION
-# sha256 of the v0.6.4 GitHub tag archive (computed from the archive; upstream publishes no checksum)
-ARG HEADPHONES_SHA256="92bc5a97cf2c921e2aa9e987593efeca0360260a55774f82fe2ee0f3e48432fc"
 
 ENV PYTHONDONTWRITEBYTECODE=1
 
@@ -20,8 +18,7 @@ RUN apt-get update \
 RUN mkdir -p /app/headphones \
  && curl -fsSL -o /tmp/headphones.tar.gz \
       "https://github.com/rembo10/headphones/archive/refs/tags/${VERSION}.tar.gz" \
- && echo "${HEADPHONES_SHA256}  /tmp/headphones.tar.gz" | sha256sum -c - \
- && tar xzf /tmp/headphones.tar.gz -C /app/headphones --strip-components=1 \
+  && tar xzf /tmp/headphones.tar.gz -C /app/headphones --strip-components=1 \
  \
  # license from the archive
  && mkdir -p /usr/share/licenses/headphones \

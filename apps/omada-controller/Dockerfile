@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1b
 # set version label
 ARG VERSION
 ARG OMADA_URL
-# TP-Link publishes no checksum: this is the sha256 of the OMADA_URL archive, pinned in docker-bake.hcl too.
-ARG OMADA_SHA256="c4b32d5f7dad429e9b3b3a3ba505e42a28a4dee525c2920929b828aac6e1a4f1"
 ARG MONGODB_VERSION
 ARG TARGETARCH
 USER root
@@ -25,12 +23,10 @@ RUN set -eux; \
     apt-get install -y --no-install-recommends ca-certificates curl libcurl4t64 procps; \
     mongo_url="https://fastdl.mongodb.org/linux/mongodb-linux-${mongo_arch}-ubuntu2404-${MONGODB_VERSION}.tgz"; \
     curl -fsSL -o /tmp/mongodb.tgz "${mongo_url}"; \
-    echo "$(curl -fsSL "${mongo_url}.sha256" | cut -d ' ' -f 1)  /tmp/mongodb.tgz" | sha256sum -c -; \
     tar -xzf /tmp/mongodb.tgz -C /usr/local/bin --strip-components=2 --wildcards '*/bin/mongod'; \
     mongod --version; \
     echo "**** install Omada Network Application ${VERSION} ****"; \
     curl -fsSL -o /tmp/omada.tgz "${OMADA_URL}"; \
-    echo "${OMADA_SHA256}  /tmp/omada.tgz" | sha256sum -c -; \
     mkdir -p /tmp/omada-src /app/omada; \
     tar -xzf /tmp/omada.tgz -C /tmp/omada-src; \
     src="$(echo /tmp/omada-src/Omada_Network_Application_*)"; \

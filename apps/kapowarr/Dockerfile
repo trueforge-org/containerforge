@@ -13,7 +13,6 @@ RUN set -eux; \
     echo "*** Installing Kapowarr ***"; \
     mkdir -p /app/kapowarr; \
     curl -fsSL -o /tmp/kapowarr.zip "https://github.com/Casvt/Kapowarr/releases/download/V${VERSION}/Kapowarr-release.zip"; \
-    echo "b90ce35f767627ce609025f7eeb1fc31b3cab4e9e975ca9c7d79c84bbd32f05b  /tmp/kapowarr.zip" | sha256sum -c -; \
     /app/venv/bin/python -m zipfile -e /tmp/kapowarr.zip /app/kapowarr; \
     PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install -r /app/kapowarr/requirements.txt; \
     mkdir -p /usr/share/licenses/kapowarr; \

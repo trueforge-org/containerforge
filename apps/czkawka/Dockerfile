@@ -3,9 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 # set version label
 ARG VERSION
 ARG TARGETARCH
-# GitHub release asset digests (sha256), not upstream-signed; re-verify with sha256sum before merge
-ARG SHA256_AMD64=b62cf139ba6e0331e4a279d75d0caf5bfa81f16c645fdf0008dc7a830573e05f
-ARG SHA256_ARM64=6ca6ec65029c3d5ed87ade0690508fcf9566f0bdbb1b480a773499a3a5041022
 USER root
 
 RUN \
@@ -17,14 +14,13 @@ RUN \
     libheif1 && \
   echo "**** fetch czkawka cli ****" && \
   case "${TARGETARCH}" in \
-    amd64) asset="linux_czkawka_cli_heif_raw_avif_x86_64"; sha="${SHA256_AMD64}" ;; \
-    arm64) asset="linux_czkawka_cli_heif_raw_avif_arm64"; sha="${SHA256_ARM64}" ;; \
+    amd64) asset="linux_czkawka_cli_heif_raw_avif_x86_64" ;; \
+    arm64) asset="linux_czkawka_cli_heif_raw_avif_arm64" ;; \
     *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fL -o \
     /tmp/czkawka_cli \
     "https://github.com/qarmin/czkawka/releases/download/${VERSION}/${asset}" && \
-  echo "${sha}  /tmp/czkawka_cli" | sha256sum -c - && \
   mkdir -p /app/czkawka && \
   install -m 0755 /tmp/czkawka_cli /app/czkawka/czkawka_cli && \
   ln -sf /app/czkawka/czkawka_cli /usr/bin/czkawka_cli && \

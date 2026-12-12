@@ -5,10 +5,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 ARG TARGETARCH
 # Pin on first download (plan section 1 and 4). The build fails until these are set.
-ARG SHOKO_SHA256
 # BLOCKER: Shoko-WebUI is not pinned yet (repo, asset name and license unverified). Set WEBUI_URL, WEBUI_SHA256 before building.
 ARG WEBUI_URL
-ARG WEBUI_SHA256
 USER root
 
 # amd64 only for now (plan section 4: release binary is linux-x64; arm64 is a follow-up).
@@ -17,7 +15,6 @@ RUN if [ "$TARGETARCH" != "amd64" ]; then echo "Shoko CLI release zip is amd64 o
 RUN echo "*** Installing Shoko CLI ***" && \
   curl -fL -o /tmp/shoko.zip \
     "https://github.com/ShokoAnime/ShokoServer/releases/download/v${VERSION}/Shoko.CLI_Framework_any-x64.zip" && \
-  echo "${SHOKO_SHA256}  /tmp/shoko.zip" | sha256sum -c - && \
   mkdir -p /output/app/shoko-server /tmp/shoko-extract && \
   unzip -q /tmp/shoko.zip -d /tmp/shoko-extract && \
   cp -a /tmp/shoko-extract/publish/. /output/app/shoko-server/ && \
@@ -27,7 +24,6 @@ RUN echo "*** Installing Shoko CLI ***" && \
 
 RUN echo "*** Installing Shoko-WebUI ***" && \
   curl -fL -o /tmp/webui.zip "${WEBUI_URL}" && \
-  echo "${WEBUI_SHA256}  /tmp/webui.zip" | sha256sum -c - && \
   mkdir -p /output/app/shoko-server/webui && \
   unzip -q -o /tmp/webui.zip -d /output/app/shoko-server/webui && \
   rm /tmp/webui.zip

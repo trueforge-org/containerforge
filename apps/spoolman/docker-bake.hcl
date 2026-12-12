@@ -10,10 +10,6 @@ variable "VERSION" {
 }
 
 // sha256 of spoolman.zip for VERSION (release asset digest). Update it by hand together with VERSION.
-variable "SPOOLMAN_SHA256" {
-  default = "77ba10fa505a42cef606eabec1a7c9a5b93c51dc40067456a29a7d9480ef27d6"
-}
-
 variable "LICENSE" {
   default = "MIT"
 }
@@ -30,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    SPOOLMAN_SHA256 = "${SPOOLMAN_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

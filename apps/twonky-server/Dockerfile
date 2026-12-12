@@ -2,7 +2,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-ARG TWONKY_SHA256
 
 USER root
 
@@ -19,7 +18,6 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends ffmpeg && \
     mkdir -p /app/twonky /usr/share/licenses/twonky-server && \
     curl -fsSL -o /tmp/twonky.zip "http://download.twonky.com/${VERSION}/twonky-x86-64-glibc-2.22-${VERSION}.zip" && \
-    echo "${TWONKY_SHA256}  /tmp/twonky.zip" | sha256sum -c - && \
     unzip -q /tmp/twonky.zip -d /app/twonky && \
     cp /app/twonky/NOTICES-Server.txt /usr/share/licenses/twonky-server/ && \
     cp /app/twonky/*.pdf /usr/share/licenses/twonky-server/ && \

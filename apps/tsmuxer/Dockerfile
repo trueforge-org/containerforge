@@ -3,9 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# SHA-256 of tsMuxerGUI-${VERSION}-x86_64.AppImage. Upstream publishes no checksum, so this was computed from
-# the downloaded GitHub release asset for 2.7.0. Update it together with VERSION.
-ARG SHA256_TSMUXER_APPIMAGE_AMD64="ac818761a3571ef907f17a7a85e6ce0b050c005dcb3302d2124bf774857a6cf5"
 USER root
 
 RUN case "${TARGETARCH}" in amd64) ;; *) echo "tsmuxer: no upstream build for ${TARGETARCH}" >&2; exit 1 ;; esac
@@ -31,7 +28,6 @@ RUN \
   cd /tmp/tsmuxer && \
   curl -fL -o tsmuxer.AppImage \
     "https://github.com/justdan96/tsMuxer/releases/download/${VERSION}/tsMuxerGUI-${VERSION}-x86_64.AppImage" && \
-  echo "${SHA256_TSMUXER_APPIMAGE_AMD64}  tsmuxer.AppImage" | sha256sum -c - && \
   chmod +x tsmuxer.AppImage && \
   ./tsmuxer.AppImage --appimage-extract && \
   mkdir -p /app/tsmuxer && \

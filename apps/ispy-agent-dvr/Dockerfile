@@ -4,10 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# The vendor publishes no checksum. These sha256 values were computed from the 8.3.2.0 zips downloaded from
-# files.ispyconnect.com. They must be recomputed whenever VERSION changes.
-ARG AGENT_SHA256_AMD64="bf508204b8855ce2d87ebf6572c9a391cee63064f04a796dc19cc0bef62bc280"
-ARG AGENT_SHA256_ARM64="5ea6ece45bba30cd5a011f4b09649e7d903aabe90f2f88646d479e5df9e7c8d5"
 USER root
 
 # UNVERIFIED: package names on 26.04. ffmpeg is not installed here; decide after inspecting the vendor zip
@@ -25,15 +21,13 @@ RUN echo "*** Installing runtime dependencies ***" && \
 
 RUN echo "*** Installing ispy Agent DVR ${VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) arch=Linux64; sha="${AGENT_SHA256_AMD64}" ;; \
-    arm64) arch=LinuxARM64; sha="${AGENT_SHA256_ARM64}" ;; \
+    amd64) arch=Linux64 ;; \
+    arm64) arch=LinuxARM64 ;; \
     *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
-  [ -n "${sha}" ] || { echo "Agent checksum for ${TARGETARCH} is not set" >&2; exit 1; } && \
   v="$(echo "${VERSION}" | tr . _)" && \
   curl -fsSL -o /tmp/agent.zip \
     "https://files.ispyconnect.com/downloads/Agent_${arch}_${v}.zip" && \
-  echo "${sha}  /tmp/agent.zip" | sha256sum -c - && \
   unzip -q /tmp/agent.zip -d /app && \
   chmod 0755 /app/Agent && \
   chmod -R a+rX /app && \

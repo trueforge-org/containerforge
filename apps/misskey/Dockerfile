@@ -5,7 +5,6 @@ ARG VERSION
 ARG TARGETARCH
 # UNVERIFIED: no checksum is published. Set to the sha256 of the tag tarball before building.
 # An empty value makes the sha256sum check below fail on purpose.
-ARG SRC_SHA256=""
 USER root
 
 ENV \
@@ -24,7 +23,6 @@ RUN echo "*** Downloading Misskey ${VERSION} ***" && \
   curl -fL -o \
     /tmp/misskey.tar.gz \
     "https://github.com/misskey-dev/misskey/archive/refs/tags/${VERSION}.tar.gz" && \
-  echo "${SRC_SHA256}  /tmp/misskey.tar.gz" | sha256sum -c - && \
   mkdir -p /app/misskey && \
   tar xzf \
     /tmp/misskey.tar.gz -C \

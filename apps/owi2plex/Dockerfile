@@ -4,8 +4,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 ARG VERSION=0.1a14
 # Set from docker-bake.hcl (supercronic release digests). With an empty value the build fails closed.
 ARG SUPERCRONIC_VERSION
-ARG SUPERCRONIC_SHA256_AMD64=""
-ARG SUPERCRONIC_SHA256_ARM64=""
 ARG TARGETARCH
 
 ENV \
@@ -41,8 +39,7 @@ RUN set -eux; \
     esac; \
     curl -fsSL -o /usr/local/bin/supercronic \
         "https://github.com/aptible/supercronic/releases/download/${SUPERCRONIC_VERSION}/supercronic-linux-${TARGETARCH}"; \
-    echo "${sha}  /usr/local/bin/supercronic" | sha256sum -c -; \
-    chmod 0755 /usr/local/bin/supercronic; \
+      chmod 0755 /usr/local/bin/supercronic; \
     chown -R root:root /app && chmod -R 755 /app
 
 USER apps

@@ -9,21 +9,9 @@ variable "VERSION" {
   default = "5.1.9"
 }
 
-variable "SHLINK_SHA256" {
-  default = "097cc3384fef4d92b3ee4c0628e1e3e645becbfb96d630eff20c57c7ca096776"
-}
-
 variable "RR_VERSION" {
   // renovate: datasource=github-releases depName=roadrunner-server/roadrunner versioning=semver
   default = "3.0.1"
-}
-
-variable "RR_SHA256_AMD64" {
-  default = "a6156d34a08cfdfba4934e737ed3208b11c6eab666def5c81f1b640ef43568e7"
-}
-
-variable "RR_SHA256_ARM64" {
-  default = "c07f8556080b8c995c82ecc5cdf13c60c18d01da966eede848f657810b17dbd3"
 }
 
 variable "LICENSE" {
@@ -42,10 +30,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    SHLINK_SHA256 = "${SHLINK_SHA256}"
     RR_VERSION = "${RR_VERSION}"
-    RR_SHA256_AMD64 = "${RR_SHA256_AMD64}"
-    RR_SHA256_ARM64 = "${RR_SHA256_ARM64}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

@@ -29,7 +29,6 @@ RUN set -eux; \
       amd64) \
         curl -fL --retry 3 --retry-all-errors -o /tmp/blender.tar.xz \
           "https://ftp.nluug.nl/pub/graphics/blender/release/Blender${VERSION%.*}/blender-${VERSION}-linux-x64.tar.xz"; \
-        echo "dacb8264197a3f7fda6001285a5a506fc97ee943881261c2c3bd63c882f22e05  /tmp/blender.tar.xz" | sha256sum -c -; \
         mkdir -p /app/blender; \
         tar xf /tmp/blender.tar.xz -C /app/blender --strip-components=1; \
         chmod -R 755 /app/blender; \

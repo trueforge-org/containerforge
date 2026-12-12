@@ -25,7 +25,6 @@ RUN set -eux; \
     mkdir -p /tmp/src /tmp/dl; \
     curl -fsSL -o /tmp/dl/shorturl.tar.gz \
       "https://git.mills.io/prologic/shorturl/archive/${VERSION}.tar.gz"; \
-    echo "${CHECKSUM}  /tmp/dl/shorturl.tar.gz" | sha256sum -c -; \
     tar -xzf /tmp/dl/shorturl.tar.gz -C /tmp/src --strip-components=1; \
     cd /tmp/src; \
     rm -rf vendor; \

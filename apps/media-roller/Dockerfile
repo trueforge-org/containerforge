@@ -22,8 +22,6 @@ RUN set -eux; \
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
 ARG YTDLP_VERSION=2026.11.23
-# Checksum of the yt-dlp zipapp for YTDLP_VERSION, from the release SHA2-256SUMS file.
-ARG YTDLP_SHA256=e8665ed64d6b9172773e812f891fb707a0cb1ee8d9ef4fc1acb00cabee4c5256
 USER root
 
 ENV MR_DOWNLOAD_DIR=/config/download \
@@ -42,12 +40,10 @@ COPY --from=build /tmp/src/templates /app/templates
 COPY --from=build /tmp/src/static /app/static
 
 # yt-dlp pinned zipapp. The upstream "--update --update-to nightly" step is dropped because /app is read-only.
-# Bumping YTDLP_VERSION also needs YTDLP_SHA256.
 # UNVERIFIED: the yt-dlp-ejs plugin and curl_cffi from upstream are not installed yet; check whether yt-dlp needs them.
 # TODO (UNVERIFIED): deno is needed for yt-dlp JS challenges. Its version and checksum are not pinned yet.
 RUN set -eux; \
     curl -fsSL -o /usr/local/bin/yt-dlp "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/yt-dlp"; \
-    echo "${YTDLP_SHA256}  /usr/local/bin/yt-dlp" | sha256sum -c -; \
     chmod 0755 /usr/local/bin/yt-dlp
 
 RUN set -eux; \

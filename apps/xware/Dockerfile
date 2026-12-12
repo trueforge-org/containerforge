@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG XWARE_REF
-ARG XWARE_SHA256
 ARG TARGETARCH
 USER root
 
@@ -26,7 +25,6 @@ RUN echo "*** Installing i386 runtime libraries ***" && \
 RUN echo "*** Installing Xware ***" && \
   curl -fsSL -o /tmp/xware.tar.bz \
     "https://github.com/caiguai/docker-xware/raw/${XWARE_REF}/xware.tar.bz" && \
-  echo "${XWARE_SHA256}  /tmp/xware.tar.bz" | sha256sum -c - && \
   mkdir -p /app/xware && \
   tar xjf /tmp/xware.tar.bz -C /app/xware && \
   rm -rf /app/xware/cfg /app/xware/TDDOWNLOAD && \

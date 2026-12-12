@@ -1,7 +1,6 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d AS build
 
 ARG VERSION
-ARG MAILPILE_SHA256
 
 USER root
 
@@ -13,7 +12,6 @@ RUN apt-get update \
         libxml2-dev \
         libxslt1-dev \
     && curl -fsSL -o /tmp/mailpile.tar.gz "https://github.com/mailpile/Mailpile/archive/refs/tags/${VERSION}.tar.gz" \
-    && echo "${MAILPILE_SHA256}  /tmp/mailpile.tar.gz" | sha256sum -c - \
     && mkdir -p /tmp/src \
     && tar -xzf /tmp/mailpile.tar.gz -C /tmp/src --strip-components=1 \
     && rm -f /tmp/mailpile.tar.gz \

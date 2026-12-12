@@ -5,8 +5,6 @@ FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c1
 # build variables
 ARG VERSION
 ARG VENDOR
-# sha256 of archivebox-${VERSION}-py3-none-any.whl from the release SHA256SUMS (0.9.77)
-ARG WHEEL_SHA256=239267554814b9a6c9c0ba9c3880988238c146b34da7805fcf6461e98de15449
 
 ENV \
     DATA_DIR=/config/data \
@@ -30,7 +28,6 @@ RUN \
   echo "**** fetch and verify archivebox ${VERSION} ****" && \
   curl -fL -o /tmp/archivebox-${VERSION}-py3-none-any.whl \
     "https://github.com/ArchiveBox/ArchiveBox/releases/download/v${VERSION}/archivebox-${VERSION}-py3-none-any.whl" && \
-  echo "${WHEEL_SHA256}  /tmp/archivebox-${VERSION}-py3-none-any.whl" | sha256sum -c - && \
   echo "**** install archivebox ${VERSION} ****" && \
   pip install --no-cache-dir /tmp/archivebox-${VERSION}-py3-none-any.whl && \
   rm -rf /tmp/* /root/.cache

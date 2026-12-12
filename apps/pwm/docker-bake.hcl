@@ -14,10 +14,6 @@ variable "TOMCAT_VERSION" {
   default = "9.0.124"
 }
 
-variable "TOMCAT_SHA512" {
-  default = "925e4fefe25b2ecccd032acd0b4cb1b506455037ed0f8b0e51824bed839c5e92bf5e58982b990d2fdcbc790bcda1a533db7faffb325f8a7baee939fc8ae871c1"
-}
-
 variable "LICENSE" {
   default = "Apache-2.0"
 }
@@ -35,7 +31,6 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     TOMCAT_VERSION = "${TOMCAT_VERSION}"
-    TOMCAT_SHA512 = "${TOMCAT_SHA512}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

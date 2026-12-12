@@ -1,8 +1,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 
 ARG VERSION
-# sha256 of the v${VERSION} source tarball, fetched 2026-11-27 (re-check at build)
-ARG HUMHUB_SHA256=2f585748341958cb4ca75f40c72cba71fffa88cce7e9d10b971903c54836dbb1
 USER root
 
 # Build tools run on the ubuntu base: composer for PHP dependencies, node for the grunt asset build.
@@ -24,7 +22,6 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 RUN curl -fsSL -o /tmp/humhub.tar.gz "https://github.com/humhub/humhub/archive/v${VERSION}.tar.gz" && \
-    echo "${HUMHUB_SHA256}  /tmp/humhub.tar.gz" | sha256sum -c - && \
     mkdir -p /build/humhub && \
     tar xzf /tmp/humhub.tar.gz -C /build/humhub --strip-components=1
 

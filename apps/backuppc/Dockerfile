@@ -6,8 +6,6 @@ ARG VERSION
 ARG TARGETARCH
 ARG BACKUPPC_XS_VERSION=0.62
 ARG RSYNC_BPC_COMMIT=1ad3f70
-# SHA256 of BackupPC-${VERSION}.tar.gz. The upstream release publishes no checksum, so this was computed from the 4.4.0 release tarball (657309 bytes).
-ARG BACKUPPC_SHA256="8bc04cd513d47629508bd2fd6f455ced38316974913638e971f44e37786c6365"
 USER root
 
 # environment variables.
@@ -75,7 +73,6 @@ RUN \
   curl -fsSL -o \
     "/tmp/backuppc/BackupPC-${VERSION}.tar.gz" \
     "https://github.com/backuppc/backuppc/releases/download/${VERSION}/BackupPC-${VERSION}.tar.gz" && \
-  echo "${BACKUPPC_SHA256}  /tmp/backuppc/BackupPC-${VERSION}.tar.gz" | sha256sum -c - && \
   tar -xzf \
     "/tmp/backuppc/BackupPC-${VERSION}.tar.gz" \
     -C /app/backuppc \

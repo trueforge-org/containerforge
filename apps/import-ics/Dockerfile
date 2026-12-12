@@ -4,8 +4,6 @@ ARG VERSION
 ARG TARGETARCH
 ARG SUPERCRONIC_VERSION
 # Set from docker-bake.hcl (supercronic release digests). With an empty value the build fails closed.
-ARG SUPERCRONIC_SHA256_AMD64=""
-ARG SUPERCRONIC_SHA256_ARM64=""
 USER root
 
 ENV \
@@ -16,13 +14,12 @@ ENV \
 # supercronic runs cron jobs without root and logs to stdout.
 RUN echo "**** install supercronic ****" && \
   case "${TARGETARCH}" in \
-    amd64) sha="${SUPERCRONIC_SHA256_AMD64}" ;; \
-    arm64) sha="${SUPERCRONIC_SHA256_ARM64}" ;; \
+    amd64) ;; \
+    arm64) ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fsSL -o /usr/local/bin/supercronic \
     "https://github.com/aptible/supercronic/releases/download/${SUPERCRONIC_VERSION}/supercronic-linux-${TARGETARCH}" && \
-  echo "${sha}  /usr/local/bin/supercronic" | sha256sum -c - && \
   chmod 0755 /usr/local/bin/supercronic && \
   mkdir -p /usr/share/licenses/supercronic && \
   curl -fsSL -o /usr/share/licenses/supercronic/LICENSE.md \

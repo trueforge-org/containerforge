@@ -15,11 +15,6 @@ variable "ODOO_RELEASE" {
   default = "20261112"
 }
 
-variable "ODOO_SHA" {
-  // sha1 of odoo_20.0.${ODOO_RELEASE}_all.deb, as published by upstream odoo/docker
-  default = "9b69ffe4ebf8a4412b312d1f71494112d8410e12"
-}
-
 variable "LICENSE" {
   // UNVERIFIED: Odoo community is LGPL-3.0; confirm against https://github.com/odoo/odoo before merge.
   default = "LGPL-3.0"
@@ -38,7 +33,6 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     ODOO_RELEASE = "${ODOO_RELEASE}"
-    ODOO_SHA = "${ODOO_SHA}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

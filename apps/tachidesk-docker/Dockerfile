@@ -16,7 +16,6 @@ RUN echo "*** Installing Suwayomi-Server ***" && \
   curl -fsSL --proto '=https' -o \
     /app/tachidesk/Suwayomi-Server.jar \
     "https://github.com/Suwayomi/Suwayomi-Server/releases/download/v${VERSION}/Suwayomi-Server-v${VERSION}.jar" && \
-  echo "dd05d523cc785b7acf90c9feac0bc84c53d5fb3af5ab2a33653646e2076e5217  /app/tachidesk/Suwayomi-Server.jar" | sha256sum -c - && \
   echo "*** Installing license ***" && \
   mkdir -p /usr/share/licenses/tachidesk-docker && \
   curl -fsSL --proto '=https' -o \

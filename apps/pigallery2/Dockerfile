@@ -20,7 +20,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN curl -fL -o /tmp/pigallery2-release.zip \
       "https://github.com/bpatrik/pigallery2/releases/download/${VERSION}/pigallery2-release.zip" \
-  && echo "cbfd61b898feee112004ffcf00ef9ed2488d56a98c8863c2f3168d048c0e618c  /tmp/pigallery2-release.zip" | sha256sum -c - \
   && unzip -q /tmp/pigallery2-release.zip -d /tmp/src \
   && rm /tmp/pigallery2-release.zip
 

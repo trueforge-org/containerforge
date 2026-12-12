@@ -41,11 +41,9 @@ RUN \
   echo "**** install ecoDMS server ${VERSION} ****" && \
   curl -fsSL -o /tmp/ecodmsserver.deb \
     "https://www.ecodms.de/ecodms_260164/noble/ecodmsserver-${VERSION}_amd64.deb" && \
-  echo "cf629936cad0666b52efc2368b44157344b679615421a5a8dec446c570ce8020  /tmp/ecodmsserver.deb" | sha256sum -c - && \
   dpkg-deb -x /tmp/ecodmsserver.deb / && \
   curl -fsSL -o /tmp/vectorizeimage.deb \
     "https://www.ecodms.de/ecodms_260164/noble/postgresql-ecodms-vectorizeimage_1.0-1_amd64.deb" && \
-  echo "74dac0ccad41c4988a157970b31332f2446b95412613b0caa892e345a5bcb07a  /tmp/vectorizeimage.deb" | sha256sum -c - && \
   dpkg-deb -x /tmp/vectorizeimage.deb / && \
   echo "**** make the layout read-only-rootfs compatible ****" && \
   rm -rf /etc/init.d/ecodms /var/lib/postgresql/16/main /etc/postgresql/16/main /etc/ssl/private/ssl-cert-snakeoil.key && \

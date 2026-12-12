@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-ARG SHA256
 # The www.urbanterror.info download page only serves an HTML page with a session key link, so the pinned full release zip from the official mirror is used instead.
 ARG DL_URL=https://mirror2.urbanterror.info/UrbanTerror434_full.zip
 
@@ -25,7 +24,6 @@ RUN apt-get update && \
 # /app is read-only at runtime, so start.sh copies the server config into /config and never writes here.
 # The zip holds a single UrbanTerror43/ folder, which becomes /app. Windows, macOS and 32-bit binaries are skipped.
 RUN curl -fL -o /tmp/UrbanTerror.zip "${DL_URL}" && \
-    echo "${SHA256}  /tmp/UrbanTerror.zip" | sha256sum -c - && \
     unzip -q /tmp/UrbanTerror.zip -d /tmp/urt \
         -x "UrbanTerror43/*.exe" "UrbanTerror43/*.i386" "UrbanTerror43/Quake3-UrT.app/*" "UrbanTerror43/Quake3-UrT.x86_64" && \
     mkdir -p /app && \

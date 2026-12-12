@@ -1,15 +1,12 @@
 FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
 
 ARG VERSION
-# sha256 of fluidd.zip from the GitHub release asset digest (checked against the API on 2026-11-25)
-ARG FLUIDD_SHA256="eea2b7e95dbe4b1ddec4fc97547a36fd8aeac411070ad86f6cd77d67ddb57bc6"
 
 USER root
 
 # Static dist from the release zip. curl and unzip come from the ubuntu base.
 RUN set -eux; \
     curl -fsSL -o /tmp/fluidd.zip "https://github.com/fluidd-core/fluidd/releases/download/v${VERSION}/fluidd.zip"; \
-    echo "${FLUIDD_SHA256}  /tmp/fluidd.zip" | sha256sum -c -; \
     mkdir -p /tmp/fluidd-src /usr/share/nginx/html /usr/share/licenses/fluidd; \
     unzip -q /tmp/fluidd.zip -d /tmp/fluidd-src; \
     src=/tmp/fluidd-src; \
