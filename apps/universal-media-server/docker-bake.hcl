@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=UniversalMediaServer/UniversalMediaServer versioning=loose
-  default = "15.9.0"
+  default = "15.10.0"
 }
 
 variable "LICENSE" {
