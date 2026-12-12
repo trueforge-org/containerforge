@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=paperless-ngx/paperless-ngx versioning=semver
-  default = "3.5.1"
+  default = "3.6.0"
 }
 
 variable "LICENSE" {
