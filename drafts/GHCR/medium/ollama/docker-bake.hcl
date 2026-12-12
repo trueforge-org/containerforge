@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=open-webui versioning=pep440
-  default = "0.13.5"
+  default = "0.14.0"
 }
 
 variable "LICENSE" {
