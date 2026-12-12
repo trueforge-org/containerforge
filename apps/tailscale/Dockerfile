@@ -1,6 +1,6 @@
-ARG VERSION=v1.104.7
+ARG VERSION=v1.106.5
 
-FROM tailscale/tailscale:${VERSION}@sha256:72c1e19e0aedca96b8533bbb0b4368564410ff20b17e53b804eb6c1f04a31be4 AS tailscale
+FROM tailscale/tailscale:${VERSION}@sha256:9119cc18a8d35d208f30dab95072c4311516c05f2419bc58b6f380008d10b387 AS tailscale
 FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 USER root
