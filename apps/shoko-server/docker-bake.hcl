@@ -15,7 +15,7 @@ variable "SHOKO_SHA256" {
 
 variable "WEBUI_VERSION" {
   // renovate: datasource=github-releases depName=ShokoAnime/Shoko-WebUI versioning=semver
-  default = "2.6.0"
+  default = "2.6.1"
 }
 
 variable "WEBUI_URL" {
