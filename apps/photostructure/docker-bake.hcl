@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=photostructure versioning=semver
-  default = "2026.10.3"
+  default = "2026.12.3"
 }
 
 variable "LICENSE" {
