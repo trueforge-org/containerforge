@@ -1,6 +1,6 @@
 
 # UNVERIFIED: no digest pinned for the .NET SDK image yet. Resolve it and pin it before merging.
-FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:aff8e56307cc2389d1b07d60a2d9512402361d445be6e24630e1edf89ae50bcd AS build
 
 ARG VERSION
 ARG TARGETARCH
