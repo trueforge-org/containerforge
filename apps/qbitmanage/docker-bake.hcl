@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=StuffAnThings/qbit_manage
-  default = "v4.15.0"
+  default = "v5.0.0"
 }
 
 variable "LICENSE" {
