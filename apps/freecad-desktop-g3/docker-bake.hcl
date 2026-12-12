@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=FreeCAD/FreeCAD versioning=loose
-  default = "1.1.4"
+  default = "26.3"
 }
 
 // sha256 of the AppImage files of VERSION, from the FreeCAD_<VERSION>-Linux-<arch>-py311.AppImage-SHA256.txt files published with the release. Update together with VERSION.
