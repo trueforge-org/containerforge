@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=gchq/CyberChef
-  default = "v11.6.0"
+  default = "v11.7.0"
 }
 
 variable "LICENSE" {
