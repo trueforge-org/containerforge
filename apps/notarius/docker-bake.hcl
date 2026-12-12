@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "TOMCAT_VERSION" {
   // renovate: datasource=maven depName=org.apache.tomcat:tomcat versioning=loose
-  default = "9.0.124"
+  default = "11.0.30"
 }
 
 variable "LICENSE" {

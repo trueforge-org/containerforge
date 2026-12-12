@@ -13,7 +13,7 @@ variable "VERSION" {
 // UNVERIFIED: renovate datasource for Tomcat 9 (maven artifact org.apache.tomcat:tomcat assumed).
 variable "TOMCAT_VERSION" {
   // renovate: datasource=maven depName=org.apache.tomcat:tomcat versioning=semver
-  default = "9.0.124"
+  default = "11.0.30"
 }
 
 variable "LICENSE" {
