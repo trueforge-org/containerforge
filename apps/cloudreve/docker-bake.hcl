@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=cloudreve/cloudreve versioning=semver
-  default = "4.19.1"
+  default = "4.20.0"
 }
 
 variable "LICENSE" {
