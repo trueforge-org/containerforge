@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=cloudcmd versioning=semver
-  default = "19.25.3"
+  default = "19.25.4"
 }
 
 variable "LICENSE" {
