@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=shlinkio/shlink versioning=semver
-  default = "5.1.9"
+  default = "5.2.0"
 }
 
 variable "SHLINK_SHA256" {
