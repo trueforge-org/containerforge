@@ -1,5 +1,5 @@
 # Build stage: produce the bridge CLI binaries for the target architecture
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -50,7 +50,7 @@ RUN set -eux; \
     rm -rf /tmp/build/deb /tmp/build/src /tmp/go-cache /tmp/go
 
 # Final stage: runtime with the keychain tools the bridge needs
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 USER root
 

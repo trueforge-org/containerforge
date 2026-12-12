@@ -1,7 +1,7 @@
 # Backend (Spring Boot, Java 27) and frontend (React, Node 24) are built from two repos.
 # Source tarballs are fetched with ADD and unpacked with tar, since ADD does not extract remote archives.
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS backend-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS backend-build
 ARG BACKEND_REF
 ARG TARGETARCH
 USER root
@@ -28,7 +28,7 @@ RUN mvn clean package -DskipTests -Dmaven.repo.local=/tmp/m2 \
 
 # UNVERIFIED: pin the node:24 image digest at implementation time (no ContainerForge Node 24 base)
 # The trueforge ubuntu base ships node and git, so node: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS frontend-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS frontend-build
 ARG VERSION
 USER root
 ENV COREPACK_ENABLE_STRICT=0 NODE_OPTIONS=--max-old-space-size=4096 YARN_CACHE_FOLDER=/tmp/yarn COREPACK_HOME=/tmp/corepack
@@ -46,7 +46,7 @@ RUN npm install -g --force corepack@latest && \
 # Leave a <base> placeholder for the nginx sub_filter
 RUN sed -i -E 's|<base [^>]*>||; s|<head>|<head><base>|' packages/webapp/dist/index.html
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 ARG TARGETARCH
 USER root
 # nginx is not in the base image. Unpinned, so record the installed version in the PR.

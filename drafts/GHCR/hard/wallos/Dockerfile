@@ -1,7 +1,7 @@
 # Draft from plan.md (wallos). Not built or tested. UNVERIFIED items are marked.
 # Upstream is PHP 8.3 on Alpine. Ubuntu 26.04 ships PHP 8.5 and has no php8.3-fpm (plan section 10).
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 
 ARG VERSION
 # Record the sha256 of the release source archive at build time. No upstream checksum is published.
@@ -19,7 +19,7 @@ RUN echo "*** Fetching Wallos source ***" && \
   rm -f /tmp/wallos.tar.gz
 
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 USER root
 # UNVERIFIED: package names on 26.04 (php8.5-*). Upstream uses PHP 8.3.
