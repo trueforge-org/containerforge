@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python:3.15.2 AS buildstage
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS buildstage
 
 # set version label
 ARG VERSION
@@ -14,7 +14,7 @@ RUN \
   rm -rf /tmp/npm
 
 ############## runtime stage ##############
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 # set version label
 ARG VERSION

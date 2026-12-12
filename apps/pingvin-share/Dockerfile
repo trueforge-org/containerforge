@@ -2,7 +2,7 @@
 # so node: is not needed; the ubuntu base's node is used for both build and runtime.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS node22
 
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION=1.13.0
 
@@ -40,7 +40,7 @@ RUN cd /tmp/src/frontend \
  && rm -rf /tmp/npm
 
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 ARG VERSION=1.13.0
 

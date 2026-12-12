@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -58,7 +58,7 @@ RUN echo "*** Installing TwitchDownloaderCLI ${TD_VERSION} ***" && \
 # TODO: the ttv-lol Streamlink plugin (docker/fetch-ttv-lol.sh) is not added. It downloads an unpinned "latest" with no checksum.
 # TODO: the Node/Yarn builds of server and client-vue are not written yet. Add them once the zip layout is confirmed.
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 USER root
 

@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python:3.15.2 AS buildstage
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS buildstage
 
 # build variables
 ARG VERSION
@@ -39,7 +39,7 @@ RUN \
   cp -r node_modules/.prisma /tmp/out/muse/node_modules/
 
 ############## runtime stage ##############
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 # set version label
 ARG VERSION

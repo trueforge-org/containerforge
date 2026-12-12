@@ -1,5 +1,5 @@
 # UNVERIFIED: the Node major in python:3.15.2 must be 24 or newer (upstream uses node:24-alpine)
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION
 
@@ -31,7 +31,7 @@ RUN set -eux; \
     yarn install --production --frozen-lockfile --network-timeout 600000; \
     yarn cache clean
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 ARG VERSION
 

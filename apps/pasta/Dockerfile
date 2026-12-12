@@ -1,6 +1,6 @@
 
 # Build stage: build the frontend and install dependencies from the upstream tag.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 # upstream release tag (3.0.0, GPL-3.0)
 ARG VERSION
@@ -22,7 +22,7 @@ RUN npm ci \
  && npm prune --omit=dev
 
 # Runtime stage
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 USER root
 

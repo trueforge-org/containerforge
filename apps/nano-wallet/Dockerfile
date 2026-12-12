@@ -1,7 +1,7 @@
 # build stage: Vue CLI build of the wallet
 # node-sass 4 cannot compile here (node-gyp needs python2, and the base only has python3), so it is swapped for dart-sass,
 # which sass-loader 8 picks up automatically. webpack 4 needs the legacy OpenSSL provider on Node 17+.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION
 

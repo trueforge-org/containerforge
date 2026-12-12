@@ -1,7 +1,7 @@
 
 # Build stage: fetch the upstream source at the tag and build client and server.
 # UNVERIFIED: the upstream Dockerfile is Alpine (musl) and runs as root. This is a rewrite of the install steps for the ubuntu-based python image.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -61,7 +61,7 @@ RUN \
     /var/lib/apt/lists/*
 
 ############## runtime stage ##############
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.2@sha256:443ed2e5cca6924794123905cb599a265ba830677d9e8391655a171002f4d573
 
 ARG VERSION
 ARG TARGETARCH

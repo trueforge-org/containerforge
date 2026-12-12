@@ -1,6 +1,6 @@
 # Python 3.15 is not supported by the pinned archivebox dependencies (abxpkg, abx-plugins and abx-dl
 # require <3.15), so use the 3.14 base that other apps in this repo already use.
-FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 # build variables
 ARG VERSION
