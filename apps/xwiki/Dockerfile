@@ -56,7 +56,7 @@ RUN set -eux; \
     rm -f /tmp/dl/libreoffice.tar.gz
 
 # Final stage: JRE 25 base, as upstream runs on tomcat:10-jre25.
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:3db5983d5bd504865ac842efb282bcbdbd286adbc116fc18645ec3c433eba44a
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:e02c02aba0089de05f9edda42f47f6c082aa46a0f3c25bd8b5e743034048a021
 
 ENV CATALINA_HOME=/usr/local/tomcat \
     CATALINA_TMPDIR=/tmp/xwiki-tmp \

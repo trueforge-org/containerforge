@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:3db5983d5bd504865ac842efb282bcbdbd286adbc116fc18645ec3c433eba44a
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:e02c02aba0089de05f9edda42f47f6c082aa46a0f3c25bd8b5e743034048a021
 
 ARG VERSION=v3.5.0
 # sha256 of Stirling-PDF.jar for ${VERSION} (GitHub release asset digest).
