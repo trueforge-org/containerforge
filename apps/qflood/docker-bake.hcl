@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "FLOOD_VERSION" {
   // renovate: datasource=github-releases depName=jesec/flood
-  default = "4.16.5"
+  default = "4.17.0"
 }
 
 variable "LICENSE" {
