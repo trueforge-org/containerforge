@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Mintplex-Labs/anything-llm versioning=semver
-  default = "1.20.0"
+  default = "1.21.0"
 }
 
 variable "LICENSE" {
