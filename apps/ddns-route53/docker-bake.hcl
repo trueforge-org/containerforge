@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=crazy-max/ddns-route53
-  default = "2.16.1"
+  default = "3.0.0"
 }
 
 variable "LICENSE" {
