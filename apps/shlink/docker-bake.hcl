@@ -15,7 +15,7 @@ variable "SHLINK_SHA256" {
 
 variable "RR_VERSION" {
   // renovate: datasource=github-releases depName=roadrunner-server/roadrunner versioning=semver
-  default = "3.0.1"
+  default = "3.4.0"
 }
 
 variable "RR_SHA256_AMD64" {
