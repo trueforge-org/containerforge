@@ -136,7 +136,7 @@ ENV buildxVersion=0.39.1
 # renovate: datasource=github-releases depName=docker/compose
 ENV composeVersion=5.8.1
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ENV hadolintVersion=2.15.1
+ENV hadolintVersion=2.16.1
 # renovate: datasource=github-releases depName=google/go-containerregistry
 ENV craneVersion=0.22.1
 # renovate: datasource=github-releases depName=sigstore/cosign
