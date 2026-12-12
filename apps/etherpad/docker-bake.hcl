@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ether/etherpad versioning=semver
-  default = "3.3.22"
+  default = "3.3.26"
 }
 
 variable "LICENSE" {
