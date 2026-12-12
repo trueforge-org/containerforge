@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=doublecmd/doublecmd versioning=semver
-  default = "1.2.11"
+  default = "1.2.12"
 }
 
 variable "LICENSE" {
