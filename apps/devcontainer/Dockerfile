@@ -102,7 +102,7 @@ ENV talosctlVersion=1.14.8
 # renovate: datasource=github-releases depName=budimanjojo/talhelper
 ENV talhelperVersion=3.1.17
 # renovate: datasource=github-releases depName=helmfile/helmfile
-ENV helmfileVersion=1.8.7
+ENV helmfileVersion=1.9.0
 # renovate: datasource=github-releases depName=kubecolor/kubecolor
 ENV kubecolorVersion=0.9.0
 # renovate: datasource=github-releases depName=kubernetes-sigs/krew
