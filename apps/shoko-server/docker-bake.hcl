@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ShokoAnime/ShokoServer versioning=semver
-  default = "5.3.3"
+  default = "6.0.1"
 }
 
 variable "SHOKO_SHA256" {
