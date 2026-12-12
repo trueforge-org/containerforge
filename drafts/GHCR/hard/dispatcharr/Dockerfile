@@ -1,6 +1,6 @@
 # Unresolved (see plan.md "Fix attempt"): not built or run; the upstream log collector, comskip,
 # the custom Dispatcharr ffmpeg build and the USE_LEGACY_NUMPY switch are not carried over.
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 ARG TARGETARCH

@@ -2,7 +2,7 @@
 # UNVERIFIED: the upstream Dockerfile builds on alpine (musl). This draft builds on glibc, so the native sqlite3 module is rebuilt here.
 # The python base ships Node v26, but the tag pins engines.node exactly, and Adonis refuses to build on any other version.
 # The exact Node from the tag's engines.node is therefore installed in both stages under /opt/node.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 ARG SOURCE_SHA256
@@ -70,7 +70,7 @@ RUN git clone --depth 1 --branch main https://github.com/ferdium/ferdium-recipes
     chown -R apps:apps /app/recipes-seed
 
 # ---------------------------------------------------------------------------
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 USER root
 WORKDIR /app

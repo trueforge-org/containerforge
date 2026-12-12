@@ -2,7 +2,7 @@
 # Build stage: Python backend venv and Nuxt web frontend.
 # Baserow requires Python ==3.14.*, so the backend venv uses a uv-managed CPython 3.14 (it ships Python.h for
 # sdist-only wheels such as netifaces) installed under /app/baserow/python and copied to the runtime stage.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 USER root
@@ -35,7 +35,7 @@ RUN echo "*** Building Baserow ${VERSION} ***" && \
 
 # Runtime stage. Caddy comes from the sibling caddy image (binary at /app/caddy there).
 # UNVERIFIED: no digest pinned for the caddy image. Pin it before merging.
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 USER root
