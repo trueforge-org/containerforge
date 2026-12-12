@@ -9,7 +9,7 @@ ARG BUILDER_IMAGE=hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-ubuntu-ja
 
 # Node 18.16.0 (.tool-versions of the 0.7.36 tag), taken from the official node image; yarn 1.x is installed via npm.
 # The trueforge ubuntu base ships node, so node: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS node
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS node
 
 FROM ${BUILDER_IMAGE} AS builder
 
@@ -59,7 +59,7 @@ RUN \
   mix compile && \
   mix release
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 # set version label
 ARG VERSION

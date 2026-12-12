@@ -1,6 +1,6 @@
 
 # Source: the upstream release has no binary assets, so the tag archive is fetched once and shared by both build stages.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS src
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS src
 ARG VERSION
 USER root
 RUN echo "*** Fetching Hasty Paste source ***" && \
@@ -27,7 +27,7 @@ RUN npm install -g --force corepack@latest && \
 
 # Go build (upstream go-build stage). Static binary, so the alpine build image is not shipped.
 # The trueforge ubuntu base ships go and git, so golang: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76 AS go-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS go-build
 ARG TARGETOS
 ARG TARGETARCH
 USER root
@@ -41,7 +41,7 @@ RUN mkdir -p /out && \
   go tool templ generate && \
   CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -o /out/hasty-paste .
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 USER root
 

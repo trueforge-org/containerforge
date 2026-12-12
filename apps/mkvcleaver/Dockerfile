@@ -3,7 +3,7 @@
 
 FROM jlesage/mkvcleaver:v26.11.2@sha256:b021b93269019be70dc301f626e9aac179be9261eab7c49e4a94cb1caab020b8 AS mkvcleaver-src
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
 

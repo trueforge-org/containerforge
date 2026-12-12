@@ -1,7 +1,7 @@
 
 # steamcmd is not published as a base image (ghcr.io/trueforge-org/steamcmd:20180105-5build1 is not found).
 # Build on the ubuntu base instead and install steamcmd the same way apps/steamcmd does.
-FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:ece8b52b33ca016ef131e8a3b28e4bc692bd4c8ee25a2ff44d6a37a916ab7d76
+FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
 USER root
