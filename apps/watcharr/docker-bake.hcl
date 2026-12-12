@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=sbondCo/Watcharr versioning=semver
-  default = "4.4.0"
+  default = "4.5.1"
 }
 
 variable "LICENSE" {
