@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=monero-project/monero versioning=loose
-  default = "0.18.5.4"
+  default = "0.18.5.5"
 }
 
 variable "MONERO_SHA256_AMD64" {
