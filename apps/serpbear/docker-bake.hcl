@@ -15,7 +15,7 @@ variable "SERPBEAR_SHA256" {
 
 variable "NODE_VERSION" {
   // renovate: datasource=node-version depName=node versioning=semver
-  default = "24.22.3"
+  default = "24.24.0"
 }
 
 variable "NODE_SHA256_X64" {
