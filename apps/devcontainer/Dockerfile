@@ -96,7 +96,7 @@ ENV clustertoolVersion=5.0.0
 
 ### Cluster maintenance tools
 # renovate: datasource=github-releases depName=fluxcd/flux2
-ENV fluxVersion=2.10.1
+ENV fluxVersion=2.10.2
 # renovate: datasource=github-releases depName=siderolabs/talos
 ENV talosctlVersion=1.14.8
 # renovate: datasource=github-releases depName=budimanjojo/talhelper
