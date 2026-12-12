@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // UNVERIFIED: no application release exists upstream. This is the wrapper image tag.
   // renovate: datasource=docker depName=ghcr.io/galexrt/jts3servermod versioning=loose
-  default = "v20240301-172535-248"
+  default = "v20240801-124343-370"
 }
 
 // UNVERIFIED: the wrapper license. The license of the vendor zip is not confirmed.
