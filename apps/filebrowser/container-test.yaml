@@ -6,3 +6,5 @@ http:
 filePaths:
 - /app/filebrowser
 - /defaults/config.yaml
+- /usr/local/bin/ffmpeg
+- /usr/local/bin/ffprobe
