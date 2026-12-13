@@ -9,7 +9,7 @@ ENV FILEBROWSER_CONFIG=/config/config.yaml
 
 RUN set -eux; \
   apt-get update; \
-  apt-get install -y --no-install-recommends ffmpeg=7:8.0.1-3ubuntu2; \
+  apt-get install -y --no-install-recommends ffmpeg; \
   rm -rf /var/lib/apt/lists/*; \
   base="https://github.com/gtsteffaniak/filebrowser/releases/download/v${VERSION}-stable"; \
   curl -fsSL -o /app/filebrowser "${base}/linux-${TARGETARCH}-filebrowser"; \
