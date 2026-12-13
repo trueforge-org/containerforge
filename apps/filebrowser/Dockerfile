@@ -6,16 +6,16 @@ USER root
 
 ENV HOME=/config
 ENV FILEBROWSER_CONFIG=/config/config.yaml
-ENV FILEBROWSER_FFMPEG_PATH=/usr/local/bin/
 
 RUN set -eux; \
+  apt-get update; \
+  apt-get install -y --no-install-recommends ffmpeg=7:8.0.1-3ubuntu2; \
+  rm -rf /var/lib/apt/lists/*; \
   base="https://github.com/gtsteffaniak/filebrowser/releases/download/v${VERSION}-stable"; \
   curl -fsSL -o /app/filebrowser "${base}/linux-${TARGETARCH}-filebrowser"; \
   chmod 755 /app/filebrowser; \
   chown apps:apps /app/filebrowser; \
   rm -rf /tmp/*
-
-COPY --from=gtstef/ffmpeg:9.1@sha256:fe92210333de5ed8bebc995b711c1e3897b86f6b665f352de290261dc21b4ed5 /ffmpeg /ffprobe /usr/local/bin/
 
 USER apps
 COPY --chmod=0755 . /
