@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=advplyr/audiobookshelf versioning=semver
-  default = "2.38.0"
+  default = "2.39.0"
 }
 
 variable "LICENSE" {
