@@ -3,11 +3,10 @@ set -euo pipefail
 
 mkdir -p /config
 
-# Seed the settings once. Never overwrite existing user state.
-if [ ! -f /config/settings.json ]; then
-  cp /defaults/settings.json /config/settings.json
+# Seed the config once. Never overwrite existing user state.
+if [ ! -f /config/config.yaml ]; then
+  cp /defaults/config.yaml /config/config.yaml
 fi
 
-cd /app
-# FB_PORT and FB_ADDRESS are read by filebrowser itself (viper FB_ prefix).
-exec /app/filebrowser --config /config/settings.json "$@"
+cd /config
+exec /app/filebrowser --config /config/config.yaml "$@"

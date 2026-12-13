@@ -5,16 +5,13 @@ ARG TARGETARCH
 USER root
 
 ENV HOME=/config
+ENV FILEBROWSER_CONFIG=/config/config.yaml
 
 RUN set -eux; \
-  mkdir -p /usr/share/licenses/filebrowser; \
-  base="https://github.com/filebrowser/filebrowser/releases/download/v${VERSION}"; \
-  curl -fsSL -o "/tmp/linux-${TARGETARCH}-filebrowser.tar.gz" "${base}/linux-${TARGETARCH}-filebrowser.tar.gz"; \
-  curl -fsSL -o /tmp/checksums.txt "${base}/filebrowser_${VERSION}_checksums.txt"; \
-  (cd /tmp && grep " linux-${TARGETARCH}-filebrowser.tar.gz\$" checksums.txt | sha256sum -c -); \
-  tar -xzf "/tmp/linux-${TARGETARCH}-filebrowser.tar.gz" -C /app filebrowser; \
-  tar -xzf "/tmp/linux-${TARGETARCH}-filebrowser.tar.gz" -C /usr/share/licenses/filebrowser LICENSE README.md; \
-  chown -R apps:apps /app; chmod -R 755 /app; \
+  base="https://github.com/gtsteffaniak/filebrowser/releases/download/v${VERSION}-stable"; \
+  curl -fsSL -o /app/filebrowser "${base}/linux-${TARGETARCH}-filebrowser"; \
+  chmod 755 /app/filebrowser; \
+  chown apps:apps /app/filebrowser; \
   rm -rf /tmp/*
 
 USER apps

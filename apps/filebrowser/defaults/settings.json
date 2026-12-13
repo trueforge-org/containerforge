@@ -1,8 +1,0 @@
-{
-  "port": 8080,
-  "baseURL": "",
-  "address": "0.0.0.0",
-  "log": "stdout",
-  "database": "/config/filebrowser.db",
-  "root": "/data"
-}

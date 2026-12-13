@@ -5,4 +5,4 @@ http:
   path: /health
 filePaths:
 - /app/filebrowser
-- /defaults/settings.json
+- /defaults/config.yaml
