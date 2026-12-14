@@ -52,11 +52,11 @@ const ROW_SCHEMA = {
 phase('Discover')
 const found = await agent(
   `In /workspaces/containers, list every folder under porting/. For each one, decide whether it already has a PR:
-- run \`gh pr list --state open --search "<app> in:title" --json number,title,headRefName,isDraft\` and treat a PR whose title is \`feat(<app>): add <app> image\` (or clearly adds that app) as existing;
+- run \`gh pr list --state open --head porting-add-<app> --json number,title,headRefName,isDraft\` and treat any PR it returns as existing;
 - if apps/<app>/ already exists on origin/main, put it in "skipped" with reason "apps/<app> already exists on main".
 ${opts.apps ? `Only consider these folders: ${JSON.stringify(opts.apps)}.` : ''}
 Read only. Change nothing. Return the folders without a PR in "missing".`,
-  { label: 'discover porting folders', phase: 'Discover', schema: DISCOVER_SCHEMA, effort: 'low' },
+  { label: 'discover porting folders', phase: 'Discover', schema: DISCOVER_SCHEMA, effort: 'low', model: 'haiku' },
 )
 
 let todo = found.missing
@@ -72,11 +72,11 @@ const created = await pipeline(todo, app =>
     `Create the draft PR for porting/${app}, following step 0 ("Create missing draft PRs from porting/") of the fix loop in ${DOC}. Read that section first and follow it exactly.
 
 You are in your own git worktree. Start from a fresh origin/main:
-  git fetch origin && git switch -c add-${app} origin/main
+  git fetch origin && git switch -c porting-add-${app} origin/main
 Then move the folder with \`git mv porting/${app} apps/${app}\`. Read draft.md, plan.md and urls.txt for the PR description, then remove them from apps/${app}. Commit \`feat(${app}): add ${app} image\`, push, and open the PR with \`gh pr create --draft --base main\`. Fill in .github/PULL_REQUEST_TEMPLATE.md, put "🤖 This PR is AI generated." in its Notes section, and leave "Built container locally" unchecked.
 
 Do not fix, build or test the app. Do not edit ${DOC}. If a PR for this app already exists, return its number and do nothing else. On failure, return the error.`,
-    { label: `draft PR ${app}`, phase: 'Create', schema: ROW_SCHEMA, isolation: 'worktree' },
+    { label: `draft PR ${app}`, phase: 'Create', schema: ROW_SCHEMA, isolation: 'worktree', model: 'haiku' },
   ).then(r => r, e => ({ app, error: String(e && e.message || e) })),
 )
 
@@ -91,7 +91,7 @@ ${JSON.stringify(ok, null, 2)}
 Row format: | #<pr> | <app> | Draft PR created from porting/ (head <short sha>, YYYY-MM-DD). No CI result yet. |
 Skip a PR that already has a row anywhere in the file. Update the "new" count at the top so it equals the rows in that section.
 If the current branch is not main, stop and return an error. Pull first (git pull --ff-only), then commit only ${DOC} with "docs: update open PR CI status" and push to origin main.`,
-    { label: 'record new PRs', phase: 'Record', effort: 'low' },
+    { label: 'record new PRs', phase: 'Record', effort: 'low', model: 'haiku' },
   )
 }
 

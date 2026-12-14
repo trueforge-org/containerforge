@@ -2,7 +2,7 @@
 
 > **"Execute docs/open-pr-ci-status.md"** (or "run", "work through" or "process" this file) means: run the [Fix loop](#fix-loop) below from start to finish. Do step 0 first (create the missing draft PRs from `porting/`), then work through every PR in the listed section order. Follow every rule in that section, keep this file up to date as you go, and stop only when every PR has a final state. In Claude Code, run [docs/workflows/ci-fix-loop.js](workflows/ci-fix-loop.js) as a workflow for this. Without workflows, use the same structure by hand: subagents, each in its own worktree.
 
-Generated from `gh pr list --state open`. Status is based on the check runs and status contexts attached to each PR's head commit. Successful PRs were then checked against their Test job logs and the app's `container-test.yaml`.
+Generated from `gh pr list --state open`, limited to PRs whose branch starts with `porting-add-`: the PRs that move a container from `porting/` to `apps/` (see [Which PRs to work on](#fix-loop)). Status is based on the check runs and status contexts attached to each PR's head commit. Successful PRs were then checked against their Test job logs and the app's `container-test.yaml`.
 
 | Status | Count |
 | --- | --- |
@@ -67,11 +67,20 @@ An agent pointed at this file runs this loop without further instructions.
 
 The workflows follow this file. When you change the loop, change it here, and update the scripts only when a step or argument changes.
 
-**Which PRs to work on.** Before you start the loop, make sure that every folder under `porting/` has an open PR, either draft or ready. Create the missing ones as described in step 0 below. Then take the PRs in this file in this order: `new`, `retry`, `failed - build`, `failed - run`, `failed - test`, `failed - lint`, `failed - plan`, `failed - unclear`, `failed - transient`, `still going`. Add any open `feat(<app>): add <app> image` PR that has no row in this file to `new`. Find them with `gh pr list --state open --search "add in:title" --json number,title,headRefName,isDraft`.
+**Which PRs to work on.** Before you start the loop, make sure that every folder under `porting/` has an open PR, either draft or ready. Create the missing ones as described in step 0 below. Then take the PRs in this file in this order: `new`, `retry`, `failed - build`, `failed - run`, `failed - test`, `failed - lint`, `failed - plan`, `failed - unclear`, `failed - transient`, `still going`. Add any open in-scope PR that has no row in this file to `new`.
+
+**Only `porting-add-` PRs are in scope.** A PR that moves a container from `porting/` to `apps/` uses the branch `porting-add-<app>` (step 0 creates it). That prefix is the filter. List the in-scope PRs with:
+
+```sh
+gh pr list --state open --limit 500 --json number,title,headRefName,isDraft --jq '.[] | select(.headRefName | startswith("porting-add-"))'
+```
+
+Ignore every other open PR, whatever its title: Renovate updates, fixes and features for existing apps, and docs, CI, instruction or `chore` PRs. Do not add rows for them, and do not check out, fix, rerun, comment on or mark them ready. If such a PR has a row in this file, remove the row and fix the counts.
 
 **Rules.**
 
 - **Agents and worktrees do the work, never the main thread.** The main thread only coordinates: it reads this file, picks the next PR, starts an agent for it, checks the result and records it. Every real step runs in a subagent, in its own git worktree (`isolation: "worktree"` for the Agent tool, or `git worktree add` by hand): creating a draft PR, checking out a PR branch, reading CI logs, building, running, verifying, committing, pushing and waiting for CI. Never check out a PR branch or build in the main checkout. Test, lint and validation runs go to `haiku-triage`. The workflows in [docs/workflows/](workflows/) already work this way, and are the preferred way to run the loop.
+- **Use Haiku as much as reasonably possible.** Give mechanical agents `model: "haiku"`: syncing this file, recording rows, finding `porting/` folders and creating draft PRs. Inside a PR, hand work to the Haiku agents: `haiku-triage` for CI logs and every test, lint and validation run, `haiku-lookup` for read-only questions, and `haiku-drafter` for commit and PR text. Use a bigger model only for the work that needs judgement: finding the root cause of a failure and fixing the app.
 - **Only this file is committed directly to `main`.** Every other change goes to a PR branch: app fixes, `porting/` moves, instruction, workflow and CI changes. Never push anything else to `main`, and never put this file in a PR branch.
 - Work on one PR and one `apps/<app>/` at a time, and finish it before you start the next.
 - Before you edit anything, read [AGENTS.md](../AGENTS.md), [copilot-instructions.md](../.github/copilot-instructions.md) and the matching files in [.github/instructions/](../.github/instructions/). [build-test-protocol.instructions.md](../.github/instructions/build-test-protocol.instructions.md) wins if it and this file disagree.
@@ -95,24 +104,25 @@ export DOCKER_CONTEXT=remote
 
 ### 0. Create missing draft PRs from `porting/`
 
-For each folder `porting/<app>/`, look for a PR that already covers it:
+For each folder `porting/<app>/`, look for a PR that already covers it, by its branch name:
 
 ```sh
-gh pr list --state open --search "<app> in:title" --json number,title,headRefName,isDraft
+gh pr list --state open --head porting-add-<app> --json number,title,headRefName,isDraft
 ```
 
 If there is none, create a draft PR. Creating it includes moving the folder from `porting/` to `apps/` in the same PR:
 
 ```sh
 git switch main && git pull --ff-only
-git switch -c add-<app>
+git switch -c porting-add-<app>
 git mv porting/<app> apps/<app>
 git rm -q apps/<app>/draft.md apps/<app>/plan.md apps/<app>/urls.txt   # porting notes, not app files
 git commit -m "feat(<app>): add <app> image"
-git push -u origin add-<app>
+git push -u origin porting-add-<app>
 gh pr create --draft --base main --title "feat(<app>): add <app> image" --body-file <filled-in template>
 ```
 
+- Always name the branch `porting-add-<app>`. The loop finds its PRs only by that prefix, so a PR on any other branch is ignored.
 - Read `draft.md`, `plan.md` and `urls.txt` before you remove them. Use them for the PR description: what the app is, its upstream source, and the open questions.
 - Fill in [PULL_REQUEST_TEMPLATE.md](../.github/PULL_REQUEST_TEMPLATE.md), and put `🤖 This PR is AI generated.` in its Notes section. Do not check "Built container locally" yet.
 - Do not fix the app in this commit. Fixes come in the loop, as separate commits.
@@ -213,7 +223,7 @@ This file is the shared state of the loop. Update it as you go, not at the end, 
 
 | Event | Move the row to |
 | --- | --- |
-| Draft PR created in step 0, or open PR without a row found | `new` |
+| Draft PR created in step 0, or in-scope open PR without a row found | `new` |
 | CI logs read in step 2 | the matching `failed - *` section, or `failed - transient` for infra noise |
 | Fix pushed in step 7, or rerun started | `retry` |
 | CI still running when you check | `still going` |

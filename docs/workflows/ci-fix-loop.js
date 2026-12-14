@@ -1,6 +1,6 @@
 export const meta = {
   name: 'ci-fix-loop',
-  description: 'Run the fix loop from docs/open-pr-ci-status.md over open app PRs, one PR at a time, updating the status file after each',
+  description: 'Run the fix loop from docs/open-pr-ci-status.md over open PRs that add an app from porting/, one PR at a time, updating the status file after each',
   whenToUse: 'To fetch CI, read logs, build and run on the remote Docker host, verify, commit, push and wait for CI for every open app PR.',
   phases: [
     { title: 'Porting', detail: 'create missing draft PRs (porting-draft-prs)' },
@@ -72,13 +72,14 @@ phase('Refresh')
 const refreshed = await agent(
   `In /workspaces/containers on branch main, bring ${DOC} in line with GitHub, following "Keeping this file up to date" in that file:
 - git pull --ff-only first. If the branch is not main, stop and return an empty work list.
-- Add a row to "new" for every open \`feat(<app>): add <app> image\` PR without a row (gh pr list --state open).
+- Only PRs whose head branch starts with \`porting-add-\` are in scope. List them with: gh pr list --state open --limit 500 --json number,title,headRefName,isDraft --jq '.[] | select(.headRefName | startswith("porting-add-"))'
+- Add a row to "new" for every in-scope PR without a row. Ignore every other PR, whatever its title: never add it to the work list, and remove any row it has in ${DOC}.
 - Move rows of PRs that were merged or closed to merged / closed (duplicate) / closed (not merged).
 - Fix the counts at the top. Commit only ${DOC} with "docs: update open PR CI status" and push, if anything changed.
 Then return the work list: every PR that is not in a final state, in the section order given under "Which PRs to work on" in ${DOC}.
 ${opts.prs ? `Return only these PRs, in this order: ${JSON.stringify(opts.prs)}.` : ''}
 Do not fix, build or test anything.`,
-  { label: 'refresh status file', phase: 'Refresh', schema: WORK_SCHEMA, effort: 'low' },
+  { label: 'refresh status file', phase: 'Refresh', schema: WORK_SCHEMA, effort: 'low', model: 'haiku' },
 )
 
 let work = refreshed.work
@@ -103,6 +104,7 @@ You are in your own git worktree, so check out the PR branch there (gh pr checko
 forgetool is not available locally. Check the container-test.yaml assertions by hand, as step 5 describes.
 
 Loop until CI is green or you have used 10 rounds. Commit and push each fix to the PR branch only. Never merge, close or force-push. Clean up your containers and volumes.
+Delegate to Haiku sub-agents as much as reasonably possible: haiku-triage for reading CI logs and for every test, lint and validation run, haiku-lookup for read-only questions, haiku-drafter for commit text. Do the debugging and fixing yourself.
 Do NOT edit ${DOC}. Return the row for it instead. If CI is still running when you stop, return section "still going".`,
       { label: `fix #${item.pr} ${item.app}`, phase: 'Fix', schema: RESULT_SCHEMA, isolation: 'worktree' },
     )
@@ -122,7 +124,7 @@ ${JSON.stringify(r, null, 2)}
 Move the row to the "${r.section}" section (exactly one row per PR in the file), and use that section's row format. Replace the old notes with these notes, adding the head sha and today's date. ${r.unfixable ? 'Start the notes with "unfixable:".' : ''}
 Fix the counts at the top. If the branch is not main, stop and return an error. git pull --ff-only, then commit only ${DOC} with "docs: update open PR CI status" and push to origin main.
 ${ready ? `The PR is now in "${r.section}", so mark it ready for review: gh pr ready ${r.pr}. Do not merge it.` : 'Do not change the draft or ready state of the PR.'}`,
-    { label: `record #${r.pr}`, phase: 'Record', effort: 'low' },
+    { label: `record #${r.pr}`, phase: 'Record', effort: 'low', model: 'haiku' },
   )
   log(`#${r.pr} ${r.app} → ${r.section}${ready ? ' (marked ready)' : ''}`)
 }
