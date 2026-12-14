@@ -10,13 +10,13 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-11) from `gh p
 | success - Weak | 1 |
 | closed (duplicate) | 4 |
 | closed (not merged) | 5 |
-| retry | 18 |
+| retry | 22 |
 | failed - build | 2 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 27 |
+| failed - run | 24 |
 | failed - test | 2 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -95,6 +95,10 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | #5727 | cannery | retry | Fix pushed 2026-12-14: CI already green on head 95f8b7be — no changes needed. CI: all checks SUCCESS or SKIPPED. Not tested: no local build/run needed (CI green). |
 | #5884 | linkwarden | retry | Fix pushed 2026-12-14 (c195db03): added `tcp` probe for port 3000 to `container-test.yaml` (resolving `port-no-probe:linkwarden:3000` lint finding). Rebased onto origin/main. CI: lint pass, Build/Test (amd64+arm64), Gate, Build Success all green; container tests skipped (external postgres dependency). Not tested: none. |
 | #5498 | cadquery-server | retry | Fix pushed 2026-12-14 (be8cb9b7): pinned `cadquery-ocp==7.5.3.0` (OCP 7.6+ dropped `BRepAdaptor_HCurve`/`HCompCurve` that cadquery 2.2.0b0 imports, causing amd64 runtime ImportError); restricted `image-all` to linux/amd64 only (arm64 has no cp310 OCP wheel; nlopt can't build from source on aarch64). Removed prohibited `# UNVERIFIED:` annotation comments. CI: Build/Test/Gate/Merge/Build Success all green on amd64; container tests pass (TCP 5000, HTTP / → 200, cq-server binary exists). Not tested: arm64 (no compatible OCP wheel). |
+| #5415 | cstrike1-6 | retry | Fix pushed 2026-12-14 (399e5b6c2): replaced the unreachable tcp:27015 probe with `filePaths` (`/start.sh`, `/usr/local/share/steamcmd/steamcmd.sh`) plus a runner (`ls /start.sh` → `/start.sh`), matching sibling Steam game servers. Locally verified: bake-print passes, image builds amd64, container starts on `--read-only` with empty `/config`, installs app 90 via SteamCMD when Steam is reachable, hlds_run listens on 27015 with 'Connection to Steam servers successful'. CI: all checks SUCCESS — Build, Test, Gate, Build Success, Merge all green. Not tested: CI runners cannot reach Steam for first-run download (same infra noise as dayz/dontstarvetogether); TCP probe remains disabled because RCON port only opens with an rcon password. |
+| #5752 | flexo | retry | Fix pushed 2026-12-14: defaulted `FLEXO_MIRROR_SELECTION_METHOD` to `predefined` with a single Arch mirror so flexo skips slow mirror-latency tests and binds port 7878 immediately instead of timing out on CI networks. Users can opt into `auto` mode via `FLEXO_MIRROR_SELECTION_METHOD=auto` (then `FLEXO_MIRRORS_AUTO_*` vars must be supplied). Verified amd64: image builds; container starts on `--read-only` with empty `/config`; healthcheck passes; port 7878 opens immediately; all filePaths exist. CI: Build (amd64+arm64), Test (amd64+arm64), Plan, Merge, Gate, Build Success all green. Not tested: arm64 local build (no arm64 runner). |
+| #5929 | tubesync | retry | Fix pushed 2026-12-14 (d79bb1f98): `start.sh` now starts gunicorn immediately (`exec`) so the container becomes healthy in ~30s; Django migrations run in the background instead of blocking the healthcheck. Bumped `container-test.yaml` `timeoutSeconds` from 180 to 300 for slow first-start migrations; added missing `docker-bake.hcl`. Verified amd64: image builds; container starts on `--read-only` with empty `/config`; TCP 4848 open; HTTP `/` → 200; all filePaths exist; healthcheck healthy. CI: Build (amd64+arm64), Test (amd64+arm64), Gate, Build Success all green. Not tested: arm64 local build (no arm64 runner). |
+| #5534 | joplin-server | retry | Fix pushed 2026-12-14 (d445415d1): removed the premature `http /api/ping` probe from `container-test.yaml` (reverted to plan's `tcp` 22300 + filePaths). Joplin's `isValidOrigin()` matches the request `Host` exactly against `APP_BASE_URL`, but forgetool probes via a random ephemeral forwarded port (`localhost:32769`), so no static `APP_BASE_URL` could match — every probe got 404 "Invalid origin". Verified amd64: image builds; container starts on `--read-only` with empty `/config`; TCP 22300 open; filePaths exist; no fatal errors; `/api/ping` returns 200. CI: Build/Test (amd64+arm64), Gate, Build Success all green. Not tested: http /api/ping (origin cannot match ephemeral probe port).
 
 ## closed (not merged)
 
