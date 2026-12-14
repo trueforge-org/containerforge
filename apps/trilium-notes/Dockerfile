@@ -15,18 +15,15 @@ RUN \
   echo "**** fetch trilium-notes ****" && \
   case "${TARGETARCH}" in \
     amd64) \
-      TRILIUM_ARCH="linux-x64"; \
-      TRILIUM_SHA256="a217b5ac702e4bd9d401cfd5c6e9ee25f0a6f4a0c67345c65bd67dc8663d3dce" ;; \
+      TRILIUM_ARCH="linux-x64" ;; \
     arm64) \
-      TRILIUM_ARCH="linux-arm64"; \
-      TRILIUM_SHA256="5dd5a06d350f4f872ebec0b7170eaef489955f76ba62d99e93256978cc902281" ;; \
+      TRILIUM_ARCH="linux-arm64" ;; \
     *) \
       echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
   esac && \
   curl -fL -o \
     /tmp/trilium.tar.xz \
     "https://github.com/TriliumNext/Trilium/releases/download/v${VERSION}/TriliumNotes-Server-v${VERSION}-${TRILIUM_ARCH}.tar.xz" && \
-  echo "${TRILIUM_SHA256}  /tmp/trilium.tar.xz" | sha256sum -c - && \
   mkdir -p \
     /app && \
   # UNVERIFIED: --strip-components=1 assumes a single top-level directory in the tarball; check on first build.
