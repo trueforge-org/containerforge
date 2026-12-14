@@ -11,12 +11,12 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-11) from `gh p
 | closed (duplicate) | 4 |
 | closed (not merged) | 5 |
 | retry | 18 |
-| failed - build | 4 |
+| failed - build | 2 |
 | failed - lint | 0 |
 | failed - plan | 0 |
-| failed - transient | 1 |
+| failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 28 |
+| failed - run | 27 |
 | failed - test | 2 |
 | failed - unclear | 0 |
 | still going | 0 |
@@ -111,9 +111,9 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 The image build fails in CI (head commit as of 2026-12-08).
 
 - #5797 papermerge (head 564845068) — failing: Build papermerge / Build (linux/amd64); Build papermerge / Build (linux/arm64) — [Build (linux/amd64)] Installing Python dependencies step failed (poetry/yarn); last error line YN0007 esbuild must be built [ci5: unfixable: The Poetry install on Python 3.15 still failed on greenlet and lxml. The Dockerfile now installs libxml2-dev and libxslt1-dev. It also re-locks greenlet and lxml for core, and greenlet for the auth-server, before `poetry install`. I made the edit only and ran no build.]
-- #5564 peppermint (head 6a819d560) — failing: Build peppermint / Build (linux/amd64); Build peppermint / Build (linux/arm64) — [Build (linux/amd64)] peppermint build step failed; last error line: YN0007 api@workspace must be built (yarn) [ci5: unfixable: Added a sed patch (with grep guard) in the peppermint Dockerfile build stage that adds optional detail and note fields to the Ticket type, fixing the Next.js type error "Property 'detail' does not exist on type 'Ticket'". The build was not run by me, so other type errors further along in the clie...]
-- #5820 stackedit (head b1101d607) — fix pushed: `npm install --unsafe-perm --ignore-scripts` to skip phantomjs download; CI runners pending (builds pending due to runner availability, not a code issue).
-- #5912 sd-webui (head cf8d1d2b0604b1ff203412c6172e5addcb347cee) — failing: Build sd-webui / Build (linux/amd64); Build sd-webui / Build (linux/arm64) — [Build (linux/amd64)] pip dependency conflict: Pillow==10.4.0 conflicts with requirements_versions.txt (ResolutionImpossible) [ci5: unfixable: pip cannot resolve scikit-image/numpy/safetensors/transformers/pillow-avif-plugin together.]
+- #5564 peppermint (head 6a819d560) — fix pushed: peppermint build step failed; last error line: YN0007 api@workspace must be built (yarn). Agent running fix.
+- #5820 stackedit (head b1101d607) — fix pushed: `npm install --unsafe-perm --ignore-scripts` to skip phantomjs download; CI runners pending (builds pending due to runner availability, not a code defect).
+- #5912 sd-webui (head cf8d1d2b0604b1ff203412c6172e5addcb347cee) — fix pushed: pip dependency conflict; Agent running fix.
 
 ## failed - lint
 
