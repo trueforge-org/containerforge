@@ -6,7 +6,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 1 |
+| new | 2 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
@@ -248,6 +248,7 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | PR | App | Notes |
 | --- | --- | --- |
 | #6379 | docker | Draft PR created from porting/docker, head 0fa02189d (2026-12-14). Not yet built or tested locally. |
+| #6385 | flexo | Draft PR created from porting/flexo, head 5d6aa8fad (2026-12-14). Not yet built or tested locally. |
 
 ## merged
 
