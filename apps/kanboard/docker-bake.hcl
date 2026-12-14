@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=kanboard/kanboard versioning=semver
-  default = "v1.2.58"
+  default = "v1.2.59"
 }
 
 variable "LICENSE" {
