@@ -25,39 +25,17 @@ env:
   - name: FLEXO_MIRRORLIST_LATENCY_TEST_RESULTS_FILE
     default: "/config/cache/state/latency_test_results.json"
     required: false
+  # Predefined mode skips the slow mirror latency tests and binds the port immediately.
+  # To use auto mode, set FLEXO_MIRROR_SELECTION_METHOD=auto and supply the required
+  # FLEXO_MIRRORS_AUTO_* variables (start.sh no longer sets defaults for them).
   - name: FLEXO_MIRROR_SELECTION_METHOD
-    default: "auto"
+    default: "predefined"
     required: false
   - name: FLEXO_MIRRORS_PREDEFINED
-    default: "[]"
+    default: "['https://mirrors.edge.kernel.org/archlinux/']"
     required: false
   - name: FLEXO_NUM_VERSIONS_RETAIN
     default: "3"
-    required: false
-  # comma separated country codes, for example DE,AT. Empty means all countries.
-  - name: FLEXO_MIRRORS_AUTO_ALLOWED_COUNTRIES
-    default: ""
-    required: false
-  - name: FLEXO_MIRRORS_AUTO_HTTPS_REQUIRED
-    default: "true"
-    required: false
-  - name: FLEXO_MIRRORS_AUTO_IPV4
-    default: "true"
-    required: false
-  - name: FLEXO_MIRRORS_AUTO_IPV6
-    default: "false"
-    required: false
-  - name: FLEXO_MIRRORS_AUTO_MAX_SCORE
-    default: "2.5"
-    required: false
-  - name: FLEXO_MIRRORS_AUTO_NUM_MIRRORS
-    default: "8"
-    required: false
-  - name: FLEXO_MIRRORS_AUTO_MIRRORS_RANDOM_OR_SORT
-    default: "sort"
-    required: false
-  - name: FLEXO_MIRRORS_AUTO_TIMEOUT
-    default: "350"
     required: false
 volumes:
   - path: /config
