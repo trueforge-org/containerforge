@@ -41,8 +41,6 @@ RUN echo "*** Wiring Wallos data paths to /config ***" && \
   rm -rf /app/wallos/db/wallos.db /app/wallos/images/uploads/logos && \
   ln -s /config/db/wallos.db /app/wallos/db/wallos.db && \
   ln -s /config/uploads/logos /app/wallos/images/uploads/logos && \
-  mkdir -p /usr/share/licenses/wallos && \
-  cp /app/wallos/LICENSE /usr/share/licenses/wallos/LICENSE && \
   chmod -R a=rX /app/wallos
 
 ENV HOME=/tmp
