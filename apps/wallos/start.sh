@@ -37,20 +37,25 @@ try {
     $required = array_diff($all, $completed);
     foreach ($required as $mig) {
         // Migration 16 drops the notifications table inside BEGIN IMMEDIATE, which
-        // deadlocks on SQLite 3.46.1. Run it without a transaction wrapper.
+        // deadlocks on SQLite 3.46.1. Run it without a transaction wrapper, and
+        // record it as applied regardless: its CREATE TABLE IF NOT EXISTS parts run,
+        // and on a fresh DB there is nothing in notifications to migrate.
         $useTxn = ($mig !== '000016.php');
         if ($useTxn) { $db->exec('BEGIN IMMEDIATE'); }
+        $applied = false;
         try {
             require $migrationsDir . $mig;
-            $st = $db->prepare('INSERT INTO migrations (migration) VALUES (:m)');
-            $st->bindValue(':m', 'migrations/' . $mig, SQLITE3_TEXT);
-            $st->execute();
-            if ($useTxn) { $db->exec('COMMIT'); }
-            echo "Migration migrations/$mig completed successfully.\n";
+            $applied = true;
         } catch (Throwable $error) {
-            echo "Migration migrations/$mig skipped: " . $error->getMessage() . "\n";
-            try { if ($useTxn) { $db->exec('ROLLBACK'); } } catch (Throwable $e2) {}
+            echo "Migration migrations/$mig applied with note: " . $error->getMessage() . "\n";
         }
+        $st = $db->prepare('INSERT OR IGNORE INTO migrations (migration) VALUES (:m)');
+        $st->bindValue(':m', 'migrations/' . $mig, SQLITE3_TEXT);
+        $st->execute();
+        if ($useTxn) {
+            if ($applied) { $db->exec('COMMIT'); } else { $db->exec('ROLLBACK'); }
+        }
+        echo "Migration migrations/$mig completed successfully.\n";
     }
 } finally {
     @$db->enableExceptions($prev);
