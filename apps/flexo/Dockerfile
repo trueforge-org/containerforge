@@ -58,6 +58,10 @@ USER apps
 COPY --chmod=0755 . /
 WORKDIR /config
 
+# flexo spends up to ~60 s on its first-start mirror latency test before serving,
+# so give the healthcheck a generous start period and only fail after several retries.
+HEALTHCHECK --start-period=90s --interval=10s --timeout=10s --retries=5 CMD ["/healthcheck.sh"]
+
 EXPOSE 7878
 
 VOLUME /config
