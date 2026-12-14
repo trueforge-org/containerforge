@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=baserow/baserow versioning=semver
-  default = "2.4.3"
+  default = "3.0.1"
 }
 
 // UNVERIFIED: the premium/ and enterprise/ directories carry a separate Baserow license. They are not shipped here, so MIT covers the core only.
