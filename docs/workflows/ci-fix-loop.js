@@ -87,7 +87,7 @@ if (opts.limit && work.length > opts.limit) {
   log(`${work.length} PRs to work on; limit ${opts.limit} applies, ${work.length - opts.limit} left for a later run`)
   work = work.slice(0, opts.limit)
 }
-log(`working on ${work.length} PRs, ${opts.fixConcurrency || 48} at a time`)
+log(`working on ${work.length} PRs, ${opts.fixConcurrency || 64} at a time`)
 
 // The user permitted parallel PRs (up to opts.concurrency at once, default 12). Each PR has its own worktree and
 // <app>-probe container names. Recording is serialized because every record agent pushes to main.
@@ -133,7 +133,7 @@ ${ready ? `The PR is now in "${r.section}", so mark it ready for review: gh pr r
 async function worker() {
   while (next < work.length) await handle(work[next++])
 }
-await Promise.all(Array.from({ length: Math.min(opts.fixConcurrency || 48, work.length) }, worker))
+await Promise.all(Array.from({ length: Math.min(opts.fixConcurrency || 64, work.length) }, worker))
 await recordChain
 
 const bySection = {}
