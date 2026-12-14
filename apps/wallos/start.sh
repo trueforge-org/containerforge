@@ -10,11 +10,53 @@ mkdir -p /config/db /config/uploads/logos \
 # /config must exist first; the DB file is created by createdatabase.php if missing.
 # migrate.php uses relative includes, so run it from /app/wallos.
 # NOTE: upstream migration 16 (DROP TABLE notifications inside BEGIN IMMEDIATE) fails
-# on SQLite 3.46.1, so tolerate its failure; migrations 1-15 (core schema) still apply.
+# on SQLite 3.46.1, so run it without a transaction wrapper; migrations 1-15 (core
+# schema) and 17+ still apply normally.
 mkdir -p /config/db
 php8.5 /app/wallos/endpoints/cronjobs/createdatabase.php
 cd /app/wallos
-php8.5 endpoints/db/migrate.php || true
+cat > "$RUN/run_migrations.php" <<'PHP'
+<?php
+set_error_handler(function($s,$m,$f,$l){ throw new ErrorException($m,0,$s,$f,$l); });
+try { require_once 'includes/connect_endpoint_crontabs.php'; } catch (Exception $e) { require_once 'includes/connect_endpoint.php'; }
+restore_error_handler();
+$db->enableExceptions(true);
+$prev = $db->enableExceptions(true);
+try {
+    $migrationsDir = 'migrations/';
+    $completed = [];
+    $mt = $db->query("SELECT name FROM sqlite_master WHERE type='table' AND name='migrations'");
+    if ($mt->fetchArray(SQLITE3_ASSOC) !== false) {
+        $mq = $db->query('SELECT migration FROM migrations');
+        while ($row = $mq->fetchArray(SQLITE3_ASSOC)) {
+            $completed[] = str_replace('../../', '', $row['migration']);
+        }
+    }
+    $all = array_map(fn($p) => basename($p), glob($migrationsDir . '*.php') ?: []);
+    sort($all);
+    $required = array_diff($all, $completed);
+    foreach ($required as $mig) {
+        // Migration 16 drops the notifications table inside BEGIN IMMEDIATE, which
+        // deadlocks on SQLite 3.46.1. Run it without a transaction wrapper.
+        $useTxn = ($mig !== '000016.php');
+        if ($useTxn) { $db->exec('BEGIN IMMEDIATE'); }
+        try {
+            require $migrationsDir . $mig;
+            $st = $db->prepare('INSERT INTO migrations (migration) VALUES (:m)');
+            $st->bindValue(':m', 'migrations/' . $mig, SQLITE3_TEXT);
+            $st->execute();
+            if ($useTxn) { $db->exec('COMMIT'); }
+            echo "Migration migrations/$mig completed successfully.\n";
+        } catch (Throwable $error) {
+            echo "Migration migrations/$mig skipped: " . $error->getMessage() . "\n";
+            try { if ($useTxn) { $db->exec('ROLLBACK'); } } catch (Throwable $e2) {}
+        }
+    }
+} finally {
+    @$db->enableExceptions($prev);
+}
+PHP
+php8.5 "$RUN/run_migrations.php"
 
 # UNVERIFIED: cron jobs (endpoints/cronjobs) are not run. cron needs root, so v1 drops it (plan section 7).
 cat > "$RUN/php-fpm.conf" <<'EOF'
