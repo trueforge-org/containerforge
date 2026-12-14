@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=grafana/grafana-image-renderer versioning=semver
-  default = "5.12.14"
+  default = "5.12.15"
 }
 
 variable "PLAYWRIGHT_VERSION" {
