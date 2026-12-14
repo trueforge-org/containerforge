@@ -21,7 +21,7 @@ variable "MC_SERVER_RUNNER_VERSION" {
 
 variable "MC_MONITOR_VERSION" {
   // renovate: datasource=github-releases depName=itzg/mc-monitor versioning=loose
-  default = "1.21.2"
+  default = "1.22.0"
 }
 
 variable "LICENSE" {
