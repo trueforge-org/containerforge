@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=tphakala/birdnet-go versioning=loose
-  default = "20261031"
+  default = "20261122"
 }
 
 // CC BY-NC-SA 4.0 is non-commercial and share-alike. The user must decide whether to ship it.
