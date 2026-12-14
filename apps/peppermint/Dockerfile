@@ -38,7 +38,7 @@ RUN \
   # @blocknote/core imports __serializeForClipboard from prosemirror-view;
   # yarn resolves to a version that dropped that export; pin 1.36.0 which still exports it
   YARN_ENABLE_SCRIPTS=false yarn install && \
-  YARN_ENABLE_SCRIPTS=false yarn add --no-save --ignore-scripts prosemirror-view@1.36.0 && \
+  YARN_ENABLE_SCRIPTS=false yarn add --ignore-scripts prosemirror-view@1.36.0 && \
   yarn build && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
