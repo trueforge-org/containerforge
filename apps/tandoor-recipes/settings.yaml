@@ -13,6 +13,9 @@ env:
   - name: ALLOWED_HOSTS
     default: "*"
     required: false
+  - name: DATABASE_URL
+    default: ""
+    required: false
   - name: MEDIA_ROOT
     default: "/config/mediafiles"
     required: false
