@@ -67,7 +67,7 @@ if (opts.limit && todo.length > opts.limit) {
 log(`creating ${todo.length} draft PRs; ${found.existing.length} already have one; ${found.skipped.length} skipped`)
 
 phase('Create')
-const CONC = opts.concurrency || 36
+const CONC = opts.concurrency || 48
 const created = new Array(todo.length)
 let nextIdx = 0
 const createOne = app =>
