@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=jesec/flood versioning=semver
-  default = "4.18.0"
+  default = "4.18.1"
 }
 
 variable "RTORRENT_VERSION" {
