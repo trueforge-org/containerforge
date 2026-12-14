@@ -18,7 +18,7 @@ RUN curl -fsSL "https://github.com/benweet/stackedit/archive/refs/tags/v${VERSIO
     mkdir -p /tmp/midi-stub && \
     printf '{"name":"midi","version":"0.0.0"}\n' > /tmp/midi-stub/package.json && \
     npm pkg set overrides.midi=file:/tmp/midi-stub devDependencies.node-sass=npm:sass@1.32.13 && \
-    npm install --unsafe-perm && \
+    npm install --unsafe-perm --ignore-scripts && \
     NODE_OPTIONS=--openssl-legacy-provider NODE_ENV=production npm run build
 
 FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
