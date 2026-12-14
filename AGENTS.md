@@ -16,7 +16,7 @@ For any build, run or test work, follow [`.github/instructions/build-test-protoc
 | `include/` | Copied into each app's folder during the build: the shared `.dockerignore` and `healthcheck.sh`. |
 | `.github/agents/` | Task-specific agents for porting a container and fixing failing CI. |
 | `templates/` | Templates for generated docs. |
-| `porting/` | Legacy tooling. Ignore it. |
+| `porting/` | containers that are in-progress to be added |
 
 ## Commits and pull requests
 
