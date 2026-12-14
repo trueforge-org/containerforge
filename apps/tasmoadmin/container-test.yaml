@@ -1,5 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# /config/data is a directory created by start.sh on first start. filePaths uses `test -f`, which
+# fails on directories, so verify /config/data with `test -d` via healthCommands instead.
 # UNVERIFIED: the / response code without login. Confirm in the run and adjust only if the app redirects.
 timeoutSeconds: 240
 tcp:
@@ -8,5 +10,6 @@ http:
 - port: '8080'
   path: /
 filePaths:
-- /config/data
 - /tmp/nginx/nginx.conf
+healthCommands:
+- command: test -d /config/data
