@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=redis/RedisInsight versioning=semver
-  default = "3.10.2"
+  default = "3.12.0"
 }
 
 variable "LICENSE" {
