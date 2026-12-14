@@ -1,7 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# Startup runs migrations, so this timeout is higher than a plain web app. Compare with the largest Python sibling.
-timeoutSeconds: 180
+# Startup runs Django migrations on an empty /config, which takes well over a minute locally
+# and longer on slow CI runners. Keep this higher than a plain web app so the first-start
+# healthcheck does not time out before gunicorn opens the port.
+timeoutSeconds: 300
 tcp:
 - port: '4848'
 http:
