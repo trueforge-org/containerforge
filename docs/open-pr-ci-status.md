@@ -69,6 +69,8 @@ The workflows follow this file. When you change the loop, change it here, and up
 
 **Rules.**
 
+- **Agents and worktrees do the work, never the main thread.** The main thread only coordinates: it reads this file, picks the next PR, starts an agent for it, checks the result and records it. Every real step runs in a subagent, in its own git worktree (`isolation: "worktree"` for the Agent tool, or `git worktree add` by hand): creating a draft PR, checking out a PR branch, reading CI logs, building, running, verifying, committing, pushing and waiting for CI. Never check out a PR branch or build in the main checkout. Test, lint and validation runs go to `haiku-triage`. The workflows in [docs/workflows/](workflows/) already work this way, and are the preferred way to run the loop.
+- **Only this file is committed directly to `main`.** Every other change goes to a PR branch: app fixes, `porting/` moves, instruction, workflow and CI changes. Never push anything else to `main`, and never put this file in a PR branch.
 - Work on one PR and one `apps/<app>/` at a time, and finish it before you start the next.
 - Before you edit anything, read [AGENTS.md](../AGENTS.md), [copilot-instructions.md](../.github/copilot-instructions.md) and the matching files in [.github/instructions/](../.github/instructions/). [build-test-protocol.instructions.md](../.github/instructions/build-test-protocol.instructions.md) wins if it and this file disagree.
 - Keep this file up to date while you run the loop, as described in [Keeping this file up to date](#keeping-this-file-up-to-date). Never leave it behind the real state of the PRs.
