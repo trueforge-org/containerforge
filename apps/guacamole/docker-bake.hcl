@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "TOMCAT_VERSION" {
   // renovate: datasource=maven depName=org.apache.tomcat:tomcat versioning=semver
-  default = "9.0.124"
+  default = "9.0.125"
 }
 
 // UNVERIFIED: Apache-2.0 is expected for apache/guacamole-client. Confirm from the LICENSE file.
