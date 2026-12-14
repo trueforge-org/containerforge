@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "SET_PROPERTY_VERSION" {
   // renovate: datasource=github-releases depName=itzg/set-property versioning=loose
-  default = "0.2.0"
+  default = "0.2.1"
 }
 
 variable "MC_SERVER_RUNNER_VERSION" {
