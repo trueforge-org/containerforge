@@ -4,7 +4,7 @@ Generated 2026-12-01T21:39:45Z (retry rows re-categorised 2026-12-11) from `gh p
 
 | Status | Count |
 | --- | --- |
-| merged | 139 |
+| merged | 0 |
 | success - Issue | 13 |
 | success - Verified | 0 |
 | success - Weak | 1 |
