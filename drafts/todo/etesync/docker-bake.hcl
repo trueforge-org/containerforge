@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=etesync/server versioning=semver
-  default = "0.15.0"
+  default = "0.15.1"
 }
 
 variable "LICENSE" {
