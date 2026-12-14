@@ -11,7 +11,8 @@ export STATIC_ROOT="${STATIC_ROOT:-/tmp/staticfiles}"
 # on empty /config without a database server. /app is read-only at runtime, so the
 # SQLite database file must not live there.
 if [ -z "${DB_ENGINE:-}" ] && [ -z "${DATABASE_URL:-}" ]; then
-  export DATABASE_URL="sqlite:////config/db.sqlite3"
+  export DB_ENGINE="django.db.backends.sqlite3"
+  export POSTGRES_DB="/config/db.sqlite3"
 fi
 
 # SECRET_KEY comes from the environment. If it is empty, generate it once into /config. The value is never printed.
