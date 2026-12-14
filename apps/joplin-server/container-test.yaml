@@ -3,8 +3,5 @@
 timeoutSeconds: 180
 tcp:
 - port: '22300'
-http:
-- port: '22300'
-  path: /api/ping
 filePaths:
 - /app/joplin/packages/server/package.json
