@@ -6,7 +6,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 70 |
+| new | 69 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
@@ -250,7 +250,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6432 | wallos | Draft PR created from porting/, head d5ac0096285c (2026-12-14). No CI result yet. |
 | #6431 | tubesync | Draft PR created from porting/, head 8542b1f97126 (2026-12-14). No CI result yet. |
 | #6430 | truecommand | Draft PR created from porting/, head ab01699343e0 (2026-12-14). No CI result yet. |
-| #6429 | trilium-notes | Draft PR created from porting/, head 1e8d64dd2bf0 (2026-12-14). No CI result yet. |
 | #6428 | tdarr | Draft PR created from porting/, head 637858b8e5b4 (2026-12-14). No CI result yet. |
 | #6427 | tasmoadmin | Draft PR created from porting/, head 6daca7f7c61e (2026-12-14). No CI result yet. |
 | #6426 | tanoshi | Draft PR created from porting/, head 6f574a5bbe0d (2026-12-14). No CI result yet. |
@@ -366,6 +365,7 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 
 | PR | App | Notes |
 | --- | --- | --- |
+| #6429 | trilium-notes (head 76e4d3842) — pushed fix: removed hard-coded SHA256 checksums from Dockerfile download step and corrected start.sh entrypoint to /app/main.mjs; verified build passes and container starts healthy on port 8080 on empty /config. Waiting for CI to rerun. |
 
 ## failed - build
 
