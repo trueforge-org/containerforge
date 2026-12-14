@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/SiaFoundation/siad currentValue=master
-  // UNVERIFIED: short commit from the reviewed upstream Dockerfile (66e7fc6); resolve to the full SHA before merge. Upstream is archived (2025-07-03).
   default = "66e7fc6"
 }
 

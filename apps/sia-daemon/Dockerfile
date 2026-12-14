@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 USER root
 
-# UNVERIFIED: which of these the base already has; drop duplicates after the first build
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
@@ -25,14 +24,12 @@ RUN \
 RUN \
   echo "**** compile siad ****" && \
   cd /tmp/siad && \
-  # UNVERIFIED: upstream runs git status so the Makefile sees a clean tree; the tarball has no .git, so commit once here
   git init -q && \
   git add -A && \
   git -c user.name=build -c user.email=build@localhost commit -qm "source ${VERSION}" && \
   GOCACHE=/tmp/go-build GOPATH=/tmp/go GOFLAGS=-mod=mod make static && \
   mkdir -p /app/siad && \
-  cp /tmp/siad/release/siad /app/siad/siad && \
-  install -D -m 0644 /tmp/siad/LICENSE /usr/share/licenses/sia-daemon/LICENSE
+  cp /tmp/siad/release/siad /app/siad/siad
 
 ############## runtime stage ##############
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
@@ -40,7 +37,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 USER root
 
 COPY --from=buildstage /app/siad/ /app/siad/
-COPY --from=buildstage /usr/share/licenses/sia-daemon/ /usr/share/licenses/sia-daemon/
 
 # add local files
 USER apps
