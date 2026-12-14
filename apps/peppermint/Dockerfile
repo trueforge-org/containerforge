@@ -34,7 +34,16 @@ RUN \
   npm install -g --force corepack@0.36.0 && \
   corepack enable && \
   cd /app/peppermint/apps/client && \
+  # upstream passes an unknown "data" option to draggable(); the library takes getInitialData
+  sed -i "s/data: { ticketId: ticket.id } as const,/getInitialData: () => ({ ticketId: ticket.id }),/" @/shadcn/components/tickets/TicketKanban.tsx && \
+  grep -q "getInitialData: () => ({ ticketId: ticket.id })" @/shadcn/components/tickets/TicketKanban.tsx && \
+  # upstream reads ticket.detail and ticket.note in useTicketActions.ts but the Ticket type omits them
+  sed -i "s/^  isComplete: boolean;$/  isComplete: boolean;\n  detail?: string;\n  note?: string;/" @/shadcn/types/tickets.ts && \
+  grep -q "detail?: string;" @/shadcn/types/tickets.ts && \
+  # @blocknote/core imports __serializeForClipboard from prosemirror-view;
+  # the yarn.lock resolution predates that export, so install a compatible version
   YARN_ENABLE_SCRIPTS=false yarn install && \
+  npm install --no-save prosemirror-view@1.33.0 && \
   yarn build && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
