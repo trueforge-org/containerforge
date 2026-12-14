@@ -5,6 +5,9 @@ ports:
   - port: 3000
     protocol: tcp
     required: false
+  - port: 3001
+    protocol: tcp
+    required: false
 env:
   - name: TZ
     default: "Etc/UTC"
@@ -12,6 +15,24 @@ env:
   - name: TITLE
     default: "Series-Troxide"
     required: false
+  - name: CUSTOM_PORT
+    default: "3000"
+    required: false
+  - name: CUSTOM_HTTPS_PORT
+    default: "3001"
+    required: false
+  - name: CUSTOM_USER
+    default: "apps"
+    required: false
+  # Empty means the web desktop has no password. Set it before exposing the UI.
+  - name: PASSWORD
+    default: ""
+    required: false
+  - name: SUBFOLDER
+    default: "/"
+    required: false
 volumes:
   - path: /config
     required: true
+# The kasmvnc base is the image's parent, not a runtime peer, so no dependencies are listed.
+dependencies: []
