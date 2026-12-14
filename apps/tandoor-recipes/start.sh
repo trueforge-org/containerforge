@@ -6,6 +6,7 @@ mkdir -p /config/mediafiles
 
 export MEDIA_ROOT="${MEDIA_ROOT:-/config/mediafiles}"
 export STATIC_ROOT="${STATIC_ROOT:-/tmp/staticfiles}"
+export ALLOWED_HOSTS="${ALLOWED_HOSTS:-*}"
 
 # Default to SQLite in /config when no database is configured, so the app can start
 # on empty /config without a database server. /app is read-only at runtime, so the
