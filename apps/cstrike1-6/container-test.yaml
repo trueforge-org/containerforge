@@ -2,8 +2,14 @@
 
 # The game port (27015) is UDP and forgetool has no UDP probe, so it has no
 # port probe here (coverage gap, same as sibling Steam game servers).
-# The server is launched from start.sh after a SteamCMD install, which CI cannot
-# reach (no Steam network access), so this suite checks the installed files.
+# CI has no Steam network access, so the SteamCMD app download is not reached;
+# the suite checks the installed files instead. The main runner is disabled
+# because CI cannot run hlds_run (no Steam network), so no readiness probe is
+# possible; the runner with expectedOutput covers the installed files.
+timeoutSeconds: 240
+mainRunner:
+  enabled: false
+
 filePaths:
 - /start.sh
 - /usr/local/share/steamcmd/steamcmd.sh
