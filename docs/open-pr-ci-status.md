@@ -6,7 +6,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 2 |
+| new | 3 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
@@ -249,6 +249,7 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | --- | --- | --- |
 | #6379 | docker | Draft PR created from porting/docker, head 0fa02189d (2026-12-14). Not yet built or tested locally. |
 | #6385 | flexo | Draft PR created from porting/flexo, head 5d6aa8fad (2026-12-14). Not yet built or tested locally. |
+| #6384 | firefox | head 88c3cae4 — draft PR created in step 0; porting/firefox moved to apps/firefox; draft.md/plan.md/urls.txt removed; CI not yet run. |
 
 ## merged
 
