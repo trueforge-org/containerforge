@@ -1,9 +1,10 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# UNVERIFIED: 120s chosen for the first database migration, tune after the first run
 timeoutSeconds: 120
 tcp:
 - port: '5000'
-http:
-- port: '5000'
-  path: /api/healthcheck
+# Upstream guards /api/healthcheck with a LocalOnlyFilter: it returns 401 unless
+# the request comes from loopback. forgetool's external http probe therefore sees
+# 401, so probe it from inside the container via healthCommands (loopback -> 204).
+healthCommands:
+- command: curl -fsS http://127.0.0.1:5000/api/healthcheck
