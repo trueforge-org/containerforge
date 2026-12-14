@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=fluidd-core/fluidd versioning=semver
-  default = "1.38.1"
+  default = "1.38.2"
 }
 
 variable "LICENSE" {
