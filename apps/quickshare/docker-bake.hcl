@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ihexxa/quickshare
-  default = "0.11.4"
+  default = "0.12.3"
 }
 
 variable "LICENSE" {
