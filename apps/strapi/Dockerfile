@@ -36,6 +36,12 @@ RUN echo "*** Installing build packages ***" && \
   rm -rf \
     /tmp/* \
     /var/lib/apt/lists/* && \
+  # libatomic1 is pulled in as a transitive build dep and removed by the purge above; \
+  # install it after cleanup so it survives for the Node runtime. \
+  apt-get update && \
+  apt-get install -y --no-install-recommends libatomic1 && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/* && \
   chown -R apps:apps /app/strapi && \
   chmod -R 755 /app/strapi
 
