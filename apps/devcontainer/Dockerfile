@@ -74,7 +74,7 @@ ENV kubeconformVersion=0.8.0
 # renovate: datasource=github-releases depName=open-policy-agent/conftest
 ENV conftestVersion=0.71.1
 # renovate: datasource=github-releases depName=mikefarah/yq
-ENV goyqVersion=4.54.3
+ENV goyqVersion=4.55.1
 # renovate: datasource=github-releases depName=rancher/cli
 ENV rancherVersion=2.16.0
 # renovate: datasource=github-releases depName=tilt-dev/tilt

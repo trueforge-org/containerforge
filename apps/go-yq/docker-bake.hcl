@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=mikefarah/yq
-  default = "4.54.3"
+  default = "4.55.1"
 }
 
 variable "LICENSE" {
