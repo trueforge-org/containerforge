@@ -1,0 +1,13 @@
+# REQUIRED (always fetch, one file each: truecharts-*.md, dockerhub-*.md)
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/amule/values.yaml
+https://raw.githubusercontent.com/trueforge-org/truecharts/master/charts/stable/amule/Chart.yaml
+# OTHER sources
+https://amule-org.github.io
+https://amule-org.github.io/docs
+https://api.github.com/repos/amule-org/amule/releases/latest
+https://api.github.com/repos/ngosang/docker-amule/releases/latest
+https://github.com/amule-org/amule
+https://github.com/ngosang/docker-amule
+https://github.com/ngosang/docker-amule/blob/3.2.0-1/Dockerfile
+https://packages.ubuntu.com/resolute/amule-daemon
+https://raw.githubusercontent.com/ngosang/docker-amule/3.2.0-1/Dockerfile
