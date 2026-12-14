@@ -20,6 +20,7 @@ export JWT_SECRET
 
 export PORT="${PORT:-3000}"
 export HOSTNAME="${HOSTNAME:-0.0.0.0}"
+export LIBREDB_BUNDLED_PROVIDERS_DIR="${LIBREDB_BUNDLED_PROVIDERS_DIR:-/app/providers}"
 
 cd /app || exit 1
 exec node server.js
