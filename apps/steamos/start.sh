@@ -1,33 +1,9 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
+# Persistent state under /config; cache is ephemeral.
+mkdir -p /tmp/.cache
 
-# Pass gpu flags if mounted
-if ls /dev/dri/renderD* 1> /dev/null 2>&1 && [ -z ${DISABLE_DRI+x} ] && ! which nvidia-smi; then
-  HW3D="-hw3d"
-fi
-if [ -z ${DRINODE+x} ]; then
-  DRINODE="/dev/dri/renderD128"
-fi
-
-# Use a default resolution if unset
-if [ -z ${RESOLUTION+x} ]; then
-  RESOLUTION="1920x1080"
-fi
-
-exec  \
-  /usr/local/bin/Xvnc $DISPLAY \
-    ${HW3D} \
-    -PublicIP 127.0.0.1 \
-    -drinode ${DRINODE} \
-    -disableBasicAuth \
-    -SecurityTypes None \
-    -AlwaysShared \
-    -http-header Cross-Origin-Embedder-Policy=require-corp \
-    -http-header Cross-Origin-Opener-Policy=same-origin \
-    -geometry ${RESOLUTION} \
-    -sslOnly 0 \
-    -RectThreads 0 \
-    -websocketPort 6901 \
-    -interface 0.0.0.0 \
-    -Log *:stdout:10
-
+# Hand over to the KasmVNC base start script (saved at build time), which starts the
+# desktop, nginx and kclient on ports 3000/3001.
+exec /usr/local/bin/kasmvnc-start.sh "$@"

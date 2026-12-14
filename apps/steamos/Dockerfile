@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/node:22.22.0
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 # set version label
 ARG VERSION
@@ -7,101 +7,42 @@ USER root
 
 # title
 ENV TITLE=SteamOS
+ENV DEBIAN_FRONTEND=noninteractive
 
-RUN \
-  echo "**** install vanilla 32 bit packages from multilib ****" && \
-  echo '[multilib]' >> /etc/pacman.conf && \
-  echo 'Include = /etc/pacman.d/mirrorlist' >> /etc/pacman.conf && \
-  pacman -Sy --noconfirm --needed \
-    lib32-amdvlk \
-    lib32-glibc \
-    lib32-libva-intel-driver \
-    lib32-libva-mesa-driver \
-    lib32-libvdpau \
-    lib32-mangohud \
-    lib32-mesa-utils \
-    lib32-mesa \
-    lib32-vulkan-intel \
-    lib32-vulkan-mesa-layers \
-    lib32-vulkan-radeon \
-    lib32-vulkan-swrast \
-    libva-intel-driver \
-    libva-utils \
-    mesa-vdpau \
-    vulkan-swrast && \
-  echo "**** add steam repos ****" && \
-  echo '[jupiter-staging]' >> /etc/pacman.conf && \
-  echo 'Server = https://steamdeck-packages.steamos.cloud/archlinux-mirror/$repo/os/$arch' >> /etc/pacman.conf && \
-  echo 'SigLevel = Never' >> /etc/pacman.conf && \
-  echo '[holo-staging]' >> /etc/pacman.conf && \
-  echo 'Server = https://steamdeck-packages.steamos.cloud/archlinux-mirror/$repo/os/$arch' >> /etc/pacman.conf && \
-  echo 'SigLevel = Never' >> /etc/pacman.conf && \
-  pacman -Syyu --noconfirm && \
-  echo "**** install packages ****" && \
-  pacman -Sy --noconfirm --needed \
-    boost-libs \
-    dmidecode \
-    dolphin \
-    firefox \
-    fuse2 \
-    gamescope \
-    gperftools \
-    kate \
-    konsole \
-    lib32-gamescope \
-    lib32-gcc-libs \
-    lib32-libpulse \
-    lib32-libunwind \
-    lib32-mesa \
-    lib32-opencl-mesa \
-    lib32-renderdoc-minimal \
-    mangohud \
-    noto-fonts-cjk \
-    plasma-desktop \
-    sddm \
-    steamdeck-kde-presets \
-    steam-jupiter-stable \
-    steamos-customizations \
-    xdg-user-dirs \
-    xorg-xwayland \
-    zenity && \
-  echo "**** install sunshine ****" && \
-  cd /tmp && \
-  git clone https://aur.archlinux.org/sunshine.git && \
-  chown -R apps:apps sunshine && \
-  cd sunshine && \
-  sed -i '/CXXFLAGS/i sudo chown -R 911:1001 \/config' PKGBUILD && \
-  sudo -u apps makepkg -sAci --skipinteg --noconfirm --needed && \
-  usermod -G input apps && \
-  echo "**** install fix for games using source engine ****" && \
-  cd /tmp && \
-  git clone https://aur.archlinux.org/lib32-gperftools.git && \
-  chown -R apps:apps lib32-gperftools && \
-  cd lib32-gperftools && \
-  sudo -u apps makepkg -sAci --skipinteg --noconfirm --needed && \
-  usermod -G input apps && \
-  echo "**** steam tweaks ****" && \
-  sed -i 's/-steamdeck//g' /usr/bin/steam && \
-  echo "**** kde tweaks ****" && \
-  sed -i \
-    -e 's/applications:org.kde.discover.desktop,/applications:org.kde.konsole.desktop,/g' \
-    -e 's#preferred://browser#applications:firefox.desktop#g' \
-    /usr/share/plasma/plasmoids/org.kde.plasma.taskmanager/contents/config/main.xml && \
-  echo "**** cleanup ****" && \
-  rm -rf \
-    /config/.cache \
-    /config/.npm \
-    /tmp/* \
-    /var/cache/pacman/pkg/* \
-    /var/lib/pacman/sync/*
+# Preserve the base KasmVNC start script before COPY . / overwrites /start.sh
+RUN cp -p /start.sh /usr/local/bin/kasmvnc-start.sh && \
+    chmod 0755 /usr/local/bin/kasmvnc-start.sh
+
+# Install packages (Ubuntu base image, apt-get — not Arch's pacman)
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        firefox \
+        konsole \
+        kate \
+        zenity \
+        dmidecode \
+        libfuse2 \
+        mangohud \
+        fonts-noto-cjk \
+        libpulse0 \
+        xdg-user-dirs \
+        xwayland \
+        libboost1.81 \
+        i965-va-driver \
+        intel-media-va-driver \
+        mesa-vdpau-drivers \
+        libvdpau1 \
+        libgl1 \
+        libegl1 \
+        libgoogle-perftools4 \
+    && rm -rf /var/lib/apt/lists/*
 
 # add local files
 USER apps
 COPY --chmod=0755 . /
 
-
 # ports and volumes
-EXPOSE 3000
+EXPOSE 3000 3001
 
 VOLUME /config
 
