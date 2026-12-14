@@ -3,7 +3,7 @@
 timeoutSeconds: 60
 http:
 - port: '8080'
-  path: /
+  path: /index.html
 filePaths:
 - /app/tanoshi
 - /start.sh
