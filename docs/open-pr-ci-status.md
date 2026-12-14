@@ -6,14 +6,14 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 69 |
+| new | 68 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
 | success - Weak | 1 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 0 |
+| retry | 1 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
@@ -255,7 +255,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6426 | tanoshi | Draft PR created from porting/, head 6f574a5bbe0d (2026-12-14). No CI result yet. |
 | #6425 | tandoor-recipes | Draft PR created from porting/, head 53aa2e9d9e41 (2026-12-14). No CI result yet. |
 | #6424 | strapi | Draft PR created from porting/, head 7babf6661506 (2026-12-14). No CI result yet. |
-| #6423 | steamos | Draft PR created from porting/, head 5e1309ff86c4 (2026-12-14). No CI result yet. |
 | #6422 | sourcegraph | Draft PR created from porting/, head dcf2ffcfe175 (2026-12-14). No CI result yet. |
 | #6421 | stackedit | Draft PR created from porting/, head 7633e791e50b (2026-12-14). No CI result yet. |
 | #6420 | snapshot-controller | Draft PR created from porting/, head d7a2237a2cbd (2026-12-14). No CI result yet. |
@@ -364,6 +363,8 @@ PRs closed without merging.
 A fix has been pushed, or the failure needs a CI rerun before it can be judged. Each row gives the fix, its sha and what was verified.
 
 | PR | App | Notes |
+| --- | --- | --- |
+| #6423 | steamos (head c33a8003f) — Fix pushed: replaced Arch `pacman` with `apt-get` on the Ubuntu `kasmvnc` base image, switched start.sh to chain to the KasmVNC base start script, added port 3001 probe to settings.yaml and container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config, healthy, ports 3000/3001 respond (HTTP 200/400). |
 
 ## success - Weak
 
