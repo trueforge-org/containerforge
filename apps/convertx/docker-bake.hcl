@@ -16,7 +16,7 @@ variable "BUN_VERSION" {
 
 variable "VTRACER_VERSION" {
   // renovate: datasource=github-releases depName=visioncortex/vtracer versioning=semver
-  default = "0.6.4"
+  default = "1.0.0"
 }
 
 variable "LICENSE" {
