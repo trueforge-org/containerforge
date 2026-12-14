@@ -42,6 +42,7 @@ RUN set -eux; \
       PySocks \
       "urllib3[socks]" \
       "requests[socks]" \
+      curl-cffi \
       yt-dlp \
       emoji \
       brotli \
@@ -82,10 +83,19 @@ ENV PYTHONPATH=/app/tubesync/tubesync \
     DENO_DIR=/tmp/deno \
     S6_CMD_WAIT_FOR_SERVICES_MAXTIME=0
 
+# Install the app's vendored yt_dlp patches so `import yt_dlp.patch.check_thumbnails` resolves.
+RUN set -eux; \
+    YTDLP_DIR=$(/app/venv/bin/python -c 'import yt_dlp, os; print(os.path.dirname(yt_dlp.__file__))'); \
+    cp -r /app/tubesync/patches/yt_dlp/* "${YTDLP_DIR}/"; \
+    mkdir -p /downloads/cache /downloads/audio /downloads/video; \
+    chown -R apps:apps /downloads; \
+    chmod -R 775 /downloads
+
 USER apps
 COPY --chmod=0755 . /
 
 EXPOSE 4848
+HEALTHCHECK CMD ["/healthcheck.sh"]
 
 VOLUME /config
 VOLUME /downloads
