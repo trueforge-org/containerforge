@@ -67,7 +67,10 @@ if (opts.limit && todo.length > opts.limit) {
 log(`creating ${todo.length} draft PRs; ${found.existing.length} already have one; ${found.skipped.length} skipped`)
 
 phase('Create')
-const created = await pipeline(todo, app =>
+const CONC = opts.concurrency || 36
+const created = new Array(todo.length)
+let nextIdx = 0
+const createOne = app =>
   agent(
     `Create the draft PR for porting/${app}, following step 0 ("Create missing draft PRs from porting/") of the fix loop in ${DOC}. Read that section first and follow it exactly.
 
@@ -77,8 +80,10 @@ Then move the folder with \`git mv porting/${app} apps/${app}\`. Read draft.md, 
 
 Do not fix, build or test the app. Do not edit ${DOC}. If a PR for this app already exists, return its number and do nothing else. On failure, return the error.`,
     { label: `draft PR ${app}`, phase: 'Create', schema: ROW_SCHEMA, isolation: 'worktree', model: 'haiku' },
-  ).then(r => r, e => ({ app, error: String(e && e.message || e) })),
-)
+  ).then(r => r, e => ({ app, error: String(e && e.message || e) }))
+await Promise.all(Array.from({ length: Math.min(CONC, todo.length) }, async () => {
+  while (nextIdx < todo.length) { const i = nextIdx++; created[i] = await createOne(todo[i]) }
+}))
 
 const ok = created.filter(r => r && r.pr && !r.error)
 const failed = created.filter(r => !r || r.error)
