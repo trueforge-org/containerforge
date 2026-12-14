@@ -6,7 +6,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 3 |
+| new | 53 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
@@ -251,6 +251,55 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6379 | docker | Draft PR created from porting/docker, head 0fa02189d (2026-12-14). Not yet built or tested locally. |
 | #6385 | flexo | Draft PR created from porting/flexo, head 5d6aa8fad (2026-12-14). Not yet built or tested locally. |
 | #6384 | firefox | head 88c3cae4 — draft PR created in step 0; porting/firefox moved to apps/firefox; draft.md/plan.md/urls.txt removed; CI not yet run. |
+| #6366 | alienswarm-reactivedrop | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6364 | amule | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6365 | anonaddy | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6367 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6368 | ContainerForge | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6369 | cadquery-server | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6372 | cannery | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6371 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6374 | csi-addons-controller | Draft PR created from porting/ (head 75762e1d5, 2026-12-14). No CI result yet. |
+| #6373 | ContainerForge porting workflow | Draft PR created from porting/ (head fa3a1fecf, 2026-12-14). No CI result yet. |
+| #6378 | pr-created | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6380 | ContainerForge porting workflow | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6381 | ContainerForge | Draft PR created from porting/ (head 3864cde14, 2026-12-14). No CI result yet. |
+| #6387 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6389 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6391 | hoobs | Draft PR created from porting/ (head 5b7458078, 2026-12-14). No CI result yet. |
+| #6392 | ContainerForge | Draft PR created from porting/ (head 3a7e31fce, 2026-12-14). No CI result yet. |
+| #6396 | containerforge | Draft PR created from porting/ (head 76a5ed745, 2026-12-14). No CI result yet. |
+| #6393 | lancache-dns | Draft PR created from porting/ (head 171e6da4d, 2026-12-14). No CI result yet. |
+| #6394 | cli | Draft PR created from porting/ (head a697b7d3d, 2026-12-14). No CI result yet. |
+| #6395 | claude-code | Draft PR created from porting/ (head 9f9988e94, 2026-12-14). No CI result yet. |
+| #6398 | containerforge | Draft PR created from porting/ (head 65f581397, 2026-12-14). No CI result yet. |
+| #6397 | claude-code | Draft PR created from porting/ (head 14051e3c2, 2026-12-14). No CI result yet. |
+| #6399 | manyfold | Draft PR created from porting/ (head ad23650cd, 2026-12-14). No CI result yet. |
+| #6404 | claude-code | Draft PR created from porting/ (head c3e5ab09d, 2026-12-14). No CI result yet. |
+| #6403 | ContainerForge | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6405 | papermerge | Draft PR created from porting/ (head c2f44a55f, 2026-12-14). No CI result yet. |
+| #6406 | claude | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6407 | claude-code | Draft PR created from porting/ (head 8f5902fc5, 2026-12-14). No CI result yet. |
+| #6408 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6409 | containers | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6411 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6410 | claude-code | Draft PR created from porting/ (head 7f4c06009, 2026-12-14). No CI result yet. |
+| #6415 | qwantify | Draft PR created from porting/ (head a49a66e3d, 2026-12-14). No CI result yet. |
+| #6416 | claude | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6417 | containers | Draft PR created from porting/ (head 6cdd7274d, 2026-12-14). No CI result yet. |
+| #6418 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6419 | claude-code | Draft PR created from porting/ (head dc40d99c3, 2026-12-14). No CI result yet. |
+| #6420 | claude-code | Draft PR created from porting/ (head d7a2237a2, 2026-12-14). No CI result yet. |
+| #6422 | claude-code | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6421 | claude-code | Draft PR created from porting/ (head 7633e791e, 2026-12-14). No CI result yet. |
+| #6423 | containers | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6424 | ContainerForge | Draft PR created from porting/ (head 7babf6661, 2026-12-14). No CI result yet. |
+| #6426 | claude | Draft PR created from porting/ (head 6f574a5bb, 2026-12-14). No CI result yet. |
+| #6427 | containers | Draft PR created from porting/ (head 6daca7f7c, 2026-12-14). No CI result yet. |
+| #6428 | cli | Draft PR created from porting/ (head 637858b8e, 2026-12-14). No CI result yet. |
+| #6429 | ContainerForge PR creation | Draft PR created from porting/ (head 1e8d64dd2, 2026-12-14). No CI result yet. |
+| #6431 | claude-code | Draft PR created from porting/ (head 8542b1f97, 2026-12-14). No CI result yet. |
+| #6432 | wallos | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 
 ## merged
 
