@@ -1,37 +1,25 @@
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM python:3.12
 
-# set version label
 ARG VERSION
 USER root
 
-RUN \
-  echo "**** install runtime packages ****" && \
+RUN set -eux; \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     libmagic1 && \
-  echo "**** fetch maloja ****" && \
-  mkdir -p \
-    /tmp/maloja \
-    /app/maloja \
-    /usr/share/licenses/maloja && \
-  curl -fL -o \
-    /tmp/maloja.tar.gz \
+  rm -rf /var/lib/apt/lists/* && \
+  mkdir -p /tmp/maloja /app/maloja /usr/share/licenses/maloja && \
+  curl -fL -o /tmp/maloja.tar.gz \
     "https://github.com/krateng/maloja/archive/refs/tags/v${VERSION}.tar.gz" && \
-  tar xf \
-    /tmp/maloja.tar.gz -C \
-    /tmp/maloja --strip-components=1 && \
-  echo "**** create venv and install dependencies ****" && \
-  /usr/local/bin/python -m venv /app/maloja/venv && \
+  tar xzf /tmp/maloja.tar.gz -C /tmp/maloja --strip-components=1 && \
+  python -m venv /app/maloja/venv && \
   /app/maloja/venv/bin/pip install --requirement /tmp/maloja/requirements.txt && \
   /app/maloja/venv/bin/pip install /tmp/maloja && \
   cp /tmp/maloja/LICENSE /usr/share/licenses/maloja/LICENSE && \
-  echo "**** cleanup ****" && \
-  rm -rf \
-    /tmp/* \
-    $HOME/.cache && \
-  rm -rf /var/lib/apt/lists/*
+  groupadd -r apps && useradd -r -g apps -d /config -s /bin/sh apps && \
+  chown -R apps:apps /app && chmod -R 755 /app && \
+  rm -rf /tmp/*
 
-# copy local files
 USER apps
 COPY --chmod=0755 . /
 
