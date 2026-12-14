@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=librespeed/speedtest versioning=loose
-  default = "v6.3.2"
+  default = "v6.3.3"
 }
 
 variable "LICENSE" {
