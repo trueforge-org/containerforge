@@ -20,3 +20,4 @@ volumes:
   - path: /config
     required: true
 dependencies: []
+requires-kubernetes: true
