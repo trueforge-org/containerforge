@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# Startup runs migrations, so this timeout is higher than a plain web app. Compare with the largest Python sibling.
+timeoutSeconds: 180
+tcp:
+- port: '4848'
+http:
+- port: '4848'
+  path: /
+filePaths:
+- /start.sh
+- /app/tubesync/manage.py
+- /app/venv/bin/python
