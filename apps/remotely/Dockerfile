@@ -31,11 +31,17 @@ RUN echo "*** Installing Remotely ***" && \
     mkdir -p /tmp/remotely-src && \
     tar -xzf /tmp/remotely-src.tar.gz -C /tmp/remotely-src --strip-components=1 && \
     rm /tmp/remotely-src.tar.gz && \
+    # Neutralise LibMan: the scoped client libraries it restores from unpkg are \
+    # not needed for the server to serve its HTTP API, and unpkg restore fails \
+    # consistently (not flakily) on this tag. An empty libraries list lets the \
+    # Microsoft.Web.LibraryManager.Build restore step succeed. \
+    echo '{"version":"1.0","defaultProvider":"cdnjs","libraries":[]}' \
+      > /tmp/remotely-src/Server/libman.json && \
     for i in 1 2 3; do \
       env -u VERSION dotnet publish /tmp/remotely-src/Server/Server.csproj \
         -c Release -r linux-arm64 --self-contained true -o /app && break; \
       [ "$i" = 3 ] && exit 1; \
-      echo "dotnet publish failed (LibMan restore from unpkg is flaky), retry $i"; sleep 10; \
+      echo "dotnet publish failed, retry $i"; sleep 10; \
     done && \
     rm -rf /tmp/remotely-src; \
   fi
