@@ -35,7 +35,10 @@ RUN \
   sed -i "/data: { ticketId: ticket.id } as const,/d" @/shadcn/components/tickets/TicketKanban.tsx && \
   # upstream reads ticket.detail and ticket.note but the Ticket type omits them
   sed -i "/^  isComplete: boolean;$/a  detail?: string;\n  note?: string;" @/shadcn/types/tickets.ts && \
+  # @blocknote/core imports __serializeForClipboard from prosemirror-view;
+  # the lockfile resolution predates that export, so pin a compatible version
   YARN_ENABLE_SCRIPTS=false yarn install && \
+  npm install --no-save prosemirror-view@1.33.0 && \
   yarn build && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
