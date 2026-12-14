@@ -16,7 +16,9 @@ It is intentionally orchestration-only. File-shape rules still live in the match
 - **Per-container only.** Always operate on exactly one `apps/<app>/` at a time. Never batch builds or tests across apps. Never parallelise across apps.
 - **Strict order.** Always: bake-print → build → run+log-check → test. Do not skip a step. Do not advance until the current step is clean.
 - **Smallest correct fix.** When a step fails, diagnose the real cause and apply the minimum change inside `apps/<app>/`. No drive-by refactors, no formatting-only edits, no dependency bumps unrelated to the failure.
-- **Never weaken real assertions.** Do not delete, comment out, loosen, or stub an existing assertion in `container-test.yaml` to make CI green. Fix the defect.
+- **Never weaken real assertions.** Do not delete, comment out, loosen, or stub an existing assertion in `container-test.yaml` to make CI green. Fix the defect. Bypassing a test that cannot reasonably run is allowed, and is not weakening it (see [Tests that cannot reasonably run in CI](#tests-that-cannot-reasonably-run-in-ci)).
+- **Upstream downloads at build time are allowed.** A build MAY download upstream releases, binaries, source code and packages. Pin them to `VERSION`. Checksum verification is optional, and hard-coded checksums or SHAs are not allowed (see `dockerfile.instructions.md`).
+- **Ignore upstream licenses.** Never stop, fail or add a test because of a missing, unknown or unverified license.
 - **Round limit.** Per app, cap the build↔run↔test loop at **10 rounds**. If still failing, stop and record as `unfixable` with the last error. Do not loop indefinitely.
 - **Clean up.** Always `docker rm -f` and `docker volume rm` your scratch container/volume between rounds and before moving on.
 - **Commit cadence on PRs.** When operating on an existing PR branch, commit and push after **every successful fix that turns a step green** (one Conventional Commit per app per fix wave). Do not stack uncommitted fixes across apps. Never `--force` push, never amend pushed commits.
@@ -72,7 +74,32 @@ If `forgetool` is unavailable locally, run the container per step 3 and validate
 - **Pass:** all assertions pass.
 - **Fail:** fix the real cause. Never weaken an existing assertion. Retry from step 1 if the fix touched build artifacts, otherwise retry from step 3.
 
-## Apps with hard dependencies or requires-kubernetes (CI skips container tests)
+## Tests that cannot reasonably run in CI
+
+Some apps cannot reasonably be tested in CI. Bypassing their full tests is allowed, but **a weak test is preferred over skipping the tests completely**. Use the first option that works:
+
+1. **Weak test (preferred).** Keep every check that works without the missing thing, and drop only the `tcp`/`http` probes for ports that never open without it. Good weak checks:
+   - `filePaths` for the binary, `start.sh`, the installer (for example `steamcmd.sh`) and the seeded `/config` files
+   - a runner that executes the binary, such as `<app> --version` or `--help`, and checks its output
+   - a `tcp` or `http` probe for any port that does open without the missing thing, such as a web UI or a status page
+   - a healthcheck that checks the process is running
+
+   This needs the container to start, or at least to stay up long enough, without the missing thing.
+2. **Skip the container tests.** Only when the container cannot start at all without the missing thing, set the flag in `settings.yaml` so CI skips the tests. Keep the real assertions in `container-test.yaml`.
+
+| Reason | Weak test, if the app starts without it | Skip, if it cannot start |
+| --- | --- | --- |
+| Needs a database or another service that is a ContainerForge app (postgresql, mariadb, valkey, ...) | not used: CI skips apps with `dependencies:` | List it under `dependencies:` |
+| Needs Kubernetes | files and `--version` runner | `requires-kubernetes: true` |
+| Needs an API key, token or account that CI cannot provide | files, runner, any port that opens without it | `requires-kubernetes: true` |
+| Downloads a huge amount at runtime (for example a game server fetching gigabytes through SteamCMD) | files for `start.sh` and the installer, and a runner | `requires-kubernetes: true` |
+| Needs hardware CI does not have (GPU, USB, devices) | files, runner, any port that opens without it | `requires-kubernetes: true` |
+
+A weak test lands in `success - Weak` in `docs/open-pr-ci-status.md`. That is expected for these apps.
+
+A bypass is never allowed for an app that is simply broken. Build it and run it locally first, and say in the PR what was not tested and why.
+
+### Apps with hard dependencies or requires-kubernetes (CI skips container tests)
 
 An app whose `settings.yaml` has a non-empty `dependencies:` list (for example postgresql, mariadb, valkey), or `requires-kubernetes: true`, cannot run its container tests on plain docker. `.github/workflows/app-builder.yaml` skips the container test run for these apps (plan job, step "Check Whether Container Tests Can Run"). `opt_dependencies:` never causes a skip.
 

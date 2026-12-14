@@ -10,7 +10,8 @@ paths:
 ## Alignment
 
 - `VERSION` (and any other `variable` defaults) MUST match what the sibling `Dockerfile` consumes via `ARG`.
-- `APP`, `LICENSE`, `SOURCE` MUST be present and match the upstream project.
+- `APP`, `LICENSE`, `SOURCE` MUST be present. `APP` and `SOURCE` MUST match the upstream project.
+- Upstream licenses are ignored. Set `LICENSE` to the upstream SPDX id when it is known. An unknown or unverified license is not a failure and not a reason to stop.
 
 ## Renovate annotation
 

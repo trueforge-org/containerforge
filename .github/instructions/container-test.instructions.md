@@ -25,6 +25,13 @@ paths:
 - Tests MUST exercise actual runtime behavior: open TCP ports declared in `settings.yaml`, HTTP probes where applicable, file/process existence.
 - Do NOT weaken or remove assertions to make a failing build pass. Fix the real defect (Dockerfile, start.sh, defaults) instead.
 
+## Tests that cannot reasonably run
+
+Bypassing a test is allowed when it cannot reasonably run in CI. This is not weakening a test. Examples: a huge game download at first start, a required dependency (database, broker, GPU), Kubernetes, or an API key, token or account. Follow [build-test-protocol.instructions.md](build-test-protocol.instructions.md#tests-that-cannot-reasonably-run-in-ci):
+
+- **Prefer a weak test over skipping the tests completely.** When the app still starts, keep the probes that work without the missing thing: `filePaths` for the binary, `start.sh` and the installer (for example `steamcmd.sh`), a runner such as `<app> --version`, and `tcp`/`http` probes for ports that do open. Drop only the `tcp` and `http` probes for ports that never open without it.
+- Only when the app cannot start at all, set `dependencies:` or `requires-kubernetes: true` in `settings.yaml` so that CI skips the container tests, and keep the real assertions in this file.
+
 ## What the test can't see
 
 - The test runs the image without any environment variables, and it has no key to set them. An image MUST still start without them, so code that only runs when a password is set is not tested at all. Add such files to `filePaths`, and run that path yourself per the build, run and test protocol.

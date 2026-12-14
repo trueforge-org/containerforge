@@ -48,5 +48,15 @@ paths:
 
 ## Downloaded software
 
-- Verify downloads against the checksum the upstream publishes, where it has one.
-- The `LICENSE` in `docker-bake.hcl` MUST be the license of the software in the image.
+- Downloading upstream software during the build is allowed: release archives, prebuilt binaries, source code, and packages from apt, npm, pip, Go modules, Maven, SteamCMD and similar registries. Do not vendor upstream files into `apps/<app>/` to avoid a download.
+- Pin every download to the version in `VERSION` (or a pinned ref), so the image contains the version it is tagged with.
+- Checksum, hash and signature verification of downloads is optional. A missing checksum is never a reason to stop.
+- Do NOT hard-code checksums, hashes, commit SHAs or other SHA-like values for downloads in the Dockerfile, `docker-bake.hcl` or scripts, for example `echo "<sha256>  file.tar.gz" | sha256sum -c` or an `ARG SHA256=...`. Renovate bumps only `VERSION`, so a hard-coded hash breaks the next update.
+- If you verify, fetch the checksum file upstream publishes for the same version at build time (for example `SHA256SUMS` or `<file>.sha256` next to the release asset), and check against that.
+- Pin downloads by `VERSION` (a release tag), not by a commit SHA. Base image digests that Renovate manages (`FROM image:tag@sha256:...`) are not affected by this rule.
+- Download in a build stage, or clean up archives and caches in the same `RUN`, so they do not stay in the final image.
+- Downloads at runtime (for example a game server that fetches its files at first start) are allowed when upstream works that way. They go to `/config` or `/tmp`, never to `/app`. See [build-test-protocol.instructions.md](build-test-protocol.instructions.md#tests-that-cannot-reasonably-run-in-ci) for how to test them.
+
+## Licenses
+
+- Ignore upstream licenses. Do not `COPY` LICENSE, NOTICE or other legal files into the image, and do not add steps that fetch or check license text.
