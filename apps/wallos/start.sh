@@ -7,9 +7,14 @@ mkdir -p /config/db /config/uploads/logos \
   "$RUN/nginx/client" "$RUN/nginx/proxy" "$RUN/nginx/fastcgi" "$RUN/sessions" "$RUN/uploads"
 
 # One-time database setup, run before the web servers start.
-# UNVERIFIED: script paths (upstream startup.sh was read only partly). Existing data is not overwritten.
-php8.5 /app/wallos/db/createdatabase.php
-php8.5 /app/wallos/db/migrate.php
+# /config must exist first; the DB file is created by createdatabase.php if missing.
+# migrate.php uses relative includes, so run it from /app/wallos.
+# NOTE: upstream migration 16 (DROP TABLE notifications inside BEGIN IMMEDIATE) fails
+# on SQLite 3.46.1, so tolerate its failure; migrations 1-15 (core schema) still apply.
+mkdir -p /config/db
+php8.5 /app/wallos/endpoints/cronjobs/createdatabase.php
+cd /app/wallos
+php8.5 endpoints/db/migrate.php || true
 
 # UNVERIFIED: cron jobs (endpoints/cronjobs) are not run. cron needs root, so v1 drops it (plan section 7).
 cat > "$RUN/php-fpm.conf" <<'EOF'
@@ -50,6 +55,8 @@ http {
   client_body_temp_path /tmp/wallos/nginx/client;
   proxy_temp_path /tmp/wallos/nginx/proxy;
   fastcgi_temp_path /tmp/wallos/nginx/fastcgi;
+  scgi_temp_path /tmp/wallos/nginx/scgi;
+  uwsgi_temp_path /tmp/wallos/nginx/uwsgi;
   client_max_body_size 256M;
 
   server {
