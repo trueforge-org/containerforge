@@ -14,14 +14,14 @@ RUN \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     build-essential \
-    libatomic1 \
     python3 && \
   echo "**** install flowise ****" && \
   mkdir -p /app/flowise && \
-  printf '{"name":"flowise-app","private":true,"dependencies":{"flowise":"%s"},"overrides":{"better-sqlite3":"^13.2.0"}}\n' "${VERSION}" > /app/flowise/package.json && \
-  CXXFLAGS="-std=c++20" npm install --prefix /app/flowise && \
+  echo '{"name":"flowise-app","private":true,"overrides":{"better-sqlite3":"^13.2.0"}}' > /app/flowise/package.json && \
+  CXXFLAGS="-std=c++20" npm install --prefix /app/flowise flowise@${VERSION} && \
   echo "**** cleanup ****" && \
   npm cache clean --force && \
+  apt-get install -y --no-install-recommends libatomic1 && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
     build-essential \
     python3 && \
