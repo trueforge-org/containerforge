@@ -36,9 +36,10 @@ RUN \
   # upstream reads ticket.detail and ticket.note but the Ticket type omits them
   sed -i "/^  isComplete: boolean;$/a  detail?: string;\n  note?: string;" @/shadcn/types/tickets.ts && \
   # @blocknote/core imports __serializeForClipboard from prosemirror-view;
-  # the lockfile resolves to 1.36.0 which exports it (1.33.0 does not), so
-  # plain yarn install suffices - do not downgrade.
+  # yarn resolves to a newer version that dropped that export; pin 1.36.0
+  # which still exports it (blocknote requires ^1.33.7).
   YARN_ENABLE_SCRIPTS=false yarn install && \
+  npm install --no-save prosemirror-view@1.36.0 && \
   yarn build && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
