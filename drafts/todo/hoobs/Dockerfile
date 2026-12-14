@@ -29,13 +29,13 @@ RUN echo "*** Collecting licenses ***" && \
   mkdir -p /usr/share/licenses/hoobs && \
   cp /app/hoobs/node_modules/@hoobs/hoobs/LICENSE /usr/share/licenses/hoobs/LICENSE && \
   rm -rf /tmp/npm /root/.npm && \
-  chown -R root:root /app && chmod -R a+rX /app
+  chown -R root:root /app && chmod -R a+rX /app && \
+  usermod -d /config apps
 
 USER apps
 COPY --chmod=0755 . /
 
-# UNVERIFIED: web UI port (draft 8581; TrueCharts maps the main service to container port 80).
-EXPOSE 8581
+EXPOSE 80
 
 VOLUME /config
 WORKDIR /config
