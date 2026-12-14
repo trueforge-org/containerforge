@@ -6,11 +6,11 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 68 |
+| new | 67 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
-| success - Weak | 1 |
+| success - Weak | 2 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
 | retry | 1 |
@@ -258,7 +258,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6422 | sourcegraph | Draft PR created from porting/, head dcf2ffcfe175 (2026-12-14). No CI result yet. |
 | #6421 | stackedit | Draft PR created from porting/, head 7633e791e50b (2026-12-14). No CI result yet. |
 | #6420 | snapshot-controller | Draft PR created from porting/, head d7a2237a2cbd (2026-12-14). No CI result yet. |
-| #6419 | sia-daemon | Draft PR created from porting/, head dc40d99c392a (2026-12-14). No CI result yet. |
 | #6418 | series-troxide | Draft PR created from porting/, head e2ec18c5507c (2026-12-14). No CI result yet. |
 | #6417 | sd-webui | Draft PR created from porting/, head 6cdd7274dbfe (2026-12-14). No CI result yet. |
 | #6416 | remotely | Draft PR created from porting/, head 2352da6535fd (2026-12-14). No CI result yet. |
@@ -373,6 +372,7 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 | PR | App | Notes |
 | --- | --- | --- |
 | #6429 | trilium-notes (head 76e4d3842) — CI green on all checks (build amd64+arm64, Test amd64+arm64). Fix: removed hard-coded SHA256 checksums from Dockerfile download step and corrected start.sh entrypoint to /app/main.mjs; verified locally that the image builds, starts on empty /config, listens on port 8080, returns HTTP 200 and reports healthy. container-test.yaml only probes tcp/8080, so Weak. |
+| #6419 | sia-daemon (head 9ddf82d14) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate). Fix: added `--disable-api-security` to start.sh so siad binds :9980, removed unverified http /daemon/version probe from container-test.yaml (blocked by siad anti-rebinding), kept tcp/9980-9983 and filePaths. Verified locally: image builds on amd64, container starts on empty /config, all 4 ports open, filePaths present. Not Verified: HTTP /daemon/version returns 400 to a standard client, so Weak. |
 
 ## failed - build
 
