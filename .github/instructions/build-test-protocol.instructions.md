@@ -1,5 +1,5 @@
 ---
-description: "Standardised build, run, and test protocol for all ContainerForge agents and AI runners. Per-container loop: build → fix → run → parse logs → fix → test → fix. Defines log-success criteria and the rules for apps whose container tests CI skips (hard dependencies or requires-kubernetes). Applies to any work touching apps/<app>/."
+description: "Standardised build, run, and test protocol for all ContainerForge agents and AI runners. Per-container loop: build → fix → run → parse logs → fix → test → fix. Defines log-success criteria and the rules for apps whose container tests CI skips (hard dependencies, requires-kubernetes or skip-container-tests). Applies to any work touching apps/<app>/."
 applyTo: "apps/**"
 paths:
   - "apps/**"
@@ -91,17 +91,17 @@ Some apps cannot reasonably be tested in CI. Bypassing their full tests is allow
 | --- | --- | --- |
 | Needs a database or another service that is a ContainerForge app (postgresql, mariadb, valkey, ...) | not used: CI skips apps with `dependencies:` | List it under `dependencies:` |
 | Needs Kubernetes | files and `--version` runner | `requires-kubernetes: true` |
-| Needs an API key, token or account that CI cannot provide | files, runner, any port that opens without it | `requires-kubernetes: true` |
-| Downloads a huge amount at runtime (for example a game server fetching gigabytes through SteamCMD) | files for `start.sh` and the installer, and a runner | `requires-kubernetes: true` |
-| Needs hardware CI does not have (GPU, USB, devices) | files, runner, any port that opens without it | `requires-kubernetes: true` |
+| Needs an API key, token or account that CI cannot provide | files, runner, any port that opens without it | `skip-container-tests: true` |
+| Downloads a huge amount at runtime (for example a game server fetching gigabytes through SteamCMD) | files for `start.sh` and the installer, and a runner | `skip-container-tests: true` |
+| Needs hardware CI does not have (GPU, USB, devices) | files, runner, any port that opens without it | `skip-container-tests: true` |
 
 A weak test lands in `success - Weak` in `docs/open-pr-ci-status.md`. That is expected for these apps.
 
 A bypass is never allowed for an app that is simply broken. Build it and run it locally first, and say in the PR what was not tested and why.
 
-### Apps with hard dependencies or requires-kubernetes (CI skips container tests)
+### Apps with hard dependencies, requires-kubernetes or skip-container-tests (CI skips container tests)
 
-An app whose `settings.yaml` has a non-empty `dependencies:` list (for example postgresql, mariadb, valkey), or `requires-kubernetes: true`, cannot run its container tests on plain docker. `.github/workflows/app-builder.yaml` skips the container test run for these apps (plan job, step "Check Whether Container Tests Can Run"). `opt_dependencies:` never causes a skip.
+An app whose `settings.yaml` has a non-empty `dependencies:` list (for example postgresql, mariadb, valkey), `requires-kubernetes: true` or `skip-container-tests: true` cannot run its container tests on plain docker. `.github/workflows/app-builder.yaml` skips the container test run for these apps (plan job, step "Check Whether Container Tests Can Run"). `opt_dependencies:` never causes a skip.
 
 For these apps:
 

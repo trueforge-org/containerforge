@@ -86,6 +86,8 @@ jobs:
         run: |-
           # Container tests run on plain docker only. An app with hard dependencies needs other
           # containers, and an app with requires-kubernetes: true needs a cluster, so both are skipped.
+          # skip-container-tests: true covers apps that cannot start in CI for another reason
+          # (API key or account, huge runtime download, missing hardware).
           set -euo pipefail
           settings="apps/${APP}/settings.yaml"
           reason=""
@@ -99,6 +101,8 @@ jobs:
               print(f"required dependencies: {names}")
           elif settings.get("requires-kubernetes") is True:
               print("requires-kubernetes is true")
+          elif settings.get("skip-container-tests") is True:
+              print("skip-container-tests is true")
           ' "${settings}")"
           fi
           if [[ -n "${reason}" ]]; then

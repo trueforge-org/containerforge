@@ -170,7 +170,7 @@ Make sure the output of the run shows the app working:
   - `filePaths`: `docker exec <app>-probe test -e <path>`
   - `healthCommands` and runners: run the same command with `docker exec <app>-probe ...`, and compare the exit code and output
   - If the image has no `curl` or `nc`, run the check from a helper container: `docker run --rm --network container:<app>-probe curlimages/curl ...`
-- Never weaken an assertion to make it pass. Apps with hard dependencies or `requires-kubernetes: true` still need steps 3 and 4. Record a failure that only comes from the missing dependency in the row.
+- Never weaken an assertion to make it pass. Apps with hard dependencies, `requires-kubernetes: true` or `skip-container-tests: true` still need steps 3 and 4. Record a failure that only comes from the missing dependency in the row.
 
 Clean up after every round with `docker rm -f <app>-probe; docker volume rm <app>-probe-config`. If verify fails, go back to step 3.
 
