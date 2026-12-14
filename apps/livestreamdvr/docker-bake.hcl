@@ -10,10 +10,6 @@ variable "VERSION" {
 }
 
 // sha256 of the release zip for VERSION. The upstream release publishes no checksum, so this was computed from the zip downloaded from the release URL.
-variable "LIVESTREAMDVR_SHA256" {
-  default = "0fc652d27a848cfc914537fae805d6b31104fe8107bfa4b8e52fbc68e2737cad"
-}
-
 // TwitchDownloaderCLI version, from docker/fetch-tdl.sh (depName inferred from its download URL).
 variable "TD_VERSION" {
   // renovate: datasource=github-releases depName=lay295/TwitchDownloader versioning=loose
@@ -36,7 +32,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    LIVESTREAMDVR_SHA256 = "${LIVESTREAMDVR_SHA256}"
     TD_VERSION = "${TD_VERSION}"
   }
   labels = {

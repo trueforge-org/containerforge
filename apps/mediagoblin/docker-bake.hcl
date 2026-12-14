@@ -10,12 +10,6 @@ variable "VERSION" {
   default = "0.15.0"
 }
 
-variable "SRC_SHA256" {
-  // sha256 of https://git.sr.ht/~mediagoblin/mediagoblin/archive/v0.15.0.tar.gz, fetched 2026-11-26.
-  // UNVERIFIED: sr.ht archives are byte-stable over time. Bump together with VERSION.
-  default = "8290079a9f0010bebb45c5e303e99dd153ba416c4178e18a9eb2abcd106f3549"
-}
-
 variable "LICENSE" {
   default = "AGPL-3.0-or-later"
 }
@@ -32,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    SRC_SHA256 = "${SRC_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

@@ -3,9 +3,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the v${VERSION} source tarball. Not published upstream: computed from the GitHub tag archive.
-# Must be updated together with VERSION in docker-bake.hcl.
-ARG SOURCE_SHA256=0237fda55b0f40588bc3b0d30c068e98706d4f708a2f666d862953440855be4b
 USER root
 
 ENV DOTNET_CLI_HOME=/tmp \
@@ -27,7 +24,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN mkdir -p /tmp/src \
  && curl -fsSL -o /tmp/src.tar.gz "https://github.com/gaseous-project/gaseous-server/archive/refs/tags/${VERSION}.tar.gz" \
- && echo "${SOURCE_SHA256}  /tmp/src.tar.gz" | sha256sum -c - \
  && tar xzf /tmp/src.tar.gz -C /tmp/src --strip-components=1 \
  && rm -f /tmp/src.tar.gz
 

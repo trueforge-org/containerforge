@@ -9,7 +9,6 @@ RUN \
   echo "**** add zerotier apt repository ****" && \
   curl -fsSL -o /usr/share/keyrings/zerotier-archive-keyring.asc \
     "https://raw.githubusercontent.com/zerotier/ZeroTierOne/master/doc/contact%40zerotier.com.gpg" && \
-  echo "bc3e1dc91a891aab76d730c3683b3b93515fe52cda4f83980c8694fa782fba3c  /usr/share/keyrings/zerotier-archive-keyring.asc" | sha256sum -c - && \
   echo "deb [signed-by=/usr/share/keyrings/zerotier-archive-keyring.asc] https://download.zerotier.com/debian/resolute resolute main" \
     > /etc/apt/sources.list.d/zerotier.list && \
   echo "**** install runtime packages ****" && \

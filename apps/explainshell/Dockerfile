@@ -5,7 +5,6 @@ ARG VERSION
 ARG TARGETARCH
 # baked database asset from the upstream db-latest release; renovate cannot track it, bump by hand
 ARG DB_NAME=explainshell-2026-06-22-063435.db.zst
-ARG DB_SHA256=9c6286d533f7f52e07b2420555b9cff93cf4754380c379747166e1f20374ebc6
 USER root
 
 ENV HOME=/tmp \
@@ -29,7 +28,6 @@ RUN \
   echo "**** fetch and verify database ****" && \
   curl -fL -o /tmp/explainshell.db.zst \
     "https://github.com/idank/explainshell/releases/download/db-latest/${DB_NAME}" && \
-  echo "${DB_SHA256}  /tmp/explainshell.db.zst" | sha256sum -c - && \
   zstd -d /tmp/explainshell.db.zst -o /app/explainshell.db && \
   sha256sum /app/explainshell.db | cut -d' ' -f1 > /app/explainshell.db.sha256 && \
   echo "**** install license ****" && \

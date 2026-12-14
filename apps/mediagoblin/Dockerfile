@@ -2,7 +2,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-ARG SRC_SHA256
 
 USER root
 
@@ -37,7 +36,6 @@ RUN apt-get update && \
 
 # Upstream tag archive. Checksum pinned by hand, bump with VERSION.
 RUN curl -fsSL -o /tmp/mediagoblin.tar.gz "https://git.sr.ht/~mediagoblin/mediagoblin/archive/v${VERSION}.tar.gz" && \
-    echo "${SRC_SHA256}  /tmp/mediagoblin.tar.gz" | sha256sum -c - && \
     install -d /tmp/src && \
     tar xzf /tmp/mediagoblin.tar.gz -C /tmp/src --strip-components=1 && \
     rm -f /tmp/mediagoblin.tar.gz

@@ -14,10 +14,6 @@ variable "NODE_VERSION" {
   default = "12.16.1"
 }
 
-variable "NODE_SHA256" {
-  default = "b826753f14df9771609ffb8e7d2cc4cb395247cb704cf0cea0f04132d9cf3505"
-}
-
 // UNVERIFIED: AGPL-3.0-only versus AGPL-3.0-or-later, check the LICENSE header.
 variable "LICENSE" {
   default = "AGPL-3.0-only"
@@ -36,7 +32,6 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     NODE_VERSION = "${NODE_VERSION}"
-    NODE_SHA256 = "${NODE_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

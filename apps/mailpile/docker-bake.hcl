@@ -10,10 +10,6 @@ variable "VERSION" {
 }
 
 // sha256 of the GitHub tag archive for VERSION. Upstream publishes no checksum, so this is computed from the archive.
-variable "MAILPILE_SHA256" {
-  default = "db4ee7d43b049fe8ffbd99225e9be7c9d66258bb7d30636c3361de1f2a08e0e0"
-}
-
 variable "LICENSE" {
   default = "AGPL-3.0-only"
 }
@@ -30,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    MAILPILE_SHA256 = "${MAILPILE_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

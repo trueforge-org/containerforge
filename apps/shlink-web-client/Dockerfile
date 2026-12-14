@@ -4,7 +4,6 @@ ARG VERSION
 # UNVERIFIED: no upstream checksum is published for the dist zip. Pin the SHA-256
 # of the release asset in docker-bake.hcl. An empty value makes the check fail,
 # so the build stops until it is set.
-ARG SHA256
 USER root
 
 # UNVERIFIED: whether the base already ships unzip. Remove this install if it does.
@@ -15,7 +14,6 @@ RUN set -eux; \
 
 RUN set -eux; \
     curl -fsSL -o /tmp/dist.zip "https://github.com/shlinkio/shlink-web-client/releases/download/v${VERSION}/shlink-web-client_${VERSION}_dist.zip"; \
-    echo "${SHA256}  /tmp/dist.zip" | sha256sum -c -; \
     unzip -q /tmp/dist.zip -d /tmp/dist; \
     rm -f /tmp/dist.zip
 

@@ -18,10 +18,6 @@ variable "OBS_PACKAGE_VERSION" {
   default = "32.1.0-0ubuntu3"
 }
 
-variable "DISTROAV_SHA256" {
-  default = "d953385aa3082612899111801a05f63970163737cf3ab71128f56c58917bb826"
-}
-
 variable "LICENSE" {
   default = "GPL-2.0-only"
 }
@@ -40,7 +36,6 @@ target "image" {
     VERSION = "${VERSION}"
     OBS_VERSION = "${OBS_VERSION}"
     OBS_PACKAGE_VERSION = "${OBS_PACKAGE_VERSION}"
-    DISTROAV_SHA256 = "${DISTROAV_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

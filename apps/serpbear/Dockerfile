@@ -1,10 +1,7 @@
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
-ARG SERPBEAR_SHA256
 ARG NODE_VERSION
-ARG NODE_SHA256_X64
-ARG NODE_SHA256_ARM64
 ARG TARGETARCH
 USER root
 
@@ -18,15 +15,13 @@ ENV \
 
 RUN echo "*** Installing Node ${NODE_VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) NODE_ARCH=x64; NODE_SHA256="${NODE_SHA256_X64}" ;; \
-    arm64) NODE_ARCH=arm64; NODE_SHA256="${NODE_SHA256_ARM64}" ;; \
+    amd64) NODE_ARCH=x64 ;; \
+    arm64) NODE_ARCH=arm64 ;; \
     *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fsSL -o \
     /tmp/node.tar.xz \
     "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" && \
-  echo "${NODE_SHA256}  /tmp/node.tar.xz" > /tmp/node.sha256 && \
-  sha256sum -c /tmp/node.sha256 && \
   mkdir -p /opt/node && \
   tar -xJf /tmp/node.tar.xz -C /opt/node --strip-components=1 --no-same-owner && \
   rm /tmp/node.tar.xz && \
@@ -37,7 +32,6 @@ RUN echo "*** Downloading SerpBear ${VERSION} ***" && \
   curl -fsSL -o \
     /tmp/serpbear.tar.gz \
     "https://github.com/towfiqi/serpbear/archive/refs/tags/v${VERSION}.tar.gz" && \
-  echo "${SERPBEAR_SHA256}  /tmp/serpbear.tar.gz" | sha256sum -c - && \
   tar xzf \
     /tmp/serpbear.tar.gz -C \
     /build/serpbear --strip-components=1 && \

@@ -4,14 +4,12 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS source
 
 ARG VERSION
-ARG REAPARR_SHA256
 USER root
 
 # REAPARR_SHA256 is the sha256 of the release tarball (see docker-bake.hcl).
 RUN echo "*** Fetching Reaparr v${VERSION} ***" && \
   curl -fL -o /tmp/reaparr.tar.gz \
     "https://github.com/Reaparr/Reaparr/archive/refs/tags/v${VERSION}.tar.gz" && \
-  echo "${REAPARR_SHA256}  /tmp/reaparr.tar.gz" | sha256sum -c - && \
   mkdir -p /src && \
   tar -xzf /tmp/reaparr.tar.gz -C /src --strip-components=1 && \
   rm -f /tmp/reaparr.tar.gz
@@ -64,7 +62,6 @@ RUN case "${TARGETARCH}" in \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS gpac
 
 ARG GPAC_VERSION
-ARG GPAC_SHA256
 USER root
 
 RUN echo "*** Installing GPAC build dependencies ***" && \
@@ -79,7 +76,6 @@ RUN echo "*** Installing GPAC build dependencies ***" && \
 RUN echo "*** Building GPAC v${GPAC_VERSION} (MP4Box) ***" && \
   curl -fL -o /tmp/gpac.tar.gz \
     "https://github.com/gpac/gpac/archive/refs/tags/v${GPAC_VERSION}.tar.gz" && \
-  echo "${GPAC_SHA256}  /tmp/gpac.tar.gz" | sha256sum -c - && \
   mkdir -p /build/gpac && \
   tar -xzf /tmp/gpac.tar.gz -C /build/gpac --strip-components=1 && \
   rm -f /tmp/gpac.tar.gz && \

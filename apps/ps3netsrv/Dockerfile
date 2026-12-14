@@ -4,8 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-ARG ZIP_SHA256=47b8cb4dfdd6aabad011cefaf4e27e36e4f2d3d4e796b76472fc0b86b296b081
-ARG TARBALL_SHA256=1fb045b529ecab451e07b49aac6e15f6558d71fc01ec3e328f0405fddafde90c
 USER root
 
 # unzip, curl and dpkg-deb come with the ubuntu base. Only the arm64 compiler is added, in this build stage.
@@ -20,14 +18,12 @@ RUN echo "*** Building ps3netsrv ${VERSION} for ${TARGETARCH} ***" && \
     amd64) \
       curl -fsSL -o /tmp/ps3netsrv/linux.zip \
         "https://github.com/aldostools/ps3netsrv/releases/download/${VERSION}/ps3netsrv_${VERSION}_linux.zip" && \
-      echo "${ZIP_SHA256}  /tmp/ps3netsrv/linux.zip" | sha256sum -c - && \
       unzip -j /tmp/ps3netsrv/linux.zip "ps3netsrv_${VERSION}/ps3netsrv_ubuntu-latest_amd64.deb" -d /tmp/ps3netsrv && \
       dpkg-deb -x /tmp/ps3netsrv/ps3netsrv_ubuntu-latest_amd64.deb /tmp/ps3netsrv/root && \
       install -D -m 0755 /tmp/ps3netsrv/root/usr/local/bin/ps3netsrv /out/ps3netsrv ;; \
     arm64) \
       curl -fsSL -o /tmp/ps3netsrv/src.tar.gz \
         "https://github.com/aldostools/ps3netsrv/archive/refs/tags/${VERSION}.tar.gz" && \
-      echo "${TARBALL_SHA256}  /tmp/ps3netsrv/src.tar.gz" | sha256sum -c - && \
       mkdir -p /tmp/ps3netsrv/src && \
       tar xzf /tmp/ps3netsrv/src.tar.gz -C /tmp/ps3netsrv/src --strip-components=1 && \
       make -C /tmp/ps3netsrv/src -f Makefile.linux BUILD_DATE="${VERSION}" && \

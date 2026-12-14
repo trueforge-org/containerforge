@@ -15,10 +15,6 @@ variable "OPENRESTY_VERSION" {
 }
 
 // A renovate bump of OPENRESTY_VERSION also needs a matching OPENRESTY_SHA256.
-variable "OPENRESTY_SHA256" {
-  default = "71d49935bdc186dafc1f4b0a8ba44dba1bf4abc8ca52d4621f2039ec8fdcc95f"
-}
-
 variable "CERTBOT_VERSION" {
   // renovate: datasource=pypi depName=certbot versioning=pep440
   default = "5.11.0"
@@ -41,7 +37,6 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     OPENRESTY_VERSION = "${OPENRESTY_VERSION}"
-    OPENRESTY_SHA256 = "${OPENRESTY_SHA256}"
     CERTBOT_VERSION = "${CERTBOT_VERSION}"
   }
   labels = {

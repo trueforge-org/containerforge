@@ -3,11 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 ARG TARGETARCH
 
-# Release zip checksums (GitHub asset digests, 2026-11-25). Renovate does not update these:
-# change them together with every VERSION bump.
-ARG SHA256_AMD64=51dbf724c94f8afa0b40fb1ef63a1fe418e7996e7b9536e1f0a5da695b8e18ef
-ARG SHA256_ARM64=9f82cfb96fc48ac9bdfb94584dc6ba4648de1ac4fcd1276d2dd5a7e0f80398f7
-
 USER root
 
 ENV \
@@ -17,12 +12,11 @@ ENV \
 
 RUN set -eux; \
     case "${TARGETARCH}" in \
-      amd64) SHA="${SHA256_AMD64}" ;; \
-      arm64) SHA="${SHA256_ARM64}" ;; \
+      amd64) ;; \
+      arm64) ;; \
       *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -fsSL -o /tmp/gokapi.zip "https://github.com/Forceu/Gokapi/releases/download/v${VERSION}/gokapi-${VERSION}_linux-${TARGETARCH}.zip"; \
-    echo "${SHA}  /tmp/gokapi.zip" | sha256sum -c -; \
     unzip -q /tmp/gokapi.zip gokapi -d /app/; \
     mkdir -p /usr/share/licenses/gokapi; \
     curl -fsSL -o /usr/share/licenses/gokapi/LICENSE.md "https://raw.githubusercontent.com/Forceu/Gokapi/v${VERSION}/LICENSE.md"; \

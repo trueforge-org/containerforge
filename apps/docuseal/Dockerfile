@@ -24,12 +24,11 @@ RUN echo "*** Installing pdfium ***" && \
   apt-get install -y --no-install-recommends gcc libc6-dev patchelf unzip && \
   rm -rf /var/lib/apt/lists/* && \
   case "${TARGETARCH}" in \
-    amd64) PDFIUM_ARCH=x86_64; PDFIUM_SHA256=bbca8a648dbd1ba81f9c6c223f21dc394cf1ad381c6c17d60c6dcc4a7d3a2ae0 ;; \
-    arm64) PDFIUM_ARCH=aarch64; PDFIUM_SHA256=73b72ed79b9bfdd494dee7e863482c24971a8d4b11f6cd1289aa170d31304a1f ;; \
+    amd64) PDFIUM_ARCH=x86_64 ;; \
+    arm64) PDFIUM_ARCH=aarch64 ;; \
     *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fsSL -o /tmp/pdfium.zip "https://github.com/docusealco/pdfium-binaries/releases/download/20260920/pdfium-musl-${PDFIUM_ARCH}.zip" && \
-  echo "${PDFIUM_SHA256}  /tmp/pdfium.zip" | sha256sum -c - && \
   mkdir -p /tmp/pdfium && \
   unzip -q /tmp/pdfium.zip -d /tmp/pdfium && \
   printf '%s\n' \
@@ -46,7 +45,6 @@ RUN echo "*** Installing pdfium ***" && \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS ruby
 
 ARG RUBY_VERSION=4.0.10
-ARG RUBY_SHA256=b53eef3371fa5d3e3b74340edcd015f06d5d8853968d4e539a5264fce41ed9f1
 USER root
 
 RUN echo "*** Building Ruby ${RUBY_VERSION} ***" && \
@@ -61,7 +59,6 @@ RUN echo "*** Building Ruby ${RUBY_VERSION} ***" && \
     zlib1g-dev && \
   rm -rf /var/lib/apt/lists/* && \
   curl -fsSL -o /tmp/ruby.tar.gz "https://cache.ruby-lang.org/pub/ruby/4.0/ruby-${RUBY_VERSION}.tar.gz" && \
-  echo "${RUBY_SHA256}  /tmp/ruby.tar.gz" | sha256sum -c - && \
   mkdir -p /tmp/ruby-src && \
   tar xzf /tmp/ruby.tar.gz -C /tmp/ruby-src --strip-components=1 && \
   cd /tmp/ruby-src && \

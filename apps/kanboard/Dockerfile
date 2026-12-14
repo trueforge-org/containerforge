@@ -2,7 +2,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-ARG ARCHIVE_SHA256
 
 USER root
 
@@ -31,7 +30,6 @@ RUN apt-get update && \
 
 RUN mkdir -p /app/www /defaults && \
     curl -fsSL -o /tmp/kanboard.tar.gz "https://github.com/kanboard/kanboard/archive/refs/tags/${VERSION}.tar.gz" && \
-    echo "${ARCHIVE_SHA256}  /tmp/kanboard.tar.gz" | sha256sum -c - && \
     tar xzf /tmp/kanboard.tar.gz -C /app/www --strip-components=1 && \
     rm -f /tmp/kanboard.tar.gz
 

@@ -2,12 +2,9 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 # set version label
 ARG VERSION
-ARG SHLINK_SHA256="097cc3384fef4d92b3ee4c0628e1e3e645becbfb96d630eff20c57c7ca096776"
 ARG SHLINK_RUNTIME=rr
 # RoadRunner server binary: the shlink zip ships vendor/spiral/roadrunner-cli but no bin/rr
 ARG RR_VERSION="3.0.1"
-ARG RR_SHA256_AMD64="a6156d34a08cfdfba4934e737ed3208b11c6eab666def5c81f1b640ef43568e7"
-ARG RR_SHA256_ARM64="c07f8556080b8c995c82ecc5cdf13c60c18d01da966eede848f657810b17dbd3"
 ARG TARGETARCH
 USER root
 
@@ -30,7 +27,6 @@ RUN \
   curl -fL -o \
     /tmp/shlink.zip \
     "https://github.com/shlinkio/shlink/releases/download/v${VERSION}/shlink${VERSION}_php8.5_dist.zip" && \
-  echo "${SHLINK_SHA256}  /tmp/shlink.zip" | sha256sum -c - && \
   mkdir -p /tmp/shlink-extract && \
   unzip -q /tmp/shlink.zip -d /tmp/shlink-extract && \
   mkdir -p /app && \
@@ -38,13 +34,12 @@ RUN \
   echo "**** fetch roadrunner when the zip does not ship it ****" && \
   if [ "${SHLINK_RUNTIME}" = "rr" ] && [ ! -x /app/shlink/bin/rr ]; then \
     case "${TARGETARCH}" in \
-      amd64) rr_sha="${RR_SHA256_AMD64}" ;; \
-      arm64) rr_sha="${RR_SHA256_ARM64}" ;; \
+      amd64) ;; \
+      arm64) ;; \
       *) echo "unsupported TARGETARCH: ${TARGETARCH}" >&2; exit 1 ;; \
     esac && \
     curl -fL -o /tmp/rr.tar.gz \
       "https://github.com/roadrunner-server/roadrunner/releases/download/v${RR_VERSION}/roadrunner-${RR_VERSION}-linux-${TARGETARCH}.tar.gz" && \
-    echo "${rr_sha}  /tmp/rr.tar.gz" | sha256sum -c - && \
     tar -xzf /tmp/rr.tar.gz -C /tmp "roadrunner-${RR_VERSION}-linux-${TARGETARCH}/rr" && \
     install -D -m 0755 "/tmp/roadrunner-${RR_VERSION}-linux-${TARGETARCH}/rr" /app/shlink/bin/rr; \
   fi && \

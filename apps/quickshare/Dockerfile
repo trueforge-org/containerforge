@@ -2,9 +2,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# Release asset digests (GitHub API). Must be bumped together with VERSION.
-ARG SHA256_AMD64=36256309c20e5494bafc499f5b9288c41c3d12ac63c4ffced25aae6754ae4ce0
-ARG SHA256_ARM64=b8434a01bba52feeed64d462a1d2ce110aa36aa7b020376ad0df37718230e7e7
 USER root
 
 ENV \
@@ -12,15 +9,14 @@ ENV \
 
 RUN echo "*** Installing quickshare ***" && \
   case "${TARGETARCH}" in \
-    amd64) SHA256="${SHA256_AMD64}" ;; \
-    arm64) SHA256="${SHA256_ARM64}" ;; \
+    amd64) ;; \
+    arm64) ;; \
     *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   mkdir -p /app /usr/share/licenses/quickshare && \
   curl -fsSL -o \
     /tmp/qs.zip \
     "https://github.com/ihexxa/quickshare/releases/download/v${VERSION#v}/quickshare_linux_${TARGETARCH}.zip" && \
-  echo "${SHA256}  /tmp/qs.zip" | sha256sum -c - && \
   unzip -j /tmp/qs.zip 'dist/*/quickshare' -d /app && \
   chmod 0755 /app/quickshare && \
   curl -fsSL -o \

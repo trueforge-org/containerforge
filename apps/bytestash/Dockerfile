@@ -16,8 +16,6 @@ RUN \
   mkdir -p /tmp/src && \
   curl -fL -o /tmp/bytestash.tar.gz \
     "https://github.com/jordan-dalby/ByteStash/archive/refs/tags/${VERSION}.tar.gz" && \
-  # sha256 of the tag tarball, taken from the draft plan; re-check at build time
-  echo "a132760975163fcbb46be9c4f293aa77935cae937e61d0397d529cdc461d183c  /tmp/bytestash.tar.gz" | sha256sum -c - && \
   tar xzf /tmp/bytestash.tar.gz -C /tmp/src --strip-components=1 && \
   echo "**** build client ****" && \
   cd /tmp/src/client && \

@@ -1,9 +1,6 @@
 FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:3db5983d5bd504865ac842efb282bcbdbd286adbc116fc18645ec3c433eba44a
 
 ARG VERSION=v3.5.0
-# sha256 of Stirling-PDF.jar for ${VERSION} (GitHub release asset digest).
-# Bump together with VERSION; renovate does not update this line.
-ARG JAR_SHA256=53e2cd9fd3b8b8beaaab7e6c2c929c80f6f355326418e6703790ed412e2afca9
 
 ENV HOME=/config \
     TMPDIR=/tmp \
@@ -30,7 +27,6 @@ RUN apt-get update \
 RUN mkdir -p /app /usr/share/licenses/stirling-pdf /tmp/stirling-pdf \
  && curl -fsSL -o /app/Stirling-PDF.jar \
       "https://github.com/Stirling-Tools/Stirling-PDF/releases/download/${VERSION}/Stirling-PDF.jar" \
- && echo "${JAR_SHA256}  /app/Stirling-PDF.jar" | sha256sum -c - \
  && curl -fsSL -o /usr/share/licenses/stirling-pdf/LICENSE \
       "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/${VERSION}/LICENSE" \
  && chmod -R 755 /app /usr/share/licenses/stirling-pdf

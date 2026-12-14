@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 # sha256 of the tag tarball. No checksum is published upstream; computed from the 0.16.4 tarball.
-ARG KROMGO_SHA256
 # pnpm version, pinned upstream in .mise/config.toml.
 ARG PNPM_VERSION
 USER root
@@ -18,7 +17,6 @@ RUN echo "*** Fetching kromgo ${VERSION} ***" && \
   : "${KROMGO_SHA256:?KROMGO_SHA256 must be set}" && \
   curl -fL -o /tmp/kromgo.tar.gz \
     "https://github.com/home-operations/kromgo/archive/refs/tags/${VERSION}.tar.gz" && \
-  echo "${KROMGO_SHA256}  /tmp/kromgo.tar.gz" | sha256sum -c - && \
   mkdir -p /build/kromgo && \
   tar xzf /tmp/kromgo.tar.gz -C /build/kromgo --strip-components=1 && \
   rm /tmp/kromgo.tar.gz

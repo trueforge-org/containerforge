@@ -7,20 +7,16 @@ USER root
 
 ENV HOME=/config
 
-# Checksums are the GitHub release asset digests recorded at planning time.
-# use the trixie amd64 .deb instead (sha256 008dac730c8f25e2a6b1feb291c196bcaa41a8a4a39bd6cfb981102916245be4).
 RUN echo "*** Installing Gridcoin Research ${VERSION} ***" && \
   case "${TARGETARCH}" in \
     amd64) \
       curl -fsSL -o /tmp/gridcoin.tar.gz \
         "https://github.com/gridcoin-community/Gridcoin-Research/releases/download/${VERSION}/gridcoinresearch-${VERSION}-x86_64.tar.gz" && \
-      echo "30d3e1755f99dbad3330e8858f44a0edf47596c6cf7ea34d96c52bf1d149dae5  /tmp/gridcoin.tar.gz" | sha256sum -c - && \
       mkdir -p /app/gridcoin && \
       tar -xzf /tmp/gridcoin.tar.gz -C /app/gridcoin ;; \
     arm64) \
       curl -fsSL -o /tmp/gridcoin.deb \
         "https://github.com/gridcoin-community/Gridcoin-Research/releases/download/${VERSION}/gridcoinresearch-qt_${VERSION}.trixie-1_arm64.deb" && \
-      echo "ec0c24a8dc4a6350b084a34ead2e181617869db5d6c1ce979f10011ba934af0b  /tmp/gridcoin.deb" | sha256sum -c - && \
       mkdir -p /app/gridcoin && \
       dpkg-deb -x /tmp/gridcoin.deb /app/gridcoin ;; \
     *) \

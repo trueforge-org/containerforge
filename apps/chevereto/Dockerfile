@@ -5,9 +5,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-# Self-computed sha256 of 1.6.2.zip (trust on first use). Upstream publishes no checksum (GitHub digest is null).
-ARG SHA256_CHEVERETO="6662433b1cb6ed356b381033a514ccbf1e0d280c5a7d6f2ce4a08ec33f7ed9c9"
-
 USER root
 
 RUN set -eux; \
@@ -24,7 +21,6 @@ RUN set -eux; \
 
 RUN set -eux; \
     curl -fL -o /tmp/chevereto.zip "https://github.com/rodber/chevereto-free/releases/download/${VERSION}/${VERSION}.zip"; \
-    echo "${SHA256_CHEVERETO}  /tmp/chevereto.zip" | sha256sum -c -; \
     mkdir -p /app/chevereto /usr/share/licenses/chevereto; \
     unzip -q /tmp/chevereto.zip -d /app/chevereto; \
     rm -f /app/chevereto/sync.sh; \

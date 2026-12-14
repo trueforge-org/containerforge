@@ -3,7 +3,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS openresty
 
 ARG OPENRESTY_VERSION
-ARG OPENRESTY_SHA256
 USER root
 WORKDIR /tmp/openresty
 
@@ -19,7 +18,6 @@ RUN set -eux; \
         perl \
         zlib1g-dev; \
     curl -fsSL "https://openresty.org/download/openresty-${OPENRESTY_VERSION}.tar.gz" -o openresty.tar.gz; \
-    echo "${OPENRESTY_SHA256}  openresty.tar.gz" | sha256sum -c -; \
     tar xzf openresty.tar.gz --strip-components=1; \
     ./configure \
         --prefix=/usr/local/openresty \

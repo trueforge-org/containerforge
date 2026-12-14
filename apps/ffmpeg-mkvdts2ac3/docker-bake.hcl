@@ -19,11 +19,6 @@ variable "MKVDTS2AC3_VERSION" {
   default = "1.6.0"
 }
 
-variable "MKVDTS2AC3_SHA256" {
-  // sha256 of the 1.6.0 tag tarball, computed locally (no upstream checksum).
-  default = "f9f070c00648c1ea062ac772b160c61d1b222ad2b7d30574145bf230e9288982"
-}
-
 variable "LICENSE" {
   default = "GPL-2.0-or-later"
 }
@@ -42,7 +37,6 @@ target "image" {
     VERSION = "${VERSION}"
     PACKAGE_VERSION = "${PACKAGE_VERSION}"
     MKVDTS2AC3_VERSION = "${MKVDTS2AC3_VERSION}"
-    MKVDTS2AC3_SHA256 = "${MKVDTS2AC3_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

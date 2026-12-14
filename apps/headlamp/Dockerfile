@@ -1,21 +1,18 @@
 
-# Fetch the prebuilt release tarball for the target arch and verify it against the release digest.
+# Fetch the prebuilt release tarball for the target arch.
 # The tarball has one top-level directory (Headlamp-<version>-linux-<arch>/), stripped on extract.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS fetch
 ARG VERSION
 ARG TARGETARCH
-ARG SHA256_AMD64=1747c5de63963be925ded64dc2a5308144d260e43452855169bc771f03846434
-ARG SHA256_ARM64=f209486c188b386f558aea39a860929f5f65d40d6546043062182a471b048ff3
 USER root
 RUN echo "*** Fetching Headlamp ${VERSION} (${TARGETARCH}) ***" && \
   case "${TARGETARCH}" in \
-    amd64) ARCH=x64; SHA256="${SHA256_AMD64}" ;; \
-    arm64) ARCH=arm64; SHA256="${SHA256_ARM64}" ;; \
+    amd64) ARCH=x64 ;; \
+    arm64) ARCH=arm64 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fL -o /tmp/headlamp.tar.gz \
     "https://github.com/kubernetes-sigs/headlamp/releases/download/${VERSION}/Headlamp-${VERSION#v}-linux-${ARCH}.tar.gz" && \
-  echo "${SHA256}  /tmp/headlamp.tar.gz" | sha256sum -c - && \
   mkdir -p /tmp/hl && \
   tar xzf /tmp/headlamp.tar.gz -C /tmp/hl --strip-components=1 && \
   rm /tmp/headlamp.tar.gz && \

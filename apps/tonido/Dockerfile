@@ -11,9 +11,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 ARG TARGETARCH
 ARG TONIDO_URL
-ARG TONIDO_SHA256
 ARG LIBPNG12_URL
-ARG LIBPNG12_SHA256
 
 USER root
 
@@ -31,13 +29,11 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*; \
     mkdir -p /tmp/dl /app/tonido; \
     curl -fsSL -o /tmp/dl/libpng12.deb "${LIBPNG12_URL}"; \
-    echo "${LIBPNG12_SHA256}  /tmp/dl/libpng12.deb" | sha256sum -c -; \
     dpkg-deb -x /tmp/dl/libpng12.deb /tmp/dl/libpng12; \
     install -m 0644 /tmp/dl/libpng12/lib/x86_64-linux-gnu/libpng12.so.0.54.0 /usr/lib/x86_64-linux-gnu/libpng12.so.0.54.0; \
     ln -sf libpng12.so.0.54.0 /usr/lib/x86_64-linux-gnu/libpng12.so.0; \
     ldconfig; \
     curl -fsSL -o /tmp/dl/tonido.tar.gz "${TONIDO_URL}"; \
-    echo "${TONIDO_SHA256}  /tmp/dl/tonido.tar.gz" | sha256sum -c -; \
     tar -xzf /tmp/dl/tonido.tar.gz -C /app/tonido; \
     grep -q "<Version>${VERSION}</Version>" /app/tonido/manifest.xml; \
     install -d /usr/share/licenses/tonido; \

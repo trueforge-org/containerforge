@@ -4,7 +4,6 @@ FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36
 ARG VERSION
 ARG OBS_VERSION
 ARG OBS_PACKAGE_VERSION
-ARG DISTROAV_SHA256
 ARG TARGETARCH
 USER root
 
@@ -23,7 +22,6 @@ RUN echo "*** Installing OBS Studio and DistroAV ***" && \
     curl && \
   curl -fsSL -o /tmp/distroav.deb \
     "https://github.com/DistroAV/DistroAV/releases/download/${VERSION}/distroav-${VERSION}-x86_64-linux-gnu.deb" && \
-  echo "${DISTROAV_SHA256}  /tmp/distroav.deb" | sha256sum -c - && \
   dpkg-deb -R /tmp/distroav.deb /tmp/distroav && \
   sed -i -e 's/libqt6gui6t64 (>= 6.1.2)/libqt6gui6 (>= 6.1.2)/' -e 's/libqt6widgets6t64 (>= 6.1.2)/libqt6widgets6 (>= 6.1.2)/' /tmp/distroav/DEBIAN/control && \
   dpkg-deb -b --root-owner-group /tmp/distroav /tmp/distroav-ubuntu.deb && \

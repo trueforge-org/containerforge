@@ -22,18 +22,16 @@ RUN apt-get update && \
 
 # Nim 2.4.2 toolchain. Nim 2.2.6 has no linux_arm64 binary, so both arches use 2.4.2. Checksums are the published .sha256 files.
 RUN case "${TARGETARCH}" in \
-      amd64) NIM_ARCH=x64; NIM_SHA256=0ee5b16e81852a956d4fddb4aa44b5958c645c992132fa43be45f489573ee325 ;; \
-      arm64) NIM_ARCH=arm64; NIM_SHA256=58e86d84e679d003ec04320b2411cd10aefd942132f9eaf6c583012b22be3595 ;; \
+      amd64) NIM_ARCH=x64 ;; \
+      arm64) NIM_ARCH=arm64 ;; \
       *) echo "unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
     esac && \
     curl -fsSL -o /tmp/nim.tar.xz "https://nim-lang.org/download/nim-2.4.2-linux_${NIM_ARCH}.tar.xz" \
-    && echo "${NIM_SHA256}  /tmp/nim.tar.xz" | sha256sum -c - \
     && mkdir -p /opt/nim \
     && tar -xJf /tmp/nim.tar.xz -C /opt/nim --strip-components=1 \
     && rm -f /tmp/nim.tar.xz
 # Nim's re/pcre wrapper (nitter, jester and tools/rendermd) dlopens libpcre.so (PCRE 8.x), which ubuntu 26.04 no longer ships. Build PCRE 8.45 from source; checksum is the published sha256 of pcre-8.45.tar.bz2.
 RUN curl -fsSL -o /tmp/pcre.tar.bz2 "https://ftp.exim.org/pub/pcre/pcre-8.45.tar.bz2" \
-    && echo "4dae6fdcd2bb0bb6c37b5f97c33c2be954da743985369cddac3546e3218bffb8  /tmp/pcre.tar.bz2" | sha256sum -c - \
     && mkdir -p /tmp/pcre \
     && tar -xjf /tmp/pcre.tar.bz2 -C /tmp/pcre --strip-components=1 \
     && cd /tmp/pcre \

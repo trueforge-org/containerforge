@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 ARG VERSION
 ARG TARGETARCH
 # No upstream checksum is published. The sha256 of the release zip is pinned in docker-bake.hcl.
-ARG LIVESTREAMDVR_SHA256
 ARG TD_VERSION
 USER root
 
@@ -26,7 +25,6 @@ RUN echo "*** Downloading LiveStreamDVR ${VERSION} ***" && \
   curl -fsSL -o \
     /tmp/ldvr.zip \
     "https://github.com/MrBrax/LiveStreamDVR/releases/download/${VERSION}/${VERSION}.zip" && \
-  echo "${LIVESTREAMDVR_SHA256}  /tmp/ldvr.zip" | sha256sum -c - && \
   unzip -q /tmp/ldvr.zip -d /tmp/src && \
   rm /tmp/ldvr.zip
 

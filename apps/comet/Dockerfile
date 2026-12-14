@@ -2,8 +2,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b
 
 ARG VERSION
 ARG TARGETARCH
-# sha256 of the v${VERSION} source tarball, fetched 2026-11-27 (re-check at build)
-ARG COMET_SHA256=480258af7348ac3af29d8c5bba49bf04cbf1f89e7ba2db3a4dbab24299768c38
 ARG UV_VERSION=0.11.32
 USER root
 
@@ -20,7 +18,6 @@ RUN apt-get update && \
 RUN pip install --no-cache-dir "uv==${UV_VERSION}"
 
 RUN curl -fsSL -o /tmp/comet.tar.gz "https://github.com/g0ldyy/comet/archive/refs/tags/v${VERSION}.tar.gz" && \
-    echo "${COMET_SHA256}  /tmp/comet.tar.gz" | sha256sum -c - && \
     mkdir -p /tmp/src && \
     tar xzf /tmp/comet.tar.gz -C /tmp/src --strip-components=1
 

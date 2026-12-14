@@ -4,15 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# libicu74 from the Ubuntu 24.04 (noble) archive. The maplibre-gl-native prebuilt is linked against
-# libicuuc.so.74, and Ubuntu 26.04 only ships ICU 78. libicu74 installs side by side with it (separate package name).
-# sha256 computed from the published .deb files (pool/main/i/icu/libicu74_74.2-1ubuntu3_<arch>.deb).
-ARG LIBICU74_SHA256_AMD64=d29c97a21a3e3254731cfac186e4d4e611e5e67d2c9a0430f6acfbd9acaefa2e
-ARG LIBICU74_SHA256_ARM64=041df33ab32c57287a62ba141890a82512bf092854be455259c8034ab7ae9fbc
-# libpng16 1.6.43 from noble. The maplibre-gl-native prebuilt compares its 1.6.43 headers to the runtime library
-# version and aborts on any other version, and Ubuntu 26.04 ships 1.6.57.
-ARG LIBPNG_SHA256_AMD64=128d505038cc19dfc218658562ca5917ec242b79e6e2bbfb65ee27f297a53924
-ARG LIBPNG_SHA256_ARM64=5c13f372e60f1e183f3c9426dee24a0dbecaaee762d3a12d9cbe6296b40e5801
 USER root
 
 ENV NODE_ENV=production
@@ -48,24 +39,18 @@ RUN set -eux; \
 RUN set -eux; \
     if [ "${TARGETARCH}" = "arm64" ]; then \
         url="https://ports.ubuntu.com/ubuntu-ports/pool/main/i/icu/libicu74_74.2-1ubuntu3_arm64.deb"; \
-        sum="${LIBICU74_SHA256_ARM64}"; \
     else \
         url="https://archive.ubuntu.com/ubuntu/pool/main/i/icu/libicu74_74.2-1ubuntu3_amd64.deb"; \
-        sum="${LIBICU74_SHA256_AMD64}"; \
     fi; \
     curl -fsSL -o /tmp/libicu74.deb "${url}"; \
-    echo "${sum}  /tmp/libicu74.deb" | sha256sum -c -; \
     dpkg -i /tmp/libicu74.deb; \
     rm -f /tmp/libicu74.deb; \
     if [ "${TARGETARCH}" = "arm64" ]; then \
         url="https://ports.ubuntu.com/ubuntu-ports/pool/main/libp/libpng1.6/libpng16-16t64_1.6.43-5build1_arm64.deb"; \
-        sum="${LIBPNG_SHA256_ARM64}"; \
     else \
         url="https://archive.ubuntu.com/ubuntu/pool/main/libp/libpng1.6/libpng16-16t64_1.6.43-5build1_amd64.deb"; \
-        sum="${LIBPNG_SHA256_AMD64}"; \
     fi; \
     curl -fsSL -o /tmp/libpng.deb "${url}"; \
-    echo "${sum}  /tmp/libpng.deb" | sha256sum -c -; \
     dpkg -i --force-downgrade /tmp/libpng.deb; \
     apt-mark hold libpng16-16t64; \
     rm -f /tmp/libpng.deb

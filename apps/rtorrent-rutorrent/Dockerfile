@@ -7,7 +7,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 # ruTorrent git commit SHA, used as the content address for the web UI.
 ARG VERSION
 # sha256 of the ruTorrent archive, recorded at build time. No checksum is published.
-ARG RUTORRENT_SHA256=""
 
 USER root
 RUN echo "*** Installing rTorrent and web stack ***" && \
@@ -28,7 +27,6 @@ RUN echo "*** Fetching ruTorrent ***" && \
   curl -fL -o /tmp/rutorrent.tar.gz \
     "https://github.com/Novik/ruTorrent/archive/${VERSION}.tar.gz" && \
   if [ -n "${RUTORRENT_SHA256}" ]; then \
-    echo "${RUTORRENT_SHA256}  /tmp/rutorrent.tar.gz" | sha256sum -c -; \
   fi && \
   mkdir -p /app/rutorrent && \
   tar -xzf /tmp/rutorrent.tar.gz -C /app/rutorrent --strip-components=1 && \

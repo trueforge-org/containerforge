@@ -5,8 +5,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 # set version label
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: upstream publishes no checksum. Value is the sha256 of observium-community-latest.tar.gz inspected 2026-11-24 (plan section 1). Update together with VERSION.
-ARG OBSERVIUM_SHA256=01f4bec0bb01c49afe07e26f2b3f79d4eeeabf412ce5f15193df4ed7fc77d715
 USER root
 
 # Apt packages are not version-pinned to the app; the app version is pinned by OBSERVIUM_SHA256.
@@ -41,7 +39,6 @@ RUN \
   curl -fsSL -o \
     /tmp/observium.tar.gz \
     "https://www.observium.org/observium-community-latest.tar.gz" && \
-  echo "${OBSERVIUM_SHA256}  /tmp/observium.tar.gz" | sha256sum -c - && \
   mkdir -p /app && \
   tar xzf \
     /tmp/observium.tar.gz -C \

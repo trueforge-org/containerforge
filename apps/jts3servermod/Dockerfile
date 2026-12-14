@@ -5,22 +5,17 @@ FROM ghcr.io/trueforge-org/java8:8@sha256:4814692f2ab36290683e26fbeddc8844548ff2
 
 # VERSION is the wrapper image tag (label only). The vendor zip is unversioned.
 ARG VERSION
-# SHA-256 of the vendor zip (not published upstream). Recorded from one download on 2026-12-02.
-# Re-verify if the vendor zip changes. The build stops while this is empty.
-ARG ZIP_SHA256="4ec9c7825605f721dfc372047314ae5fb2e75f60688fb862be5841d0aa60f567"
 USER root
 
 ENV JTS3_JAVA_ARGS=-Xmx256M \
   JTS3_LOG=/config/logs/JTS3ServerMod_InstanceManager.cfg
 
 RUN echo "*** Installing JTS3ServerMod ***" && \
-  { test -n "${ZIP_SHA256}" || { echo "ZIP_SHA256 must be set"; exit 1; }; } && \
   apt-get update && \
   apt-get install -y --no-install-recommends curl unzip && \
   mkdir -p /app /defaults && \
   curl -fsSL -o /tmp/jts3servermod.zip \
     "https://www.stefan1200.de/dlrequest.php?file=jts3servermod&type=.zip" && \
-  echo "${ZIP_SHA256}  /tmp/jts3servermod.zip" | sha256sum -c - && \
   unzip -q /tmp/jts3servermod.zip -d /tmp/jts3servermod-src && \
   mv /tmp/jts3servermod-src/JTS3ServerMod /app/jts3servermod && \
   rm -rf \

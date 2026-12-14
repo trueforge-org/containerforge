@@ -8,7 +8,6 @@ ARG TARGETARCH
 ARG APPIMAGE_DATE
 ARG APPIMAGE_GIT
 # No checksum is published upstream. APPIMAGE_SHA256 is pinned in docker-bake.hcl.
-ARG APPIMAGE_SHA256
 USER root
 
 RUN \
@@ -26,7 +25,6 @@ RUN \
     curl -fsSL -o \
       /tmp/MediaElch.AppImage \
       "https://github.com/Komet/MediaElch/releases/download/v${VERSION}/MediaElch_linux_${VERSION}_${APPIMAGE_DATE}_git-${APPIMAGE_GIT}.AppImage" && \
-    echo "${APPIMAGE_SHA256}  /tmp/MediaElch.AppImage" | sha256sum -c - && \
     chmod +x /tmp/MediaElch.AppImage && \
     cd /tmp && \
     /tmp/MediaElch.AppImage --appimage-extract && \

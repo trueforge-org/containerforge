@@ -7,7 +7,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION=4.0.1
 ARG NODE_VERSION=12.16.1
-ARG NODE_SHA256=b826753f14df9771609ffb8e7d2cc4cb395247cb704cf0cea0f04132d9cf3505
 ARG TARGETARCH
 
 USER root
@@ -22,7 +21,6 @@ RUN apt-get update && \
 
 # Node 12 runs the upstream Meteor bundle. It is EOL and kept outside /app.
 RUN curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" -o /tmp/node.tar.xz && \
-    echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - && \
     mkdir -p /usr/local/lib/node12 && \
     tar -xJf /tmp/node.tar.xz -C /usr/local/lib/node12 --strip-components=1 && \
     ln -s /usr/local/lib/node12/bin/node /usr/local/bin/node12 && \

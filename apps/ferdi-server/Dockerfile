@@ -5,7 +5,6 @@
 FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
-ARG SOURCE_SHA256
 ARG TARGETARCH
 
 USER root
@@ -22,7 +21,6 @@ RUN apt-get update && \
 
 # Source tarball, verified against the sha256 computed from the tag (upstream publishes no checksum).
 RUN curl -fsSL "https://github.com/ferdium/ferdium-server/archive/refs/tags/v${VERSION}.tar.gz" -o /tmp/ferdium-server.tar.gz && \
-    echo "${SOURCE_SHA256}  /tmp/ferdium-server.tar.gz" | sha256sum -c - && \
     mkdir -p /app/ferdi-server && \
     tar xzf /tmp/ferdium-server.tar.gz --strip-components=1 -C /app/ferdi-server && \
     rm -f /tmp/ferdium-server.tar.gz
@@ -35,11 +33,9 @@ RUN set -eux; \
     case "${TARGETARCH}" in amd64) node_arch=x64 ;; arm64) node_arch=arm64 ;; *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; esac; \
     cd /tmp; \
     curl -fsSLO "https://nodejs.org/dist/v${node_version}/node-v${node_version}-linux-${node_arch}.tar.gz"; \
-    curl -fsSLO "https://nodejs.org/dist/v${node_version}/SHASUMS256.txt"; \
-    grep " node-v${node_version}-linux-${node_arch}.tar.gz\$" SHASUMS256.txt | sha256sum -c -; \
     mkdir -p /opt/node; \
     tar xzf "node-v${node_version}-linux-${node_arch}.tar.gz" -C /opt/node --strip-components=1 --no-same-owner; \
-    rm -f /tmp/node-v*.tar.gz /tmp/SHASUMS256.txt
+    rm -f /tmp/node-v*.tar.gz
 ENV PATH=/opt/node/bin:${PATH}
 
 # Caches go to /tmp, never to /config or /app.

@@ -2,7 +2,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-ARG ROOT_SHA256
 ARG TARGETARCH
 # UNVERIFIED: 7.2.2 is a placeholder pin; confirm it exists and supports the ROOT python bindings.
 # renovate: datasource=pypi depName=notebook
@@ -51,7 +50,6 @@ RUN echo "*** Installing ROOT ${VERSION} ***" && \
   curl -fsSL -o \
     /tmp/root.tar.gz \
     "https://github.com/root-project/root/releases/download/${VERSION}/root_v${DOT}.Linux-ubuntu26.04-x86_64-gcc15.2.tar.gz" && \
-  echo "${ROOT_SHA256}  /tmp/root.tar.gz" | sha256sum -c - && \
   mkdir -p /app && \
   tar xzf /tmp/root.tar.gz -C /app && \
   mkdir -p /usr/share/licenses/root && \

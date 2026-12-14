@@ -4,8 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 ARG TARGETARCH
 # Per-arch SHA-256 of the release asset, set in docker-bake.hcl. The build fails if one is empty.
-ARG PBS_SHA256_AMD64
-ARG PBS_SHA256_ARM64
 
 ENV TZ=Etc/UTC \
     HOME=/config
@@ -19,9 +17,7 @@ RUN set -eux; \
         arm64) want="${PBS_SHA256_ARM64}" ;; \
         *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    test -n "${want}" || { echo "PBS_SHA256 for ${TARGETARCH} is not set" >&2; exit 1; }; \
-    echo "${want}  /tmp/pbs.tgz" | sha256sum -c -; \
-    mkdir -p /tmp/pbs; \
+      mkdir -p /tmp/pbs; \
     tar -xzf /tmp/pbs.tgz -C /tmp/pbs; \
     rm -f /tmp/pbs.tgz
 

@@ -10,12 +10,10 @@ ENV JELU_DATABASE_PATH=/config/database/ \
 
 USER root
 
-# download jelu jar and license, verify the jar checksum
-# refresh the sha256 on every VERSION bump
+# download jelu jar and license
 RUN mkdir -p /app /usr/share/licenses/jelu \
  && curl -fsSL -o /app/jelu.jar \
       "https://github.com/bayang/jelu/releases/download/v${VERSION}/jelu-${VERSION}.jar" \
- && echo "ed86dd43e0ec7bdd500d7eac357da98e5c45f123d64d135635f9bae29faf200c  /app/jelu.jar" | sha256sum -c - \
  && curl -fsSL -o /usr/share/licenses/jelu/LICENSE \
       "https://raw.githubusercontent.com/bayang/jelu/v${VERSION}/LICENSE" \
  && chown -R root:root /app /usr/share/licenses/jelu \

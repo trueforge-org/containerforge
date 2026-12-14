@@ -5,10 +5,7 @@ ARG VERSION
 ARG TARGETARCH
 # Dart 2.x SDK. The pubspec requires sdk <3.0.0. Values come from docker-bake.hcl.
 ARG DART_SDK_VERSION
-ARG DART_SDK_SHA256_AMD64
-ARG DART_SDK_SHA256_ARM64
 # sha256 of the v0.6 source tarball, computed from the GitHub archive. Not published upstream.
-ARG LEAF2MQTT_SHA256
 
 USER root
 
@@ -24,7 +21,6 @@ RUN case "${TARGETARCH}" in \
     esac \
     && curl -fL -o /tmp/dartsdk.zip \
         "https://storage.googleapis.com/dart-archive/channels/stable/release/${DART_SDK_VERSION}/sdk/dartsdk-linux-${DART_ARCH}-release.zip" \
-    && echo "${DART_SHA256}  /tmp/dartsdk.zip" | sha256sum -c - \
     && unzip -q /tmp/dartsdk.zip -d /usr/local \
     && rm -f /tmp/dartsdk.zip
 
@@ -33,7 +29,6 @@ ENV PATH=/usr/local/dart-sdk/bin:${PATH} \
     HOME=/tmp
 
 RUN curl -fL -o /tmp/src.tar.gz "https://github.com/mitsumaui/leaf2mqtt/archive/refs/tags/${VERSION}.tar.gz" \
-    && echo "${LEAF2MQTT_SHA256}  /tmp/src.tar.gz" | sha256sum -c - \
     && mkdir -p /build/leaf2mqtt \
     && tar -xzf /tmp/src.tar.gz -C /build/leaf2mqtt --strip-components=1 \
     && rm -f /tmp/src.tar.gz

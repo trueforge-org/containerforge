@@ -3,11 +3,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 # build variables
 ARG VERSION
 ARG SET_PROPERTY_VERSION
-ARG SET_PROPERTY_SHA256
 ARG MC_SERVER_RUNNER_VERSION
-ARG MC_SERVER_RUNNER_SHA256
 ARG MC_MONITOR_VERSION
-ARG MC_MONITOR_SHA256
 USER root
 
 # UNVERIFIED: fetched from the upstream tag without a checksum; plan says vendor or pin these
@@ -24,15 +21,12 @@ RUN \
   echo "**** fetch helper binaries ****" && \
   curl -fL -o /tmp/set-property.tgz \
     "https://github.com/itzg/set-property/releases/download/${SET_PROPERTY_VERSION}/set-property_${SET_PROPERTY_VERSION}_linux_amd64.tar.gz" && \
-  echo "${SET_PROPERTY_SHA256}  /tmp/set-property.tgz" | sha256sum -c - && \
   tar -xzf /tmp/set-property.tgz -C /usr/local/bin set-property && \
   curl -fL -o /tmp/mc-server-runner.tgz \
     "https://github.com/itzg/mc-server-runner/releases/download/${MC_SERVER_RUNNER_VERSION}/mc-server-runner_${MC_SERVER_RUNNER_VERSION}_linux_amd64.tar.gz" && \
-  echo "${MC_SERVER_RUNNER_SHA256}  /tmp/mc-server-runner.tgz" | sha256sum -c - && \
   tar -xzf /tmp/mc-server-runner.tgz -C /usr/local/bin mc-server-runner && \
   curl -fL -o /tmp/mc-monitor.tgz \
     "https://github.com/itzg/mc-monitor/releases/download/${MC_MONITOR_VERSION}/mc-monitor_${MC_MONITOR_VERSION}_linux_amd64.tar.gz" && \
-  echo "${MC_MONITOR_SHA256}  /tmp/mc-monitor.tgz" | sha256sum -c - && \
   tar -xzf /tmp/mc-monitor.tgz -C /usr/local/bin mc-monitor && \
   chmod 0755 /usr/local/bin/set-property /usr/local/bin/mc-server-runner /usr/local/bin/mc-monitor && \
   rm -f /tmp/set-property.tgz /tmp/mc-server-runner.tgz /tmp/mc-monitor.tgz

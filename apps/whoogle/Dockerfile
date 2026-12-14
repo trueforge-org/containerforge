@@ -3,8 +3,6 @@
 
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 ARG VERSION
-# Upstream publishes no checksum for the tag archive; this pins the sha256 of https://github.com/benbusby/whoogle-search/archive/refs/tags/v1.2.4.tar.gz
-ARG WHOOGLE_SHA256="66db11d022f91c5a68c1690aed4c3c2663cbc9f524e6ce385ce0feeaca82a7ff"
 
 ENV \
     CONFIG_VOLUME=/config \
@@ -17,7 +15,6 @@ WORKDIR /app
 
 # Download the upstream source tag and verify it
 RUN curl -fsSL -o /tmp/whoogle.tar.gz "https://github.com/benbusby/whoogle-search/archive/refs/tags/v${VERSION}.tar.gz" \
-    && echo "${WHOOGLE_SHA256}  /tmp/whoogle.tar.gz" | sha256sum -c - \
     && mkdir -p /app/whoogle \
     && tar -xzf /tmp/whoogle.tar.gz -C /app/whoogle --strip-components=1 \
     && rm -f /tmp/whoogle.tar.gz

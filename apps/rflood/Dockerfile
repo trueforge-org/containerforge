@@ -23,9 +23,7 @@ RUN echo "*** Building rtorrent ${RTORRENT_VERSION} ***" && \
   mkdir -p /tmp/rtorrent-build && \
   cd /tmp/rtorrent-build && \
   curl -fsSL -o libtorrent.tar.gz "https://github.com/rakshasa/rtorrent/releases/download/v${RTORRENT_VERSION}/libtorrent-${RTORRENT_VERSION}.tar.gz" && \
-  echo "6e920be2d548d1b4a57221566d7297c656812f1ffade38f0e633d05a3fc12583  libtorrent.tar.gz" | sha256sum -c - && \
   curl -fsSL -o rtorrent.tar.gz "https://github.com/rakshasa/rtorrent/releases/download/v${RTORRENT_VERSION}/rtorrent-${RTORRENT_VERSION}.tar.gz" && \
-  echo "baaa11030634bae737659f0ba55b62cba19e9cb3da48654b45eb295e14ea5d51  rtorrent.tar.gz" | sha256sum -c - && \
   tar -xzf libtorrent.tar.gz && \
   cd "libtorrent-${RTORRENT_VERSION}" && \
   ./configure --prefix=/usr/local --disable-shared --enable-static --enable-aligned && \

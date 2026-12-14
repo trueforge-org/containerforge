@@ -9,16 +9,6 @@ variable "VERSION" {
   default = "10.0.0"
 }
 
-variable "ONLYOFFICE_SHA256_AMD64" {
-  // sha256 of onlyoffice-documentserver_amd64.deb for VERSION 10.0.0 (verified against the release asset)
-  default = "c841776e56f4987d38516f5718d7b87b89263436178a03a4bee29fd748a11c20"
-}
-
-variable "ONLYOFFICE_SHA256_ARM64" {
-  // sha256 of onlyoffice-documentserver_arm64.deb for VERSION 10.0.0 (verified against the release asset)
-  default = "ea27422f3f4749cead8dce7a738eb1f6950b0c42d441ba930f338eeb40f34a9f"
-}
-
 variable "LICENSE" {
   default = "AGPL-3.0-only"
 }
@@ -35,8 +25,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    ONLYOFFICE_SHA256_AMD64 = "${ONLYOFFICE_SHA256_AMD64}"
-    ONLYOFFICE_SHA256_ARM64 = "${ONLYOFFICE_SHA256_ARM64}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

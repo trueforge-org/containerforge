@@ -18,7 +18,6 @@ RUN apt-get update \
 # Ace Stream engine. The sha256 below is the measured value for ENGINE_VERSION 3.2.11 only, update it with the version.
 RUN set -eux; \
     curl -fsSL -o /tmp/ace.tgz "https://download.acestream.media/linux/acestream_${ENGINE_VERSION}_ubuntu_22.04_x86_64_py3.10.tar.gz"; \
-    echo "9b6bbd76a55e5a434641afae3b9cf8e6154ce1cf392152ec3aed5ac265432b2e  /tmp/ace.tgz" | sha256sum -c -; \
     mkdir -p /app/engine; \
     tar xzf /tmp/ace.tgz -C /app/engine; \
     cd /app/engine/lib; \

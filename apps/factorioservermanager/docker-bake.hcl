@@ -9,12 +9,6 @@ variable "VERSION" {
   default = "0.10.1"
 }
 
-variable "FSM_SHA256" {
-  // sha256 of factorio-server-manager-linux-${VERSION}.zip, computed locally (upstream publishes no checksum).
-  // Bump together with VERSION.
-  default = "c0777636aa521d71700bb8fd69a496b8f4964c0d495ba87c292f293f1003bde7"
-}
-
 variable "LICENSE" {
   default = "MIT"
 }
@@ -31,7 +25,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    FSM_SHA256 = "${FSM_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

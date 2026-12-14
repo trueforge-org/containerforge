@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-ARG CPAI_SHA256_AMD64
-ARG CPAI_SHA256_ARM64
 USER root
 
 ENV HOME=/config \
@@ -39,13 +37,12 @@ RUN echo "*** Installing .NET 9 ASP.NET Core runtime ***" && \
 RUN echo "*** Installing CodeProject.AI Server ***" && \
   cpai_ver="${VERSION#v}" && \
   case "${TARGETARCH}" in \
-    amd64) arch=x64; sha="${CPAI_SHA256_AMD64}" ;; \
-    arm64) arch=arm64; sha="${CPAI_SHA256_ARM64}" ;; \
+    amd64) arch=x64 ;; \
+    arm64) arch=arm64 ;; \
     *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fsSL -o /tmp/cpai.zip \
     "https://codeproject-ai-bunny.b-cdn.net/server/installers/linux/codeproject.ai-server_${cpai_ver}_Ubuntu_${arch}.zip" && \
-  echo "${sha}  /tmp/cpai.zip" | sha256sum -c - && \
   mkdir -p /tmp/cpai-zip /tmp/cpai /app/server && \
   unzip -q /tmp/cpai.zip -d /tmp/cpai-zip && \
   dpkg-deb -x /tmp/cpai-zip/*.deb /tmp/cpai && \

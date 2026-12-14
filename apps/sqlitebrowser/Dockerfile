@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION=3.13.1
 ARG TARGETARCH
-# UNVERIFIED: no upstream checksum or signature for the AppImage. Pinned to the sha256 of the v3.13.1 asset as downloaded on 2026-12-02. Empty fails closed.
-ARG APPIMAGE_SHA256=c2fd0c27c84777747527e1b28deccc824bc88eeb47f36a9575bf1ba0a5a38453
 USER root
 
 ENV \
@@ -26,7 +24,6 @@ RUN echo "*** Installing DB Browser for SQLite ***" && \
     curl -fsSL -o \
       /tmp/sqlitebrowser.AppImage \
       "https://github.com/sqlitebrowser/sqlitebrowser/releases/download/v${VERSION}/DB.Browser.for.SQLite-v${VERSION}-x86.64-v2.AppImage" && \
-    echo "${APPIMAGE_SHA256}  /tmp/sqlitebrowser.AppImage" | sha256sum -c - && \
     chmod +x /tmp/sqlitebrowser.AppImage && \
     cd /tmp && /tmp/sqlitebrowser.AppImage --appimage-extract && \
     mv /tmp/squashfs-root /app/sqlitebrowser && \

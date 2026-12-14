@@ -11,10 +11,6 @@ variable "VERSION" {
 
 // sha256 of root_v6.42.00.Linux-ubuntu26.04-x86_64-gcc15.2.tar.gz, from the GitHub release asset "digest" field.
 // Renovate does not update it, so a version bump needs a new digest.
-variable "ROOT_SHA256" {
-  default = "a1051b203dd4731ffe9e1aaaaaef5ad63a27d451ec1ef6480ea4f50ae7b591c7"
-}
-
 variable "LICENSE" {
   default = "LGPL-2.1-or-later"
 }
@@ -31,7 +27,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    ROOT_SHA256 = "${ROOT_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

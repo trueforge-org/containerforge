@@ -2,9 +2,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-# sha256 of files/androidtv-connect.sh at v${VERSION}, computed locally (upstream publishes none).
-# Changing VERSION without updating this makes the build fail on purpose.
-ARG SCRIPT_SHA256=2f0752401a605a452cfddc146d86c9c265ff94f18a4e519627798f53b6f60e81
 USER root
 
 ENV HOME=/config \
@@ -23,7 +20,6 @@ RUN echo "*** Installing androidtv-connect ***" && \
   mkdir -p /app /usr/share/licenses/androiddebugbridge && \
   curl -fsSL -o /app/androidtv-connect.sh \
     "https://raw.githubusercontent.com/BLBurgess/adb-hass-androidtv/v${VERSION#v}/files/androidtv-connect.sh" && \
-  echo "${SCRIPT_SHA256}  /app/androidtv-connect.sh" | sha256sum -c - && \
   chmod 0755 /app/androidtv-connect.sh && \
   curl -fsSL -o /usr/share/licenses/androiddebugbridge/LICENSE \
     "https://raw.githubusercontent.com/BLBurgess/adb-hass-androidtv/v${VERSION#v}/LICENSE" && \

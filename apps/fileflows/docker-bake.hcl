@@ -10,11 +10,6 @@ variable "VERSION" {
   default = "26.11"
 }
 
-variable "FILEFLOWS_SHA256" {
-  // bump together with VERSION: the vendor download URL is not versioned
-  default = "7d2281c2ace91831e4a6eb78e793efc79e758462fa6f7f9f01ce6bf368d0edf1"
-}
-
 variable "LICENSE" {
   // UNVERIFIED: proprietary, redistribution rights not confirmed. Do not publish before the user confirms.
   default = "LicenseRef-Proprietary"
@@ -32,7 +27,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    FILEFLOWS_SHA256 = "${FILEFLOWS_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

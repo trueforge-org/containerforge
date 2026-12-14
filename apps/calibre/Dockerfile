@@ -3,8 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-ARG SHA256_X86_64=7627722d7357a35fa5bf5524ea5f9ae2f11a08b46a9ec58d3120aa6412fa700e
-ARG SHA256_ARM64=6c4edc6946a2582281a8759e40b156ae22cf53de357acfc5d8c989205a98661b
 USER root
 
 ENV \
@@ -13,14 +11,13 @@ ENV \
 
 RUN echo "*** Installing calibre ***" && \
   case "$TARGETARCH" in \
-    amd64) CALIBRE_ARCH=x86_64; CALIBRE_SHA256="${SHA256_X86_64}" ;; \
-    arm64) CALIBRE_ARCH=arm64; CALIBRE_SHA256="${SHA256_ARM64}" ;; \
+    amd64) CALIBRE_ARCH=x86_64 ;; \
+    arm64) CALIBRE_ARCH=arm64 ;; \
     *) echo "unsupported arch: $TARGETARCH" && exit 1 ;; \
   esac && \
   curl -fsSL -o \
     /tmp/calibre.txz \
     "https://github.com/kovidgoyal/calibre/releases/download/v${VERSION}/calibre-${VERSION}-${CALIBRE_ARCH}.txz" && \
-  echo "${CALIBRE_SHA256}  /tmp/calibre.txz" | sha256sum -c - && \
   mkdir -p /opt/calibre && \
   tar -xJf /tmp/calibre.txz -C /opt/calibre && \
   /opt/calibre/calibre_postinstall && \

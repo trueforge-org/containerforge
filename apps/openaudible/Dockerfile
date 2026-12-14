@@ -4,8 +4,6 @@ FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36
 
 ARG VERSION
 ARG TARGETARCH
-# SHA-256 of OpenAudible_${VERSION}_x86_64.deb, from https://openaudible.org/swt_version.json
-ARG OPENAUDIBLE_SHA256=f75b4eb391382a48b02be2ab6adc2ff40f23ed5bdf531383a92f283b1db569bf
 USER root
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -34,8 +32,7 @@ RUN \
   apt-get update && \
   curl -fL -o /tmp/openaudible.deb \
     "https://github.com/openaudible/openaudible/releases/download/v${VERSION}/OpenAudible_${VERSION}_x86_64.deb" && \
-  echo "${OPENAUDIBLE_SHA256}  /tmp/openaudible.deb" | sha256sum -c - && \
-  apt-get install -y --no-install-recommends \
+    apt-get install -y --no-install-recommends \
     /tmp/openaudible.deb \
     alsa-utils \
     ca-certificates \

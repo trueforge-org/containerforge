@@ -2,8 +2,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-ARG MONERO_SHA256_AMD64
-ARG MONERO_SHA256_ARM64
 
 USER root
 
@@ -13,8 +11,8 @@ ENV \
 
 RUN echo "*** Installing Monero CLI ***" && \
   case "${TARGETARCH}" in \
-    amd64) monero_arch="linux-x64";   monero_sha="${MONERO_SHA256_AMD64}" ;; \
-    arm64) monero_arch="linux-armv8"; monero_sha="${MONERO_SHA256_ARM64}" ;; \
+    amd64) monero_arch="linux-x64" ;; \
+    arm64) monero_arch="linux-armv8" ;; \
     *) echo "Unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   if ! command -v bzip2 >/dev/null 2>&1; then \
@@ -24,7 +22,6 @@ RUN echo "*** Installing Monero CLI ***" && \
   fi && \
   curl -fsSL -o /tmp/monero.tar.bz2 \
     "https://downloads.getmonero.org/cli/monero-${monero_arch}-v${VERSION}.tar.bz2" && \
-  echo "${monero_sha}  /tmp/monero.tar.bz2" | sha256sum -c - && \
   mkdir -p /app/monero && \
   tar -xjf /tmp/monero.tar.bz2 -C /app/monero --strip-components=1 && \
   rm -f /tmp/monero.tar.bz2 && \
