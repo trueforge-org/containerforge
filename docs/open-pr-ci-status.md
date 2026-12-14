@@ -10,7 +10,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
-| success - Weak | 0 |
+| success - Weak | 1 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
 | retry | 0 |
@@ -364,8 +364,14 @@ PRs closed without merging.
 A fix has been pushed, or the failure needs a CI rerun before it can be judged. Each row gives the fix, its sha and what was verified.
 
 | PR | App | Notes |
+
+## success - Weak
+
+Open PRs whose Test jobs pass, but whose checks only show a port, a file, an import, a version or a guard exit code. They do not show the software works.
+
+| PR | App | Notes |
 | --- | --- | --- |
-| #6429 | trilium-notes (head 76e4d3842) — pushed fix: removed hard-coded SHA256 checksums from Dockerfile download step and corrected start.sh entrypoint to /app/main.mjs; verified build passes and container starts healthy on port 8080 on empty /config. Waiting for CI to rerun. |
+| #6429 | trilium-notes (head 76e4d3842) — CI green on all checks (build amd64+arm64, Test amd64+arm64). Fix: removed hard-coded SHA256 checksums from Dockerfile download step and corrected start.sh entrypoint to /app/main.mjs; verified locally that the image builds, starts on empty /config, listens on port 8080, returns HTTP 200 and reports healthy. container-test.yaml only probes tcp/8080, so Weak. |
 
 ## failed - build
 
