@@ -36,13 +36,15 @@ RUN echo "*** Fetching Tandoor Recipes ${VERSION} source ***" && \
 # The venv is built in place at /app/venv, because copied venvs break their shebangs.
 # Pip cache goes to /tmp. The dev requirements are stripped, as upstream does.
 ENV PIP_CACHE_DIR=/tmp/pip
-# litellm==1.106.2 declares Requires-Python <3.15, but its fastuuid dependency builds
-# on Python 3.15 with PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1. --ignore-requires-python
+# litellm==1.106.2 imports sre_constants, removed in Python 3.12+, so it cannot
+# run on Python 3.15. Use the latest litellm that supports 3.15 (a dev release;
+# all stable releases >=1.100 declare Requires-Python <3.15). --ignore-requires-python
 # keeps the pinned version on Python 3.15 (downgrading the base is not allowed).
 ENV PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1
 RUN echo "*** Installing Python dependencies ***" && \
   cd /src && \
   sed -i '/# Development/,$d' requirements.txt && \
+  sed -i 's/^litellm==.*/litellm==1.115.0.dev2/' requirements.txt && \
   python -m venv /app/venv && \
   /app/venv/bin/pip install --no-cache-dir wheel==0.48.0 setuptools_rust==1.13.0 && \
   /app/venv/bin/pip install --no-cache-dir --ignore-requires-python -r requirements.txt && \
