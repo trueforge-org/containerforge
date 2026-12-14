@@ -13,4 +13,4 @@ export TRILIUM_NETWORK_PORT="${TRILIUM_NETWORK_PORT:-8080}"
 
 # UNVERIFIED: node may not be present in the image or bundled in the tarball; confirm `ls /app` and `which node`
 # in the first build. Entry script name is also UNVERIFIED.
-exec node /app/trilium.mjs
+exec node /app/main.mjs
