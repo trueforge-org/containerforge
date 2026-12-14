@@ -1,5 +1,10 @@
 # buildstage
 FROM ghcr.io/trueforge-org/ubuntu:24.04 as buildstage
+USER root
+
+# Rust installs into $HOME/.cargo/bin; make sure HOME is /root and PATH sees it.
+ENV HOME=/root \
+    PATH="/root/.cargo/bin:${PATH}"
 
 RUN \
   echo "**** install build deps ****" && \
@@ -14,14 +19,12 @@ RUN \
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs > rustup.sh && \
   sh rustup.sh -y
 
-ENV PATH="/root/.cargo/bin:${PATH}"
-
 RUN \
   echo "**** build binary ****" && \
   cargo install series-troxide
 
 # runtime
-FROM ghcr.io/trueforge-org/kasmvnc:1.3.3
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2
 
 # set version label
 ARG VERSION
@@ -34,12 +37,9 @@ ENV TITLE=Series-Troxie
 # copy binary from buildstage
 COPY --from=buildstage /root/.cargo/bin/series-troxide /usr/bin/series-troxide
 
-USER apps
-COPY --chmod=0755 . /
-
-
+# install runtime deps and apply tweaks (needs root)
 RUN \
-  echo "**** install deps ****" && \
+  echo "**** install runtime deps ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     libgtk-3-0 \
@@ -58,13 +58,16 @@ RUN \
     /var/tmp/* \
     /tmp/*
 
-# add local files
+# keep the kasmvnc start script under a new name so our start.sh can chain to it (needs root)
+RUN mv /start.sh /usr/local/bin/kasmvnc-start.sh
+
+# add local files (root/ defaults land at /, then app context)
 USER apps
+COPY --chmod=0755 ./root/ /
 COPY --chmod=0755 . /
 
-
 # ports and volumes
-EXPOSE 3000
+EXPOSE 3000 3001
 
 VOLUME /config
 

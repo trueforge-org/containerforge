@@ -3,3 +3,4 @@
 timeoutSeconds: 180
 tcp:
 - port: '3000'
+- port: '3001'
