@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=firefly-iii/firefly-iii versioning=semver
-  default = "6.7.17"
+  default = "6.7.18"
 }
 
 variable "LICENSE" {
