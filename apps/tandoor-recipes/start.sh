@@ -7,6 +7,13 @@ mkdir -p /config/mediafiles
 export MEDIA_ROOT="${MEDIA_ROOT:-/config/mediafiles}"
 export STATIC_ROOT="${STATIC_ROOT:-/tmp/staticfiles}"
 
+# Default to SQLite in /config when no database is configured, so the app can start
+# on empty /config without a database server. /app is read-only at runtime, so the
+# SQLite database file must not live there.
+if [ -z "${DB_ENGINE:-}" ] && [ -z "${DATABASE_URL:-}" ]; then
+  export DATABASE_URL="sqlite:////config/db.sqlite3"
+fi
+
 # SECRET_KEY comes from the environment. If it is empty, generate it once into /config. The value is never printed.
 if [ -z "${SECRET_KEY:-}" ]; then
   if [ ! -s /config/secret_key ]; then

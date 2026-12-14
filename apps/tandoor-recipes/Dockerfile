@@ -36,14 +36,17 @@ RUN echo "*** Fetching Tandoor Recipes ${VERSION} source ***" && \
 # The venv is built in place at /app/venv, because copied venvs break their shebangs.
 # Pip cache goes to /tmp. The dev requirements are stripped, as upstream does.
 ENV PIP_CACHE_DIR=/tmp/pip
+# litellm==1.106.2 declares Requires-Python <3.15, but its fastuuid dependency builds
+# on Python 3.15 with PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1. --ignore-requires-python
+# keeps the pinned version on Python 3.15 (downgrading the base is not allowed).
+ENV PYO3_USE_ABI3_FORWARD_COMPATIBILITY=1
 RUN echo "*** Installing Python dependencies ***" && \
   cd /src && \
   sed -i '/# Development/,$d' requirements.txt && \
   python -m venv /app/venv && \
   /app/venv/bin/pip install --no-cache-dir wheel==0.48.0 setuptools_rust==1.13.0 && \
-  /app/venv/bin/pip install --no-cache-dir -r requirements.txt && \
-  cp -a /src/. /app/ && \
-  install -Dm644 /src/LICENSE /usr/share/licenses/tandoor-recipes/LICENSE
+  /app/venv/bin/pip install --no-cache-dir --ignore-requires-python -r requirements.txt && \
+  cp -a /src/. /app/
 
 # Runtime stage. The python base already runs as apps.
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
@@ -59,7 +62,6 @@ RUN apt-get update && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app /app
-COPY --from=build /usr/share/licenses/tandoor-recipes /usr/share/licenses/tandoor-recipes
 
 ENV \
   PYTHONUNBUFFERED=1 \
