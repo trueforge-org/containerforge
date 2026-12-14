@@ -6,7 +6,7 @@ tcp:
 - port: '9000'
 http:
 - port: '3000'
-  path: /
+  path: /login
   statusCode: 200
 filePaths:
 - /app/notea/node_modules/.bin/next
