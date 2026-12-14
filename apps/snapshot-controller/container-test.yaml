@@ -11,4 +11,3 @@ http:
   path: /metrics
 filePaths:
 - /app/snapshot-controller/snapshot-controller
-- /usr/share/licenses/snapshot-controller/LICENSE

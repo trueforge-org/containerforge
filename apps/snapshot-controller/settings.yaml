@@ -21,3 +21,6 @@ env:
 volumes: []
 # Kubernetes API and VolumeSnapshot CRDs are cluster prerequisites, not ContainerForge apps.
 dependencies: []
+# The controller needs a Kubernetes API server and VolumeSnapshot CRDs to start,
+# so it cannot run on plain docker. CI skips container tests for this app.
+requires-kubernetes: true
