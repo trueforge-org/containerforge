@@ -10,7 +10,6 @@ ENV HOME=/tmp \
 
 USER root
 
-# UNVERIFIED: build dependency list is inferred from the upstream runtime libraries; confirm by building.
 RUN \
   echo "**** install build deps ****" && \
   apt-get update && \
@@ -21,6 +20,10 @@ RUN \
     pkg-config \
     libssl-dev \
     libxml2-dev \
+    libb2-dev \
+    liblz4-dev \
+    libzstd-dev \
+    libarchive-dev \
     nettle-dev && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
