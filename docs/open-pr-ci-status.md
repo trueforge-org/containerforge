@@ -1,5 +1,7 @@
 # Open PR CI status
 
+> **"Execute docs/open-pr-ci-status.md"** (or "run", "work through" or "process" this file) means: run the [Fix loop](#fix-loop) below from start to finish. Do step 0 first (create the missing draft PRs from `porting/`), then work through every PR in the listed section order. Follow every rule in that section, keep this file up to date as you go, and stop only when every PR has a final state. In Claude Code, run [docs/workflows/ci-fix-loop.js](workflows/ci-fix-loop.js) as a workflow for this. Without workflows, use the same structure by hand: subagents, each in its own worktree.
+
 Generated from `gh pr list --state open`. Status is based on the check runs and status contexts attached to each PR's head commit. Successful PRs were then checked against their Test job logs and the app's `container-test.yaml`.
 
 | Status | Count |
