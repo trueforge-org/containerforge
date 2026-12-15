@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=Red-DiscordBot versioning=pep440
-  default = "3.5.25"
+  default = "3.5.26"
 }
 
 variable "LICENSE" {
