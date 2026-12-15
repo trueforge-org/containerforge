@@ -1,6 +1,6 @@
 # Build stage: Elixir 1.20.5 / OTP 29 toolchain on Ubuntu 26.04 (glibc), matching the runtime base.
 # Upstream builds on Alpine/musl; this image deliberately differs and uses the hexpm toolchain image.
-FROM hexpm/elixir:1.20.5-erlang-29.1.3-ubuntu-resolute-20261123 AS build
+FROM hexpm/elixir:1.20.5-erlang-29.1.3-ubuntu-resolute-20261123@sha256:6264fc4fa463f66cf261fc91389016449be98ce6569b36220ebe614bac566b0f AS build
 
 ARG VERSION
 USER root
