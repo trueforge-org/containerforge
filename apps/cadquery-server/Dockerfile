@@ -33,10 +33,7 @@ RUN pip install uv \
       "cadquery==2.2.0b0" \
       # cadquery-ocp 7.5.3 ships no arm64 wheels; 7.9.3.0 is the first release
       # with manylinux aarch64 wheels, so it is required for arm64 builds.
-      "cadquery-ocp==7.9.3.0" \
-      # nlopt <2.11.0 has no arm64 wheels and its cmake build is incompatible with
-      # the cmake 4.x on this base image, so pin 2.11.0 which ships manylinux aarch64
-      # wheels. nlopt 2.11.0 requires numpy>=2.
+      "cadquery-ocp==7.5.3" \
       "nlopt==2.11.0" \
       "numpy>=2" \
       "cadquery-massembly>=0.9.0,<0.10.0" \
