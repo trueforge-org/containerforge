@@ -24,7 +24,7 @@ RUN \
   cargo install series-troxide
 
 # runtime
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:18f6b6d26b0cbdda4757c64767cac4e6091e11df303d2b5632458ccc6f6532ea
 
 # set version label
 ARG VERSION
