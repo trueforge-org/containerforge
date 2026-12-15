@@ -10,5 +10,5 @@ http:
 - port: '9000'
   path: /
 filePaths:
-- /usr/share/squeezeboxserver
+- /usr/sbin/squeezeboxserver
 - /usr/share/licenses/lyrion-music-server/copyright
