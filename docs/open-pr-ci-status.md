@@ -7,9 +7,9 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | Status | Count |
 | --- | --- |
 | new | 0 |
-| merged | 37 |
+| merged | 38 |
 | success - Issue | 0 |
-| success - Verified | 1 |
+| success - Verified | 0 |
 | success - Weak | 0 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
@@ -255,6 +255,7 @@ All PRs below were squash-merged after their CI status was checked.
 | PR | App | Verdict | Notes |
 | --- | --- | --- | --- |
 
+| #6363 | anope | Merged. CI checked at merge; verdict carried over. |
 | #6364 | amule | Merged. CI checked at merge; verdict carried over. |
 | #6365 | anonaddy | Merged. CI checked at merge; verdict carried over. |
 | #6366 | alienswarm-reactivedrop | Merged. CI checked at merge; verdict carried over. |
@@ -306,8 +307,6 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 
 | PR | App | Notes |
 | --- | --- | --- |
-
-| #6363 | anope | CI green (2026-12-15). Marked ready for review. |
 
 ## success - Weak
 
