@@ -31,6 +31,9 @@ RUN echo "**** install plex-utills ****" && \
   cd /app/plex-utills && \
   sed -i 's#"poster.png"#"/tmp/poster.png"#; s#app/support\.zip#/tmp/support.zip#g' app/api.py && \
   sed -i "s#'tmdb_poster_restore\.png'#'/tmp/tmdb_poster_restore.png'#g" app/scripts.py && \
+  # Flask 3.x removed before_first_request; run the once-off path update on the first request instead.
+  sed -i 's#@app.before_first_request#_initialized = False\n@app.before_request#' app/routes.py && \
+  sed -i '/^def update_plex_path():$/a\    global _initialized\n    if _initialized:\n        return\n    _initialized = True' app/routes.py && \
   grep -q '"/tmp/poster.png"' app/api.py && \
   grep -q "'/tmp/tmdb_poster_restore.png'" app/scripts.py && \
   rm -rf app/static/img/tmp && \
