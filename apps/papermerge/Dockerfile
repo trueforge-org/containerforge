@@ -9,10 +9,10 @@ ARG AUTH_SERVER_VERSION
 USER root
 ENV HOME=/tmp
 
-# Node 26 comes with the ubuntu base (upstream uses Node 20/25); yarn is pinned through corepack.
+# Node 26 comes with the ubuntu base (includes corepack); yarn is pinned through corepack.
 RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
   apt-get update && \
-  apt-get install -y --no-install-recommends ca-certificates curl corepack && \
+  apt-get install -y --no-install-recommends ca-certificates curl node-corepack && \
   rm -rf /var/lib/apt/lists/* && \
   mkdir -p /src/core /src/auth && \
   curl -fsSL -o /tmp/core.tar.gz "https://github.com/papermerge/papermerge-core/archive/refs/tags/${VERSION}.tar.gz" && \
