@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=wanjohiryan/Arc3dia versioning=semver
-  default = "v0.1.0"
+  default = "v0.4.0"
 }
 
 variable "LICENSE" {
