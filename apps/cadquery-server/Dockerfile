@@ -40,7 +40,7 @@ RUN set -eux; \
   rm -rf /tmp/Python-3.10.15 /tmp/python.tgz && \
   ln -sf /usr/local/python3.10/bin/python3.10 /usr/local/bin/python3.10 && \
   ln -sf /usr/local/python3.10/bin/python3 /usr/local/bin/python3 && \
-  ln -sf /usr/local/python3.10/bin/pip3 /usr/local/bin/pip3
+  ln -sf /usr/local/python3.10/bin/pip3 /usr/local/bin/pip && \
 
 RUN pip install uv \
   && uv venv --python /usr/local/bin/python3.10 /app/cq-venv \
