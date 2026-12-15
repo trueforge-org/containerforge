@@ -5,7 +5,7 @@ export const meta = {
   phases: [
     { title: 'Porting', detail: 'create missing draft PRs (porting-draft-prs)' },
     { title: 'Refresh', detail: 'sync the status file with GitHub and pick the work list' },
-    { title: 'Fix', detail: 'several PRs at once, each in its own worktree' },
+    { title: 'Fix', detail: 'several PRs at once, each in its own worktree; each checks CI once (no --watch) and returns promptly' },
     { title: 'Track', detail: 'one agent updates docs/open-pr-ci-status.md once with all results' },
   ],
 }
@@ -14,7 +14,7 @@ export const meta = {
 //   { prs: [5534, ...],          only these PRs, in this order
 //     limit: 10,                 at most this many PRs in this run
 //     skipPorting: true,         do not run porting-draft-prs first
-//     fixConcurrency: 12,        fix workers running at once
+//     fixConcurrency: 64,        fix workers running at once
 //     dockerHost: "ssh://root@192.168.20.21:2222" }
 const opts = args || {}
 const DOC = 'docs/open-pr-ci-status.md'
@@ -91,6 +91,7 @@ if (opts.limit && work.length > opts.limit) {
 log(`working on ${work.length} PRs, ${opts.fixConcurrency || 64} at a time`)
 
 // Fix agents only fix and return results. None of them edit ${DOC}.
+// Each checks CI once (no --watch) and returns promptly — no long blocking watches.
 // A single tracker agent updates ${DOC} once after all fixes complete.
 const results = []
 let next = 0
@@ -104,11 +105,14 @@ async function handle(item) {
 You are in your own git worktree, so check out the PR branch there (gh pr checkout ${item.pr}). Use the remote Docker host for every build and run:
   docker context create remote --docker "host=${DOCKER_HOST}" 2>/dev/null || true
   export DOCKER_CONTEXT=remote
-forgetool is not available locally. Check the container-test.yaml assertions by hand, as step 5 describes.
 
-Loop until CI is green or you have used 10 rounds. Commit and push each fix to the PR branch only. Never merge, close or force-push. Clean up your containers and volumes.
-Delegate to Haiku sub-agents as much as reasonably possible: haiku-triage for reading CI logs and for every test, lint and validation run, haiku-lookup for read-only questions, haiku-drafter for commit text. Do the debugging and fixing yourself.
-Do NOT edit ${DOC}. Return the row for it instead. If CI is still running when you stop, return section "still going".`,
+Steps:
+1. CI fetch: run \`gh pr checks <pr> --watch\` (actively watch until CI completes, pass or fail — do not return while CI is still running).
+2. If CI is green: check the Test job logs against \`container-test.yaml\` (step 5), then move to success - Verified / success - Weak / success - Issue per the verification method. Mark ready (\`gh pr ready <pr>\`) for Verified/Weak.
+3. If CI is not green: find the first real error, fix it inside apps/${item.app}/ only (read the instruction files for each file type you touch), commit one Conventional Commit \`fix(${item.app}): <root cause>\`, push to the PR branch, then go back to step 1 and watch CI again.
+4. Loop until CI is green or you have used 10 rounds. If CI is still running when you stop, return section "still going".
+forgetool is not available locally. Check the container-test.yaml assertions by hand (step 5).
+Clean up your containers and volumes. Do NOT edit ${DOC}. Return the row for it instead.`,
       { label: `fix #${item.pr} ${item.app}`, phase: 'Fix', schema: RESULT_SCHEMA, isolation: 'worktree', model: 'haiku' },
     )
   } catch (e) {
