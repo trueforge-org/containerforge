@@ -14,7 +14,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
 | retry | 0 |
-| failed - build | 29 |
+| failed - build | 28 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
@@ -302,13 +302,14 @@ Open PRs whose Test jobs pass, while the logs or config show a clearly broken th
 
 | PR | App | Notes |
 | --- | --- | --- |
-
 ## success - Verified
 
 Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour, with no app error in the logs.
 
 | PR | App | Notes |
 | --- | --- | --- |
+
+| #6380 | domoticz | CI green (Build amd64+arm64, Test amd64+arm64 pass), verified container-test.yaml by hand: container healthy, HTTP 200 on /, TCP 8080 open, filePaths /app/domoticz and /app/www/index.html exist (2026-12-15). PR marked ready for review. |
 
 ## success - Weak
 
@@ -350,7 +351,6 @@ The image build fails in CI, so no tests run.
 - #6377 dashdot — failing: build — build error in CI (2026-12-15).
 - #6378 deconz — failing: build — build error in CI (2026-12-15).
 - #6379 docker — failing: build — build error in CI (2026-12-15).
-- #6380 domoticz — failing: build — build error in CI (2026-12-15).
 - #6381 double-take — failing: build — build error in CI (2026-12-15).
 - #6382 ffmpeg — failing: build — build error in CI (2026-12-15).
 - #6383 etesync — failing: build — build error in CI (2026-12-15).
