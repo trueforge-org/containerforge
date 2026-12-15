@@ -9,7 +9,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | new | 37 |
 | merged | 11 |
 | success - Issue | 0 |
-| success - Verified | 4 |
+| success - Verified | 5 |
 | success - Weak | 3 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
@@ -22,7 +22,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | failed - run | 1 |
 | failed - test | 0 |
 | failed - unclear | 0 |
-| still going | 8 |
+| still going | 7 |
 
 ## Verification method
 
@@ -324,6 +324,7 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 | #6410 | profilarr | CI green (2026-12-15). Marked ready for review. |
 | #6411 | poznote | CI green (2026-12-15). Marked ready for review. |
 | #6412 | protonmail-bridge | CI green (2026-12-15). Marked ready for review. |
+| #6428 | tdarr | CI green (2026-12-15). Build, run and container-test.yaml assertions verified locally on empty /config. Marked ready for review. |
 
 ## success - Weak
 
@@ -409,5 +410,4 @@ The PR is still in progress, or its CI is still running.
 | #6409 | pocket-id | CI still running (2026-12-15). |
 | #6420 | snapshot-controller | CI still running (2026-12-15). |
 | #6421 | stackedit | CI still running (2026-12-15). |
-| #6428 | tdarr | CI still running (2026-12-15). |
 | #6431 | tubesync | CI still running (2026-12-15). |
