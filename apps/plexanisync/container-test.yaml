@@ -1,9 +1,16 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
+# No port to probe: PlexAniSync is a sync tool, not a server. It only needs its
+# files and a working Python import, so the test runs one-shot instead.
 timeoutSeconds: 120
 runners:
-- entrypoint: test -x /app/venv/bin/python
-
+- entrypoint: /app/venv/bin/python
+  env:
+    PYTHONPATH: /app/plexanisync
+  cmd: "-c __import__('plexanisync'),__import__('plexapi'),__import__('requests'),__import__('ruyaml');print('imports-ok')"
+  expectedOutput: imports-ok
+mainRunner:
+  enabled: false
 filePaths:
 - /app/plexanisync/PlexAniSync.py
 - /usr/share/licenses/plexanisync/LICENSE
