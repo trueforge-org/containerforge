@@ -20,18 +20,21 @@ COPY --chmod=0755 . /
 # /var/run unwritable at runtime. /var/lib/nginx/tmp holds nginx temp dirs.
 # /root/site-config.json is written by frontend at runtime.
 # /var/lib/prometheus holds prometheus TSDB data.
+# /var/log holds service logs (prometheus, nginx, etc.).
 # Symlink all writable dirs/files into /config so the image works with a
 # read-only rootfs and an empty /config at first start. Symlinks are created at
 # build time (targets may not exist yet - that's fine). start.sh creates the
 # /config subdirs before /server starts, so the symlink targets exist at runtime.
-RUN mkdir -p /var/opt /var/lib/nginx /root /var/lib/prometheus && \
-    rm -rf /var/lib/nginx/tmp /var/run /var/lib/prometheus && \
+RUN mkdir -p /var/opt /var/lib/nginx /root /var/lib/prometheus /var/log /var/cache && \
+    rm -rf /var/lib/nginx/tmp /var/run /var/lib/prometheus /var/log /var/cache && \
     ln -s /config/var/run /var/run && \
     ln -s /config/etc/sourcegraph /etc/sourcegraph && \
     ln -s /config/var/opt/sourcegraph /var/opt/sourcegraph && \
     ln -s /config/var/lib/nginx/tmp /var/lib/nginx/tmp && \
     ln -s /config/site-config.json /root/site-config.json && \
-    ln -s /config/var/lib/prometheus /var/lib/prometheus
+    ln -s /config/var/lib/prometheus /var/lib/prometheus && \
+    ln -s /config/var/log /var/log && \
+    ln -s /config/var/cache /var/cache
 
 VOLUME /config
 
