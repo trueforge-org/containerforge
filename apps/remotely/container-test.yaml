@@ -6,4 +6,4 @@ tcp:
 - port: '5000'
 http:
 - port: '5000'
-  path: /api/healthcheck
+  path: /
