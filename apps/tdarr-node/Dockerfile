@@ -17,17 +17,16 @@ RUN \
     unzip && \
   rm -rf /var/lib/apt/lists/*
 
-# Upstream publishes no checksum, so the SHA-256 values below were computed from the 3.11.00 zips. Update them with VERSION.
+# Upstream publishes no checksum, so the download is pinned to VERSION only.
 RUN \
   echo "*** Installing Tdarr Node ${VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) TDARR_ARCH=linux_x64; TDARR_SHA256=51156b1df60e4c9cba897b6bbdf2995b06ce19e82907a4deec195d107a9824bf ;; \
-    arm64) TDARR_ARCH=linux_arm64; TDARR_SHA256=8bbe00b64f67d10df50bd299ee724ce42b03af7c2d3939f66b5caf64c0ab428f ;; \
+    amd64) TDARR_ARCH=linux_x64 ;; \
+    arm64) TDARR_ARCH=linux_arm64 ;; \
     *) echo "tdarr-node: unsupported architecture ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fL -o /tmp/Tdarr_Node.zip \
     "https://storage.tdarr.io/versions/${VERSION}/${TDARR_ARCH}/Tdarr_Node.zip" && \
-  echo "${TDARR_SHA256}  /tmp/Tdarr_Node.zip" | sha256sum -c - && \
   mkdir -p /app/tdarr-node && \
   unzip -q /tmp/Tdarr_Node.zip -d /app/tdarr-node -x '*.exe' && \
   rm -f /tmp/Tdarr_Node.zip

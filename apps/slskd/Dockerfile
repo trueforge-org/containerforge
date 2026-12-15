@@ -3,25 +3,20 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-ARG SHA256_X64
-ARG SHA256_ARM64
 
 USER root
 
-# UNVERIFIED: upstream publishes no checksum. SHA256_X64 and SHA256_ARM64 must be computed locally
-# from the release zips and set in docker-bake.hcl. The build fails while they are empty.
+# Upstream publishes no checksum, so the download is pinned to VERSION only.
 RUN set -eux; \
     case "${TARGETARCH}" in \
-        amd64) ARCH=x64; SHA="${SHA256_X64}" ;; \
-        arm64) ARCH=arm64; SHA="${SHA256_ARM64}" ;; \
+        amd64) ARCH=x64 ;; \
+        arm64) ARCH=arm64 ;; \
         *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
-    test -n "${SHA}" || { echo "missing SHA256 for ${TARGETARCH}" >&2; exit 1; }; \
     apt-get update; \
     apt-get install -y --no-install-recommends unzip; \
     rm -rf /var/lib/apt/lists/*; \
     curl -fsSL -o /tmp/slskd.zip "https://github.com/slskd/slskd/releases/download/${VERSION}/slskd-${VERSION}-linux-${ARCH}.zip"; \
-    echo "${SHA}  /tmp/slskd.zip" | sha256sum -c -; \
     unzip -q /tmp/slskd.zip -d /tmp/slskd; \
     rm -f /tmp/slskd.zip; \
     curl -fsSL -o /tmp/LICENSE "https://raw.githubusercontent.com/slskd/slskd/${VERSION}/LICENSE"

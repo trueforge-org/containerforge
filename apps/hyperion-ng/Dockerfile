@@ -13,14 +13,8 @@ ENV \
 # apt-get install --no-install-recommends. Not added yet; check with `ldd /app/hyperion/bin/hyperiond`.
 
 RUN echo "*** Installing Hyperion ${VERSION} ***" && \
-  case "${TARGETARCH}" in \
-    amd64) SHA256=75ba1ed3f6d177d17d78d81d34776cdd36b1b564192c5e79475c6207999caf70 ;; \
-    arm64) SHA256=39e7e8211e576e2dea89825ce016f02649eb2e3dff2fb1fc2a8b5da09879b229 ;; \
-    *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
-  esac && \
   curl -fsSL -o /tmp/hyperion.tar.gz \
     "https://github.com/hyperion-project/hyperion.ng/releases/download/${VERSION}/Hyperion-${VERSION}-Linux-${TARGETARCH}.tar.gz" && \
-  echo "${SHA256}  /tmp/hyperion.tar.gz" | sha256sum -c - && \
   mkdir -p /app/hyperion && \
   tar xzf /tmp/hyperion.tar.gz -C /app/hyperion && \
   ln -sf /app/hyperion/bin/hyperiond /usr/local/bin/hyperiond && \

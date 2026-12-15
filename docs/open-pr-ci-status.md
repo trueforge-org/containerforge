@@ -13,16 +13,16 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | success - Weak | 0 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 34 |
-| failed - build | 1 |
+| retry | 0 |
+| failed - build | 36 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 1 |
+| failed - run | 0 |
 | failed - test | 0 |
 | failed - unclear | 0 |
-| still going | 1 |
+| still going | 0 |
 
 ## Verification method
 
@@ -332,46 +332,47 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | PR | App | Notes |
 | --- | --- | --- |
 
-| #6363 | anope | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6364 | amule | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6365 | anonaddy | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6366 | alienswarm-reactivedrop | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6367 | arma3 | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6369 | cadquery-server | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6370 | bwapp | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6371 | colonysurvival | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6372 | cannery | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6373 | cstrike1-6 | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6374 | csi-addons-controller | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6375 | damselfly | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6376 | clamav | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6377 | dashdot | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6378 | deconz | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6379 | docker | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6380 | domoticz | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6381 | double-take | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6382 | ffmpeg | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6383 | etesync | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6384 | firefox | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6385 | flexo | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6386 | flowise | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6387 | freetube | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6388 | frigate | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6392 | joplin-server | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6395 | linkwarden | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6402 | meshroom | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6405 | papermerge | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6409 | pocket-id | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6421 | stackedit | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6423 | steamos | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6430 | truecommand | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-| #6431 | tubesync | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
-
 ## failed - build
 
 The image build fails in CI, so no tests run.
 
-- #6399 manyfold (head unknown) — failing: build — build error in CI (2026-12-15).
+- #6363 | anope | CI failing — build — build error in CI (2026-12-15).
+- #6364 | amule | CI failing — build — build error in CI (2026-12-15).
+- #6365 | anonaddy | CI failing — build — build error in CI (2026-12-15).
+- #6366 | alienswarm-reactivedrop | CI failing — build — build error in CI (2026-12-15).
+- #6367 | arma3 | CI failing — build — build error in CI (2026-12-15).
+- #6369 | cadquery-server | CI failing — build — build error in CI (2026-12-15).
+- #6370 | bwapp | CI failing — build — build error in CI (2026-12-15).
+- #6371 | colonysurvival | CI failing — build — build error in CI (2026-12-15).
+- #6372 | cannery | CI failing — build — build error in CI (2026-12-15).
+- #6373 | cstrike1-6 | CI failing — build — build error in CI (2026-12-15).
+- #6374 | csi-addons-controller | CI failing — build — build error in CI (2026-12-15).
+- #6375 | damselfly | CI failing — build — build error in CI (2026-12-15).
+- #6376 | clamav | CI failing — build — build error in CI (2026-12-15).
+- #6377 | dashdot | CI failing — build — build error in CI (2026-12-15).
+- #6378 | deconz | CI failing — build — build error in CI (2026-12-15).
+- #6379 | docker | CI failing — build — build error in CI (2026-12-15).
+- #6380 | domoticz | CI failing — build — build error in CI (2026-12-15).
+- #6381 | double-take | CI failing — build — build error in CI (2026-12-15).
+- #6382 | ffmpeg | CI failing — build — build error in CI (2026-12-15).
+- #6383 | etesync | CI failing — build — build error in CI (2026-12-15).
+- #6384 | firefox | CI failing — build — build error in CI (2026-12-15).
+- #6385 | flexo | CI failing — build — build error in CI (2026-12-15).
+- #6386 | flowise | CI failing — build — build error in CI (2026-12-15).
+- #6387 | freetube | CI failing — build — build error in CI (2026-12-15).
+- #6388 | frigate | CI failing — build — build error in CI (2026-12-15).
+- #6392 | joplin-server | CI failing — build — build error in CI (2026-12-15).
+- #6395 | linkwarden | CI failing — build — build error in CI (2026-12-15).
+- #6397 | lyrion-music-server | CI failing — build — build error in CI (2026-12-15).
+- #6399 | manyfold | CI failing — build — build error in CI (2026-12-15).
+- #6402 | meshroom | CI failing — build — build error in CI (2026-12-15).
+- #6405 | papermerge | CI failing — build — build error in CI (2026-12-15).
+- #6409 | pocket-id | CI failing — build — build error in CI (2026-12-15).
+- #6417 | sd-webui | CI failing — build — build error in CI (2026-12-15).
+- #6421 | stackedit | CI failing — build — build error in CI (2026-12-15).
+- #6423 | steamos | CI failing — build — build error in CI (2026-12-15).
+- #6430 | truecommand | CI failing — build — build error in CI (2026-12-15).
+- #6431 | tubesync | CI failing — build — build error in CI (2026-12-15).
 
 ## failed - lint
 
@@ -393,8 +394,6 @@ CI is green, but the Test job logs have not been checked against the app yet.
 
 The app does not run: its own container logs show it fails to start or exits, so the test never gets past startup.
 
-- #6417 sd-webui (head unknown) — failing: run — container failed to start (2026-12-15).
-
 ## failed - test
 
 The app runs: its container logs show it starting and serving (or waiting for a service it should reach), but the test or healthcheck fails.
@@ -406,5 +405,3 @@ The logs do not show the cause of the failure.
 ## Still going
 
 The PR is still in progress, or its CI is still running.
-
-| #6397 | lyrion-music-server | CI still running (2026-12-15). |

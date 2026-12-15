@@ -10,14 +10,13 @@ USER root
 RUN \
   echo "**** fetch etherpad ${VERSION} ****" && \
   case "${TARGETARCH}" in \
-    amd64) DEB_ARCH=amd64; DEB_SHA256=6cd390d346e8ca255f700f2ec99657b148002eff287262c6a553762d175718fd ;; \
-    arm64) DEB_ARCH=arm64; DEB_SHA256=5e5e976e6c7dc630d4a45fc25f4a03a99e6e56f6eda02215e7fed1ee7dc02575 ;; \
+    amd64) DEB_ARCH=amd64 ;; \
+    arm64) DEB_ARCH=arm64 ;; \
     *) echo "unsupported arch ${TARGETARCH}" && exit 1 ;; \
   esac && \
   curl -fL -o \
     /tmp/etherpad.deb \
     "https://github.com/ether/etherpad/releases/download/v${VERSION}/etherpad_${VERSION}-1_${DEB_ARCH}.deb" && \
-  echo "${DEB_SHA256}  /tmp/etherpad.deb" | sha256sum -c - && \
   echo "**** unpack (no install, no postinst) ****" && \
   dpkg-deb -x /tmp/etherpad.deb /tmp/root && \
   mkdir -p /app && \

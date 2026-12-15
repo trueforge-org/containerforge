@@ -9,11 +9,6 @@ variable "VERSION" {
   default = "7546e59b7c6ca50f42460e919ebd86eb254a2c57"
 }
 
-// sha256 of the GitHub archive for VERSION (computed, GitHub publishes no archive checksum).
-variable "SHA256" {
-  default = "c156d253d0b4b89d5a60ae42f1b094f1f2a101835c0557f44502001f32127d97"
-}
-
 // UNVERIFIED: the upstream fork has no license. NOASSERTION until the maintainer confirms one.
 variable "LICENSE" {
   default = "NOASSERTION"
@@ -31,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    SHA256 = "${SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

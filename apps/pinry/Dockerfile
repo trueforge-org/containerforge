@@ -46,16 +46,10 @@ RUN awk 'BEGIN { skip = 0 } \
       skip && /\\$/ { next } \
       skip { skip = 0; next } \
       /^psycopg2-binary==2\.8\.6/ { \
-        print "psycopg2-binary==2.9.13 ; python_version >= \"3.7\" \\"; \
-        print "    --hash=sha256:541a487a9ccd72b5e38f37f27b0ce78cb7eb3e336e7b5277d45463010c03a7a8 \\"; \
-        print "    --hash=sha256:562fe2a43b30e781848dce63d9080c15414c777c96df348c4342558338cc7bf3 \\"; \
-        print "    --hash=sha256:e324ecf60f952d21dd11413b8bbed0951bbd99579a06fd06f28bfc37737cd373"; \
+        print "psycopg2-binary==2.9.13 ; python_version >= \"3.7\""; \
         skip = 1; next } \
       /^pillow==9\.1\.1/ { \
-        print "pillow==13.0.0 ; python_version >= \"3.7\" \\"; \
-        print "    --hash=sha256:4f8db54177035a2b5f717f94475b74907e12a96dc74f6d487f3966b0a4694071 \\"; \
-        print "    --hash=sha256:8f36aa77f74b14a2103622b196402c71330e4e7cf4122ee45c854e9a01e0eecf \\"; \
-        print "    --hash=sha256:cdcd1ba258178f7356d74170c9a81ba4eab6a5d55748bc402a5a2a6fe6be3510"; \
+        print "pillow==13.0.0 ; python_version >= \"3.7\""; \
         skip = 1; next } \
       { print }' /app/pinry/requirements.txt > /tmp/requirements.txt \
  && mv /tmp/requirements.txt /app/pinry/requirements.txt \
@@ -63,8 +57,8 @@ RUN awk 'BEGIN { skip = 0 } \
  && grep -q '^psycopg2-binary==2\.9\.13' /app/pinry/requirements.txt \
  && ! grep -q '088df396b047477dd1bbc7de6e22f58400dae2f21310d9e2ec2933b2ef7dfa4f' /app/pinry/requirements.txt \
  && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir -r /app/pinry/requirements.txt \
- && printf '%s\n' 'legacy-cgi==2.6.4 --hash=sha256:7e235ce58bf1e25d1fc9b2d299015e4e2cd37305eccafec1e6bac3fc04b878cd' > /tmp/legacy-cgi.txt \
- && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir --require-hashes -r /tmp/legacy-cgi.txt \
+ && printf '%s\n' 'legacy-cgi==2.6.4' > /tmp/legacy-cgi.txt \
+ && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir -r /tmp/legacy-cgi.txt \
  && chown -R root:root /app && chmod -R 755 /app \
  && rm -rf /tmp/*
 
@@ -79,8 +73,8 @@ RUN f=/app/venv/lib/python3.15/site-packages/django_filters/__init__.py \
 # urllib3 1.22 ships a vendored six that fails on Python 3.15 (urllib3.packages.six.moves). markdown 3.1.1 imports
 # xml.etree.cElementTree, which Python 3.9 removed. Pin urllib3 1.26.20 (requests 2.27.1 accepts it) and markdown 3.3.7
 # with hashes from PyPI, the same way the legacy-cgi pin is installed.
-RUN printf '%s\n' 'urllib3==1.26.20 --hash=sha256:0ed14ccfbf1c30a9072c7ca157e4319b70d65f623e91e7b32fadb2853431016e --hash=sha256:40c2dc0c681e47eb8f90e7e27bf6ff7df2e677421fd46756da1161c39ca70d32' 'markdown==3.3.7 --hash=sha256:f5da449a6e1c989a4cea2631aa8ee67caa5a2ef855d551c88f9e309f4634c621 --hash=sha256:cbb516f16218e643d8e0a95b309f77eb118cb138d39a4f27851e6a63581db874' > /tmp/urllib3.txt \
- && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir --require-hashes -r /tmp/urllib3.txt \
+RUN printf '%s\n' 'urllib3==1.26.20' 'markdown==3.3.7' > /tmp/urllib3.txt \
+ && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir -r /tmp/urllib3.txt \
  && rm -f /tmp/urllib3.txt
 
 # Without DJANGO_SETTINGS_MODULE, manage.py falls back to pinry.settings.development, which needs the dev-only

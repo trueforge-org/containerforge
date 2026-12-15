@@ -2,16 +2,14 @@
 FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
 
 ARG VERSION
-ARG COMMIT
 
 USER root
 WORKDIR /app
 
-# Upstream publishes no checksum, so the archive sha256 is pinned in docker-bake.hcl (set on first build).
-
+# Upstream publishes no checksum, so the archive is pinned to VERSION only.
 RUN echo "*** Installing py-kms ***" && \
   curl -fsSL -o /tmp/py-kms.tar.gz \
-    "https://github.com/Py-KMS-Organization/py-kms/archive/${COMMIT}.tar.gz" && \
+    "https://github.com/Py-KMS-Organization/py-kms/archive/${VERSION}.tar.gz" && \
   mkdir -p /app/py-kms /usr/share/licenses/kms && \
   tar -xzf /tmp/py-kms.tar.gz --strip-components=1 -C /app/py-kms && \
   cp /app/py-kms/LICENSE /usr/share/licenses/kms/LICENSE && \

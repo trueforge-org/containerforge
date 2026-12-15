@@ -25,14 +25,15 @@ RUN echo "*** Installing build dependencies ***" && \
 
 RUN echo "*** Installing Node 20.19.5 ***" && \
   case "${TARGETARCH}" in \
-    amd64) NODE_ARCH=x64; NODE_SHA256=315046739a513a70e03a4a55a8afda8cf979f30852e576075c340084e3f8ac0f ;; \
-    arm64) NODE_ARCH=arm64; NODE_SHA256=d462267863ae8ee556039ebdf559055a8ec562c633889ef1403f3adb449ba1dd ;; \
+    amd64) NODE_ARCH=x64 ;; \
+    arm64) NODE_ARCH=arm64 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
   esac && \
   curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v20.19.5/node-v20.19.5-linux-${NODE_ARCH}.tar.xz" && \
-  echo "${NODE_SHA256}  /tmp/node.tar.xz" | sha256sum -c - && \
+  curl -fsSL -o /tmp/SHASUMS256.txt "https://nodejs.org/dist/v20.19.5/SHASUMS256.txt" && \
+  grep " node-v20.19.5-linux-${NODE_ARCH}.tar.xz$" /tmp/SHASUMS256.txt | sha256sum -c - && \
   tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner && \
-  rm /tmp/node.tar.xz && \
+  rm /tmp/node.tar.xz /tmp/SHASUMS256.txt && \
   node --version && \
   npm --version
 

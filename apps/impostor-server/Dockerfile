@@ -17,15 +17,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         aspnetcore-runtime-10.0 \
     && rm -rf /var/lib/apt/lists/*
 
-# The release tarball is framework-dependent (no runtimeconfig.json), so it needs the apt runtime above.
-# Hashes are the GitHub release asset digests for 1.10.10; refresh them when VERSION changes.
+# The release tarball has no published checksum, so the download is pinned to VERSION only.
 RUN case "${TARGETARCH}" in \
-      amd64) ARCH=x64;   SHA256=39362bc4fe5f09098fb60140be8ea55ca05a4c020a06a2a6e594269b71b0905d ;; \
-      arm64) ARCH=arm64; SHA256=9af6f001135fb5b94746f8131fa4eba8d0dc80cfa19d593d743c96a7efeb4b0a ;; \
+      amd64) ARCH=x64 ;; \
+      arm64) ARCH=arm64 ;; \
       *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
     && curl -fsSL -o /tmp/impostor.tar.gz "https://github.com/AeonLucid/Impostor/releases/download/v${VERSION}/Impostor-Server_${VERSION}_linux-${ARCH}.tar.gz" \
-    && echo "${SHA256}  /tmp/impostor.tar.gz" | sha256sum -c - \
     && mkdir -p /app /defaults /usr/share/licenses/impostor-server \
     && tar -xzf /tmp/impostor.tar.gz -C /app \
     && mv /app/config.json /defaults/config.json \

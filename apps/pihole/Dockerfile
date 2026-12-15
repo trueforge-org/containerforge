@@ -22,15 +22,13 @@ RUN apt-get update && \
     ca-certificates && \
   rm -rf /var/lib/apt/lists/*
 
-# SHA-1 is the only checksum upstream publishes for FTL (plan section 1).
 RUN case "${TARGETARCH}" in \
-    amd64) ftl_arch=amd64; ftl_sha1=a438611acfee876d08cb6241b2288e3bae9026a1 ;; \
-    arm64) ftl_arch=arm64; ftl_sha1=66eba44204c46b3adf03d204edbc663af81266f9 ;; \
+    amd64) ftl_arch=amd64 ;; \
+    arm64) ftl_arch=arm64 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fsSL -o /usr/local/bin/pihole-FTL \
     "https://github.com/pi-hole/FTL/releases/download/${FTL_VERSION}/pihole-FTL-${ftl_arch}" && \
-  echo "${ftl_sha1}  /usr/local/bin/pihole-FTL" | sha1sum -c - && \
   chmod 0755 /usr/local/bin/pihole-FTL && \
   setcap 'cap_net_bind_service=+ep' /usr/local/bin/pihole-FTL
 

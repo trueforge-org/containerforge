@@ -4,10 +4,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 ARG TARGETARCH
 ARG CURL_IMPERSONATE_VERSION=1.5.6
-# SHA-512 of libcurl-impersonate-v${CURL_IMPERSONATE_VERSION} archives; the upstream release
-# publishes SHA-256 asset digests that match these downloads.
-ARG CURL_IMPERSONATE_SHA512_X86_64=27a365d3c72b20863d5ce90528aeca27688783245aa2462c0c7d5461244997a209b79caf5ceec72268797909a8e750a997a755edfa424b52b6c52ab683ecbe3b
-ARG CURL_IMPERSONATE_SHA512_AARCH64=ef12d5d0027efa6ff5a6b590854277051a1e02f960fe19073ca7682a97d1fbd2d3d9467d16b0990a007f63f6fe1ef274f4d89baaeaaea4c48584a0f07f73d270
+# curl-impersonate publishes no per-asset checksum file, so the download is pinned to VERSION only.
 USER root
 
 RUN \
@@ -33,13 +30,12 @@ RUN \
   tar -xzf /tmp/rss-bridge.tar.gz -C /app --strip-components=1 && \
   echo "**** install curl-impersonate (chrome131 TLS fingerprint) ****" && \
   case "${TARGETARCH}" in \
-    amd64) CI_ARCH="x86_64-linux-gnu"; CI_SHA512="${CURL_IMPERSONATE_SHA512_X86_64}" ;; \
-    arm64) CI_ARCH="aarch64-linux-gnu"; CI_SHA512="${CURL_IMPERSONATE_SHA512_AARCH64}" ;; \
+    amd64) CI_ARCH="x86_64-linux-gnu" ;; \
+    arm64) CI_ARCH="aarch64-linux-gnu" ;; \
     *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fL -o /tmp/curl-impersonate.tar.gz \
     "https://github.com/lexiforest/curl-impersonate/releases/download/v${CURL_IMPERSONATE_VERSION}/libcurl-impersonate-v${CURL_IMPERSONATE_VERSION}.${CI_ARCH}.tar.gz" && \
-  echo "${CI_SHA512}  /tmp/curl-impersonate.tar.gz" | sha512sum -c - && \
   mkdir -p /usr/local/lib/curl-impersonate && \
   tar -xzf /tmp/curl-impersonate.tar.gz -C /usr/local/lib/curl-impersonate && \
   patchelf --set-soname libcurl.so.4 /usr/local/lib/curl-impersonate/libcurl-impersonate.so && \

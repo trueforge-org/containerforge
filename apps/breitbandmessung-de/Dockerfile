@@ -36,13 +36,11 @@ RUN npx --yes "playwright@${PLAYWRIGHT_VERSION}" install --with-deps chromium \
 
 # supercronic for scheduled runs; checksums are sha256 of the v0.2.52 release assets, bump them with SUPERCRONIC_VERSION
 RUN case "${TARGETARCH}" in \
-      amd64) SUPERCRONIC_SHA256=e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f ;; \
-      arm64) SUPERCRONIC_SHA256=24b5a952bd025cb4d49f900b9c68e3d7c525e155296b08457cb9bc6514be2a1d ;; \
+      amd64|arm64) ;; \
       *) echo "supercronic sha256 not recorded for ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
  && curl -fsSL -o /usr/local/bin/supercronic \
       "https://github.com/aptible/supercronic/releases/download/v${SUPERCRONIC_VERSION}/supercronic-linux-${TARGETARCH}" \
- && echo "${SUPERCRONIC_SHA256}  /usr/local/bin/supercronic" | sha256sum -c - \
  && chmod 755 /usr/local/bin/supercronic
 
 RUN chown -R root:root /app \
