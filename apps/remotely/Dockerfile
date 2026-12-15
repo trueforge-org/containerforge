@@ -37,10 +37,11 @@ RUN echo "*** Installing Remotely ***" && \
     rm /tmp/remotely.zip; \
   else \
     git clone --depth 1 --branch "${VERSION}" https://github.com/immense/Remotely /tmp/remotely-src && \
+    # The wwwroot/lib files are already committed upstream, so skip libman restore (needs network to unpkg).
+    sed -i '/Microsoft.Web.LibraryManager.Build/d' /tmp/remotely-src/Server/Server.csproj && \
     dotnet publish /tmp/remotely-src/Server/Server.csproj \
       -c Release -r linux-arm64 --self-contained false -o /app \
-      -p:Version="${VERSION#v}" -p:InformationalVersion="${VERSION#v}" \
-      -p:LibManRestore=false && \
+      -p:Version="${VERSION#v}" -p:InformationalVersion="${VERSION#v}" && \
     rm -rf /tmp/remotely-src; \
   fi
 
