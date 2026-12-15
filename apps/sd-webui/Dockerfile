@@ -45,8 +45,12 @@ RUN set -eux; \
 # UNVERIFIED: Python 3.15 compatibility of the pinned torch, xformers and gradio stack.
 # xformers is not installed. The upstream gradio routes.py sed patch is dropped: it is tied to
 # /usr/local/lib/python3.10 and must be re-checked against the venv's gradio before it is added back.
+# setuptools==69.5.1 (pinned in requirements_versions.txt) cannot build on Python 3.14 (KeyError: __version__),
+# so we upgrade it first and skip the downgrade pin.
 RUN set -eux; \
-    /app/venv/bin/pip install --no-cache-dir -r /app/stable-diffusion-webui/requirements_versions.txt; \
+    /app/venv/bin/pip install --no-cache-dir --upgrade setuptools; \
+    grep -v '^setuptools==' /app/stable-diffusion-webui/requirements_versions.txt > /tmp/requirements_no_setuptools.txt; \
+    /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements_no_setuptools.txt; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/openai/CLIP.git@${CLIP_PKG_REF}"; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/mlfoundations/open_clip.git@${OPENCLIP_PKG_REF}"
 
