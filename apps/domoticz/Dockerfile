@@ -31,8 +31,6 @@ RUN echo "*** Installing Domoticz ***" && \
     "https://github.com/domoticz/domoticz/releases/download/${VERSION}/domoticz_linux_${arch}.tgz.sha256sum" && \
   echo "$(awk '{print $1}' /tmp/domoticz.tgz.sha256sum)  /tmp/domoticz.tgz" | sha256sum -c - && \
   tar xzf /tmp/domoticz.tgz -C /app/ && \
-  mkdir -p /usr/share/licenses/domoticz && \
-  cp /app/License.txt /usr/share/licenses/domoticz/License.txt && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   rm -f /tmp/domoticz.tgz /tmp/domoticz.tgz.sha256sum
 
