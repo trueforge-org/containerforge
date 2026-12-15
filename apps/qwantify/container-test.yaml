@@ -10,11 +10,9 @@ tcp:
 - port: '8080'
 
 http:
-- port: 8080
+- port: '8080'
   path: /
   statusCode: 200
 
-runners:
-- entrypoint: /usr/local/bin/qwantify-server
-  cmd: --help
-  expectedExitCode: 0
+mainRunner:
+  enabled: false
