@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 120
+filePaths:
+- /usr/local/bin/qwantify-server
+- /start.sh
+- /var/www/qwantify/index.html
+
+tcp:
+- port: '8080'
+
+http:
+- port: '8080'
+  path: /
+  statusCode: 200
+
+mainRunner:
+  enabled: false
