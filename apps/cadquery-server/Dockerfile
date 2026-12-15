@@ -8,7 +8,7 @@ ENV \
   UV_CACHE_DIR=/tmp/uv \
   PIP_CACHE_DIR=/tmp/pip \
   MPLCONFIGDIR=/tmp/matplotlib \
-  PATH=/app/cq-venv/bin:$PATH
+  PATH=/usr/local/python3.10/bin:/app/cq-venv/bin:$PATH
 
 # cadquery 2.2.0b0 needs Python <3.11. Build Python 3.10 from source
 # (uv python install 3.10 has no arm64 wheel, and Ubuntu 26.04 ships only 3.14).
