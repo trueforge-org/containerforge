@@ -3,3 +3,7 @@
 timeoutSeconds: 120
 tcp:
 - port: '8080'
+http:
+- port: '8080'
+  path: /public/api_health.php
+  statusCode: 200
