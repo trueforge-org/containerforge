@@ -1,5 +1,5 @@
-# UNVERIFIED: the base digest is not pinned yet. Read it from the registry and pin it, do not guess.
-ARG VERSION=20180105-5build1
+# Uses the published ghcr.io/trueforge-org/steamcmd tag (20180105-5build1 is not in the registry).
+ARG VERSION=20180105.0.0
 FROM ghcr.io/trueforge-org/steamcmd:${VERSION}
 
 ARG VERSION

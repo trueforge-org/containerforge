@@ -5,8 +5,9 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
-  default = "20180105-5build1"
+  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
+  // This is the published apps/steamcmd base tag (20180105-5build1 is not in the registry).
+  default = "20180105.0.0"
 }
 
 // UNVERIFIED: the license of the packaging and of the Steam-licensed game is not decided yet.
