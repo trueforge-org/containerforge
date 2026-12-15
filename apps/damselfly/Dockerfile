@@ -30,6 +30,9 @@ ENV \
   HOME=/config \
   ASPNETCORE_URLS=http://0.0.0.0:6363 \
   DOTNET_BUNDLE_EXTRACT_BASE_DIR=/tmp/dotnet \
+  DOTNET_CLI_HOME=/tmp \
+  DOTNET_EnableDiagnostics=0 \
+  NUGET_PACKAGES=/tmp/nuget \
   DOTNET_TieredPGO=1 \
   COMPlus_EnableWriteXorExecute=0
 
@@ -48,18 +51,18 @@ RUN echo "*** Installing runtime dependencies ***" && \
 
 COPY --from=build /out/ /app/
 
-# UNVERIFIED: the zip layout (server binary at the root of the zip). No checksum is published upstream. Pin the zip sha256 once it is computed.
 RUN echo "*** Installing Damselfly ${VERSION} ***" && \
   mkdir -p /app && \
   if [ "${TARGETARCH}" = "amd64" ]; then \
     curl -fsSL -o /tmp/damselfly.zip "https://github.com/Webreaper/Damselfly/releases/download/${VERSION}/Server-Dist-linux.zip" && \
-    unzip -q /tmp/damselfly.zip -d /app && \
-    rm -f /tmp/damselfly.zip; \
+    unzip -q /tmp/damselfly.zip -d /tmp/damselfly && \
+    unzip -q /tmp/damselfly/damselfly-server-linux-${VERSION}.zip -d /app && \
+    rm -rf /tmp/damselfly /tmp/damselfly.zip; \
   fi && \
   chmod +x /app/Damselfly.Web.Server && \
   mkdir -p /usr/share/licenses/damselfly && \
   curl -fsSL -o /usr/share/licenses/damselfly/LICENSE "https://raw.githubusercontent.com/Webreaper/Damselfly/${VERSION}/LICENSE" && \
-  mkdir -p /config /thumbs /pictures && \
+  mkdir -p /app/wwwroot/downloads /config /thumbs /pictures && \
   chown -R apps:apps /app /config /thumbs /pictures
 
 USER apps
