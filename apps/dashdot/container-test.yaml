@@ -10,4 +10,3 @@ http:
 filePaths:
 - /app/dashdot/server/dist/index.cjs
 - /app/dashdot/view/dist
-- /usr/share/licenses/dashdot/LICENSE
