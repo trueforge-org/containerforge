@@ -3,6 +3,7 @@ FROM ghcr.io/trueforge-org/python:3.13.12 AS buildstage
 
 ARG TARGETARCH
 ARG VERSION
+ARG FFMPEG=8.0
 USER root
 
 # common env
@@ -248,7 +249,7 @@ RUN \
   cd /tmp/harfbuzz && \
   meson build && \
   ninja -C build install && \
-  strip -d /usr/local/lib/$TARGETARCH-linux-gnu/libharfbuzz*.so
+  strip -d /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libharfbuzz*.so
 RUN \
   echo "**** grabbing kvazaar ****" && \
   mkdir -p /tmp/kvazaar && \
@@ -330,13 +331,13 @@ RUN \
     build && \
   ninja -C build install && \
   strip -d \
-    /usr/local/lib/$TARGETARCH-linux-gnu/libEGL.so \
-    /usr/local/lib/$TARGETARCH-linux-gnu/libGLdispatch.so \
-    /usr/local/lib/$TARGETARCH-linux-gnu/libGLESv1_CM.so \
-    /usr/local/lib/$TARGETARCH-linux-gnu/libGLESv2.so \
-    /usr/local/lib/$TARGETARCH-linux-gnu/libGL.so \
-    /usr/local/lib/$TARGETARCH-linux-gnu/libGLX.so \
-    /usr/local/lib/$TARGETARCH-linux-gnu/libOpenGL.so
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libEGL.so \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libGLdispatch.so \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libGLESv1_CM.so \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libGLESv2.so \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libGL.so \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libGLX.so \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libOpenGL.so
 RUN \
   echo "**** grabbing libdrm ****" && \
   mkdir -p /tmp/libdrm && \
@@ -347,12 +348,12 @@ RUN \
   echo "**** compiling libdrm ****" && \
   cd /tmp/libdrm && \
   meson setup \
-    --prefix=/usr --libdir=/usr/local/lib/$TARGETARCH-linux-gnu \
+    --prefix=/usr --libdir=/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH) \
     -Dvalgrind=disabled \
     . build && \
   ninja -C build && \
   ninja -C build install && \
-  strip -d /usr/local/lib/$TARGETARCH-linux-gnu/libdrm*.so
+  strip -d /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libdrm*.so
 RUN \
   echo "**** grabbing liblc3 ****" && \
   mkdir -p /tmp/liblc3 && \
@@ -464,11 +465,11 @@ RUN \
   mkdir -p /tmp/ihd/build && \
   cd /tmp/ihd/build && \
   cmake \
-    -DLIBVA_DRIVERS_PATH=/usr/local/lib/$TARGETARCH-linux-gnu/dri/ \
+    -DLIBVA_DRIVERS_PATH=/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/dri/ \
     .. && \
   make && \
   make install && \
-  strip -d /usr/local/lib/$TARGETARCH-linux-gnu/dri/iHD_drv_video.so
+  strip -d /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/dri/iHD_drv_video.so
 RUN \
   echo "**** grabbing libvpl ****" && \
   mkdir -p /tmp/libvpl && \
@@ -613,7 +614,7 @@ RUN \
   echo "**** compiling rav1e ****" && \
   cd /tmp/rav1e && \
   cargo cinstall --release && \
-  strip -d /usr/local/lib/$TARGETARCH-linux-gnu/librav1e.so
+  strip -d /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/librav1e.so
 RUN \
   echo "**** grabbing libdovi ****" && \
   mkdir -p /tmp/libdovi && \
@@ -625,7 +626,7 @@ RUN \
   echo "**** compiling libdovi ****" && \
   cd /tmp/libdovi/dolby_vision && \
   cargo cinstall --release && \
-  strip -d /usr/local/lib/$TARGETARCH-linux-gnu/libdovi.so
+  strip -d /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/libdovi.so
 RUN \
   echo "**** grabbing libplacebo ****" && \
   mkdir -p /tmp/libplacebo && \
@@ -776,7 +777,7 @@ RUN \
   cd build && \
   cmake \
     -D CMAKE_BUILD_TYPE=Release \
-    -D VULKAN_HEADERS_INSTALL_DIR=/usr/local/lib/$TARGETARCH-linux-gnu \
+    -D VULKAN_HEADERS_INSTALL_DIR=/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH) \
     -D CMAKE_INSTALL_PREFIX=/usr/local \
     .. && \
   make && \
@@ -958,8 +959,8 @@ RUN \
     /buildout/usr/local/etc/fonts \
     /buildout/usr/local/lib/libmfx-gen \
     /buildout/usr/local/lib/mfx \
-    /buildout/usr/local/lib/$TARGETARCH-linux-gnu/dri \
-    /buildout/usr/local/lib/$TARGETARCH-linux-gnu/vdpau \
+    /buildout/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/dri \
+    /buildout/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/vdpau \
     /buildout/usr/local/share/vulkan \
     /buildout/usr/share/fonts \
     /buildout/usr/share/libdrm \
@@ -983,17 +984,17 @@ RUN \
     /usr/local/lib/mfx/*.so \
     /buildout/usr/local/lib/mfx/ && \
   cp -a \
-    /usr/local/lib/$TARGETARCH-linux-gnu/lib*so* \
-    /buildout/usr/local/lib/$TARGETARCH-linux-gnu/ && \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/lib*so* \
+    /buildout/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/ && \
   cp -a \
-    /usr/local/lib/$TARGETARCH-linux-gnu/dri/*.so \
-    /buildout/usr/local/lib/$TARGETARCH-linux-gnu/dri/ && \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/dri/*.so \
+    /buildout/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/dri/ && \
   cp -a \
-    /usr/local/lib/$TARGETARCH-linux-gnu/vdpau/*.so \
-    /buildout/usr/local/lib/$TARGETARCH-linux-gnu/vdpau/ && \
+    /usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/vdpau/*.so \
+    /buildout/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/vdpau/ && \
   cp -a \
-    /usr/lib/$TARGETARCH-linux-gnu/dri/i965* \
-    /buildout/usr/local/lib/$TARGETARCH-linux-gnu/dri/ && \
+    /usr/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/dri/i965* \
+    /buildout/usr/local/lib/$(dpkg-architecture -qDEB_HOST_MULTIARCH)/dri/ && \
   cp -a \
     /usr/share/libdrm/amdgpu.ids \
     /buildout/usr/share/libdrm/ && \
