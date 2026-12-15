@@ -5,15 +5,27 @@ ARG TARGETARCH
 USER root
 
 # amd64: prebuilt release zip. arm64: no release asset, so build from source at the same tag.
-# UNVERIFIED: dotnet-sdk-8.0 and aspnetcore-runtime-8.0 availability on ubuntu 26.04 (apt-cache policy)
+# Ubuntu 26.04 only ships .NET 10 in apt, so .NET 8 (which Remotely targets) is installed
+# from Microsoft at build time via the dotnet-install script.
 RUN echo "*** Installing build packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     unzip \
-    git && \
+    git \
+    curl && \
+  apt-get clean && \
+  rm -rf /var/lib/apt/lists/*
+
+RUN echo "*** Installing dotnet 8 SDK (arm64 only; amd64 uses the prebuilt release zip) ***" && \
   if [ "$TARGETARCH" = "arm64" ]; then \
-    apt-get install -y --no-install-recommends dotnet-sdk-8.0; \
+    curl -sL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
+    chmod +x /tmp/dotnet-install.sh && \
+    /tmp/dotnet-install.sh --channel 8.0 --sdk --install-dir /usr/share/dotnet && \
+    rm -f /tmp/dotnet-install.sh; \
   fi
+
+ENV DOTNET_ROOT=/usr/share/dotnet
+ENV PATH=/usr/share/dotnet:$PATH
 
 RUN echo "*** Installing Remotely ***" && \
   if [ "$TARGETARCH" = "amd64" ]; then \
@@ -25,13 +37,12 @@ RUN echo "*** Installing Remotely ***" && \
     rm /tmp/remotely.zip; \
   else \
     git clone --depth 1 --branch "${VERSION}" https://github.com/immense/Remotely /tmp/remotely-src && \
-    # UNVERIFIED: project path and output layout for the arm64 publish
     dotnet publish /tmp/remotely-src/Server/Server.csproj \
       -c Release -r linux-arm64 --self-contained false -o /app && \
     rm -rf /tmp/remotely-src; \
   fi
 
-# UNVERIFIED: LICENSE is not confirmed in the release zip; fetch it from the tag if missing
+# LICENSE
 RUN mkdir -p /usr/share/licenses/remotely && \
   (test -f /app/LICENSE && cp /app/LICENSE /usr/share/licenses/remotely/LICENSE || \
     curl -fL -o /usr/share/licenses/remotely/LICENSE \
@@ -46,19 +57,20 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 USER root
 
-# UNVERIFIED: needed only if the release zip is framework-dependent. Check
-# Remotely_Server.runtimeconfig.json for includedFrameworks and drop this if self-contained.
-RUN apt-get update && \
-  apt-get install -y --no-install-recommends \
-    aspnetcore-runtime-8.0 && \
-  apt-get clean && \
-  rm -rf /var/lib/apt/lists/*
+# Remotely targets net8.0 and is framework-dependent; Ubuntu 26.04 only ships .NET 10 in apt,
+# so install the aspnetcore 8 runtime from Microsoft at build time.
+RUN curl -sL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
+  chmod +x /tmp/dotnet-install.sh && \
+  /tmp/dotnet-install.sh --channel 8.0 --runtime aspnetcore --install-dir /usr/share/dotnet && \
+  rm -f /tmp/dotnet-install.sh
 
 ENV \
   ASPNETCORE_ENVIRONMENT=Production \
   ASPNETCORE_HTTP_PORTS=5000 \
   HOME=/config \
-  DOTNET_CLI_TELEMETRY_OPTOUT=1
+  DOTNET_CLI_TELEMETRY_OPTOUT=1 \
+  DOTNET_ROOT=/usr/share/dotnet \
+  PATH=/usr/share/dotnet:$PATH
 
 COPY --from=buildstage /app /app
 COPY --from=buildstage /usr/share/licenses/remotely /usr/share/licenses/remotely
