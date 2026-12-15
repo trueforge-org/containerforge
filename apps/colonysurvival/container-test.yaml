@@ -4,3 +4,5 @@
 filePaths:
   - /start.sh
   - /usr/local/share/steamcmd/steamcmd.sh
+healthCommands:
+  - command: test -x /usr/local/share/steamcmd/steamcmd.sh
