@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=nocodb/nocodb versioning=loose
-  default = "2026.06.1"
+  default = "2026.11.0"
 }
 
 // UNVERIFIED as a registered SPDX id. NocoDB uses the Sustainable Use License 1.0 (source-available, not OSI). Redistribution needs maintainer review.
