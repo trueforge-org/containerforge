@@ -6,14 +6,14 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 37 |
-| merged | 11 |
+| new | 0 |
+| merged | 26 |
 | success - Issue | 0 |
-| success - Verified | 5 |
-| success - Weak | 3 |
+| success - Verified | 7 |
+| success - Weak | 0 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 5 |
+| retry | 34 |
 | failed - build | 1 |
 | failed - lint | 0 |
 | failed - plan | 0 |
@@ -22,7 +22,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | failed - run | 1 |
 | failed - test | 0 |
 | failed - unclear | 0 |
-| still going | 7 |
+| still going | 1 |
 
 ## Verification method
 
@@ -183,7 +183,7 @@ Make sure the output of the run shows the app working:
   - `http`: `docker exec <app>-probe curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:<port><path>`, and compare with the expected status
   - `filePaths`: `docker exec <app>-probe test -e <path>`
   - `healthCommands` and runners: run the same command with `docker exec <app>-probe ...`, and compare the exit code and output
-  - If the image has no `curl` or `nc`, run the check from a helper container: `docker run --rm --network container:<app>-probe curlimages/curl ...`
+  - If the image has no `curl` or `nc`, run the check from a clean image: `docker run --rm --network container:<app>-probe curlimages/curl ...`
 - Never weaken an assertion to make it pass. Apps with hard dependencies, `requires-kubernetes: true` or `skip-container-tests: true` still need steps 3 and 4. Record a failure that only comes from the missing dependency in the row.
 
 Clean up after every round with `docker rm -f <app>-probe; docker volume rm <app>-probe-config`. If verify fails, go back to step 3.
@@ -248,45 +248,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | PR | App | Notes |
 | --- | --- | --- |
 
-| #6363 | anope | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6364 | amule | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6365 | anonaddy | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6366 | alienswarm-reactivedrop | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6367 | arma3 | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6368 | auto-yt-dl | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6369 | cadquery-server | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6370 | bwapp | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6371 | colonysurvival | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6372 | cannery | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6373 | cstrike1-6 | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6374 | csi-addons-controller | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6375 | damselfly | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6376 | clamav | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6377 | dashdot | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6378 | deconz | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6379 | docker | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6380 | domoticz | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6381 | double-take | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6382 | ffmpeg | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6383 | etesync | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6384 | firefox | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6385 | flexo | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6386 | flowise | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6387 | freetube | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6388 | frigate | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6389 | gaps | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6390 | gravity | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6391 | hoobs | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6392 | joplin-server | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6393 | lancache-dns | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6394 | libredb-studio | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6395 | linkwarden | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6396 | komga | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6397 | lyrion-music-server | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6404 | navidrome | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6430 | truecommand | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-
-
 ## merged
 
 All PRs below were squash-merged after their CI status was checked.
@@ -294,15 +255,30 @@ All PRs below were squash-merged after their CI status was checked.
 | PR | App | Verdict | Notes |
 | --- | --- | --- | --- |
 
+| #6389 | gaps | Merged. CI checked at merge; verdict carried over. |
+| #6390 | gravity | Merged. CI checked at merge; verdict carried over. |
+| #6391 | hoobs | Merged. CI checked at merge; verdict carried over. |
+| #6393 | lancache-dns | Merged. CI checked at merge; verdict carried over. |
+| #6394 | libredb-studio | Merged. CI checked at merge; verdict carried over. |
+| #6396 | meshroom | Merged. CI checked at merge; verdict carried over. |
 | #6398 | local-ai | Merged. CI checked at merge; verdict carried over. |
 | #6400 | makemkv | Merged. CI checked at merge; verdict carried over. |
+| #6403 | notea | Merged. CI checked at merge; verdict carried over. |
+| #6404 | navidrome | Merged. CI checked at merge; verdict carried over. |
+| #6410 | profilarr | Merged. CI checked at merge; verdict carried over. |
+| #6411 | poznote | Merged. CI checked at merge; verdict carried over. |
+| #6413 | quake3 | Merged. CI checked at merge; verdict carried over. |
+| #6414 | rapidphotodownloader | Merged. CI checked at merge; verdict carried over. |
+| #6415 | qwantify | Merged. CI checked at merge; verdict carried over. |
 | #6416 | remotely | Merged. CI checked at merge; verdict carried over. |
 | #6418 | series-troxide | Merged. CI checked at merge; verdict carried over. |
 | #6419 | sia-daemon | Merged. CI checked at merge; verdict carried over. |
+| #6422 | sourcegraph | Merged. CI checked at merge; verdict carried over. |
 | #6424 | strapi | Merged. CI checked at merge; verdict carried over. |
 | #6425 | tandoor-recipes | Merged. CI checked at merge; verdict carried over. |
 | #6426 | tanoshi | Merged. CI checked at merge; verdict carried over. |
 | #6427 | tasmoadmin | Merged. CI checked at merge; verdict carried over. |
+| #6428 | tdarr | Merged. CI checked at merge; verdict carried over. |
 | #6429 | trilium-notes | Merged. CI checked at merge; verdict carried over. |
 | #6432 | wallos | Merged. CI checked at merge; verdict carried over. |
 
@@ -320,11 +296,13 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 | PR | App | Notes |
 | --- | --- | --- |
 
-| #6403 | notea | CI green (2026-12-15). Marked ready for review. |
-| #6410 | profilarr | CI green (2026-12-15). Marked ready for review. |
-| #6411 | poznote | CI green (2026-12-15). Marked ready for review. |
+| #6368 | auto-yt-dl | CI green (2026-12-15). Marked ready for review. |
+| #6401 | maloja | CI green (2026-12-15). Marked ready for review. |
+| #6406 | peppermint | CI green (2026-12-15). Marked ready for review. |
+| #6407 | plexanisync | CI green (2026-12-15). Marked ready for review. |
+| #6408 | plex-utills | CI green (2026-12-15). Marked ready for review. |
 | #6412 | protonmail-bridge | CI green (2026-12-15). Marked ready for review. |
-| #6428 | tdarr | CI green (2026-12-15). Build, run and container-test.yaml assertions verified locally on empty /config. Marked ready for review. |
+| #6420 | snapshot-controller | CI green (2026-12-15). Marked ready for review. |
 
 ## success - Weak
 
@@ -332,10 +310,6 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 
 | PR | App | Notes |
 | --- | --- | --- |
-
-| #6413 | quake3 | CI green (2026-12-15). Marked ready for review. |
-| #6414 | rapidphotodownloader | CI green (2026-12-15). Marked ready for review. |
-| #6415 | qwantify | CI green (2026-12-15). Marked ready for review. |
 
 ## closed (duplicate)
 
@@ -358,11 +332,40 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | PR | App | Notes |
 | --- | --- | --- |
 
-| #6401 | maloja | Fix pushed, CI rerun pending (2026-12-15). |
-| #6402 | meshroom | Fix pushed, CI rerun pending (2026-12-15). |
-| #6408 | plex-utills | Fix pushed, CI rerun pending (2026-12-15). |
-| #6422 | sourcegraph | Fix pushed, CI rerun pending (2026-12-15). |
-| #6423 | steamos | Fix pushed, CI rerun pending (2026-12-15). |
+| #6363 | anope | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6364 | amule | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6365 | anonaddy | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6366 | alienswarm-reactivedrop | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6367 | arma3 | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6369 | cadquery-server | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6370 | bwapp | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6371 | colonysurvival | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6372 | cannery | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6373 | cstrike1-6 | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6374 | csi-addons-controller | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6375 | damselfly | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6376 | clamav | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6377 | dashdot | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6378 | deconz | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6379 | docker | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6380 | domoticz | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6381 | double-take | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6382 | ffmpeg | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6383 | etesync | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6384 | firefox | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6385 | flexo | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6386 | flowise | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6387 | freetube | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6388 | frigate | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6392 | joplin-server | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6395 | linkwarden | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6402 | meshroom | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6405 | papermerge | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6409 | pocket-id | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6421 | stackedit | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6423 | steamos | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6430 | truecommand | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
+| #6431 | tubesync | CI failing (2026-12-15). Fix pushed, CI rerun pending. |
 
 ## failed - build
 
@@ -404,10 +407,4 @@ The logs do not show the cause of the failure.
 
 The PR is still in progress, or its CI is still running.
 
-| #6405 | papermerge | CI still running (2026-12-15). |
-| #6406 | peppermint | CI still running (2026-12-15). |
-| #6407 | plexanisync | CI still running (2026-12-15). |
-| #6409 | pocket-id | CI still running (2026-12-15). |
-| #6420 | snapshot-controller | CI still running (2026-12-15). |
-| #6421 | stackedit | CI still running (2026-12-15). |
-| #6431 | tubesync | CI still running (2026-12-15). |
+| #6397 | lyrion-music-server | CI still running (2026-12-15). |
