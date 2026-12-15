@@ -38,7 +38,8 @@ RUN echo "*** Installing Remotely ***" && \
   else \
     git clone --depth 1 --branch "${VERSION}" https://github.com/immense/Remotely /tmp/remotely-src && \
     dotnet publish /tmp/remotely-src/Server/Server.csproj \
-      -c Release -r linux-arm64 --self-contained false -o /app && \
+      -c Release -r linux-arm64 --self-contained false -o /app \
+      -p:Version="${VERSION#v}" -p:InformationalVersion="${VERSION#v}" && \
     rm -rf /tmp/remotely-src; \
   fi
 
