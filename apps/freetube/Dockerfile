@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/kasmvnc:1.3.3
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 # set version label
 ARG VERSION
@@ -21,13 +21,17 @@ RUN \
     apt-get autoclean && \
     rm -rf /config/.cache /var/lib/apt/lists/* /var/tmp/* /tmp/*
 
-# add local files
+# keep the kasmvnc base start script under a new name so our start.sh can chain to it (needs root)
+RUN mv /start.sh /usr/local/bin/kasmvnc-start.sh
+
+# add local files (root/ defaults land at /, then app context)
 USER apps
+COPY --chmod=0755 ./root/ /
 COPY --chmod=0755 . /
 
 
 # ports and volumes
-EXPOSE 3000
+EXPOSE 3000 3001
 
 VOLUME /config
 
