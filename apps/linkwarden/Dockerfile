@@ -51,7 +51,8 @@ USER root
 ENV PATH=/opt/node/bin:$PATH \
   HOME=/tmp \
   COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
-  PRISMA_HIDE_UPDATE_MESSAGE=1
+  PRISMA_HIDE_UPDATE_MESSAGE=1 \
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
 
 COPY --from=node /opt/node /opt/node
 
@@ -63,6 +64,10 @@ RUN apt-get update && \
   curl -fsSL "https://github.com/linkwarden/linkwarden/archive/refs/tags/v${VERSION}.tar.gz" | tar xz -C /tmp/src --strip-components=1
 
 WORKDIR /tmp/src
+
+# Playwright's postinstall calls `playwright install --with-deps chromium`, which fails on ubuntu26.04
+# because Playwright 1.57.0 does not support it. No browsers are needed at runtime in this image.
+RUN find . -name package.json -print0 | xargs -0 perl -0pi -e 's/("postinstall":\s*)"[^"]*"/$1"true"/g'
 
 # UNVERIFIED: workspace names, the production prune and the build commands must match upstream v2.17.0 (plan section 4, step 5).
 RUN corepack enable && \
@@ -87,17 +92,11 @@ COPY --from=node /opt/node /opt/node
 COPY --from=monolith /opt/monolith/bin/monolith /usr/local/bin/monolith
 COPY --from=app /tmp/src/ /app/linkwarden/
 
-# UNVERIFIED: Playwright CLI path and chromium-headless-shell system deps (plan sections 4 and 10).
-RUN apt-get update && \
-  /app/linkwarden/node_modules/.bin/playwright install --with-deps chromium-headless-shell && \
-  rm -rf /var/lib/apt/lists/*
-
 # Next.js writes its cache under /tmp at runtime, because /app is read-only. start.sh recreates /tmp/next-cache.
 RUN mkdir -p /app/linkwarden/apps/web/.next && \
   rm -rf /app/linkwarden/apps/web/.next/cache && \
   ln -s /tmp/next-cache /app/linkwarden/apps/web/.next/cache && \
   ln -s /config/data /app/linkwarden/data && \
-  install -D /app/linkwarden/LICENSE /usr/share/licenses/linkwarden/LICENSE && \
   chown -R apps:apps /app/linkwarden && \
   chmod -R 755 /app/linkwarden
 
