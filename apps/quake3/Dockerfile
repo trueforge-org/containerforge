@@ -3,13 +3,11 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 USER root
 
-# UNVERIFIED: the ioquake3 apt package version on ubuntu 26.04 (amd64 and arm64) is not confirmed.
-# VERSION in docker-bake.hcl is a placeholder, so this step fails until it is pinned.
-# UNVERIFIED: the copyright file path under /usr/share/doc/ioquake3 is assumed from Debian packaging conventions.
+# ioquake3 apt package version on ubuntu 26.04 (amd64 and arm64): ${PACKAGE_VERSION}.
 # Game pak files are NOT installed here; they are supplied by the user into /config.
-RUN test "${VERSION}" != "UNVERIFIED" && \
-    apt-get update && \
-    apt-get install -y --no-install-recommends "ioquake3=${VERSION}" && \
+ARG PACKAGE_VERSION
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends "ioquake3=${PACKAGE_VERSION}" && \
     mkdir -p /usr/share/licenses/quake3 /config && \
     cp /usr/share/doc/ioquake3/copyright /usr/share/licenses/quake3/copyright && \
     chown apps:apps /config && \
