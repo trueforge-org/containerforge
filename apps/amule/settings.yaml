@@ -2,15 +2,12 @@
 schema_version: 1
 upstream_env_url: "https://github.com/amule-org/amule"
 ports:
-  - port: 4711
+  - port: 4662
     protocol: tcp
     required: true
   - port: 4712
     protocol: tcp
     required: false
-  - port: 4662
-    protocol: tcp
-    required: true
   - port: 4665
     protocol: udp
     required: false
