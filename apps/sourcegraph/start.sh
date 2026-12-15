@@ -13,15 +13,6 @@ set -eu
 # server persists state on /config and survives an empty-/config first start.
 mkdir -p /config/etc/sourcegraph /config/var/opt/sourcegraph /config/var/run \
     /config/var/lib/nginx/tmp /config/var/lib/prometheus/data /config/var/log \
-    /config/var/cache /config/var/opt/sourcegraph/prometheus
-
-# Wait for postgres to accept connections before /server starts its migrator,
-# which needs a ready database.
-for i in $(seq 1 60); do
-    if pg_isready -h 127.0.0.1 -p 5432 >/dev/null 2>&1; then
-        break
-    fi
-    sleep 1
-done
+    /config/var/cache /config/var/opt/sourcegraph/prometheus /config/alertmanager
 
 exec /server
