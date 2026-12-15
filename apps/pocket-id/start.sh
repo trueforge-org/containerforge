@@ -7,8 +7,9 @@ mkdir -p /config/data
 cd /config
 
 export APP_URL="${APP_URL:-http://localhost:1411}"
-export DB_CONNECTION_STRING="${DB_CONNECTION_STRING:-file:data/pocket-id.db}"
+export DB_CONNECTION_STRING="${DB_CONNECTION_STRING:-file:data}"
 export ANALYTICS_DISABLED="${ANALYTICS_DISABLED:-true}"
+export ENCRYPTION_KEY="${ENCRYPTION_KEY:-placeholder-pocket-id-encryption-key}"
 
 case "${APP_URL}" in
     https://*) ;;

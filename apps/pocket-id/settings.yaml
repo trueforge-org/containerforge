@@ -21,11 +21,13 @@ env:
   - name: ANALYTICS_DISABLED
     default: "true"
     required: false
+  # Placeholder so the container starts and can be tested on its own.
+  # ENCRYPTION_KEY must be at least 16 bytes long (upstream validation).
   - name: ENCRYPTION_KEY
-    default: ""
+    default: "placeholder-pocket-id-encryption-key"
     required: false
   - name: DB_CONNECTION_STRING
-    default: "file:data/pocket-id.db"
+    default: "file:data"
     required: false
   - name: TZ
     default: "Etc/UTC"
