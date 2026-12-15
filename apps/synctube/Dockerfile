@@ -1,4 +1,4 @@
-FROM haxe:4.3-alpine3.22@sha256:98ef841bd72a58302092845a99f6f09b7b671ce5d669fd5cbf1483bf758d2a19 AS build
+FROM haxe:5.0-alpine3.22@sha256:f5a2aa926a96b13a4466ff8dc2aaf49fe6ab67b1c689ed108f8691a00a7a388a AS build
 
 ARG VERSION
 
