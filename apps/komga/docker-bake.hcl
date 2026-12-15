@@ -9,11 +9,6 @@ variable "VERSION" {
   default = "1.30.3"
 }
 
-variable "JAR_SHA256" {
-  // sha256 of komga-1.30.2.jar from the release checksums_sha256.txt (from the plan, not re-fetched)
-  default = "a5736468b0847eb319bf8628760f7853cecb8e52dd23e23855fabebf3e04a43b"
-}
-
 variable "LICENSE" {
   default = "MIT"
 }
@@ -30,7 +25,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    JAR_SHA256 = "${JAR_SHA256}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
