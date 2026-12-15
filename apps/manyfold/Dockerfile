@@ -1,7 +1,6 @@
-FROM ghcr.io/trueforge-org/node:22.22.0
+FROM ghcr.io/trueforge-org/ubuntu:26.04
 
 ARG VERSION
-ARG TARGETARCH
 USER root
 
 ENV RAILS_ENV="production" \
@@ -16,9 +15,10 @@ ENV RAILS_ENV="production" \
 RUN \
     apt-get update && \
     apt-get install -y --no-install-recommends \
-        libassimp-dev \
         file \
         imagemagick \
+        jq \
+        libassimp-dev \
         libheif-dev \
         libjpeg-dev \
         libwebp-dev \
@@ -28,13 +28,15 @@ RUN \
         pciutils \
         postgresql-client \
         ruby \
-        bundler && \
+        ruby-dev \
+        bundler \
+        nodejs \
+        npm && \
     apt-get install -y --no-install-recommends --no-install-suggests \
         build-essential \
         libffi-dev \
         libmariadb-dev \
         libpq-dev \
-        ruby-dev \
         libyaml-dev && \
     echo "**** install manyfold ****" && \
     mkdir -p /app/www && \
@@ -46,10 +48,12 @@ RUN \
         /tmp/manyfold.tar.gz -C \
         /app/www/ --strip-components=1 && \
     cd /app/www && \
-    npm install -g corepack && \
+    apt-get remove -y --auto-remove yarn >/dev/null 2>&1 || true && \
+    rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
     corepack enable && \
     sed -i 's#"packageManager": "yarn@3[^"]*"#"packageManager": "yarn@4.5.3"#' package.json && \
     corepack prepare yarn@4.5.3 --activate && \
+    export HOME=/tmp && \
     yarn install && \
     gem install foreman && \
     RUBY=$(ruby -e 'print RUBY_VERSION') && \
