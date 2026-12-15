@@ -1,12 +1,12 @@
 export const meta = {
   name: 'ci-fix-loop',
-  description: 'Run the fix loop from docs/open-pr-ci-status.md over open PRs that add an app from porting/, fixing each PR then letting one tracker agent update the status file',
+  description: 'Run the fix loop from docs/open-pr-ci-status.md over open PRs that add an app from porting/, tracking each result as it finishes and re-checking CI at the end',
   whenToUse: 'To fetch CI, read logs, build and run on the remote Docker host, verify, commit, push and wait for CI for every open app PR.',
   phases: [
     { title: 'Porting', detail: 'create missing draft PRs (porting-draft-prs)' },
     { title: 'Refresh', detail: 'sync the status file with GitHub and pick the work list' },
-    { title: 'Fix', detail: 'several PRs at once, each in its own worktree; each checks CI once (no --watch) and returns promptly' },
-    { title: 'Track', detail: 'one agent updates docs/open-pr-ci-status.md once with all results' },
+    { title: 'Fix', detail: 'several PRs at once; each watches CI until done, result tracked as soon as it returns' },
+    { title: 'Track', detail: 'incremental status-file updates as each worker finishes; final CI re-check loop at the end' },
   ],
 }
 
@@ -90,11 +90,29 @@ if (opts.limit && work.length > opts.limit) {
 }
 log(`working on ${work.length} PRs, ${opts.fixConcurrency || 64} at a time`)
 
-// Fix agents only fix and return results. None of them edit ${DOC}.
-// Each checks CI once (no --watch) and returns promptly — no long blocking watches.
-// A single tracker agent updates ${DOC} once after all fixes complete.
+// --- helpers ---
 const results = []
-let next = 0
+let recordChain = Promise.resolve()
+
+// Track one result immediately: serializes all status-file writes through one tracker agent.
+async function trackOne(r) {
+  const ready = r.section === 'success - Verified' || r.section === 'success - Weak'
+  recordChain = recordChain.then(async () => {
+    await agent(
+      `In /workspaces/containers on branch main, update ${DOC} with this one fix result, following "Keeping this file up to date" in that file:
+${JSON.stringify(r, null, 2)}
+
+Move PR #${r.pr}'s row to the "${r.section}" section (exactly one row per PR in the file), use that section's row format, replace the old notes with these notes, add the head sha and today's date (2026-12-15). ${r.unfixable ? 'Start the notes with "unfixable:".' : ''}
+Fix the counts at the top so each equals its section's rows.
+If the branch is not main, stop and return an error. git pull --ff-only, then commit only ${DOC} with "docs: update open PR CI status" and push to origin main.
+${ready ? 'Mark PR ready for review: gh pr ready ${r.pr}. Do not merge it.' : 'Do not change draft/ready state.'}
+Return a short confirmation.`,
+      { label: `track #${r.pr}`, phase: 'Track', effort: 'low', model: 'haiku' },
+    )
+    log(`#${r.pr} ${r.app} tracked → ${r.section}${ready ? ' (marked ready)' : ''}`)
+  }, e => log(`track #${r.pr} failed: ${e.message}`))
+}
+
 async function handle(item) {
   phase('Fix')
   let r
@@ -107,7 +125,7 @@ You are in your own git worktree, so check out the PR branch there (gh pr checko
   export DOCKER_CONTEXT=remote
 
 Steps:
-1. CI fetch: run \`gh pr checks <pr> --watch\` (actively watch until CI completes, pass or fail — do not return while CI is still running).
+1. CI fetch: run \`gh pr checks <pr> --watch\` and actively watch CI until it completes (pass or fail — do not return while CI is still running).
 2. If CI is green: check the Test job logs against \`container-test.yaml\` (step 5), then move to success - Verified / success - Weak / success - Issue per the verification method. Mark ready (\`gh pr ready <pr>\`) for Verified/Weak.
 3. If CI is not green: find the first real error, fix it inside apps/${item.app}/ only (read the instruction files for each file type you touch), commit one Conventional Commit \`fix(${item.app}): <root cause>\`, push to the PR branch, then go back to step 1 and watch CI again.
 4. Loop until CI is green or you have used 10 rounds. If CI is still running when you stop, return section "still going".
@@ -122,25 +140,44 @@ Clean up your containers and volumes. Do NOT edit ${DOC}. Return the row for it 
     r = { pr: item.pr, app: item.app, section: item.section, notes: 'Fix agent failed or was skipped; state unchanged.' }
   }
   results.push(r)
+  await trackOne(r)
   log(`#${r.pr} ${r.app} fix done → ${r.section}`)
 }
 async function worker() {
   while (next < work.length) await handle(work[next++])
 }
+let next = 0
 await Promise.all(Array.from({ length: Math.min(opts.fixConcurrency || 64, work.length) }, worker))
 
-phase('Track')
-const tracker = await agent(
-  `In /workspaces/containers on branch main, update ${DOC} with all the fix results below, following "Keeping this file up to date" in that file:
-${JSON.stringify(results, null, 2)}
+// Final CI re-check loop: any PR still "still going" after all workers, re-check once.
+const stillGoing = results.filter(r => r.section === 'still going')
+if (stillGoing.length) {
+  log(`re-checking CI for ${stillGoing.length} PRs still going`)
+  const recheckResults = []
+  let next2 = 0
+  async function recheckOne(item) {
+    const r = await agent(
+      `Re-check CI for PR #${item.pr} (${item.app}) in /workspaces/containers on branch main.
+Run: gh pr checks <pr> --watch (actively watch until CI completes, pass or fail).
+If CI is now green: check Test job logs against container-test.yaml, move to success - Verified / success - Weak / success - Issue per the verification method, mark ready (gh pr ready <pr>) for Verified/Weak.
+If CI still fails with a real error: fix it inside apps/${item.app}/ only, commit one Conventional Commit fix(${item.app}): <root cause>, push, then watch CI again once. Return "still going" if it still fails after this.
+If CI still running when you stop: return section "still going".
+Do NOT edit ${DOC}. Return the row for it instead.`,
+      { label: `recheck #${item.pr}`, phase: 'Fix', schema: RESULT_SCHEMA, isolation: 'worktree', model: 'haiku' },
+    )
+    results.push(r)
+    await trackOne(r)
+    log(`recheck #${r.pr} ${r.app} → ${r.section}`)
+  }
+  async function recheckWorker() {
+    while (next2 < stillGoing.length) await recheckOne(stillGoing[next2++])
+  }
+  await Promise.all(Array.from({ length: Math.min(12, stillGoing.length) }, recheckWorker))
+}
 
-For each result, move that PR's row to the result's section (exactly one row per PR in the file), use that section's row format, replace the old notes with these notes, add the head sha and today's date (2026-12-15). Start notes with "unfixable:" where unfixable is true. Fix the counts at the top so each equals its section's rows.
-If the branch is not main, stop and return an error. git pull --ff-only, then commit only ${DOC} with "docs: update open PR CI status" and push to origin main.
-After updating, mark each PR ready for review that moved to "success - Verified" or "success - Weak" (gh pr ready <pr>). Do not change draft/ready state for other sections.
-Return nothing but a short confirmation of how many rows you moved.`,
-  { label: 'track all results', phase: 'Track', effort: 'low', model: 'haiku' },
-)
-log(`tracker: ${tracker}`)
+phase('Track')
+await recordChain
+log('tracker: all results tracked incrementally')
 
 const bySection = {}
 for (const r of results) bySection[r.section] = (bySection[r.section] || 0) + 1
