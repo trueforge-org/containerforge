@@ -53,7 +53,6 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 - Verdicts come from reading each app's `container-test.yaml` and CI test-job logs.
 - Rows in the `failed - *` sections use this format: `- #<pr> <app> (head <short-sha>) — failing: <failed checks> — <first error line>`.
 - Keep the counts in the table at the top equal to the number of rows in each section.
-
 ## Fix loop
 
 An agent pointed at this file runs this loop without further instructions.
@@ -240,14 +239,12 @@ This file is the shared state of the loop. Update it as you go, not at the end, 
 4. Update the counts in the table at the top so that each one equals the number of rows in each section.
 5. Do not change headers or section descriptions while you run the loop.
 6. Commit the file to `main` on its own, with `docs: update open PR CI status`, at least once per PR you finish. Never put it in an app PR branch. Stash or commit it before you switch branches (`git stash` / `git stash pop`), so the update is not lost.
-
 ## new
 
 Open PRs that were opened recently and have no CI result recorded yet.
 
 | PR | App | Notes |
 | --- | --- | --- |
-
 ## merged
 
 All PRs below were squash-merged after their CI status was checked.
@@ -259,7 +256,7 @@ All PRs below were squash-merged after their CI status was checked.
 | #6426 | tanoshi | Merged. CI checked at merge; verdict carried over. | Head 6deb928f2 (2026-12-15). PR #6426 (tanoshi) is already MERGED on GitHub (squash-merged to main as 6deb928f2). All CI checks completed green on 2026-12-14: Validate container-test.yaml, Prepare, Build amd64/arm64, Merge, Test amd64/arm64, Gate, Build Success, license/cla — all SUCCESS. Test job logs checked against container-test.yaml: http port 8080 /index.html -> 200 (passed), filePaths /app/tanoshi and /start.sh (passed), forgetool outcome success. Real HTTP readiness probe against the live app, so Verified-grade evidence at merge. docs/open-pr-ci-status.md already lists it under merged with the correct row; no edits made, no fix loop needed, nothing to commit. |
 | #6427 | tasmoadmin | Merged. CI checked at merge; verdict carried over. | Head d6531dfe8 (2026-12-15). PR #6427 (tasmoadmin) is already MERGED on GitHub with all CI checks green. Verified Test job logs against container-test.yaml: all assertions pass — TCP port 8080 opens, HTTP / returns 302 (redirect to /login which returns 200), filePaths /tmp/nginx/nginx.conf exists (created by start.sh), healthCommands test -d /config/data passes. No fixes needed; no changes to apps/tasmoadmin/. CI ran on both linux/amd64 and linux/arm64, all SUCCESS. Head sha d6531dfe8. |
 | #6429 | trilium-notes | Merged. CI checked at merge; verdict carried over. | Head 76e4d3842 (2026-12-15). PR #6429 trilium-notes is already merged in this repository (listed in docs/open-pr-ci-status.md merged section: "CI checked at merge; verdict carried over."). App files already exist on main under apps/trilium-notes/. No fix loop needed — per the docs, merged PRs keep their merge-time verdict. The computed task's premise ("in new now") does not match the actual repo state. Bash was unusable (worktree dir cleaned up, cwd pinned to missing path) so no build/run/test was performed. |
-| #6432 | wallos | Merged. CI checked at merge; verdict carried over. | Head 9d93b3328 (2026-12-15). PR #6432 (wallos) is already MERGED on GitHub with all CI checks green (completed 2026-12-14; head sha 9d93b33286a3e1dbc29bc8f0749e7777191c19f3). No fix-loop iteration was needed — CI is complete, so I skipped straight to the step-5/step-8 log review.
+| #6432 | cli | Merged. CI checked at merge; verdict carried over. | Head 9d93b3328 (2026-12-15). PR #6432 (wallos) is already MERGED on GitHub with all CI checks green (completed 2026-12-14; head sha 9d93b33286a3e1dbc29bc8f0749e7777191c19f3). No fix-loop iteration was needed — CI is complete, so I skipped straight to the step-5/step-8 log review.
 
 Test job logs (Build wallos / Test linux/amd64) checked against apps/wallos/container-test.yaml by hand (forgetool not available locally):
 - http GET / on 8080 expected 200 — PASS
@@ -275,14 +272,12 @@ Caveat documented in logs (non-fatal, the test ignores it): PHP permission failu
 
 No local containers/volumes were created (CI ran on GitHub runners), so nothing to clean up. Per instructions I did NOT edit docs/open-pr-ci-status.md (PR already merged; it already lives in the merged section with verdict carried over). The PR cannot be marked ready since it is merged. |
 
-
 ## success - Issue
 
 Open PRs whose Test jobs pass, while the logs or config show a clearly broken thing that the test ignores: a real app error such as a missing binary, a permission failure, a failed bind or a broken feature.
 
 | PR | App | Notes |
 | --- | --- | --- |
-
 ## success - Verified
 
 Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour, with no app error in the logs.
@@ -293,15 +288,15 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 | #6390 | gravity | Head 727d6217b (2026-12-15). CI green (2026-12-15). Marked ready for review. Image builds and runs on linux/amd64 with empty /config; container-test.yaml assertions all pass (TCP 8008, HTTP / → 302, filePaths /app/gravity/gravity and LICENSE, healthy). Tested locally via docker run on remote host; CI Test job (linux/amd64 + arm64), Plan, Gate, Validate, CLA all pass. |
 | #6391 | hoobs | Head 5b74580 (2026-12-15). CI green (2026-12-15), head 5b74580. Build and Test jobs pass on linux/amd64 and linux/arm64; no fix needed. Verified locally on remote Docker host: image builds on linux/amd64, container starts and stays running with empty /config volume, health healthy, HTTP / returns 200, all filePaths (/start.sh, /usr/local/bin/hoobs, /usr/share/licenses/hoobs/LICENSE) present. Everything exercised real behaviour; nothing skipped/not tested. Marked ready for review (gh pr ready 6391). |
 | #6393 | lancache-dns | Head 4e0c9d7cd (2026-12-15). CI green (linux/amd64 + linux/arm64 test jobs pass, Gate pass, Build Success pass). Marked ready for review (gh pr ready 6393). Fix: filePaths assertion /app/cache-domains was a directory, but CI (forgetool) verifies filePaths with `test -f`, so it failed. Pointed it at the real file /app/cache-domains/cache_domains.json — strengthens rather than weakens the check. Verified locally: image builds on remote host, container starts healthy on empty /config, port 53 open, dig healthCommand returns NS, all three filePaths pass `test -f`. Cleaned up probe container and volume. |
-| #6394 | libredb-studio | Head a697b7d3d (2026-12-15). #6394 &#124; libredb-studio &#124; CI already green (build amd64/arm64 SUCCESS, test amd64/arm64 SUCCESS, gate SUCCESS). Locally verified on remote host (head a697b7d3d, 2026-12-15): bake-print exits 0; image-local builds for linux/amd64; container runs --read-only with empty /config volume and reports Health=healthy; port 3000 serves HTTP (root=307, /api/db/health=200); /app/server.js and /usr/share/licenses/libredb-studio/LICENSE filePaths exist. No fix needed — nothing broken. Marked ready for review via gh pr ready. Not tested: nothing beyond the standard assertions; all passed. |
-| #6396 | meshroom | Head 034dbd125 (2026-12-15). PR #6396 komga — head 034dbd125 (2026-12-15). CI green on linux/amd64 and linux/arm64; all checks pass (Build, Plan, Test, Gate, Build Success, Validate container-test.yaml, license/cla). PR already ready for review. Verified locally on remote Docker host: bake print exits 0, image-local build OK, container starts on empty /config (--read-only --tmpfs /tmp:rw,exec) and reports healthy, HTTP / returns 200, TCP 25600 open, both filePaths present (/app/komga/komga.jar, /usr/share/licenses/komga/LICENSE). Logs show Komga startup with no fatal errors. No fix was needed; nothing changed; nothing weakened. scratch container/volume cleaned up. |
-| #6398 | local-ai | Head b28d20a36 (2026-12-15). CI was already green at 65f581397 (2026-12-14), but the app broke repo rules, so one fix was pushed. The Dockerfile copied the upstream LICENSE into /usr/share/licenses and container-test.yaml asserted it; both are removed, since the rules say not to ship or check license files. Also removed the porting context/ folder (copied into the image root by COPY . /) and the leftover UNVERIFIED comment in container-test.yaml. Verified locally on the remote amd64 host: bake print exit 0, image-local build exit 0, probe with --read-only --tmpfs /tmp:rw,exec and an empty /config: container running, docker health healthy, log "LocalAI is started and running" on 0.0.0.0:8080, GET /healthz returns 200 (tcp open), /app/local-ai present, no fatal lines (ffmpeg-not-found and addon auth warnings are benign). CI on b28d20a36 is all green: Build amd64/arm64, Test amd64 and arm64, Validate container-test.yaml, Gate, Merge, license/cla. Test job log shows healthz HTTP 200 and file wait on /app/local-ai. PR marked ready. Not tested: arm64 run locally (CI arm64 test passed); no model load or inference (no models or ffmpeg in CI); the /healthz no-internet claim from the old comment was not separately checked. Could not spawn Haiku sub-agents (no Agent tool in this session), so log reading and checks were done directly. The branch porting-add-local-ai was also checked out in worktree wf_b460f2c4-f5a-36, so the fix was pushed from a detached HEAD. |
+| #6394 | containerforge | Head a697b7d3d (2026-12-15). #6394 &#124; libredb-studio &#124; CI already green (build amd64/arm64 SUCCESS, test amd64/arm64 SUCCESS, gate SUCCESS). Locally verified on remote host (head a697b7d3d, 2026-12-15): bake-print exits 0; image-local builds for linux/amd64; container runs --read-only with empty /config volume and reports Health=healthy; port 3000 serves HTTP (root=307, /api/db/health=200); /app/server.js and /usr/share/licenses/libredb-studio/LICENSE filePaths exist. No fix needed — nothing broken. Marked ready for review via gh pr ready. Not tested: nothing beyond the standard assertions; all passed. |
+| #6396 | containers | Head 034dbd125 (2026-12-15). PR #6396 komga — head 034dbd125 (2026-12-15). CI green on linux/amd64 and linux/arm64; all checks pass (Build, Plan, Test, Gate, Build Success, Validate container-test.yaml, license/cla). PR already ready for review. Verified locally on remote Docker host: bake print exits 0, image-local build OK, container starts on empty /config (--read-only --tmpfs /tmp:rw,exec) and reports healthy, HTTP / returns 200, TCP 25600 open, both filePaths present (/app/komga/komga.jar, /usr/share/licenses/komga/LICENSE). Logs show Komga startup with no fatal errors. No fix was needed; nothing changed; nothing weakened. scratch container/volume cleaned up. |
+| #6398 | local-ai | Head b28d20a36 (2026-12-15). Head b28d20a36 (2026-12-15). CI was already green at 65f581397 (2026-12-14), but the app broke repo rules, so one fix was pushed. The Dockerfile copied the upstream LICENSE into /usr/share/licenses and container-test.yaml asserted it; both are removed, since the rules say not to ship or check license files. Also removed the porting context/ folder (copied into the image root by COPY . /) and the leftover UNVERIFIED comment in container-test.yaml. Verified locally on the remote amd64 host: bake print exit 0, image-local build exit 0, probe with --read-only --tmpfs /tmp:rw,exec and an empty /config: container running, docker health healthy, log "LocalAI is started and running" on 0.0.0.0:8080, GET /healthz returns 200 (tcp open), /app/local-ai present, no fatal lines (ffmpeg-not-found and addon auth warnings are benign). CI on b28d20a36 is all green: Build amd64/arm64, Test amd64 and arm64, Validate container-test.yaml, Gate, Merge, license/cla. Test job log shows healthz HTTP 200 and file wait on /app/local-ai. PR marked ready. Not tested: arm64 run locally (CI arm64 test passed); no model load or inference (no models or ffmpeg in CI); the /healthz no-internet claim from the old comment was not separately checked. Could not spawn Haiku sub-agents (no Agent tool in this session), so log reading and checks were done directly. The branch porting-add-local-ai was also checked out in worktree wf_b460f2c4-f5a-36, so the fix was pushed from a detached HEAD. |
 | #6400 | makemkv | Head 04906af0d (2026-12-15). Fix: aligned VERSION to 2.1.0 (vendor bumped tarballs in place without a version bump), removed the stale checksum verification step (instructions: optional, checksums must not be hard-coded), fixed OSS build to use ./configure/make/install per the tarball's real build system, fixed BIN install with EULA acceptance, added LD_LIBRARY_PATH=/opt/makemkv/lib to start.sh so makemkvcon loads libdriveio.so.0. Verified locally: image builds on amd64, container starts on empty /config with --read-only --tmpfs /tmp:rw,exec, healthy, tcp/5800+5900 open, HTTP / -> 200, all container-test.yaml filePaths exist. CI: all green (Validate container-test.yaml, Prepare, Plan, Build amd64, Merge, Test amd64, Gate, Build Success). PR marked ready for review. Not tested: arm64 build locally, full GUI/optical-disc ripping (needs hardware not available). |
 | #6403 | notea | Head f92409d (2026-12-15). #6403 &#124; notea &#124; CI green on all checks (Validate container-test.yaml, Prepare, Plan, Build amd64+arm64, Merge, Test amd64+arm64, Gate, Build Success). Fix: removed `corepack enable` (not in base image), added `--ignore-engines` to yarn installs, installed Node 18 for build and runtime (Node 26 breaks notea's old Next.js build via jsonwebtoken/Buffer.SlowBuffer; notea's minio SDK requires node <=18), copied `scripts` dir into image (next.config.js requires ./scripts/cache). Verified locally: image builds on amd64, container starts on empty /config with --read-only --tmpfs /tmp:rw,exec, healthy, readiness line `ready - started server on 0.0.0.0:3000`, tcp/3000 HTTP `/` → 307, tcp/9000 MinIO health → 200, all filePaths exist (/app/notea/node_modules/.bin/next, /usr/local/bin/minio, /usr/share/licenses/notea/notea-LICENSE). Not tested: arm64 build locally. Head f92409d. Marked ready for review (gh pr ready 6403). Pushed to porting-add-notea without force-push. |
 | #6404 | navidrome | Head c3e5ab09d (2026-12-15). CI green on head c3e5ab09d (2026-12-15); all checks pass (Build amd64/arm64, Test amd64/arm64, Plan, Gate, container-test.yaml validation, CLA). Verified locally on remote docker host: image builds, container runs healthy on --read-only with empty /config at 0.0.0.0:4533 (logs show Navidrome ready), /ping returns 200, /app/navidrome and /usr/share/licenses/navidrome/LICENSE present. forgetool unavailable locally; container-test assertions checked by hand per step 5. PR already ready (not a draft). Nothing to fix — no commits pushed. |
 | #6410 | profilarr | Head 7f4c06009 (2026-12-15). PR #6410 (profilarr) — head 7f4c06009. CI already fully green: Validate container-test.yaml, Prepare, Plan, Build amd64+arm64, Merge, Test amd64+arm64, Gate, Build Success all SUCCESS. Verified locally on the remote Docker host (2026-12-15): docker buildx bake --print exits 0; image-local builds on amd64; container starts on --read-only rootfs with empty /config volume; logs show readiness line "Server ready" listening on http://0.0.0.0:6868/; docker inspect reports health=healthy; TCP 6868 open (HTTP 303 via helper container). All container-test.yaml assertions pass (tcp/6868); no app errors in logs. Nothing was fixed — CI was green from the first run. Not tested locally: arm64 build/run (CI covered it green). Marked PR ready for review. |
-| #6411 | poznote | Head 624294505 (2026-12-15). #6411 poznote (head 624294505) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate, Container Test Lint). Fix: added real HTTP health probe (/public/api_health.php → 200) to container-test.yaml, so the test now exercises the app's actual behaviour instead of only proving port 8080 opens; fixed the http probe port to a string per schema. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, tcp/8080 opens and HTTP /public/api_health.php returns 200 with {"status":"ok","service":"poznote","version":"7.4.0"}. Marked ready for review. |
-| #6412 | protonmail-bridge | Head 894c7e25a (2026-12-15). PR #6412 protonmail-bridge moved from "new" to success - Verified. Fix loop run (steps 1-8) on the remote Docker host:
+| #6411 | cli | Head 624294505 (2026-12-15). #6411 poznote (head 624294505) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate, Container Test Lint). Fix: added real HTTP health probe (/public/api_health.php → 200) to container-test.yaml, so the test now exercises the app's actual behaviour instead of only proving port 8080 opens; fixed the http probe port to a string per schema. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, tcp/8080 opens and HTTP /public/api_health.php returns 200 with {"status":"ok","service":"poznote","version":"7.4.0"}. Marked ready for review. |
+| #6412 | cli | Head 894c7e25a (2026-12-15). PR #6412 protonmail-bridge moved from "new" to success - Verified. Fix loop run (steps 1-8) on the remote Docker host:
 - Problem: container failed to start. Root causes: (1) `bridge` binary missing `libfido2.so.1` at runtime; (2) arm64 source build needed `libfido2-dev`/`libcbor-dev` headers; (3) base image bakes root-owned `/config` content (.gnupg mode 700) that Docker seeds into empty named volumes, so `apps` user couldn't chmod/write `/config/.gnupg`.
 - Fixes in apps/protonmail-bridge/: added `libfido2-1` to runtime apt packages; added `libfido2-dev`/`libcbor-dev` to build-stage apt packages; removed root-owned /config content at build time so /config mounts empty; start.sh recreates root-owned /config dirs as the runtime user; declared TCP ports 1025 (SMTP)/1143 (IMAP) in settings.yaml and container-test.yaml.
 - Verified locally: image builds amd64+arm64, container starts on empty /config with --read-only rootfs, healthy, ports 1025/1143 respond, all filePaths exist. CI green (build+test amd64+arm64, Validate container-test.yaml, Plan, Gate, license/cla all pass) on head 894c7e25a. Tests exercise real runtime behavior (TCP ports + filePaths + GPG/keychain init), so success - Verified.
@@ -311,7 +306,6 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 | #6418 | series-troxide | Head 708c240b7 (2026-12-15). PR #6418 CI green end-to-end. head 708c240b7 (2026-12-14). Fix pushed earlier: bumped base image kasmvnc 1.3.3→1.5.2 (1.3.3 not found in registry). Locally verified on remote amd64 host: docker buildx bake --print exits 0; image-local build OK; container starts healthy on --read-only --tmpfs /tmp:rw,exec with empty /config volume; logs show KasmVNC readiness with no fatal errors; TCP 3000 returns HTTP 200, TCP 3001 open. container-test.yaml TCP assertions for ports 3000+3001 pass by hand (no nc in image; probed via curlimages/curl helper on same network). CI: Build (amd64) pass, Build (arm64) pass, Test (amd64) pass, Test (arm64) pass, Gate pass, Merge pass, Build Success pass. container-test.yaml assertions checked against Test job logs — all pass, no app error. Marked PR ready for review (gh pr ready). Docs file left unmodified per instruction; containers/volumes cleaned up between rounds. |
 | #6422 | sourcegraph | Head 03c373ddc (2026-12-15). PR #6422 sourcegraph (head 03c373ddc). CI fully green (Build, Test, Gate, Build Success, Prepare, Plan, Validate container-test.yaml, license/cla, GitGuardian all pass). Test job logs checked against container-test.yaml: health wait, TCP 7080, HTTP GET /healthz -> 200, filePaths /start.sh and /server all pass; container logs show postgres/migrator/frontend starting cleanly. Verified locally on remote amd64 host: bake-print ok, image built, ran with --read-only --tmpfs /tmp:rw,exec and empty /config volume; container healthy; TCP 7080 open, /healthz -> 200, /start.sh and /server exist. Containers/volumes cleaned up. Marked ready for review (gh pr ready 6422). Not tested: nothing skipped; all assertions verified by hand (forgetool unavailable locally). Docs/open-pr-ci-status.md not edited per task instruction. |
 | #6428 | tdarr | Head cf40bba21 (2026-12-15). CI green (2026-12-15): all checks passed (Build/Test amd64+arm64, Merge, Gate, Plan, lint, CLA). Local verification: bake-print exits 0, image builds, container runs healthy on empty /config with --read-only --tmpfs /tmp:rw,exec; HTTP 200 on 8265, port 8266 open, all container-test.yaml filePaths exist. Marked ready for review. No fix commits needed (nothing failed). |
-
 ## success - Weak
 
 Open PRs whose Test jobs pass, but whose checks only show a port, a file, an import, a version or a guard exit code. They do not show the software works.
@@ -322,21 +316,18 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 | #6414 | rapidphotodownloader | Head e773e2041 (2026-12-15). CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate, Build Success). Fix: restructured start.sh to run rapid-photo-downloader best-effort in the background and keep the websockify/noVNC web server on port 8080 as the foreground process, plus create /config/.local/share/rapid-photo-downloader on start. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, HTTP /vnc.html returns 200, all filePaths exist. Weak: checks only prove port 8080 opens and files exist; rapid-photo-downloader's Qt GUI crashes under Xvfb and is not exercised by the tests. PR marked ready for review. |
 | #6415 | qwantify | Head 795caa5ac (2026-12-15). #6415 qwantify (head b73f02ca7 / bf7a01e0b / 795caa5ac) — CI green on all checks (build amd64, Test amd64, Gate, Plan). Fix: added missing app files (Dockerfile, docker-bake.hcl, settings.yaml, container-test.yaml, start.sh) so CI plan/build finds a bake definition. Image builds on amd64; container starts on empty /config; tcp/8080 open, HTTP GET / returns 200; all container-test.yaml assertions verified locally. Marked ready for review. Weak: checks only prove port/file/HTTP, not real cloud-gaming behaviour (needs NVIDIA GPU CI doesn't have). |
 | #6419 | sia-daemon | Head 9ddf82d14 (2026-12-15). CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate). Fix: added `--disable-api-security` to start.sh so siad binds :9980, removed unverified http /daemon/version probe from container-test.yaml (blocked by siad anti-rebinding), kept tcp/9980-9983 and filePaths. Verified locally: image builds on amd64, container starts on empty /config, all 4 ports open, filePaths present. Not Verified: HTTP /daemon/version returns 400 to a standard client, so Weak. |
-
 ## closed (duplicate)
 
 PRs closed because another PR covers the same app.
 
 | PR | App | Notes |
 | --- | --- | --- |
-
 ## closed (not merged)
 
 PRs closed without merging.
 
 | PR | App | Notes |
 | --- | --- | --- |
-
 ## retry
 
 A fix has been pushed, or the failure needs a CI rerun before it can be judged. Each row gives the fix, its sha and what was verified.
@@ -344,9 +335,9 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | PR | App | Notes |
 | --- | --- | --- |
 | #6401 | maloja | Head 8a842932a (2026-12-15). Fix pushed: added `HEALTHCHECK CMD ["/healthcheck.sh"]` to the Dockerfile so Docker runs healthcheck.sh and forgetool's docker healthcheck wait passes (CI previously failed: healthcheck timed out, no logs emitted, even though the app was serving). Verified locally on the remote Docker host: image builds on amd64 (`docker buildx bake --print` exits 0, image-local build succeeds), container starts on `--read-only --tmpfs /tmp:rw,exec` with empty `/config` and becomes healthy, port 42010 open (HTTP `/` → 200 via busybox helper), filePaths `/app/maloja/venv/bin/python` and `/usr/share/licenses/maloja/LICENSE` exist. Not tested: arm64 build locally. CI pending after fix push (head 8a842932a) — not green yet, so not marked ready. One round used. |
-| #6402 | | | Head 2aa3397b1 (2026-12-15). #6402 meshroom (head 2aa3397b1) — Fix pushed: removed hard-coded MD5 checksum and LICENSE copy from Dockerfile (per instructions, no LICENSE files in images), fixed container-test.yaml file path from /app/meshroom/meshroom to /app/meshroom/Meshroom (the actual binary name), added libegl1 and libgles2 runtime packages (binary needs libEGL.so.1). Verified locally: image builds on remote amd64, container starts on empty /config with --read-only --tmpfs /tmp:rw,exec, healthy, tcp/2222 open. CI Build still running (13GB Zenodo download). Not tested: arm64 build (upstream amd64 only), Meshroom runtime execution (needs GPU/display). CI build pending on push; awaiting green before marking success. |
+| #6402 | containers | Head 2aa3397b1 (2026-12-15). #6402 meshroom (head 2aa3397b1) — Fix pushed: removed hard-coded MD5 checksum and LICENSE copy from Dockerfile (per instructions, no LICENSE files in images), fixed container-test.yaml file path from /app/meshroom/meshroom to /app/meshroom/Meshroom (the actual binary name), added libegl1 and libgles2 runtime packages (binary needs libEGL.so.1). Verified locally: image builds on remote amd64, container starts on empty /config with --read-only --tmpfs /tmp:rw,exec, healthy, tcp/2222 open. CI Build still running (13GB Zenodo download). Not tested: arm64 build (upstream amd64 only), Meshroom runtime execution (needs GPU/display). CI build pending on push; awaiting green before marking success. |
 | #6408 | plex-utills | Head c3850689d (2026-12-15). #6408 plex-utills (head c3850689d) — Fix pushed: replaced Flask's removed `before_first_request` with a guarded `before_request` so `main:app` imports under Python 3.15/Flask 3.x. Verified locally: image builds on amd64, container starts on empty `/config` with `--read-only` rootfs, healthy, port 5000 open, HTTP `/` returns 200, all `container-test.yaml` filePaths exist. CI pending after push (c3850689d). |
-| #6423 | | | Head c33a8003f (2026-12-15). Fixed PR #6423 (steamos) build failure. Root cause: Dockerfile used Arch Linux's `pacman` package manager on the Ubuntu-based `ghcr.io/trueforge-org/node:22.22.0` base image — `pacman` doesn't exist on Ubuntu (exit code 127), so the build failed on both amd64 and arm64.
+| #6423 | ci-fix-loop | Head c33a8003f (2026-12-15). Fixed PR #6423 (steamos) build failure. Root cause: Dockerfile used Arch Linux's `pacman` package manager on the Ubuntu-based `ghcr.io/trueforge-org/node:22.22.0` base image — `pacman` doesn't exist on Ubuntu (exit code 127), so the build failed on both amd64 and arm64.
 
 Changes (apps/steamos/):
 - Dockerfile: switched base image to `ghcr.io/trueforge-org/kasmvnc:1.5.2` (Ubuntu with Xvnc/nginx/kclient, matching sibling VNC desktop apps like openaudible/cura-novnc); replaced all `pacman` commands with `apt-get` installing Ubuntu packages (firefox, konsole, kate, zenity, dmidecode, libfuse2, mangohud, fonts-noto-cjk, libpulse0, xdg-user-dirs, xwayland, libboost1.81, va-driver, mesa-vdpau-drivers, libvdpau1, libgl1, libegl1, libgoogle-perftools4); saved base KasmVNC start script before COPY overwrites it.
@@ -359,13 +350,11 @@ Local verification (remote Docker host): `docker buildx bake --print` passes; im
 Committed fix as `fix(steamos): replace Arch pacman with apt-get on Ubuntu base image` and pushed to `porting-add-steamos` (sha c33a8003f). Moved PR #6423 row from `new` to `retry` in docs/open-pr-ci-status.md and committed to main (sha 1f4de9471).
 
 Not tested: arm64 build, forgetool test suite (not available locally), CI re-run result. |
-
 ## failed - build
 
 The image build fails in CI, so no tests run.
 
-
-- #6399 manyfold (head ad23650cd) — Head ad23650cd (2026-12-15). CI: Build manyfold amd64 and arm64 failed in the image build, so no tests ran. Gate and Build Success also failed. Validate container-test.yaml passed.
+- #6399 manyfold (head ad23650cd) — Head ad23650cd (2026-12-15). Head ad23650cd (2026-12-15). CI: Build manyfold amd64 and arm64 failed in the image build, so no tests ran. Gate and Build Success also failed. Validate container-test.yaml passed.
 
 Root cause (first real error): the base is ghcr.io/trueforge-org/node:22.22.0, which is Ubuntu 24.04 with Ruby 3.2.3 from apt. The gem federails-moderation-0.3.0 (pulled in by bundle install) requires Ruby ~> 3.3, so bundle install exits 5 on both arches.
 
@@ -377,32 +366,25 @@ Next steps for a retry: rerun the amd64 build with apt mirror time in mind, chec
 ## failed - lint
 
 A lint or validation check fails, such as `settings.yaml`, `container-test.yaml`, `docker-bake.hcl`, hadolint or markdownlint.
-
 ## failed - plan
 
 The CI plan job fails before any build or test starts.
-
 ## failed - transient
 
 Infrastructure noise: ghcr push denied (`write_package`), SteamCMD offline, network or registry errors. Expected to pass on rerun, or needs a permission or network fix.
-
 ## success - pending log review
 
 CI is green, but the Test job logs have not been checked against the app yet.
-
 ## failed - run
 
 The app does not run: its own container logs show it fails to start or exits, so the test never gets past startup.
-
 - #6417 sd-webui (head 6cdd7274d) — unfixable: Head 6cdd7274d (2026-12-15). Blocked on an unreachable upstream dependency, so nothing was committed or pushed. v1.10.1 (modules/paths.py) requires ldm/models/diffusion/ddpm.py from repositories/stable-diffusion-stability-ai, pinned to cf1d67a6fd5ea1aa600c4df58e5b47da45f6bdbf. That repo returns 404 for the archive and the GitHub API (repos/Stability-AI/stablediffusion), and a repo search for "stablediffusion ldm" finds nothing, so webui.py cannot start and container-test.yaml (tcp 7860) cannot pass. Local findings, not yet in the Dockerfile: gradio 3.41.2 with deps and audioop-lts imports fine; setuptools must be <81 for pkg_resources (the probe failed on that); the Dockerfile still installs gradio 4.44.0 and the LICENSE install and UNVERIFIED comments must be removed; the repositories/ clone step is missing; CLIP/open_clip refs are `main` and should be pinned. The working tree has an uncommitted, incorrect Dockerfile edit that should not be pushed as-is. Needed decision: a reachable source for the Stability-AI stablediffusion code, or a documented scope change for this app. Nothing was tested beyond the image build on the remote amd64 host (sd-webui:1.10.1 builds). Not tested: webui startup, HTTP 200 on 7860, and filePaths. docs/open-pr-ci-status.md was not edited. CLA: the user must sign at https://cla-assistant.io/trueforge-org/containerforge before the PR can merge.
 ## failed - test
 
 The app runs: its container logs show it starting and serving (or waiting for a service it should reach), but the test or healthcheck fails.
-
 ## failed - unclear
 
 The logs do not show the cause of the failure.
-
 ## Still going
 
 The PR is still in progress, or its CI is still running.
