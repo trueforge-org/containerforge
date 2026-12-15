@@ -12,7 +12,7 @@ ENV HOME=/tmp
 # Node 26 comes with the ubuntu base (upstream uses Node 20/25); yarn is pinned through corepack.
 RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
   apt-get update && \
-  apt-get install -y --no-install-recommends ca-certificates curl nodejs corepack && \
+  apt-get install -y --no-install-recommends ca-certificates curl corepack && \
   rm -rf /var/lib/apt/lists/* && \
   mkdir -p /src/core /src/auth && \
   curl -fsSL -o /tmp/core.tar.gz "https://github.com/papermerge/papermerge-core/archive/refs/tags/${VERSION}.tar.gz" && \
@@ -34,7 +34,7 @@ RUN echo "*** Building auth-server UI ***" && \
   yarn install && \
   yarn build
 
-FROM ghcr.io/trueforge-org/python:3.15.2@sha256:064e0c7d1d04ba647bfd1f91e2bee22b8f8d1ad91e00997f3eae4deea94d2e9d
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
 ARG AUTH_SERVER_VERSION
@@ -60,7 +60,10 @@ RUN echo "*** Installing runtime dependencies ***" && \
     libmagic1 \
     libpq5 \
     nginx \
-    poppler-utils && \
+    poppler-utils \
+    python3 \
+    python3-venv \
+    python3-pip && \
   rm -rf /var/lib/apt/lists/*
 
 # Copy the built sources. The core tree comes from the UI stage, which already downloaded it.
