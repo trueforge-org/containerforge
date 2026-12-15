@@ -7,9 +7,9 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | Status | Count |
 | --- | --- |
 | new | 0 |
-| merged | 26 |
+| merged | 33 |
 | success - Issue | 0 |
-| success - Verified | 7 |
+| success - Verified | 0 |
 | success - Weak | 0 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
@@ -281,6 +281,13 @@ All PRs below were squash-merged after their CI status was checked.
 | #6428 | tdarr | Merged. CI checked at merge; verdict carried over. |
 | #6429 | trilium-notes | Merged. CI checked at merge; verdict carried over. |
 | #6432 | wallos | Merged. CI checked at merge; verdict carried over. |
+| #6368 | auto-yt-dl | Merged. CI checked at merge; verdict carried over. |
+| #6401 | maloja | Merged. CI checked at merge; verdict carried over. |
+| #6406 | peppermint | Merged. CI checked at merge; verdict carried over. |
+| #6407 | plexanisync | Merged. CI checked at merge; verdict carried over. |
+| #6408 | plex-utills | Merged. CI checked at merge; verdict carried over. |
+| #6412 | protonmail-bridge | Merged. CI checked at merge; verdict carried over. |
+| #6420 | snapshot-controller | Merged. CI checked at merge; verdict carried over. |
 
 ## success - Issue
 
@@ -295,14 +302,6 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 
 | PR | App | Notes |
 | --- | --- | --- |
-
-| #6368 | auto-yt-dl | CI green (2026-12-15). Marked ready for review. |
-| #6401 | maloja | CI green (2026-12-15). Marked ready for review. |
-| #6406 | peppermint | CI green (2026-12-15). Marked ready for review. |
-| #6407 | plexanisync | CI green (2026-12-15). Marked ready for review. |
-| #6408 | plex-utills | CI green (2026-12-15). Marked ready for review. |
-| #6412 | protonmail-bridge | CI green (2026-12-15). Marked ready for review. |
-| #6420 | snapshot-controller | CI green (2026-12-15). Marked ready for review. |
 
 ## success - Weak
 
