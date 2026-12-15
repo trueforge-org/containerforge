@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/kasmvnc:1.3.3
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
 
 # set version label
 ARG VERSION
