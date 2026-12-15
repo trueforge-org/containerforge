@@ -9,6 +9,9 @@ store="/config/storage"
 mkdir -p "${store}/matches" "${store}/train" "${store}/latest" "${store}/config"
 
 export CONFIG_PATH="${CONFIG_PATH:-${store}/config}"
+export SECRETS_PATH="${SECRETS_PATH:-${store}/config}"
+export STORAGE_PATH="${STORAGE_PATH:-${store}}"
+export MEDIA_PATH="${MEDIA_PATH:-${store}}"
 
 cd /double-take || exit 1
 
