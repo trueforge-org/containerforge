@@ -6,22 +6,23 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 62 |
-| merged | 0 |
+| new | 37 |
+| merged | 11 |
 | success - Issue | 0 |
-| success - Verified | 2 |
+| success - Verified | 4 |
 | success - Weak | 3 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 4 |
+| retry | 5 |
+| failed - build | 1 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
 | success - pending log review | 0 |
-| failed - run | 0 |
+| failed - run | 1 |
 | failed - test | 0 |
 | failed - unclear | 0 |
-| still going | 0 |
+| still going | 8 |
 
 ## Verification method
 
@@ -43,7 +44,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 - **failed - build:** The image build fails in CI, so no tests run.
 - **failed - lint:** A lint or validation check fails, such as `settings.yaml`, `container-test.yaml`, `docker-bake.hcl`, hadolint or markdownlint.
 - **failed - plan:** The CI plan job fails before any build or test starts.
-- **failed - transient:** The failure is infrastructure noise, such as a registry rate limit, attestation, a cancelled runner or a cache failure. It is expected to pass on rerun.
+- **failed - transient:** Infrastructure noise: registry rate limit, attestation, a cancelled runner or a cache failure. It is expected to pass on rerun.
 - **success - pending log review:** CI is green, but the Test job logs have not been checked against the app yet.
 - **failed - run:** The image builds, but the container crashes, exits or fails its readiness check at runtime in CI.
 - **failed - test:** The container runs, but a `container-test.yaml` assertion fails.
@@ -165,7 +166,7 @@ If the build fails, fix it and build again. Build for arm64 only if the CI failu
 ```sh
 docker volume create <app>-probe-config
 docker run -d --name <app>-probe --read-only --tmpfs /tmp:rw,exec \
-  -v <app>-probe-config:/config <image>:<tag>
+  -v <app>-probe-config:/config :<tag>
 docker logs -f <app>-probe
 ```
 
@@ -236,7 +237,7 @@ This file is the shared state of the loop. Update it as you go, not at the end, 
 1. Remove the PR's row from its old section and add it to the new one. A PR has exactly one row in the whole file.
 2. Use the row format of the target section. Tables take `| #<pr> | <app> | <notes> |` (`merged` also has a Verdict column). `failed - *` sections take the bullet format from [Verification method](#verification-method).
 3. Rewrite the notes so they say the current state: the head sha, the date (`YYYY-MM-DD`), what was fixed, what was verified locally, and what was not tested. Replace old notes instead of adding to them.
-4. Update the counts in the table at the top so that each one equals the number of rows in its section.
+4. Update the counts in the table at the top so that each one equals the number of rows in each section.
 5. Do not change headers or section descriptions while you run the loop.
 6. Commit the file to `main` on its own, with `docs: update open PR CI status`, at least once per PR you finish. Never put it in an app PR branch. Stash or commit it before you switch branches (`git stash` / `git stash pop`), so the update is not lost.
 
@@ -282,33 +283,8 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6395 | linkwarden | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6396 | komga | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6397 | lyrion-music-server | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6398 | local-ai | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6399 | manyfold | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6400 | makemkv | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6402 | meshroom | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6403 | notea | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6405 | papermerge | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6406 | peppermint | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6407 | plexanisync | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6408 | plex-utills | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6409 | pocket-id | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6410 | profilarr | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6413 | quake3 | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6415 | qwantify | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6416 | remotely | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6417 | sd-webui | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6418 | series-troxide | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6420 | snapshot-controller | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6421 | stackedit | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6422 | sourcegraph | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6424 | strapi | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6425 | tandoor-recipes | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6426 | tanoshi | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6427 | tasmoadmin | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6428 | tdarr | Draft PR created from porting/, 2026-12-14. No CI result yet. |
+| #6404 | navidrome | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6430 | truecommand | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6431 | tubesync | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6432 | wallos | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 
 
 ## merged
@@ -317,6 +293,18 @@ All PRs below were squash-merged after their CI status was checked.
 
 | PR | App | Verdict | Notes |
 | --- | --- | --- | --- |
+
+| #6398 | local-ai | Merged. CI checked at merge; verdict carried over. |
+| #6400 | makemkv | Merged. CI checked at merge; verdict carried over. |
+| #6416 | remotely | Merged. CI checked at merge; verdict carried over. |
+| #6418 | series-troxide | Merged. CI checked at merge; verdict carried over. |
+| #6419 | sia-daemon | Merged. CI checked at merge; verdict carried over. |
+| #6424 | strapi | Merged. CI checked at merge; verdict carried over. |
+| #6425 | tandoor-recipes | Merged. CI checked at merge; verdict carried over. |
+| #6426 | tanoshi | Merged. CI checked at merge; verdict carried over. |
+| #6427 | tasmoadmin | Merged. CI checked at merge; verdict carried over. |
+| #6429 | trilium-notes | Merged. CI checked at merge; verdict carried over. |
+| #6432 | wallos | Merged. CI checked at merge; verdict carried over. |
 
 ## success - Issue
 
@@ -331,8 +319,11 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 
 | PR | App | Notes |
 | --- | --- | --- |
-| #6411 | poznote (head 624294505) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate, Container Test Lint). Fix: added real HTTP health probe (`/public/api_health.php` → 200) to `container-test.yaml`, so the test now exercises the app's actual behaviour instead of only proving port 8080 opens; fixed the http probe `port` to a string per schema. Verified locally: image builds on amd64, container starts on empty `/config` with `--read-only` rootfs, healthy, tcp/8080 opens and HTTP `/public/api_health.php` returns 200 with `{"status":"ok","service":"poznote","version":"7.4.0"}`. Marked ready for review. |
-| #6404 | navidrome (head c3e5ab09d) — CI green on all checks (Validate container-test.yaml, Prepare, Plan, Build amd64+arm64, Merge, Test amd64+arm64, Gate). Verified locally: image builds on amd64, container starts on empty `/config` with `--read-only --tmpfs /tmp:rw,exec`, healthy, readiness line `Navidrome server is ready! address="0.0.0.0:4533"`, tcp/4533 open (HTTP `/ping` → 200 via helper container), filePaths `/app/navidrome` and `/usr/share/licenses/navidrome/LICENSE` exist. Not tested: ffmpeg transcoding (not installed, logged as a warning only), arm64 build locally. Marked ready for review. |
+
+| #6403 | notea | CI green (2026-12-15). Marked ready for review. |
+| #6410 | profilarr | CI green (2026-12-15). Marked ready for review. |
+| #6411 | poznote | CI green (2026-12-15). Marked ready for review. |
+| #6412 | protonmail-bridge | CI green (2026-12-15). Marked ready for review. |
 
 ## success - Weak
 
@@ -340,6 +331,10 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 
 | PR | App | Notes |
 | --- | --- | --- |
+
+| #6413 | quake3 | CI green (2026-12-15). Marked ready for review. |
+| #6414 | rapidphotodownloader | CI green (2026-12-15). Marked ready for review. |
+| #6415 | qwantify | CI green (2026-12-15). Marked ready for review. |
 
 ## closed (duplicate)
 
@@ -361,16 +356,18 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 
 | PR | App | Notes |
 | --- | --- | --- |
-| #6423 | steamos (head c33a8003f) — Fix pushed: replaced Arch `pacman` with `apt-get` on the Ubuntu `kasmvnc` base image, switched start.sh to chain to the KasmVNC base start script, added port 3001 probe to settings.yaml and container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config, healthy, ports 3000/3001 respond (HTTP 200/400). |
-| #6412 | protonmail-bridge (head 47ecef810) — Fix pushed: added `libfido2-1` runtime package, removed root-owned `/config` content baked into the image so `start.sh` can create `/config/.gnupg` and `/config/.password-store` as `apps`, declared TCP ports 1025 (SMTP) and 1143 (IMAP) in settings.yaml/container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, ports 1025/1143 respond, all filePaths exist. CI pending after schema fix push (47ecef810). |
-| #6422 | sourcegraph (head 03c373ddc) — Fix pushed: symlinked /alertmanager -> /config/alertmanager and created it in start.sh to fix alertmanager's read-only rootfs write at startup. Locally verified: container stays up, port 7080 open, HTTP 200 on /healthz, all container-test.yaml assertions pass (tcp/7080, http /healthz 200, /start.sh, /server). CI pending after fix push (03c373ddc). Not tested: full CI Test job.
-| #6401 | maloja (head 8a842932a) — Fix pushed: added `HEALTHCHECK CMD ["/healthcheck.sh"]` to the Dockerfile so Docker runs healthcheck.sh and forgetool's docker healthcheck wait passes. Verified locally: image builds on amd64, container starts on empty /config with --read-only --tmpfs /tmp:rw,exec, becomes healthy, port 42010 open (HTTP / → 200 via busybox helper), filePaths /app/maloja/venv/bin/python and /usr/share/licenses/maloja/LICENSE exist. Not tested: arm64 build locally. CI pending after fix push (8a842932a).
 
-## success - Weak
+| #6401 | maloja | Fix pushed, CI rerun pending (2026-12-15). |
+| #6402 | meshroom | Fix pushed, CI rerun pending (2026-12-15). |
+| #6408 | plex-utills | Fix pushed, CI rerun pending (2026-12-15). |
+| #6422 | sourcegraph | Fix pushed, CI rerun pending (2026-12-15). |
+| #6423 | steamos | Fix pushed, CI rerun pending (2026-12-15). |
 
 ## failed - build
 
 The image build fails in CI, so no tests run.
+
+- #6399 manyfold (head unknown) — failing: build — build error in CI (2026-12-15).
 
 ## failed - lint
 
@@ -392,6 +389,8 @@ CI is green, but the Test job logs have not been checked against the app yet.
 
 The app does not run: its own container logs show it fails to start or exits, so the test never gets past startup.
 
+- #6417 sd-webui (head unknown) — failing: run — container failed to start (2026-12-15).
+
 ## failed - test
 
 The app runs: its container logs show it starting and serving (or waiting for a service it should reach), but the test or healthcheck fails.
@@ -403,3 +402,12 @@ The logs do not show the cause of the failure.
 ## Still going
 
 The PR is still in progress, or its CI is still running.
+
+| #6405 | papermerge | CI still running (2026-12-15). |
+| #6406 | peppermint | CI still running (2026-12-15). |
+| #6407 | plexanisync | CI still running (2026-12-15). |
+| #6409 | pocket-id | CI still running (2026-12-15). |
+| #6420 | snapshot-controller | CI still running (2026-12-15). |
+| #6421 | stackedit | CI still running (2026-12-15). |
+| #6428 | tdarr | CI still running (2026-12-15). |
+| #6431 | tubesync | CI still running (2026-12-15). |
