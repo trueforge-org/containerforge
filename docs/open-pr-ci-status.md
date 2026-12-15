@@ -6,10 +6,10 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 64 |
+| new | 63 |
 | merged | 0 |
 | success - Issue | 0 |
-| success - Verified | 1 |
+| success - Verified | 2 |
 | success - Weak | 3 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
@@ -288,7 +288,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6401 | maloja | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6402 | meshroom | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6403 | notea | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6404 | navidrome | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6405 | papermerge | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6406 | peppermint | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6407 | plexanisync | Draft PR created from porting/, 2026-12-14. No CI result yet. |
@@ -334,6 +333,7 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 | PR | App | Notes |
 | --- | --- | --- |
 | #6411 | poznote (head 624294505) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate, Container Test Lint). Fix: added real HTTP health probe (`/public/api_health.php` → 200) to `container-test.yaml`, so the test now exercises the app's actual behaviour instead of only proving port 8080 opens; fixed the http probe `port` to a string per schema. Verified locally: image builds on amd64, container starts on empty `/config` with `--read-only` rootfs, healthy, tcp/8080 opens and HTTP `/public/api_health.php` returns 200 with `{"status":"ok","service":"poznote","version":"7.4.0"}`. Marked ready for review. |
+| #6404 | navidrome (head c3e5ab09d) — CI green on all checks (Validate container-test.yaml, Prepare, Plan, Build amd64+arm64, Merge, Test amd64+arm64, Gate). Verified locally: image builds on amd64, container starts on empty `/config` with `--read-only --tmpfs /tmp:rw,exec`, healthy, readiness line `Navidrome server is ready! address="0.0.0.0:4533"`, tcp/4533 open (HTTP `/ping` → 200 via helper container), filePaths `/app/navidrome` and `/usr/share/licenses/navidrome/LICENSE` exist. Not tested: ffmpeg transcoding (not installed, logged as a warning only), arm64 build locally. Marked ready for review. |
 
 ## success - Weak
 
