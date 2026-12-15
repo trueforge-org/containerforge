@@ -69,6 +69,7 @@
   "port-no-probe:your_spotify:443",
   "port-no-probe:your_spotify:80",
   "trivial-only:actions-runner",
+  "trivial-only:arma3",
   "trivial-only:autoscan",
   "trivial-only:bookstack",
   "trivial-only:cloudflareddns",
