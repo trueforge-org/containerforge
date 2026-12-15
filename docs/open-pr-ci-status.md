@@ -10,10 +10,10 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
-| success - Weak | 2 |
+| success - Weak | 3 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 1 |
+| retry | 0 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
@@ -365,7 +365,6 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | PR | App | Notes |
 | --- | --- | --- |
 | #6423 | steamos (head c33a8003f) — Fix pushed: replaced Arch `pacman` with `apt-get` on the Ubuntu `kasmvnc` base image, switched start.sh to chain to the KasmVNC base start script, added port 3001 probe to settings.yaml and container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config, healthy, ports 3000/3001 respond (HTTP 200/400). |
-| #6414 | rapidphotodownloader (head e773e2041) — Fix pushed: restructured start.sh to run rapid-photo-downloader best-effort in the background and keep the websockify/noVNC web server on port 8080 as the foreground process, plus create /config/.local/share/rapid-photo-downloader on start. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, HTTP /vnc.html returns 200, all filePaths exist. Not yet verified via CI rerun. |
 
 ## success - Weak
 
@@ -373,6 +372,7 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 
 | PR | App | Notes |
 | --- | --- | --- |
+| #6414 | rapidphotodownloader (head e773e2041) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate). Fix: restructured start.sh to run rapid-photo-downloader best-effort in the background and keep the websockify/noVNC web server on port 8080 as the foreground process, plus create /config/.local/share/rapid-photo-downloader on start. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, HTTP /vnc.html returns 200, all filePaths exist. Weak: checks only prove port 8080 opens and files exist; rapid-photo-downloader's Qt GUI crashes under Xvfb and is not exercised by the tests. |
 | #6429 | trilium-notes (head 76e4d3842) — CI green on all checks (build amd64+arm64, Test amd64+arm64). Fix: removed hard-coded SHA256 checksums from Dockerfile download step and corrected start.sh entrypoint to /app/main.mjs; verified locally that the image builds, starts on empty /config, listens on port 8080, returns HTTP 200 and reports healthy. container-test.yaml only probes tcp/8080, so Weak. |
 | #6419 | sia-daemon (head 9ddf82d14) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate). Fix: added `--disable-api-security` to start.sh so siad binds :9980, removed unverified http /daemon/version probe from container-test.yaml (blocked by siad anti-rebinding), kept tcp/9980-9983 and filePaths. Verified locally: image builds on amd64, container starts on empty /config, all 4 ports open, filePaths present. Not Verified: HTTP /daemon/version returns 400 to a standard client, so Weak. |
 
