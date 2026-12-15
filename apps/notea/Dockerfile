@@ -1,7 +1,11 @@
 # Stage 1: build Notea from its release tag. Upstream publishes no binaries or checksums (UNVERIFIED).
+# Node 26 (in the python base) breaks the old Next.js build (jsonwebtoken / Buffer.SlowBuffer removed),
+# so Node 18 is installed for building (notea's minio SDK requires node <=18).
 FROM ghcr.io/trueforge-org/python:3.15.2 AS notea
 
 ARG VERSION
+ARG NODE_VERSION
+ARG TARGETARCH
 USER root
 
 ENV NEXT_TELEMETRY_DISABLED=1 \
@@ -9,6 +13,16 @@ ENV NEXT_TELEMETRY_DISABLED=1 \
   YARN_CACHE_FOLDER=/tmp/yarn
 
 RUN \
+  echo "**** installing Node ${NODE_VERSION} for notea build ****" && \
+  case "${TARGETARCH}" in \
+    amd64) NODE_ARCH=x64 ;; \
+    arm64) NODE_ARCH=arm64 ;; \
+    *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
+  esac && \
+  curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" && \
+  tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner && \
+  rm /tmp/node.tar.xz && \
+  node --version && \
   echo "**** build notea ${VERSION} ****" && \
   mkdir -p /src /out/notea /out/licenses && \
   curl -fsSL -o /tmp/notea.tar.gz \
@@ -16,11 +30,9 @@ RUN \
   tar xzf /tmp/notea.tar.gz -C /src --strip-components=1 && \
   rm /tmp/notea.tar.gz && \
   cd /src && \
-  corepack enable && \
-  yarn install --frozen-lockfile && \
+  yarn install --frozen-lockfile --ignore-engines && \
   yarn build && \
-  yarn install --production --frozen-lockfile && \
-  cp -r public .next node_modules package.json /out/notea/ && \
+  cp -r public .next node_modules package.json scripts /out/notea/ && \
   (cp /src/next.config.* /out/notea/ 2>/dev/null || true) && \
   cp LICENSE /out/licenses/notea-LICENSE && \
   rm -rf /tmp/*
@@ -53,6 +65,23 @@ RUN \
 
 # Final stage
 FROM ghcr.io/trueforge-org/python:3.15.2
+
+ARG NODE_VERSION
+ARG TARGETARCH
+USER root
+
+# Node 18 for running notea (node 26 breaks its old Next.js build output).
+RUN \
+  echo "**** installing Node ${NODE_VERSION} for notea runtime ****" && \
+  case "${TARGETARCH}" in \
+    amd64) NODE_ARCH=x64 ;; \
+    arm64) NODE_ARCH=arm64 ;; \
+    *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
+  esac && \
+  curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" && \
+  tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner && \
+  rm /tmp/node.tar.xz && \
+  node --version
 
 ARG VERSION
 ARG MINIO_VERSION
