@@ -10,6 +10,7 @@ if [ ! -f /config/services.conf ]; then
     cp /defaults/services.conf /config/services.conf
 fi
 
-# UNVERIFIED: flags must be checked against `anope --help` for the 2.0.17 apt build.
 # Foreground run (PID 1 via exec), config and databases kept in /config.
-exec anope --nofork --confdir=/config --datadir=/config
+# Debian installs protocol modules under /usr/lib/anope/modules, so point
+# Anope at that directory via --modulesdir.
+exec anope --nofork --modulesdir=/usr/lib/anope --confdir=/config --datadir=/config
