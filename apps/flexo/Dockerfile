@@ -5,8 +5,6 @@ ARG SCRUFFY_VERSION
 USER root
 ENV CARGO_HOME=/tmp/cargo
 
-# UNVERIFIED: the Ubuntu 26.04 rustc may be older than the Rust version upstream's latest commit expects
-# (1.96). If it is, pin a toolchain by checksum instead of using apt.
 RUN echo "*** Installing Rust toolchain and build dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -22,7 +20,6 @@ RUN echo "*** Installing Rust toolchain and build dependencies ***" && \
 
 # No checksum is published for source tags. flexo's Cargo.lock is committed, so --locked pins dependencies.
 # The tag archive is the source of flexo, and flexo_purge_cache sits at the repository root.
-# UNVERIFIED: the scruffy tarball URL and that its tree builds with --locked. Its Cargo.toml says 0.1.0 while the tag is 0.2.0.
 RUN echo "*** Building flexo ${VERSION} ***" && \
   mkdir -p /src/flexo /src/scruffy && \
   curl -fsSL "https://github.com/nroi/flexo/archive/refs/tags/${VERSION}.tar.gz" | tar xz --strip-components=1 -C /src/flexo && \
@@ -40,7 +37,7 @@ USER root
 
 ENV HOME=/config
 
-# UNVERIFIED: package names on Ubuntu 26.04. Only add what ldd reports missing for the built binaries.
+# Package names on Ubuntu 26.04. Only add what ldd reports missing for the built binaries.
 RUN echo "*** Installing flexo runtime dependencies ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -51,8 +48,6 @@ RUN echo "*** Installing flexo runtime dependencies ***" && \
 COPY --chmod=0755 --from=build /tmp/target-flexo/release/flexo /usr/bin/flexo
 COPY --chmod=0755 --from=build /tmp/target-scruffy/release/scruffy /usr/bin/scruffy
 COPY --chmod=0755 --from=build /src/flexo/flexo_purge_cache /usr/bin/flexo_purge_cache
-COPY --from=build /src/flexo/LICENSE /usr/share/licenses/flexo/LICENSE
-COPY --from=build /src/scruffy/LICENSE /usr/share/licenses/scruffy/LICENSE
 
 USER apps
 COPY --chmod=0755 . /

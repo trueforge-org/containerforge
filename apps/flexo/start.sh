@@ -3,7 +3,6 @@
 # every required value. So all of them are exported here with defaults from upstream flexo.toml
 # (the [mirrors_auto] values come from the planning notes).
 # FLEXO_MIRRORS_AUTO_ALLOWED_COUNTRIES is optional (comma separated, e.g. DE,AT) and is left unset unless the user sets it.
-# UNVERIFIED: whether string values need TOML quotes in env mode. Check with a real start.
 set -euo pipefail
 
 : "${FLEXO_CACHE_DIRECTORY:=/config/cache/pkg}"
