@@ -59,6 +59,7 @@ RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         ca-certificates \
         gnupg \
+        libfido2-1 \
         libsecret-1-0 \
         pass \
         socat && \
@@ -68,6 +69,12 @@ RUN mkdir -p /app/protonmail-bridge /usr/share/licenses/protonmail-bridge
 COPY --from=build /tmp/build/out/ /app/protonmail-bridge/
 COPY --from=build /tmp/build/LICENSE /usr/share/licenses/protonmail-bridge/LICENSE
 RUN chmod -R 755 /app/protonmail-bridge
+
+# The base image pollutes /config with root-owned content (.gnupg mode 700, .wget-hsts, go).
+# Docker seeds a named volume from the image's /config at mount time, so those root-owned
+# entries would land in the empty /config volume and the apps user could not chmod or write
+# into them. Remove them at build time so /config mounts empty and start.sh creates them.
+RUN rm -rf /config/.gnupg /config/.wget-hsts /config/go
 
 # Keychain and bridge state live under /config
 ENV HOME=/config \

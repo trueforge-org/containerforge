@@ -1,9 +1,16 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
 schema_version: 1
 upstream_env_url: "https://github.com/ProtonMail/proton-bridge"
-# UNVERIFIED: no port is listed yet. Upstream EXPOSEs 25 and 143, which apps cannot bind as a non-root user.
-# The bridge's real listen ports and bind address are confirmed from upstream entrypoint.sh and a local run before any port is added.
-ports: []
+# Upstream binds SMTP on 1025 and IMAP on 1143 (through socat in upstream entrypoint.sh),
+# as a non-root user cannot bind privileged ports 25/143. Confirmed by a local run:
+# both ports listen on 127.0.0.1 and accept TCP connections.
+ports:
+  - port: 1025
+    protocol: tcp
+    required: true
+  - port: 1143
+    protocol: tcp
+    required: true
 env:
   - name: TZ
     default: "Etc/UTC"
