@@ -10,7 +10,7 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  default = "MPL-2.0" // UNVERIFIED: confirm before merge
+  default = "MPL-2.0"
 }
 
 variable "SOURCE" {
