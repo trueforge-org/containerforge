@@ -5,6 +5,9 @@ ports:
   - port: 3000
     protocol: tcp
     required: false
+  - port: 3001
+    protocol: tcp
+    required: false
 env:
   - name: TZ
     default: "Etc/UTC"

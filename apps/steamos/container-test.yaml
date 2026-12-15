@@ -3,3 +3,8 @@
 timeoutSeconds: 240
 tcp:
 - port: '3000'
+- port: '3001'
+filePaths:
+- /start.sh
+- /usr/local/bin/kasmvnc-start.sh
+- /defaults/autostart
