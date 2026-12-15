@@ -17,6 +17,11 @@ RUN set -eux; \
     mkdir -p "${src}" /app/plexanisync /usr/share/licenses/plexanisync; \
     curl -fsSL -o /tmp/plexanisync.tar.gz "https://github.com/RickDB/PlexAniSync/archive/refs/tags/v${VERSION}.tar.gz"; \
     tar -xzf /tmp/plexanisync.tar.gz -C "${src}" --strip-components=1; \
+    # rpds-py==0.30.0 (pinned by upstream v1.4.4) has no cp315 wheel for the
+    # Python 3.15 base image, so pip would build it from source with cargo and
+    # fail. It is not imported anywhere in the app source, so pin it to a
+    # release that ships cp315 wheels. Renovate still bumps only VERSION.
+    sed -i 's/^rpds-py==.*/rpds-py==2026.5.1/' "${src}/requirements.txt"; \
     /app/venv/bin/pip install --no-cache-dir -r "${src}/requirements.txt"; \
     cp "${src}/PlexAniSync.py" "${src}/custom_mappings_schema.json" /app/plexanisync/; \
     cp -r "${src}/plexanisync" /app/plexanisync/; \
