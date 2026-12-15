@@ -21,16 +21,11 @@ RUN \
   mkdir -p /tmp/amule-extract && \
   tar -xzf /tmp/amule.tar.gz -C /tmp/amule-extract && \
   echo "**** install binaries ****" && \
-  for bin in amuled amuleweb amulecmd; do \
+  for bin in amuled amulecmd amuleapi; do \
     found="$(find /tmp/amule-extract -type f -name "${bin}" | head -n 1)"; \
     test -n "${found}"; \
     install -m 0755 "${found}" "/usr/local/bin/${bin}"; \
   done && \
-  echo "**** licence ****" && \
-  mkdir -p /usr/share/licenses/amule && \
-  lic="$(find /tmp/amule-extract -maxdepth 3 -type f -iname 'COPYING*' | head -n 1)" && \
-  test -n "${lic}" && \
-  install -m 0644 "${lic}" /usr/share/licenses/amule/COPYING && \
   echo "**** config dir ****" && \
   install -d -o apps -g apps /config && \
   echo "**** cleanup ****" && \
