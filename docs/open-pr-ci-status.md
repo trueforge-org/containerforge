@@ -6,14 +6,14 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 66 |
+| new | 65 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
 | success - Weak | 3 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 0 |
+| retry | 1 |
 | failed - build | 0 |
 | failed - lint | 0 |
 | failed - plan | 0 |
@@ -297,7 +297,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6409 | pocket-id | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6410 | profilarr | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6411 | poznote | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6412 | protonmail-bridge | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6413 | quake3 | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6415 | qwantify | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6416 | remotely | Draft PR created from porting/, 2026-12-14. No CI result yet. |
@@ -365,6 +364,7 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | PR | App | Notes |
 | --- | --- | --- |
 | #6423 | steamos (head c33a8003f) — Fix pushed: replaced Arch `pacman` with `apt-get` on the Ubuntu `kasmvnc` base image, switched start.sh to chain to the KasmVNC base start script, added port 3001 probe to settings.yaml and container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config, healthy, ports 3000/3001 respond (HTTP 200/400). |
+| #6412 | protonmail-bridge (head 47ecef810) — Fix pushed: added `libfido2-1` runtime package, removed root-owned `/config` content baked into the image so `start.sh` can create `/config/.gnupg` and `/config/.password-store` as `apps`, declared TCP ports 1025 (SMTP) and 1143 (IMAP) in settings.yaml/container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, ports 1025/1143 respond, all filePaths exist. CI pending after schema fix push (47ecef810). |
 
 ## success - Weak
 
