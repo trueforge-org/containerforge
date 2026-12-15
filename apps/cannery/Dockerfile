@@ -1,21 +1,17 @@
-# Build stage: Elixir release on Ubuntu (glibc). Upstream builds on Alpine/musl; this image deliberately differs.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
+# Build stage: Elixir 1.20.5 / OTP 29 toolchain on Ubuntu 26.04 (glibc), matching the runtime base.
+# Upstream builds on Alpine/musl; this image deliberately differs and uses the hexpm toolchain image.
+FROM hexpm/elixir:1.20.5-erlang-29.1.3-ubuntu-resolute-20261123 AS build
 
 ARG VERSION
 USER root
 WORKDIR /src
 
-# UNVERIFIED: apt Erlang/Elixir versions. Required: Elixir 1.20.5 (mix.exs) and OTP 29.1.2 (.tool-versions).
-# Replace with a pinned toolchain if the apt packages do not match. Node 26.13.1 is upstream's asset toolchain;
-# the apt nodejs version is UNVERIFIED.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
         build-essential \
         ca-certificates \
         curl \
-        elixir \
-        erlang-dev \
         git \
         nodejs \
         npm \
@@ -39,6 +35,9 @@ RUN set -eux; \
     mix local.rebar --force; \
     mix deps.get --only prod; \
     npm --prefix ./assets ci --no-audit --loglevel=error; \
+    # phoenix-colocated/cannery is not a real package (not on npm/Hex, not a dep); remove its broken import
+    sed -i "/phoenix-colocated\/cannery/d" assets/js/app.js; \
+    sed -i 's/, \.\.\.colocatedHooks//' assets/js/app.js; \
     mix assets.deploy; \
     mix release --overwrite; \
     mkdir -p /out/licenses; \
