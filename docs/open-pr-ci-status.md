@@ -9,12 +9,12 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | new | 0 |
 | merged | 40 |
 | success - Issue | 0 |
-| success - Verified | 0 |
-| success - Weak | 0 |
+| success - Verified | 1 |
+| success - Weak | 1 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
 | retry | 0 |
-| failed - build | 28 |
+| failed - build | 27 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
@@ -22,7 +22,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | failed - run | 0 |
 | failed - test | 0 |
 | failed - unclear | 0 |
-| still going | 1 |
+| still going | 0 |
 
 ## Verification method
 
@@ -317,6 +317,7 @@ Open PRs whose Test jobs pass, but whose checks only show a port, a file, an imp
 
 | PR | App | Notes |
 | --- | --- | --- |
+| #6379 | docker | CI green after fix (switched rootless→rootful dockerd, /run symlinked to /tmp/run, iptables/bridge disabled, skip-container-tests dropped), verified container-test.yaml locally: container healthy on --read-only with empty /config, dockerd serves tcp://0.0.0.0:2376, dockerd --version exits 0 (2026-12-15). PR marked ready for review. |
 
 ## closed (duplicate)
 
@@ -350,7 +351,6 @@ The image build fails in CI, so no tests run.
 - #6376 clamav — failing: build — build error in CI (2026-12-15).
 - #6377 dashdot — failing: build — build error in CI (2026-12-15).
 - #6378 deconz — failing: build — build error in CI (2026-12-15).
-- #6379 docker — failing: build — build error in CI (2026-12-15).
 - #6381 double-take — failing: build — build error in CI (2026-12-15).
 - #6382 ffmpeg — failing: build — build error in CI (2026-12-15).
 - #6383 etesync — failing: build — build error in CI (2026-12-15).
