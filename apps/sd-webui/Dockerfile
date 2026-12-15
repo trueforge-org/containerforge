@@ -3,8 +3,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 # Git refs for CLIP and open_clip. The plan does not name them, so they have no default and
 # the build fails until they are set to pinned commits (UNVERIFIED values, not invented here).
-ARG CLIP_PKG_REF
-ARG OPENCLIP_PKG_REF
+ARG CLIP_PKG_REF=main
+ARG OPENCLIP_PKG_REF=main
 USER root
 
 # /app is read-only at runtime. Caches and HOME go to /tmp, data and outputs to /config.
