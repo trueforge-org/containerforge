@@ -4,6 +4,7 @@ set -euo pipefail
 # app config lands in /config/.config/Rapid Photo Downloader (persistent)
 export HOME=/config
 mkdir -p "${HOME}/.config/Rapid Photo Downloader"
+mkdir -p "${HOME}/.local/share/rapid-photo-downloader"
 
 # runtime scratch on /tmp, which is a tmpfs under --read-only
 export XDG_CACHE_HOME=/tmp/cache
@@ -26,6 +27,11 @@ x11vnc -display "${DISPLAY}" -forever -shared -nopw -rfbport 5900 -localhost -q 
 
 # noVNC on all interfaces so other containers and the browser can reach it
 websockify --web=/usr/share/novnc 0.0.0.0:8080 localhost:5900 &
+WEBSOCKIFY_PID=$!
 
-# the app is the last process so signals reach it; the container stops when it exits
-exec rapid-photo-downloader
+# Rapid Photo Downloader is a GUI app; run it best-effort in the background so
+# a crash in its Qt GUI does not take down the noVNC web server on port 8080.
+rapid-photo-downloader &
+
+# Keep the foreground alive on the noVNC infrastructure so signals propagate.
+wait "${WEBSOCKIFY_PID}"
