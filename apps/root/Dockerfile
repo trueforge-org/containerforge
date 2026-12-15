@@ -5,7 +5,7 @@ ARG VERSION
 ARG TARGETARCH
 # UNVERIFIED: 7.2.2 is a placeholder pin; confirm it exists and supports the ROOT python bindings.
 # renovate: datasource=pypi depName=notebook
-ARG JUPYTER_VERSION=7.6.6
+ARG JUPYTER_VERSION=7.7.0
 USER root
 
 ENV \
