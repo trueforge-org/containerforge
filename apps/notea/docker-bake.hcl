@@ -9,6 +9,11 @@ variable "VERSION" {
   default = "0.4.0-alpha"
 }
 
+variable "NODE_VERSION" {
+  // renovate: datasource=github-tags depName=nodejs/node extractVersion=^v(?<version>.+)$ versioning=semver
+  default = "18.20.7"
+}
+
 variable "MINIO_VERSION" {
   // renovate: datasource=github-tags depName=minio/minio versioning=loose
   default = "RELEASE.2025-10-15T17-29-55Z"
@@ -31,6 +36,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    NODE_VERSION = "${NODE_VERSION}"
     MINIO_VERSION = "${MINIO_VERSION}"
   }
   labels = {
