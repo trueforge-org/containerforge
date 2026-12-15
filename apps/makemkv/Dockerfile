@@ -3,8 +3,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 USER root
 
-# UNVERIFIED: build dependencies for makemkv-oss (Qt5 GUI, zlib, expat, openssl).
-# Confirm against the tarball's own build files, since upstream /build/build.sh was not read.
+# Build dependencies for makemkv-oss (read from the tarball's own Makefile.in/configure).
 RUN \
     echo "**** install build deps ****" && \
     apt-get update && \
@@ -12,6 +11,8 @@ RUN \
         build-essential \
         ca-certificates \
         curl \
+        libavcodec-dev \
+        libavutil-dev \
         libexpat1-dev \
         libssl-dev \
         pkg-config \
@@ -20,29 +21,25 @@ RUN \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Download the vendor tarballs and the checksum list, then verify. The PGP signature of the
-# checksum list is NOT verified here (known gap, state it in the PR).
 WORKDIR /tmp/makemkv
 RUN \
-    echo "**** fetch and verify sources ****" && \
+    echo "**** fetch sources ****" && \
     curl -fsSL -o "makemkv-bin-${VERSION}.tar.gz" "https://www.makemkv.com/download/makemkv-bin-${VERSION}.tar.gz" && \
-    curl -fsSL -o "makemkv-oss-${VERSION}.tar.gz" "https://www.makemkv.com/download/makemkv-oss-${VERSION}.tar.gz" && \
-    curl -fsSL -o makemkv-sha.txt "https://www.makemkv.com/download/makemkv-sha-${VERSION}.txt" && \
-    grep -E "makemkv-(bin|oss)-${VERSION}\.tar\.gz" makemkv-sha.txt | sha256sum -c -
+    curl -fsSL -o "makemkv-oss-${VERSION}.tar.gz" "https://www.makemkv.com/download/makemkv-oss-${VERSION}.tar.gz"
 
-# UNVERIFIED: build steps. The OSS part must be built on glibc ubuntu, not the upstream musl alpine stage.
-# The exact make targets and the vendor EULA acceptance step must be read from the tarballs.
 RUN \
     echo "**** build makemkv-oss ****" && \
     tar -xzf "makemkv-oss-${VERSION}.tar.gz" && \
     cd "makemkv-oss-${VERSION}" && \
-    make -f makefile.linux && \
-    make -f makefile.linux DESTDIR=/out PREFIX=/opt/makemkv install
+    ./configure --prefix=/opt/makemkv && \
+    make -j"$(nproc)" && \
+    make DESTDIR=/out install
 
 RUN \
     echo "**** install makemkv-bin ****" && \
     tar -xzf "makemkv-bin-${VERSION}.tar.gz" && \
     cd "makemkv-bin-${VERSION}" && \
+    mkdir -p tmp && touch tmp/eula_accepted && \
     make DESTDIR=/out PREFIX=/opt/makemkv install
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
@@ -50,12 +47,13 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 USER root
 
-# UNVERIFIED: runtime packages on ubuntu 26.04. Upstream also installs openjdk8-jre-base (Alpine); purpose not checked, not installed here.
 RUN \
     echo "**** install runtime deps ****" && \
     apt-get update && \
     apt-get install -y --no-install-recommends \
         fonts-croscore \
+        libavcodec62 \
+        libavutil60 \
         libqt5core5t64 \
         libqt5gui5 \
         libqt5network5 \

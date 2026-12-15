@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: UNVERIFIED no datasource for the MakeMKV version (vendor site lists only Windows and macOS 2.0.0).
   // Bump manually until a source is found. The jlesage container tag (v26.09.2) is NOT this version.
-  default = "2.0.0"
+  default = "2.1.0"
 }
 
 // UNVERIFIED: MakeMKV license (makemkv-oss and closed makemkv-bin) not confirmed. Do not publish an SPDX id yet.
