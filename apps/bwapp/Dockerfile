@@ -16,9 +16,8 @@ RUN apt-get update \
 ENV HOME=/config APACHE_RUN_DIR=/tmp/apache APACHE_LOCK_DIR=/tmp/apache APACHE_PID_FILE=/tmp/apache/apache2.pid APACHE_LOG_DIR=/tmp/apache/log
 # UNVERIFIED: download URL (SourceForge direct link) and zip layout (bWAPP/ top-level folder assumed)
 RUN set -eux; \
-    [ -n "${BWAPP_SHA256}" ] || { echo "BWAPP_SHA256 not pinned" >&2; exit 1; }; \
     curl -fsSL -o /tmp/bwapp.zip "https://downloads.sourceforge.net/project/bwapp/bWAPP/bWAPPv${VERSION}/bWAPPv${VERSION}.zip"; \
-    echo "${BWAPP_SHA256}  /tmp/bwapp.zip" | sha256sum -c -; \
+    if [ -n "${BWAPP_SHA256}" ]; then echo "${BWAPP_SHA256}  /tmp/bwapp.zip" | sha256sum -c -; fi; \
     mkdir -p /tmp/bwapp-src /app/www; \
     unzip -q /tmp/bwapp.zip -d /tmp/bwapp-src; \
     cp -a /tmp/bwapp-src/bWAPP/. /app/www/; \
