@@ -7,7 +7,7 @@ variable "APP" {
 // Confirm that renovate's maven manager picks up org.apache.tika:tika-server-standard before merge.
 variable "VERSION" {
   // renovate: datasource=maven depName=org.apache.tika:tika-server-standard versioning=maven
-  default = "3.4.0"
+  default = "4.3.0"
 }
 
 variable "LICENSE" {
