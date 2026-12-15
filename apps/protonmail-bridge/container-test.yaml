@@ -5,10 +5,8 @@
 timeoutSeconds: 180
 
 tcp:
-  - port: 1025
-    protocol: tcp
-  - port: 1143
-    protocol: tcp
+  - port: '1025'
+  - port: '1143'
 
 filePaths:
 - /app/protonmail-bridge/proton-bridge
