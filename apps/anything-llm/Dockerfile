@@ -1,6 +1,6 @@
 
 # build stage: the server image is built from the source tarball (the release assets are desktop builds only)
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 USER root
@@ -86,7 +86,7 @@ EOF
 # UNVERIFIED: Chromium for PDF and web-scrape features. The upstream arm64 path downloads a patched build; the amd64 path is not read yet. Not included here.
 
 # runtime stage
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 # environment settings
 ENV \

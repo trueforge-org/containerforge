@@ -1,7 +1,7 @@
 # Stage 1: build Notea from its release tag. Upstream publishes no binaries or checksums (UNVERIFIED).
 # Node 26 (in the python base) breaks the old Next.js build (jsonwebtoken / Buffer.SlowBuffer removed),
 # so Node 18 is installed for building (notea's minio SDK requires node <=18).
-FROM ghcr.io/trueforge-org/python:3.15.2 AS notea
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS notea
 
 ARG VERSION
 ARG NODE_VERSION
@@ -64,7 +64,7 @@ RUN \
   rm -rf /tmp/* /var/lib/apt/lists/*
 
 # Final stage
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG NODE_VERSION
 ARG TARGETARCH

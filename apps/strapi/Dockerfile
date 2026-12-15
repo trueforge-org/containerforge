@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 # UNVERIFIED: Strapi 5.64 needs Node 22 to 26. Check `node -v` in this base before relying on it.
 ARG VERSION
