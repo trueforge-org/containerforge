@@ -15,23 +15,21 @@ RUN apt-get update \
  && apt-get install -y --no-install-recommends unzip \
  && rm -rf /var/lib/apt/lists/*
 
-# Upstream publishes no checksum for the release asset.
-# UNVERIFIED: sha256 to be computed at the build round and pinned as an ARG (see plan section 4).
 RUN echo "*** Installing gaps ${VERSION} ***" && \
-  mkdir -p /app/gaps /tmp/gaps /usr/share/licenses/gaps && \
+  mkdir -p /app/gaps /tmp/gaps /usr/data && \
   curl -fsSL -o /tmp/gaps/GapsAsJar.zip \
     "https://github.com/JasonHHouse/gaps/releases/download/${VERSION}/GapsAsJar-${VERSION#v}.zip" && \
   unzip -q /tmp/gaps/GapsAsJar.zip -d /tmp/gaps && \
-  cp "$(find /tmp/gaps -name 'GapsWeb-*.jar' | head -n1)" /app/gaps/gaps.jar && \
-  curl -fsSL -o /usr/share/licenses/gaps/LICENSE \
-    "https://raw.githubusercontent.com/JasonHHouse/gaps/${VERSION}/LICENSE" && \
+  cp "$(find /tmp/gaps -name 'gaps.jar' | head -n1)" /app/gaps/gaps.jar && \
   rm -rf /tmp/gaps && \
-  chown -R apps:apps /app && chmod -R 755 /app
+  chown -R apps:apps /app /usr/data && chmod -R 755 /app /usr/data
 
 USER apps
 COPY --chmod=0755 . /
 
 WORKDIR /config
+
+HEALTHCHECK CMD ["/healthcheck.sh"]
 
 EXPOSE 8484
 

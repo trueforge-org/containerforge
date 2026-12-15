@@ -4,9 +4,9 @@ timeoutSeconds: 180
 tcp:
 - port: '8484'
 http:
+  # UNVERIFIED: confirm / returns a status the probe accepts; do not weaken the probe
 - port: '8484'
-  path: /   # UNVERIFIED: confirm / returns a status the probe accepts; do not weaken the probe
+  path: /
 filePaths:
 - /app/gaps/gaps.jar
-- /usr/share/licenses/gaps/LICENSE
 - /start.sh
