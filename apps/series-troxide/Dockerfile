@@ -1,5 +1,5 @@
 # buildstage
-FROM ghcr.io/trueforge-org/ubuntu:24.04@sha256:fdcc4e24cd12eed53bb1338ab6dd5651f5326bcbb98920aa3e8f0c8f5c9b2458 as buildstage
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 as buildstage
 USER root
 
 # Rust installs into $HOME/.cargo/bin; make sure HOME is /root and PATH sees it.
