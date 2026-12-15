@@ -8,4 +8,3 @@ tcp:
 filePaths:
 - /app/linkwarden/apps/web/.next/BUILD_ID
 - /usr/local/bin/monolith
-- /usr/share/licenses/linkwarden/LICENSE
