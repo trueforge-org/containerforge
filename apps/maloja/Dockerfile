@@ -22,6 +22,7 @@ RUN set -eux; \
 
 USER apps
 COPY --chmod=0755 . /
+HEALTHCHECK CMD ["/healthcheck.sh"]
 
 ENV MALOJA_DATA_DIRECTORY=/config \
     MALOJA_SKIP_SETUP=yes
