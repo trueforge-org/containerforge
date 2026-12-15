@@ -10,7 +10,8 @@ ENV \
   DECONZ_APPDATA_DIR=/config \
   DECONZ_WEB_PORT=8080 \
   DECONZ_WS_PORT=8443 \
-  DECONZ_UPNP=0
+  DECONZ_UPNP=0 \
+  QT_QPA_PLATFORM=offscreen
 
 # Vendor .deb installed with apt so apt resolves the Qt5 dependencies.
 RUN set -eu; \
@@ -24,6 +25,7 @@ RUN set -eu; \
   apt-get install -y --no-install-recommends curl ca-certificates; \
   curl -fL -o /tmp/deconz.deb "${deb_url}"; \
   apt-get install -y --no-install-recommends /tmp/deconz.deb; \
+  setcap -r /usr/bin/deCONZ; \
   rm -f /tmp/deconz.deb; \
   mkdir -p /config; \
   chown apps:apps /config; \
