@@ -9,5 +9,5 @@ tcp:
 filePaths:
 - /app/www/artisan
 - /app/www/public/index.php
-- /usr/share/licenses/anonaddy/LICENSE
+- /usr/share/licenses/anonaddy/LICENSE.md
 - /start.sh
