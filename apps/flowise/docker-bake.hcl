@@ -9,6 +9,10 @@ variable "VERSION" {
   default = "3.1.4"
 }
 
+variable "NODE_VERSION" {
+  default = "24.9.0"
+}
+
 variable "LICENSE" {
   // NEEDS HUMAN DECISION: Apache-2.0 with a Commercial License for enterprise/ (plan section 10). Not a single SPDX id.
   default = "Apache-2.0"
@@ -26,6 +30,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    NODE_VERSION = "${NODE_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
