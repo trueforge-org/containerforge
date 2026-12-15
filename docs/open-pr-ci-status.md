@@ -9,11 +9,11 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | new | 64 |
 | merged | 0 |
 | success - Issue | 0 |
-| success - Verified | 0 |
+| success - Verified | 1 |
 | success - Weak | 3 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 4 |
+| retry | 3 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
@@ -333,6 +333,7 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 
 | PR | App | Notes |
 | --- | --- | --- |
+| #6411 | poznote (head 624294505) — CI green on all checks (build amd64+arm64, Test amd64+arm64, Gate, Container Test Lint). Fix: added real HTTP health probe (`/public/api_health.php` → 200) to `container-test.yaml`, so the test now exercises the app's actual behaviour instead of only proving port 8080 opens; fixed the http probe `port` to a string per schema. Verified locally: image builds on amd64, container starts on empty `/config` with `--read-only` rootfs, healthy, tcp/8080 opens and HTTP `/public/api_health.php` returns 200 with `{"status":"ok","service":"poznote","version":"7.4.0"}`. Marked ready for review. |
 
 ## success - Weak
 
@@ -361,7 +362,6 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 
 | PR | App | Notes |
 | --- | --- | --- |
-| #6411 | poznote (head 62b5191a9) — Fix pushed: added real HTTP health probe (`/public/api_health.php` → 200) to `container-test.yaml`, so the test now exercises the app's actual behaviour instead of only proving port 8080 opens. Verified locally: image builds on amd64, container starts on empty `/config` with `--read-only` rootfs, healthy, tcp/8080 opens and HTTP `/public/api_health.php` returns 200 with `{"status":"ok","service":"poznote","version":"7.4.0"}`. CI pending after fix push (62b5191a9). |
 | #6423 | steamos (head c33a8003f) — Fix pushed: replaced Arch `pacman` with `apt-get` on the Ubuntu `kasmvnc` base image, switched start.sh to chain to the KasmVNC base start script, added port 3001 probe to settings.yaml and container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config, healthy, ports 3000/3001 respond (HTTP 200/400). |
 | #6412 | protonmail-bridge (head 47ecef810) — Fix pushed: added `libfido2-1` runtime package, removed root-owned `/config` content baked into the image so `start.sh` can create `/config/.gnupg` and `/config/.password-store` as `apps`, declared TCP ports 1025 (SMTP) and 1143 (IMAP) in settings.yaml/container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, ports 1025/1143 respond, all filePaths exist. CI pending after schema fix push (47ecef810). |
 | #6422 | sourcegraph (head 03c373ddc) — Fix pushed: symlinked /alertmanager -> /config/alertmanager and created it in start.sh to fix alertmanager's read-only rootfs write at startup. Locally verified: container stays up, port 7080 open, HTTP 200 on /healthz, all container-test.yaml assertions pass (tcp/7080, http /healthz 200, /start.sh, /server). CI pending after fix push (03c373ddc). Not tested: full CI Test job.
