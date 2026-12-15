@@ -5,8 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: UNVERIFIED datasource and depName (ioquake3 apt package on ubuntu 26.04; pin the version here once confirmed)
-  default = "UNVERIFIED"
+  // renovate: datasource=repology depName=ubuntu_26_04/ioquake3 versioning=loose
+  default = "1.36"
+}
+
+variable "PACKAGE_VERSION" {
+  default = "1.36+u20251228.3ef30e75+dfsg-1"
 }
 
 variable "LICENSE" {
@@ -25,6 +29,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    PACKAGE_VERSION = "${PACKAGE_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

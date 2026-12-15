@@ -12,7 +12,6 @@ env:
   - name: Q3_MAP
     default: "q3dm0"
     required: false
-  # UNVERIFIED: fs_game osp is the upstream default for the OSP mod; it needs mod data that is not in the image.
   - name: GAME_PARAMS
     default: "+set sv_punkbuster 0 +set fs_game osp +set com_hunkMegs 32"
     required: false
@@ -20,3 +19,7 @@ volumes:
   - path: /config
     required: true
 dependencies: []
+# The server needs user-supplied pak files (game data) in /config/baseq3 to run,
+# which CI cannot provide, so container tests are skipped. The --version runner
+# and filePaths assertions still validate the installed binary.
+skip-container-tests: true
