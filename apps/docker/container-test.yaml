@@ -1,10 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
 
-# Rootless dockerd requires user namespaces, which are blocked for unprivileged
-# containers in CI (rootlesskit: fork/exec /proc/self/exe: operation not permitted).
-# Container tests cannot run on plain docker, so they are skipped via
-# skip-container-tests: true in settings.yaml. The real assertions below are kept
-# and validated locally where possible.
+# Rootful dockerd runs without user namespaces, which CI supports.
 timeoutSeconds: 240
 tcp:
 - port: '2376'
@@ -13,8 +9,6 @@ filePaths:
 - /usr/local/bin/docker
 - /usr/local/bin/runc
 - /usr/local/bin/containerd
-- /usr/local/bin/dockerd-rootless.sh
-- /usr/local/bin/rootlesskit
 healthCommands:
 - command: dockerd --version
   expectedExitCode: 0
