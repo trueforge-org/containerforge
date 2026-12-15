@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "NODE_VERSION" {
   // renovate: datasource=node-version depName=node versioning=semver
-  default = "24.24.0"
+  default = "26.15.0"
 }
 
 variable "LICENSE" {
