@@ -16,7 +16,7 @@ RUN mkdir -p /out && \
     curl -fsSL "https://github.com/Webreaper/Damselfly/archive/refs/tags/${VERSION}.tar.gz" | tar xz --strip-components=1 -C /src && \
     cd /src && \
     dotnet workload install wasm-tools && \
-    dotnet publish Damselfly.Web.Server -r linux-arm64 -f net10.0 -c Release --self-contained true /p:Version=${VERSION} /p:PublishTrimmed=false -o /out && \
+    dotnet publish Damselfly.Web.Server -r linux-arm64 -f net10.0 -c Release --self-contained true /p:Version=${VERSION} /p:PublishTrimmed=false /p:CopyLocalLockFileAssemblies=false -o /out && \
     rm -f /out/onnxruntime_providers*.dll; \
   fi
 
