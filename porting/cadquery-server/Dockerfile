@@ -13,7 +13,7 @@ ENV \
   PATH=/app/cq-venv/bin:$PATH
 
 # cadquery 2.2.0b0 needs Python <3.11, so a separate Python 3.10 is installed with uv.
-# UNVERIFIED: the GL/X11 package set the OCP wheel needs on this Ubuntu release.
+# NOTE: on arm64, uv python install 3.10 has no wheel; fall back to distro python3.10.
 # hadolint ignore=DL3008
 RUN apt-get update && apt-get install -y --no-install-recommends \
       libgl1 \
@@ -21,11 +21,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
       libxrender1 \
       libxext6 \
       libsm6 \
+      python3.10 \
+      python3.10-venv \
   && rm -rf /var/lib/apt/lists/*
 
 RUN pip install uv \
-  && uv python install 3.10 \
-  && uv venv --python 3.10 /app/cq-venv \
+  && uv venv --python /usr/bin/python3.10 /app/cq-venv \
   && uv pip install --python /app/cq-venv/bin/python "cadquery-server[cadquery]==${VERSION}" \
   && pip uninstall --yes uv \
   && rm -rf /root/.cache /tmp/* \
