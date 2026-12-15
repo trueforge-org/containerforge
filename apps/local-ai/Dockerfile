@@ -34,11 +34,7 @@ RUN echo "*** Installing LocalAI ${VERSION} ***" && \
   install -m 0755 local-ai /app/local-ai && \
   rm -f /tmp/local-ai /tmp/sums.txt
 
-RUN echo "*** Collecting license ***" && \
-  mkdir -p /usr/share/licenses/local-ai && \
-  curl -fsSL -o /usr/share/licenses/local-ai/LICENSE \
-    "https://raw.githubusercontent.com/mudler/LocalAI/v${VERSION}/LICENSE" && \
-  chmod -R a+rX /app
+RUN chmod -R a+rX /app
 
 USER apps
 COPY --chmod=0755 . /
