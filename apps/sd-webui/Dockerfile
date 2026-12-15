@@ -7,7 +7,7 @@ ARG CLIP_PKG_REF
 ARG OPENCLIP_PKG_REF
 USER root
 
-# Install python3, pip and venv tooling (replaces python base image).
+# /app is read-only at runtime. Caches and HOME go to /tmp, data and outputs to /config.
 ENV PYTHONUNBUFFERED=1 \
     PIP_ROOT_USER_ACTION=ignore \
     PIP_CACHE_DIR=/tmp/pip \
@@ -16,22 +16,24 @@ ENV PYTHONUNBUFFERED=1 \
     DATA_DIR=/config/data \
     WEBUI_PORT=7860
 
+# Python 3.10 + venv from the distro (ubuntu base bundles no python/venv).
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-      python3 \
-      python3-venv \
-      python3-pip \
       git \
       ffmpeg \
       libgl1 \
-      libglib2.0-0 && \
+      libglib2.0-0 \
+      python3 \
+      python3-venv \
+      python3-pip && \
     rm -rf /var/lib/apt/lists/*
 
-# Create venv at final path. Upstream clones five more repos into repositories/ at pinned refs;
-# those refs are not in the plan, so they are not added yet (UNVERIFIED gap).
+# Create the venv used for Python deps (ubuntu base does not bundle /app/venv).
 RUN python3 -m venv /app/venv
 
-# Source at build time, from the release tag.
+# Source at build time, from the release tag. Upstream clones five more repos (stablediffusion,
+# BLIP, k-diffusion, generative-models, stable-diffusion-webui-assets) into repositories/ at
+# pinned refs. Those refs are not in the plan, so they are not added yet (UNVERIFIED gap).
 RUN set -eux; \
     mkdir -p /app/stable-diffusion-webui; \
     curl -fsSL -o /tmp/sd-webui.tar.gz \
@@ -39,7 +41,7 @@ RUN set -eux; \
     tar xzf /tmp/sd-webui.tar.gz -C /app/stable-diffusion-webui --strip-components=1; \
     rm -f /tmp/sd-webui.tar.gz
 
-# Python deps go into the venv at build time, never at runtime.
+# Python deps go into /app/venv at build time, never at runtime.
 # UNVERIFIED: Python 3.15 compatibility of the pinned torch, xformers and gradio stack.
 # xformers is not installed. The upstream gradio routes.py sed patch is dropped: it is tied to
 # /usr/local/lib/python3.10 and must be re-checked against the venv's gradio before it is added back.
