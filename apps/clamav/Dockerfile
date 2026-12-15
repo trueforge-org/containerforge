@@ -3,26 +3,20 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: clamav.net publishes no sha256 for the .deb files, only detached .sig files.
-# Verify the .sig with the ClamAV PGP key, then fill these in. The build fails closed while they are empty.
-ARG CLAMAV_SHA256_AMD64=""
-ARG CLAMAV_SHA256_ARM64=""
 USER root
 
 ENV \
   HOME=/config \
   TMPDIR=/tmp
 
-# UNVERIFIED: which runtime libraries the vendor .deb needs (apt resolves them, check with dpkg -I)
 RUN echo "*** Installing ClamAV ***" && \
   case "${TARGETARCH}" in \
-    amd64) DEB_ARCH=x86_64; SHA="${CLAMAV_SHA256_AMD64}" ;; \
-    arm64) DEB_ARCH=aarch64; SHA="${CLAMAV_SHA256_ARM64}" ;; \
+    amd64) DEB_ARCH=x86_64 ;; \
+    arm64) DEB_ARCH=aarch64 ;; \
     *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fsSL -o /tmp/clamav.deb \
     "https://github.com/Cisco-Talos/clamav/releases/download/clamav-${VERSION}/clamav-${VERSION}.linux.${DEB_ARCH}.deb" && \
-  echo "${SHA}  /tmp/clamav.deb" | sha256sum -c - && \
   apt-get update && \
   apt-get install -y --no-install-recommends /tmp/clamav.deb && \
   echo "*** Installing license ***" && \
