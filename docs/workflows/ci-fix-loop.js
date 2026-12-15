@@ -1,12 +1,12 @@
 export const meta = {
   name: 'ci-fix-loop',
-  description: 'Run the fix loop from docs/open-pr-ci-status.md over open PRs that add an app from porting/, one PR at a time, updating the status file after each',
+  description: 'Run the fix loop from docs/open-pr-ci-status.md over open PRs that add an app from porting/, fixing each PR then letting one tracker agent update the status file',
   whenToUse: 'To fetch CI, read logs, build and run on the remote Docker host, verify, commit, push and wait for CI for every open app PR.',
   phases: [
     { title: 'Porting', detail: 'create missing draft PRs (porting-draft-prs)' },
     { title: 'Refresh', detail: 'sync the status file with GitHub and pick the work list' },
     { title: 'Fix', detail: 'several PRs at once, each in its own worktree' },
-    { title: 'Record', detail: 'update docs/open-pr-ci-status.md after each PR' },
+    { title: 'Track', detail: 'one agent updates docs/open-pr-ci-status.md once with all results' },
   ],
 }
 
@@ -14,6 +14,7 @@ export const meta = {
 //   { prs: [5534, ...],          only these PRs, in this order
 //     limit: 10,                 at most this many PRs in this run
 //     skipPorting: true,         do not run porting-draft-prs first
+//     fixConcurrency: 12,        fix workers running at once
 //     dockerHost: "ssh://root@192.168.20.21:2222" }
 const opts = args || {}
 const DOC = 'docs/open-pr-ci-status.md'
@@ -89,10 +90,9 @@ if (opts.limit && work.length > opts.limit) {
 }
 log(`working on ${work.length} PRs, ${opts.fixConcurrency || 64} at a time`)
 
-// The user permitted parallel PRs (up to opts.concurrency at once, default 12). Each PR has its own worktree and
-// <app>-probe container names. Recording is serialized because every record agent pushes to main.
+// Fix agents only fix and return results. None of them edit ${DOC}.
+// A single tracker agent updates ${DOC} once after all fixes complete.
 const results = []
-let recordChain = Promise.resolve()
 let next = 0
 async function handle(item) {
   phase('Fix')
@@ -118,23 +118,25 @@ Do NOT edit ${DOC}. Return the row for it instead. If CI is still running when y
     r = { pr: item.pr, app: item.app, section: item.section, notes: 'Fix agent failed or was skipped; state unchanged.' }
   }
   results.push(r)
-
-  const ready = r.section === 'success - Verified' || r.section === 'success - Weak'
-  const rec = () => agent(
-    `In /workspaces/containers on branch main, update the row for PR #${r.pr} (${r.app}) in ${DOC}, following "Keeping this file up to date" in that file:
-${JSON.stringify(r, null, 2)}
-Move the row to the "${r.section}" section (exactly one row per PR in the file), and use that section's row format. Replace the old notes with these notes, adding the head sha and today's date. ${r.unfixable ? 'Start the notes with "unfixable:".' : ''}
-Fix the counts at the top. If the branch is not main, stop and return an error. git pull --ff-only, then commit only ${DOC} with "docs: update open PR CI status" and push to origin main.
-${ready ? `The PR is now in "${r.section}", so mark it ready for review: gh pr ready ${r.pr}. Do not merge it.` : 'Do not change the draft or ready state of the PR.'}`,
-    { label: `record #${r.pr}`, phase: 'Record', effort: 'low', model: 'haiku' },
-  )
-  recordChain = recordChain.then(rec).then(() => { phase('Record'); log(`#${r.pr} ${r.app} → ${r.section}${ready ? ' (marked ready)' : ''}`) }, e => log(`record #${r.pr} failed: ${e.message}`))
+  log(`#${r.pr} ${r.app} fix done → ${r.section}`)
 }
 async function worker() {
   while (next < work.length) await handle(work[next++])
 }
 await Promise.all(Array.from({ length: Math.min(opts.fixConcurrency || 64, work.length) }, worker))
-await recordChain
+
+phase('Track')
+const tracker = await agent(
+  `In /workspaces/containers on branch main, update ${DOC} with all the fix results below, following "Keeping this file up to date" in that file:
+${JSON.stringify(results, null, 2)}
+
+For each result, move that PR's row to the result's section (exactly one row per PR in the file), use that section's row format, replace the old notes with these notes, add the head sha and today's date (2026-12-15). Start notes with "unfixable:" where unfixable is true. Fix the counts at the top so each equals its section's rows.
+If the branch is not main, stop and return an error. git pull --ff-only, then commit only ${DOC} with "docs: update open PR CI status" and push to origin main.
+After updating, mark each PR ready for review that moved to "success - Verified" or "success - Weak" (gh pr ready <pr>). Do not change draft/ready state for other sections.
+Return nothing but a short confirmation of how many rows you moved.`,
+  { label: 'track all results', phase: 'Track', effort: 'low', model: 'haiku' },
+)
+log(`tracker: ${tracker}`)
 
 const bySection = {}
 for (const r of results) bySection[r.section] = (bySection[r.section] || 0) + 1
