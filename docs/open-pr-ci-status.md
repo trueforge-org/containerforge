@@ -7,14 +7,14 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | Status | Count |
 | --- | --- |
 | new | 0 |
-| merged | 38 |
+| merged | 40 |
 | success - Issue | 0 |
 | success - Verified | 0 |
 | success - Weak | 0 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
 | retry | 0 |
-| failed - build | 31 |
+| failed - build | 29 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
@@ -256,6 +256,8 @@ All PRs below were squash-merged after their CI status was checked.
 | --- | --- | --- | --- |
 
 | #6363 | anope | Merged. CI checked at merge; verdict carried over. |
+| #6370 | bwapp | Merged. CI checked at merge; verdict carried over. |
+| #6373 | cstrike1-6 | Merged. CI checked at merge; verdict carried over. |
 | #6364 | amule | Merged. CI checked at merge; verdict carried over. |
 | #6365 | anonaddy | Merged. CI checked at merge; verdict carried over. |
 | #6366 | alienswarm-reactivedrop | Merged. CI checked at merge; verdict carried over. |
@@ -341,10 +343,8 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 The image build fails in CI, so no tests run.
 
 - #6369 cadquery-server — failing: build — build error in CI (2026-12-15).
-- #6370 bwapp — failing: build — build error in CI (2026-12-15).
 - #6371 colonysurvival — failing: build — build error in CI (2026-12-15).
 - #6372 cannery — failing: build — build error in CI (2026-12-15).
-- #6373 cstrike1-6 — failing: build — build error in CI (2026-12-15).
 - #6375 damselfly — failing: build — build error in CI (2026-12-15).
 - #6376 clamav — failing: build — build error in CI (2026-12-15).
 - #6377 dashdot — failing: build — build error in CI (2026-12-15).
