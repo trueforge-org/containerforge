@@ -20,7 +20,7 @@ RUN echo "*** Installing dotnet 8 SDK (arm64 only; amd64 uses the prebuilt relea
   if [ "$TARGETARCH" = "arm64" ]; then \
     curl -sL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
     chmod +x /tmp/dotnet-install.sh && \
-    /tmp/dotnet-install.sh --channel 8.0 --sdk --install-dir /usr/share/dotnet && \
+    /tmp/dotnet-install.sh --channel 8.0 --install-dir /usr/share/dotnet && \
     rm -f /tmp/dotnet-install.sh; \
   fi
 
