@@ -6,7 +6,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 67 |
+| new | 66 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 0 |
@@ -299,7 +299,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6411 | poznote | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6412 | protonmail-bridge | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6413 | quake3 | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6414 | rapidphotodownloader | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6415 | qwantify | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6416 | remotely | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6417 | sd-webui | Draft PR created from porting/, 2026-12-14. No CI result yet. |
@@ -366,6 +365,7 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | PR | App | Notes |
 | --- | --- | --- |
 | #6423 | steamos (head c33a8003f) — Fix pushed: replaced Arch `pacman` with `apt-get` on the Ubuntu `kasmvnc` base image, switched start.sh to chain to the KasmVNC base start script, added port 3001 probe to settings.yaml and container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config, healthy, ports 3000/3001 respond (HTTP 200/400). |
+| #6414 | rapidphotodownloader (head e773e2041) — Fix pushed: restructured start.sh to run rapid-photo-downloader best-effort in the background and keep the websockify/noVNC web server on port 8080 as the foreground process, plus create /config/.local/share/rapid-photo-downloader on start. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, HTTP /vnc.html returns 200, all filePaths exist. Not yet verified via CI rerun. |
 
 ## success - Weak
 
