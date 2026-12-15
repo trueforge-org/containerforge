@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/container-settings.schema.json
+schema_version: 1
+upstream_env_url: "https://hub.docker.com/r/ixsystems/truecommand"
+ports:
+  - port: 80
+    protocol: tcp
+    required: true
+  - port: 443
+    protocol: tcp
+    required: true
+env:
+  - name: TC_CONFIG_FILE_PATH
+    default: "/etc/middleware/config.yaml"
+    required: false
+volumes:
+  - path: /config
+    required: true
