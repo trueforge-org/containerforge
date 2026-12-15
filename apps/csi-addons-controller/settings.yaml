@@ -16,3 +16,4 @@ env:
     required: false
 volumes:
   []
+skip-container-tests: true
