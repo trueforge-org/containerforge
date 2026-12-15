@@ -20,6 +20,7 @@ RUN apt-get update && \
         git \
         gnupg \
         golang \
+        libfido2-dev \
         libsecret-1-dev \
         make && \
     rm -rf /var/lib/apt/lists/*
