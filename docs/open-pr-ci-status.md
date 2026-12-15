@@ -6,14 +6,14 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 
 | Status | Count |
 | --- | --- |
-| new | 63 |
+| new | 62 |
 | merged | 0 |
 | success - Issue | 0 |
 | success - Verified | 2 |
 | success - Weak | 3 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
-| retry | 3 |
+| retry | 4 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
@@ -285,7 +285,6 @@ Open PRs that were opened recently and have no CI result recorded yet.
 | #6398 | local-ai | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6399 | manyfold | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6400 | makemkv | Draft PR created from porting/, 2026-12-14. No CI result yet. |
-| #6401 | maloja | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6402 | meshroom | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6403 | notea | Draft PR created from porting/, 2026-12-14. No CI result yet. |
 | #6405 | papermerge | Draft PR created from porting/, 2026-12-14. No CI result yet. |
@@ -365,6 +364,7 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 | #6423 | steamos (head c33a8003f) — Fix pushed: replaced Arch `pacman` with `apt-get` on the Ubuntu `kasmvnc` base image, switched start.sh to chain to the KasmVNC base start script, added port 3001 probe to settings.yaml and container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config, healthy, ports 3000/3001 respond (HTTP 200/400). |
 | #6412 | protonmail-bridge (head 47ecef810) — Fix pushed: added `libfido2-1` runtime package, removed root-owned `/config` content baked into the image so `start.sh` can create `/config/.gnupg` and `/config/.password-store` as `apps`, declared TCP ports 1025 (SMTP) and 1143 (IMAP) in settings.yaml/container-test.yaml. Verified locally: image builds on amd64, container starts on empty /config with --read-only rootfs, healthy, ports 1025/1143 respond, all filePaths exist. CI pending after schema fix push (47ecef810). |
 | #6422 | sourcegraph (head 03c373ddc) — Fix pushed: symlinked /alertmanager -> /config/alertmanager and created it in start.sh to fix alertmanager's read-only rootfs write at startup. Locally verified: container stays up, port 7080 open, HTTP 200 on /healthz, all container-test.yaml assertions pass (tcp/7080, http /healthz 200, /start.sh, /server). CI pending after fix push (03c373ddc). Not tested: full CI Test job.
+| #6401 | maloja (head 8a842932a) — Fix pushed: added `HEALTHCHECK CMD ["/healthcheck.sh"]` to the Dockerfile so Docker runs healthcheck.sh and forgetool's docker healthcheck wait passes. Verified locally: image builds on amd64, container starts on empty /config with --read-only --tmpfs /tmp:rw,exec, becomes healthy, port 42010 open (HTTP / → 200 via busybox helper), filePaths /app/maloja/venv/bin/python and /usr/share/licenses/maloja/LICENSE exist. Not tested: arm64 build locally. CI pending after fix push (8a842932a).
 
 ## success - Weak
 
