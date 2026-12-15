@@ -13,29 +13,35 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN cp -p /start.sh /usr/local/bin/kasmvnc-start.sh && \
     chmod 0755 /usr/local/bin/kasmvnc-start.sh
 
-# Install packages (Ubuntu base image, apt-get — not Arch's pacman)
-RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-        firefox \
-        konsole \
-        kate \
-        zenity \
-        dmidecode \
-        libfuse2 \
-        mangohud \
-        fonts-noto-cjk \
-        libpulse0 \
-        xdg-user-dirs \
-        xwayland \
-        libboost1.81 \
-        i965-va-driver \
-        intel-media-va-driver \
-        mesa-vdpau-drivers \
-        libvdpau1 \
-        libgl1 \
-        libegl1 \
-        libgoogle-perftools4 \
-    && rm -rf /var/lib/apt/lists/*
+# Install packages (Ubuntu base image, apt-get — not Arch's pacman).
+# The Intel VA-API drivers below are x86-only: they have no installation
+# candidate on arm64, so they are added only on amd64.
+RUN set -eux; \
+  apt-get update; \
+  apt-get install -y --no-install-recommends \
+    firefox \
+    konsole \
+    kate \
+    zenity \
+    dmidecode \
+    libfuse2 \
+    mangohud \
+    fonts-noto-cjk \
+    libpulse0 \
+    xdg-user-dirs \
+    xwayland \
+    libboost1.81 \
+    mesa-vdpau-drivers \
+    libvdpau1 \
+    libgl1 \
+    libegl1 \
+    libgoogle-perftools4; \
+  case "${TARGETARCH}" in \
+    amd64) \
+      apt-get install -y --no-install-recommends i965-va-driver intel-media-va-driver; \
+      ;; \
+  esac; \
+  rm -rf /var/lib/apt/lists/*
 
 # add local files
 USER apps
