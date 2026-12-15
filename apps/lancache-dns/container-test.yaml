@@ -8,5 +8,5 @@ healthCommands:
 - command: dig +time=2 +tries=1 +norecurse @127.0.0.1 . NS
 filePaths:
 - /usr/local/bin/dnstool
-- /app/cache-domains
+- /app/cache-domains/cache_domains.json
 - /usr/share/licenses/lancache-dns/LICENSE
