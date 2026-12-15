@@ -6,7 +6,7 @@
 # - Chromium's sandbox needs unprivileged user namespaces. The wrapper adds --no-sandbox unless
 #   CHROMIUM_SANDBOX=true, because Docker's default seccomp profile blocks them. Needs a decision.
 
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:18f6b6d26b0cbdda4757c64767cac4e6091e11df303d2b5632458ccc6f6532ea
 ARG VERSION
 ARG TARGETARCH
 
