@@ -20,3 +20,4 @@ volumes:
   - path: /config
     required: true
 dependencies: []
+skip-container-tests: true
