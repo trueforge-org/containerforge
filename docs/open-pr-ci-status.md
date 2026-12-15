@@ -14,7 +14,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
 | retry | 0 |
-| failed - build | 36 |
+| failed - build | 37 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
