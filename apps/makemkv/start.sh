@@ -4,6 +4,7 @@ set -euo pipefail
 export HOME=/config
 export XDG_CACHE_HOME=/tmp/xdg/cache
 export DISPLAY=:1
+export LD_LIBRARY_PATH=/opt/makemkv/lib
 
 # MakeMKV keeps its settings in ~/.MakeMKV, so HOME=/config makes them persistent.
 mkdir -p /config/.MakeMKV /tmp/xdg/cache
