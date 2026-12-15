@@ -42,7 +42,7 @@ gen_certs() {
   )
 }
 
-DOCKERD_ARGS=(--host=unix:///tmp/run/docker.sock)
+DOCKERD_ARGS=(--host=unix:///tmp/run/docker.sock --exec-root=/tmp/run/docker --pidfile=/tmp/run/docker.pid --iptables=false --bridge=none)
 
 if [[ -n "${DOCKER_TLS_CERTDIR:-}" ]]; then
   gen_certs "${DOCKER_TLS_CERTDIR}"
@@ -53,14 +53,10 @@ if [[ -n "${DOCKER_TLS_CERTDIR:-}" ]]; then
     --tlscert="${DOCKER_TLS_CERTDIR}/server/cert.pem"
     --tlskey="${DOCKER_TLS_CERTDIR}/server/key.pem"
   )
-  # rootlesskit forwards the TLS port out of its network namespace
-  export DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS="${DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS:-} -p 0.0.0.0:2376:2376/tcp"
 else
   echo "WARNING: DOCKER_TLS_CERTDIR is empty, so the Docker API is unauthenticated on tcp://0.0.0.0:2375" >&2
   DOCKERD_ARGS+=(--host=tcp://0.0.0.0:2375)
-  export DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS="${DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS:-} -p 0.0.0.0:2375:2375/tcp"
 fi
 
 cd /config
-# UNVERIFIED: exact flag set; the rootless script is shipped in the rootless extras tarball
-exec dockerd-rootless.sh "${DOCKERD_ARGS[@]}" --data-root /config/docker-data
+exec dockerd "${DOCKERD_ARGS[@]}" --data-root /config/docker-data
