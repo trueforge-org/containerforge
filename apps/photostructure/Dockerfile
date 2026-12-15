@@ -3,7 +3,7 @@
 # Registry integrity for photostructure@2026.10.3 (plan section 1, not checked by this draft):
 #   sha512-egPc2OOs129dMYXXVB2wgeBs9RknpJCfDgti1angAO1jZcsCdw5UPt5x8DFb/cUhadqK9YDR6VleqxZBvSdwDA==
 
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 
@@ -15,7 +15,7 @@ RUN apt-get update && \
 RUN npm install --omit=dev --no-audit --no-fund --prefix /opt/photostructure "photostructure@${VERSION}"
 
 
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 USER root
 # Not copied from upstream: tini and wget (already in the base), and the passwd/usermod tooling (the base runs as apps).

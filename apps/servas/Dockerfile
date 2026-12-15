@@ -42,7 +42,7 @@ RUN echo "**** install composer dependencies ****" && \
 # UNVERIFIED: --no-scripts skips Laravel package discovery. Check at runtime whether `package:discover` must run in start.sh.
 
 # Assets stage: build the vite frontend on the ContainerForge Node runtime.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS assets
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS assets
 USER root
 COPY --from=php /tmp/src /tmp/src
 # UNVERIFIED: Node major in this base (upstream builds with Node 24).
