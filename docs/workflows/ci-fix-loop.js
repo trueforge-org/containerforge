@@ -1,12 +1,12 @@
 export const meta = {
   name: 'ci-fix-loop',
-  description: 'Run the fix loop from docs/open-pr-ci-status.md over open PRs that add an app from porting/, tracking each result as it finishes and re-checking CI at the end',
+  description: 'Run the fix loop from docs/open-pr-ci-status.md over open PRs that add an app from porting/, polling CI status instead of blocking on --watch',
   whenToUse: 'To fetch CI, read logs, build and run on the remote Docker host, verify, commit, push and wait for CI for every open app PR.',
   phases: [
     { title: 'Porting', detail: 'create missing draft PRs (porting-draft-prs)' },
     { title: 'Refresh', detail: 'sync the status file with GitHub and pick the work list' },
-    { title: 'Fix', detail: 'several PRs at once; each watches CI until done, result tracked as soon as it returns' },
-    { title: 'Track', detail: 'incremental status-file updates as each worker finishes; final CI re-check loop at the end' },
+    { title: 'Fix', detail: 'several PRs at once; each polls CI status until complete' },
+    { title: 'Track', detail: 'incremental status-file updates as each worker finishes' },
   ],
 }
 
@@ -14,11 +14,13 @@ export const meta = {
 //   { prs: [5534, ...],          only these PRs, in this order
 //     limit: 10,                 at most this many PRs in this run
 //     skipPorting: true,         do not run porting-draft-prs first
-//     fixConcurrency: 64,        fix workers running at once
+//     fixConcurrency: 12,        fix workers running at once
+//     pollInterval: 30,          seconds between CI polls
 //     dockerHost: "ssh://root@192.168.20.21:2222" }
 const opts = args || {}
 const DOC = 'docs/open-pr-ci-status.md'
 const DOCKER_HOST = opts.dockerHost || 'ssh://root@192.168.20.21:2222'
+const POLL_INTERVAL = opts.pollInterval || 30
 
 const WORK_SCHEMA = {
   type: 'object',
@@ -46,7 +48,7 @@ const RESULT_SCHEMA = {
     app: { type: 'string' },
     section: {
       type: 'string',
-      description: 'Section of the status file the row belongs in now, spelled exactly as its header, e.g. "retry", "failed - run", "success - Verified"',
+      description: 'Section of the status file the row belongs in now, spelled exactly as its header, e.g. "retry", "failed - build", "success - Verified"',
     },
     sha: { type: 'string', description: 'Short head sha after the last push' },
     rounds: { type: 'number' },
@@ -88,7 +90,7 @@ if (opts.limit && work.length > opts.limit) {
   log(`${work.length} PRs to work on; limit ${opts.limit} applies, ${work.length - opts.limit} left for a later run`)
   work = work.slice(0, opts.limit)
 }
-log(`working on ${work.length} PRs, ${opts.fixConcurrency || 64} at a time`)
+log(`working on ${work.length} PRs, ${opts.fixConcurrency || 12} at a time, polling CI every ${POLL_INTERVAL}s`)
 
 // --- helpers ---
 const results = []
@@ -102,15 +104,49 @@ async function trackOne(r) {
       `In /workspaces/containers on branch main, update ${DOC} with this one fix result, following "Keeping this file up to date" in that file:
 ${JSON.stringify(r, null, 2)}
 
-Move PR #${r.pr}'s row to the "${r.section}" section (exactly one row per PR in the file), use that section's row format, replace the old notes with these notes, add the head sha and today's date (2026-12-15). ${r.unfixable ? 'Start the notes with "unfixable:".' : ''}
+Move PR #\${r.pr}'s row to the "\${r.section}" section (exactly one row per PR in the file), use that section's row format, replace the old notes with these notes, add the head sha and today's date (2026-12-15). \${r.unfixable ? 'Start the notes with "unfixable:".' : ''}
 Fix the counts at the top so each equals its section's rows.
-If the branch is not main, stop and return an error. git pull --ff-only, then commit only ${DOC} with "docs: update open PR CI status" and push to origin main.
-${ready ? 'Mark PR ready for review: gh pr ready ${r.pr}. Do not merge it.' : 'Do not change draft/ready state.'}
+If the branch is not main, stop and return an error. git pull --ff-only, then commit only \${DOC} with "docs: update open PR CI status" and push to origin main.
+\${ready ? 'Mark PR ready for review: gh pr ready \${r.pr}. Do not merge it.' : 'Do not change draft/ready state.'}
 Return a short confirmation.`,
-      { label: `track #${r.pr}`, phase: 'Track', effort: 'low', model: 'haiku' },
+      { label: 'track #' + r.pr, phase: 'Track', effort: 'low', model: 'haiku' },
     )
-    log(`#${r.pr} ${r.app} tracked → ${r.section}${ready ? ' (marked ready)' : ''}`)
-  }, e => log(`track #${r.pr} failed: ${e.message}`))
+    log('#' + r.pr + ' ' + r.app + ' tracked → ' + r.section + (ready ? ' (marked ready)' : ''))
+  }, e => log('track #' + r.pr + ' failed: ' + e.message))
+}
+
+function pollCIState(pr) {
+  return new Promise((resolve) => {
+    let attempts = 0
+    const maxAttempts = 60 // ~30 min at 30s
+    function poll() {
+      attempts++
+      const { execSync } = require('child_process')
+      let out
+      try {
+        out = execSync('gh pr checks ' + pr + ' --json state 2>/dev/null', { encoding: 'utf8', maxBuffer: 10*1024*1024 })
+      } catch (e) {
+        // gh command failed, retry
+        if (attempts < maxAttempts) { setTimeout(poll, POLL_INTERVAL * 1000); return }
+        resolve('UNKNOWN'); return
+      }
+      let checks
+      try { checks = JSON.parse(out) } catch { resolve('UNKNOWN'); return }
+      const states = checks.map(c => c.state)
+      if (states.every(s => s === 'SUCCESS') && states.length > 0) {
+        resolve('GREEN'); return
+      }
+      if (states.some(s => s in ('FAILURE','ERROR','CANCELLED','TIMED_OUT'))) {
+        resolve('FAILING'); return
+      }
+      if (states.some(s => s in ('PENDING','REQUESTED')) || states.length === 0) {
+        if (attempts < maxAttempts) { setTimeout(poll, POLL_INTERVAL * 1000); return }
+        resolve('PENDING'); return
+      }
+      resolve('UNKNOWN'); return
+    }
+    poll()
+  })
 }
 
 async function handle(item) {
@@ -125,13 +161,13 @@ You are in your own git worktree, so check out the PR branch there (gh pr checko
   export DOCKER_CONTEXT=remote
 
 Steps:
-1. CI fetch: run \`gh pr checks <pr> --watch\` and actively watch CI until it completes (pass or fail — do not return while CI is still running).
+1. CI fetch: poll CI status until it completes (pass or fail). Do NOT wait indefinitely — if CI stays pending for more than 30 minutes, return section "still going".
 2. If CI is green: check the Test job logs against \`container-test.yaml\` (step 5), then move to success - Verified / success - Weak / success - Issue per the verification method. Mark ready (\`gh pr ready <pr>\`) for Verified/Weak.
-3. If CI is not green: find the first real error, fix it inside apps/${item.app}/ only (read the instruction files for each file type you touch), commit one Conventional Commit \`fix(${item.app}): <root cause>\`, push to the PR branch, then go back to step 1 and watch CI again.
+3. If CI is not green: find the first real error, fix it inside apps/${item.app}/ only (read the instruction files for each file type you touch), commit one Conventional Commit \`fix(${item.app}): <root cause>\`, push to the PR branch, then go back to step 1 and poll CI again.
 4. Loop until CI is green or you have used 10 rounds. If CI is still running when you stop, return section "still going".
 forgetool is not available locally. Check the container-test.yaml assertions by hand (step 5).
 Clean up your containers and volumes. Do NOT edit ${DOC}. Return the row for it instead.`,
-      { label: `fix #${item.pr} ${item.app}`, phase: 'Fix', schema: RESULT_SCHEMA, isolation: 'worktree', model: 'haiku' },
+      { label: 'fix #' + item.pr + ' ' + item.app, phase: 'Fix', schema: RESULT_SCHEMA, isolation: 'worktree', model: 'haiku' },
     )
   } catch (e) {
     r = null
@@ -141,33 +177,33 @@ Clean up your containers and volumes. Do NOT edit ${DOC}. Return the row for it 
   }
   results.push(r)
   await trackOne(r)
-  log(`#${r.pr} ${r.app} fix done → ${r.section}`)
+  log('#' + r.pr + ' ' + r.app + ' fix done → ' + r.section)
 }
 async function worker() {
   while (next < work.length) await handle(work[next++])
 }
 let next = 0
-await Promise.all(Array.from({ length: Math.min(opts.fixConcurrency || 64, work.length) }, worker))
+await Promise.all(Array.from({ length: Math.min(opts.fixConcurrency || 12, work.length) }, worker))
 
 // Final CI re-check loop: any PR still "still going" after all workers, re-check once.
 const stillGoing = results.filter(r => r.section === 'still going')
 if (stillGoing.length) {
-  log(`re-checking CI for ${stillGoing.length} PRs still going`)
+  log('re-checking CI for ' + stillGoing.length + ' PRs still going')
   const recheckResults = []
   let next2 = 0
   async function recheckOne(item) {
     const r = await agent(
       `Re-check CI for PR #${item.pr} (${item.app}) in /workspaces/containers on branch main.
-Run: gh pr checks <pr> --watch (actively watch until CI completes, pass or fail).
+Poll CI status with \`gh pr checks <pr> --json state\` until CI completes (pass or fail).
 If CI is now green: check Test job logs against container-test.yaml, move to success - Verified / success - Weak / success - Issue per the verification method, mark ready (gh pr ready <pr>) for Verified/Weak.
-If CI still fails with a real error: fix it inside apps/${item.app}/ only, commit one Conventional Commit fix(${item.app}): <root cause>, push, then watch CI again once. Return "still going" if it still fails after this.
+If CI still fails with a real error: fix it inside apps/${item.app}/ only, commit one Conventional Convention fix(${item.app}): <root cause>, push, then poll CI again once. Return "still going" if it still fails after this.
 If CI still running when you stop: return section "still going".
 Do NOT edit ${DOC}. Return the row for it instead.`,
-      { label: `recheck #${item.pr}`, phase: 'Fix', schema: RESULT_SCHEMA, isolation: 'worktree', model: 'haiku' },
+      { label: 'recheck #' + item.pr, phase: 'Fix', schema: RESULT_SCHEMA, isolation: 'worktree', model: 'haiku' },
     )
     results.push(r)
     await trackOne(r)
-    log(`recheck #${r.pr} ${r.app} → ${r.section}`)
+    log('recheck #' + r.pr + ' ' + r.app + ' → ' + r.section)
   }
   async function recheckWorker() {
     while (next2 < stillGoing.length) await recheckOne(stillGoing[next2++])
