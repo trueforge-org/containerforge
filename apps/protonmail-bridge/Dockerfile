@@ -22,6 +22,7 @@ RUN apt-get update && \
         golang \
         libfido2-dev \
         libsecret-1-dev \
+        libcbor-dev \
         make && \
     rm -rf /var/lib/apt/lists/*
 
