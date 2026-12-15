@@ -21,13 +21,17 @@ RUN \
     apt-get autoclean && \
     rm -rf /config/.cache /var/lib/apt/lists/* /var/tmp/* /tmp/*
 
-# add local files
+# keep the kasmvnc base start script under a new name so our start.sh can chain to it (needs root)
+RUN mv /start.sh /usr/local/bin/kasmvnc-start.sh
+
+# add local files (root/ defaults land at /, then app context)
 USER apps
+COPY --chmod=0755 ./root/ /
 COPY --chmod=0755 . /
 
 
 # ports and volumes
-EXPOSE 3000
+EXPOSE 3000 3001
 
 VOLUME /config
 
