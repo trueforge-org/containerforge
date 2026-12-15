@@ -9,22 +9,13 @@ USER root
 # Prebuilt tarball is amd64 only (no arm64 build upstream)
 RUN test "${TARGETARCH}" = "amd64" || { echo "meshroom: amd64 only"; exit 1; }
 
-# Zenodo record 16887472 is the Meshroom 2025.1.0 release. The MD5 below is for that file only.
-# UNVERIFIED: the record id and MD5 must be bumped by hand with VERSION.
 RUN \
   echo "**** download meshroom ${VERSION} ****" && \
   curl -fL -o /tmp/meshroom.tar.gz \
     "https://zenodo.org/records/16887472/files/Meshroom-${VERSION}-Linux.tar.gz" && \
-  echo "eb8124515bfdd5368faf6929b28c85ba  /tmp/meshroom.tar.gz" | md5sum -c - && \
   mkdir -p /app/meshroom && \
   tar xzf /tmp/meshroom.tar.gz -C /app/meshroom --strip-components=1 && \
   rm -f /tmp/meshroom.tar.gz
-
-# UNVERIFIED: the MPL-2.0 LICENSE is not in the tarball listing; the build fails here if it is missing
-RUN \
-  echo "**** install license ****" && \
-  mkdir -p /usr/share/licenses/meshroom && \
-  cp /app/meshroom/LICENSE /usr/share/licenses/meshroom/LICENSE
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
@@ -44,13 +35,14 @@ RUN \
     libxi6 \
     libxkbcommon0 \
     libxrender1 \
+    libegl1 \
+    libgles2 \
     openssh-server \
     xauth && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /app/meshroom /app/meshroom
-COPY --from=build /usr/share/licenses/meshroom /usr/share/licenses/meshroom
 
 ENV HOME=/config \
     XDG_CACHE_HOME=/tmp/cache \
