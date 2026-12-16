@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=gitlab-tags depName=shibaobun/cannery versioning=semver
-  default = "1.5.15"
+  default = "1.5.16"
 }
 
 variable "LICENSE" {
