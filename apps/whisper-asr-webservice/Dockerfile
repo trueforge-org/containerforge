@@ -35,11 +35,9 @@ RUN \
   uv python install 3.13 && \
   uv venv --clear --python 3.13 /app/venv && \
   echo "**** install python deps into the venv ****" && \
-  python3 -m venv /tmp/poetry && \
-  /tmp/poetry/bin/pip install "poetry==2.1.3" && \
   cd /app && \
-  VIRTUAL_ENV=/app/venv PATH="/app/venv/bin:${PATH}" \
-    POETRY_VIRTUALENVS_CREATE=false /tmp/poetry/bin/poetry install --extras cpu && \
+  UV_PROJECT_ENVIRONMENT=/app/venv UV_CACHE_DIR=/tmp/uv-cache \
+    uv sync --locked --no-dev --python 3.13 && \
   echo "**** cleanup ****" && \
   chown -R root:root /app && \
   chmod -R 755 /app && \
