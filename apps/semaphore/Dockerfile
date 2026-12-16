@@ -43,17 +43,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         zip \
     && rm -rf /var/lib/apt/lists/*
 
-# Semaphore server, verified against the sha256 values in semaphore_2.20.23_checksums.txt.
+# Semaphore server, verified against the upstream checksums file for the same version.
 RUN set -eux; \
-    case "${TARGETARCH}" in \
-        amd64) SEMAPHORE_SHA256="89cbee983255534e167f140b8c58b4e5973b761afdeeea3fd81a5809ff6a8318" ;; \
-        arm64) SEMAPHORE_SHA256="3a6cd34f8083ceb1f51953ae9d2022c8b82e232d9fa7789f2619f55a1b5db4c5" ;; \
-        *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
-    esac; \
     mkdir -p /tmp/dl; \
-    curl -fsSL -o /tmp/dl/semaphore.tar.gz \
-        "https://github.com/semaphoreui/semaphore/releases/download/v${VERSION}/semaphore_${VERSION}_linux_${TARGETARCH}.tar.gz"; \
-    echo "${SEMAPHORE_SHA256}  /tmp/dl/semaphore.tar.gz" | sha256sum -c -; \
+    SEMAPHORE_FILE="semaphore_${VERSION}_linux_${TARGETARCH}.tar.gz"; \
+    curl -fsSL -o "/tmp/dl/${SEMAPHORE_FILE}" \
+        "https://github.com/semaphoreui/semaphore/releases/download/v${VERSION}/${SEMAPHORE_FILE}"; \
+    curl -fsSL -o /tmp/dl/checksums.txt \
+        "https://github.com/semaphoreui/semaphore/releases/download/v${VERSION}/semaphore_${VERSION}_checksums.txt"; \
+    cd /tmp/dl; \
+    grep " ${SEMAPHORE_FILE}\$" checksums.txt | sha256sum -c -; \
+    mv "/tmp/dl/${SEMAPHORE_FILE}" /tmp/dl/semaphore.tar.gz; \
     tar -xzf /tmp/dl/semaphore.tar.gz -C /tmp/dl semaphore; \
     install -m 0755 /tmp/dl/semaphore /usr/local/bin/semaphore; \
     rm -rf /tmp/dl/*
