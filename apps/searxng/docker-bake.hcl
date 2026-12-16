@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=docker.io/searxng/searxng versioning=regex:^(?<major>\d{4})\.(?<minor>\d{2})\.(?<patch>\d{2})-[0-9a-f]+$
-  default = "2026.12.12-01a122555"
+  default = "2026.12.16-8394d4f5b"
 }
 
 variable "SOURCE_REF" {
