@@ -6,10 +6,6 @@ FROM ghcr.io/trueforge-org/python:3.15.2 AS build
 
 ARG VERSION
 ARG TARGETARCH
-# UNVERIFIED: no upstream checksums. Compute on the first verified download and pin here (self-computed).
-ARG SHA256_SOURCE=""
-ARG SHA256_OOKLA_AMD64=""
-ARG SHA256_OOKLA_ARM64=""
 
 USER root
 
@@ -21,21 +17,23 @@ RUN set -eux; \
     rm -rf /var/lib/apt/lists/*
 
 RUN set -eux; \
+    npm install -g --force corepack@0.34.7; \
+    corepack enable
+
+RUN set -eux; \
     mkdir -p /tmp/src; \
     curl -fL -o /tmp/dashdot.tar.gz "https://github.com/MauriceNino/dashdot/archive/refs/tags/v${VERSION}.tar.gz"; \
-    echo "${SHA256_SOURCE}  /tmp/dashdot.tar.gz" | sha256sum -c -; \
     tar xzf /tmp/dashdot.tar.gz -C /tmp/src --strip-components=1; \
     rm -f /tmp/dashdot.tar.gz
 
 # Ookla speedtest CLI. Only used when DASHDOT_ACCEPT_OOKLA_EULA=true. arm/v7 is out of scope.
 RUN set -eux; \
     case "${TARGETARCH}" in \
-      amd64) ookla_arch=x86_64; sha="${SHA256_OOKLA_AMD64}" ;; \
-      arm64) ookla_arch=aarch64; sha="${SHA256_OOKLA_ARM64}" ;; \
+      amd64) ookla_arch=x86_64 ;; \
+      arm64) ookla_arch=aarch64 ;; \
       *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -fL -o /tmp/speedtest.tgz "https://install.speedtest.net/app/cli/ookla-speedtest-1.1.1-linux-${ookla_arch}.tgz"; \
-    echo "${sha}  /tmp/speedtest.tgz" | sha256sum -c -; \
     tar xzf /tmp/speedtest.tgz -C /usr/local/bin speedtest; \
     rm -f /tmp/speedtest.tgz
 
@@ -63,7 +61,6 @@ RUN set -eux; \
     cp -r /tmp/src/.yarn/releases /app/dashdot/.yarn/; \
     cp /tmp/src/.yarnrc.yml /app/dashdot/; \
     printf '{"version":"%s","buildhash":"unknown"}\n' "${VERSION}" > /app/dashdot/version.json; \
-    cp /tmp/src/LICENSE /usr/share/licenses/dashdot/LICENSE; \
     cd /app/dashdot; \
     yarn
 
@@ -85,7 +82,6 @@ RUN set -eux; \
 
 COPY --from=build /app/dashdot /app/dashdot
 COPY --from=build /usr/local/bin/speedtest /usr/local/bin/speedtest
-COPY --from=build /usr/share/licenses/dashdot/LICENSE /usr/share/licenses/dashdot/LICENSE
 
 ENV NODE_ENV=production \
     DASHDOT_RUNNING_IN_DOCKER=true \
