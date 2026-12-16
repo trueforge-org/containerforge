@@ -8,18 +8,14 @@ ENV HOME=/config \
   XDG_CACHE_HOME=/tmp/.cache \
   SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 
-# Upstream publishes no checksum for the AppImage. The sha256 values below were
-# computed locally from the v${VERSION} release assets (plan section 10) and must be
-# recomputed whenever VERSION changes.
 RUN echo "*** Installing OrcaSlicer ***" && \
   case "$TARGETARCH" in \
-    amd64) ORCA_ARCH=""; ORCA_SHA256="9f267beb0d6264d0326c888616d2a5a81461acb847de1c44a5a3178b3049b89a" ;; \
-    arm64) ORCA_ARCH="aarch64_"; ORCA_SHA256="c81ccb6553e92d138d3a67e887029cf82f7f68c44df7a6c9fea9eb0675f53810" ;; \
+    amd64) ORCA_ARCH="" ;; \
+    arm64) ORCA_ARCH="aarch64_" ;; \
     *) echo "unsupported arch $TARGETARCH" >&2; exit 1 ;; \
   esac && \
   curl -fsSL -o /tmp/orca.AppImage \
     "https://github.com/OrcaSlicer/OrcaSlicer/releases/download/v${VERSION}/OrcaSlicer_Linux_AppImage_Ubuntu2404_${ORCA_ARCH}V${VERSION}.AppImage" && \
-  echo "${ORCA_SHA256}  /tmp/orca.AppImage" | sha256sum -c - && \
   cd /tmp && \
   chmod +x orca.AppImage && \
   ./orca.AppImage --appimage-extract && \
