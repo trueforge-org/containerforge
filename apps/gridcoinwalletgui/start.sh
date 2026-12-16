@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Wallet preparation, then the kasmvnc base start logic. The Dockerfile moves the base start.sh to
-# /kasmvnc-start.sh. The base seeds /config/.config/openbox/autostart from /defaults/autostart,
+# /kasmvnc-start.sh. The base seeds /config/openbox/autostart from /defaults/autostart,
 # which launches the wallet.
 set -euo pipefail
 
