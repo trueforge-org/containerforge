@@ -19,7 +19,7 @@ RUN \
   echo "**** install tomcat ${TOMCAT_VERSION} ****" && \
   curl -fL -o \
     /tmp/tomcat.tar.gz \
-    "https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
+    "https://dlcdn.apache.org/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
   mkdir -p /usr/local/tomcat && \
   tar -xzf /tmp/tomcat.tar.gz -C /usr/local/tomcat --strip-components=1 && \
   chmod -R a+rX /usr/local/tomcat && \
