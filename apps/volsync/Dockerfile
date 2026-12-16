@@ -41,7 +41,7 @@ RUN set -eux; \
 RUN set -eux; \
     git clone --depth 1 --branch "${SYNCTHING_VERSION}" https://github.com/syncthing/syncthing.git /src/syncthing; \
     cd /src/syncthing; \
-    go run build.go -no-upgrade build; \
+    VERSION="${SYNCTHING_VERSION}" go run build.go -no-upgrade build; \
     install -m 0755 /src/syncthing/syncthing /out/bin/syncthing
 
 # diskrsync, pinned by tag. UNVERIFIED: upstream repo URL
