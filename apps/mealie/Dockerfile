@@ -46,7 +46,9 @@ RUN apt-get update && \
     libwebp-dev \
     libsasl2-dev \
     libldap2-dev \
-    libssl-dev && \
+    libssl-dev \
+    libxml2-dev \
+    libxslt-dev && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=source /src /src
