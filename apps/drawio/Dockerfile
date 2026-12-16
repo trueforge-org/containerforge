@@ -14,9 +14,9 @@ RUN \
   echo "**** install tomcat ${TOMCAT_VERSION} ****" && \
   mkdir -p /tmp/dl /app/tomcat && \
   curl -fsSL -o /tmp/dl/tomcat.tar.gz \
-    "https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
+    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
   curl -fsSL -o /tmp/dl/tomcat.tar.gz.sha512 \
-    "https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz.sha512" && \
+    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz.sha512" && \
   (cd /tmp/dl && echo "$(awk '{print $1}' tomcat.tar.gz.sha512)  tomcat.tar.gz" | sha512sum -c -) && \
   tar xzf /tmp/dl/tomcat.tar.gz -C /app/tomcat --strip-components=1 && \
   rm -rf /app/tomcat/webapps/* && \
