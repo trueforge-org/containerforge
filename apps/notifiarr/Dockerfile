@@ -13,13 +13,14 @@ ENV \
 # They need privileges, and the feature that uses them is not confirmed (see the PR notes).
 RUN echo "*** Installing Notifiarr Client ***" && \
   case "${TARGETARCH}" in \
-    amd64) NOTIFIARR_SHA256="705f88ed9c002bc9cc7e429b2377bc563658899a675970902c1511fc035be260" ;; \
-    arm64) NOTIFIARR_SHA256="65da3820f42fd57363c4c8d16a4dc65317ebbefbc1deae0322205f096a39430d" ;; \
+    amd64|arm64) ;; \
     *) echo "Unsupported architecture: ${TARGETARCH}" && exit 1 ;; \
   esac && \
   curl -fsSL -o \
     /tmp/notifiarr.linux.gz \
     "https://github.com/Notifiarr/notifiarr/releases/download/${VERSION}/notifiarr.${TARGETARCH}.linux.gz" && \
+  NOTIFIARR_SHA256="$(curl -fsSL "https://github.com/Notifiarr/notifiarr/releases/download/${VERSION}/checksums.sha256.txt" | awk -v f="notifiarr.${TARGETARCH}.linux.gz" '$2 == f {print $1}')" && \
+  test -n "${NOTIFIARR_SHA256}" && \
   echo "${NOTIFIARR_SHA256}  /tmp/notifiarr.linux.gz" | sha256sum -c - && \
   gunzip -c /tmp/notifiarr.linux.gz > /app/notifiarr && \
   chmod 0755 /app/notifiarr && \
