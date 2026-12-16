@@ -46,7 +46,7 @@ ENV HOME=/config \
 USER apps
 COPY --chmod=0755 . /
 
-HEALTHCHECK CMD ["/healthcheck.sh"]
+HEALTHCHECK --start-period=60s --timeout=10s --interval=5s --retries=6 CMD ["/healthcheck.sh"]
 
 EXPOSE 8080
 
