@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=semaphoreui/semaphore versioning=semver
-  default = "2.20.23"
+  default = "2.20.26"
 }
 
 variable "LICENSE" {
