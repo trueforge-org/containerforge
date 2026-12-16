@@ -148,7 +148,7 @@ ENV shellcheckVersion=0.11.0
 
 ### Helm chart tools
 # renovate: datasource=github-releases depName=norwoodj/helm-docs
-ENV helmDocsVersion=1.15.1
+ENV helmDocsVersion=1.16.0
 # renovate: datasource=github-releases depName=databus23/helm-diff
 ENV helmDiffVersion=3.15.16
 # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
