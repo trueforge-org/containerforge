@@ -45,7 +45,7 @@ RUN echo "*** Installing Cura ${VERSION} ***" && \
     rm -rf /tmp/cura; \
   else \
     apt-get update && \
-    apt-get install -y --no-install-recommends cura=5.0.0-6build1 && \
+    apt-get install -y --no-install-recommends cura && \
     rm -rf /var/lib/apt/lists/*; \
   fi && \
   mkdir -p /usr/share/licenses/cura-novnc && \
