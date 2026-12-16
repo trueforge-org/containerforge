@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=fclairamb/solidping versioning=semver
-  default = "0.69.2"
+  default = "0.70.0"
 }
 
 variable "LICENSE" {
