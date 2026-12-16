@@ -16,7 +16,7 @@ variable "BUILDX_VERSION" {
 
 variable "RUNNER_CONTAINER_HOOKS_VERSION" {
   // renovate: datasource=github-releases depName=actions/runner-container-hooks
-  default = "0.9.0"
+  default = "0.9.1"
 }
 
 variable "DOCKER_VERSION" {
