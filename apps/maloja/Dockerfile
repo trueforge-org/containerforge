@@ -1,4 +1,4 @@
-FROM oci.trueforge.org/containerforge/python:3.15
+FROM python:3.12@sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba
 
 ARG VERSION
 USER root
