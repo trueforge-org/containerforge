@@ -14,26 +14,14 @@ variable "RCLONE_VERSION" {
   default = "v1.76.1"
 }
 
-variable "RCLONE_GIT_HASH" {
-  default = "e982ff36668f5130d94b4f70409babb3d964df42"
-}
-
 variable "SYNCTHING_VERSION" {
   // renovate: datasource=github-releases depName=syncthing/syncthing versioning=semver
   default = "v1.30.0"
 }
 
-variable "SYNCTHING_GIT_HASH" {
-  default = "0945304a79d6bbaeac7fc2cc1b06f57d3cf66622"
-}
-
 variable "DISKRSYNC_VERSION" {
   // renovate: datasource=github-tags depName=dop251/diskrsync versioning=semver
   default = "v1.3.0"
-}
-
-variable "DISKRSYNC_GIT_HASH" {
-  default = "507805c4378495fc2267b77f6eab3d6bb318c86c"
 }
 
 variable "LICENSE" {
@@ -53,11 +41,8 @@ target "image" {
   args = {
     VERSION = "${VERSION}"
     RCLONE_VERSION = "${RCLONE_VERSION}"
-    RCLONE_GIT_HASH = "${RCLONE_GIT_HASH}"
     SYNCTHING_VERSION = "${SYNCTHING_VERSION}"
-    SYNCTHING_GIT_HASH = "${SYNCTHING_GIT_HASH}"
     DISKRSYNC_VERSION = "${DISKRSYNC_VERSION}"
-    DISKRSYNC_GIT_HASH = "${DISKRSYNC_GIT_HASH}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

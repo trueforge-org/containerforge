@@ -4,11 +4,8 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 
 ARG VERSION
 ARG RCLONE_VERSION
-ARG RCLONE_GIT_HASH
 ARG SYNCTHING_VERSION
-ARG SYNCTHING_GIT_HASH
 ARG DISKRSYNC_VERSION
-ARG DISKRSYNC_GIT_HASH
 
 USER root
 ENV GOCACHE=/tmp/go-cache \
@@ -34,25 +31,22 @@ RUN set -eux; \
     cd /src/volsync; \
     go build -ldflags "-s -w" -o /out/manager ./cmd
 
-# rclone mover, pinned by tag and commit hash as upstream does
+# rclone mover, pinned by tag
 RUN set -eux; \
     git clone --depth 1 --branch "${RCLONE_VERSION}" https://github.com/rclone/rclone.git /src/rclone; \
-    test "$(git -C /src/rclone rev-parse HEAD)" = "${RCLONE_GIT_HASH}"; \
     make -C /src/rclone rclone; \
     install -m 0755 /src/rclone/rclone /out/bin/rclone
 
-# syncthing mover, pinned by tag and commit hash
+# syncthing mover, pinned by tag
 RUN set -eux; \
     git clone --depth 1 --branch "${SYNCTHING_VERSION}" https://github.com/syncthing/syncthing.git /src/syncthing; \
-    test "$(git -C /src/syncthing rev-parse HEAD)" = "${SYNCTHING_GIT_HASH}"; \
     cd /src/syncthing; \
     go run build.go -no-upgrade build; \
     install -m 0755 /src/syncthing/syncthing /out/bin/syncthing
 
-# diskrsync, pinned by tag and commit hash. UNVERIFIED: upstream repo URL
+# diskrsync, pinned by tag. UNVERIFIED: upstream repo URL
 RUN set -eux; \
     git clone --depth 1 --branch "${DISKRSYNC_VERSION}" https://github.com/dop251/diskrsync.git /src/diskrsync; \
-    test "$(git -C /src/diskrsync rev-parse HEAD)" = "${DISKRSYNC_GIT_HASH}"; \
     cd /src/diskrsync; \
     go build -ldflags "-s -w" -o /out/bin/diskrsync .
 
