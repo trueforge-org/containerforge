@@ -6,11 +6,11 @@
 
 Downstream images that only ship `/defaults/autostart` need no change. They pick up the fix when they move to a kasmvnc 1.5.2 digest that contains it.
 
-Optional cleanups, expected from kasmvnc 1.5.2:
+Cleanups made in the same PR:
 
 | Downstream container | Change |
 | --- | --- |
-| `apps/freetube/start.sh` | Drop the block that seeds `/config/.config/openbox/autostart`, which openbox does not read. The base now seeds `/defaults/autostart` into `/config/openbox`. |
-| `apps/gridcoinwalletgui/start.sh` | Update the comment: the base seeds `/config/openbox/autostart`, not `/config/.config/openbox/autostart`. |
+| `apps/freetube/start.sh` | Dropped the block that seeds `/config/.config/openbox/autostart`, which openbox does not read. The base now seeds `/defaults/autostart` into `/config/openbox`. |
+| `apps/gridcoinwalletgui/start.sh`, `apps/gridcoinwalletgui/defaults/autostart` | Updated the comments: the base seeds `/config/openbox/autostart`, not `/config/.config/openbox/autostart`. |
 
 Users who edited `/config/.config/openbox/autostart` must move their changes to `/config/openbox/autostart`.
