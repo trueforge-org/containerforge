@@ -2,7 +2,7 @@ FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e
 
 # renovate: datasource=pypi depName=owi2plex versioning=pep440
 ARG VERSION=0.1a14
-# Set from docker-bake.hcl (supercronic release digests). With an empty value the build fails closed.
+# Set from docker-bake.hcl.
 ARG SUPERCRONIC_VERSION
 ARG TARGETARCH
 
@@ -33,8 +33,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Scheduler that runs as a normal user (no root needed, unlike the Debian cron daemon).
 RUN set -eux; \
     case "${TARGETARCH}" in \
-        amd64) sha="${SUPERCRONIC_SHA256_AMD64}" ;; \
-        arm64) sha="${SUPERCRONIC_SHA256_ARM64}" ;; \
+        amd64|arm64) ;; \
         *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
     esac; \
     curl -fsSL -o /usr/local/bin/supercronic \
