@@ -17,7 +17,20 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
         curl \
         git \
+        libasound2 \
+        libatk1.0-0 \
+        libatk-bridge2.0-0 \
+        libcups2 \
+        libdrm2 \
+        libgbm1 \
         libjemalloc2 \
+        libnss3 \
+        libpango-1.0-0 \
+        libxcomposite1 \
+        libxdamage1 \
+        libxfixes6 \
+        libxkbcommon0 \
+        libxrandr2 \
     && rm -rf /var/lib/apt/lists/*
 
 # Source is built from the tag tarball. The release has no binary assets and no published checksum.
@@ -38,7 +51,7 @@ RUN set -eux; \
     pnpm build; \
     if [ "${TARGETARCH}" = "amd64" ]; then \
         PLAYWRIGHT_BROWSERS_PATH=/app/node_modules/.cache/ms-playwright \
-            pnpm exec patchright install --with-deps chromium; \
+            pnpm exec patchright install chromium; \
     fi; \
     pnpm prune --prod; \
     rm -rf /tmp/*
