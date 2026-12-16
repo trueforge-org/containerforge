@@ -3,7 +3,7 @@
 ARG VERSION=3.5.1
 
 # Source stage: download the release tarball once.
-FROM ghcr.io/trueforge-org/python:3.14.8 AS source
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS source
 
 ARG VERSION
 
@@ -22,7 +22,7 @@ RUN set -eux; \
     rm -f /tmp/paperless.tar.xz
 
 # Runtime stage.
-FROM ghcr.io/trueforge-org/python:3.14.8
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 
