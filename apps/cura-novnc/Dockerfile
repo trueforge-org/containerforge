@@ -1,5 +1,5 @@
 
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:0b35ead29839c133f137afa4b40a085350399a7cb6819e7bfa32098f0470f1ca
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:bd54f54095a7157e9659590ffae8aaab365ec7699c2d324bca975b85cd55a184
 
 ARG VERSION
 ARG TARGETARCH
@@ -45,7 +45,7 @@ RUN echo "*** Installing Cura ${VERSION} ***" && \
     rm -rf /tmp/cura; \
   else \
     apt-get update && \
-    apt-get install -y --no-install-recommends cura=5.0.0-6build1 && \
+    apt-get install -y --no-install-recommends cura && \
     rm -rf /var/lib/apt/lists/*; \
   fi && \
   mkdir -p /usr/share/licenses/cura-novnc && \
