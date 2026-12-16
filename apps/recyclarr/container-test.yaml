@@ -9,4 +9,4 @@ filePaths:
 runners:
 - entrypoint: /app/recyclarr/recyclarr
   cmd: --version
-  expectedOutput: 8.8.1
+  expectedOutput: 9.1.0
