@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=AnalogJ/scrutiny versioning=semver
-  default = "0.10.0"
+  default = "0.11.0"
 }
 
 variable "LICENSE" {
