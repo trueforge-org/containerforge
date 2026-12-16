@@ -11,7 +11,7 @@ variable "VERSION" {
 
 // Exact apt package version from packages.redis.io (resolute, amd64 and arm64). Includes the "6:" epoch.
 variable "PACKAGE_VERSION" {
-  default = "6:8.12.0-1rl1~resolute1"
+  default = "6:8.12.2-1rl1~resolute1"
 }
 
 variable "LICENSE" {
