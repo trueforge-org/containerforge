@@ -4,14 +4,9 @@
 set -euo pipefail
 
 # create directory structure
+# the kasmvnc start script seeds /defaults/autostart into ${XDG_CONFIG_HOME}/openbox
 mkdir -p \
-    /config/.config/openbox \
     /config/.config \
     /tmp/.cache
-
-# seed the openbox autostart once, so a user edit survives restarts
-if [[ ! -s /config/.config/openbox/autostart ]]; then
-    cp /defaults/autostart /config/.config/openbox/autostart
-fi
 
 exec /usr/local/bin/kasmvnc-start.sh "$@"
