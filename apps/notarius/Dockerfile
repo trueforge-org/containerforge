@@ -1,8 +1,7 @@
-FROM ghcr.io/trueforge-org/java8:8@sha256:4814692f2ab36290683e26fbeddc8844548ff246ceba777c764b56b06e28ef4b
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 # set version label
 ARG VERSION
-# Tomcat 9.0.x runs on Java 8; the version is pinned in docker-bake.hcl
 ARG TOMCAT_VERSION
 ARG TARGETARCH
 USER root
