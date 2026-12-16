@@ -8,6 +8,6 @@ http:
 
 filePaths:
 - /app/etesync/manage.py
-- /app/static
+- /app/static/admin/css/base.css
 - /app/venv/bin/uvicorn
 - /usr/share/licenses/etesync/LICENSE
