@@ -144,7 +144,7 @@ ENV cosignVersion=3.1.6
 # renovate: datasource=github-releases depName=aquasecurity/trivy
 ENV trivyVersion=0.77.0
 # renovate: datasource=github-releases depName=koalaman/shellcheck
-ENV shellcheckVersion=0.11.0
+ENV shellcheckVersion=0.12.0
 
 ### Helm chart tools
 # renovate: datasource=github-releases depName=norwoodj/helm-docs
