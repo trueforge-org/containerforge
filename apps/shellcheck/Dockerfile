@@ -11,7 +11,7 @@ RUN \
     echo "**** download shellcheck binary ****" && \
     curl -L -o /tmp/shellcheck.tar.xz \
         https://github.com/koalaman/shellcheck/releases/download/v${VERSION}/shellcheck-v${VERSION}.linux.${TARGETARCH}.tar.xz && \
-    tar -xJf /tmp/shellcheck.tar.xz -C /usr/local/bin --strip-components=1 shellcheck-v0.11.0/shellcheck && \
+    tar -xJf /tmp/shellcheck.tar.xz -C /usr/local/bin --strip-components=1 shellcheck-v${VERSION}/shellcheck && \
     chmod +x /usr/local/bin/shellcheck && \
     chown -R apps:apps /app && chmod -R 755 /app
 
