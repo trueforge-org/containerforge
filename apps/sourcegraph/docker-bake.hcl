@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=docker.io/sourcegraph/server versioning=loose
-  default = "6.12.5040"
+  default = "00505_2018-09-28_bf9c8d4"
 }
 
 variable "LICENSE" {
