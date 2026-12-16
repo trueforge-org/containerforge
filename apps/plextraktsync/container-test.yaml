@@ -5,7 +5,7 @@ timeoutSeconds: 120
 runners:
 - entrypoint: /app/venv/bin/plextraktsync
   cmd: "--version"
-  expectedOutput: "0.35.23"
+  expectedOutput: "0.36.0"
 filePaths:
 - /start.sh
 - /usr/share/licenses/plextraktsync/LICENSE
