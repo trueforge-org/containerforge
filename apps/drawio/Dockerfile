@@ -1,5 +1,4 @@
-# UNVERIFIED: no digest for this java11 tag is in the repo yet. Pin the digest from the java11 build output before merge.
-FROM ghcr.io/trueforge-org/java11:11.0.29@sha256:d7d651a58f3e970d45f99a44564ab11af44385694cefcae807958aa699832e9d
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 ARG VERSION
 ARG TOMCAT_VERSION
@@ -46,6 +45,8 @@ ENV HOME=/config \
 
 USER apps
 COPY --chmod=0755 . /
+
+HEALTHCHECK CMD ["/healthcheck.sh"]
 
 EXPOSE 8080
 
