@@ -25,7 +25,7 @@ RUN add-apt-repository universe && \
         xmlstarlet \
     && \
     mkdir -p /app/bin && \
-    curl -fsSL "https://lidarr.servarr.com/v1/update/${LIDARR__UPDATE__BRANCH}/updatefile?version=${VERSION}&os=linux&runtime=netcore&arch=${TARGETARCH/amd64/x64}" \
+    curl -fsSL "https://github.com/Lidarr/Lidarr/releases/download/v${VERSION}/Lidarr.${LIDARR__UPDATE__BRANCH}.${VERSION}.linux-core-${TARGETARCH/amd64/x64}.tar.gz" \
         | tar xzf - -C /app/bin --strip-components=1 && \
     printf "UpdateMethod=docker\nBranch=%s\nPackageVersion=%s\nPackageAuthor=[%s](https://github.com/%s)\n" \
         "${LIDARR__UPDATE__BRANCH}" "${VERSION}" "${VENDOR}" "${VENDOR}" > /app/package_info && \
