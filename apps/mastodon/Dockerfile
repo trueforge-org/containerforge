@@ -33,7 +33,22 @@ RUN \
         libssl-dev \
         ruby-dev \
         libvips-dev \
-        libyaml-dev && \
+        libyaml-dev \
+        autoconf \
+        bison \
+        libreadline-dev \
+        zlib1g-dev \
+        libncurses5-dev \
+        libffi-dev \
+        libgdbm-dev \
+        libdb-dev && \
+    # Mastodon 5.0.2 requires Ruby 4.0.10 (Gemfile), but the ubuntu:26.04 base
+    # image only provides Ruby 3.3.8 via apt. Compile Ruby 4.0.10 so bundler is happy.
+    git clone --depth=1 https://github.com/rbenv/ruby-build.git /tmp/ruby-build && \
+    PREFIX=/usr/local /tmp/ruby-build/install.sh && \
+    ruby-build 4.0.10 /usr/local && \
+    rm -rf /tmp/ruby-build && \
+    ruby --version && \
     echo "**** install mastodon ****" && \
     mkdir -p /app/www && \
     (curl -fsL -o \
