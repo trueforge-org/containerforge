@@ -54,6 +54,8 @@ RUN \
     sed -i 's#"packageManager": "yarn@3[^"]*"#"packageManager": "yarn@4.5.3"#' package.json && \
     corepack prepare yarn@4.5.3 --activate && \
     export HOME=/tmp && \
+    git config --global core.autocrlf false && \
+    git config --global --add safe.directory /app/www && \
     yarn install && \
     gem install foreman && \
     RUBY=$(ruby -e 'print RUBY_VERSION') && \
