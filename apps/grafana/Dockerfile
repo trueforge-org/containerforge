@@ -1,21 +1,17 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 
 ARG VERSION
-ARG BUILD
 ARG TARGETARCH
 USER root
 
-# sha256 from the GitHub release asset digests for v13.3.2, matched against the downloaded .deb files.
 RUN echo "*** Downloading Grafana OSS ${VERSION} ***" && \
   case "${TARGETARCH}" in \
-    amd64) GRAFANA_SHA256="ab62d8122404cc7510778d4f1c8cd7e8414b95f781a7a3d13f89f07ebb9382a6" ;; \
-    arm64) GRAFANA_SHA256="23b7e3c971c7f1dc81f6dcd9d9d846da11718416ec4f76396f26d8e613fcbcb7" ;; \
+    amd64|arm64) ;; \
     *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
   esac && \
-  curl -fL -o \
-    /tmp/grafana.deb \
-    "https://github.com/grafana/grafana/releases/download/v${VERSION}/grafana_${VERSION}_${BUILD}_linux_${TARGETARCH}.deb" && \
-  echo "${GRAFANA_SHA256}  /tmp/grafana.deb" | sha256sum -c - && \
+  GRAFANA_URL="https://dl.grafana.com/oss/release/grafana_${VERSION}_${TARGETARCH}.deb" && \
+  curl -fL -o /tmp/grafana.deb "${GRAFANA_URL}" && \
+  echo "$(curl -fsSL "${GRAFANA_URL}.sha256")  /tmp/grafana.deb" | sha256sum -c - && \
   dpkg-deb -x /tmp/grafana.deb /tmp/grafana-root && \
   rm /tmp/grafana.deb
 

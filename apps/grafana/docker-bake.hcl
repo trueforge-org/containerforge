@@ -6,12 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=grafana/grafana versioning=semver
-  default = "13.3.2"
-}
-
-variable "BUILD" {
-  // UNVERIFIED: build number is part of the .deb file name. Update together with VERSION.
-  default = "44555861735"
+  default = "13.4.0"
 }
 
 variable "LICENSE" {
@@ -31,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    BUILD = "${BUILD}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
