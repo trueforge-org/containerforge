@@ -9,11 +9,6 @@ variable "VERSION" {
   default = "13.4.0"
 }
 
-variable "BUILD" {
-  // UNVERIFIED: build number is part of the .deb file name. Update together with VERSION.
-  default = "44555861735"
-}
-
 variable "LICENSE" {
   // AGPL-3.0 for the OSS build (LICENSE on main). Confirm -only or -or-later against the LICENSE text.
   default = "AGPL-3.0-only"
@@ -31,7 +26,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    BUILD = "${BUILD}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
