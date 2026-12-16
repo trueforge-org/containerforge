@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=tileserver-gl
-  default = "5.7.0"
+  default = "5.8.0"
 }
 
 variable "LICENSE" {
