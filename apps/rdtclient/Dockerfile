@@ -9,15 +9,22 @@ USER root
 ENV \
   HOME=/config \
   XDG_CONFIG_HOME=/config/xdg \
+  DOTNET_ROOT=/usr/share/dotnet \
   ASPNETCORE_URLS=http://0.0.0.0:6500
 
-RUN echo "*** Installing ASP.NET Core runtime and unzip ***" && \
+RUN echo "*** Installing unzip ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    aspnetcore-runtime-10.0 \
     unzip && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
+
+# Ubuntu ships no .NET 11 packages, so the ASP.NET Core 11.0 runtime comes from Microsoft's installer.
+RUN echo "*** Installing ASP.NET Core 11.0 runtime ***" && \
+  curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
+  bash /tmp/dotnet-install.sh --channel 11.0 --runtime aspnetcore --install-dir /usr/share/dotnet && \
+  ln -s /usr/share/dotnet/dotnet /usr/local/bin/dotnet && \
+  rm -f /tmp/dotnet-install.sh
 
 # Upstream publishes no checksum for this asset.
 # UNVERIFIED: the sha256 below must be self-computed from the first download and pinned before merge.
