@@ -42,6 +42,8 @@ RUN \
 USER apps
 COPY --chmod=0755 . /
 
+HEALTHCHECK CMD ["/healthcheck.sh"]
+
 EXPOSE 8080
 
 VOLUME /config
