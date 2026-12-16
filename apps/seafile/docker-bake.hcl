@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-tags depName=haiwen/seafile-server versioning=loose extractVersion=^v(?<version>\d+\.\d+\.\d+)-server$
-  default = "14.0.11"
+  // renovate: datasource=docker depName=docker.io/seafileltd/seafile-mc versioning=semver
+  default = "14.0.12"
 }
 
 variable "LICENSE" {
