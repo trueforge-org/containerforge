@@ -1,15 +1,14 @@
 #!/usr/bin/env bash
 
 # default file copies first run
-if [[ ! -f /config/.config/openbox/autostart ]]; then
-  mkdir -p /config/.config/openbox
-  cp /defaults/autostart /config/.config/openbox/autostart
-  chown -R apps:apps /config/.config/openbox
+# openbox reads its autostart and menu from ${XDG_CONFIG_HOME}/openbox (XDG_CONFIG_HOME is /config in the base image)
+OPENBOX_DIR="${XDG_CONFIG_HOME:-${HOME}/.config}/openbox"
+mkdir -p "${OPENBOX_DIR}"
+if [[ ! -f "${OPENBOX_DIR}/autostart" ]]; then
+  cp /defaults/autostart "${OPENBOX_DIR}/autostart"
 fi
-if [[ ! -f /config/.config/openbox/menu.xml ]]; then
-  mkdir -p /config/.config/openbox
-  cp /defaults/menu.xml /config/.config/openbox/menu.xml
-  chown -R apps:apps /config/.config
+if [[ ! -f "${OPENBOX_DIR}/menu.xml" ]]; then
+  cp /defaults/menu.xml "${OPENBOX_DIR}/menu.xml"
 fi
 
 # XDG Home
