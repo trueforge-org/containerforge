@@ -6,13 +6,13 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=ronivay/xen-orchestra versioning=loose
-  default = "5.214.1"
+  default = "5.215.0"
 }
 
-// Commit of vatesfr/xen-orchestra that matches VERSION. 810e342d is the newest commit whose packages/xo-server reports 5.214.1.
+// Commit of vatesfr/xen-orchestra that matches VERSION. 8ff7d4e1 is the commit that sets packages/xo-server to 5.215.0.
 // Renovate does not bump this. Update it by hand with VERSION.
 variable "XO_REF" {
-  default = "810e342df2f5ebffbec53408b11344c12f2f5fab"
+  default = "8ff7d4e190ca07a96aa4409615c66a9cd96e935b"
 }
 
 // UNVERIFIED: copied from apps/valkey, not checked against ubuntu 26.04 for this image.
