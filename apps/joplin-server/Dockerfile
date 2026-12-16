@@ -54,6 +54,8 @@ ENV NODE_ENV=production
 USER apps
 COPY --chmod=0755 . /
 
+CMD ["/start.sh"]
+
 EXPOSE 22300
 
 VOLUME /config
