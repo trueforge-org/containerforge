@@ -24,7 +24,7 @@ RUN echo "*** Installing FreeCAD ${VERSION} ***" && \
     *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
   esac && \
   curl -fL -o /tmp/FreeCAD.AppImage \
-    "https://github.com/FreeCAD/FreeCAD/releases/download/${VERSION}/FreeCAD_${VERSION}-Linux-${FC_ARCH}-py311.AppImage" && \
+    "https://github.com/FreeCAD/FreeCAD/releases/download/${VERSION}/FreeCAD_${VERSION}-Linux-${FC_ARCH}.AppImage" && \
   chmod +x /tmp/FreeCAD.AppImage && \
   cd /tmp && /tmp/FreeCAD.AppImage --appimage-extract > /dev/null && \
   rm -rf /app/freecad && \
