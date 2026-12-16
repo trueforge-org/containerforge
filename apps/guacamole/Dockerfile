@@ -33,11 +33,17 @@ RUN \
   curl -fL -o \
     /usr/share/licenses/guacamole/LICENSE \
     "https://raw.githubusercontent.com/apache/guacamole-client/${VERSION}/LICENSE" && \
+  echo "**** install guacamole extensions ****" && \
+  mkdir -p /app/guacamole/lib /app/guacamole/extensions && \
+  curl -fL -o \
+    /app/guacamole/lib/postgresql.jar \
+    "https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.2/postgresql-42.7.2.jar" && \
+  curl -fL -o \
+    /app/guacamole/extensions/guacamole-auth-jdbc-postgresql.jar \
+    "https://dlcdn.apache.org/guacamole/${VERSION}/binary/guacamole-auth-jdbc-postgresql-${VERSION}.jar" && \
   echo "**** cleanup ****" && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/* /tmp/*
-
-# TODO: the PostgreSQL JDBC driver (42.7.2, upstream bundles it) and the guacamole-auth-jdbc-postgresql extension are not added. Their download URLs are not in the facts yet.
 
 USER apps
 COPY --chmod=0755 . /
