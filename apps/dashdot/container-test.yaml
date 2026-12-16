@@ -9,4 +9,4 @@ http:
   path: /
 filePaths:
 - /app/dashdot/server/dist/index.cjs
-- /app/dashdot/view/dist
+- /app/dashdot/view/dist/index.html
