@@ -1,6 +1,6 @@
 
 
-FROM ghcr.io/trueforge-org/devcontainer:4.3.0@sha256:94eaa4040efe01f6d55c64167abeb9e8e5d7d633911d94daf9de9e8f151e6fc2
+FROM ghcr.io/trueforge-org/devcontainer:4.3.0@sha256:5b3ae1bfa6dab18867dddd20213254b29f800fcbdb3abd11bb01c724d7ce4c0b
 
 USER root
 
