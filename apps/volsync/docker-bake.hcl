@@ -16,7 +16,7 @@ variable "RCLONE_VERSION" {
 
 variable "SYNCTHING_VERSION" {
   // renovate: datasource=github-releases depName=syncthing/syncthing versioning=semver
-  default = "v1.30.0"
+  default = "v2.2.0"
 }
 
 variable "DISKRSYNC_VERSION" {
