@@ -1,6 +1,6 @@
 
 # UNVERIFIED digest: the kasmvnc 1.5.2 digest is not read for this app. The obs-ndi plan lists one for the same tag, check it before pinning.
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:0b35ead29839c133f137afa4b40a085350399a7cb6819e7bfa32098f0470f1ca
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:bd54f54095a7157e9659590ffae8aaab365ec7699c2d324bca975b85cd55a184
 
 ARG VERSION
 ARG TARGETARCH
