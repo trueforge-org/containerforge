@@ -36,11 +36,14 @@ RUN \
   echo "**** install guacamole extensions ****" && \
   mkdir -p /app/guacamole/lib /app/guacamole/extensions && \
   curl -fL -o \
+    /tmp/auth-jdbc.tar.gz \
+    "https://dlcdn.apache.org/guacamole/${VERSION}/binary/guacamole-auth-jdbc-${VERSION}.tar.gz" && \
+  tar -xzf /tmp/auth-jdbc.tar.gz -C /tmp --strip-components=1 && \
+  cp /tmp/postgresql/guacamole-auth-jdbc-postgresql-${VERSION}.jar \
+    /app/guacamole/extensions/guacamole-auth-jdbc-postgresql.jar && \
+  curl -fL -o \
     /app/guacamole/lib/postgresql.jar \
     "https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.2/postgresql-42.7.2.jar" && \
-  curl -fL -o \
-    /app/guacamole/extensions/guacamole-auth-jdbc-postgresql.jar \
-    "https://dlcdn.apache.org/guacamole/${VERSION}/binary/guacamole-auth-jdbc-postgresql-${VERSION}.jar" && \
   echo "**** cleanup ****" && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/* /tmp/*
