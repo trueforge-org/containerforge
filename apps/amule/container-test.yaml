@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# amule ships amuled, amulecmd and amuleapi; amuleweb (port 4711) is not in the
+# release tarball, so port 4711 never opens and is not probed here.
+# UDP ports 4665/4672 are opened by amuled but cannot be probed as TCP; they are
+# listed in settings.yaml and exercised by amuled at runtime.
+timeoutSeconds: 60
+tcp:
+- port: '4662'
+- port: '4712'
+filePaths:
+- /start.sh
+- /usr/local/bin/amuled
+- /usr/local/bin/amulecmd
+- /usr/local/bin/amuleapi

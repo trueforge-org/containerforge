@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=@strapi/strapi versioning=semver
-  default = "5.66.0"
+  default = "5.67.0"
 }
 
 variable "LICENSE" {

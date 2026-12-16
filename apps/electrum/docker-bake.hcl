@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=spesmilo/electrum versioning=loose
-  default = "4.8.4"
+  default = "4.9.0"
 }
 
 variable "LICENSE" {

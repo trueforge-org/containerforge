@@ -5,9 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // Upstream is archived (2026-09-01) and gets no further releases; Renovate will not find updates.
-  // renovate: datasource=github-releases depName=filebrowser/filebrowser extractVersion=^v(?<version>.+)$ versioning=semver
-  default = "2.63.23"
+  // renovate: datasource=github-releases depName=gtsteffaniak/filebrowser extractVersion=^v(?<version>[0-9.]+)-stable$ versioning=semver
+  default = "2.1.0"
 }
 
 variable "LICENSE" {
@@ -15,7 +14,7 @@ variable "LICENSE" {
 }
 
 variable "SOURCE" {
-  default = "https://github.com/filebrowser/filebrowser"
+  default = "https://github.com/gtsteffaniak/filebrowser"
 }
 
 group "default" {

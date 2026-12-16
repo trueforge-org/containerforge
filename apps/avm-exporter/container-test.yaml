@@ -9,4 +9,4 @@ runners:
 - entrypoint: test -f /app/venv/bin/python
 - entrypoint: test -f /defaults/config.example.yaml
 - entrypoint: /app/venv/bin/python -m fritzexporter --version
-  expectedOutput: "4.0.3"
+  expectedOutput: "4.1.0"

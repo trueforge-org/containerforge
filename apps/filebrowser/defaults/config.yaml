@@ -1,0 +1,16 @@
+http:
+  port: 8080
+  listen: "0.0.0.0"
+  baseURL: "/"
+server:
+  database:
+    path: /config/filebrowser.sqlite
+  cacheDir: /tmp/filebrowser
+  sources:
+    - path: /data
+      config:
+        defaultEnabled: true
+auth:
+  methods:
+    password:
+      enabled: true

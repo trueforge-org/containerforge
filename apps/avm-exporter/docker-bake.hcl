@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=fritz-exporter
-  default = "4.0.3"
+  default = "4.1.0"
 }
 
 variable "LICENSE" {

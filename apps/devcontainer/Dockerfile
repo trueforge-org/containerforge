@@ -1,5 +1,5 @@
 # hadolint ignore=DL3007
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 ARG TARGETARCH
@@ -148,7 +148,7 @@ ENV shellcheckVersion=0.11.0
 
 ### Helm chart tools
 # renovate: datasource=github-releases depName=norwoodj/helm-docs
-ENV helmDocsVersion=1.15.1
+ENV helmDocsVersion=1.16.0
 # renovate: datasource=github-releases depName=databus23/helm-diff
 ENV helmDiffVersion=3.15.16
 # renovate: datasource=github-releases depName=helm-unittest/helm-unittest
@@ -392,7 +392,7 @@ RUN krew install pv-mounter \
 # The server is only used as an installer here, the editor still downloads its own server into the shared /vscode volume.
 # Extension versions are not pinned, as Renovate has no Marketplace datasource.
 # renovate: datasource=github-releases depName=microsoft/vscode
-ENV vscodeVersion=1.150.0
+ENV vscodeVersion=1.151.0
 RUN set -eux; \
     arch="${TARGETARCH/amd64/x64}"; \
     meta="$(curl -fsSL "https://update.code.visualstudio.com/api/versions/${vscodeVersion}/server-linux-${arch}/stable")"; \

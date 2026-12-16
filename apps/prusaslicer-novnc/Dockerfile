@@ -1,6 +1,6 @@
 # UNVERIFIED: base tag and digest copied from the openaudible plan (ghcr.io manifest read 2026-11-24); re-check before building.
 # Inherits KasmVNC (openbox, 3000/3001, /config as HOME) from apps/kasmvnc, which owns /start.sh.
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:1231d42b0d4185c21547af4294425a36d62c0be0112adc193c82b0a3eb38a79a
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:18f6b6d26b0cbdda4757c64767cac4e6091e11df303d2b5632458ccc6f6532ea
 
 ARG VERSION
 ARG PACKAGE_VERSION

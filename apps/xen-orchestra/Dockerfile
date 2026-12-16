@@ -1,6 +1,6 @@
 # hadolint ignore=DL3007
 # UNVERIFIED: build stage. The whole monorepo build (yarn 1 + turbo) has not been run.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 ARG XO_REF
@@ -69,7 +69,7 @@ RUN cd /app/xen-orchestra/packages && \
 
 # ---------------------------------------------------------------------------
 # UNVERIFIED: valkey replaces the redis-server of the upstream image. Package availability on 26.04 is not checked.
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 ARG VALKEY_PACKAGE_VERSION

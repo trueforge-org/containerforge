@@ -7,14 +7,14 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 | Status | Count |
 | --- | --- |
 | new | 0 |
-| merged | 33 |
+| merged | 40 |
 | success - Issue | 0 |
-| success - Verified | 0 |
-| success - Weak | 0 |
+| success - Verified | 1 |
+| success - Weak | 1 |
 | closed (duplicate) | 0 |
 | closed (not merged) | 0 |
 | retry | 0 |
-| failed - build | 37 |
+| failed - build | 27 |
 | failed - lint | 0 |
 | failed - plan | 0 |
 | failed - transient | 0 |
@@ -51,7 +51,7 @@ Generated from `gh pr list --state open`, limited to PRs whose branch starts wit
 - **failed - unclear:** The logs do not show the cause of the failure.
 - **still going:** The PR is still in progress, or its CI is still running.
 - Verdicts come from reading each app's `container-test.yaml` and CI test-job logs.
-- Rows in the `failed - *` sections use this format: `- #<pr> <app> (head <short-sha>) — failing: <failed checks> — <first error line>`.
+- Rows in the `failed - *` sections use this format: `- #<pr> <app> — failing: <failed checks> — <first error line>`.
 - Keep the counts in the table at the top equal to the number of rows in each section.
 
 ## Fix loop
@@ -255,6 +255,14 @@ All PRs below were squash-merged after their CI status was checked.
 | PR | App | Verdict | Notes |
 | --- | --- | --- | --- |
 
+| #6363 | anope | Merged. CI checked at merge; verdict carried over. |
+| #6370 | bwapp | Merged. CI checked at merge; verdict carried over. |
+| #6373 | cstrike1-6 | Merged. CI checked at merge; verdict carried over. |
+| #6364 | amule | Merged. CI checked at merge; verdict carried over. |
+| #6365 | anonaddy | Merged. CI checked at merge; verdict carried over. |
+| #6366 | alienswarm-reactivedrop | Merged. CI checked at merge; verdict carried over. |
+| #6367 | arma3 | Merged. CI checked at merge; verdict carried over. |
+| #6368 | auto-yt-dl | Merged. CI checked at merge; verdict carried over. |
 | #6389 | gaps | Merged. CI checked at merge; verdict carried over. |
 | #6390 | gravity | Merged. CI checked at merge; verdict carried over. |
 | #6391 | hoobs | Merged. CI checked at merge; verdict carried over. |
@@ -263,16 +271,22 @@ All PRs below were squash-merged after their CI status was checked.
 | #6396 | meshroom | Merged. CI checked at merge; verdict carried over. |
 | #6398 | local-ai | Merged. CI checked at merge; verdict carried over. |
 | #6400 | makemkv | Merged. CI checked at merge; verdict carried over. |
+| #6401 | maloja | Merged. CI checked at merge; verdict carried over. |
 | #6403 | notea | Merged. CI checked at merge; verdict carried over. |
 | #6404 | navidrome | Merged. CI checked at merge; verdict carried over. |
+| #6406 | peppermint | Merged. CI checked at merge; verdict carried over. |
+| #6407 | plexanisync | Merged. CI checked at merge; verdict carried over. |
+| #6408 | plex-utills | Merged. CI checked at merge; verdict carried over. |
 | #6410 | profilarr | Merged. CI checked at merge; verdict carried over. |
 | #6411 | poznote | Merged. CI checked at merge; verdict carried over. |
+| #6412 | protonmail-bridge | Merged. CI checked at merge; verdict carried over. |
 | #6413 | quake3 | Merged. CI checked at merge; verdict carried over. |
 | #6414 | rapidphotodownloader | Merged. CI checked at merge; verdict carried over. |
 | #6415 | qwantify | Merged. CI checked at merge; verdict carried over. |
 | #6416 | remotely | Merged. CI checked at merge; verdict carried over. |
 | #6418 | series-troxide | Merged. CI checked at merge; verdict carried over. |
 | #6419 | sia-daemon | Merged. CI checked at merge; verdict carried over. |
+| #6420 | snapshot-controller | Merged. CI checked at merge; verdict carried over. |
 | #6422 | sourcegraph | Merged. CI checked at merge; verdict carried over. |
 | #6424 | strapi | Merged. CI checked at merge; verdict carried over. |
 | #6425 | tandoor-recipes | Merged. CI checked at merge; verdict carried over. |
@@ -281,13 +295,6 @@ All PRs below were squash-merged after their CI status was checked.
 | #6428 | tdarr | Merged. CI checked at merge; verdict carried over. |
 | #6429 | trilium-notes | Merged. CI checked at merge; verdict carried over. |
 | #6432 | wallos | Merged. CI checked at merge; verdict carried over. |
-| #6368 | auto-yt-dl | Merged. CI checked at merge; verdict carried over. |
-| #6401 | maloja | Merged. CI checked at merge; verdict carried over. |
-| #6406 | peppermint | Merged. CI checked at merge; verdict carried over. |
-| #6407 | plexanisync | Merged. CI checked at merge; verdict carried over. |
-| #6408 | plex-utills | Merged. CI checked at merge; verdict carried over. |
-| #6412 | protonmail-bridge | Merged. CI checked at merge; verdict carried over. |
-| #6420 | snapshot-controller | Merged. CI checked at merge; verdict carried over. |
 
 ## success - Issue
 
@@ -295,7 +302,6 @@ Open PRs whose Test jobs pass, while the logs or config show a clearly broken th
 
 | PR | App | Notes |
 | --- | --- | --- |
-
 ## success - Verified
 
 Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour, with no app error in the logs.
@@ -303,12 +309,15 @@ Open PRs whose Test jobs pass and whose checks exercise the app's real behaviour
 | PR | App | Notes |
 | --- | --- | --- |
 
+| #6380 | domoticz | CI green (Build amd64+arm64, Test amd64+arm64 pass), verified container-test.yaml by hand: container healthy, HTTP 200 on /, TCP 8080 open, filePaths /app/domoticz and /app/www/index.html exist (2026-12-15). PR marked ready for review. |
+
 ## success - Weak
 
 Open PRs whose Test jobs pass, but whose checks only show a port, a file, an import, a version or a guard exit code. They do not show the software works.
 
 | PR | App | Notes |
 | --- | --- | --- |
+| #6379 | docker | CI green after fix (switched rootless→rootful dockerd, /run symlinked to /tmp/run, iptables/bridge disabled, skip-container-tests dropped), verified container-test.yaml locally: container healthy on --read-only with empty /config, dockerd serves tcp://0.0.0.0:2376, dockerd --version exits 0 (2026-12-15). PR marked ready for review. |
 
 ## closed (duplicate)
 
@@ -335,43 +344,33 @@ A fix has been pushed, or the failure needs a CI rerun before it can be judged. 
 
 The image build fails in CI, so no tests run.
 
-- #6363 | anope | CI failing — build — build error in CI (2026-12-15).
-- #6364 | amule | CI failing — build — build error in CI (2026-12-15).
-- #6365 | anonaddy | CI failing — build — build error in CI (2026-12-15).
-- #6366 | alienswarm-reactivedrop | CI failing — build — build error in CI (2026-12-15).
-- #6367 | arma3 | CI failing — build — build error in CI (2026-12-15).
-- #6369 | cadquery-server | CI failing — build — build error in CI (2026-12-15).
-- #6370 | bwapp | CI failing — build — build error in CI (2026-12-15).
-- #6371 | colonysurvival | CI failing — build — build error in CI (2026-12-15).
-- #6372 | cannery | CI failing — build — build error in CI (2026-12-15).
-- #6373 | cstrike1-6 | CI failing — build — build error in CI (2026-12-15).
-- #6374 | csi-addons-controller | CI failing — build — build error in CI (2026-12-15).
-- #6375 | damselfly | CI failing — build — build error in CI (2026-12-15).
-- #6376 | clamav | CI failing — build — build error in CI (2026-12-15).
-- #6377 | dashdot | CI failing — build — build error in CI (2026-12-15).
-- #6378 | deconz | CI failing — build — build error in CI (2026-12-15).
-- #6379 | docker | CI failing — build — build error in CI (2026-12-15).
-- #6380 | domoticz | CI failing — build — build error in CI (2026-12-15).
-- #6381 | double-take | CI failing — build — build error in CI (2026-12-15).
-- #6382 | ffmpeg | CI failing — build — build error in CI (2026-12-15).
-- #6383 | etesync | CI failing — build — build error in CI (2026-12-15).
-- #6384 | firefox | CI failing — build — build error in CI (2026-12-15).
-- #6385 | flexo | CI failing — build — build error in CI (2026-12-15).
-- #6386 | flowise | CI failing — build — build error in CI (2026-12-15).
-- #6387 | freetube | CI failing — build — build error in CI (2026-12-15).
-- #6388 | frigate | CI failing — build — build error in CI (2026-12-15).
-- #6392 | joplin-server | CI failing — build — build error in CI (2026-12-15).
-- #6395 | linkwarden | CI failing — build — build error in CI (2026-12-15).
-- #6397 | lyrion-music-server | CI failing — build — build error in CI (2026-12-15).
-- #6399 | manyfold | CI failing — build — build error in CI (2026-12-15).
-- #6402 | meshroom | CI failing — build — build error in CI (2026-12-15).
-- #6405 | papermerge | CI failing — build — build error in CI (2026-12-15).
-- #6409 | pocket-id | CI failing — build — build error in CI (2026-12-15).
-- #6417 | sd-webui | CI failing — build — build error in CI (2026-12-15).
-- #6421 | stackedit | CI failing — build — build error in CI (2026-12-15).
-- #6423 | steamos | CI failing — build — build error in CI (2026-12-15).
-- #6430 | truecommand | CI failing — build — build error in CI (2026-12-15).
-- #6431 | tubesync | CI failing — build — build error in CI (2026-12-15).
+- #6369 cadquery-server — failing: build — build error in CI (2026-12-15).
+- #6371 colonysurvival — failing: build — build error in CI (2026-12-15).
+- #6372 cannery — failing: build — build error in CI (2026-12-15).
+- #6375 damselfly — failing: build — build error in CI (2026-12-15).
+- #6376 clamav — failing: build — build error in CI (2026-12-15).
+- #6377 dashdot — failing: build — build error in CI (2026-12-15).
+- #6378 deconz — failing: build — build error in CI (2026-12-15).
+- #6381 double-take — failing: build — build error in CI (2026-12-15).
+- #6382 ffmpeg — failing: build — build error in CI (2026-12-15).
+- #6383 etesync — failing: build — build error in CI (2026-12-15).
+- #6384 firefox — failing: build — build error in CI (2026-12-15).
+- #6385 flexo — failing: build — build error in CI (2026-12-15).
+- #6386 flowise — failing: build — build error in CI (2026-12-15).
+- #6387 freetube — failing: build — build error in CI (2026-12-15).
+- #6388 frigate — failing: build — build error in CI (2026-12-15).
+- #6392 joplin-server — failing: build — build error in CI (2026-12-15).
+- #6395 linkwarden — failing: build — build error in CI (2026-12-15).
+- #6397 lyrion-music-server — failing: build — build error in CI (2026-12-15).
+- #6399 manyfold — failing: build — build error in CI (2026-12-15).
+- #6402 meshroom — failing: build — build error in CI (2026-12-15).
+- #6405 papermerge — failing: build — build error in CI (2026-12-15).
+- #6409 pocket-id — failing: build — build error in CI (2026-12-15).
+- #6417 sd-webui — failing: build — build error in CI (2026-12-15).
+- #6421 stackedit — failing: build — build error in CI (2026-12-15).
+- #6423 steamos — failing: build — build error in CI (2026-12-15).
+- #6430 truecommand — failing: build — build error in CI (2026-12-15).
+- #6431 tubesync — failing: build — build error in CI (2026-12-15).
 
 ## failed - lint
 
@@ -404,3 +403,5 @@ The logs do not show the cause of the failure.
 ## Still going
 
 The PR is still in progress, or its CI is still running.
+
+| #6374 | csi-addons-controller — CI pending (2026-12-15).

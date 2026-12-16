@@ -4,8 +4,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
 
 ARG VERSION
-# luarvique/openwebrx has no release tags for the app version: pin the commit that sets owrx/version.py to VERSION.
-ARG OPENWEBRX_COMMIT=e831e01cd5621a3f7c4a8bb1b344c048dc78c827
 ARG CSDR_VERSION=0.18.45
 ARG PYCSDR_VERSION=0.18.45
 ARG OWRX_CONNECTOR_VERSION=0.6.5
@@ -45,7 +43,7 @@ RUN \
   fetch csdr "https://github.com/luarvique/csdr/archive/refs/tags/${CSDR_VERSION}.tar.gz" && \
   fetch pycsdr "https://github.com/luarvique/pycsdr/archive/refs/tags/${PYCSDR_VERSION}.tar.gz" && \
   fetch owrx_connector "https://github.com/luarvique/owrx_connector/archive/refs/tags/${OWRX_CONNECTOR_VERSION}.tar.gz" && \
-  fetch openwebrx "https://github.com/luarvique/openwebrx/archive/${OPENWEBRX_COMMIT}.tar.gz" && \
+  fetch openwebrx "https://github.com/luarvique/openwebrx/archive/refs/tags/${VERSION}.tar.gz" && \
   grep -q "\"${VERSION}\"" /tmp/src/openwebrx/owrx/version.py && \
   echo "**** csdr ****" && \
   cmake -S /tmp/src/csdr -B /tmp/build/csdr -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local && \

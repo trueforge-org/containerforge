@@ -14,7 +14,6 @@ variable "SUPERCRONIC_VERSION" {
   default = "v0.2.52"
 }
 
-// sha256 of supercronic-linux-<arch> for SUPERCRONIC_VERSION, equal to the digests GitHub reports for the release assets.
 variable "LICENSE" {
   default = "MPL-2.0"
 }

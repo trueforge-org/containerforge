@@ -2,7 +2,7 @@
 # Build stage: Python backend venv and Nuxt web frontend.
 # Baserow requires Python ==3.14.*, so the backend venv uses a uv-managed CPython 3.14 (it ships Python.h for
 # sdist-only wheels such as netifaces) installed under /app/baserow/python and copied to the runtime stage.
-FROM ghcr.io/trueforge-org/python:3.15.2 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
 USER root
@@ -15,7 +15,7 @@ ENV \
   HOME=/tmp
 
 # uv is not in the python base, so it is copied from the same pinned image flexget uses.
-COPY --from=ghcr.io/astral-sh/uv:0.13.15@sha256:9e1afff0fa28872489c48436636abdb8b81f1a7cb4ad2052e73cb28b834f0027 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.16@sha256:492bbd8e3e2c99944a4c1d7b27710e89394d969552b744997797029223094c09 /uv /uvx /bin/
 
 # UNVERIFIED: the install commands below are a sketch. Check deploy/all-in-one and backend/docker at the tag for the exact
 # uv and yarn steps.
@@ -35,7 +35,7 @@ RUN echo "*** Building Baserow ${VERSION} ***" && \
 
 # Runtime stage. Caddy comes from the sibling caddy image (binary at /app/caddy there).
 # UNVERIFIED: no digest pinned for the caddy image. Pin it before merging.
-FROM ghcr.io/trueforge-org/python:3.15.2
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
 USER root

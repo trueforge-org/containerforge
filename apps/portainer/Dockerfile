@@ -7,17 +7,19 @@ ARG TARGETARCH
 USER root
 WORKDIR /app
 
-# Download the release tarball and check it against the per-arch SHA-256 from the release checksum file.
+# Download the release tarball and check it against the checksum file from the same release.
 # Only amd64 and arm64 are in scope.
 RUN case "${TARGETARCH}" in \
-        amd64) sha256="785524df829f847f55126baab67bf554dbf3413efd29ea7a643c4f57a655c1dc" ;; \
-        arm64) sha256="73e3478f386e06fb6ce85fc4d0c031247752bf82acbdf59564cd57eea2bb7461" ;; \
+        amd64|arm64) ;; \
         *) echo "unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
-    && curl -fsSL -o /tmp/portainer.tar.gz "https://github.com/portainer/portainer/releases/download/${VERSION}/portainer-${VERSION}-linux-${TARGETARCH}.tar.gz" \
-    && echo "${sha256}  /tmp/portainer.tar.gz" | sha256sum -c - \
-    && tar -xzf /tmp/portainer.tar.gz -C /app --strip-components=1 \
-    && rm -f /tmp/portainer.tar.gz \
+    && asset="portainer-${VERSION}-linux-${TARGETARCH}" \
+    && cd /tmp \
+    && curl -fsSL -o "${asset}.tar.gz" "https://github.com/portainer/portainer/releases/download/${VERSION}/${asset}.tar.gz" \
+    && curl -fsSL -o "${asset}-checksum.txt" "https://github.com/portainer/portainer/releases/download/${VERSION}/${asset}-checksum.txt" \
+    && sha256sum -c "${asset}-checksum.txt" \
+    && tar -xzf "${asset}.tar.gz" -C /app --strip-components=1 \
+    && rm -f "${asset}.tar.gz" "${asset}-checksum.txt" \
     && chown -R root:root /app \
     && chmod -R 755 /app \
     && rm -rf /var/lib/apt/lists/* /tmp/*
