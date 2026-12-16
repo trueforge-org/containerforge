@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=bookorbit/bookorbit versioning=semver
-  default = "v3.12.0"
+  default = "v3.13.0"
 }
 
 variable "LICENSE" {
