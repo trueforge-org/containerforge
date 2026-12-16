@@ -368,7 +368,7 @@ ENV fisherVersion=4.4.8
 # renovate: datasource=github-releases depName=edc/bass versioning=loose
 ENV bassVersion=v1.0
 # renovate: datasource=github-releases depName=jorgebucaran/autopair.fish
-ENV autopairVersion=1.0.4
+ENV autopairVersion=2.1.0
 # renovate: datasource=github-tags depName=nickeb96/puffer-fish
 ENV pufferFishVersion=v1.1.0
 # renovate: datasource=github-releases depName=PatrickF1/fzf.fish versioning=loose
