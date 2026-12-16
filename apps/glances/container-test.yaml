@@ -2,6 +2,6 @@
 
 http:
 - port: '61208'
-  path: /api/4/status
+  path: /status
 filePaths:
 - /app/venv/bin/glances
