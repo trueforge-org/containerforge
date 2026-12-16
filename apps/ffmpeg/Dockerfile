@@ -11,7 +11,7 @@ ENV \
   DEBIAN_FRONTEND="noninteractive" \
   MAKEFLAGS="-j4" \
   CMAKE_POLICY_VERSION_MINIMUM="3.5" \
-  PATH="/app/venv/bin:/root/.cargo/bin:${PATH}"
+  PATH="/app/venv/bin:/tmp/cargo/bin:/root/.cargo/bin:${PATH}"
 
 # versions
 ENV \
@@ -136,7 +136,7 @@ RUN \
   tar xf /tmp/rust.tar.gz -C /tmp/rust --strip-components=1 && \
   cd /tmp/rust && \
   ./install.sh && \
-  cargo install bindgen-cli cargo-c cbindgen && \
+  cargo install --root /usr/local bindgen-cli cargo-c cbindgen && \
   python3 -m venv /app/venv && \
   /app/venv/bin/pip install -U --no-cache-dir \
     pip \
