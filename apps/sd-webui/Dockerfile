@@ -50,6 +50,8 @@ RUN set -eux; \
 RUN set -eux; \
     /app/venv/bin/pip install --no-cache-dir --upgrade setuptools; \
     grep -v '^setuptools==' /app/stable-diffusion-webui/requirements_versions.txt > /tmp/requirements_no_setuptools.txt; \
+    # Pillow 9.5.0 does not build on Python 3.14 (KeyError: __version__). Use a version with Python 3.14 wheels. \
+    sed -i 's/^Pillow==.*/Pillow==11.1.0/' /tmp/requirements_no_setuptools.txt; \
     /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements_no_setuptools.txt; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/openai/CLIP.git@${CLIP_PKG_REF}"; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/mlfoundations/open_clip.git@${OPENCLIP_PKG_REF}"
