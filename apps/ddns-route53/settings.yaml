@@ -16,16 +16,16 @@ env:
   - name: DDNSR53_CREDENTIALS_SECRETACCESSKEY
     default: ""
     required: false
-  - name: DDNSR53_ROUTE53_HOSTEDZONEID
+  - name: DDNSR53_HOSTEDZONES_0_ID
     default: ""
     required: false
-  - name: DDNSR53_ROUTE53_RECORDSSET_0_NAME
+  - name: DDNSR53_HOSTEDZONES_0_RECORDS_0_NAME
     default: ""
     required: false
-  - name: DDNSR53_ROUTE53_RECORDSSET_0_TYPE
+  - name: DDNSR53_HOSTEDZONES_0_RECORDS_0_TYPE
     default: "A"
     required: false
-  - name: DDNSR53_ROUTE53_RECORDSSET_0_TTL
+  - name: DDNSR53_HOSTEDZONES_0_RECORDS_0_TTL
     default: "300"
     required: false
   - name: TZ
