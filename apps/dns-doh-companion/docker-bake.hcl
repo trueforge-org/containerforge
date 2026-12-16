@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=cloudflare/cloudflared versioning=loose
-  default = "2026.12.0"
+  // renovate:ignore - cloudflared 2026.2.0+ removed proxy-dns, so this app stays on 2026.1.2
+  default = "2026.1.2"
 }
 
 variable "LICENSE" {
