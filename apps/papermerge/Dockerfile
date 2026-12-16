@@ -9,10 +9,14 @@ ARG AUTH_SERVER_VERSION
 USER root
 ENV HOME=/tmp
 
-# Node 26 comes with the ubuntu base (includes corepack); yarn is pinned through corepack.
+# Node 26 comes with the ubuntu base; corepack is installed via node-corepack.
+# The base image also ships a system yarn (1.22.22) at /usr/local/bin that shadows
+# corepack's shim, so remove it so `corepack enable`/`yarn set version` resolve to
+# the corepack-managed yarn instead.
 RUN echo "*** Fetching papermerge-core ${VERSION} ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends ca-certificates curl node-corepack && \
+  rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
   rm -rf /var/lib/apt/lists/* && \
   mkdir -p /src/core /src/auth && \
   curl -fsSL -o /tmp/core.tar.gz "https://github.com/papermerge/papermerge-core/archive/refs/tags/${VERSION}.tar.gz" && \
