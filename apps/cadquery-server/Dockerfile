@@ -31,9 +31,10 @@ RUN pip install uv \
   && uv pip install --python /app/cq-venv/bin/python --no-deps "cadquery-server[cadquery]==${VERSION}" \
   && uv pip install --python /app/cq-venv/bin/python \
       "cadquery==2.2.0b0" \
-      # cadquery-ocp 7.5.3 ships no arm64 wheels; 7.9.3.0 is the first release
-      # with manylinux aarch64 wheels, so it is required for arm64 builds.
-      "cadquery-ocp==7.5.3" \
+      # cadquery-ocp 7.5.3 ships no arm64 wheels, so uv's resolver fails on
+      # linux/arm64. Use 7.9.3.1, the latest 7.9.x patch with manylinux
+      # aarch64 wheels (7.9.3.0 had an import error, fixed in 7.9.3.1).
+      "cadquery-ocp==7.9.3.1" \
       "nlopt==2.11.0" \
       "numpy>=2" \
       "cadquery-massembly>=0.9.0,<0.10.0" \
