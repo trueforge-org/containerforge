@@ -21,13 +21,19 @@ RUN echo "*** Fetching Joplin Server ${VERSION} source ***" && \
   sed -i '/onenote-converter/d' /tmp/joplin/packages/lib/package.json && \
   sed -i 's/"postinstall": ".*"/"postinstall": ""/' /tmp/joplin/package.json /tmp/joplin/packages/*/package.json
 
-# UNVERIFIED: the upstream TypeScript build step before pruning was not captured; copy it from Dockerfile.server.
-# UNVERIFIED: a full monorepo install is large; upstream installs only the server workspaces.
 RUN echo "*** Installing dependencies ***" && \
   cd /tmp/joplin && \
   corepack enable && \
   yarn config set cacheFolder /tmp/yarn-cache && \
   yarn install --inline-builds && \
+  # Compile the workspace packages the server imports at runtime, in dependency order
+  # (@joplin/utils → @joplin/renderer → @joplin/lib → @joplin/server), since the release
+  # tarball ships TypeScript sources only and no prebuilt dist.
+  cd /tmp/joplin/packages/utils && yarn tsc && \
+  cd /tmp/joplin/packages/renderer && yarn tsc && \
+  cd /tmp/joplin/packages/lib && yarn tsc && \
+  cd /tmp/joplin/packages/server && yarn tsc && \
+  cd /tmp/joplin && \
   yarn workspaces focus --production --all
 
 RUN echo "*** Staging runtime tree ***" && \
@@ -40,16 +46,21 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f
 ARG VERSION
 USER root
 
-# Runtime libraries for node-canvas.
-RUN echo "*** Installing runtime libraries ***" && \
+# Node for running the compiled server; runtime libraries for node-canvas.
+RUN echo "*** Installing runtime libraries and Node.js ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
+    ca-certificates curl gnupg \
     libcairo2 libpango-1.0-0 libjpeg-turbo8 libgif7 librsvg2-2 && \
+  rm -rf /var/lib/apt/lists/* && \
+  curl -fsSL https://deb.nodesource.com/setup_20.x | bash - && \
+  apt-get install -y --no-install-recommends nodejs && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=build --chown=apps:apps /app/joplin /app/joplin
 
-ENV NODE_ENV=production
+ENV NODE_ENV=production \
+    SQLITE_DATABASE=/config/db.sqlite
 
 USER apps
 COPY --chmod=0755 . /
