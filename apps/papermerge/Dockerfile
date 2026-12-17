@@ -1,7 +1,3 @@
-# UNVERIFIED throughout: the 3.5.3 tag layout (docker/standard/bundles/nginx/nginx.default.conf, the
-# auth-server extras -E pg, the roco-free runtime config format) and Python 3.15 compatibility of poetry.lock
-# (resolved for 3.13) must be confirmed on the first build.
-
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS ui
 
 ARG VERSION
@@ -121,4 +117,4 @@ WORKDIR /app/papermerge-core
 EXPOSE 8080
 VOLUME /config
 
-CMD [""]
+CMD ["/start.sh"]
