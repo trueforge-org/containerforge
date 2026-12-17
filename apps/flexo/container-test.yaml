@@ -7,7 +7,7 @@ mainRunner:
   enabled: false
 runners:
 - entrypoint: head -n 1 /start.sh
-  expectedOutput: '#!/bin/sh'
+  expectedOutput: '#!/usr/bin/env bash'
 filePaths:
 - /usr/bin/flexo
 - /usr/bin/flexo_purge_cache
