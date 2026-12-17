@@ -1067,7 +1067,9 @@ RUN \
 
 USER apps
 COPY --chmod=0755 . /
+COPY --chmod=0755 root/ /
 
+ENTRYPOINT ["/start.sh"]
 
 WORKDIR /config
 VOLUME /config
