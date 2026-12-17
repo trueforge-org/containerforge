@@ -1,5 +1,5 @@
 # UNVERIFIED: base and digest taken from plan.md section 3 (ubuntu 26.04). Node 22 comes from apt.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -18,7 +18,7 @@ RUN \
   tar -xzf /tmp/affine.tar.gz -C /build --strip-components=1 && \
   rm -rf /tmp/* /var/lib/apt/lists/*
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 ARG TARGETARCH

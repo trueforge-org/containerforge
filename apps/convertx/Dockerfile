@@ -1,5 +1,5 @@
 # Build stage: the trueforge ubuntu base ships node, so bun is installed on it.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
 ARG BUN_VERSION=1.4.4
 USER root
 ENV BUN_VERSION=${BUN_VERSION}
@@ -19,7 +19,7 @@ WORKDIR /app
 RUN bun install --frozen-lockfile
 RUN bun run build:bin
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 ARG VTRACER_VERSION=0.6.4

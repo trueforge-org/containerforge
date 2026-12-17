@@ -1,6 +1,6 @@
 # Build stage: compile the REST server from the upstream tag (no release binary is published)
 # The trueforge ubuntu base ships go and git; build tools are installed for cgo/dependencies.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
 
 ARG VERSION
 ARG SIGNAL_CLI_VERSION
