@@ -1,5 +1,5 @@
 # Base as used by apps/metabase and apps/stirling-pdf. Java 25 is needed because the default VERSION=LATEST is a Java 25 build.
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:e02c02aba0089de05f9edda42f47f6c082aa46a0f3c25bd8b5e743034048a021
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:b9fa3638946b47e73f57a8e881bf68e6915a9158e3119263b03b61765122b32e
 
 # VERSION is the image release (CalVer tag), matching docker-bake.hcl. The Minecraft version is the ENV VERSION below.
 ARG VERSION
