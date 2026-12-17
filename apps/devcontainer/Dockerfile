@@ -140,7 +140,7 @@ ENV hadolintVersion=2.16.1
 # renovate: datasource=github-releases depName=google/go-containerregistry
 ENV craneVersion=0.22.1
 # renovate: datasource=github-releases depName=sigstore/cosign
-ENV cosignVersion=3.1.6
+ENV cosignVersion=3.1.7
 # renovate: datasource=github-releases depName=aquasecurity/trivy
 ENV trivyVersion=0.77.0
 # renovate: datasource=github-releases depName=koalaman/shellcheck
