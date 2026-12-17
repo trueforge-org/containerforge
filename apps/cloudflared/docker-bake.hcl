@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=cloudflare/cloudflared
-  default = "2026.12.1"
+  default = "2026.12.2"
 }
 
 variable "LICENSE" {
