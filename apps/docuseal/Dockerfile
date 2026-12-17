@@ -1,6 +1,6 @@
 # UNVERIFIED throughout: upstream builds on ruby:4.0.10-alpine. Ubuntu packages for ruby, nodejs, yarnpkg,
 # libonnxruntime and the pdfium library, plus the pdfium musl-vs-glibc question, must be checked on the first build.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS download
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS download
 
 ARG TARGETARCH
 USER root
@@ -42,7 +42,7 @@ RUN echo "*** Installing pdfium ***" && \
   rm -rf /tmp/pdfium /tmp/pdfium.zip /tmp/shim.c
 
 # Ubuntu 26.04 only packages Ruby 3.3, but the upstream Gemfile pins ruby 4.0.10, so Ruby is built from the upstream source.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS ruby
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS ruby
 
 ARG RUBY_VERSION=4.0.10
 USER root
@@ -68,7 +68,7 @@ RUN echo "*** Building Ruby ${RUBY_VERSION} ***" && \
   cd / && \
   rm -rf /tmp/ruby.tar.gz /tmp/ruby-src
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
 
 ARG VERSION
 USER root
@@ -111,7 +111,7 @@ RUN echo "*** Installing gems and building assets ***" && \
   bundle exec bin/shakapacker && \
   rm -rf /tmp/bundle /usr/local/share/.cache /root/.cache
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
 
 USER root
 

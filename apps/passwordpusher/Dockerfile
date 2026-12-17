@@ -5,7 +5,7 @@ ARG RUBY_VERSION=4.0.10
 
 FROM docker.io/library/ruby:${RUBY_VERSION}-slim-trixie AS ruby
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
 
 ARG VERSION
 ARG RUBY_VERSION
@@ -49,7 +49,7 @@ RUN bundle install && \
     ln -s /tmp/pwpush/tmp tmp && \
     ln -s /tmp/pwpush/log log
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
 
 ARG VERSION
 ARG RUBY_VERSION

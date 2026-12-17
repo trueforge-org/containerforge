@@ -4,7 +4,7 @@
 # sdr-enthusiasts Dockerfile does the same. Pin them to tags before merge.
 # UNVERIFIED: ubuntu 26.04 package names for the build and runtime lists are copied from the upstream
 # Dockerfile (bedde2040). Check each one on packages.ubuntu.com.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
 
 ARG VERSION
 
@@ -73,7 +73,7 @@ RUN python3 -m venv /app/venv && \
     rm -rf /tmp/*
 
 # ---------------------------------------------------------------------------
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
 
 USER root
 
