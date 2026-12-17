@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -26,7 +26,7 @@ RUN echo "*** Installing .NET SDK ${DOTNET_CHANNEL} ***" && \
   /tmp/dotnet-sdk/dotnet publish FeedCord.csproj -c Release \
     -p:TargetFramework=net9.0 --no-restore -o /tmp/publish
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 ARG DOTNET_CHANNEL=9.0

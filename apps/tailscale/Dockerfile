@@ -1,7 +1,7 @@
 ARG VERSION=v1.106.6
 
 FROM tailscale/tailscale:${VERSION}@sha256:b6f00ab1c0a8423591e587847c58ac21f64c043fc644a161a7f85791dbd94f45 AS tailscale
-FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 USER root
 COPY --chmod=0755 . /

@@ -5,7 +5,7 @@
 # renovate: datasource=docker depName=seafileltd/seafile-mc versioning=semver
 FROM docker.io/seafileltd/seafile-mc:14.0.12@sha256:5d3d6609812ea2341a133507e4ab05227eb0f453aff3a4a2e3ff34ae50d90e24 AS source
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 USER root

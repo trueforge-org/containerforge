@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS mediainfo-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS mediainfo-build
 
 ARG VERSION
 ARG MEDIAINFOLIB_VERSION
@@ -81,7 +81,7 @@ RUN \
     { xargs -r dpkg -S 2>/dev/null || true; } | cut -d: -f1 | sort -u > /opt/mediainfo/runtime-packages.txt && \
   test -s /opt/mediainfo/runtime-packages.txt
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 USER root
 

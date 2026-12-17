@@ -1,5 +1,5 @@
 # UNVERIFIED: the vendor .deb targets Ubuntu 24.04 (upstream base); 26.04 dependency resolution is untested
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 ARG VERSION
 ARG TARGETARCH
 # UNVERIFIED: SHA256 of onlyoffice-documentserver_{amd64,arm64}.deb, computed and pinned at implementation time

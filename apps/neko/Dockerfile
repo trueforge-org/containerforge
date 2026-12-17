@@ -4,7 +4,7 @@
 
 # Upstream publishes no release assets, so the client and the server are built from the tagged source.
 # The trueforge ubuntu base ships node and go, so node:/golang: build images are not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS client
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS client
 ARG VERSION
 USER root
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -17,7 +17,7 @@ RUN apt-get update && \
   npm_config_cache=/tmp/npm npm run build && \
   rm -rf /var/lib/apt/lists/*
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS server
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS server
 ARG VERSION
 USER root
 ENV GOCACHE=/tmp/go-build GOPATH=/tmp/go
@@ -33,7 +33,7 @@ RUN apt-get update && \
   GIT_TAG="${VERSION}" ./build core && \
   rm -rf /var/lib/apt/lists/*
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 USER root
 

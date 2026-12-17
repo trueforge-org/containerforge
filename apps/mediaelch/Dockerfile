@@ -1,7 +1,7 @@
 
 # Stage 1: MediaElch AppImage (amd64). Also fetches the license for every arch.
 # UNVERIFIED: ubuntu:26.04 base digest is the one used by the repo apps.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS appimage
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS appimage
 
 ARG VERSION
 ARG TARGETARCH
@@ -37,7 +37,7 @@ RUN \
 
 # Stage 2: MediaElch from source (arm64, no AppImage is published for it).
 # UNVERIFIED: Ubuntu 26.04 package names for the Qt6 and MediaInfo build dependencies.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS srcbuild
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS srcbuild
 
 ARG VERSION
 ARG TARGETARCH

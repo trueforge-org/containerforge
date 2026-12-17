@@ -6,7 +6,7 @@
 # - Bundled libgd needs libpng12.so.0, which Ubuntu 26.04 no longer ships. It is taken from the
 #   Ubuntu xenial-updates .deb below (pinned by sha256).
 # - Binary compatibility with Ubuntu 26.04 and arm64 are untested (amd64 only).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 ARG TARGETARCH

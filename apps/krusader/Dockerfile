@@ -1,5 +1,5 @@
 # Ubuntu 26.04 (resolute) archive: krusader 2:2.9.0-2build2; xvfb, fluxbox, x11vnc, novnc, websockify, dbus-x11 and fonts-dejavu-core are in the archive for amd64 and arm64.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 ARG PACKAGE_VERSION

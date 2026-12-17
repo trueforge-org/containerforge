@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS src
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS src
 
 ARG VERSION=5.44.3
 
@@ -17,7 +17,7 @@ RUN apt-get update \
 # PHP is compiled from the source tree with the upstream script (build/php/compile.sh).
 # amd64 uses the linux64 target; arm64 uses linux64-aarch64. The same compiled PHP runs
 # on the ubuntu 26.04 base used by the final stage, not upstream's 22.04.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build-php
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build-php
 
 ARG TARGETARCH
 
@@ -55,7 +55,7 @@ RUN if [ "${TARGETARCH}" = "arm64" ]; then TARGET=; else TARGET=-t linux64; fi \
  && cp -r bin /opt/pocketmine/bin
 
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION=5.44.3
 

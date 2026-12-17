@@ -1,6 +1,6 @@
 
 # Build stage: compile YACReaderLibraryServer from the upstream source tag on the glibc ubuntu base.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build
 
 ARG VERSION
 ARG DECOMPRESSION_BACKEND=libarchive
@@ -50,7 +50,7 @@ RUN ldd /app/bin/YACReaderLibraryServer | awk '/=>/ {print $3}' | sort -u | xarg
 RUN install -Dm644 /src/COPYING.txt /usr/share/licenses/yacreaderlibraryserver/COPYING.txt
 
 # Runtime stage: the server and its runtime libraries only. No s6 and no build tools.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 USER root
 

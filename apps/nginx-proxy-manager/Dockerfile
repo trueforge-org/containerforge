@@ -1,6 +1,6 @@
 # OpenResty (nginx with Lua) built from source. Upstream uses nginxproxymanager/nginx-full:certbot-node,
 # whose build is UNVERIFIED here (the base repo was not reachable).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS openresty
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS openresty
 
 ARG OPENRESTY_VERSION
 USER root

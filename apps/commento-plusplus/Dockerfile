@@ -1,7 +1,7 @@
 
 # Source build. Go, Node and yarn come from the ubuntu base (go 1.27.4, node 26.13.1, yarn 1.22.22).
 # UNVERIFIED: upstream v1.8.7 pins Go 1.15 and Node 12. Confirm the code builds on the base toolchains.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS builder
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS builder
 
 ARG VERSION
 USER root
@@ -31,7 +31,7 @@ WORKDIR /build/commento
 RUN echo "*** Building commento++ ${VERSION} ***" && \
   make prod
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 USER root
