@@ -17,7 +17,7 @@ variable "OPENRESTY_VERSION" {
 // A renovate bump of OPENRESTY_VERSION also needs a matching OPENRESTY_SHA256.
 variable "CERTBOT_VERSION" {
   // renovate: datasource=pypi depName=certbot versioning=pep440
-  default = "5.12.0"
+  default = "5.12.1"
 }
 
 variable "LICENSE" {
