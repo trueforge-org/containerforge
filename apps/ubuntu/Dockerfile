@@ -250,12 +250,11 @@ COPY --from=ghcr.io/linuxserver/unrar:latest@sha256:9f1d78bb7c2439ae5938f73c294b
 
 #Copy root files
 COPY --chmod=0775 . /
-COPY --chmod=0775  container-test.yaml /container-test.yaml
 COPY --chmod=0775  healthchecks.yaml /healthchecks.yaml
 
 WORKDIR /config
 
-HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/healthcheck.sh"]
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/healthcheck"]
 
 # PID 1 with tini, handoff to entrypoint
 ENTRYPOINT ["/usr/bin/tini", "--", "/entrypoint.sh"]
