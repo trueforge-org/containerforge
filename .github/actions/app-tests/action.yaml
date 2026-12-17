@@ -38,38 +38,7 @@ runs:
 
         # Both systems are supported while the apps carry both file sets. The compose system needs a
         # forgetool with `containers test --dir` (captured first: grep -q would SIGPIPE the pipeline).
-        help="$(forgetool containers test --help 2>&1 || true)"
-        if [[ "${help}" == *"--dir"* && -f "apps/${APP}/docker-compose.yaml" ]]; then
-          echo "::notice::Compose container tests for ${APP}"
-          # Skips are decided by forgetool from x-forgetool.skip in the compose files.
-          forgetool containers test --image "${TEST_IMAGE}" --dir "./apps/${APP}" 2>&1 | tee "${log}"
-          exit "${PIPESTATUS[0]}"
-        fi
-
-        # Legacy system. Container tests run on plain docker only. An app with hard dependencies
-        # needs other containers, and an app with requires-kubernetes: true needs a cluster, so both
-        # are skipped. skip-container-tests: true covers apps that cannot start in CI for another
-        # reason (API key or account, huge runtime download, missing hardware).
-        settings="apps/${APP}/settings.yaml"
-        reason=""
-        if [[ -f "${settings}" ]]; then
-          reason="$(python3 -c '
-        import sys
-        import yaml
-        settings = yaml.safe_load(open(sys.argv[1], encoding="utf-8")) or {}
-        if settings.get("dependencies"):
-            names = ", ".join(str(dep.get("name", "?")) for dep in settings["dependencies"])
-            print(f"required dependencies: {names}")
-        elif settings.get("requires-kubernetes") is True:
-            print("requires-kubernetes is true")
-        elif settings.get("skip-container-tests") is True:
-            print("skip-container-tests is true")
-        ' "${settings}")"
-        fi
-        if [[ -n "${reason}" ]]; then
-          echo "::notice::Container tests skipped for ${APP}: ${reason}"
-          exit 0
-        fi
-        echo "::notice::Legacy single-container tests for ${APP}"
-        forgetool containers test --image "${TEST_IMAGE}" --config "./apps/${APP}/container-test.yaml" 2>&1 | tee "${log}"
+        echo "::notice::Compose container tests for ${APP}"
+        # Skips are decided by forgetool from x-forgetool.skip in the compose files.
+        forgetool containers test --image "${TEST_IMAGE}" --dir "./apps/${APP}" 2>&1 | tee "${log}"
         exit "${PIPESTATUS[0]}"

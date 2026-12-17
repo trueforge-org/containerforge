@@ -268,7 +268,6 @@ jobs:
       - name: Add Include Directory to Build Context
         run: |-
           rsync -a --progress ./include/ ./apps/${{ inputs.app }}/
-          chmod +x ./apps/${{ inputs.app }}/healthcheck.sh
 
       - name: Build App
         uses: docker/bake-action@f1008e7fe95cd7b078b5b044b1d1402943fe06c1
