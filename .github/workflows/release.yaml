@@ -48,7 +48,17 @@ jobs:
       group: default
     outputs:
       apps: ${{ steps.apps.outputs.apps }}
+      batch1: ${{ steps.split.outputs.batch1 }}
+      batch2: ${{ steps.split.outputs.batch2 }}
+      batch3: ${{ steps.split.outputs.batch3 }}
+      batch4: ${{ steps.split.outputs.batch4 }}
+      batch5: ${{ steps.split.outputs.batch5 }}
     steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
       - name: Get Apps
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         id: apps
@@ -62,8 +72,15 @@ jobs:
             console.log('apps:', JSON.stringify(appsToBuild, null, 2));
             core.summary.addHeading('Apps to build:').addList(appsToBuild).write();
 
-  build:
-    if: ${{ needs.changed.outputs.apps != '[]' }}
+      # A matrix is limited to 256 configurations, so the apps are built in batches.
+      - name: Split Apps In Batches
+        uses: ./.github/actions/split-matrix
+        id: split
+        with:
+          items: ${{ steps.apps.outputs.apps }}
+
+  build1:
+    if: ${{ needs.changed.outputs.batch1 != '[]' }}
     name: Build ${{ matrix.app }}
     needs:
       - changed
@@ -77,7 +94,95 @@ jobs:
     secrets: inherit
     strategy:
       matrix:
-        app: ${{ fromJSON(needs.changed.outputs.apps) }}
+        app: ${{ fromJSON(needs.changed.outputs.batch1) }}
+      fail-fast: false
+      max-parallel: 4
+    with:
+      app: ${{ matrix.app }}
+      release: ${{ github.event_name == 'workflow_dispatch' && inputs.release || github.event_name == 'push' }}
+
+  build2:
+    if: ${{ needs.changed.outputs.batch2 != '[]' }}
+    name: Build ${{ matrix.app }}
+    needs:
+      - changed
+    uses: ./.github/workflows/app-builder.yaml
+    permissions:
+      attestations: write
+      contents: write
+      id-token: write
+      packages: write
+      security-events: write
+    secrets: inherit
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.changed.outputs.batch2) }}
+      fail-fast: false
+      max-parallel: 4
+    with:
+      app: ${{ matrix.app }}
+      release: ${{ github.event_name == 'workflow_dispatch' && inputs.release || github.event_name == 'push' }}
+
+  build3:
+    if: ${{ needs.changed.outputs.batch3 != '[]' }}
+    name: Build ${{ matrix.app }}
+    needs:
+      - changed
+    uses: ./.github/workflows/app-builder.yaml
+    permissions:
+      attestations: write
+      contents: write
+      id-token: write
+      packages: write
+      security-events: write
+    secrets: inherit
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.changed.outputs.batch3) }}
+      fail-fast: false
+      max-parallel: 4
+    with:
+      app: ${{ matrix.app }}
+      release: ${{ github.event_name == 'workflow_dispatch' && inputs.release || github.event_name == 'push' }}
+
+  build4:
+    if: ${{ needs.changed.outputs.batch4 != '[]' }}
+    name: Build ${{ matrix.app }}
+    needs:
+      - changed
+    uses: ./.github/workflows/app-builder.yaml
+    permissions:
+      attestations: write
+      contents: write
+      id-token: write
+      packages: write
+      security-events: write
+    secrets: inherit
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.changed.outputs.batch4) }}
+      fail-fast: false
+      max-parallel: 4
+    with:
+      app: ${{ matrix.app }}
+      release: ${{ github.event_name == 'workflow_dispatch' && inputs.release || github.event_name == 'push' }}
+
+  build5:
+    if: ${{ needs.changed.outputs.batch5 != '[]' }}
+    name: Build ${{ matrix.app }}
+    needs:
+      - changed
+    uses: ./.github/workflows/app-builder.yaml
+    permissions:
+      attestations: write
+      contents: write
+      id-token: write
+      packages: write
+      security-events: write
+    secrets: inherit
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.changed.outputs.batch5) }}
       fail-fast: false
       max-parallel: 4
     with:
@@ -85,10 +190,14 @@ jobs:
       release: ${{ github.event_name == 'workflow_dispatch' && inputs.release || github.event_name == 'push' }}
 
   container-docs:
-    if: ${{ !cancelled() && !contains(needs.build.result, 'failure') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    if: ${{ !cancelled() && !contains(needs.*.result, 'failure') && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
     name: Container Docs
     needs:
-      - build
+      - build1
+      - build2
+      - build3
+      - build4
+      - build5
     timeout-minutes: 60
     runs-on:
       group: default
@@ -190,7 +299,11 @@ jobs:
     if: ${{ !cancelled() }}
     name: Build Success
     needs:
-      - build
+      - build1
+      - build2
+      - build3
+      - build4
+      - build5
     timeout-minutes: 5
     runs-on:
       group: default

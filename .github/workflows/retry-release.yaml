@@ -18,6 +18,11 @@ jobs:
       group: default
     outputs:
       apps: ${{ steps.inventory.outputs.apps }}
+      batch1: ${{ steps.split.outputs.batch1 }}
+      batch2: ${{ steps.split.outputs.batch2 }}
+      batch3: ${{ steps.split.outputs.batch3 }}
+      batch4: ${{ steps.split.outputs.batch4 }}
+      batch5: ${{ steps.split.outputs.batch5 }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,8 +33,15 @@ jobs:
         uses: ./.github/actions/app-inventory
         id: inventory
 
-  retry:
-    if: ${{ needs.apps.outputs.apps != '[]' }}
+      # A matrix is limited to 256 configurations, so the apps are processed in batches.
+      - name: Split Apps In Batches
+        uses: ./.github/actions/split-matrix
+        id: split
+        with:
+          items: ${{ steps.inventory.outputs.apps }}
+
+  retry1:
+    if: ${{ needs.apps.outputs.batch1 != '[]' }}
     name: Retry Release
     timeout-minutes: 20
     runs-on:
@@ -38,10 +50,10 @@ jobs:
       - apps
     strategy:
       matrix:
-        app: ${{ fromJSON(needs.apps.outputs.apps) }}
+        app: ${{ fromJSON(needs.apps.outputs.batch1) }}
       max-parallel: 4
       fail-fast: false
-    steps:
+    steps: &steps
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -105,3 +117,63 @@ jobs:
               echo '|----------|----------------|------------------|'
               echo '| `${{ matrix.app }}` | `${{ steps.registry.outputs.version }}` | `${{ steps.app-options.outputs.version }}` |'
           } >> $GITHUB_STEP_SUMMARY
+
+  retry2:
+    if: ${{ needs.apps.outputs.batch2 != '[]' }}
+    name: Retry Release
+    timeout-minutes: 20
+    runs-on:
+      group: default
+    needs:
+      - apps
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.apps.outputs.batch2) }}
+      max-parallel: 4
+      fail-fast: false
+    steps: *steps
+
+  retry3:
+    if: ${{ needs.apps.outputs.batch3 != '[]' }}
+    name: Retry Release
+    timeout-minutes: 20
+    runs-on:
+      group: default
+    needs:
+      - apps
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.apps.outputs.batch3) }}
+      max-parallel: 4
+      fail-fast: false
+    steps: *steps
+
+  retry4:
+    if: ${{ needs.apps.outputs.batch4 != '[]' }}
+    name: Retry Release
+    timeout-minutes: 20
+    runs-on:
+      group: default
+    needs:
+      - apps
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.apps.outputs.batch4) }}
+      max-parallel: 4
+      fail-fast: false
+    steps: *steps
+
+  retry5:
+    if: ${{ needs.apps.outputs.batch5 != '[]' }}
+    name: Retry Release
+    timeout-minutes: 20
+    runs-on:
+      group: default
+    needs:
+      - apps
+    strategy:
+      matrix:
+        app: ${{ fromJSON(needs.apps.outputs.batch5) }}
+      max-parallel: 4
+      fail-fast: false
+    steps: *steps
