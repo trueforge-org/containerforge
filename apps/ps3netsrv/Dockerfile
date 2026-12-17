@@ -1,6 +1,6 @@
 
 # Build stage: amd64 uses the upstream static binary, arm64 is compiled from the tag tarball.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -34,7 +34,7 @@ RUN echo "*** Building ps3netsrv ${VERSION} for ${TARGETARCH} ***" && \
     "https://raw.githubusercontent.com/aldostools/ps3netsrv/${VERSION}/LICENSE.TXT" && \
   rm -rf /tmp/ps3netsrv
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 USER root

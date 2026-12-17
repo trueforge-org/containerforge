@@ -1,7 +1,7 @@
 # The OpenWebRX+ PPA python3-csdr package is built for Python 3.12 only (python3 << 3.13), so the
 # DSP stack (csdr, pycsdr, owrx_connector) and OpenWebRX+ itself are built from source against the
 # Python 3.14 of the ubuntu base.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build
 
 ARG VERSION
 ARG CSDR_VERSION=0.18.45
@@ -64,7 +64,7 @@ RUN \
   cd /tmp/src/openwebrx && \
   cp -a bands.json bands-r1.json bands-r2.json bands-r3.json bookmarks.d openwebrx.conf /usr/local/share/openwebrx.dist/
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 USER root

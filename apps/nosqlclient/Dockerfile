@@ -3,7 +3,7 @@
 ARG VERSION=4.0.1
 FROM mongoclient/mongoclient:${VERSION}@sha256:885dd82b3db780258d1204850058453e0db7f7010b8a75033fac066062318f04 AS src
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION=4.0.1
 ARG NODE_VERSION=12.16.1

@@ -1,7 +1,7 @@
 
 # BLOCKED skeleton (plan.md sections 4 and 10). The server files are not packaged: no confirmed, legal download URL,
 # no pinned version and no license. No download is added here. Do not build this as a release until those are resolved.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 ARG VERSION
 ARG TARGETARCH

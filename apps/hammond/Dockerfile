@@ -2,7 +2,7 @@
 # is end-of-life and may fail on the Node version from apt (plan section 10).
 
 # Shared source fetch at the release tag. No checksum is published upstream.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS source
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS source
 
 ARG VERSION
 USER root
@@ -13,7 +13,7 @@ RUN mkdir -p /src && \
     rm -f /tmp/hammond-src.tar.gz
 
 # Go API build stage. The upstream go.mod says go 1.16; the apt toolchain is confirmed in the build log.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS gobuild
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS gobuild
 
 USER root
 RUN apt-get update && \
@@ -30,7 +30,7 @@ RUN mkdir -p /out && \
     rm -rf /tmp/*
 
 # UI build stage. UNVERIFIED: Node from apt on this base. Upstream used node:16-alpine, which is EOL.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS uibuild
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS uibuild
 
 USER root
 # make and g++ are needed because npm builds the native deasync module with node-gyp.
@@ -48,7 +48,7 @@ RUN npm install && \
     rm -rf /tmp/*
 
 # Final runtime stage.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
 
 # set version label
 ARG VERSION
