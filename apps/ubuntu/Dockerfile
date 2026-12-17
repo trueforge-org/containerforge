@@ -255,7 +255,7 @@ COPY --chmod=0755 . /
 COPY --from=ghcr.io/linuxserver/unrar:latest@sha256:9f1d78bb7c2439ae5938f73c294b17dbc2b9f61b8260eae91bd0a004c1de2198 /usr/bin/unrar-ubuntu /usr/bin/unrar
 
 #Copy root files
-COPY --chmod=0775  container-test.yaml /container-test.yaml
+COPY --chmod=0775 . /
 COPY --chmod=0775  healthchecks.yaml /healthchecks.yaml
 
 WORKDIR /config
