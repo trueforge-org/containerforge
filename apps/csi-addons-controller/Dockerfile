@@ -1,5 +1,5 @@
 # Build stage: upstream builder image (tag only). UNVERIFIED: pin the digest before merge.
-FROM --platform=$BUILDPLATFORM quay.io/projectquay/golang:1.26@sha256:d5acf07940fb5e6e2d07542abd853cece623d95ffd364769ec825aab5471d3b8 AS build
+FROM --platform=$BUILDPLATFORM quay.io/projectquay/golang:1.27@sha256:ca79dfd71bc54f5bbec651a6cedbd0673f3e6d436b67781b8ea41bb7e0ec4233 AS build
 
 ARG VERSION
 ARG TARGETOS
