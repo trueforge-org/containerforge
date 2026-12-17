@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nitter:rolling
+    image: ghcr.io/trueforge-org/nitter:rolling@sha256:c5e773090db95524d9089a724f4445e9529ed6423a986be9db723853862753fa
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -54,7 +54,7 @@ services:
       VALKEY_PASSWORD: ${NITTER_VALKEY_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey:rolling
+    image: ghcr.io/trueforge-org/valkey:rolling@sha256:7c358fce35009fa5db66d5482205c8f1a688856864b48f1a0cb39284c62a9490
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

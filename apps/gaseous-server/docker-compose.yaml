@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gaseous-server:rolling
+    image: ghcr.io/trueforge-org/gaseous-server:rolling@sha256:fb0fec1de9c737a7aa4dde638b6262b255b575c64f416ceae120b8a4d5c51a1e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -56,7 +56,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mariadb:rolling
+    image: ghcr.io/trueforge-org/mariadb:rolling@sha256:527566926b216689c48ca61643407ba486071a80cf549ba86b0dc799d0e76b90
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -23,7 +23,7 @@ services:
       LEADER_ELECTION_NAMESPACE: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/snapshot-controller:rolling
+    image: ghcr.io/trueforge-org/snapshot-controller:rolling@sha256:97c12be6719e4ddad3e796aad406d89152ccf5d802df48550b6642d168c195ed
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

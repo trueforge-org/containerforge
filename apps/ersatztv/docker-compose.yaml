@@ -22,7 +22,7 @@ services:
       ETV_TRANSCODE_FOLDER: /tmp/transcode
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ersatztv:rolling
+    image: ghcr.io/trueforge-org/ersatztv:rolling@sha256:5f65bd36bd7a6c5e9a081b8518c501290c4ee5d1ae7a8e0588aef938e0d14499
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

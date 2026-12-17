@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/piper:rolling
+    image: ghcr.io/trueforge-org/piper:rolling@sha256:f667f39f975db01639c6aa80a45589b205362b1ad6d3197268af76538e9fd55b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

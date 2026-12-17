@@ -41,7 +41,7 @@ services:
       WIREGUARD_PRIVATE_KEY: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gluetun:rolling
+    image: ghcr.io/trueforge-org/gluetun:rolling@sha256:1e382ecdb75d6c38a3c9bda771c3aba916f7212996b5a6df1c97bc08ce2251e0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

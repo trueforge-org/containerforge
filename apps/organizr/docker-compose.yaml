@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/organizr:rolling
+    image: ghcr.io/trueforge-org/organizr:rolling@sha256:5f567ea47d3031ec1ef90294b654d066bbec071b78fc52ba58c34273f34d766a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

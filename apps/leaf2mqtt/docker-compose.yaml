@@ -32,7 +32,7 @@ services:
       UPDATE_INTERVAL_MINUTES: "60"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/leaf2mqtt:rolling
+    image: ghcr.io/trueforge-org/leaf2mqtt:rolling@sha256:f3d34ea715773ceb31c64cb92f66c8b57cd93530639d9181d7808fce7b3e5bb0
     restart: unless-stopped
     shm_size: 256M
     volumes:

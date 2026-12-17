@@ -32,7 +32,7 @@ services:
       VIDEO_DIRECTORY: /config/videos
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fireshare:rolling
+    image: ghcr.io/trueforge-org/fireshare:rolling@sha256:79c58d0275aa9d5d7e481df2bc45d59b7c5f6cb648a8b856bbf4c06a95c505c6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

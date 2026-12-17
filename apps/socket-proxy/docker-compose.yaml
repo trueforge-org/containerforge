@@ -45,7 +45,7 @@ services:
       VOLUMES: "0"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/socket-proxy:rolling
+    image: ghcr.io/trueforge-org/socket-proxy:rolling@sha256:ef1c3b094fd47093dbd55c0d5a19419832eb6f0f3acacaa253f0588d79e72627
     restart: unless-stopped
     shm_size: 256M
     volumes:

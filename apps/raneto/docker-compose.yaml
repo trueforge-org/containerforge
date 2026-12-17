@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/raneto:rolling
+    image: ghcr.io/trueforge-org/raneto:rolling@sha256:329d7674a2c84b0fd2fd6f0a93bb6df7060fac68a12ead20c080e3e5e92203a8
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

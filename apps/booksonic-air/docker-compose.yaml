@@ -21,7 +21,7 @@ services:
       JAVA_OPTS: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/booksonic-air:rolling
+    image: ghcr.io/trueforge-org/booksonic-air:rolling@sha256:3aa931f53c07a5904bead4ada25e0d744fdb2fb47a73827bbe44bcd7d5d91305
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

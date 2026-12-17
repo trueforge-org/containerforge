@@ -22,7 +22,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/arma3:rolling
+    image: ghcr.io/trueforge-org/arma3:rolling@sha256:9b59f03b50fcdf19b3ab23aaaa4987f31538250028d5028ad30b510014b10baa
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

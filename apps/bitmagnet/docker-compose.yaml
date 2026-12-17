@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/bitmagnet:rolling
+    image: ghcr.io/trueforge-org/bitmagnet:rolling@sha256:5c2dfadc33d361cd294062052a8db2bba40f0972de15ce120095754911e52c28
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -67,7 +67,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

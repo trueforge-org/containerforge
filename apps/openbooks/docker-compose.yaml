@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/openbooks:rolling
+    image: ghcr.io/trueforge-org/openbooks:rolling@sha256:7e45380eb240bde5c142beb17d5297ab1beea29497ec90cf0d3df821a8df5947
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

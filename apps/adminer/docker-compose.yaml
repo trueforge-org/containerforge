@@ -21,7 +21,7 @@ services:
       UPLOAD_LIMIT: 128M
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/adminer:rolling
+    image: ghcr.io/trueforge-org/adminer:rolling@sha256:a0c689f37f1a15074833c89cd1a8d4ce8a82c59cc73afd989320ea54407f0935
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

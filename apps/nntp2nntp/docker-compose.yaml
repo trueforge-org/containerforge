@@ -18,7 +18,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nntp2nntp:rolling
+    image: ghcr.io/trueforge-org/nntp2nntp:rolling@sha256:a66923e62eaa9fe09461c7a8efc937a5bd73e7b1e6cb642cd0e59e84ff0ca08c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

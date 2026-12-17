@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/limnoria:rolling
+    image: ghcr.io/trueforge-org/limnoria:rolling@sha256:b7cae3190c1667d9a273fce86f45f4d35634f5f98c786f8863681a0732658fca
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

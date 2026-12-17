@@ -26,7 +26,7 @@ services:
       VALIDATE: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sonsoftheforest:rolling
+    image: ghcr.io/trueforge-org/sonsoftheforest:rolling@sha256:a43d76370e934a6b28508241f25d9200fdd794dcb744ee241995c8c702d5eca8
     restart: unless-stopped
     shm_size: 256M
     volumes:

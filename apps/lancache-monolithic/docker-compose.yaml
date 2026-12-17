@@ -23,7 +23,7 @@ services:
       NGINX_WORKER_PROCESSES: auto
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lancache-monolithic:rolling
+    image: ghcr.io/trueforge-org/lancache-monolithic:rolling@sha256:9c96482c345a6f8a9c4918d38a667c96c892e80ad189fdc4719a6464b0899384
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

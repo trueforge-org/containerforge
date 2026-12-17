@@ -30,7 +30,7 @@ services:
       am_serverMap: TheIsland
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/arksurvivalevolved:rolling
+    image: ghcr.io/trueforge-org/arksurvivalevolved:rolling@sha256:221aeffe67c8b78ff8e46dc02502cf834e8cfe8aecbddf7f81328511256e39b1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

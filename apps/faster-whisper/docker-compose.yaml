@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/faster-whisper:rolling
+    image: ghcr.io/trueforge-org/faster-whisper:rolling@sha256:749cabbcbf9bfda8de84c210b359a026e01b791eceea259758d4d0cc841283fe
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

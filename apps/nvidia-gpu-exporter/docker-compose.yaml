@@ -19,7 +19,7 @@ services:
       WEB_LISTEN_ADDRESS: 0.0.0.0:9835
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nvidia-gpu-exporter:rolling
+    image: ghcr.io/trueforge-org/nvidia-gpu-exporter:rolling@sha256:3ab9c1797cf948b293b93dbbd3d376e38a7d2be52a854288ddadb39c99b4fd42
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

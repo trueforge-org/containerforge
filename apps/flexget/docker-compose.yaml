@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/flexget:rolling
+    image: ghcr.io/trueforge-org/flexget:rolling@sha256:991cd5ff5533188d51092a7762f1c8137c3a0a75f03e2f432be7b2adfe4cb5d5
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

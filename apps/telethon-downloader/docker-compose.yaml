@@ -39,7 +39,7 @@ services:
       YOUTUBE_VIDEO_FOLDER: /download/youtube/videos
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/telethon-downloader:rolling
+    image: ghcr.io/trueforge-org/telethon-downloader:rolling@sha256:9546a061bbf83be6c45b625402b8d5db602ed22fffcabd326fcb7e751c00a2ea
     restart: unless-stopped
     shm_size: 256M
     volumes:

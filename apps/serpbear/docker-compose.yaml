@@ -28,7 +28,7 @@ services:
       USER_NAME: admin
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/serpbear:rolling
+    image: ghcr.io/trueforge-org/serpbear:rolling@sha256:58f13106d7e900a131e48a64a0a7b86334cd85b439a8ff7fd19426757346ebf7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -17,6 +17,6 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/spegel:rolling
+    image: ghcr.io/trueforge-org/spegel:rolling@sha256:889527aaff7d6691b00dc84a38d8e6495f24a2d408d87d0826d47685fe1a5778
     restart: unless-stopped
     shm_size: 256M

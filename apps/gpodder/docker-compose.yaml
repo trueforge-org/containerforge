@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gpodder:rolling
+    image: ghcr.io/trueforge-org/gpodder:rolling@sha256:eb0771280692555140ef5212920eb36a85de12b573c361d2196107cad2a8cdb6
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/s3sync:rolling
+    image: ghcr.io/trueforge-org/s3sync:rolling@sha256:3b5cbaeb4a93c72d92c1d6af1faf9519c89171de392fafad6aae728af9fe0aff
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -23,7 +23,7 @@ services:
       USER_AGENT: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/92.0.4515.159 Safari/537.36
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/website-shot:rolling
+    image: ghcr.io/trueforge-org/website-shot:rolling@sha256:66921a28838f67bcefb68225177a8365a298ab6faa2ffa359ac56b17b58e68da
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/livestreamdvr:rolling
+    image: ghcr.io/trueforge-org/livestreamdvr:rolling@sha256:452d89dc2c399e1602c63206474b05a1e944aaabe2f1e15d08e6fb6d466969f3
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

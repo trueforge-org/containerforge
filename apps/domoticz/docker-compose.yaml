@@ -25,7 +25,7 @@ services:
       WWW_PORT: "8080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/domoticz:rolling
+    image: ghcr.io/trueforge-org/domoticz:rolling@sha256:0c748b966c3e0084de40b88e97f98286cc0a4943090517a372ff2a3843207b0d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

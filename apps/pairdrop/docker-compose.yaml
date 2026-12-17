@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pairdrop:rolling
+    image: ghcr.io/trueforge-org/pairdrop:rolling@sha256:357c5bd90a25b8dae2d20eb7dd7444ea175e3ada8a0463e33917672d9b7444f2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

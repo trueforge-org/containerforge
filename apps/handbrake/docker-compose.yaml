@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/handbrake:rolling
+    image: ghcr.io/trueforge-org/handbrake:rolling@sha256:f6ec729281d861f974cccbbb99206719273d24f43c9845a98fbedc4c7991977b
     restart: unless-stopped
     shm_size: 256M
     volumes:

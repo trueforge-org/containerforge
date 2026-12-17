@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gokapi:rolling
+    image: ghcr.io/trueforge-org/gokapi:rolling@sha256:77121cc43cd9c0f8c6eaa77d55c9ab68008cb270d848b09e89c0ce7f1129e406
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

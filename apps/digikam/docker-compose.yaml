@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/digikam:rolling
+    image: ghcr.io/trueforge-org/digikam:rolling@sha256:389c5ed90bcecabc0bd132336385d9b159c9e5ca78315ec661f8bd0bb14bc02a
     restart: unless-stopped
     shm_size: 256M
     volumes:

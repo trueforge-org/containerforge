@@ -22,7 +22,7 @@ services:
       RESOURCE: configmap
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/k8s-sidecar:rolling
+    image: ghcr.io/trueforge-org/k8s-sidecar:rolling@sha256:9aa970c47294c39ab9d3e6e87254b5047035055984714dfb86e7886af42ea2fa
     restart: unless-stopped
     shm_size: 256M
     volumes:

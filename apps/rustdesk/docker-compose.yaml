@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rustdesk:rolling
+    image: ghcr.io/trueforge-org/rustdesk:rolling@sha256:33c575a557f001012f744cf33c2c651812abc1a89850e851f2d6d99a1ace2ffc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

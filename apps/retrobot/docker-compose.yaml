@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/retrobot:rolling
+    image: ghcr.io/trueforge-org/retrobot:rolling@sha256:cb760d6744444885dbbd28e4efd3d3b737adcaf95883597b2f46ca8466fa12d3
     restart: unless-stopped
     shm_size: 256M
     volumes:

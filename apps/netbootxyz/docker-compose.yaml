@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/netbootxyz:rolling
+    image: ghcr.io/trueforge-org/netbootxyz:rolling@sha256:359b3d34464dacb19b76e79d5ef565d538d76d3f224e6536a3f85f377f6ff4da
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

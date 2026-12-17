@@ -29,7 +29,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kms:rolling
+    image: ghcr.io/trueforge-org/kms:rolling@sha256:7c0fb03f4d61c26c8eff9cc623a5e08a362e9434d3aad2b135545d16d8c41a64
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

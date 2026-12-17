@@ -22,7 +22,7 @@ services:
       VNC_PASSWORD: placeholder-change-me
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kdenlive:rolling
+    image: ghcr.io/trueforge-org/kdenlive:rolling@sha256:94663c59d805137f3b31d5222e73ad491a0c50e8ffe7e045b1ce86887ec65e25
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

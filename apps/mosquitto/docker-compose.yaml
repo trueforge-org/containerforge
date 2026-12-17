@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mosquitto:rolling
+    image: ghcr.io/trueforge-org/mosquitto:rolling@sha256:1f3aa61a6c419eba9801ae9328d5365f33988d71f837fe0b65833f04932bcfb2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -21,7 +21,7 @@ services:
       VNC_PASSWORD: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/avidemux:rolling
+    image: ghcr.io/trueforge-org/avidemux:rolling@sha256:cdd970624df2e913aef8992b62d03bc0b90711538b8c04e359a53b3502b65fbd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

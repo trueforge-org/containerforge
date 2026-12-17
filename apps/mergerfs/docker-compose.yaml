@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mergerfs:rolling
+    image: ghcr.io/trueforge-org/mergerfs:rolling@sha256:6098d6fe75e88c7877f9d382d7b13278ec094fa436a62581fd58c1dee0736064
     restart: unless-stopped
     shm_size: 256M
     volumes:

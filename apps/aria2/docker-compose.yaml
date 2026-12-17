@@ -22,7 +22,7 @@ services:
       UMASK: "022"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/aria2:rolling
+    image: ghcr.io/trueforge-org/aria2:rolling@sha256:3eb177334c51bfa38bc74fc35594b4c7ef6d8b133d0f73f62105b8bc04fc4341
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/adguard-home:rolling
+    image: ghcr.io/trueforge-org/adguard-home:rolling@sha256:998054e789f7004e35aad27307c66ab769261062a3e92aaa50e989d36a4864d9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

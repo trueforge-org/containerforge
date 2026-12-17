@@ -43,7 +43,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ferdi-server:rolling
+    image: ghcr.io/trueforge-org/ferdi-server:rolling@sha256:c43017beaaf8bdb5a669f8ac0acea6357eab04f29cfcb37b90380bd8551dee21
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/speedtest-tracker:rolling
+    image: ghcr.io/trueforge-org/speedtest-tracker:rolling@sha256:cf616ebd9bf85eb57303bd6f28f594177f9f0e88b86b17e2a96784767ee9defe
     restart: unless-stopped
     shm_size: 256M
     volumes:

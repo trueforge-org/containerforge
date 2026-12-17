@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/devcontainer:rolling
+    image: ghcr.io/trueforge-org/devcontainer:rolling@sha256:7925b61082898c8856192b64ae38c61d06d00d1d9d37f903c6089c529c60b327
     restart: unless-stopped
     shm_size: 256M
     volumes:

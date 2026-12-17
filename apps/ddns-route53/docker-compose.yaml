@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ddns-route53:rolling
+    image: ghcr.io/trueforge-org/ddns-route53:rolling@sha256:ac7bf0f24cf6192e28b28d0a145bee3742fcd51fab890943c71b913be6c6daf8
     restart: unless-stopped
     shm_size: 256M
     volumes:

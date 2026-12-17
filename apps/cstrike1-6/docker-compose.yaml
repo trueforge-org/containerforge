@@ -22,7 +22,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cstrike1-6:rolling
+    image: ghcr.io/trueforge-org/cstrike1-6:rolling@sha256:e54488a5168f04d76ba3a1120e1eafff5256c180467f524cb1c729658702b1ad
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

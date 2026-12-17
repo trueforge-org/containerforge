@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/jbops:rolling
+    image: ghcr.io/trueforge-org/jbops:rolling@sha256:88eb91ea0440133c7bfcc517f943ba0bb30d3d2e8f0012dda2d7e43cf2468ce4
     restart: unless-stopped
     shm_size: 256M
     volumes:

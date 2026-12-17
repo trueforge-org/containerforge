@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/breitbandmessung-de:rolling
+    image: ghcr.io/trueforge-org/breitbandmessung-de:rolling@sha256:6bf0be5162cf15a9d1dba90375944fd957b5ce4a03a0fff8b99018096c40904e
     restart: unless-stopped
     shm_size: 256M
     volumes:

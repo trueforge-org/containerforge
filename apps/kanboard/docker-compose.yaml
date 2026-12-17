@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kanboard:rolling
+    image: ghcr.io/trueforge-org/kanboard:rolling@sha256:adbeda92df3f0133eb0173c4d1dbf9505a40c9625160d754eaf5dc5858da2e40
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

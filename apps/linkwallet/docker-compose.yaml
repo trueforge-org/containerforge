@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/linkwallet:rolling
+    image: ghcr.io/trueforge-org/linkwallet:rolling@sha256:35fca22b32ba781926f80fcdb683234fd6615bbd7dd53bfe9fb2f2994cd4043a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

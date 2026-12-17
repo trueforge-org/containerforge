@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lanraragi:rolling
+    image: ghcr.io/trueforge-org/lanraragi:rolling@sha256:b1eb94b99fb5847f711a9724c962226384a4e6d4304fda2ac223809fcd43880a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

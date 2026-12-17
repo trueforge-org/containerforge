@@ -24,7 +24,7 @@ services:
       WALLET: "0x0000000000000000000000000000000000000000"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/storj-node:rolling
+    image: ghcr.io/trueforge-org/storj-node:rolling@sha256:e506cb49867e70ed4684010fc286b81d5a45eee5b04beb7fbb1402a8cb0e485d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/assettocorsa:rolling
+    image: ghcr.io/trueforge-org/assettocorsa:rolling@sha256:e076b69920cf6c5a3d766eb796c160d4cedba91c8ed37e6e00ade40dc57dd547
     restart: unless-stopped
     shm_size: 256M
     volumes:

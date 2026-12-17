@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/headphones:rolling
+    image: ghcr.io/trueforge-org/headphones:rolling@sha256:ab3f7df5fe21d439a9c2c7ff0f5a3ad81c17d7183e1b44c509ea813d712cd9dd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/borg-server:rolling
+    image: ghcr.io/trueforge-org/borg-server:rolling@sha256:76a5b3b696abfb14ff9a4381bc1778e056e41b16d24889b1f9dd8853dd059c9f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

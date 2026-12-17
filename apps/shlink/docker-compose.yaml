@@ -31,7 +31,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/shlink:rolling
+    image: ghcr.io/trueforge-org/shlink:rolling@sha256:46b803006e51c2650ae7495ee10cc4937a6445c6a202316743e698b411b86139
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

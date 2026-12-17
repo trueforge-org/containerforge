@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/apprise-api:rolling
+    image: ghcr.io/trueforge-org/apprise-api:rolling@sha256:d1e53f577685a6638e05f03226c4f278e16285dc08149903f4fdb924a254e0a2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

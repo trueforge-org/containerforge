@@ -23,7 +23,7 @@ services:
       PORT: "51821"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/wg-easy:rolling
+    image: ghcr.io/trueforge-org/wg-easy:rolling@sha256:148d1f0db369a5a4497a4998b2e8d1891ae119d578bc632c89339d4f9242b4ce
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

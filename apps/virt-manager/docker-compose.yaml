@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/virt-manager:rolling
+    image: ghcr.io/trueforge-org/virt-manager:rolling@sha256:277ad5812519435fb844f76d4f8be018f755096c1cf59ddc48a897621d2cc96f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

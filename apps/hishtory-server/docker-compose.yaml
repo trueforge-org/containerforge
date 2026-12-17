@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/hishtory-server:rolling
+    image: ghcr.io/trueforge-org/hishtory-server:rolling@sha256:d356a56b0878ed486fe040230d6365c6223223f70966dc68dec677574647706e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -53,7 +53,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -39,7 +39,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/external-ip:rolling
+    image: ghcr.io/trueforge-org/external-ip:rolling@sha256:2318735b8824f442051f5c38541fd6b5db5566a30b0480d65a859c957e180b91
     restart: unless-stopped
     shm_size: 256M
     volumes:

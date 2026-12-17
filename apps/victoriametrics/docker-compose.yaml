@@ -23,7 +23,7 @@ services:
       storageDataPath: /config/data
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/victoriametrics:rolling
+    image: ghcr.io/trueforge-org/victoriametrics:rolling@sha256:0c2c1bacc145571ff696dcae8abcdbe30eac31613f06697b12f0b8a69a24e333
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

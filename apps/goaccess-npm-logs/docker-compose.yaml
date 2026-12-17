@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/goaccess-npm-logs:rolling
+    image: ghcr.io/trueforge-org/goaccess-npm-logs:rolling@sha256:5c6940447c062b1e490d63a70e56483c9d4195562ca54d7610179d65f72a8b3f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

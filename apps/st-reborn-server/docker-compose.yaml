@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/st-reborn-server:rolling
+    image: ghcr.io/trueforge-org/st-reborn-server:rolling@sha256:26cbbb3f5f94b95e9e97fd4ebc1e165813b95040baf80be304f3720ad150c02f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

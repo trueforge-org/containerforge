@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey-tools:rolling
+    image: ghcr.io/trueforge-org/valkey-tools:rolling@sha256:0bfa2d28b841677f6833705effdfbc6e27649df094b52f0c61394b1a1bdc6a3d
     restart: unless-stopped
     shm_size: 256M
     volumes:

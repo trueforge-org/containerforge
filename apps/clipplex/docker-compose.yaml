@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/clipplex:rolling
+    image: ghcr.io/trueforge-org/clipplex:rolling@sha256:d152ba82aca321c93751cf1d6ccb7952fa6ed2bc165e46ecf2c2152b6236d352
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

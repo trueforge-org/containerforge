@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql-client:rolling
+    image: ghcr.io/trueforge-org/postgresql-client:rolling@sha256:8609aae5ecdb4817040f5eb46b437b774cd46e185b5126bdac8391f9b9aaaa93
     restart: unless-stopped
     shm_size: 256M
     volumes:

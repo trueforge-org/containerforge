@@ -21,7 +21,7 @@ services:
       ZIGBEE2MQTT_DATA: /config
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/zigbee2mqtt:rolling
+    image: ghcr.io/trueforge-org/zigbee2mqtt:rolling@sha256:3c5a7af70a57c7eee7d1e290d3c06f056b5f068928f5c68f85c880b8d40d1ab1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

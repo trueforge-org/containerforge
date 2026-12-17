@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kitchenowl:rolling
+    image: ghcr.io/trueforge-org/kitchenowl:rolling@sha256:eeba2750c91670211604e79c6f0f3a1ae6d7cd039ba16c18c5f8c137e718d427
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -21,7 +21,7 @@ services:
       token: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/invitarr:rolling
+    image: ghcr.io/trueforge-org/invitarr:rolling@sha256:c269a697497522781faa75dde4762dd96b570b838b5b67d21d31d48dbb2feb90
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -29,7 +29,7 @@ services:
       URL_SUBPATH: /
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/metatube:rolling
+    image: ghcr.io/trueforge-org/metatube:rolling@sha256:7fdf9f783dc14e1e44ed08b07b2937d27669421151eda147d80e0a5d07fbda8c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

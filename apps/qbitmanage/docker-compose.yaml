@@ -22,7 +22,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/qbitmanage:rolling
+    image: ghcr.io/trueforge-org/qbitmanage:rolling@sha256:0464da15cf644f524b2be26b568392b6b69ec486e8f4d9a0c243c2d6ac9cc348
     restart: unless-stopped
     shm_size: 256M
     volumes:

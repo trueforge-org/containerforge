@@ -24,7 +24,7 @@ services:
       script: mkvdts2ac3.sh
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ffmpeg-mkvdts2ac3:rolling
+    image: ghcr.io/trueforge-org/ffmpeg-mkvdts2ac3:rolling@sha256:72cc13d3363099aa552afe50914b49b422e09647517ad4d1c7e313003f897076
     restart: unless-stopped
     shm_size: 256M
     volumes:

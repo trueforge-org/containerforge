@@ -25,7 +25,7 @@ services:
       VNC_RESOLUTION: 1360x768
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/inkscape-desktop-g3:rolling
+    image: ghcr.io/trueforge-org/inkscape-desktop-g3:rolling@sha256:64d6d834d71c038c087861cd13b68c83a4014be0bd39cda5eb42a7fde34a9882
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

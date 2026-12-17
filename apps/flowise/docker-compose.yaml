@@ -24,7 +24,7 @@ services:
       SECRETKEY_PATH: /config/secrets
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/flowise:rolling
+    image: ghcr.io/trueforge-org/flowise:rolling@sha256:88ca88f83685cdfa623b616073f38216e51a98151bf372bf494f2ed89ad129bc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/vocechat-server:rolling
+    image: ghcr.io/trueforge-org/vocechat-server:rolling@sha256:f581c81cd759e9ebedf6de0db8d99d80e53c4c7e12dc9f6232505b28cfeb5333
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -25,7 +25,7 @@ services:
       UPDATER_CONFIG_FILE: /config/config.json
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/godaddy-ddns:rolling
+    image: ghcr.io/trueforge-org/godaddy-ddns:rolling@sha256:4bc9dee623544c99fd8511083ebe1f0840ff00491758245d896a519be9434067
     restart: unless-stopped
     shm_size: 256M
     volumes:

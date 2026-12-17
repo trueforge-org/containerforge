@@ -29,7 +29,7 @@ services:
       VENSTAR_QUERY_INTERVAL: "15"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/venstar2mqtt:rolling
+    image: ghcr.io/trueforge-org/venstar2mqtt:rolling@sha256:dc8bce4116c00977df2a4121bbb646af4d88837b758d2ecabf32aeeae3e1cfac
     restart: unless-stopped
     shm_size: 256M
     volumes:

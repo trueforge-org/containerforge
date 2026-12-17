@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dns-doh-companion:rolling
+    image: ghcr.io/trueforge-org/dns-doh-companion:rolling@sha256:82b98b5872030ee9f7f8760b7667c4214b56d9a64aeddbdd5f42021c24b36a8a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

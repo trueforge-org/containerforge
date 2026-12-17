@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/deemix:rolling
+    image: ghcr.io/trueforge-org/deemix:rolling@sha256:b8dc37d97aff795fdf3892feff9ecc9a9d621aa21ee529685d6a3612a5e63446
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

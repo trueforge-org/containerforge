@@ -36,7 +36,7 @@ services:
       PASTEY_WHITELIST_CIDR: 127.0.0.1/32,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pastey:rolling
+    image: ghcr.io/trueforge-org/pastey:rolling@sha256:7168c62926b9c29d31c5bcf2957a7d55f7a3426b02dfc5d51bb1788256751dba
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

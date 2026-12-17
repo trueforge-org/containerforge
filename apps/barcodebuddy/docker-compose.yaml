@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/barcodebuddy:rolling
+    image: ghcr.io/trueforge-org/barcodebuddy:rolling@sha256:c5b1f1c7b1b80c3d4c49d3bd7de2cfd148afa199db38c31bba08f129b57d8924
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

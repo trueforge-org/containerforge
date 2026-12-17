@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/openwebrxplus:rolling
+    image: ghcr.io/trueforge-org/openwebrxplus:rolling@sha256:00cf39f2245bb1067112c78b1c677a4a4ec6124ea6e95e07613d2268277de24a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

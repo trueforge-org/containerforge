@@ -25,7 +25,7 @@ services:
       WEBSITE_NAME: MyWebsite
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/docusaurus:rolling
+    image: ghcr.io/trueforge-org/docusaurus:rolling@sha256:48e48444168bb1585c9f19caa6be506687edf273f1182c6f5ad99457668237a3
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

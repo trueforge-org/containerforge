@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/emulatorjs:rolling
+    image: ghcr.io/trueforge-org/emulatorjs:rolling@sha256:ebdcfffc6fdfa36dc0296f3f40ef651450c7a300360f6ab793f3bcf9d3c7aaf8
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/clickhouse:rolling
+    image: ghcr.io/trueforge-org/clickhouse:rolling@sha256:d6000f79f7a0a298066e1b44c1e74bb357fa320e6faaaec60277afb610be933f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -66,7 +66,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/plausible:rolling
+    image: ghcr.io/trueforge-org/plausible:rolling@sha256:5031301b129f60a22c7b9a4cb0b9b09f3a065814e97f7b136d4e16be7cb5cac0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -97,7 +97,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/owi2plex:rolling
+    image: ghcr.io/trueforge-org/owi2plex:rolling@sha256:ac44ce813610deefe9c765a54e176e9834d723a31deed89e3aa20384561befea
     restart: unless-stopped
     shm_size: 256M
     volumes:

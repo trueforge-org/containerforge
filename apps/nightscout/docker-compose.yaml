@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mongodb:rolling
+    image: ghcr.io/trueforge-org/mongodb:rolling@sha256:55221b46a6ff3c0d8d1595618e82b44e348ee239a3ec7308191b932464d23d91
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -56,7 +56,7 @@ services:
       MONGO_CONNECTION: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nightscout:rolling
+    image: ghcr.io/trueforge-org/nightscout:rolling@sha256:0586b15d2ef14010639936de89b1d76ca43961e547b9a1ae075703cad1e2c514
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

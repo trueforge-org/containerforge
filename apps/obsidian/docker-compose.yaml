@@ -18,7 +18,7 @@ services:
       CUSTOM_PORT: "8080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/obsidian:rolling
+    image: ghcr.io/trueforge-org/obsidian:rolling@sha256:01c589af8f3b932e182917af122af12d5ec41628a5323689f32af1b879fa574b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

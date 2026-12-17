@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/opengl-desktop-g3:rolling
+    image: ghcr.io/trueforge-org/opengl-desktop-g3:rolling@sha256:4b91fc9f392c19eb00d21c26f912ac9d06736c6be8180d929de457a6191f41a4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

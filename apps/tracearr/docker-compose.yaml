@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -57,7 +57,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tracearr:rolling
+    image: ghcr.io/trueforge-org/tracearr:rolling@sha256:30ea96c33f32d1e2af9387c6cca9048ffa39ad266fe9874c42da85d96d19713b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -88,7 +88,7 @@ services:
       VALKEY_PASSWORD: ${TRACEARR_VALKEY_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey:rolling
+    image: ghcr.io/trueforge-org/valkey:rolling@sha256:7c358fce35009fa5db66d5482205c8f1a688856864b48f1a0cb39284c62a9490
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

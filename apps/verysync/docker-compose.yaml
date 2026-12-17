@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/verysync:rolling
+    image: ghcr.io/trueforge-org/verysync:rolling@sha256:88f679e9d6dd307787d4989a4e84baf6018b4b1f1b0bbba9d08114338b95540d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

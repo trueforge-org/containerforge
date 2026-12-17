@@ -31,7 +31,7 @@ services:
       USER_PASSWORD: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/etherpad:rolling
+    image: ghcr.io/trueforge-org/etherpad:rolling@sha256:4c7dc0e2348d61891833fdd53006de79c1a3176c3a0f3a21aea2e18274fd9112
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/notarius:rolling
+    image: ghcr.io/trueforge-org/notarius:rolling@sha256:436055a9728236b6b7238367d1533a32f4741886d30e4e5c7ac1df581719ed43
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

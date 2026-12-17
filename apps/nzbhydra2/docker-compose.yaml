@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nzbhydra2:rolling
+    image: ghcr.io/trueforge-org/nzbhydra2:rolling@sha256:790b2480d4e8bf4da489c8fadbbc4f1ee185dff82b51f311b7fd696ab98a008b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

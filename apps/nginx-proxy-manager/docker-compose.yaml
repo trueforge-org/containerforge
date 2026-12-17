@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nginx-proxy-manager:rolling
+    image: ghcr.io/trueforge-org/nginx-proxy-manager:rolling@sha256:1cd1cf82c116db3bed824a1fbdcf20d0978ca99f66f83529d78a59e0240ae9e8
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

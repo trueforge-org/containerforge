@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/anope:rolling
+    image: ghcr.io/trueforge-org/anope:rolling@sha256:9b3d021d275a617592e8510f1351dbb1254dc8844cbf90a6cccda8873020c586
     restart: unless-stopped
     shm_size: 256M
     volumes:

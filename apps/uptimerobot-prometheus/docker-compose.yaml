@@ -27,7 +27,7 @@ services:
       UPTIMEROBOT_SERVER_PORT: "9705"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/uptimerobot-prometheus:rolling
+    image: ghcr.io/trueforge-org/uptimerobot-prometheus:rolling@sha256:84505d4cfbe3efca65afdd1c4a743de06e8b855bbae5c045f05d81400f986b82
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

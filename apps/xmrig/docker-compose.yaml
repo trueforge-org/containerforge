@@ -30,7 +30,7 @@ services:
       XMRIG_USER: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/xmrig:rolling
+    image: ghcr.io/trueforge-org/xmrig:rolling@sha256:d2b38aae0b9b162ed95a6b43950a2be44d02e389eca32bc6266e45437203bbe9
     restart: unless-stopped
     shm_size: 256M
     volumes:

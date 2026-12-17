@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/irqbalance:rolling
+    image: ghcr.io/trueforge-org/irqbalance:rolling@sha256:446265b3de5d51983adb42a6989839a70a7041539c3fb2aebb0b666a5dab1585
     restart: unless-stopped
     shm_size: 256M
     volumes:

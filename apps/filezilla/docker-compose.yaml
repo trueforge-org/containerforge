@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/filezilla:rolling
+    image: ghcr.io/trueforge-org/filezilla:rolling@sha256:23dc11a9b0a5ff1856ba441a13d2451db8a25341e7c5b05d0da9f3bc2f7cfce2
     restart: unless-stopped
     shm_size: 256M
     volumes:

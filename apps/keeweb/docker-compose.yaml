@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/keeweb:rolling
+    image: ghcr.io/trueforge-org/keeweb:rolling@sha256:7c7d55d334ad79745ba84fea2e5880d5b9336274ab7d532cf26cf1b6e0bd04e5
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

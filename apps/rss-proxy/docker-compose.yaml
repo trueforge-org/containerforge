@@ -32,7 +32,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rss-proxy:rolling
+    image: ghcr.io/trueforge-org/rss-proxy:rolling@sha256:e9ad3779f7faa6f67526bc3852748ea7ef93af9085fd9710d7fa96ab9cc7914c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

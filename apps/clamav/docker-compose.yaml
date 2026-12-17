@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/clamav:rolling
+    image: ghcr.io/trueforge-org/clamav:rolling@sha256:b2469f67a937ba333d06576b4369046cdae2e6db9a89d7fe3ccbb127d046b8bc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

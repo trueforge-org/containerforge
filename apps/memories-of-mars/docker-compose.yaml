@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/memories-of-mars:rolling
+    image: ghcr.io/trueforge-org/memories-of-mars:rolling@sha256:7a0e5b12f6ea4d4151953dfbd9269c2cba158b4c83bc3394037499d966ce36cb
     restart: unless-stopped
     shm_size: 256M
     volumes:

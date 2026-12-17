@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/monero-node:rolling
+    image: ghcr.io/trueforge-org/monero-node:rolling@sha256:c73d6c17df674a1d4d841c38828399514707cb67f07bda7cc086b847bfe4c8ac
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

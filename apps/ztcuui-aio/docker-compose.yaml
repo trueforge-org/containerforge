@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ztcuui-aio:rolling
+    image: ghcr.io/trueforge-org/ztcuui-aio:rolling@sha256:b975235542f052a929852af695a3eb887c2c83692270154a025d57d5ee77ae14
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

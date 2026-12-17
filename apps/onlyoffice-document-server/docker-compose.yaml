@@ -35,7 +35,7 @@ services:
       WOPI_ENABLED: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/onlyoffice-document-server:rolling
+    image: ghcr.io/trueforge-org/onlyoffice-document-server:rolling@sha256:ec2230acbcf93df152a31c1e284028508f572703b8e24da14e28870273d421c7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -66,7 +66,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -97,7 +97,7 @@ services:
       VALKEY_PASSWORD: ${ONLYOFFICE_DOCUMENT_SERVER_VALKEY_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey:rolling
+    image: ghcr.io/trueforge-org/valkey:rolling@sha256:7c358fce35009fa5db66d5482205c8f1a688856864b48f1a0cb39284c62a9490
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/odoo:rolling
+    image: ghcr.io/trueforge-org/odoo:rolling@sha256:ea7c8664192ef449cb77869ecc26209efc7efcee48d58ad838d26708d1b345de
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -58,7 +58,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

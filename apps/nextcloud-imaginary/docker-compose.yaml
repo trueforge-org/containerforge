@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nextcloud-imaginary:rolling
+    image: ghcr.io/trueforge-org/nextcloud-imaginary:rolling@sha256:5491c20210162ee90344e83e9c7f18d5f0ad3d2b82c2696656c92b4335ce079d
     restart: unless-stopped
     shm_size: 256M
     volumes:

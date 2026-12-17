@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/feed2toot:rolling
+    image: ghcr.io/trueforge-org/feed2toot:rolling@sha256:0464a17a29bce82ab58d9fc918d5e085ec15cb85cb8cc0eb2231f9f0612e096e
     restart: unless-stopped
     shm_size: 256M
     volumes:

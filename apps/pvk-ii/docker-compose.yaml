@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pvk-ii:rolling
+    image: ghcr.io/trueforge-org/pvk-ii:rolling@sha256:a4510853c5a4ba06eab77ad995aa54a56b6a0c9a90a8eb9cb3ed6e36d8d4c18c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

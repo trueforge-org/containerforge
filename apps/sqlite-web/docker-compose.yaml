@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sqlite-web:rolling
+    image: ghcr.io/trueforge-org/sqlite-web:rolling@sha256:6e2ed352bd92693d2539a1ac358f113020deef5120ddac2fea3845057fafd909
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

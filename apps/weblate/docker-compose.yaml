@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -57,7 +57,7 @@ services:
       VALKEY_PASSWORD: ${WEBLATE_VALKEY_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey:rolling
+    image: ghcr.io/trueforge-org/valkey:rolling@sha256:7c358fce35009fa5db66d5482205c8f1a688856864b48f1a0cb39284c62a9490
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -96,7 +96,7 @@ services:
       WEBLATE_SITE_DOMAIN: localhost
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/weblate:rolling
+    image: ghcr.io/trueforge-org/weblate:rolling@sha256:0a6d876dc90e17c0ecffe5a4277439940dbb5dbea0a493646adbff396fe48040
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

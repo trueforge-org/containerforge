@@ -22,7 +22,7 @@ services:
       USER: Anonymous
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/foldingathome:rolling
+    image: ghcr.io/trueforge-org/foldingathome:rolling@sha256:19431a6657ab3d63f651e7e610a9ab6869fb2feb4af1d59f0cb65846b19ecdd1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/flextv:rolling
+    image: ghcr.io/trueforge-org/flextv:rolling@sha256:7c91cb5dc54a3cfa4d06561d136b6542c3640db3d3c34280bf4ac917628cad9b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

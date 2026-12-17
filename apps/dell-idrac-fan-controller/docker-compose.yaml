@@ -33,7 +33,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dell-idrac-fan-controller:rolling
+    image: ghcr.io/trueforge-org/dell-idrac-fan-controller:rolling@sha256:c6e3c8decb9ca19ababfaf51bd728e7d616b5e5eac97827724065bdec8fec938
     restart: unless-stopped
     shm_size: 256M
     volumes:

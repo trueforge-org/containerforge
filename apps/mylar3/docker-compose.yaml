@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mylar3:rolling
+    image: ghcr.io/trueforge-org/mylar3:rolling@sha256:b7461c12b84e46e22981c65255b3c64e845f1bb36204beb95465dda90628ae55
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

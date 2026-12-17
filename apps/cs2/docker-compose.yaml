@@ -23,7 +23,7 @@ services:
       VALIDATE: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cs2:rolling
+    image: ghcr.io/trueforge-org/cs2:rolling@sha256:a312d16a2eb6153f60cfb95229c6d08c4f8b6d2f80410db6916e47084f03ea81
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

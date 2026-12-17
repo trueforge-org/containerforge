@@ -26,7 +26,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/whisparr-eros:rolling
+    image: ghcr.io/trueforge-org/whisparr-eros:rolling@sha256:a1c092035e297934a976ad5ecb7c6771956a1fd391c7f7095eaf256e9da177d4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

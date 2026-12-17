@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/bitcoinwalletgui:rolling
+    image: ghcr.io/trueforge-org/bitcoinwalletgui:rolling@sha256:aa973b726986aba5a17ba6bb2cd0335b718ec85ae44f8fb6f4e577536dc9be75
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

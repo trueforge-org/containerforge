@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/czkawka:rolling
+    image: ghcr.io/trueforge-org/czkawka:rolling@sha256:9c3848bd7724e7cd454c395fc7f8a8d7d9f8c628d00aae1133d69ad7aa81ae05
     restart: unless-stopped
     shm_size: 256M
     volumes:

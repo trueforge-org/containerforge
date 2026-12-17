@@ -23,7 +23,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/plex:rolling
+    image: ghcr.io/trueforge-org/plex:rolling@sha256:cf2dab852b8afa190b0f501a60abfc5f9bccc89e29d18a71fc26bb5412241ddc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

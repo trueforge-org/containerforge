@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mariadb:rolling
+    image: ghcr.io/trueforge-org/mariadb:rolling@sha256:527566926b216689c48ca61643407ba486071a80cf549ba86b0dc799d0e76b90
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -59,7 +59,7 @@ services:
       ZM_DB_USER: zmuser
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/zoneminder:rolling
+    image: ghcr.io/trueforge-org/zoneminder:rolling@sha256:bf92bb6b252793ad4948f72ad2e6b4491107a3535d2185bbc72df3b687c5a6d2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/chronos:rolling
+    image: ghcr.io/trueforge-org/chronos:rolling@sha256:3a186e6f0cae54895fa119cbe3faa090d1c36d432bdaeaf51ef99c3a19c3d647
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

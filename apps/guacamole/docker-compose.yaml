@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/guacamole:rolling
+    image: ghcr.io/trueforge-org/guacamole:rolling@sha256:1969cae3aea8835007f1c6ddd0dae59cbadc842e8fdd34f65bd81c07c2692ae1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

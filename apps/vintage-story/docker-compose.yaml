@@ -23,7 +23,7 @@ services:
       VS_CHANNEL: stable
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/vintage-story:rolling
+    image: ghcr.io/trueforge-org/vintage-story:rolling@sha256:4a59582a8ac4a2fe8439a1920ab93e26999757406c81a6b4c4b2466378c5d8c4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

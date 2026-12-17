@@ -24,7 +24,7 @@ services:
       VERSION: LATEST
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/minecraft-java:rolling
+    image: ghcr.io/trueforge-org/minecraft-java:rolling@sha256:a71a2714ccf1b791fa68fc1a403b53f119439be5f7d5f17564d72d7c03e0f71e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

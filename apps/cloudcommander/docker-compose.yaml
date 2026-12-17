@@ -24,7 +24,7 @@ services:
       cloudcmd_terminal: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cloudcommander:rolling
+    image: ghcr.io/trueforge-org/cloudcommander:rolling@sha256:2ed54461e973b49ad81754a1796c63629c258980b0de0b62adae4dff15bf0c08
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

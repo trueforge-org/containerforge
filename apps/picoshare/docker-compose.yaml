@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/picoshare:rolling
+    image: ghcr.io/trueforge-org/picoshare:rolling@sha256:8cb8d3ba9067c09f0141723682baef9b26d879f71dd89bc1f83bdda3e4093fce
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

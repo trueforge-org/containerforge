@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/homelablabelmaker:rolling
+    image: ghcr.io/trueforge-org/homelablabelmaker:rolling@sha256:de667bbaa0f93b25fdba4c1c4e4ddcf67ec366b465b121abfb9c74ff66646e72
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

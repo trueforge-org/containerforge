@@ -21,7 +21,7 @@ services:
       WUD_WATCHER_local_WATCHBYDEFAULT: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/wud:rolling
+    image: ghcr.io/trueforge-org/wud:rolling@sha256:cf01f20bf8191e961e636145abb2f66ddbe509de422223f963dfe571be1b2ad5
     restart: unless-stopped
     shm_size: 256M
     volumes:

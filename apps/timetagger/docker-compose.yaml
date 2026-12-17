@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/timetagger:rolling
+    image: ghcr.io/trueforge-org/timetagger:rolling@sha256:9eb725d25d9245e49061b324e89fa7342116719bed3cc6de23ab5fa69b727f8c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

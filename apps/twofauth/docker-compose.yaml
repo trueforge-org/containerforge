@@ -31,7 +31,7 @@ services:
       WEBAUTHN_NAME: 2FAuth
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/twofauth:rolling
+    image: ghcr.io/trueforge-org/twofauth:rolling@sha256:7f046f3a8f65774eb93e42f4800f803b0db72eb2f698f9e430ec3e3b4e04f65d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/plex-utills:rolling
+    image: ghcr.io/trueforge-org/plex-utills:rolling@sha256:2501049115234c79b0cc1c9c90eba5ead1922a55cf40cac46703ff5205d9c4b7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

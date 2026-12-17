@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/openvscode-server:rolling
+    image: ghcr.io/trueforge-org/openvscode-server:rolling@sha256:8b7aeb0f2c50fbc88c5b10e59f0180dddae4e42842abbf4f9311691e49738451
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

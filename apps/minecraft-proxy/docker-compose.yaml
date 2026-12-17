@@ -24,7 +24,7 @@ services:
       VELOCITY_VERSION: latest
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/minecraft-proxy:rolling
+    image: ghcr.io/trueforge-org/minecraft-proxy:rolling@sha256:0daafe267b91d05e0173b16f5e848b1b19bb0263e12e0137f1173518ae851328
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

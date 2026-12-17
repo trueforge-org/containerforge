@@ -28,7 +28,7 @@ services:
       VISION-SCENE: "False"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/deepstack:rolling
+    image: ghcr.io/trueforge-org/deepstack:rolling@sha256:8a8dbd902dbeb0c1c098c46b46809c533de6d045201962d8b038444b919ad503
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/volsync:rolling
+    image: ghcr.io/trueforge-org/volsync:rolling@sha256:6ace69feb6e85fbb340d0c027c912ee1c36930976ffdd752c09f3136677ca49d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

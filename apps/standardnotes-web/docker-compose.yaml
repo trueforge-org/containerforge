@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/standardnotes-web:rolling
+    image: ghcr.io/trueforge-org/standardnotes-web:rolling@sha256:12299f44c4e730bb91db8448c76d257c6b079488c09b4691f199b1047e88180a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

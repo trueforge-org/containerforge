@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/grafana-image-renderer:rolling
+    image: ghcr.io/trueforge-org/grafana-image-renderer:rolling@sha256:881e6707b0de807a1e649fdad5c3e86e96e2d121e221d5b1ef517ab9b1235ff9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

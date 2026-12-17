@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/muximux:rolling
+    image: ghcr.io/trueforge-org/muximux:rolling@sha256:5566682b5ebabfb62632507d2ca37724fe04463c33733eb72fcd324a6bb83202
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

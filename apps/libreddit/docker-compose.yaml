@@ -30,7 +30,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/libreddit:rolling
+    image: ghcr.io/trueforge-org/libreddit:rolling@sha256:64e287bf5e47308cdca81379403a0735c15e06c1f8923b91186b4b0b5caa5b08
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

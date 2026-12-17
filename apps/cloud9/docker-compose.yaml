@@ -18,7 +18,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cloud9:rolling
+    image: ghcr.io/trueforge-org/cloud9:rolling@sha256:4d9b5ab8252e444d63961cd676dbf9d88ab956773ac8dafa3fbf11eb7fbe56ca
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

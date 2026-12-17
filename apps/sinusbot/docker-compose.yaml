@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sinusbot:rolling
+    image: ghcr.io/trueforge-org/sinusbot:rolling@sha256:fd8ee2ab3a71b364d0191fbc603f042b8ddbf28ac01619d4d1ff6877fa615241
     restart: unless-stopped
     shm_size: 256M
     volumes:

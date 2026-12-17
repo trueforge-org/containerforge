@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/newyearcountdownclock:rolling
+    image: ghcr.io/trueforge-org/newyearcountdownclock:rolling@sha256:290e931a3b7cf951968ab60e704d678daf977a889c8b8242a50923ba93de2d67
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

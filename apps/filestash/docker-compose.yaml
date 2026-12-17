@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/filestash:rolling
+    image: ghcr.io/trueforge-org/filestash:rolling@sha256:00bc1960b98f5641be0da3e5711a3444d6abfca995e57ccfe8539ce95e1784ac
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

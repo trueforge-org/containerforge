@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/amule:rolling
+    image: ghcr.io/trueforge-org/amule:rolling@sha256:8a728bb4a15f0de3b67cec2ea8594aae2b371a119ba2382a715444913f3cafca
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

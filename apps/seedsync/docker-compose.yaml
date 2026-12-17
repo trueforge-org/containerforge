@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/seedsync:rolling
+    image: ghcr.io/trueforge-org/seedsync:rolling@sha256:0b3a16b9b92722b5622e6d228da7afc7c20413607e9c42a1303e6ff6b464b690
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tasmoadmin:rolling
+    image: ghcr.io/trueforge-org/tasmoadmin:rolling@sha256:d61d1ccefbb0a61ac8b5f47dd28193e9583957626743c5f1cfe46de727191090
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

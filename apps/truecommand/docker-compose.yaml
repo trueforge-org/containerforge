@@ -20,7 +20,7 @@ services:
       TC_CONFIG_FILE_PATH: /etc/middleware/config.yaml
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/truecommand:rolling
+    image: ghcr.io/trueforge-org/truecommand:rolling@sha256:1a45e10c680a9ec9fc361f93a4c830039424e26b22d033a635670f918cb08514
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

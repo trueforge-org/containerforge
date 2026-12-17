@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/go-yq:rolling
+    image: ghcr.io/trueforge-org/go-yq:rolling@sha256:a2e01da2a6a23136110bb5d7c2b98efebdc61efe34f3f3089f8044caab16a7b0
     restart: unless-stopped
     shm_size: 256M
     volumes:

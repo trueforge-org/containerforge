@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pwndrop:rolling
+    image: ghcr.io/trueforge-org/pwndrop:rolling@sha256:00c3b12c64211e2950b225124f5fdba3a49c869fb3d72d62f17cf903c2ab4a5a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

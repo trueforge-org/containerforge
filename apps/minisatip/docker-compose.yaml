@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/minisatip:rolling
+    image: ghcr.io/trueforge-org/minisatip:rolling@sha256:432273b1cc291e14147d4d0c777273d6f1cfd8701dfec8700c1bfa901a062624
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

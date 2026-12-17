@@ -21,7 +21,7 @@ services:
       VNC_PASSWORD: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tsmuxer:rolling
+    image: ghcr.io/trueforge-org/tsmuxer:rolling@sha256:eb34a20a3503ff94c72ce3a7cb67ed04f2f69d1a69f3ec8d7b6ee47960496e4e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

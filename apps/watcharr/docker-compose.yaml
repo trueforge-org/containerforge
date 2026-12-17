@@ -22,7 +22,7 @@ services:
       WATCHARR_DATA: /config/data
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/watcharr:rolling
+    image: ghcr.io/trueforge-org/watcharr:rolling@sha256:d51a772d3a112a23e901e235efe7be2a7092d5141992cd1738bfb4d0cc7b103a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

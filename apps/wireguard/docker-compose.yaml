@@ -29,7 +29,7 @@ services:
       USE_COREDNS: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/wireguard:rolling
+    image: ghcr.io/trueforge-org/wireguard:rolling@sha256:225e505f040b25f2e71ad8a2f0608016e7c52dd6d4de1c19ec1344a1af58ee78
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

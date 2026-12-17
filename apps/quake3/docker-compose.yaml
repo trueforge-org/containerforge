@@ -23,7 +23,7 @@ services:
       Q3_PORT: "27960"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/quake3:rolling
+    image: ghcr.io/trueforge-org/quake3:rolling@sha256:f383a77f78025095d01aa2656b621eddb0b3db2338d798c7c3466e68cd829208
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

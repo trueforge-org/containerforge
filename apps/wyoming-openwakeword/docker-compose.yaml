@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/wyoming-openwakeword:rolling
+    image: ghcr.io/trueforge-org/wyoming-openwakeword:rolling@sha256:5bad806fd7205874d4e7f890dd1cc91a47db7eac9429b26d5a4778b3e7498d96
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fileshelter:rolling
+    image: ghcr.io/trueforge-org/fileshelter:rolling@sha256:3d65c1a3aef10340f2318e13a43478c3257863dffa01cb5b613b888c1d2e33f5
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tubearchivist-redisjson:rolling
+    image: ghcr.io/trueforge-org/tubearchivist-redisjson:rolling@sha256:b19e02d34d4e81d3411649f6807dccfc0aaf034c17e89a8fe915d3b9894f3624
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

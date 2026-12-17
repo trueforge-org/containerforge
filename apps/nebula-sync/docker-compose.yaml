@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nebula-sync:rolling
+    image: ghcr.io/trueforge-org/nebula-sync:rolling@sha256:ab6b143929e67db1b6506b90ae6eea30107fd666d0f9dab078c84509533f16b9
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/xware:rolling
+    image: ghcr.io/trueforge-org/xware:rolling@sha256:80c4c0d1e38bd4ed9040192f10ce9da176bac13a6cc08594808b26d354d9d292
     restart: unless-stopped
     shm_size: 256M
     volumes:

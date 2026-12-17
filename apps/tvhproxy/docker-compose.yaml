@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tvheadend:rolling
+    image: ghcr.io/trueforge-org/tvheadend:rolling@sha256:35b0edb2e1444a79cc7aa38925365a6f209aa35de767119d81b8420e8b071f60
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -64,7 +64,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tvhproxy:rolling
+    image: ghcr.io/trueforge-org/tvhproxy:rolling@sha256:b5d9a74daa99e746a195d775dcb5d743f923d0c07dbbfcfcb2ebced51f2adc25
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/icloudpd:rolling
+    image: ghcr.io/trueforge-org/icloudpd:rolling@sha256:1c1785d70eadc57dc48724b57bd7323f01156a1aac31e29b44775c1068d389a7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

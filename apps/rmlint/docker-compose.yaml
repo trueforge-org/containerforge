@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rmlint:rolling
+    image: ghcr.io/trueforge-org/rmlint:rolling@sha256:0c576287f1ef3f5c7675418b182f54942e3fa2ae217a0584f518b6d172359e35
     restart: unless-stopped
     shm_size: 256M
     volumes:

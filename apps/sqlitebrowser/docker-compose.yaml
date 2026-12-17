@@ -18,7 +18,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sqlitebrowser:rolling
+    image: ghcr.io/trueforge-org/sqlitebrowser:rolling@sha256:8ec1e4f0c115c582dab39461fd72d494ef91a8ef0eac80c973680b511bfc2793
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/wifi-card:rolling
+    image: ghcr.io/trueforge-org/wifi-card:rolling@sha256:afd58c46ca505db5dc4cbec54061a077ff20e4746a172f7306c6ab3e6fd92bf1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

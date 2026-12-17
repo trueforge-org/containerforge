@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/semaphore:rolling
+    image: ghcr.io/trueforge-org/semaphore:rolling@sha256:67d2f11d2d39aa41f552a732c6c597c522f48165b96ea1ced9cf48dfa8a34c22
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

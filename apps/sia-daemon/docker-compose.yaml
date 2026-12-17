@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sia-daemon:rolling
+    image: ghcr.io/trueforge-org/sia-daemon:rolling@sha256:ee391f8885aef2167c9cf5082fa5225c6fa0509372715f57101220b97b5c8001
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

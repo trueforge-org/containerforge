@@ -23,7 +23,7 @@ services:
       PLUGIN_DIR: /tmp/device-plugins
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/generic-device-plugin:rolling
+    image: ghcr.io/trueforge-org/generic-device-plugin:rolling@sha256:ee0b623a8e36709bf06d1516487efb8a8aadf87f25a32a53b96987948835470d
     restart: unless-stopped
     shm_size: 256M
     volumes:

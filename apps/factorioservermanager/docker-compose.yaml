@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/factorioservermanager:rolling
+    image: ghcr.io/trueforge-org/factorioservermanager:rolling@sha256:590d02f7a1f53df5f81f5ac8c04bc5be22ab8dba66f333c70f2b8f09ba63fee9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

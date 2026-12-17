@@ -19,7 +19,7 @@ services:
       WHEELS_LINKS: https://wheels.home-assistant.io/musllinux/
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/home-assistant:rolling
+    image: ghcr.io/trueforge-org/home-assistant:rolling@sha256:2067762f99bb72632ba4e76c69bb2f680b0f440fa642b611417d0bad7f275371
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

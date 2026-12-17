@@ -23,7 +23,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cstrikeconditionzero:rolling
+    image: ghcr.io/trueforge-org/cstrikeconditionzero:rolling@sha256:40abb67ede18e505f16ff747baba97bfb8711e975fd72f0ec16b39500481ae48
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dayofdefeatsource:rolling
+    image: ghcr.io/trueforge-org/dayofdefeatsource:rolling@sha256:9e7d11333a8e4a8cd707cd467d5e33426b4cf996dc5c00ff8677c7405cc879a1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

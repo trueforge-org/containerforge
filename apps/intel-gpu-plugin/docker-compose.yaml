@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/intel-gpu-plugin:rolling
+    image: ghcr.io/trueforge-org/intel-gpu-plugin:rolling@sha256:d41d5ba110087d19c9e2d5bc2406f828d3102e9c46a509498753c40260f25ca3
     restart: unless-stopped
     shm_size: 256M
     volumes:

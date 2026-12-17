@@ -36,7 +36,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/avm-exporter:rolling
+    image: ghcr.io/trueforge-org/avm-exporter:rolling@sha256:04db835e6aa03b705a84e2dc2ebdf54d14d210a2d54350f6ecfbef2ff6311313
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

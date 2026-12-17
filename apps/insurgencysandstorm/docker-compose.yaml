@@ -20,7 +20,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/insurgencysandstorm:rolling
+    image: ghcr.io/trueforge-org/insurgencysandstorm:rolling@sha256:b7331eb195da6d4749a2d792e172fa7765fe12f2a9c9d20bdda8a92ff5a1fa52
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

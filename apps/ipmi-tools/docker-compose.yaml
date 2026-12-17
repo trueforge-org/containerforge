@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ipmi-tools:rolling
+    image: ghcr.io/trueforge-org/ipmi-tools:rolling@sha256:98fd445ac707f2d4c275489f309967c8a1a020164b53904f25fda8bb560ec79d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/daysofwar:rolling
+    image: ghcr.io/trueforge-org/daysofwar:rolling@sha256:dfadc36eeedc178f93581741e9bea682958a42739c4846d05cfd1506a4e3330e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

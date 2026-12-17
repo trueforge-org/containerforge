@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/uptime-kuma:rolling
+    image: ghcr.io/trueforge-org/uptime-kuma:rolling@sha256:385c9d1c6c54c07e9e321e9739f3e55e98565335ab77836d93c1f7006496e95b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

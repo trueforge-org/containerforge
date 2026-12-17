@@ -21,7 +21,7 @@ services:
       X_AUTHELIA_CONFIG: /config/configuration.yml
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/authelia:rolling
+    image: ghcr.io/trueforge-org/authelia:rolling@sha256:9d495c769b5fd0674648fbf5149ae5f8bc3e51c3f263e1c08acbc8dcf152bfbf
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

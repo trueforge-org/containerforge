@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/jdownloader2:rolling
+    image: ghcr.io/trueforge-org/jdownloader2:rolling@sha256:d32518f4baf18cec98eaa9883f64814928df1ef465e778182c87b9cba56b8e8d
     restart: unless-stopped
     shm_size: 256M
     volumes:

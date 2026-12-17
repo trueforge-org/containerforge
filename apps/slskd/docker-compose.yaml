@@ -29,7 +29,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/slskd:rolling
+    image: ghcr.io/trueforge-org/slskd:rolling@sha256:44c2553e5f525f3ded15dfeba04aba70d757f336baaea66a7512f545971833e7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

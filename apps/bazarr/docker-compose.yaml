@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/bazarr:rolling
+    image: ghcr.io/trueforge-org/bazarr:rolling@sha256:f626bf5196c9a73dba83bdfedecf889673d82636f7116c510c2d617a11d4f298
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

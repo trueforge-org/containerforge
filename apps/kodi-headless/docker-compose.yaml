@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kodi-headless:rolling
+    image: ghcr.io/trueforge-org/kodi-headless:rolling@sha256:8d6d82f1ee8e4241079bad0a1529cb9472afbbc2e0f66dd61a21fff9aff70bcd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

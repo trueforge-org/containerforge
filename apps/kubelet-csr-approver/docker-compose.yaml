@@ -33,7 +33,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kubelet-csr-approver:rolling
+    image: ghcr.io/trueforge-org/kubelet-csr-approver:rolling@sha256:a8fdc52dd65a0bdb3842497bad7cf3ecbd947c8004369cd1f1178524dc4269ce
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/orcaslicer:rolling
+    image: ghcr.io/trueforge-org/orcaslicer:rolling@sha256:1018a44426118a6f527be2f30e9ff96c0ab477c2069e9bc6b18bbfe12aae7edd
     restart: unless-stopped
     shm_size: 256M
     volumes:

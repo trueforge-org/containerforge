@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/urban-terror:rolling
+    image: ghcr.io/trueforge-org/urban-terror:rolling@sha256:c516a1fa82e193c517f4a9d615c2da622048d53fe0c922d26b7e36cace795660
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

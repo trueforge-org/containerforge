@@ -23,7 +23,7 @@ services:
       ZONE: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cloudflareddns:rolling
+    image: ghcr.io/trueforge-org/cloudflareddns:rolling@sha256:954e8b973e39f2bdad1ab224e39cb4e0ab88057466391285ff388d804fdf50e5
     restart: unless-stopped
     shm_size: 256M
     volumes:

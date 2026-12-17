@@ -18,7 +18,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/yacy:rolling
+    image: ghcr.io/trueforge-org/yacy:rolling@sha256:656a9a24e59461a269bea5caf1698559f9093d80636398d627007d4bc737f706
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

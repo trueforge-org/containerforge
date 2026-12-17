@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/trilium-notes:rolling
+    image: ghcr.io/trueforge-org/trilium-notes:rolling@sha256:245ab83cfae581cb2e64878be55665f59b388c1f9cc18ebe416352e9a130d57b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

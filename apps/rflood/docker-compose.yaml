@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rflood:rolling
+    image: ghcr.io/trueforge-org/rflood:rolling@sha256:717835d2d3b303fabb921df3a9d682ca0b99bc21202b4a7cc29fdc436a60965e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

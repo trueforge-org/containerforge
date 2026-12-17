@@ -30,7 +30,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/hass-configurator:rolling
+    image: ghcr.io/trueforge-org/hass-configurator:rolling@sha256:a1193f73101ae3c0df2af52d37ac57cfba1cfa5477527c27337a1040b398d829
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

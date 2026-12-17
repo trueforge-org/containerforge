@@ -30,7 +30,7 @@ services:
       fleet_database_username: fleet
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fleet:rolling
+    image: ghcr.io/trueforge-org/fleet:rolling@sha256:f4bb14dd99698b588de9d51dba3bda2def53629c5f2096d38d3cd79fabd72c86
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -62,7 +62,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mariadb:rolling
+    image: ghcr.io/trueforge-org/mariadb:rolling@sha256:527566926b216689c48ca61643407ba486071a80cf549ba86b0dc799d0e76b90
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

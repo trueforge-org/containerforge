@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/maloja:rolling
+    image: ghcr.io/trueforge-org/maloja:rolling@sha256:4afbfeb3a0cf2c08e5b577fee38832cf671e4627c24febe39777d21337815dfe
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

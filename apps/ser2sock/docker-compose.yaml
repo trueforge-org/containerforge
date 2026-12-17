@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ser2sock:rolling
+    image: ghcr.io/trueforge-org/ser2sock:rolling@sha256:878fab5dd7871c08a757708a6ff29eded32ef40352639340df6d4dcf64a93dab
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

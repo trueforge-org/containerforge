@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/syslog-ng:rolling
+    image: ghcr.io/trueforge-org/syslog-ng:rolling@sha256:7e0ab5e1076280e3f4f4b6114f4883d86eaaacf26fe44ec5477318cfefb7554e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

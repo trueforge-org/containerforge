@@ -20,7 +20,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/jupyter:rolling
+    image: ghcr.io/trueforge-org/jupyter:rolling@sha256:5163eb2fd980a597162bf8be0dfac5742c71731a78928e4c208566d27838b4f0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

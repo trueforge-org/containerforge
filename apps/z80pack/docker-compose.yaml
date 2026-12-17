@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/z80pack:rolling
+    image: ghcr.io/trueforge-org/z80pack:rolling@sha256:c7ac5f1184b27abf153659eb053f7510da79bd1714533902853b30084aa37caa
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

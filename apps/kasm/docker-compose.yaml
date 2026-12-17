@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kasm:rolling
+    image: ghcr.io/trueforge-org/kasm:rolling@sha256:eec4804755c00c72b96eaccb84313ddb0e86be73d8b27ac2e109ece61297ebc4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

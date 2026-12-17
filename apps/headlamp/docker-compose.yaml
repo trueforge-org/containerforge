@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/headlamp:rolling
+    image: ghcr.io/trueforge-org/headlamp:rolling@sha256:197c289d781a20625392dd137449c05cf0a1c84647afdb7532dbd043d8794bd7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

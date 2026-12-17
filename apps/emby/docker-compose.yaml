@@ -21,7 +21,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/emby:rolling
+    image: ghcr.io/trueforge-org/emby:rolling@sha256:3357ec8f364b1565bf894b8dd079c2b860d5b5d60212a3238de6caad2427309c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

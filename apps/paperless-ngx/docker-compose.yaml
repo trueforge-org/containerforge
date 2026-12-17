@@ -30,7 +30,7 @@ services:
       PAPERLESS_SECRET_KEY: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/paperless-ngx:rolling
+    image: ghcr.io/trueforge-org/paperless-ngx:rolling@sha256:765702b8df479d6d043a1c045779f4214a3f3d006b729e3e4104accb5718a1cd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -61,7 +61,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -92,7 +92,7 @@ services:
       VALKEY_PASSWORD: ${PAPERLESS_NGX_VALKEY_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey:rolling
+    image: ghcr.io/trueforge-org/valkey:rolling@sha256:7c358fce35009fa5db66d5482205c8f1a688856864b48f1a0cb39284c62a9490
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

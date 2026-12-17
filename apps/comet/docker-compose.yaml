@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/comet:rolling
+    image: ghcr.io/trueforge-org/comet:rolling@sha256:6c49b65bc0b3a374d0eeae6deb21906506467cb424738f7aabd8a68a2ee730ba
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

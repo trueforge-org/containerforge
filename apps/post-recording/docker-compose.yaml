@@ -28,7 +28,7 @@ services:
       UMASK: "022"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/post-recording:rolling
+    image: ghcr.io/trueforge-org/post-recording:rolling@sha256:a9ecfa23eade271bfa03ec6a8bb4c568930af7cfb764bfd20e821739f9b30f70
     restart: unless-stopped
     shm_size: 256M
     volumes:

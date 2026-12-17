@@ -22,7 +22,7 @@ services:
       DECONZ_WS_PORT: "8443"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/deconz:rolling
+    image: ghcr.io/trueforge-org/deconz:rolling@sha256:cc8369a3d9d633ad1c418de5340f476b4c94d9e3ce5271e646269e033de4823f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

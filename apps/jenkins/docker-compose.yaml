@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/jenkins:rolling
+    image: ghcr.io/trueforge-org/jenkins:rolling@sha256:880098ba19217310743de5396669a2f4804b2cb96abe9a0cac199785d09bb8c2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

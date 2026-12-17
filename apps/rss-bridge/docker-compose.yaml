@@ -20,7 +20,7 @@ services:
       HTTP_PORT: "8080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rss-bridge:rolling
+    image: ghcr.io/trueforge-org/rss-bridge:rolling@sha256:9711347765c8f907ff0a4b13b4120c2ccb87fdddfb84b5589c08d629599dfad2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

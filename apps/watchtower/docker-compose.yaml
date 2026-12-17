@@ -19,7 +19,7 @@ services:
       WATCHTOWER_LABEL_ENABLE: "true"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/watchtower:rolling
+    image: ghcr.io/trueforge-org/watchtower:rolling@sha256:77296c2c8d9c8f1970fe8d8f0ded7ecaf13bd57509fa022cdebcd9fbc90a33bc
     restart: unless-stopped
     shm_size: 256M
     volumes:

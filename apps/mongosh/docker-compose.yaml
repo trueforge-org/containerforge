@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mongosh:rolling
+    image: ghcr.io/trueforge-org/mongosh:rolling@sha256:4c5f765783a98d7c6be9529f1bd7094d7244740289a211d7d28d32fa5e47de7a
     restart: unless-stopped
     shm_size: 256M
     volumes:

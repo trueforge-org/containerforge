@@ -22,7 +22,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/prpdf:rolling
+    image: ghcr.io/trueforge-org/prpdf:rolling@sha256:25ff86d293fc7de31d8e5ca8941aae438cd005bd9873d3146a451256812ca399
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tailscale:rolling
+    image: ghcr.io/trueforge-org/tailscale:rolling@sha256:c4c813bb4a73b5c8e092553784ea75f4a12a9aa3f41b7d4aca4eace150a3768c
     restart: unless-stopped
     shm_size: 256M
     volumes:

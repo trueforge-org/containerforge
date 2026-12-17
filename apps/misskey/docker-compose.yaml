@@ -30,7 +30,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/misskey:rolling
+    image: ghcr.io/trueforge-org/misskey:rolling@sha256:a6451b3759d2a5377c4ed334ef645c89409d9965d51e095c18b340a2c323fca4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

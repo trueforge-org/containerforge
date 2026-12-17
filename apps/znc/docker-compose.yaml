@@ -20,7 +20,7 @@ services:
       ZNC_USER: admin
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/znc:rolling
+    image: ghcr.io/trueforge-org/znc:rolling@sha256:d9a9df2a4d99220e09ff0d67d43121d3213e3b84711d34d8335dc5b4ebd8395c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

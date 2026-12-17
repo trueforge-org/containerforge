@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/red-discordbot:rolling
+    image: ghcr.io/trueforge-org/red-discordbot:rolling@sha256:27ab1ceb53d8c3302ec5afec9fed331f4a2e54d7ddd6b28314ca1acdb3bb06eb
     restart: unless-stopped
     shm_size: 256M
     volumes:

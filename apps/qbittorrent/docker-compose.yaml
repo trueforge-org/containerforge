@@ -20,7 +20,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/qbittorrent:rolling
+    image: ghcr.io/trueforge-org/qbittorrent:rolling@sha256:80e0ecf4456f210745f1b9e9386fe8a2d79de63598143788811474401e2a31a2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

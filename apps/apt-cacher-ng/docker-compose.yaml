@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/apt-cacher-ng:rolling
+    image: ghcr.io/trueforge-org/apt-cacher-ng:rolling@sha256:87a242a98479b0e2d6d25a24edbb1b390d1033cbb03a683412698fc926e17587
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

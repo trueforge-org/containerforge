@@ -23,7 +23,7 @@ services:
       WHOOGLE_USER: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/whoogle:rolling
+    image: ghcr.io/trueforge-org/whoogle:rolling@sha256:e87653f185a0581dc1a43e197b066d8c916a0cb20a6702a73b073f694f4cd35f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -23,7 +23,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/citadel-forgedwithfire:rolling
+    image: ghcr.io/trueforge-org/citadel-forgedwithfire:rolling@sha256:7ddc25d44e3e31f3cadf5893e974fbba44a79fd959a9e330b7f3d22cdb628545
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

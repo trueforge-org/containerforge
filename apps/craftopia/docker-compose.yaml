@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/craftopia:rolling
+    image: ghcr.io/trueforge-org/craftopia:rolling@sha256:a4936e82eb34539b4c0a8b9ce3a87760931a16cef6706e5e14f4b26cb638083e
     restart: unless-stopped
     shm_size: 256M
     volumes:

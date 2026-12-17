@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dropbox-by-otherguy:rolling
+    image: ghcr.io/trueforge-org/dropbox-by-otherguy:rolling@sha256:f66adb4976ba7672105d73be95862a5405d30cf8a37e91890b6d1c3f5d0be5c7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

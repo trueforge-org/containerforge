@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valetudo-mapper:rolling
+    image: ghcr.io/trueforge-org/valetudo-mapper:rolling@sha256:593f28ef058cd330b4bb4bd9e0408ed211ba4413aea796996a5084d5d8aaa334
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

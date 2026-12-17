@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/meshroom:rolling
+    image: ghcr.io/trueforge-org/meshroom:rolling@sha256:050b765fde9ec1516c1502b9a3cc8066cbf8e4738933d36db126ce816b6d0136
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

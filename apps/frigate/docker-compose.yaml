@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/frigate:rolling
+    image: ghcr.io/trueforge-org/frigate:rolling@sha256:d600efee589944279280002b296d13d803c18f411bbb2a8f95d1672497bdd4d2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

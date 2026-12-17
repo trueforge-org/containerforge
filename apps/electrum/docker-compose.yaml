@@ -24,7 +24,7 @@ services:
       NOVNC_PORT: "6080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/electrum:rolling
+    image: ghcr.io/trueforge-org/electrum:rolling@sha256:c82972ce960da7936e7e6232555f95cd317402953f7ee74c6d1e2bda8da219f4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

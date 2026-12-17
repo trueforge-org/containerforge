@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/plaxt:rolling
+    image: ghcr.io/trueforge-org/plaxt:rolling@sha256:49e7c8c14dee5757af0ce432a29a5fda34e0c685c9e45a425eb99e651b409d47
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

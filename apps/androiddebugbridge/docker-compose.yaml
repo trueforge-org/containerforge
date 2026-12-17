@@ -22,7 +22,7 @@ services:
       enable_adb_usb: "no"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/androiddebugbridge:rolling
+    image: ghcr.io/trueforge-org/androiddebugbridge:rolling@sha256:d6d95bb0ea7a69c5a187ead7a577787276506ba8dff8c95f58a973bade0a2130
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

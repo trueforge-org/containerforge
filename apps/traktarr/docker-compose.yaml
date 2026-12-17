@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/traktarr:rolling
+    image: ghcr.io/trueforge-org/traktarr:rolling@sha256:74051e5ffcc5b063a5bec96745a716494dcf7afd6f10a5e331b61dc60bf014bf
     restart: unless-stopped
     shm_size: 256M
     volumes:

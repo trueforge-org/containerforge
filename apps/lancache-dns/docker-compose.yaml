@@ -22,7 +22,7 @@ services:
       UPSTREAM_DNS: 8.8.8.8
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lancache-dns:rolling
+    image: ghcr.io/trueforge-org/lancache-dns:rolling@sha256:f166e47066149c11a5b0d3d68541705d08ecfd2b290b3a66247839120e34dccc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

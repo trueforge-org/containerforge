@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/stun-turn-server:rolling
+    image: ghcr.io/trueforge-org/stun-turn-server:rolling@sha256:ac38a7e0722fdcd5c252814e46b62af2e5b71b10ee61dbff350d387168ab3e7b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

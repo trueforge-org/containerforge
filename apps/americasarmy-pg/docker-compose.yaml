@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/americasarmy-pg:rolling
+    image: ghcr.io/trueforge-org/americasarmy-pg:rolling@sha256:26e5283fc6ba0eac31748aeba39bb174676e8bd821bfb53606c99d1d25c171f2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

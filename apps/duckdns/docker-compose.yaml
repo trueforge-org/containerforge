@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/duckdns:rolling
+    image: ghcr.io/trueforge-org/duckdns:rolling@sha256:8fe43f377b6aac995196f9bbf5b0043fbae59ff122772024cea096079d9345ab
     restart: unless-stopped
     shm_size: 256M
     volumes:

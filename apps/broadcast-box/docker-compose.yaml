@@ -30,7 +30,7 @@ services:
       UDP_MUX_PORT: "8080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/broadcast-box:rolling
+    image: ghcr.io/trueforge-org/broadcast-box:rolling@sha256:d96cfc4da8be75875e69d55176c8df51787125f902c53facf4a00e631d74b629
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -22,7 +22,7 @@ services:
       UMASK: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/shoko-server:rolling
+    image: ghcr.io/trueforge-org/shoko-server:rolling@sha256:f30af974e82d3e095bdfc83efa082c042238efc7e911ee57fb200ceebd90787b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

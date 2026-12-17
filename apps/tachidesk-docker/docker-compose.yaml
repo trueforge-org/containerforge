@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tachidesk-docker:rolling
+    image: ghcr.io/trueforge-org/tachidesk-docker:rolling@sha256:fb5730f706dfe0fb1ef1350a3ba4d4a0cb19b1dc4781f3cd4a064b8fc1ba70b1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

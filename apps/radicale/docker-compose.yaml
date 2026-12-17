@@ -22,7 +22,7 @@ services:
       RADICALE_USER: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/radicale:rolling
+    image: ghcr.io/trueforge-org/radicale:rolling@sha256:4ca25c1adecd81f1383f7b60f2687122be99be488a5273c332b76573b79b970d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

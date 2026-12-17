@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/neverwinternights-ee:rolling
+    image: ghcr.io/trueforge-org/neverwinternights-ee:rolling@sha256:ecc47f9396510afc7abe04638d3f9732665cd4a9efe41415daaa64399a336928
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

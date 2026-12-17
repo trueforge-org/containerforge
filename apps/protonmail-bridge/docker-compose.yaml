@@ -21,7 +21,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/protonmail-bridge:rolling
+    image: ghcr.io/trueforge-org/protonmail-bridge:rolling@sha256:2b55f02438f86e4414cc1cb214f8cad3ed6399c5fcf339c687320302aa539555
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

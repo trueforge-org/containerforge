@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/komga:rolling
+    image: ghcr.io/trueforge-org/komga:rolling@sha256:4522a9bd5ef4905b0ee2b704a1229b40a73dc0d6ba2e5618a95a00e2edb1c55c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

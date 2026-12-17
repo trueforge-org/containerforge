@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/guide2go:rolling
+    image: ghcr.io/trueforge-org/guide2go:rolling@sha256:570d146eb77be18bf505eb58c29506619bc5a19988ee041ad4f6dbc2ffe4efff
     restart: unless-stopped
     shm_size: 256M
     volumes:

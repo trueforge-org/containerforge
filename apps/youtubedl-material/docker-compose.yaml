@@ -23,7 +23,7 @@ services:
       ytdl_use_local_db: "true"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/youtubedl-material:rolling
+    image: ghcr.io/trueforge-org/youtubedl-material:rolling@sha256:c293eea90dc81cfb4a9fc3b35b8b63da7d039f392f4fc879f052ef88a1d80c5d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

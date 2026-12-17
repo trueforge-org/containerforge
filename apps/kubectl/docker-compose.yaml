@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kubectl:rolling
+    image: ghcr.io/trueforge-org/kubectl:rolling@sha256:cd4e15a326dd8a5e2265b949e9409f1772c59f309f12e3812fdc95b694fe75ad
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/plexanisync:rolling
+    image: ghcr.io/trueforge-org/plexanisync:rolling@sha256:3291ad187c28c1320c0347ea058904949d65b373a6d0e2d00644cb22fb2be655
     restart: unless-stopped
     shm_size: 256M
     volumes:

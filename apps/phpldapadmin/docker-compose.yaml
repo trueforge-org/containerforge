@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/phpldapadmin:rolling
+    image: ghcr.io/trueforge-org/phpldapadmin:rolling@sha256:e62b90f70c57ec75cf7f46d016886320b3dd1d1886612aa8ad7d1248700d3801
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

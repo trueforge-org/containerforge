@@ -34,7 +34,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/smtp-relay:rolling
+    image: ghcr.io/trueforge-org/smtp-relay:rolling@sha256:0f965e7bd8f311511b90900ec6597deef70480a72d259cf9d6fcca7e929b0fce
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

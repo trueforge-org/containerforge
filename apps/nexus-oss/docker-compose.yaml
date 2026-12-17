@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nexus-oss:rolling
+    image: ghcr.io/trueforge-org/nexus-oss:rolling@sha256:bdbb5386b07b6db805b1c41f4ea16d0b63dc6d8f26b816295738e83e57f95e25
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

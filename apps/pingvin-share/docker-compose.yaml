@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pingvin-share:rolling
+    image: ghcr.io/trueforge-org/pingvin-share:rolling@sha256:fcf4dd1e2bbd9eb315578758f7ff0ccac964313f8784daeb1a559720463223d0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

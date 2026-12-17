@@ -23,7 +23,7 @@ services:
       RADARR4K_URL: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/radarrsync:rolling
+    image: ghcr.io/trueforge-org/radarrsync:rolling@sha256:0f8f160e371ce1299fbdc8eac7cfe743a78bfdc457664bd3059f8b82348deb51
     restart: unless-stopped
     shm_size: 256M
     volumes:

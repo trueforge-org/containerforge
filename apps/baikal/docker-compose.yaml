@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/baikal:rolling
+    image: ghcr.io/trueforge-org/baikal:rolling@sha256:b390f2caba94464406beb5cee1e4ee791c0c88fc16f65fcaefc801726406ff13
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

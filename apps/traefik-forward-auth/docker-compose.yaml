@@ -51,7 +51,7 @@ services:
       WHITELIST: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/traefik-forward-auth:rolling
+    image: ghcr.io/trueforge-org/traefik-forward-auth:rolling@sha256:3da31b74b5ae58d686e0138a5f7aef8b5792844c0bf4d96964082f1aa415f0e1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

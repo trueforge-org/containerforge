@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cowyo:rolling
+    image: ghcr.io/trueforge-org/cowyo:rolling@sha256:7fdd8846ea14b6702710154ec3ea40bd9ab8b3f2e515c0727c31be59c3e4f828
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

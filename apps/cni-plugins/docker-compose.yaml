@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cni-plugins:rolling
+    image: ghcr.io/trueforge-org/cni-plugins:rolling@sha256:992e5e4c948bec9d8d0bbef17cfa3a73aa415edff25599fbc6fca8d3d9487310
     restart: unless-stopped
     shm_size: 256M
     volumes:

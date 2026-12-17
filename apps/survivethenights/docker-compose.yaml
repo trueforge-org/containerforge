@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/survivethenights:rolling
+    image: ghcr.io/trueforge-org/survivethenights:rolling@sha256:75fc8ac75d8373ee139707e56836b75d2bcd8ea528d763fc49a591dc9fd052c3
     restart: unless-stopped
     shm_size: 256M
     volumes:

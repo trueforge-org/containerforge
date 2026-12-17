@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/twonky-server:rolling
+    image: ghcr.io/trueforge-org/twonky-server:rolling@sha256:e65b50862a02cbb4f85d3a04ac30ec1313344be8c24e5c633953ca00a472e928
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

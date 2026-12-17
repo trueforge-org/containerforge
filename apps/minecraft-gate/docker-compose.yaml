@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/minecraft-gate:rolling
+    image: ghcr.io/trueforge-org/minecraft-gate:rolling@sha256:6c1485f161cb5ba0139f9af3341f3c5f10a83fe33b1f3aee03002198bbd74ae6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

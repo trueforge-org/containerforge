@@ -22,7 +22,7 @@ services:
       XO_REDIS_URI: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/xen-orchestra:rolling
+    image: ghcr.io/trueforge-org/xen-orchestra:rolling@sha256:9eb7c1200f78ecd3ab9fd39463fafbf6132ef3eb740d00d2c669e58c969358be
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

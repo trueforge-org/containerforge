@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/davos:rolling
+    image: ghcr.io/trueforge-org/davos:rolling@sha256:2efd7b9b919b779443a317c487ef9bfe433007e4d179adbce1768188e3ba2f1a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

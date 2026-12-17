@@ -21,7 +21,7 @@ services:
       DEXAFIX_LISTEN: :8080
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dexafix:rolling
+    image: ghcr.io/trueforge-org/dexafix:rolling@sha256:6cadf20591de20b5086fedc96f7e3fd4c7a3f1f6c49fa100560a0681930f22af
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

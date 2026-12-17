@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/impostor-server:rolling
+    image: ghcr.io/trueforge-org/impostor-server:rolling@sha256:a6ab4f0056fa11ba0e9d1bc0fa5102bad16deeec50648bf56491f7b67d4ad47b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

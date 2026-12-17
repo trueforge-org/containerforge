@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/bookstack:rolling
+    image: ghcr.io/trueforge-org/bookstack:rolling@sha256:bfb21711e5380280f627af423ac69ac6ee018457964729bd1cdb6f75652bc30b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

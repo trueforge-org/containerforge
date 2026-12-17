@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/photoprism:rolling
+    image: ghcr.io/trueforge-org/photoprism:rolling@sha256:bb32b89a996d17b0dec15a8f74cc464eaa847987d3433c1fcddfdc8e56f4d7ea
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

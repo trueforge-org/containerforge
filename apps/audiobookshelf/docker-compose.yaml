@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/audiobookshelf:rolling
+    image: ghcr.io/trueforge-org/audiobookshelf:rolling@sha256:0c106bda275704c970e474bcdddeba32160926c11e5efbcb40c2400e22b763d0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

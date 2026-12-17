@@ -21,7 +21,7 @@ services:
       SCRYPTED_INSECURE_PORT: "10611"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/scrypted:rolling
+    image: ghcr.io/trueforge-org/scrypted:rolling@sha256:815ccf1004443ff90d035da2003cddcff4774bcb977ce6b1222de2bd5a6d6adf
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

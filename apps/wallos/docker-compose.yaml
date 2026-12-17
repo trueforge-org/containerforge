@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/wallos:rolling
+    image: ghcr.io/trueforge-org/wallos:rolling@sha256:ef0e9a9526f341c1cd99bce82d59b56f1004544244824c03d9ae27a5d134a0e8
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

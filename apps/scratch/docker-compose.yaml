@@ -17,7 +17,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/scratch:rolling
+    image: ghcr.io/trueforge-org/scratch:rolling@sha256:cb61d4bcb57a08f49680cfd8316b277532d0a3b50ca68b3ba63f3da0efec5ef0
     restart: unless-stopped
     shm_size: 256M
     volumes:

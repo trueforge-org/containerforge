@@ -31,7 +31,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tandoor-recipes:rolling
+    image: ghcr.io/trueforge-org/tandoor-recipes:rolling@sha256:c76e1984fa6fefef3ac1e39e5cf2a1c7ef9bc38111dcda356666df391bfaed6c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

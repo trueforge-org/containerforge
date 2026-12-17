@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/external-dns:rolling
+    image: ghcr.io/trueforge-org/external-dns:rolling@sha256:e4106d5d19f8c63598813979421060804803119d3a47ca6ddf45cb72bcc2a0c1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

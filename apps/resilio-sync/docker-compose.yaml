@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/resilio-sync:rolling
+    image: ghcr.io/trueforge-org/resilio-sync:rolling@sha256:b7ec7447a5d4c7a076b9759d82b84117f734a2a50a41fe10edafeb9f8e71e012
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

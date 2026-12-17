@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cyberchef:rolling
+    image: ghcr.io/trueforge-org/cyberchef:rolling@sha256:f06c9d691b9e0f7ac8b41481acebd3abaf37f42cf778ee35d9acf07b06d5a488
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

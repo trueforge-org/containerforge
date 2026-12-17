@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sftpgo:rolling
+    image: ghcr.io/trueforge-org/sftpgo:rolling@sha256:aa35ced9af4e863c54dd72ad390174b9921be57ba0e56319dff1e7d34b2d39ba
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

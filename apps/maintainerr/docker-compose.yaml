@@ -24,7 +24,7 @@ services:
       UI_PORT: "6246"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/maintainerr:rolling
+    image: ghcr.io/trueforge-org/maintainerr:rolling@sha256:637947ff3eef2d273df730f9ad6dac6a06150076a6e2859ea1883e367c0caed0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

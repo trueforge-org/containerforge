@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/freetube:rolling
+    image: ghcr.io/trueforge-org/freetube:rolling@sha256:9294e969b796c40833023a5a4733412ede51d6a6f18f2f09095e423ab9008776
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

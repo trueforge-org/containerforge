@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/netshoot:rolling
+    image: ghcr.io/trueforge-org/netshoot:rolling@sha256:ad7290a931f527e14a34a1089966a19ff3512b3ae40f10b12b02a9e5e76c1bc8
     restart: unless-stopped
     shm_size: 256M
     volumes:

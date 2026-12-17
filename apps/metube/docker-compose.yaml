@@ -28,7 +28,7 @@ services:
       YTDL_OPTIONS: '{}'
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/metube:rolling
+    image: ghcr.io/trueforge-org/metube:rolling@sha256:61780e9c8ee8d4f6d8d6c8f8c1eed96b199e20d97daecfe8ccaf18fcdebf62f7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/librespeed:rolling
+    image: ghcr.io/trueforge-org/librespeed:rolling@sha256:ed5d88d6f309945a561169c8da8e15c9c1ab969b6aedc292fe5d62ed37b4d44c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

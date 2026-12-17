@@ -42,7 +42,7 @@ services:
       WIREGUARD_PORT: "51820"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/firezone:rolling
+    image: ghcr.io/trueforge-org/firezone:rolling@sha256:cd614839f0bccb84a854f68ea2852065e601b9d432742b19cbfadcc7dde8d1fd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -78,7 +78,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

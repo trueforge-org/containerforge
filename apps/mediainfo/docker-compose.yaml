@@ -21,7 +21,7 @@ services:
       VNC_PASSWORD: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mediainfo:rolling
+    image: ghcr.io/trueforge-org/mediainfo:rolling@sha256:c12a0fd3185a1f1af680cdf23879552f9c31dd9004c630076139f2068adad763
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

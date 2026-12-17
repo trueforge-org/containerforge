@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sealskin:rolling
+    image: ghcr.io/trueforge-org/sealskin:rolling@sha256:5b78eadbd05a9587ab980bc97337fa26946b8ded5091052e38c1a244d9acdfee
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

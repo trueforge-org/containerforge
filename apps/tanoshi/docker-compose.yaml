@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tanoshi:rolling
+    image: ghcr.io/trueforge-org/tanoshi:rolling@sha256:2269d8e5d0fe252477a0f25798ee30cdd33c61031f8ea3b363d0f0ee00b810a0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

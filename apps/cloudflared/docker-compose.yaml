@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cloudflared:rolling
+    image: ghcr.io/trueforge-org/cloudflared:rolling@sha256:c030873803f83646c99bec854bd5cf227ee849df53706358c92a5b5e7bb6e8f3
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/vaultwarden:rolling
+    image: ghcr.io/trueforge-org/vaultwarden:rolling@sha256:10ba8f6efd48a8d5482e97ee44aad8394a8e89a0531848fc428a6199f65c1f2e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

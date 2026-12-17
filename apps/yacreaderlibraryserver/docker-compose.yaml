@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/yacreaderlibraryserver:rolling
+    image: ghcr.io/trueforge-org/yacreaderlibraryserver:rolling@sha256:5213ac1525a0de1c6f0d7e7c925444061441796d35a7428fdfb55caea7eca6f4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

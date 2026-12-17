@@ -21,7 +21,7 @@ services:
       VNC_PASSWORD: ${HEXCHAT_VNC_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/hexchat:rolling
+    image: ghcr.io/trueforge-org/hexchat:rolling@sha256:25690f440e70a1f07f51049b169c38e5777120dca0b6281db7d9d9b58a9f14b3
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

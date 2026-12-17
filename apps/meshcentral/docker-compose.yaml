@@ -21,7 +21,7 @@ services:
       REDIR_PORT: "8080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/meshcentral:rolling
+    image: ghcr.io/trueforge-org/meshcentral:rolling@sha256:31e05c9df16143f81726192a95a9b84e91e58849a7721fd24869829761c5b024
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

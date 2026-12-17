@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pylon:rolling
+    image: ghcr.io/trueforge-org/pylon:rolling@sha256:377993fb95124df663cf82c7c2f2f18e00b93101966d34f6a1e1516975d88aff
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

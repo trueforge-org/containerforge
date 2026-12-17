@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/conanexiles:rolling
+    image: ghcr.io/trueforge-org/conanexiles:rolling@sha256:67483a6b0669d9f443182b28a40d0e82858e8814e82f039f52b315cf221d477a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

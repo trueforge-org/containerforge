@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/counterstrike2d:rolling
+    image: ghcr.io/trueforge-org/counterstrike2d:rolling@sha256:8fd051d7f27b03aa677027371143b58c6db04f0105e104343569b6a1519993e7
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -21,7 +21,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pyload-ng:rolling
+    image: ghcr.io/trueforge-org/pyload-ng:rolling@sha256:d2882f8818af5d8bfc637bd143ac7ba1a67e414bec16ccdf0d799914c6e307aa
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

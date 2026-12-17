@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/aurora-files:rolling
+    image: ghcr.io/trueforge-org/aurora-files:rolling@sha256:793e8430e999d00948e98f8ae2476f679a6782e7a459b5e946d56e22d275b8f4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -18,7 +18,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mymediaforalexa:rolling
+    image: ghcr.io/trueforge-org/mymediaforalexa:rolling@sha256:d4c24f4f1486bb8cf05dca95274a1d56017ca97692881026d377af45a9fb99a4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

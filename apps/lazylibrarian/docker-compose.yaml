@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lazylibrarian:rolling
+    image: ghcr.io/trueforge-org/lazylibrarian:rolling@sha256:ebfa2a256f99f519ab5d7bd526fd429c35dd72828cc951c4b586d10d3a0bee97
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

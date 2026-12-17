@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/terraria-tshock:rolling
+    image: ghcr.io/trueforge-org/terraria-tshock:rolling@sha256:8e83845bacb3c28de35bac10584956d6854d454568cc1a3b60441d21664356c2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

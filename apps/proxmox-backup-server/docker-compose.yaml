@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/proxmox-backup-server:rolling
+    image: ghcr.io/trueforge-org/proxmox-backup-server:rolling@sha256:f98433e46465bfeb31ae894c2005989e6c36af87ce2ee7492013c1bfc4344130
     restart: unless-stopped
     shm_size: 256M
     volumes:

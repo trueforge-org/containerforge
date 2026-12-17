@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kerio-connect:rolling
+    image: ghcr.io/trueforge-org/kerio-connect:rolling@sha256:caf20e87d9c4862ce1d3262190d12f6fb723db98ef243d17293df6de26b5c08a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

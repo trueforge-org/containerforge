@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dontstarvetogether:rolling
+    image: ghcr.io/trueforge-org/dontstarvetogether:rolling@sha256:1525365f7e852a182a33fefe343263ef1cf23e6d79b1b1336eb86c32fe3de03f
     restart: unless-stopped
     shm_size: 256M
     volumes:

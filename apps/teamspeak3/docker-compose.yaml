@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/teamspeak3:rolling
+    image: ghcr.io/trueforge-org/teamspeak3:rolling@sha256:437e4645b9caa43d746f8eeee9711a7f639b193d24718ba83a84eeef1a80cf22
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/openaudible:rolling
+    image: ghcr.io/trueforge-org/openaudible:rolling@sha256:d9f36c54b15880a2b7efb960a66b9aa8fa723e46acd1717c9bbe57406666a510
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

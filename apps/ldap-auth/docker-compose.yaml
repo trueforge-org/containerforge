@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ldap-auth:rolling
+    image: ghcr.io/trueforge-org/ldap-auth:rolling@sha256:d0430aeeedf5082566dfbbdab18b721b8f74f2f4d20c4b9dcae7f7f56ad69d2d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

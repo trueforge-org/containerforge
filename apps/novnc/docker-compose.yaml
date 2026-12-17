@@ -21,7 +21,7 @@ services:
       REMOTE_PORT: "5900"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/novnc:rolling
+    image: ghcr.io/trueforge-org/novnc:rolling@sha256:5012e8afade47787df9bbe6624f57d984d166d6df508172b51a3ce9f98a41a4d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

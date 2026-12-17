@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cura-novnc:rolling
+    image: ghcr.io/trueforge-org/cura-novnc:rolling@sha256:33775189a820bc40b0caf6e6f80257ede8b91ac89d1b3d011b3b8733e0ab6b49
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

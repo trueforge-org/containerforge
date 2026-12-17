@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mediaelch:rolling
+    image: ghcr.io/trueforge-org/mediaelch:rolling@sha256:d46c68beb036ae2c5189cf708f5232586bd66c37426da9213ad01bc0ef8bd8e0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

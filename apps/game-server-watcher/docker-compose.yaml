@@ -31,7 +31,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/game-server-watcher:rolling
+    image: ghcr.io/trueforge-org/game-server-watcher:rolling@sha256:64c433be6c980d96e46ca94c55b0ba455dcb207c6f1b8b446f9c33af5a0032b6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       MULTUS_NODE_NAME: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/multus-cni:rolling
+    image: ghcr.io/trueforge-org/multus-cni:rolling@sha256:73c9b320ca38b8a96c8621345c3db9b79f97a6994cde2f9b7b8b7aa2570746cc
     restart: unless-stopped
     shm_size: 256M
     volumes:

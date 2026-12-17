@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/xteve:rolling
+    image: ghcr.io/trueforge-org/xteve:rolling@sha256:02cbfac9465b69d21da1d73a70c815c7731a86580e16618cef13ddd3ba6b7f86
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

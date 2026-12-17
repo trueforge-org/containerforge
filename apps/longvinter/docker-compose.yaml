@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/longvinter:rolling
+    image: ghcr.io/trueforge-org/longvinter:rolling@sha256:fa2a76976439886af3f273485f552b14ccf0b0a1b15adc1841c2e3be9ffa7140
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

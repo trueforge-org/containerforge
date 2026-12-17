@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/planka:rolling
+    image: ghcr.io/trueforge-org/planka:rolling@sha256:b8230bdd01268e1e5849b530eeaefa64d382df31b8bb582af419418a91a5e7a5
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

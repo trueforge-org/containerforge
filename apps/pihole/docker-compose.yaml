@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pihole:rolling
+    image: ghcr.io/trueforge-org/pihole:rolling@sha256:d88f5d790a22956ff6a67d0b33747159a281d3bc71c7013fae29ee809acebeea
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

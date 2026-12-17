@@ -23,7 +23,7 @@ services:
       WINEDEBUG: -all
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/spaceengineers:rolling
+    image: ghcr.io/trueforge-org/spaceengineers:rolling@sha256:f692b05c2f3d054741b0e0e9d1430fbbd658d7801b991f194904544f975dd05b
     restart: unless-stopped
     shm_size: 256M
     volumes:

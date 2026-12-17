@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/couchpotato:rolling
+    image: ghcr.io/trueforge-org/couchpotato:rolling@sha256:e02c109209d00bf02255ba56c353f931b75ef75621e5c7a2b083a32f0736a693
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -24,7 +24,7 @@ services:
       XMX_SIZE: "1024"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/starmade:rolling
+    image: ghcr.io/trueforge-org/starmade:rolling@sha256:5aef481900488b153cb0dad7de8ea3a766228e15dabf571d16441791687dc529
     restart: unless-stopped
     shm_size: 256M
     volumes:

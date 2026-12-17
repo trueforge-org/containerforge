@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mediagoblin:rolling
+    image: ghcr.io/trueforge-org/mediagoblin:rolling@sha256:5cc5c7478a4ebb6128174ebb53e32ac930955f700f1b96f81f8dffff08c727b6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

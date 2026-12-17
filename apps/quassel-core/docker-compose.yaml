@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/quassel-core:rolling
+    image: ghcr.io/trueforge-org/quassel-core:rolling@sha256:5b8a80cac307c4f9431827f19bbfc288c4caf51e10e7e1a049c89eda4a233c2d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

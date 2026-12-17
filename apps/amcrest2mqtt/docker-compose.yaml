@@ -35,7 +35,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/amcrest2mqtt:rolling
+    image: ghcr.io/trueforge-org/amcrest2mqtt:rolling@sha256:6c3308accf52670809040e9c000521bdc6ce986e3e1831990642a2d5373c62ca
     restart: unless-stopped
     shm_size: 256M
     volumes:

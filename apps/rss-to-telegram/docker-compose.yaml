@@ -31,7 +31,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rss-to-telegram:rolling
+    image: ghcr.io/trueforge-org/rss-to-telegram:rolling@sha256:b2a153f66f6ed9174111ff8a3c4ca7475473e469b69dad389f30c58885fa6d65
     restart: unless-stopped
     shm_size: 256M
     volumes:
@@ -56,7 +56,7 @@ services:
       VALKEY_PASSWORD: ${RSS_TO_TELEGRAM_VALKEY_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey:rolling
+    image: ghcr.io/trueforge-org/valkey:rolling@sha256:7c358fce35009fa5db66d5482205c8f1a688856864b48f1a0cb39284c62a9490
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

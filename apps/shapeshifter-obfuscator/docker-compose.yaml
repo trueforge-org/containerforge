@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/shapeshifter-obfuscator:rolling
+    image: ghcr.io/trueforge-org/shapeshifter-obfuscator:rolling@sha256:3a911db7c93f81d863d09a76e8cdb1f2c9e3ea09d5cb1c9af926ac3f12f0875f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

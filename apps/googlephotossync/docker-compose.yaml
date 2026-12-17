@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/googlephotossync:rolling
+    image: ghcr.io/trueforge-org/googlephotossync:rolling@sha256:7e860dbe114ec965badd460fa3a7a6927bcd2146eab90782847a12949df9a6be
     restart: unless-stopped
     shm_size: 256M
     volumes:

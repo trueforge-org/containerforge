@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/splunk:rolling
+    image: ghcr.io/trueforge-org/splunk:rolling@sha256:eb459594c350eff3d8daa046f14a818371b7d6d57ee0a22d4861f12877f73254
     restart: unless-stopped
     shm_size: 256M
     volumes:

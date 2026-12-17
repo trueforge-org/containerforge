@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/navidrome:rolling
+    image: ghcr.io/trueforge-org/navidrome:rolling@sha256:60dad4cf48ca137f255857cfae2316676e007d2b74ec151770fa511168b06878
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

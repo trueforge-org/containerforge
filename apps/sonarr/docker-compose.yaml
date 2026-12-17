@@ -26,7 +26,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sonarr:rolling
+    image: ghcr.io/trueforge-org/sonarr:rolling@sha256:4b6fed64ba958e91939e9bc5a636e81cec6e904006ad1b1570c4de73c7df384e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

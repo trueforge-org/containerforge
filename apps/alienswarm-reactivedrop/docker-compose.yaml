@@ -24,7 +24,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/alienswarm-reactivedrop:rolling
+    image: ghcr.io/trueforge-org/alienswarm-reactivedrop:rolling@sha256:ad8324ef7629bd4665a83f27c91a453fef639270e31ec440ccdac66e37258f34
     restart: unless-stopped
     shm_size: 256M
     volumes:

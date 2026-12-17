@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/teedy:rolling
+    image: ghcr.io/trueforge-org/teedy:rolling@sha256:8151d53a8304014195b32ff9b2e63ecb7260b731f7ecb3e0adc895349d1362bc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

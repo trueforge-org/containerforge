@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/damselfly:rolling
+    image: ghcr.io/trueforge-org/damselfly:rolling@sha256:1e6a81b5834023d7e430dd1e30c5eb917a4cb15b97ea5346f4df38d83b8cde0b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

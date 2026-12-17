@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sickgear:rolling
+    image: ghcr.io/trueforge-org/sickgear:rolling@sha256:2f87e632b1381a11faa7c382587184a143462146ab222e7791c7937897872f7c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/barotrauma:rolling
+    image: ghcr.io/trueforge-org/barotrauma:rolling@sha256:199b06f1fb9ad4358581098b93e411651a2db77b2fb4912d66bd43f2386cb31c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

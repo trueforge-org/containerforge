@@ -22,7 +22,7 @@ services:
       VNC_PASSWORD: changeme
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/blender:rolling
+    image: ghcr.io/trueforge-org/blender:rolling@sha256:5ebf2f013f65fd4498dbaf4533d529c6a92823dfa775e6d3de1015ce52634f38
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

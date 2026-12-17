@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ddns-go:rolling
+    image: ghcr.io/trueforge-org/ddns-go:rolling@sha256:a315af536fee045c6583e38202ee0824a78c705958466632ff0761c61c2a0b18
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

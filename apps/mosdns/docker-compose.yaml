@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mosdns:rolling
+    image: ghcr.io/trueforge-org/mosdns:rolling@sha256:f1e9ab69e47b121c5747b797e78dbe2aa94389920b22e3f3e30a0ca2ca850d78
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

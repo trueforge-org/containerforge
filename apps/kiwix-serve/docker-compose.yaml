@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kiwix-serve:rolling
+    image: ghcr.io/trueforge-org/kiwix-serve:rolling@sha256:67f8fb70454fd0d23209c189db3659d5723a5598e6423f63dd8da7b2b2cc73f6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

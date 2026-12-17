@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fmd2-wine:rolling
+    image: ghcr.io/trueforge-org/fmd2-wine:rolling@sha256:319d35519513bec33f9b104d99c7a9b5eae4aac01bc35b16855b158da76c29e5
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

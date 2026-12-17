@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/anki-sync-server:rolling
+    image: ghcr.io/trueforge-org/anki-sync-server:rolling@sha256:46ba9689871ba2d0f976e5af3b5533a26fad05c7fb98e0bb57d918a42afe6e9d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

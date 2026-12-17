@@ -23,7 +23,7 @@ services:
       WORKDIR: /config/data
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/docuseal:rolling
+    image: ghcr.io/trueforge-org/docuseal:rolling@sha256:12edfdac6043cc64e492e58d01ae691894f57489ec92040ad68eb8c8d7d8cc42
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

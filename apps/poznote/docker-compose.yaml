@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/poznote:rolling
+    image: ghcr.io/trueforge-org/poznote:rolling@sha256:caed7234940f14b865a8d1b70f2c7e67e3f2f5467c1b7445952f6ccb99ab64ab
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/audacity:rolling
+    image: ghcr.io/trueforge-org/audacity:rolling@sha256:aa4369daa6303804e643ebe0e70e2d66485ed87d81c67d1eeb2f542bcaaa328a
     restart: unless-stopped
     shm_size: 256M
     volumes:

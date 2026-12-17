@@ -25,7 +25,7 @@ services:
       nodeName: InternalNode
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tdarr:rolling
+    image: ghcr.io/trueforge-org/tdarr:rolling@sha256:8ecf6a496c31e4820109b67a723d44b0de8a6c1d00310962e427faa0550746c4
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/shiori:rolling
+    image: ghcr.io/trueforge-org/shiori:rolling@sha256:64a01c8acda8e5fbc8a78b1a465bac95a474466af746bf1fa0566a22dd547ba0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

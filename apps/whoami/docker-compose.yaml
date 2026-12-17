@@ -19,7 +19,7 @@ services:
       WHOAMI_PORT_NUMBER: "8080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/whoami:rolling
+    image: ghcr.io/trueforge-org/whoami:rolling@sha256:9ed5d0de8d00aeb16d2788a533da2b0739799592977f72e63c49bfee9459b2d7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

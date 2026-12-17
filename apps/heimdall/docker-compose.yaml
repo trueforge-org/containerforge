@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/heimdall:rolling
+    image: ghcr.io/trueforge-org/heimdall:rolling@sha256:2421bc050308e6e01c925f1b4f8cead6380e44dc31188c0df4e57a555c977b7e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

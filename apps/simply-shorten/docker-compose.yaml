@@ -22,7 +22,7 @@ services:
       username: CHANGEME_USER
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/simply-shorten:rolling
+    image: ghcr.io/trueforge-org/simply-shorten:rolling@sha256:4fedfdc4cd50b92626d72c0d016fda4d63deab1d72192ca99a07848fc261a182
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

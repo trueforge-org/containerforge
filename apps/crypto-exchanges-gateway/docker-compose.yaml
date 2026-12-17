@@ -30,7 +30,7 @@ services:
       cfg.tickerMonitor.enabled: "1"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/crypto-exchanges-gateway:rolling
+    image: ghcr.io/trueforge-org/crypto-exchanges-gateway:rolling@sha256:f15cd7e3f006bc92a3ba8b0d4a6e6db379cae610b067d1c83415f2a64e917e23
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

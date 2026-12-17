@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/esphome:rolling
+    image: ghcr.io/trueforge-org/esphome:rolling@sha256:d7bc2b49531b6b9698d2b821a36cdac7db66dd312ad52960457831f81f0efd5f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

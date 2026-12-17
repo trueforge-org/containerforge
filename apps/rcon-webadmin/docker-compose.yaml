@@ -34,7 +34,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rcon-webadmin:rolling
+    image: ghcr.io/trueforge-org/rcon-webadmin:rolling@sha256:dbc25effb4b9da39ff04a228da808140c70864e74faf322e26e48a334c510451
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

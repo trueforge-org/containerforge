@@ -20,7 +20,7 @@ services:
       CLI_ARGS: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/endlessh:rolling
+    image: ghcr.io/trueforge-org/endlessh:rolling@sha256:d0fcb430ad3084e20c8526c29fe8766f4ed3975d5480520ee271c202a2a2f876
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

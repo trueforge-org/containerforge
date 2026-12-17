@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lyrion-music-server:rolling
+    image: ghcr.io/trueforge-org/lyrion-music-server:rolling@sha256:b1b9ae6befcd4b5a622490d3a077fff525d25085308cadb870b5ed5f89029099
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

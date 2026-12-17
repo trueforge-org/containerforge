@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gridcoinwalletgui:rolling
+    image: ghcr.io/trueforge-org/gridcoinwalletgui:rolling@sha256:478027be0167410ff016fc11d4bade333cadf2733bb723340a719bf701c2d955
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

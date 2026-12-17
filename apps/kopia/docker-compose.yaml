@@ -22,7 +22,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kopia:rolling
+    image: ghcr.io/trueforge-org/kopia:rolling@sha256:6adb7485ef9635a2431ff1c3161122feb0823a2e72caa53e0f8c34165ae93e56
     restart: unless-stopped
     shm_size: 256M
     volumes:

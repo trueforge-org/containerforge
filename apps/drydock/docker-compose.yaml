@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/drydock:rolling
+    image: ghcr.io/trueforge-org/drydock:rolling@sha256:b257303aced15d7b882ec39099b80bf26e813152457a3f2ebe792ee044d458d1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -26,7 +26,7 @@ services:
       ZONE_NAME: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/hetzner-ddns:rolling
+    image: ghcr.io/trueforge-org/hetzner-ddns:rolling@sha256:26bf549b142a28c7e3737a0955bb5b02ad0d1da94a3a487c49e0816f0cc44cfa
     restart: unless-stopped
     shm_size: 256M
     volumes:

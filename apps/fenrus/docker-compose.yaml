@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fenrus:rolling
+    image: ghcr.io/trueforge-org/fenrus:rolling@sha256:736e2e1d2b6e499c9c081c04327bbec4fdff8eac28c3e35845311638f1984dc6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

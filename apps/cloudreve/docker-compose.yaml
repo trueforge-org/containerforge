@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cloudreve:rolling
+    image: ghcr.io/trueforge-org/cloudreve:rolling@sha256:7e4bb13634069eceb04dc9c4c4cacb6475509b3350e7a517db711033f4d18f7b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

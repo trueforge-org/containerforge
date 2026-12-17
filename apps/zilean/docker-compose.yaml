@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -60,7 +60,7 @@ services:
       Zilean__Imdb__EnableImportMatching: "true"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/zilean:rolling
+    image: ghcr.io/trueforge-org/zilean:rolling@sha256:1f0e0091db4f60c058c1bf7e1e2561afa4e0089f3905962120938795ac4cd59b
     restart: unless-stopped
     shm_size: 256M
     volumes:

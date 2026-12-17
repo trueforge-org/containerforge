@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/necesse:rolling
+    image: ghcr.io/trueforge-org/necesse:rolling@sha256:2478f8c846051dcfacbfc564f94a42ad693e28fae81fda538a08e3dc1b7904c0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

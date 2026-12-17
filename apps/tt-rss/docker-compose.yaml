@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -60,7 +60,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tt-rss:rolling
+    image: ghcr.io/trueforge-org/tt-rss:rolling@sha256:e85cfa4ca1af3b1eda78b21b5dc60430183e18c3c8cb7c3c2d0a6c2ff73d90b6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

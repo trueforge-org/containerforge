@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tinymediamanager:rolling
+    image: ghcr.io/trueforge-org/tinymediamanager:rolling@sha256:d685330ad67c323e72b9ecbd1ae7ad7d0c3ad0943a31ce9fea593c1a23f6d73b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

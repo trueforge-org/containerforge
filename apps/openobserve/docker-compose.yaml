@@ -24,7 +24,7 @@ services:
       ZO_ROOT_USER_PASSWORD: Placeholder-Change-Me1!
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/openobserve:rolling
+    image: ghcr.io/trueforge-org/openobserve:rolling@sha256:91fb5dfa4deac98188c2fd5bfbc54f8c5aa9b809c9e683e2a0425ca489457f8d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

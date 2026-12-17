@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/openhab:rolling
+    image: ghcr.io/trueforge-org/openhab:rolling@sha256:ab8c9fb3a3fdf7942630c1a26949d4696178c81621a692f32bb0387ec411f623
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

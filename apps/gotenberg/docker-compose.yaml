@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gotenberg:rolling
+    image: ghcr.io/trueforge-org/gotenberg:rolling@sha256:b33a0a8c84b73689b3f200aeb58b6ada17cc7f34b41318a0fd6104ccffa0d5dd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

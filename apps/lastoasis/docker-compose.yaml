@@ -26,7 +26,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lastoasis:rolling
+    image: ghcr.io/trueforge-org/lastoasis:rolling@sha256:87e70fe573fe97a1e94d98a29576adcff5688c7ca93945b2e901e123cfa1725a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

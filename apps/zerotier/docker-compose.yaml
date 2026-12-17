@@ -24,7 +24,7 @@ services:
       ZEROTIER_JOIN_NETWORKS: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/zerotier:rolling
+    image: ghcr.io/trueforge-org/zerotier:rolling@sha256:e40ca4917054ccfaa577bd0b351f850c1967af2505690864bfd7d82eca3d80cd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

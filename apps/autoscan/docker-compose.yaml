@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/autoscan:rolling
+    image: ghcr.io/trueforge-org/autoscan:rolling@sha256:c51081e91aac47f0c26aa131c3072acb5febedc9d4f9ef001a504634b3770011
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

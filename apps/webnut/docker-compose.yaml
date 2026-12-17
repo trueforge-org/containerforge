@@ -22,7 +22,7 @@ services:
       UPS_USER: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/webnut:rolling
+    image: ghcr.io/trueforge-org/webnut:rolling@sha256:25327e486cf3a2e7edddc77e5f7f888c6968a9bff42e01001c994aa7af5c5450
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/makemkv:rolling
+    image: ghcr.io/trueforge-org/makemkv:rolling@sha256:a955ae5ec663f8f66ad0bc285a79a0fcc36f4eb194cf9d996c792a08cf09f246
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

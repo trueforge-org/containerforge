@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ubooquity:rolling
+    image: ghcr.io/trueforge-org/ubooquity:rolling@sha256:52bac4a295f275629cd160fba7d19334dff869018b0f43d1ed4ae6acd05ac154
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/chowdown:rolling
+    image: ghcr.io/trueforge-org/chowdown:rolling@sha256:3dce13fa3cba901b5f624c64f8a010bdd8724fa1da668e797c9f35f6241a5d88
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

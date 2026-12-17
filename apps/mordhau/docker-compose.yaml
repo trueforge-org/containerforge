@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mordhau:rolling
+    image: ghcr.io/trueforge-org/mordhau:rolling@sha256:3e4c9e405fe7fa811a42b6423fb7657d0e57917c338ba329c6f0a7b380681153
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

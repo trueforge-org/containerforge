@@ -26,7 +26,7 @@ services:
       username: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/collabora:rolling
+    image: ghcr.io/trueforge-org/collabora:rolling@sha256:558925bb47867da2b3330530c02b7a7567c3a0025de375dd04dc15ad9e87dd42
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/thunderbird:rolling
+    image: ghcr.io/trueforge-org/thunderbird:rolling@sha256:83fc8b19514a41587c5c618380230021a064806648435fa9e36cd91294497853
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

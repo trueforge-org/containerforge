@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/vlmcsd-kms-server:rolling
+    image: ghcr.io/trueforge-org/vlmcsd-kms-server:rolling@sha256:1f269486520ba39dfc35ed220de5e91e3c6959025c69126b06a363e37bdffb18
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

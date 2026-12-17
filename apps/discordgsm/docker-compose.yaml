@@ -30,7 +30,7 @@ services:
       WHITELIST_GUILDS: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/discordgsm:rolling
+    image: ghcr.io/trueforge-org/discordgsm:rolling@sha256:c89126b4ac74027c45507d057f1f6349b1d8d92af666c4fa50dfda2adfc8ae9c
     restart: unless-stopped
     shm_size: 256M
     volumes:

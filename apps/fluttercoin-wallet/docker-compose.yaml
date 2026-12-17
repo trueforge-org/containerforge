@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fluttercoin-wallet:rolling
+    image: ghcr.io/trueforge-org/fluttercoin-wallet:rolling@sha256:721e1b3144ba10b25cb79e57f0d9fdbea6f147ff1e75335b3f6b96e58b2be427
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/restic-rest-server:rolling
+    image: ghcr.io/trueforge-org/restic-rest-server:rolling@sha256:5b6820d520b66d4f8e94e75f52565ae1bab9da074c09e44cf26835efc80ba22c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

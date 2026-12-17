@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/go-playground:rolling
+    image: ghcr.io/trueforge-org/go-playground:rolling@sha256:4d4e9b0b4b9bfbbc3b8b101606c866fb4852d735ad8759ec26d70204ffd42e94
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

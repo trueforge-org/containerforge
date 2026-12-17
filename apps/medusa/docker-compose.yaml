@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/medusa:rolling
+    image: ghcr.io/trueforge-org/medusa:rolling@sha256:29d038f1092acc597eb8a1ac4361ecd17c60d7b215bb094a3e44fd3994f7e5dd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

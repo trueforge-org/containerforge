@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/babybuddy:rolling
+    image: ghcr.io/trueforge-org/babybuddy:rolling@sha256:8caded161f06f1286b0b6084f0ba903e4b9b975ef435357e0f8376ccc362b034
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

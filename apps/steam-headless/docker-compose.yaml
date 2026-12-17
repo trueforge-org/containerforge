@@ -26,7 +26,7 @@ services:
       WEBUI_PASS: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/steam-headless:rolling
+    image: ghcr.io/trueforge-org/steam-headless:rolling@sha256:82cdfa8a97206aadb816e614bd3f2e727b3d9c4b34489d8aea93cb139eecec5c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

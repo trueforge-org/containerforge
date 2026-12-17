@@ -24,7 +24,7 @@ services:
       WEB_PORT: "8080"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/peanut:rolling
+    image: ghcr.io/trueforge-org/peanut:rolling@sha256:a92b1b69c98fdf3fd7e18737f6cdbbd7884c595eb0ea749085cc091842fca50d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

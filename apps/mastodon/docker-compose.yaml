@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mastodon:rolling
+    image: ghcr.io/trueforge-org/mastodon:rolling@sha256:bc4ecfd8102ab9b4e5fa43983830a4c0f12f9d01e5cbd2c3908e63092ab30fbc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

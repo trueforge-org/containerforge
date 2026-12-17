@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dockovpn:rolling
+    image: ghcr.io/trueforge-org/dockovpn:rolling@sha256:18cbf9e34c2ce399a9d21b2fd91f599cadfc54d5a78afb4c2d1154cf8600264d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

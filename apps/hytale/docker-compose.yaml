@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/hytale:rolling
+    image: ghcr.io/trueforge-org/hytale:rolling@sha256:e93e8b023f48bf00dd3a7aea2f00860a6305622fe9a250a5aaa71fcaccf23b42
     restart: unless-stopped
     shm_size: 256M
     volumes:

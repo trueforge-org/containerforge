@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lingva:rolling
+    image: ghcr.io/trueforge-org/lingva:rolling@sha256:4d318c7dba490730c993fb3fdf5a86f79f690851402ca78c128dfc7c1024e36c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

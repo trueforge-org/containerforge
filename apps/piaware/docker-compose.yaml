@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/piaware:rolling
+    image: ghcr.io/trueforge-org/piaware:rolling@sha256:60276519d9db536fefd53916df85f813b99034ee3857c9ca7790ac71b1a343e7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/genea:rolling
+    image: ghcr.io/trueforge-org/genea:rolling@sha256:8f703ec244a2884d9bd9512ea797226c06050b2c2732885215915d1ae95e2315
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

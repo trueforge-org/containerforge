@@ -21,7 +21,7 @@ services:
       VNC_PASSWORD: PLACEHOLDER-change-me
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/doublecommander:rolling
+    image: ghcr.io/trueforge-org/doublecommander:rolling@sha256:046be820f1f5b7918d23259b19bc08a7a3c9b898511b07db66fba45e8540b5f0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

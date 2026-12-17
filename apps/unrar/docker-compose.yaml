@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/unrar:rolling
+    image: ghcr.io/trueforge-org/unrar:rolling@sha256:131f7587432763b9acad61ceebf8614c37f78353f0a88023b5120d84016a50cc
     restart: unless-stopped
     shm_size: 256M
     volumes:

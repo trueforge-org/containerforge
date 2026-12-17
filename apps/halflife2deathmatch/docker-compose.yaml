@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/halflife2deathmatch:rolling
+    image: ghcr.io/trueforge-org/halflife2deathmatch:rolling@sha256:1a36e16f2aa8ecc3e74cc05634e98bc9bb3b4dd470094334848537e488bbfa57
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

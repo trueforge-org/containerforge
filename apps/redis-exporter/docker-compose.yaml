@@ -20,7 +20,7 @@ services:
       REDIS_USER: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/redis-exporter:rolling
+    image: ghcr.io/trueforge-org/redis-exporter:rolling@sha256:6c75b231c8be8f05e5bd5b7be21c72232c457234c69cfb9895a77fe4afb5a05d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

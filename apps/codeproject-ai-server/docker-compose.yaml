@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/codeproject-ai-server:rolling
+    image: ghcr.io/trueforge-org/codeproject-ai-server:rolling@sha256:9df5678e4e588c487886eb63ca2bdde0f85607c53e4a81a1914b0e8824b3c3df
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

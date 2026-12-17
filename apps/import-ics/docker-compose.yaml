@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/import-ics:rolling
+    image: ghcr.io/trueforge-org/import-ics:rolling@sha256:475017596f49fe2643c84033c4ae77761e96f7fb5dd9e33202c1a3f9ed91a0cf
     restart: unless-stopped
     shm_size: 256M
     volumes:

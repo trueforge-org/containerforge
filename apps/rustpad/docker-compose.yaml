@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rustpad:rolling
+    image: ghcr.io/trueforge-org/rustpad:rolling@sha256:843454441ba38718a2a70dfad1b201732da283fd04399238833617a9e9ce61c3
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

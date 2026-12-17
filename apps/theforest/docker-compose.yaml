@@ -22,7 +22,7 @@ services:
       VALIDATE: "true"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/theforest:rolling
+    image: ghcr.io/trueforge-org/theforest:rolling@sha256:7b0b8f0a9e1950f159f8e4bf92c9e6845f39abb2f415109701adbf9bfb07fd16
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

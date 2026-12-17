@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/prometheus-pve-exporter:rolling
+    image: ghcr.io/trueforge-org/prometheus-pve-exporter:rolling@sha256:6cef2cbbc79c223fc0218ad971d9b1007d2d26916703e713a2d5ac4918018a78
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

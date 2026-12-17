@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/feedcord:rolling
+    image: ghcr.io/trueforge-org/feedcord:rolling@sha256:94fff3ab76eb04ee701b21c9eaa3c22bb387ef172cba187c4e84e7e3a86b2005
     restart: unless-stopped
     shm_size: 256M
     volumes:

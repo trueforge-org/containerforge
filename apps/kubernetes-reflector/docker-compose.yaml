@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kubernetes-reflector:rolling
+    image: ghcr.io/trueforge-org/kubernetes-reflector:rolling@sha256:bdd5d16e1d48a8f9ad871d1adcee17887e751186aaff8c0e48a677c6fc1b357e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

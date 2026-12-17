@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tqm:rolling
+    image: ghcr.io/trueforge-org/tqm:rolling@sha256:2eebaebc1d7cb54296c705971f6aa8997dacdf397987adc6541e476bcadcd470
     restart: unless-stopped
     shm_size: 256M
     volumes:

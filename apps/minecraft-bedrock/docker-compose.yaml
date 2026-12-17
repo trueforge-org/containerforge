@@ -28,7 +28,7 @@ services:
       VERSION: LATEST
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/minecraft-bedrock:rolling
+    image: ghcr.io/trueforge-org/minecraft-bedrock:rolling@sha256:11655659cc639eca782b84c971a372393e3eb1d26ba4aa3cdf4637a3101ef014
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

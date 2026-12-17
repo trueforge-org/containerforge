@@ -28,7 +28,7 @@ services:
       USERNAME: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/apache-webdav:rolling
+    image: ghcr.io/trueforge-org/apache-webdav:rolling@sha256:9843efb2e63cf9cf6a2c897f312064221887099463fe5dab0230fadb580548db
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

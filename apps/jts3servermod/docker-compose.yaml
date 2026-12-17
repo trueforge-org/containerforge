@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/jts3servermod:rolling
+    image: ghcr.io/trueforge-org/jts3servermod:rolling@sha256:9173a6564b20f28c772e3220263d665d82a2e1a07e60469eda415cadea18f02f
     restart: unless-stopped
     shm_size: 256M
     volumes:

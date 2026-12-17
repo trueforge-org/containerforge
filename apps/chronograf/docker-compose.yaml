@@ -33,7 +33,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/chronograf:rolling
+    image: ghcr.io/trueforge-org/chronograf:rolling@sha256:6956b749329b25c084a145794806aaed57fed45eb682f96d5611bd49836fb03b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

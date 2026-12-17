@@ -25,7 +25,7 @@ services:
       UMASK: "022"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/profilarr:rolling
+    image: ghcr.io/trueforge-org/profilarr:rolling@sha256:1aeedb6fd092de97215829a9a6a3b91997f625dd6b6d12f84f770dedb5dcf35a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

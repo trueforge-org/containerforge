@@ -20,7 +20,7 @@ services:
       INIT_ASSETS: "1"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/bender:rolling
+    image: ghcr.io/trueforge-org/bender:rolling@sha256:e420f90fd07d71963573dd4b36950f3d8c0c9fea1e0d335f55ccb3888c13f1fd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

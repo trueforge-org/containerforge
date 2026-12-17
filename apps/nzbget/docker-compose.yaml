@@ -21,7 +21,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nzbget:rolling
+    image: ghcr.io/trueforge-org/nzbget:rolling@sha256:117d6794873101de3a6bc4da0f58d17b50f08158a7d42b38239249cc26bc72b8
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

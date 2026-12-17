@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/neko:rolling
+    image: ghcr.io/trueforge-org/neko:rolling@sha256:09e99b5f4c0a00a611810b9875f3be9ca8022edb519ffc566a9643d678e52195
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/emby-sync:rolling
+    image: ghcr.io/trueforge-org/emby-sync:rolling@sha256:3415748b86ea311386b47e3fe57330b89a4507a9e80f3c11ed02e05dfce10025
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -22,7 +22,7 @@ services:
       serverPort: "8266"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tdarr-node:rolling
+    image: ghcr.io/trueforge-org/tdarr-node:rolling@sha256:eace3c9e3b6c993a82d452120480738ffbcff70a65681a570cd9a49f65dc970f
     restart: unless-stopped
     shm_size: 256M
     volumes:

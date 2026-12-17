@@ -23,7 +23,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kometa:rolling
+    image: ghcr.io/trueforge-org/kometa:rolling@sha256:c7589a3a192b68f7c3cc34a872fc09f3d711910dc1eab4a84300db9cafe84529
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tauticord:rolling
+    image: ghcr.io/trueforge-org/tauticord:rolling@sha256:d16bb135bc9d36821842ac52cee1dd4919667622870a5da4defd3bceea8fb3f0
     restart: unless-stopped
     shm_size: 256M
     volumes:

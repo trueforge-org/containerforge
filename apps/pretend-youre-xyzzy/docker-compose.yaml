@@ -21,7 +21,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pretend-youre-xyzzy:rolling
+    image: ghcr.io/trueforge-org/pretend-youre-xyzzy:rolling@sha256:854a26f2455fb70dbc507e18e5d097729aa4d997f9ed3b26a95f3e55f3d23638
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

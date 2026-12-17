@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/balfolk-ics:rolling
+    image: ghcr.io/trueforge-org/balfolk-ics:rolling@sha256:8787f13b962cb90a6756cf2726273849062f31c0610774a7b6d638d634665b03
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

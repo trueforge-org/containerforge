@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rapidphotodownloader:rolling
+    image: ghcr.io/trueforge-org/rapidphotodownloader:rolling@sha256:4b2d4562ae9b80e3e662c2300a6e589dd64a1c0c6a76c029d5101d7dc06c3a2e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ddclient:rolling
+    image: ghcr.io/trueforge-org/ddclient:rolling@sha256:d526a6f58e560094872a0a729b5f730dbf0492830d3e1c6ca718f108255fec2c
     restart: unless-stopped
     shm_size: 256M
     volumes:

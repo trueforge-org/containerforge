@@ -29,7 +29,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mealie:rolling
+    image: ghcr.io/trueforge-org/mealie:rolling@sha256:7842ac305b7bd364a5b6eab6fc0487fe43d6c442006c15acee43f430344555f1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

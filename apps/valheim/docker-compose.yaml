@@ -25,7 +25,7 @@ services:
       WORLD_NAME: Dedicated
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valheim:rolling
+    image: ghcr.io/trueforge-org/valheim:rolling@sha256:72de488d3efd7215297832ce476be50bb8dee785f5964ad932217d60ad90f0d7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

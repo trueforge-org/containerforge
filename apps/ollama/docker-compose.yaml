@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ollama:rolling
+    image: ghcr.io/trueforge-org/ollama:rolling@sha256:8325e216e85af01f1ab162e2deeb62e539b81433992a49a78e492ec66503f9db
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

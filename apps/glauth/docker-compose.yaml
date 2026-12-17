@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/glauth:rolling
+    image: ghcr.io/trueforge-org/glauth:rolling@sha256:c9ef83b3c5609f9f47a4d3494d6069acd43dc1b200a26ee16192821a5ed0a835
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

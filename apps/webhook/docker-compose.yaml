@@ -20,7 +20,7 @@ services:
       WEBHOOK__VERBOSE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/webhook:rolling
+    image: ghcr.io/trueforge-org/webhook:rolling@sha256:cd30a8b75d39251953bf18a74fbe12bfa70dae8bb4f1d42c2998d085452ee129
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/namecheap-ddns:rolling
+    image: ghcr.io/trueforge-org/namecheap-ddns:rolling@sha256:323d3e80d2bfc439bb6b77446ea1d310cf1560a7497f839a382a36d2f31a2b54
     restart: unless-stopped
     shm_size: 256M
     volumes:

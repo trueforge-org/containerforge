@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/promcord:rolling
+    image: ghcr.io/trueforge-org/promcord:rolling@sha256:795e5a3949500741b9135770aa0692281a9a421c2a77034dbac902583dca8284
     restart: unless-stopped
     shm_size: 256M
     volumes:

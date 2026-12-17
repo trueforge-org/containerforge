@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mininote:rolling
+    image: ghcr.io/trueforge-org/mininote:rolling@sha256:9e80e2454c029f46eb15c373af6610d2df8dd12289ae640db3f8061c7915dc74
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

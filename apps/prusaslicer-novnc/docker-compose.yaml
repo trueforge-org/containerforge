@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/prusaslicer-novnc:rolling
+    image: ghcr.io/trueforge-org/prusaslicer-novnc:rolling@sha256:bb2bd2db62e69d4e9222ec58b5f0f335aed7201c4c4a0d483969e47c03fa91a9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

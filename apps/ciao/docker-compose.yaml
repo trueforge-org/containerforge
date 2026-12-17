@@ -31,7 +31,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ciao:rolling
+    image: ghcr.io/trueforge-org/ciao:rolling@sha256:88823597abcbd93908cefe80b06bac7d98765a250bdb2088f30160a6635509be
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

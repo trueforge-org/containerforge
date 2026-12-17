@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mysql-workbench:rolling
+    image: ghcr.io/trueforge-org/mysql-workbench:rolling@sha256:afd1724b64bf3291be9b241c7b7c9ea9477c223e1b6f853baf9f7b0a881aa87d
     restart: unless-stopped
     shm_size: 256M
     volumes:

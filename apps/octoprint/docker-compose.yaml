@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/octoprint:rolling
+    image: ghcr.io/trueforge-org/octoprint:rolling@sha256:413dc4374cd95e82ca78fa3f45695eb65002f29c167298f004ea78a249555849
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

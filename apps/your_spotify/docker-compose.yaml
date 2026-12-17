@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/your_spotify:rolling
+    image: ghcr.io/trueforge-org/your_spotify:rolling@sha256:da15195a164b3e4be974323d3d7ce420b31245fead154f61273d36d170e6fe7c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

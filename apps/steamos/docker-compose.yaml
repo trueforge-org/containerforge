@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/steamos:rolling
+    image: ghcr.io/trueforge-org/steamos:rolling@sha256:2ad177524afdc8eefd33f406a4d83c5d1edf9ce53b8bb31ce8ea6e23123aa4da
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -28,7 +28,7 @@ services:
       TZ: UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/firefox-syncserver:rolling
+    image: ghcr.io/trueforge-org/firefox-syncserver:rolling@sha256:69c6ceb329e8dd7c7a01f97b535fb55c20127d6df10288c558ceaeb7dfa0dd67
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

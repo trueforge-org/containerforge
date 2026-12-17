@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/unifi-network-application:rolling
+    image: ghcr.io/trueforge-org/unifi-network-application:rolling@sha256:45e961689efde39da610096f773b1fc260de6ededf0a531a5ab85b2e36044f1b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

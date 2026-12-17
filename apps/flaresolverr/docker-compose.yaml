@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/flaresolverr:rolling
+    image: ghcr.io/trueforge-org/flaresolverr:rolling@sha256:69efcff6eb3532bf43067e78ec53ad16f574b7a1e5822b6869215520232fc582
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

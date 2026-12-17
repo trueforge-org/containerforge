@@ -27,7 +27,7 @@ services:
       WARRIOR_ID: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/archiveteam-warrior:rolling
+    image: ghcr.io/trueforge-org/archiveteam-warrior:rolling@sha256:1258681b994cdae99c1b073b9a8f3c5225d1e51cd821f38f8bf483e383362488
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/beets:rolling
+    image: ghcr.io/trueforge-org/beets:rolling@sha256:46d4f822d37a42e0f3695257f1681d9f3197216251868459def4f4f113e787fb
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -29,7 +29,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/passwordpusher:rolling
+    image: ghcr.io/trueforge-org/passwordpusher:rolling@sha256:1674153f075aa066e6c797f4bab309a0f282d03417fea226de8873049abd9400
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

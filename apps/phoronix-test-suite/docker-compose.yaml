@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/phoronix-test-suite:rolling
+    image: ghcr.io/trueforge-org/phoronix-test-suite:rolling@sha256:7cffa9f56797e57fe1f5df5ef23b6aa495f06350056f30d9dc1b721fdbdfe03a
     restart: unless-stopped
     shm_size: 256M
     volumes:

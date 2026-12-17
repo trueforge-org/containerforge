@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/xonotic:rolling
+    image: ghcr.io/trueforge-org/xonotic:rolling@sha256:93d302695c440733b19a7b9d46c0223ac07dfb423da1f0807dbb1c621f5943b7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

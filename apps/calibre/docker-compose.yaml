@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/calibre:rolling
+    image: ghcr.io/trueforge-org/calibre:rolling@sha256:8a16a3309150f203cc92a33f0e6ffc206e9e239c0c9e706f1ab3753e738ed5c2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

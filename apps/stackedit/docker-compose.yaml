@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/stackedit:rolling
+    image: ghcr.io/trueforge-org/stackedit:rolling@sha256:78b5b56a566690c60a8ec52e054baedcf9cf06720c3c893215c8fe6062f83f4a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

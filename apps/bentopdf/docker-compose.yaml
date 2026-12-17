@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/bentopdf:rolling
+    image: ghcr.io/trueforge-org/bentopdf:rolling@sha256:4661cf1753d5d24b52f365013586e7a0b7ba3777215fab023084399606ca3ff1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fotosho:rolling
+    image: ghcr.io/trueforge-org/fotosho:rolling@sha256:c9f4b9cc49cc195256b6c056426d66f29c4cc75559835f952a1bdc379a54c897
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

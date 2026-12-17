@@ -32,7 +32,7 @@ services:
       WEBP_STRIP_METADATA: "true"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/webp-server:rolling
+    image: ghcr.io/trueforge-org/webp-server:rolling@sha256:b4c1e4d81bb8587ec803c03cc494d84e20da13d4143c48789abeae10a3ff3ec2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

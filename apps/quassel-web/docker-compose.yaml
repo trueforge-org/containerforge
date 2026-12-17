@@ -24,7 +24,7 @@ services:
       URL_BASE: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/quassel-web:rolling
+    image: ghcr.io/trueforge-org/quassel-web:rolling@sha256:e859f3e27f12dac295f02daf4792155d05a646e550b63d82c9b654bddf5c1a60
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

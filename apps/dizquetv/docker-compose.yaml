@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dizquetv:rolling
+    image: ghcr.io/trueforge-org/dizquetv:rolling@sha256:f8adaf32b12121540c22323cb0b686dde2f45eb512cc8dc3985891d412836dca
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

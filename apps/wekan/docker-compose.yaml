@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mongodb:rolling
+    image: ghcr.io/trueforge-org/mongodb:rolling@sha256:55221b46a6ff3c0d8d1595618e82b44e348ee239a3ec7308191b932464d23d91
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -60,7 +60,7 @@ services:
       WRITABLE_PATH: /config/data
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/wekan:rolling
+    image: ghcr.io/trueforge-org/wekan:rolling@sha256:060599e9ca8d8be992e3626266a5912a2b3f7b18e604a44cfd20d559c6a1cef1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

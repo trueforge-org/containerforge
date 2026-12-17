@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/drawio:rolling
+    image: ghcr.io/trueforge-org/drawio:rolling@sha256:5aaf7e1a7ad868db19c0846920ca3d7b567869dd40706638e33f5b58f8513b0b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

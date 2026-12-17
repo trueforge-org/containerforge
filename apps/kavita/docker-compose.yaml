@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kavita:rolling
+    image: ghcr.io/trueforge-org/kavita:rolling@sha256:40ff7f2a4e5583dd626c15b064fc5b13d23fb075dca326084f1d10123b7de33a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

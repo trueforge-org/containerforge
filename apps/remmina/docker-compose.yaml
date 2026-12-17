@@ -18,7 +18,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/remmina:rolling
+    image: ghcr.io/trueforge-org/remmina:rolling@sha256:5c4c504385f5224dd0cc9f15e2b869be78286eab52299da26228c45bfb923516
     restart: unless-stopped
     shm_size: 256M
     volumes:

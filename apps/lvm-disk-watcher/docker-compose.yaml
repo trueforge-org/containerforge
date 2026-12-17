@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lvm-disk-watcher:rolling
+    image: ghcr.io/trueforge-org/lvm-disk-watcher:rolling@sha256:191aa3dfcf975d15fa02567b36a72897af2002dc544b941a2184952a54177c0e
     restart: unless-stopped
     shm_size: 256M
     volumes:

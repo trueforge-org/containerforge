@@ -30,7 +30,7 @@ services:
       WRITE_MISSING_AS_CSV: "0"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/plex-playlist-sync:rolling
+    image: ghcr.io/trueforge-org/plex-playlist-sync:rolling@sha256:016ea48e52f2f1c3a6f69a3790092a592c6af6bab0dad5017bead5eaf38c168c
     restart: unless-stopped
     shm_size: 256M
     volumes:

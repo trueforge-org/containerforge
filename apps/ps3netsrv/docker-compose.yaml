@@ -19,7 +19,7 @@ services:
       PS3NETSRV_WHITELIST: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ps3netsrv:rolling
+    image: ghcr.io/trueforge-org/ps3netsrv:rolling@sha256:8ce47fdd593e11e9658b8d2a827fd8d47ba2772b00efa95400224f72c7f590c9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mariadb-client:rolling
+    image: ghcr.io/trueforge-org/mariadb-client:rolling@sha256:c9144a5132192b4a16421c00cf10b0866e8d5b25602d9e1df7ec3991c6d705a4
     restart: unless-stopped
     shm_size: 256M
     volumes:

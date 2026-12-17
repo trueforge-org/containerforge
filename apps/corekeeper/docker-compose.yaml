@@ -22,7 +22,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/corekeeper:rolling
+    image: ghcr.io/trueforge-org/corekeeper:rolling@sha256:adb2c2e3657ff4b2a77aafe2cd0aa39c5aa83142738af479cef99ea911563ba9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

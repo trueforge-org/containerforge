@@ -23,7 +23,7 @@ services:
       USE_X_SETTINGS_FILE: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/changedetection:rolling
+    image: ghcr.io/trueforge-org/changedetection:rolling@sha256:63b903074940008f36963ce22a758d99a23494976211b14836249f45eb57ad52
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

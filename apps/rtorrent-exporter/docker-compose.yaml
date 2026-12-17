@@ -20,7 +20,7 @@ services:
       RTORRENT_EXPORTER_WEB_LISTEN_ADDRESS: :9135
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rtorrent-exporter:rolling
+    image: ghcr.io/trueforge-org/rtorrent-exporter:rolling@sha256:31d6f24fdd10733e2d98003b4b1c44110376629abb7bee54fbba364c931666c0
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

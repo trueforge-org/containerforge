@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dumbassets:rolling
+    image: ghcr.io/trueforge-org/dumbassets:rolling@sha256:48fd38b45efee24b0df0aa03d3f98501d461ebc0ac849d46f893bd8cbf14fb42
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

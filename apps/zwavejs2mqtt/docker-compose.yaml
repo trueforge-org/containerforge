@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/zwavejs2mqtt:rolling
+    image: ghcr.io/trueforge-org/zwavejs2mqtt:rolling@sha256:24d9152a7c8c68b3134efae594951004e4ae9070676c60259ee1499dd5ab30ee
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

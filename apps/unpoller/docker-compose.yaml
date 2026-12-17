@@ -22,7 +22,7 @@ services:
       UP_UNIFI_DEFAULT_USER: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/unpoller:rolling
+    image: ghcr.io/trueforge-org/unpoller:rolling@sha256:9667e21cedc2ce1e69b367828c15e487789d610bede1b85165c378dd3d90aaba
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

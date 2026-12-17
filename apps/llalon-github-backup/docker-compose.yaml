@@ -24,7 +24,7 @@ services:
       GITHUB_TOKEN_FILE: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/llalon-github-backup:rolling
+    image: ghcr.io/trueforge-org/llalon-github-backup:rolling@sha256:c58e5b82a0b9b9c49dd3537eb6d33c99467cec0bd165aee0c7ff27779c5a2e7d
     restart: unless-stopped
     shm_size: 256M
     volumes:

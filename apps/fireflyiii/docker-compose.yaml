@@ -40,7 +40,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fireflyiii:rolling
+    image: ghcr.io/trueforge-org/fireflyiii:rolling@sha256:2f24db33015bd23cf1c722474092b1ffa03e2af034e7b0c7a0ef0152a8ff1727
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -72,7 +72,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mariadb:rolling
+    image: ghcr.io/trueforge-org/mariadb:rolling@sha256:527566926b216689c48ca61643407ba486071a80cf549ba86b0dc799d0e76b90
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

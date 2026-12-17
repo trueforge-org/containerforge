@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dashmachine:rolling
+    image: ghcr.io/trueforge-org/dashmachine:rolling@sha256:b456ba48140ac9279452efc7c0db1ce652944484ee4f6414ac55ba7d3be9ae3a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

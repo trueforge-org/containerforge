@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/podgrab:rolling
+    image: ghcr.io/trueforge-org/podgrab:rolling@sha256:6e5c4419a05c5e59f0a149da99ff5966f5048f236c71a82ae48187ff7b5f1331
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/omada-controller:rolling
+    image: ghcr.io/trueforge-org/omada-controller:rolling@sha256:56bfb61609ea063b2abb9a73d59df35b007739e23264e6590f86e76c19baf92a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

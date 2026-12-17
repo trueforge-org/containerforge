@@ -28,7 +28,7 @@ services:
       USER_APPROVAL_REQUIRED: "true"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/slink:rolling
+    image: ghcr.io/trueforge-org/slink:rolling@sha256:25ef9e4e40dbaf57b1661901fc7e70f5a126b95accf86cf6a1462468bb4a555e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

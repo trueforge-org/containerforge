@@ -35,7 +35,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/spoolman:rolling
+    image: ghcr.io/trueforge-org/spoolman:rolling@sha256:8b6a3c912e7c25b8f15ded066d9ac144d8e04ee46b70686611ec5c8c896269c5
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

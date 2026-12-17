@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kerbalspaceprogram-lmp:rolling
+    image: ghcr.io/trueforge-org/kerbalspaceprogram-lmp:rolling@sha256:4deead54e3a37e011277731f30e6372aced4bc18c2e17a59d702d491d863e42e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

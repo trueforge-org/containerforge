@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/doplarr:rolling
+    image: ghcr.io/trueforge-org/doplarr:rolling@sha256:a720c5ea8cdea9767cac5a0b6cef3c906bac7263ab2976b62ceaced19054bb89
     restart: unless-stopped
     shm_size: 256M
     volumes:

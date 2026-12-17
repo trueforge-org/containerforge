@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nextpvr:rolling
+    image: ghcr.io/trueforge-org/nextpvr:rolling@sha256:e37ad24596512d3c7f85dd7646a0ef20aad847255cf5d8b200aba5a2f4e6f1c3
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

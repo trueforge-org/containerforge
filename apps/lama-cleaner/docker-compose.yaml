@@ -20,7 +20,7 @@ services:
       MODEL: lama
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lama-cleaner:rolling
+    image: ghcr.io/trueforge-org/lama-cleaner:rolling@sha256:2a257b2c16c2bce250e2191312980f2af1056d56c16e21d6f83c5a8038cd30ed
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

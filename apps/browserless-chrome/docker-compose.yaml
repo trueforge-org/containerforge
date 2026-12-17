@@ -26,7 +26,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/browserless-chrome:rolling
+    image: ghcr.io/trueforge-org/browserless-chrome:rolling@sha256:63296ca73f1daeaf406a2598630534756ff6f36a8dd33b98442743345dd4de4b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

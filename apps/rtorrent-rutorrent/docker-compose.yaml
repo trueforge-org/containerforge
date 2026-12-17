@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rtorrent-rutorrent:rolling
+    image: ghcr.io/trueforge-org/rtorrent-rutorrent:rolling@sha256:effc84532516d3aead768c343a3b0ef4e5f50db668faf4f3cdd6fdebfaf58793
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

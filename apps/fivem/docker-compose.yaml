@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fivem:rolling
+    image: ghcr.io/trueforge-org/fivem:rolling@sha256:6fed5d84ccba4ea9445745c9eb8402e95cc06b719ea5d248460d810917dba6a2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

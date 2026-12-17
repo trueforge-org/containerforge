@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gitea:rolling
+    image: ghcr.io/trueforge-org/gitea:rolling@sha256:327b3bd09aea6e280a34f94f8c68986efdd20679b20ad12bd0477f6f9db2bb0d
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

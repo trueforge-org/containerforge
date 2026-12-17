@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fistfuloffrags:rolling
+    image: ghcr.io/trueforge-org/fistfuloffrags:rolling@sha256:565ed138052305f25c1f27a9e7bcbb2c66aa550cc9eb6347ab021ac16722159f
     restart: unless-stopped
     shm_size: 256M
     volumes:

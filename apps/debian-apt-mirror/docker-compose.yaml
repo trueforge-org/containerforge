@@ -21,7 +21,7 @@ services:
       SYNC_INTERVAL: "86400"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/debian-apt-mirror:rolling
+    image: ghcr.io/trueforge-org/debian-apt-mirror:rolling@sha256:6220a965e2934c3363d5fad7fdcd4cfa300018c0e9ace3b376a8b10eee1b760c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

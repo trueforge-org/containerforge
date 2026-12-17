@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kitana:rolling
+    image: ghcr.io/trueforge-org/kitana:rolling@sha256:541ec416b7c59ba0cc7882fe7cf8970bf23b8def396481a98d27af68795adb97
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

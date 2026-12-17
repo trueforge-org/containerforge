@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/csi-addons-controller:rolling
+    image: ghcr.io/trueforge-org/csi-addons-controller:rolling@sha256:243ff1e34d553f7b39fee69838ff4956677235d43e97bd8781ee6af2066d4622
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -29,7 +29,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nextcloud-fpm:rolling
+    image: ghcr.io/trueforge-org/nextcloud-fpm:rolling@sha256:41f64354c8ef17cd7c279545e4e81d78700ca870930a6cc8a57d3c6a1e7d4001
     restart: unless-stopped
     shm_size: 256M
     volumes:
@@ -54,7 +54,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -85,7 +85,7 @@ services:
       VALKEY_PASSWORD: ${NEXTCLOUD_FPM_VALKEY_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/valkey:rolling
+    image: ghcr.io/trueforge-org/valkey:rolling@sha256:7c358fce35009fa5db66d5482205c8f1a688856864b48f1a0cb39284c62a9490
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

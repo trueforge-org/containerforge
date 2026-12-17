@@ -44,7 +44,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/sshwifty:rolling
+    image: ghcr.io/trueforge-org/sshwifty:rolling@sha256:08a966053b7e14c9fac07a2468885acff8f94ed7e502fe1bd4ec1d591f2dab3a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

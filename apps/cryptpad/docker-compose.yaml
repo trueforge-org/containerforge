@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/cryptpad:rolling
+    image: ghcr.io/trueforge-org/cryptpad:rolling@sha256:96da694689853bc1c266ebe6e897053e30ff822517487be9dca22e94a38d6c69
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

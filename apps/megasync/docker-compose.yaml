@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/megasync:rolling
+    image: ghcr.io/trueforge-org/megasync:rolling@sha256:da26ca5c8056e924d199fada94069cb22fdb95ae8e418dfe04ea88a16bde67f1
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

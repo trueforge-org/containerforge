@@ -27,7 +27,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/onlinecheckyourserver:rolling
+    image: ghcr.io/trueforge-org/onlinecheckyourserver:rolling@sha256:099d8e753bdd0c70491ffc7675e555696080da0a2f116448768f62a086671a97
     restart: unless-stopped
     shm_size: 256M
     volumes:

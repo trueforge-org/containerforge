@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/renovate:rolling
+    image: ghcr.io/trueforge-org/renovate:rolling@sha256:5d462fbd933f7f2b756b806f032ec48601770d6581647d9d0192504d22440406
     restart: unless-stopped
     shm_size: 256M
     volumes:

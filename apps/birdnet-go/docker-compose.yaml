@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/birdnet-go:rolling
+    image: ghcr.io/trueforge-org/birdnet-go:rolling@sha256:e7e176f19b0f28edb8d32090162e6421ad22f85385a55b6bf89930cdaf87e9a3
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

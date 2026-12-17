@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/aistor:rolling
+    image: ghcr.io/trueforge-org/aistor:rolling@sha256:87d58a818c1a4c59a41faf90e2af866f278b83010ba001c37b10438199dddf45
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

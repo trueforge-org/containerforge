@@ -34,7 +34,7 @@ services:
       VIKUNJA_SERVICE_SECRET: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/vikunja:rolling
+    image: ghcr.io/trueforge-org/vikunja:rolling@sha256:81f1dde646e4b23a5b075d2787035494964ed44241aa67c5d331105ea9a7c2d3
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

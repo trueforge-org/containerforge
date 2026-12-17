@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/habridge:rolling
+    image: ghcr.io/trueforge-org/habridge:rolling@sha256:e38235971af0eee014bfaa90454b34e9d02ac24c7ce6491310cff1d6742b5b2f
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

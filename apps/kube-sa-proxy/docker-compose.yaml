@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kube-sa-proxy:rolling
+    image: ghcr.io/trueforge-org/kube-sa-proxy:rolling@sha256:eb36d8388dcdcdce9d134f09e604e9a77a46d6d45c35fa1b828506fd06298405
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

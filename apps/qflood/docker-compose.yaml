@@ -23,7 +23,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/qflood:rolling
+    image: ghcr.io/trueforge-org/qflood:rolling@sha256:6356b013c3cc651fc5321d4377def62fbada38ae9c972d245cf60b2145a81006
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/tonido:rolling
+    image: ghcr.io/trueforge-org/tonido:rolling@sha256:038f9c7148dcba10cf6c6f129dfc27a1efd376ae97b3a5c09710ec42ac119e39
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

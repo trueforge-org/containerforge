@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/bitcoinunlimited:rolling
+    image: ghcr.io/trueforge-org/bitcoinunlimited:rolling@sha256:a7caa475869dffeabd486ae29954c6edb9e8f75d2a8474a9790d7795bbab01eb
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

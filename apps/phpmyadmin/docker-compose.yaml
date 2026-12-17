@@ -25,7 +25,7 @@ services:
       UPLOAD_LIMIT: 8192K
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/phpmyadmin:rolling
+    image: ghcr.io/trueforge-org/phpmyadmin:rolling@sha256:46b03ebf5c5e1715f4c8c384d2d47f7891c6270efbe5f836fc0cf39dcc183c0e
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

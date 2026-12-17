@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/colonysurvival:rolling
+    image: ghcr.io/trueforge-org/colonysurvival:rolling@sha256:c5e1f7b0cddc4f7876f1c15704910cc3e3d52b26d934e2159ece334de6fd54cc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

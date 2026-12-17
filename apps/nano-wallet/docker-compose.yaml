@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/nano-wallet:rolling
+    image: ghcr.io/trueforge-org/nano-wallet:rolling@sha256:6e0f69c13c80223d777bb43bddae346d574a4a7c82ebe9014fede00ef333bd82
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

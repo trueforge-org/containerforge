@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/palworld:rolling
+    image: ghcr.io/trueforge-org/palworld:rolling@sha256:25d56117efba576a48e96142303b2937386f4f6cf434680a423dfe8326562010
     restart: unless-stopped
     shm_size: 256M
     volumes:

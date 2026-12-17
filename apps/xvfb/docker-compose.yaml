@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/xvfb:rolling
+    image: ghcr.io/trueforge-org/xvfb:rolling@sha256:aba14cf1b6e9b77f6c3fde961712e5fadb0ba57f4dc9237b6c124178f2d43bce
     restart: unless-stopped
     shm_size: 256M
     volumes:

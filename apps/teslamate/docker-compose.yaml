@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mosquitto:rolling
+    image: ghcr.io/trueforge-org/mosquitto:rolling@sha256:1f3aa61a6c419eba9801ae9328d5365f33988d71f837fe0b65833f04932bcfb2
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -62,7 +62,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/postgresql:rolling
+    image: ghcr.io/trueforge-org/postgresql:rolling@sha256:369a705044cde1ffd300e8ce45976faa11a49e9baca70cfead627161813e0176
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
@@ -102,7 +102,7 @@ services:
       VIRTUAL_HOST: localhost
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/teslamate:rolling
+    image: ghcr.io/trueforge-org/teslamate:rolling@sha256:3268fcc36e83bf299883cd7005e3ee6ebd63c5285304061ec6df32c2ee8be670
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

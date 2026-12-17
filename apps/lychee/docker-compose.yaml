@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/lychee:rolling
+    image: ghcr.io/trueforge-org/lychee:rolling@sha256:62a2097c9c57633071a61c6726c0084db7d8104c3fed596642388794cd9971b7
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

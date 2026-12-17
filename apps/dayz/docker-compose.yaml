@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/dayz:rolling
+    image: ghcr.io/trueforge-org/dayz:rolling@sha256:fb65c22945a13717322c6462da31c1fc4573897a8ea5e4aa828e05de6a817063
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

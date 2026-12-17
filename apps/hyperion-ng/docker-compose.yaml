@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/hyperion-ng:rolling
+    image: ghcr.io/trueforge-org/hyperion-ng:rolling@sha256:af1eb115b6082d16506bf1a6e2f67fac98da335d9692762afe8c4a17e4f96ae9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

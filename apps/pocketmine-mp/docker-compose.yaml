@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pocketmine-mp:rolling
+    image: ghcr.io/trueforge-org/pocketmine-mp:rolling@sha256:b31297e49938d758e6fee49c98e430d28a17f047dec01a23872859080a1b4667
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

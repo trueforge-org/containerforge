@@ -29,7 +29,7 @@ services:
       WORKERS: "1"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ctfd:rolling
+    image: ghcr.io/trueforge-org/ctfd:rolling@sha256:ac8912be23b586682576542fef2780361a1f575aa0b7ba403a5b497a6784fbc9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

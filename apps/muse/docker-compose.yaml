@@ -26,7 +26,7 @@ services:
       YT_DLP_AUTO_UPDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/muse:rolling
+    image: ghcr.io/trueforge-org/muse:rolling@sha256:1e2c617f9e4a5806e4d7ddcde7501d0c582b316ec4c5ab17225b6ed3c3b13fb9
     restart: unless-stopped
     shm_size: 256M
     volumes:

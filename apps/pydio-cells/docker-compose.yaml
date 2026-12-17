@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pydio-cells:rolling
+    image: ghcr.io/trueforge-org/pydio-cells:rolling@sha256:d23009cb86dfbc5fc0bf73bac2ba9d035f685848f2839c500263bbff25c0b877
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

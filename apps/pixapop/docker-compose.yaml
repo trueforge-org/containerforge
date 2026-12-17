@@ -21,7 +21,7 @@ services:
       APP_SECRET: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pixapop:rolling
+    image: ghcr.io/trueforge-org/pixapop:rolling@sha256:efcfa9b4ea0a7ce67c24cb81f5a54c61438933350d0e1ea60fd354b8a11d4547
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

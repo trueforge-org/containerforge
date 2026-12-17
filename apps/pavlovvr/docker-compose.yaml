@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pavlovvr:rolling
+    image: ghcr.io/trueforge-org/pavlovvr:rolling@sha256:cc024e8ee96306d2df76dc6356dee8c0725369a05a0872ec88a4ed61f6d239bc
     restart: unless-stopped
     shm_size: 256M
     volumes:

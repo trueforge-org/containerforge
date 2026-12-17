@@ -22,7 +22,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mariadb:rolling
+    image: ghcr.io/trueforge-org/mariadb:rolling@sha256:527566926b216689c48ca61643407ba486071a80cf549ba86b0dc799d0e76b90
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

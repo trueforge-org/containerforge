@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/stirling-pdf:rolling
+    image: ghcr.io/trueforge-org/stirling-pdf:rolling@sha256:c24669f46b39825705b8e593061811813c71ddd384777648856ab433d7ac4598
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

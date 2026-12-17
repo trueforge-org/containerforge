@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/smokeping:rolling
+    image: ghcr.io/trueforge-org/smokeping:rolling@sha256:a0ece4d43de63426643012828289d202f5d17dabd548c9d2df5a2cae496676dc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

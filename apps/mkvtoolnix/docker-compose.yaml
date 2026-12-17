@@ -23,7 +23,7 @@ services:
       VNC_PASSWORD: ""
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mkvtoolnix:rolling
+    image: ghcr.io/trueforge-org/mkvtoolnix:rolling@sha256:f58eb1a43237913194d61a34ecfe783962f642a1523067ff6db27bf19f841b0c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -52,7 +52,7 @@ services:
       WORKERS: "2"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/imgpush:rolling
+    image: ghcr.io/trueforge-org/imgpush:rolling@sha256:6798f66c31c5c87ba04e5c5036c3281e2df96323ede9413ed5d5066f1fb76365
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

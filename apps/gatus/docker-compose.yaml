@@ -17,6 +17,6 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/gatus:rolling
+    image: ghcr.io/trueforge-org/gatus:rolling@sha256:93ae6f205bf7271e6a51f53bd1f80a2f970b3700446ad434a2aaa06a32ac6ed4
     restart: unless-stopped
     shm_size: 256M

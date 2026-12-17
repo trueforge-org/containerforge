@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/channels-dvr:rolling
+    image: ghcr.io/trueforge-org/channels-dvr:rolling@sha256:4ac859c59264393729055bc6f48b1dd395f6c8bf9dc768bcdfb28d37aa243b58
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

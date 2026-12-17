@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/jelu:rolling
+    image: ghcr.io/trueforge-org/jelu:rolling@sha256:824b683a1f9646981a78ad6d6d6bc5aefcc08fd5d08d4bf0f267b2a74641cfdc
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

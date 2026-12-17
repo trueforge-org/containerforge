@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/apache-musicindex:rolling
+    image: ghcr.io/trueforge-org/apache-musicindex:rolling@sha256:0168eec9f81bda286f2cd513847e479137728a7617d91d8a2c8ae010cd96861a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

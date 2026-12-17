@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/calibre-web:rolling
+    image: ghcr.io/trueforge-org/calibre-web:rolling@sha256:490f03a197e939874d0ab35617d926284215ff866de556e5083117ab6b1387c6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

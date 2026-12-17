@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pinry:rolling
+    image: ghcr.io/trueforge-org/pinry:rolling@sha256:a5050c00bb6d1af03adc33f02c394c1f5d17e7cff53c2cdb1e325e130b964555
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

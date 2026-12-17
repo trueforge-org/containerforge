@@ -29,7 +29,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/strapi:rolling
+    image: ghcr.io/trueforge-org/strapi:rolling@sha256:419dd5d59aa9ec9895eae5788d19e6100e3e490835eced84fb164eafd55f7254
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

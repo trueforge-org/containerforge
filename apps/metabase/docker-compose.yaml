@@ -31,7 +31,7 @@ services:
       MB_JETTY_PORT: "3000"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/metabase:rolling
+    image: ghcr.io/trueforge-org/metabase:rolling@sha256:ad9687e9f601eda7f6bdd730577cacc696e8db868e35a63c7269bfb559dc0cdf
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

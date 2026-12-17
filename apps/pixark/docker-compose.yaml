@@ -24,7 +24,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/pixark:rolling
+    image: ghcr.io/trueforge-org/pixark:rolling@sha256:2b2c7ee69ae730be1b0c4a155fd07121848f49511acfa61b1de80c901166cb8c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

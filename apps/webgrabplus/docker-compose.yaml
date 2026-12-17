@@ -18,7 +18,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/webgrabplus:rolling
+    image: ghcr.io/trueforge-org/webgrabplus:rolling@sha256:518a0ec4c321a624819edcb2511eb832147c7337c7465766588b70fea9c2b3f2
     restart: unless-stopped
     shm_size: 256M
     volumes:

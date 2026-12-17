@@ -25,7 +25,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/hurtworld:rolling
+    image: ghcr.io/trueforge-org/hurtworld:rolling@sha256:bf5329cba19fb8f56abab5409a5a3c1fc70eff8f847026da7ad757abf1148b7a
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/github-backup:rolling
+    image: ghcr.io/trueforge-org/github-backup:rolling@sha256:a768cbfca06fa462a153beb391779a9adeb54402655a3d503f7dd76d282bbfc7
     restart: unless-stopped
     shm_size: 256M
     volumes:

@@ -24,7 +24,7 @@ services:
       WIDTH: 100%
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rickroll:rolling
+    image: ghcr.io/trueforge-org/rickroll:rolling@sha256:8861d20c1a31c925d1a2565c4b3b5d87f3b715d82cc4a7c29534e0eecc27eabf
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

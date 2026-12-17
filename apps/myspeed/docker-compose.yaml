@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/myspeed:rolling
+    image: ghcr.io/trueforge-org/myspeed:rolling@sha256:ceca55e93c43ce2d8b34a64d0cb7366554c79b3533d02d80335b75606036eebd
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

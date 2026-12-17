@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fail2ban:rolling
+    image: ghcr.io/trueforge-org/fail2ban:rolling@sha256:44bb0c86f6f057b32f21a15a8f4fb1035dbf77a9b63d498a8c712328f9332e4e
     restart: unless-stopped
     shm_size: 256M
     volumes:

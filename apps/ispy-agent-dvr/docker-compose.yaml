@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ispy-agent-dvr:rolling
+    image: ghcr.io/trueforge-org/ispy-agent-dvr:rolling@sha256:7a628282eda75b597f1f08ece141470f9ab30661bf19a324c0f661dd65f10f63
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

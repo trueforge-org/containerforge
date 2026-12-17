@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/putty:rolling
+    image: ghcr.io/trueforge-org/putty:rolling@sha256:99796d44f6af29a8586c2f3512b3e8f9c013e6e2a7cd86eeb59f071b9d4e91ca
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

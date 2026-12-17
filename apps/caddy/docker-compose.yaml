@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/caddy:rolling
+    image: ghcr.io/trueforge-org/caddy:rolling@sha256:71700e0bcb0a1e54b78259b7c5cf53392b69b8baad42676fa987e47822683448
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

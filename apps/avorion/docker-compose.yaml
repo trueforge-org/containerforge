@@ -19,7 +19,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/avorion:rolling
+    image: ghcr.io/trueforge-org/avorion:rolling@sha256:77e062b31ffca0e9ba43aa16d94ae590b71f87962f2ec40245f4bcdb6b1ab7af
     restart: unless-stopped
     shm_size: 256M
     volumes:

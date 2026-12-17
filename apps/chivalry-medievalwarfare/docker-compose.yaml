@@ -24,7 +24,7 @@ services:
       VALIDATE: "false"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/chivalry-medievalwarfare:rolling
+    image: ghcr.io/trueforge-org/chivalry-medievalwarfare:rolling@sha256:0f12106285b7fb0fa071530b9f968a00d4581cc23ee688cd5e6150cc92c7b897
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

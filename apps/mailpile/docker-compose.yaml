@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/mailpile:rolling
+    image: ghcr.io/trueforge-org/mailpile:rolling@sha256:e40e16320aa12edc585d0b8b22af3f8ba1ed239061ff777b151e5c68e5ba08c5
     restart: unless-stopped
     shm_size: 256M
     volumes:

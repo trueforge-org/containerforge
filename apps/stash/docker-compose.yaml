@@ -19,7 +19,7 @@ services:
       UMASK: "002"
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/stash:rolling
+    image: ghcr.io/trueforge-org/stash:rolling@sha256:0b3c19aff855de8600b9c65172eb6aa0d7f06d6165b1575f5a766659c9b63650
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

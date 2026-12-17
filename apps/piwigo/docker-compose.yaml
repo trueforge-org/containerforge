@@ -20,7 +20,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/piwigo:rolling
+    image: ghcr.io/trueforge-org/piwigo:rolling@sha256:dd51d415196c3da0ad5d95adee1226bfb23b61ac10b6daef0820cdbfc134e23b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

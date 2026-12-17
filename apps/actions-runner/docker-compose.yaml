@@ -28,7 +28,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/actions-runner:rolling
+    image: ghcr.io/trueforge-org/actions-runner:rolling@sha256:ea2358ad85a505e2bcfc296b0a5d4d81f51606004df2bc3d283342fab766f81c
     restart: unless-stopped
     shm_size: 256M
     volumes:

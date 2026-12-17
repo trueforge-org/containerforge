@@ -27,7 +27,7 @@ services:
       UPDATE_COOLDOWN_PERIOD: 5m
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ddns-updater:rolling
+    image: ghcr.io/trueforge-org/ddns-updater:rolling@sha256:74085c6391a167046f18f969bb411fe2ded57bea0b8771fdab2f8f32ea48046c
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

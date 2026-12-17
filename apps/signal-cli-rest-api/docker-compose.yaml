@@ -21,7 +21,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/signal-cli-rest-api:rolling
+    image: ghcr.io/trueforge-org/signal-cli-rest-api:rolling@sha256:6ff5858ee580883fead849f1cad85fa374f441cb25a401fc41b39b1534913aea
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

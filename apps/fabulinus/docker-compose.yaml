@@ -24,7 +24,7 @@ services:
       TAKEOFF_QUANT_TYPE: int8
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/fabulinus:rolling
+    image: ghcr.io/trueforge-org/fabulinus:rolling@sha256:02b4224a54318225ffdce0277fb28d9f2ae36fef98f816e6cd0a969c2f099a29
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

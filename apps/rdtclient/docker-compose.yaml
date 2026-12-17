@@ -21,7 +21,7 @@ services:
       XDG_CONFIG_HOME: /config/xdg
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/rdtclient:rolling
+    image: ghcr.io/trueforge-org/rdtclient:rolling@sha256:c4f9ae159aa80a49eb9d71c48b8979a5ab6e6279f981eb6cdbf0d26a48ac58d9
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

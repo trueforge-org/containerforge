@@ -32,7 +32,7 @@ services:
       UPDATE_STRATEGY: next
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/plex-auto-languages:rolling
+    image: ghcr.io/trueforge-org/plex-auto-languages:rolling@sha256:50fc7b9a83af75862f418234892d17bc08820b17fb9e20fd30c7c781dd698e75
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

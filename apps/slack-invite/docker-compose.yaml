@@ -24,7 +24,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/slack-invite:rolling
+    image: ghcr.io/trueforge-org/slack-invite:rolling@sha256:b913a905dde5d4a10128c1e818eb2cf4d03acf2c0230d0c35c60236d6486d63b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

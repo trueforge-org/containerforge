@@ -23,7 +23,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/kromgo:rolling
+    image: ghcr.io/trueforge-org/kromgo:rolling@sha256:f8b0bd1a00143b3e711ead2e0190158351912accf2a4c396b6c56e119033e6b6
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1

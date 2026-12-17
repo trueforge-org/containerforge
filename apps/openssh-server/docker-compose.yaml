@@ -23,7 +23,7 @@ services:
       USER_PASSWORD: ${OPENSSH_SERVER_USER_PASSWORD:-changeme}
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/openssh-server:rolling
+    image: ghcr.io/trueforge-org/openssh-server:rolling@sha256:be1ed7e0ee01092c1e2577e9b7d16ea75241a3b5c5f31ea64760fce6296f9d9b
     ports:
       - mode: ingress
         # host_ip: 127.0.0.1
