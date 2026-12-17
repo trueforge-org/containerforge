@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=MediaArea/MediaInfo versioning=loose
-  default = "26.10"
+  default = "26.12"
 }
 
 variable "MEDIAINFOLIB_VERSION" {
