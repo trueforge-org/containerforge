@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ollama/ollama versioning=semver
-  default = "0.40.22"
+  default = "0.40.23"
 }
 
 variable "LICENSE" {
