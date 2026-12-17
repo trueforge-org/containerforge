@@ -7,7 +7,7 @@ How ContainerForge tests images and how container healthchecks work. Tests are d
 1. A PR build bakes each changed app per architecture and merges the result into a `sandbox` tag.
 2. CI runs `forgetool containers test --image <image> --dir apps/<app>`. forgetool starts the compose stack of each scenario with the image under test and checks the probes in `healthchecks.yaml`.
 3. Releases (push to `main`) rebuild, push, attest and sign. They do not run tests.
-4. At runtime the image `HEALTHCHECK` runs `/healthcheck.sh` (`include/healthcheck.sh`, to be replaced by the `forge-healthcheck` Go binary built from the same `pkg/healthcheck` code that forgetool uses). It reads `/healthchecks.yaml`.
+4. At runtime the image `HEALTHCHECK` runs `/healthcheck.sh` (`include/healthcheck.sh`, to be replaced by the `forge-healthcheck` Go binary built from the same `pkg/healthcheck` code that forgetool uses). It reads `/healthchecks.yaml`. The `ubuntu` base image already ships the `forge-healthcheck` binary at `/forge-healthcheck` (the pinned forgetool release, matching the build architecture), so images built on it inherit it.
 
 ## Which system runs
 
