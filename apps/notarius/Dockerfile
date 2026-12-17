@@ -34,8 +34,11 @@ RUN \
   echo "**** install notarius ****" && \
   mkdir -p /app/notarius && \
   curl -fL -o \
-    /app/notarius/ROOT.war \
+    /tmp/ROOT.war \
     "https://github.com/agusalex/Notarius/releases/download/${VERSION}/ROOT.war" && \
+  echo "**** convert javax war to jakarta for tomcat 11 ****" && \
+  java -jar /app/tomcat/lib/jakartaee-migration-*-shaded.jar \
+    /tmp/ROOT.war /app/notarius/ROOT.war && \
   # UNVERIFIED: LICENSE file name and presence at the release tag
   curl -fL -o \
     /usr/share/licenses/notarius/LICENSE \
