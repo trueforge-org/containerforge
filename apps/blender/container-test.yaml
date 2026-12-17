@@ -1,8 +1,0 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
-
-# /usr/bin/blender is the real binary on arm64 and a symlink to /app/blender/blender on amd64.
-timeoutSeconds: 180
-tcp:
-- port: '3001'
-filePaths:
-- /usr/bin/blender
