@@ -33,9 +33,10 @@ ENV \
   GOPATH=/tmp/gopath
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \
+    g++ \
     libdlib-dev \
+    pkg-config \
     libblas-dev \
-    libatlas-base-dev \
     liblapack-dev \
     libheif-dev \
     libjpeg-dev && \
@@ -47,7 +48,8 @@ RUN mkdir -p /src /out && \
   cd /src/api && \
   go mod download && \
   # Patch go-face as the upstream Dockerfile does: drop -march=native so the binary runs on other CPUs.
-  sed -i 's/-march=native//g' "$(go env GOMODCACHE)"/github.com/!kagami/go-face*/face.go && \
+  # Ubuntu ships CBLAS inside libblas, so there is no separate libcblas to link against.
+  sed -i -e 's/-march=native//g' -e 's/-lcblas//g' "$(go env GOMODCACHE)"/github.com/!kagami/go-face*/*.go && \
   go build -v -o /out/photoview . && \
   cp -r /src/api/data /out/data && \
   rm -rf /tmp/photoview.tar.gz /tmp/gocache /tmp/gomodcache
@@ -77,21 +79,18 @@ RUN echo "*** Installing Photoview runtime dependencies ***" && \
     libblas3 \
     liblapack3 \
     libatlas3-base \
+    libdlib20.0 \
+    libjpeg8 \
     libgfortran5 && \
   rm -rf /var/lib/apt/lists/*
 
 COPY --from=dependencies /usr/local/lib/ /usr/local/lib/
-# dlib and libjpeg are linked from the bookworm api stage at their Debian sonames, which Ubuntu does not ship.
-COPY --from=api /usr/lib/*-linux-gnu/libdlib.so.19.24.0 /usr/local/lib/
-COPY --from=api /usr/lib/*-linux-gnu/libjpeg.so.62.3.0 /usr/local/lib/
 COPY --from=api /out/photoview /app/photoview
 COPY --from=api /out/data /app/data
 COPY --from=ui /src/ui/dist /app/ui
 COPY --from=api /src/LICENSE.txt /usr/share/licenses/photoview/LICENSE.md
 
 RUN echo "*** Finalising ***" && \
-  ln -sf libdlib.so.19.24.0 /usr/local/lib/libdlib.so.19.1 && \
-  ln -sf libjpeg.so.62.3.0 /usr/local/lib/libjpeg.so.62 && \
   ldconfig && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   echo "*** Cleaning Up ***" && \
