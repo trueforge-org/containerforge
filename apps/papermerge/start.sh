@@ -24,7 +24,7 @@ if [ -n "${PAPERMERGE__AUTH__PASSWORD:-}" ]; then
     echo "auth-cli: admin user not created (it may already exist)" >&2
 fi
 
-# UNVERIFIED: runtime config format. The UI reads window.__PAPERMERGE_RUNTIME_CONFIG__ from this file.
+# Runtime config read by the UI (window.__PAPERMERGE_RUNTIME_CONFIG__).
 cat > /tmp/runtime/papermerge-runtime-config.js <<JS
 window.__PAPERMERGE_RUNTIME_CONFIG__ = {
   ocr__lang_codes: "${PAPERMERGE__OCR__LANG_CODES:-deu,eng,ron}",
