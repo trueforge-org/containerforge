@@ -2,7 +2,7 @@
 # Pinned sha256 values from plan.md (computed 2026-11-23), add per arch if pinning:
 #   amd64 d16510d0a7b8b39d387b87883b23d865556d63bb51a6624a4eb3e3732da7e5ef
 #   arm64 20265cefc04eb1ec29c27ad1995a2e017e13cc3a461f11e671e476babe54f577
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 ARG TARGETARCH

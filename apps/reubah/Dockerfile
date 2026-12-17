@@ -1,6 +1,6 @@
 # golang 1.22 matches the upstream go.mod (go 1.22.1); golang 1.27 cgo rejects the pinned libheif v1.16.2 binding
 # The trueforge ubuntu base ships go and git; dev libraries and node are installed for the cgo build.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
 
 # build variables
 ARG VERSION
@@ -42,7 +42,7 @@ RUN \
     /var/lib/apt/lists/*
 
 ############## runtime stage ##############
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 # set version label
 ARG VERSION

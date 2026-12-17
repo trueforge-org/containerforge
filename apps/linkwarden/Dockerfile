@@ -1,7 +1,7 @@
 # UNVERIFIED (draft): the plan uses ubuntu, not python, because this app needs Node 22 and no Python.
 # Node 22 and Rust are installed in build stages. Upstream v2.17.0 uses rust:1.96 and node:22.23.4.
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS monolith
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS monolith
 
 ARG MONOLITH_VERSION=2.11.7
 USER root
@@ -18,7 +18,7 @@ RUN apt-get update && \
   cargo install --locked monolith --version "${MONOLITH_VERSION}" --root /opt/monolith && \
   rm -rf /var/lib/apt/lists/* /tmp/cargo
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS node
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS node
 
 ARG NODE_VERSION=22.23.4
 ARG TARGETARCH
@@ -44,7 +44,7 @@ RUN apt-get update && \
   tar -xJf "node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" -C /opt/node --strip-components=1 && \
   rm -f /tmp/node-v* /tmp/SHASUMS256.txt
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS app
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS app
 
 ARG VERSION
 USER root
@@ -75,7 +75,7 @@ RUN corepack enable && \
   yarn prisma:generate && \
   yarn web:build
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 USER root

@@ -2,7 +2,7 @@
 # The upstream release binary is used as is. Chromium comes from Playwright, not Debian (see the plan: the Ubuntu chromium package is a snap stub).
 # Upstream: https://github.com/grafana/grafana-image-renderer (no checksum file; the per-asset digest comes from the GitHub release API at build time).
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 ARG TARGETARCH

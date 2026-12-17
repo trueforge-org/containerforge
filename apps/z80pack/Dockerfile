@@ -1,6 +1,6 @@
 
 # Build stage: compile the emulator from the upstream tag tarball
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS buildstage
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS buildstage
 
 ARG VERSION
 
@@ -21,7 +21,7 @@ RUN echo "*** Building z80pack ${VERSION} ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # Runtime stage: no compiler, only the web terminal and the built emulator tree
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 

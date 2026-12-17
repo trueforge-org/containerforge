@@ -1,5 +1,5 @@
 # Fetch stage: download the self-contained release zip and verify it.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS fetch
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS fetch
 
 ARG VERSION
 ARG TARGETARCH
@@ -21,7 +21,7 @@ RUN set -eux; \
     rm -f /tmp/slskd.zip; \
     curl -fsSL -o /tmp/LICENSE "https://raw.githubusercontent.com/slskd/slskd/${VERSION}/LICENSE"
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 # UNVERIFIED: the upstream image sets SLSKD_APP_DIR=/app, while docs/config.md calls the variable APP_DIR.
 # /config is used here. The release zip bundles the .NET runtime; it is extracted to /tmp at start.
