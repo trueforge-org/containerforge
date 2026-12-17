@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=portainer/portainer versioning=semver
-  default = "2.45.5"
+  default = "2.45.6"
 }
 
 variable "LICENSE" {
