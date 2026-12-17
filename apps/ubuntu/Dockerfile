@@ -260,6 +260,7 @@ COPY --chmod=0775  healthchecks.yaml /healthchecks.yaml
 
 WORKDIR /config
 
+# The healthcheck program, included everywhere
 HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/forge-healthcheck"]
 
 # PID 1 with tini, handoff to entrypoint
