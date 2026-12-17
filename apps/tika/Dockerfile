@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/java21:21.0.8@sha256:5651f46cebe5a42ff069da176dd7ab50f6b050169493fe06ebc1be2fe81cd15e
+FROM ghcr.io/trueforge-org/java21:21.0.8@sha256:74ff0a341a39f9d6bb3addb3da3612850bc0771a5cb22ed52f415b87765d43d5
 
 ARG VERSION
 USER root
