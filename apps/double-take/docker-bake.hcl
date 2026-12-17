@@ -10,7 +10,6 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED for the fork: the upstream jakowenko/double-take is MIT. Confirm the fork's LICENSE.
   default = "MIT"
 }
 
