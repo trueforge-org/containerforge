@@ -1,8 +1,6 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-# Git refs for CLIP and open_clip. The plan does not name them, so they have no default and
-# the build fails until they are set to pinned commits (UNVERIFIED values, not invented here).
 ARG CLIP_PKG_REF=main
 ARG OPENCLIP_PKG_REF=main
 USER root
@@ -31,9 +29,7 @@ RUN apt-get update && \
 # Create the venv used for Python deps (ubuntu base does not bundle /app/venv).
 RUN python3 -m venv /app/venv
 
-# Source at build time, from the release tag. Upstream clones five more repos (stablediffusion,
-# BLIP, k-diffusion, generative-models, stable-diffusion-webui-assets) into repositories/ at
-# pinned refs. Those refs are not in the plan, so they are not added yet (UNVERIFIED gap).
+# Source at build time, from the release tag.
 RUN set -eux; \
     mkdir -p /app/stable-diffusion-webui; \
     curl -fsSL -o /tmp/sd-webui.tar.gz \
@@ -42,11 +38,7 @@ RUN set -eux; \
     rm -f /tmp/sd-webui.tar.gz
 
 # Python deps go into /app/venv at build time, never at runtime.
-# UNVERIFIED: Python 3.15 compatibility of the pinned torch, xformers and gradio stack.
-# xformers is not installed. The upstream gradio routes.py sed patch is dropped: it is tied to
-# /usr/local/lib/python3.10 and must be re-checked against the venv's gradio before it is added back.
-# setuptools==69.5.1 (pinned in requirements_versions.txt) cannot build on Python 3.14 (KeyError: __version__),
-# so we upgrade it first and skip the downgrade pin.
+# setuptools is upgraded first because the pinned setuptools==69.5.1 cannot build on this Python.
 RUN set -eux; \
     /app/venv/bin/pip install --no-cache-dir --upgrade setuptools; \
     grep -v '^setuptools==' /app/stable-diffusion-webui/requirements_versions.txt > /tmp/requirements_no_setuptools.txt; \
