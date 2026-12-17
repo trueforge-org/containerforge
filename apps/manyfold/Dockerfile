@@ -6,11 +6,11 @@ USER root
 ENV RAILS_ENV="production" \
     NODE_ENV="production" \
     RACK_ENV="production" \
-    DOCKER_TAG=lscr.io/linuxserver/manyfold:v${VERSION} \
     PORT=3214 \
     RAILS_SERVE_STATIC_FILES=true \
     APP_VERSION=v${VERSION} \
-    HOME=/config
+    HOME=/config \
+    PIDFILE=/tmp/manyfold/pids/server.pid
 
 RUN \
     apt-get update && \
@@ -88,13 +88,19 @@ RUN \
         /app/www/node_modules/ \
         /app/www/tmp/cache/ \
         /app/www/vendor/bundle/ruby/3.3.0/cache/* \
-        /tmp/*
+        /tmp/* && \
+    # /app is read-only at runtime: writable runtime dirs live under /tmp.
+    rm -rf /app/www/log /app/www/tmp && \
+    ln -s /tmp/manyfold/log /app/www/log && \
+    ln -s /tmp/manyfold/tmp /app/www/tmp
 
 USER apps
 COPY --chmod=0755 . /
-
 
 EXPOSE 3214
 
 WORKDIR /config
 VOLUME /config
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 \
+    CMD ["/healthcheck.sh"]

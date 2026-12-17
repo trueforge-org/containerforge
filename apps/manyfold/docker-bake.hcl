@@ -10,7 +10,7 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  default = "AGPL-3.0-or-later"
+  default = "AGPL-3.0"
 }
 
 variable "SOURCE" {
