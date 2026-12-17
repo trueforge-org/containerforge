@@ -38,10 +38,7 @@ runs:
 
         # Both systems are supported while the apps carry both file sets. The compose system needs a
         # forgetool with `containers test --dir` (captured first: grep -q would SIGPIPE the pipeline).
-        help="$(forgetool containers test --help 2>&1 || true)"
-        if [[ "${help}" == *"--dir"* && -f "apps/${APP}/docker-compose.yaml" ]]; then
-          echo "::notice::Compose container tests for ${APP}"
-          # Skips are decided by forgetool from x-forgetool.skip in the compose files.
-          forgetool containers test --image "${TEST_IMAGE}" --dir "./apps/${APP}" 2>&1 | tee "${log}"
-          exit "${PIPESTATUS[0]}"
-        fi
+        echo "::notice::Compose container tests for ${APP}"
+        # Skips are decided by forgetool from x-forgetool.skip in the compose files.
+        forgetool containers test --image "${TEST_IMAGE}" --dir "./apps/${APP}" 2>&1 | tee "${log}"
+        exit "${PIPESTATUS[0]}"
