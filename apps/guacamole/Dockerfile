@@ -14,7 +14,8 @@ ENV \
   CATALINA_BASE=/tmp/tomcat \
   CATALINA_TMPDIR=/tmp
 
-# Tomcat 9 comes from the upstream tarball: the ubuntu 26.04 archive only ships tomcat10 and tomcat11.
+# Tomcat comes from the upstream tarball. Tomcat 11 only runs Jakarta EE webapps, so the javax
+# guacamole war and extension are converted at build time with Tomcat's bundled migration tool.
 RUN \
   echo "**** install tomcat ${TOMCAT_VERSION} ****" && \
   curl -fL -o \
@@ -29,7 +30,8 @@ RUN \
   curl -fL -o \
     /tmp/guacamole.war \
     "https://dlcdn.apache.org/guacamole/${VERSION}/binary/guacamole-${VERSION}.war" && \
-  mv /tmp/guacamole.war /app/guacamole/guacamole.war && \
+  java -jar /usr/local/tomcat/lib/jakartaee-migration-*-shaded.jar \
+    /tmp/guacamole.war /app/guacamole/guacamole.war && \
   curl -fL -o \
     /usr/share/licenses/guacamole/LICENSE \
     "https://raw.githubusercontent.com/apache/guacamole-client/${VERSION}/LICENSE" && \
@@ -39,7 +41,8 @@ RUN \
     /tmp/auth-jdbc.tar.gz \
     "https://dlcdn.apache.org/guacamole/${VERSION}/binary/guacamole-auth-jdbc-${VERSION}.tar.gz" && \
   tar -xzf /tmp/auth-jdbc.tar.gz -C /tmp --strip-components=1 && \
-  cp /tmp/postgresql/guacamole-auth-jdbc-postgresql-${VERSION}.jar \
+  java -jar /usr/local/tomcat/lib/jakartaee-migration-*-shaded.jar \
+    /tmp/postgresql/guacamole-auth-jdbc-postgresql-${VERSION}.jar \
     /app/guacamole/extensions/guacamole-auth-jdbc-postgresql.jar && \
   curl -fL -o \
     /app/guacamole/lib/postgresql.jar \
