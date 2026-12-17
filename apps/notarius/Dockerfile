@@ -1,8 +1,7 @@
-FROM ghcr.io/trueforge-org/java8:8@sha256:4814692f2ab36290683e26fbeddc8844548ff246ceba777c764b56b06e28ef4b
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 # set version label
 ARG VERSION
-# Tomcat 9.0.x runs on Java 8; the version is pinned in docker-bake.hcl
 ARG TOMCAT_VERSION
 ARG TARGETARCH
 USER root
@@ -15,10 +14,10 @@ RUN \
   mkdir -p /app/tomcat && \
   curl -fL -o \
     /tmp/tomcat.tar.gz \
-    "https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
+    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
   curl -fL -o \
     /tmp/tomcat.tar.gz.sha512 \
-    "https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz.sha512" && \
+    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz.sha512" && \
   echo "$(cut -d' ' -f1 /tmp/tomcat.tar.gz.sha512)  /tmp/tomcat.tar.gz" | sha512sum -c - && \
   tar xzf \
     /tmp/tomcat.tar.gz -C \
@@ -35,8 +34,11 @@ RUN \
   echo "**** install notarius ****" && \
   mkdir -p /app/notarius && \
   curl -fL -o \
-    /app/notarius/ROOT.war \
+    /tmp/ROOT.war \
     "https://github.com/agusalex/Notarius/releases/download/${VERSION}/ROOT.war" && \
+  echo "**** convert javax war to jakarta for tomcat 11 ****" && \
+  java -jar /app/tomcat/lib/jakartaee-migration-*-shaded.jar \
+    /tmp/ROOT.war /app/notarius/ROOT.war && \
   # UNVERIFIED: LICENSE file name and presence at the release tag
   curl -fL -o \
     /usr/share/licenses/notarius/LICENSE \
@@ -50,6 +52,8 @@ RUN \
 # add local files
 USER apps
 COPY --chmod=0755 . /
+
+HEALTHCHECK --start-period=60s --timeout=10s --interval=5s --retries=6 CMD ["/healthcheck.sh"]
 
 # ports and volumes
 EXPOSE 8080

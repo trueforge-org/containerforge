@@ -1,5 +1,4 @@
-# UNVERIFIED: no digest for this java11 tag is in the repo yet. Pin the digest from the java11 build output before merge.
-FROM ghcr.io/trueforge-org/java11:11.0.29@sha256:d7d651a58f3e970d45f99a44564ab11af44385694cefcae807958aa699832e9d
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
 
 ARG VERSION
 ARG TOMCAT_VERSION
@@ -14,9 +13,9 @@ RUN \
   echo "**** install tomcat ${TOMCAT_VERSION} ****" && \
   mkdir -p /tmp/dl /app/tomcat && \
   curl -fsSL -o /tmp/dl/tomcat.tar.gz \
-    "https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
+    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
   curl -fsSL -o /tmp/dl/tomcat.tar.gz.sha512 \
-    "https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz.sha512" && \
+    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz.sha512" && \
   (cd /tmp/dl && echo "$(awk '{print $1}' tomcat.tar.gz.sha512)  tomcat.tar.gz" | sha512sum -c -) && \
   tar xzf /tmp/dl/tomcat.tar.gz -C /app/tomcat --strip-components=1 && \
   rm -rf /app/tomcat/webapps/* && \
@@ -46,6 +45,8 @@ ENV HOME=/config \
 
 USER apps
 COPY --chmod=0755 . /
+
+HEALTHCHECK --start-period=60s --timeout=10s --interval=5s --retries=6 CMD ["/healthcheck.sh"]
 
 EXPOSE 8080
 
