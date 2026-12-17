@@ -48,7 +48,7 @@ services:
       TZ: Etc/UTC
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/steamcmd:rolling
+    image: ghcr.io/trueforge-org/steamcmd:rolling@sha256:cc4726c133e71f2936e8d31000cb55d810e76d3c3ab47e0044e8ac12c1cbb1ff
     restart: unless-stopped
     shm_size: 256M
     volumes:

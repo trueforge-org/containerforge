@@ -18,7 +18,7 @@ services:
       NVIDIA_DRIVER_CAPABILITIES: compute,video,utility
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/ubuntu:rolling
+    image: ghcr.io/trueforge-org/ubuntu:rolling@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
     restart: unless-stopped
     shm_size: 256M
     volumes:
