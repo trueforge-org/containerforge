@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=gitlab-tags depName=crafty-controller/crafty-4 versioning=semver
-  default = "4.11.1"
+  default = "4.11.2"
 }
 
 variable "LICENSE" {
