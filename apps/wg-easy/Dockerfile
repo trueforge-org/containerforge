@@ -1,5 +1,5 @@
 # ---------- UI BUILD STAGE ----------
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS ui
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS ui
 
 ARG VERSION
 
@@ -19,14 +19,14 @@ RUN npm install --global --force corepack@latest && \
 
 # ---------- LIBSQL STAGE ----------
 # libsql has to be installed next to the server (https://github.com/nitrojs/nitro/issues/3328)
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS libsql
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS libsql
 
 USER root
 WORKDIR /build
 RUN npm install --no-save --omit=dev libsql
 
 # ---------- AMNEZIAWG STAGE ----------
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS awg
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS awg
 
 # renovate: datasource=github-releases depName=amnezia-vpn/amneziawg-tools
 ARG AWGTOOLS_BRANCH=v3.1.20260812
@@ -48,7 +48,7 @@ RUN apt-get update && \
     sed -i 's|\[\[ $proto == -4 \]\] && cmd sysctl -q net\.ipv4\.conf\.all\.src_valid_mark=1|[[ $proto == -4 ]] \&\& [[ $(sysctl -n net.ipv4.conf.all.src_valid_mark) != 1 ]] \&\& cmd sysctl -q net.ipv4.conf.all.src_valid_mark=1|' amneziawg-tools/src/wg-quick/linux.bash
 
 # ---------- FINAL RUNTIME IMAGE ----------
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 

@@ -1,7 +1,7 @@
 
 # Build stage: Perl (CPAN) and frontend (npm) dependencies.
 # UNVERIFIED: ubuntu:26.04 base digest is the one used by the repo apps.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS build
 
 ARG VERSION
 USER root
@@ -43,7 +43,7 @@ RUN \
     /var/lib/apt/lists/*
 
 # Runtime stage.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 # set version label
 ARG VERSION

@@ -5,7 +5,7 @@ FROM photoview/dependencies:trixie@sha256:a671e9065f35225e923be4c785deb491945d0e
 
 # UNVERIFIED: the Node major is not pinned by the plan. Upstream uses node:18, which is EOL.
 # The trueforge ubuntu base ships node, so node: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS ui
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS ui
 ARG VERSION
 ENV UI_PUBLIC_URL=/ \
   npm_config_cache=/tmp/npm
@@ -23,7 +23,7 @@ RUN mkdir -p /src && \
 # Go binaries are built in this stage only. Bookworm matches the upstream v2.4.0 build stage: the
 # libheif Go binding pinned by go.mod (v1.15.1) does not compile against trixie's libheif headers.
 # The trueforge ubuntu base ships go and git, so golang: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS api
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS api
 ARG VERSION
 USER root
 ENV \
@@ -54,7 +54,7 @@ RUN mkdir -p /src /out && \
   cp -r /src/api/data /out/data && \
   rm -rf /tmp/photoview.tar.gz /tmp/gocache /tmp/gomodcache
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 USER root
 

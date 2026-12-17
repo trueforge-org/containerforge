@@ -1,7 +1,7 @@
 
 # Build stage. Upstream pins golang:1.15.2, which cannot build go.mod's `go 1.25.0`, so a current Go image is used.
 # The trueforge ubuntu base ships go and git; gcc is added for the cgo sqlite driver.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS buildstage
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS buildstage
 ARG VERSION
 ARG TARGETARCH
 USER root
@@ -32,7 +32,7 @@ RUN echo "*** Building Podgrab ***" && \
   cp /tmp/podgrab/LICENSE /usr/share/licenses/podgrab/LICENSE && \
   rm -rf /tmp/podgrab
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 USER root
 

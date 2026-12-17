@@ -2,7 +2,7 @@
 # Upstream: https://github.com/outline/outline (Dockerfile + Dockerfile.base at v1.13.0, reviewed; no tarball checksum published, integrity comes from yarn.lock).
 # UNVERIFIED: build memory need; upstream sets a 24 GB heap, this draft uses 8 GB.
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS builder
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS builder
 
 ARG VERSION
 
@@ -31,7 +31,7 @@ RUN npm install -g --force corepack@0.36.0 && \
     yarn workspaces focus --production && \
     yarn cache clean
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ENV NODE_ENV=production \
     MALLOC_ARENA_MAX=2 \

@@ -1,7 +1,7 @@
 
 # UNVERIFIED: the ubuntu:26.04 digest comes from plan.md section 3; confirm it on ghcr.io before the first build.
 # Source stage: fetch and extract the tagged source once, for both build stages.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS source
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS source
 
 ARG VERSION
 USER root
@@ -16,7 +16,7 @@ RUN echo "*** Fetching Reaparr v${VERSION} ***" && \
 
 # UNVERIFIED: the Debian-based bun 1.4.0 tag (upstream uses the alpine variant); pin the digest at port time.
 # The trueforge ubuntu base ships node; bun is installed via its installer on ubuntu.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS client
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS client
 
 ARG VERSION
 USER root
@@ -33,7 +33,7 @@ RUN bun install --frozen-lockfile && \
 
 # UNVERIFIED: the sdk tag 10.0 (upstream); pin the digest at port time.
 # .NET SDK 10.0 is installed from the Ubuntu repos on the trueforge ubuntu base.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS server
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS server
 
 ARG VERSION
 ARG TARGETARCH
@@ -59,7 +59,7 @@ RUN case "${TARGETARCH}" in \
     -p:InformationalVersion="${VERSION}"
 
 # MP4Box comes from GPAC. The ubuntu:26.04 archive has no gpac package, so build it here.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7 AS gpac
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4 AS gpac
 
 ARG GPAC_VERSION
 USER root
@@ -85,7 +85,7 @@ RUN echo "*** Building GPAC v${GPAC_VERSION} (MP4Box) ***" && \
   test -x bin/gcc/MP4Box
 
 # Runtime stage: ubuntu (glibc).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:1fde61b9533b8b58a3db1df4a39231505026961125375db690a057e225fab2f4
 
 ARG VERSION
 USER root
