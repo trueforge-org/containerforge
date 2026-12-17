@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=MauriceNino/dashdot versioning=semver
-  default = "6.3.4"
+  default = "7.0.0"
 }
 
 variable "LICENSE" {
