@@ -76,7 +76,7 @@ ENV conftestVersion=0.71.1
 # renovate: datasource=github-releases depName=mikefarah/yq
 ENV goyqVersion=4.55.1
 # renovate: datasource=github-releases depName=rancher/cli
-ENV rancherVersion=2.16.0
+ENV rancherVersion=2.16.1
 # renovate: datasource=github-releases depName=tilt-dev/tilt
 ENV tiltVersion=0.38.0
 # renovate: datasource=github-releases depName=GoogleContainerTools/skaffold
