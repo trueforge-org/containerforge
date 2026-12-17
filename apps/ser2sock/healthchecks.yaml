@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# No env and no serial device, so this relies on demo mode in start.sh (UNVERIFIED that ser2sock keeps listening on a PTY).
+tcp:
+  - port: '10000'
+filePaths:
+  - /usr/local/bin/ser2sock

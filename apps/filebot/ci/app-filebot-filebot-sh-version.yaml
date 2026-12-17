@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  filebot:
+    command:
+      - -version
+    entrypoint:
+      - /app/filebot/filebot.sh
+x-forgetool:
+  test:
+    expectedOutput: 5.3.0
+    mode: oneshot

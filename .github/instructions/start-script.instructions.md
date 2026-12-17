@@ -31,6 +31,6 @@ paths:
 
 ## Environment
 
-- Read configuration from env vars defined in the sibling `settings.yaml`. Provide sensible defaults matching `settings.yaml`. The names in `settings.yaml` MUST be the ones the script and the app really read, as a wrong name is silently ignored.
+- Read configuration from env vars defined in the sibling `docker-compose.yaml`. Provide sensible defaults matching `docker-compose.yaml`. The names in `docker-compose.yaml` MUST be the ones the script and the app really read, as a wrong name is silently ignored.
 - Values from the environment often end up in SQL, XML or a command. Do not break on special characters, and keep secrets out of files and the process list.
 - For databases, apply passwords from the environment on every start, so changing one also works on existing data.

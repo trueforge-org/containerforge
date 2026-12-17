@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  quake3:
+    command:
+      - --version
+    entrypoint:
+      - /usr/lib/ioquake3/ioquake3
+x-forgetool:
+  test:
+    expectedOutput: ioq3
+    mode: oneshot

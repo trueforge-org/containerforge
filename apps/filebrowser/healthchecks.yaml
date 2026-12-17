@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+http:
+  - port: '8080'
+    path: /health
+filePaths:
+  - /app/filebrowser
+  - /defaults/config.yaml
+  - /usr/bin/ffmpeg
+  - /usr/bin/ffprobe

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  filezilla:
+    command:
+      - -s
+      - filezilla
+    entrypoint:
+      - dpkg
+x-forgetool:
+  test:
+    expectedOutput: 'Version: 3.69.6-1'
+    mode: oneshot

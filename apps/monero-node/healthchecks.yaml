@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '18080'
+  - port: '18089'
+filePaths:
+  - /app/monero/monerod
+  - /usr/share/licenses/monero-node/LICENSE

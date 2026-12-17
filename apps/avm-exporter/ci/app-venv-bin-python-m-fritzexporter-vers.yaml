@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  avm-exporter:
+    command:
+      - -m
+      - fritzexporter
+      - --version
+    entrypoint:
+      - /app/venv/bin/python
+x-forgetool:
+  test:
+    expectedOutput: 4.1.0
+    mode: oneshot

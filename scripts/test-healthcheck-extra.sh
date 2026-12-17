@@ -22,7 +22,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# build_case <name> <container-test.yaml content> <Dockerfile tail>
+# build_case <name> <healthchecks.yaml content> <Dockerfile tail>
 build_case() {
     local case_name="$1"
     local yaml_content="$2"
@@ -31,14 +31,14 @@ build_case() {
 
     mkdir -p "${case_dir}"
     cp "${REPO_ROOT}/include/healthcheck.sh" "${case_dir}/healthcheck.sh"
-    printf '%s\n' "${yaml_content}" >"${case_dir}/container-test.yaml"
+    printf '%s\n' "${yaml_content}" >"${case_dir}/healthchecks.yaml"
 
     {
         cat <<'DOCKERFILE'
 ARG BASE_IMAGE=ghcr.io/trueforge-org/python:rolling
 FROM ${BASE_IMAGE}
 COPY --chmod=755 healthcheck.sh /healthcheck.sh
-COPY container-test.yaml /container-test.yaml
+COPY healthchecks.yaml /healthchecks.yaml
 USER root
 RUN mkdir -p /www && printf 'ok\n' >/www/index.html && chown -R apps:apps /www \
     && ln -s "$(command -v sleep)" /usr/local/bin/tini-sleep

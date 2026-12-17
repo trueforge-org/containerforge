@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  splunk:
+    command:
+      - /app/splunk/bin/splunk
+      - /app/splunk/etc.dist/splunk.version
+      - /defaults/inputs.conf
+      - /start.sh
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /app/splunk/bin/splunk
+    mode: oneshot

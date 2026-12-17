@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/app.js
+  - /app/package.json
+  - /app/views/index.ejs
+  - /app/public/index.html
+  - /app/public/assets

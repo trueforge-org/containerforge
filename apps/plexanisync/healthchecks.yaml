@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/plexanisync/PlexAniSync.py
+  - /usr/share/licenses/plexanisync/LICENSE

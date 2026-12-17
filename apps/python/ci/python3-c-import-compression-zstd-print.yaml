@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  python:
+    command:
+      - -c
+      - __import__('compression.zstd');print('zstd'+'-ok')
+    entrypoint:
+      - python3
+x-forgetool:
+  test:
+    expectedOutput: zstd-ok
+    mode: oneshot

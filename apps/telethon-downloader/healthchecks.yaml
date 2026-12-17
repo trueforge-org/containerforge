@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# cannot start it. It checks that the code, its dependencies and the licence are present.
+filePaths:
+  - /app/telethon/app.py
+  - /app/telethon/env_config.py
+  - /usr/share/licenses/telethon-downloader/License.md

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  plex-auto-languages:
+    environment:
+      PLEX_TOKEN: test-token
+      PLEX_URL: http://127.0.0.1:32400
+x-forgetool:
+  test:
+    mode: service

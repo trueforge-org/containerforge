@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  limnoria:
+    command:
+      - --version
+    entrypoint:
+      - /app/venv/bin/limnoria
+x-forgetool:
+  test:
+    expectedOutput: running on Python
+    mode: oneshot

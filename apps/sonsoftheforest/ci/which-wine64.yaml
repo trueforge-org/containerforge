@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  sonsoftheforest:
+    command:
+      - wine64
+    entrypoint:
+      - which
+x-forgetool:
+  test:
+    expectedOutput: wine64
+    mode: oneshot

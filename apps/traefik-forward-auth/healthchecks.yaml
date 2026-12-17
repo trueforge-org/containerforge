@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '4181'
+filePaths:
+  - /app/traefik-forward-auth
+  - /usr/share/licenses/traefik-forward-auth/LICENSE.md

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  gpodder:
+    command:
+      - --version
+    entrypoint:
+      - /app/venv/bin/gpodder
+x-forgetool:
+  test:
+    expectedOutput: 3.11.5
+    mode: oneshot

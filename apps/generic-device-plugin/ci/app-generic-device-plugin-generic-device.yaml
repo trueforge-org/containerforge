@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  generic-device-plugin:
+    command:
+      - --help
+    entrypoint:
+      - /app/generic-device-plugin/generic-device-plugin
+x-forgetool:
+  test:
+    expectedOutput: Usage of
+    mode: oneshot

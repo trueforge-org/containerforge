@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  tauticord:
+    command:
+      - -c
+      - __import__('discord'),__import__('yaml'),__import__('psutil'),__import__('flask'),__import__('sqlalchemy'),__import__('confuse'),__import__('emoji');print('imports'+'-ok')
+    entrypoint:
+      - /app/venv/bin/python
+x-forgetool:
+  test:
+    expectedOutput: imports-ok
+    mode: oneshot

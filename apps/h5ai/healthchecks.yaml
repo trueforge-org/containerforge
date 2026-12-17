@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+http:
+  - port: '8080'
+    path: /_h5ai/public/index.php
+tcp:
+  - port: '8080'
+filePaths:
+  - /app/h5ai/_h5ai/public/index.php
+  - /start.sh

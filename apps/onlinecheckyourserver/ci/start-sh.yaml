@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  onlinecheckyourserver:
+    entrypoint:
+      - /start.sh
+    environment:
+      PING_INTERVAL: abc
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: PING_INTERVAL, PING_TIMEOUT and PING_RETRY must be whole seconds
+    mode: oneshot

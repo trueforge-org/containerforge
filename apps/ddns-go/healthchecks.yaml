@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '9876'
+http:
+  - port: '9876'
+    path: /
+filePaths:
+  - /app/ddns-go
+  - /usr/share/licenses/ddns-go/LICENSE

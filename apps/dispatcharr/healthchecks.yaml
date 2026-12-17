@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '9191'
+filePaths:
+  - /app/manage.py
+  - /app/frontend/dist/index.html
+  - /app/venv/bin/uwsgi
+  - /app/venv/bin/celery
+  - /usr/sbin/nginx
+  - /usr/share/licenses/dispatcharr/LICENSE

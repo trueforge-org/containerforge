@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  devcontainer:
+    command:
+      - -c
+      - '''ls'
+      - -d
+      - /config/.vscode-server/extensions/anthropic.claude-code-*'
+    entrypoint:
+      - sh
+x-forgetool:
+  test:
+    mode: oneshot

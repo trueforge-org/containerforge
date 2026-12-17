@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+http:
+  - port: '8080'
+    path: /
+filePaths:
+  - /app/rss-proxy.jar
+  - /app/public/index.html
+  - /start.sh

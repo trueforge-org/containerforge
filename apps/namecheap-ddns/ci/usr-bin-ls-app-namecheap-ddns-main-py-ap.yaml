@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  namecheap-ddns:
+    command:
+      - /app/namecheap-ddns/main.py
+      - /app/namecheap-ddns/config.py
+      - /start.sh
+      - /usr/share/licenses/namecheap-ddns/LICENSE
+    entrypoint:
+      - /usr/bin/ls
+x-forgetool:
+  test:
+    exitCode: 0
+    expectedOutput: /app/namecheap-ddns/main.py
+    mode: oneshot

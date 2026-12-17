@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '1337'
+# UNVERIFIED: /admin must return 200 on first start, adjust if not
+http:
+  - port: '1337'
+    path: /admin
+filePaths:
+  - /app/strapi/package.json
+  - /usr/share/licenses/strapi/LICENSE

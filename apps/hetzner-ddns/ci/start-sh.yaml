@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  hetzner-ddns:
+    entrypoint:
+      - /start.sh
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: 'hetzner-ddns: ZONE_NAME is required'
+    mode: oneshot

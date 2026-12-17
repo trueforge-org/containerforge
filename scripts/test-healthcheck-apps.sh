@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the healthcheck parser in dry-run mode over every app's container-test.yaml.
+# Runs the healthcheck parser in dry-run mode over every app's healthchecks.yaml.
 # A config whose http/tcp/healthCommands section yields no check would make the app unhealthy,
 # so it is reported here before it ships. No container is started.
 set -euo pipefail
@@ -9,7 +9,7 @@ with_checks=0
 no_probe=0
 failed=0
 
-for config in "${REPO_ROOT}"/apps/*/container-test.yaml; do
+for config in "${REPO_ROOT}"/apps/*/healthchecks.yaml; do
     app="$(basename "$(dirname "${config}")")"
     if output="$(HEALTHCHECK_DRY_RUN=1 bash "${REPO_ROOT}/include/healthcheck.sh" "${config}" 2>&1)"; then
         if [[ "${output}" == "no-probe" ]]; then
@@ -18,7 +18,7 @@ for config in "${REPO_ROOT}"/apps/*/container-test.yaml; do
             with_checks=$((with_checks + 1))
         fi
     else
-        echo "::error file=apps/${app}/container-test.yaml::healthcheck.sh cannot parse any check: ${output}"
+        echo "::error file=apps/${app}/healthchecks.yaml::healthcheck.sh cannot parse any check: ${output}"
         failed=$((failed + 1))
     fi
 done

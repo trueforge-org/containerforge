@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  crane:
+    command:
+      - --help
+    entrypoint:
+      - /usr/local/bin/crane
+x-forgetool:
+  test:
+    exitCode: 0
+    expectedOutput: tool for managing container images
+    mode: oneshot

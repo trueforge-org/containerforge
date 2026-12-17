@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '7171'
+http:
+  - port: '7171'
+    path: /api/v1/status
+    statusCode: 200
+filePaths:
+  - /app/dist/index.js
+  - /app/committag.json

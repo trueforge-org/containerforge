@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '7574'
+http:
+  - port: '7574'
+    path: /
+filePaths:
+  - /app/socials/dist/app.js
+  - /app/socials/views/someone.ejs
+  - /defaults/people/default.json

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  postgresql-client:
+    command:
+      - --version
+    entrypoint:
+      - psql
+x-forgetool:
+  test:
+    mode: oneshot

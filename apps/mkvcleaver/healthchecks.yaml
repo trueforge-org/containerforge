@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '5800'
+  - port: '5900'
+http:
+  - port: '5800'
+    path: /
+filePaths:
+  - /start.sh
+  - /opt/mkvcleaver/source/64 bit/Portable/MKVcleaver.au3
+  - /opt/mkvtoolnix/mkvmerge.exe
+  - /opt/autoit/AutoIt3_x64.exe

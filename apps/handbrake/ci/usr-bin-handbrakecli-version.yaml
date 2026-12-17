@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  handbrake:
+    command:
+      - --version
+    entrypoint:
+      - /usr/bin/HandBrakeCLI
+x-forgetool:
+  test:
+    expectedOutput: HandBrake
+    mode: oneshot

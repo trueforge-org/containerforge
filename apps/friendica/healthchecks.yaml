@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8080'
+filePaths:
+  - /app/www/index.php
+  # UNVERIFIED path of the cron/worker entry point in 2026.05
+  - /app/www/bin/worker.php
+  - /defaults/nginx.conf
+  - /defaults/php-fpm.conf

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /start.sh
+  - /scripts/watch.sh
+  - /scripts/convert.sh
+  - /usr/local/bin/comskip
+  - /usr/local/bin/comchap
+  - /usr/bin/ffmpeg

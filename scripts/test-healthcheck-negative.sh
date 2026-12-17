@@ -32,7 +32,7 @@ build_case() {
 ARG BASE_IMAGE=ghcr.io/trueforge-org/python:rolling
 FROM ${BASE_IMAGE}
 COPY --chmod=755 healthcheck.sh /healthcheck.sh
-COPY container-test.yaml /container-test.yaml
+COPY healthchecks.yaml /healthchecks.yaml
 USER root
 RUN mkdir -p /www && printf 'ok\n' >/www/index.html && touch /existing-file && chown -R apps:apps /www /existing-file
 USER apps
@@ -40,7 +40,7 @@ HEALTHCHECK --interval=1s --timeout=2s --retries=1 CMD ["/healthcheck.sh"]
 DOCKERFILE
     printf 'CMD %s\n' "${SERVER_CMD}" >>"${case_dir}/Dockerfile"
 
-    printf '%s\n' "${yaml_content}" >"${case_dir}/container-test.yaml"
+    printf '%s\n' "${yaml_content}" >"${case_dir}/healthchecks.yaml"
     docker build --build-arg "BASE_IMAGE=${BASE_IMAGE}" -t "hc-neg:${case_name}" "${case_dir}" >/dev/null
 }
 
@@ -75,12 +75,12 @@ ARG BASE_IMAGE=ghcr.io/trueforge-org/python:rolling
 FROM ${BASE_IMAGE}
 COPY --chmod=755 healthcheck.sh /healthcheck.sh
 COPY --chmod=755 server.py /server.py
-COPY container-test.yaml /container-test.yaml
+COPY healthchecks.yaml /healthchecks.yaml
 HEALTHCHECK --interval=1s --timeout=5s --retries=1 CMD ["/healthcheck.sh"]
 CMD ["python3", "/server.py"]
 DOCKERFILE
 
-    printf '%s\n' "${yaml_content}" >"${case_dir}/container-test.yaml"
+    printf '%s\n' "${yaml_content}" >"${case_dir}/healthchecks.yaml"
     docker build --build-arg "BASE_IMAGE=${BASE_IMAGE}" -t "hc-neg:${case_name}" "${case_dir}" >/dev/null
 }
 

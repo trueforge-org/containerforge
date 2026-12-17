@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  zilean:
+    command:
+      - /app/zilean-api
+      - /app/python/RTN/__init__.py
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /app/zilean-api
+    mode: oneshot

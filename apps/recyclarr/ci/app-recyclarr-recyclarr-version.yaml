@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  recyclarr:
+    command:
+      - --version
+    entrypoint:
+      - /app/recyclarr/recyclarr
+x-forgetool:
+  test:
+    expectedOutput: 9.1.0
+    mode: oneshot

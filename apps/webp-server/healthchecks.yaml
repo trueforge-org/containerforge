@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '3333'
+filePaths:
+  - /app/webp-server
+  - /defaults/config.json
+  - /usr/share/licenses/webp-server/LICENSE

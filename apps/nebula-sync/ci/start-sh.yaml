@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  nebula-sync:
+    entrypoint:
+      - /start.sh
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: 'ERROR: set PRIMARY (url|password) or PRIMARY_FILE'
+    mode: oneshot

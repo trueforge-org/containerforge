@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  owi2plex:
+    command:
+      - -c
+      - __import__('sys').path.insert(0,'/app/venv/bin');print(__import__('owi2plex').__version__)
+    entrypoint:
+      - /app/venv/bin/python
+x-forgetool:
+  test:
+    expectedOutput: 0.1a14
+    mode: oneshot

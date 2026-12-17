@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  teamspeak3:
+    environment:
+      TS3SERVER_LICENSE: accept
+x-forgetool:
+  test:
+    mode: service

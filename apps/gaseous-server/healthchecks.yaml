@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '5198'
+http:
+  - port: '5198'
+    path: /api/v1.1/HealthCheck
+filePaths:
+  - /app/gaseous-server/gaseous-server
+  - /app/gaseous-server/wwwroot/emulators/EmulatorJS
+  - /usr/share/licenses/gaseous-server/LICENSE

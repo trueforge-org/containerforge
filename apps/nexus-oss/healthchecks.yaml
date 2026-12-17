@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8081'
+http:
+  - port: '8081'
+    path: /
+filePaths:
+  - /app/nexus/bin/nexus
+  - /usr/share/licenses/nexus-oss/OSS-LICENSE.txt

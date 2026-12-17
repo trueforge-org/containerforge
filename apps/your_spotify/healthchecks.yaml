@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# your_spotify requires MongoDB to fully start, so we test for build artifacts and binaries
+filePaths:
+  - /app/www/apps/server/build/index.js
+  - /app/www/apps/client/build/index.html

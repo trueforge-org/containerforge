@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/venstar2mqtt/index.js
+  - /app/venstar2mqtt/node_modules/homeautomation-js-lib/mqtt_helpers.js
+  - /start.sh

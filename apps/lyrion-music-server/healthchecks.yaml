@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# No probe for 3483/udp: tcp probes cannot test UDP. Discovery is checked by hand.
+tcp:
+  - port: '3483'
+  - port: '9000'
+  - port: '9090'
+http:
+  - port: '9000'
+    path: /
+filePaths:
+  - /usr/sbin/squeezeboxserver
+  - /usr/share/licenses/lyrion-music-server/copyright

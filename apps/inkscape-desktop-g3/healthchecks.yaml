@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '5901'
+http:
+  - port: '6901'
+    path: /vnc.html
+filePaths:
+  - /usr/bin/inkscape
+  - /start.sh
+  - /usr/share/licenses/inkscape-desktop-g3/inkscape-copyright

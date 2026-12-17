@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '5091'
+http:
+  - port: '5091'
+    path: /
+filePaths:
+  - /usr/local/bin/fileshelter
+  - /defaults/fileshelter.conf
+  - /start.sh
+healthCommands:
+  - command: test -d /usr/local/share/fileshelter/approot

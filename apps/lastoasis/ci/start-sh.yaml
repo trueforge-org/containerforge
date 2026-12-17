@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  lastoasis:
+    entrypoint:
+      - /start.sh
+    environment:
+      GAME_ID: not-a-number
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: 'Error: GAME_ID must be numeric.'
+    mode: oneshot

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  duckdns:
+    command:
+      - -x
+      - /app/duck.sh
+    entrypoint:
+      - test
+x-forgetool:
+  test:
+    mode: oneshot

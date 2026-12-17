@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '6543'
+http:
+  - port: '6543'
+    path: /
+filePaths:
+  - /app/venv/bin/gmg
+  - /app/venv/bin/paster
+  - /usr/share/licenses/mediagoblin/COPYING
+  - /start.sh

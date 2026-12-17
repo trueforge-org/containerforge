@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '52051'
+  - port: '52050'
+filePaths:
+  - /app/mymediaforalexa/MyMediaForAlexa
+  - /start.sh

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  venstar2mqtt:
+    command:
+      - -p
+      - require('/app/venstar2mqtt/node_modules/homeautomation-js-lib/package.json')&&'hajl'+'-ok'
+    entrypoint:
+      - node
+x-forgetool:
+  test:
+    expectedOutput: hajl-ok
+    mode: oneshot

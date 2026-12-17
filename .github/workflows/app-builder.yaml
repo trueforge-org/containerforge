@@ -73,7 +73,7 @@ jobs:
           #   - mode 0755 or 0775 (with or without leading 0)
           #   - source `.` or `./`
           # Reject narrowed sources (e.g. `root/`, single files) which break
-          # /container-test.yaml placement.
+          # /healthchecks.yaml and /container-test.yaml placement.
           if ! grep -Eq '^[[:space:]]*COPY[[:space:]]+--chmod=0?7[57]5[[:space:]]+\.\/?[[:space:]]+/[[:space:]]*$' "$dockerfile"; then
             echo "::error file=${dockerfile}::Missing required directive 'COPY --chmod=0755 . /' (or accepted variant copying the whole app context to /). See .github/instructions/dockerfile.instructions.md."
             exit 1
@@ -89,6 +89,12 @@ jobs:
           # skip-container-tests: true covers apps that cannot start in CI for another reason
           # (API key or account, huge runtime download, missing hardware).
           set -euo pipefail
+          # Apps with a docker-compose.yaml decide their skips themselves (x-forgetool.skip), and the
+          # app-tests action applies the rules above when the pinned forgetool is too old for that.
+          if [[ -f "apps/${APP}/docker-compose.yaml" ]]; then
+            echo "run-tests=true" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
           settings="apps/${APP}/settings.yaml"
           reason=""
           if [[ -f "${settings}" ]]; then

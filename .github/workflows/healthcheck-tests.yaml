@@ -25,7 +25,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Parse every container-test.yaml
+      - name: Parse every healthchecks.yaml
         run: ./scripts/test-healthcheck-apps.sh
 
   healthcheck:

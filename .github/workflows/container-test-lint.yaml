@@ -5,17 +5,22 @@ name: Container Test Lint
 on:
   pull_request:
     paths:
-      - apps/*/container-test.yaml
+      - apps/*/docker-compose.yaml
+      - apps/*/ci/**
+      - apps/*/healthchecks.yaml
       - apps/*/settings.yaml
+      - apps/*/container-test.yaml
+      - include/.dockerignore
+      - include/healthcheck.sh
       - scripts/lint_container_tests.py
-      - .github/schemas/container-test.schema.json
-      - .github/lint/container-test-baseline.json
+      - .github/schemas/**
+      - .github/lint/container-tests-baseline.json
       - .github/workflows/container-test-lint.yaml
   merge_group:
 
 jobs:
   lint:
-    name: Validate container-test.yaml
+    name: Validate container tests (legacy and compose)
     permissions:
       contents: read
     timeout-minutes: 10

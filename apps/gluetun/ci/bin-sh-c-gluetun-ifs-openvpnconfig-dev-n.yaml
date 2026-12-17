@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  gluetun:
+    command:
+      - -c
+      - gluetun${IFS}openvpnconfig>/dev/null&&test${IFS}-s${IFS}/gluetun/servers.json&&echo${IFS}servers-persisted
+    entrypoint:
+      - /bin/sh
+    environment:
+      OPENVPN_PASSWORD: test
+      OPENVPN_USER: test
+x-forgetool:
+  test:
+    expectedOutput: servers-persisted
+    mode: oneshot

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  s3sync:
+    command:
+      - -c
+      - __import__('awscli.clidriver');print('awscli'+'-ok')
+    entrypoint:
+      - /app/venv/bin/python
+x-forgetool:
+  test:
+    expectedOutput: awscli-ok
+    mode: oneshot

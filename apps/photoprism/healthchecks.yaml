@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '2342'
+http:
+  # UNVERIFIED health path; confirm with a real request on a fresh /config.
+  - port: '2342'
+    path: /api/v1/status
+filePaths:
+  - /opt/photoprism/bin/photoprism

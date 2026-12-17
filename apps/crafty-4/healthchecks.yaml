@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8443'
+filePaths:
+  - /usr/share/licenses/crafty-4/LICENSE
+  - /app/venv/bin/python

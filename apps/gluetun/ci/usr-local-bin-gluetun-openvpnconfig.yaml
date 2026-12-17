@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  gluetun:
+    command:
+      - openvpnconfig
+    entrypoint:
+      - /usr/local/bin/gluetun
+    environment:
+      OPENVPN_PASSWORD: test
+      OPENVPN_USER: test
+      VPN_SERVICE_PROVIDER: protonvpn
+x-forgetool:
+  test:
+    expectedOutput: auth-user-pass /etc/openvpn/auth.conf
+    mode: oneshot

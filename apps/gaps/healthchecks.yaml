@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8484'
+http:
+  # UNVERIFIED: confirm / returns a status the probe accepts; do not weaken the probe
+  - port: '8484'
+    path: /
+filePaths:
+  - /app/gaps/gaps.jar
+  - /start.sh

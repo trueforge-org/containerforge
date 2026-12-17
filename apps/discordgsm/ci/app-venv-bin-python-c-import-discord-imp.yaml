@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  discordgsm:
+    command:
+      - -c
+      - __import__('discord');__import__('flask');__import__('psycopg2');__import__('pymongo');__import__('opengsq');print('deps'+'-ok')
+    entrypoint:
+      - /app/venv/bin/python
+x-forgetool:
+  test:
+    expectedOutput: deps-ok
+    mode: oneshot

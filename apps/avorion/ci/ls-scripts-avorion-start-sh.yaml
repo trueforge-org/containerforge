@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  avorion:
+    command:
+      - /scripts/avorion-start.sh
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /scripts/avorion-start.sh
+    mode: oneshot

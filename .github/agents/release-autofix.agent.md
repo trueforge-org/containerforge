@@ -14,7 +14,8 @@ You operate exclusively on `apps/<app>/`.
 
 - [`.github/copilot-instructions.md`](../copilot-instructions.md) — universal rules + dispatch table
 - [`.github/instructions/build-test-protocol.instructions.md`](../instructions/build-test-protocol.instructions.md) — **the build/run/test loop, log success criteria, DB-dep exception, round limit, classification rules**. This agent's loop IS that protocol.
-- The other files in `.github/instructions/` apply when you edit the matching file types (Dockerfile, docker-bake, settings.yaml, container-test, start-script, python-runtime, go-runtime).
+- **Transitional:** every app keeps both the legacy files (`settings.yaml`, `container-test.yaml`) and the new ones (`docker-compose.yaml`, `healthchecks.yaml`, `ci/`). Edit BOTH sets for anything that exists in both (ports, env, volumes, probes, skips), keep the probes identical, run `--config apps/<app>/container-test.yaml` when the local forgetool is old and `--dir apps/<app>` when it supports it, and never delete the legacy files. Create both sets for a new app.
+- The other files in `.github/instructions/` apply when you edit the matching file types (Dockerfile, docker-bake, docker-compose, compose-testing (`healthchecks.yaml` and `ci/`), start-script, python-runtime, go-runtime).
 
 If anything below appears to conflict with the protocol or an instruction file, the instruction file wins.
 

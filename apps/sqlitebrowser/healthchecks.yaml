@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# BLOCKED: add tcp and http probes for each settings.yaml port once the display stack is decided.
+filePaths:
+  - /usr/local/bin/sqlitebrowser

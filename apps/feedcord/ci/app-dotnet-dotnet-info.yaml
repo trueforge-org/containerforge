@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  feedcord:
+    command:
+      - --info
+    entrypoint:
+      - /app/dotnet/dotnet
+x-forgetool:
+  test:
+    expectedOutput: Microsoft.NETCore.App 9.0
+    mode: oneshot

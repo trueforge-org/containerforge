@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  retrobot:
+    entrypoint:
+      - /start.sh
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: DISCORD_TOKEN is required
+    mode: oneshot

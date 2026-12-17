@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '4848'
+# UNVERIFIED: the app may reject a request with the wrong Host header. Check after the first run.
+http:
+  - port: '4848'
+    path: /
+# ffmpeg is not in filePaths yet because the ffmpeg step is still a TODO in the Dockerfile.
+filePaths:
+  - /start.sh
+  - /app/tubesync/tubesync/manage.py
+  - /app/venv/bin/python
+  - /usr/share/licenses/tubesync/LICENSE

@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  survivethenights:
+    command:
+      - -l
+      - /usr/local/bin/steamcmd
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /usr/local/bin/steamcmd
+    mode: oneshot

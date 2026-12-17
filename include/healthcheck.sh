@@ -1,7 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-CONFIG_PATH="${1:-${HEALTHCHECK_CONFIG:-/container-test.yaml}}"
+# healthchecks.yaml is the config; /container-test.yaml is still read for images built before the rename.
+if [[ -n "${1:-}" ]]; then
+    CONFIG_PATH="$1"
+elif [[ -n "${HEALTHCHECK_CONFIG:-}" ]]; then
+    CONFIG_PATH="${HEALTHCHECK_CONFIG}"
+elif [[ -f /healthchecks.yaml ]]; then
+    CONFIG_PATH="/healthchecks.yaml"
+else
+    CONFIG_PATH="/container-test.yaml"
+fi
 CHECKS_RUN=0
 # HEALTHCHECK_DRY_RUN=1 only parses the config and counts the checks, without probing anything.
 # It is used by scripts/test-healthcheck-apps.sh to find configs this parser cannot read.
@@ -278,7 +287,7 @@ elif [[ "${SECTION}" == "healthCommands" ]]; then
 fi
 
 if [[ "${CHECKS_RUN}" -eq 0 ]]; then
-    # A probe section is present but no check could be parsed. That is a broken container-test.yaml,
+    # A probe section is present but no check could be parsed. That is a broken healthchecks.yaml,
     # and reporting healthy would hide it, so fail.
     echo "healthcheck.sh: http/tcp/healthCommands section present in ${CONFIG_PATH} but no checks could be parsed" >&2
     exit 1

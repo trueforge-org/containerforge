@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  gluetun:
+    command:
+      - /etc/openvpn
+    entrypoint:
+      - readlink
+x-forgetool:
+  test:
+    expectedOutput: /tmp/gluetun
+    mode: oneshot

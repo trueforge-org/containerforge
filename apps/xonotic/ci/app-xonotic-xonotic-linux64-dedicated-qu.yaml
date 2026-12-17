@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  xonotic:
+    command:
+      - +quit
+    entrypoint:
+      - /app/xonotic/xonotic-linux64-dedicated
+x-forgetool:
+  test:
+    expectedOutput: Xonotic
+    mode: oneshot

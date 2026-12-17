@@ -12,8 +12,8 @@ For any build, run or test work, follow [`.github/instructions/build-test-protoc
 
 | Path | Contents |
 | --- | --- |
-| `apps/<app>/` | One image per folder: `Dockerfile`, `docker-bake.hcl`, `settings.yaml`, `container-test.yaml` and usually `start.sh`. |
-| `include/` | Copied into each app's folder during the build: the shared `.dockerignore` and `healthcheck.sh`. |
+| `apps/<app>/` | One image per folder: `Dockerfile`, `docker-bake.hcl`, `docker-compose.yaml` (user-facing example and test base), `healthchecks.yaml`, optional `ci/*.yaml` test scenarios and usually `start.sh`. For now every app also keeps the legacy `settings.yaml` and `container-test.yaml`: edit both sets, keep the probes identical, and do not delete the legacy files. |
+| `include/` | Copied into each app's folder during the build: the shared `.dockerignore` (an allow-list that lets in `healthchecks.yaml` and the legacy `container-test.yaml` and keeps `docker-compose.yaml` and `ci/` out of images) and `healthcheck.sh`. |
 | `.github/agents/` | Task-specific agents for porting a container and fixing failing CI. |
 | `templates/` | Templates for generated docs. |
 | `porting/` | containers that are in-progress to be added |

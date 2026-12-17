@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '1025'
+  - port: '1143'
+filePaths:
+  - /app/protonmail-bridge/proton-bridge
+  - /start.sh
+  - /defaults/gpgparams
+  - /usr/share/licenses/protonmail-bridge/LICENSE

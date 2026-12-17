@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  icloudpd:
+    environment:
+      ICLOUDPD_USERNAME: test@example.com
+x-forgetool:
+  test:
+    mode: service

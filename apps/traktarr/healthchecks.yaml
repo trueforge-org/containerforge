@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/traktarr/traktarr.py
+  - /config/config.json
+  - /usr/share/licenses/traktarr/LICENSE.md
