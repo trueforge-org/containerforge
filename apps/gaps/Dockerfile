@@ -1,6 +1,6 @@
 
 # java17 base as used by apps/nzbhydra2 (a Java 11 jar runs on a Java 17 JVM)
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:2cde93313efbb96fd2db4c101daef5d16a4792ce2cf554dd0e3ad3284477753f
 
 ARG VERSION
 

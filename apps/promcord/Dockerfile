@@ -30,7 +30,7 @@ RUN \
   rm -rf /var/lib/apt/lists/*
 
 # runtime stage
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:2cde93313efbb96fd2db4c101daef5d16a4792ce2cf554dd0e3ad3284477753f
 
 # set version label
 ARG VERSION

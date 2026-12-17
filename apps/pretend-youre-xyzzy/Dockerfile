@@ -1,6 +1,6 @@
 
 # Build stage: compile the WAR from the upstream source at a pinned commit.
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a AS build
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:2cde93313efbb96fd2db4c101daef5d16a4792ce2cf554dd0e3ad3284477753f AS build
 
 # git commit SHA of ajanata/PretendYoureXyzzy (archived upstream, no releases)
 ARG VERSION
@@ -40,7 +40,7 @@ RUN cp build.properties.example build.properties \
       -Dmaven.buildNumber.doUpdate=false
 
 # Runtime stage
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:7c99cf35f417064220c29ac23926f1bb85b18754af01b1fbdf9606ac17de487a
+FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:2cde93313efbb96fd2db4c101daef5d16a4792ce2cf554dd0e3ad3284477753f
 
 # Tomcat 9.0 is the last line on the javax.servlet API that this WAR is compiled against (Tomcat 10 uses jakarta and fails to start the filters)
 ARG TOMCAT_VERSION=9.0.86
