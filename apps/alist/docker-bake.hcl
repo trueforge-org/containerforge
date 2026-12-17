@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=AlistGo/alist versioning=semver
-  default = "3.69.0"
+  default = "3.70.0"
 }
 
 // Conservative SPDX id: the repo LICENSE is AGPL v3; "or-later" is UNVERIFIED
