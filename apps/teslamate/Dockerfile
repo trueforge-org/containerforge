@@ -25,7 +25,7 @@ RUN mix release --path /opt/built \
     && mkdir -p /opt/legal \
     && cp /opt/app/NOTICE /opt/app/LICENSE /opt/legal/
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:c203eb4936fc9b9305906e23eb832cac9d78d6e8c944c44d35f857dd7aca4aa7
 USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates libodbc2 libsctp1 libssl3t64 libstdc++6 tini tzdata \
