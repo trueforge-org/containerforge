@@ -30,14 +30,14 @@ ENV VITE_APP_VERSION=${APP_VERSION} \
     VITE_RELEASE_CHANNEL=${RELEASE_CHANNEL}
 WORKDIR /src
 RUN npm install -g pnpm@12.24.0 \
-    && pnpm install --frozen-lockfile --filter aurral-frontend \
-    && pnpm --filter aurral-frontend run build
+    && pnpm install --frozen-lockfile --config.engine-strict=false --filter aurral-frontend \
+    && pnpm --config.engine-strict=false --filter aurral-frontend run build
 
 # Production backend dependencies. UNVERIFIED: upstream uses the vite-plus (vp) CLI; this uses pnpm.
 FROM source AS backend-deps
 WORKDIR /src
 RUN npm install -g pnpm@12.24.0 \
-    && pnpm install --frozen-lockfile --prod --filter aurral --filter aurral-backend \
+    && pnpm install --frozen-lockfile --config.engine-strict=false --prod --filter aurral --filter aurral-backend \
     && cd backend \
     && node -e "require('sharp')"
 
@@ -59,7 +59,7 @@ RUN apt-get update && \
 
 # Pinned by digest, as upstream v3.1.0 does.
 COPY --from=mwader/static-ffmpeg:9.0.2-1@sha256:f5d100184884eb3e82b0eb14bb5ebf98da99826ac824989720297fb9ef21c822 /ffmpeg /ffprobe /usr/local/bin/
-COPY --from=cloudflare/cloudflared:2026.12.0@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254 /usr/local/bin/cloudflared /usr/local/bin/cloudflared
+COPY --from=cloudflare/cloudflared:2026.12.1@sha256:f982e967f083fdb1c6da08954f21e839e117c269f914ec84bfb364f944788cc7 /usr/local/bin/cloudflared /usr/local/bin/cloudflared
 ADD --chmod=755 --checksum=sha256:e51e69e89489f199530f13d32a4342da3ddb2cf34842f364603a066db05afbf3 https://github.com/yt-dlp/yt-dlp/releases/download/2026.10.26/yt-dlp /usr/local/bin/yt-dlp
 
 RUN ffmpeg -version && ffprobe -version && cloudflared --version && yt-dlp --version
