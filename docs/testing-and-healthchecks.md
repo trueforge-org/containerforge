@@ -7,13 +7,13 @@ How ContainerForge tests images and how container healthchecks work. Tests are d
 1. A PR build bakes each changed app per architecture and merges the result into a `sandbox` tag.
 2. CI runs `forgetool containers test --image <image> --dir apps/<app>`. forgetool starts the compose stack of each scenario with the image under test and checks the probes in `healthchecks.yaml`.
 3. Releases (push to `main`) rebuild, push, attest and sign. They do not run tests.
-4. At runtime the image `HEALTHCHECK` runs `/healthcheck.sh` (`include/healthcheck.sh`, to be replaced by the `forge-healthcheck` Go binary built from the same `pkg/healthcheck` code that forgetool uses). It reads `/healthchecks.yaml`. The `ubuntu` base image already ships the `forge-healthcheck` binary at `/forge-healthcheck` (the pinned forgetool release, matching the build architecture), so images built on it inherit it.
+4. At runtime the image `HEALTHCHECK` runs `/forge-healthcheck`, the Go binary built from the same `pkg/healthcheck` code that forgetool uses. It reads `/healthchecks.yaml`. The `ubuntu` base image downloads it from the pinned forgetool release for the build architecture, so images built on it inherit it.
 
 ## Which system runs
 
 Every `apps/<app>/` carries two file sets side by side:
 
-- **Legacy:** `settings.yaml` + `container-test.yaml`. Run by older forgetool with `forgetool containers test --image <image> --config apps/<app>/container-test.yaml`. The base-image `healthcheck.sh` reads `/healthchecks.yaml` first and falls back to `/container-test.yaml`.
+- **Legacy:** `settings.yaml` + `container-test.yaml`. Run by older forgetool with `forgetool containers test --image <image> --config apps/<app>/container-test.yaml`.
 - **New:** `docker-compose.yaml` + `healthchecks.yaml` + optional `ci/*.yaml`. Run with `forgetool containers test --image <image> --dir apps/<app>`.
 
 CI (`.github/actions/app-tests`) uses `--dir` when the pinned forgetool supports it AND the app has a `docker-compose.yaml`. Otherwise it runs the legacy test and applies the legacy skip rules from `settings.yaml` (`dependencies`, `requires-kubernetes`, `skip-container-tests`). The new system's skip is `x-forgetool.skip` in the compose files. The legacy files are removed in a later cleanup, once the pinned forgetool supports `--dir` and all apps are verified. Until then never delete them. New apps get both sets.

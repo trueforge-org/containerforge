@@ -19,4 +19,3 @@
 !usr/
 !container-test.yaml
 !healthchecks.yaml
-!healthcheck.sh

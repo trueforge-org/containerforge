@@ -32,7 +32,7 @@ Container tests are compose scenarios. `docker-compose.yaml` is the base, every 
 
 ## How the checks run
 
-- The image's `HEALTHCHECK` runs `/healthcheck.sh` (from `include/healthcheck.sh`, to be replaced by the `forge-healthcheck` Go binary). The `ubuntu` base image already ships the binary at `/forge-healthcheck` (pinned forgetool release, matching the build architecture), so images built on it inherit it. It reads `/healthchecks.yaml`, which `include/.dockerignore` lets into the build context (next to the legacy `container-test.yaml`, which it also allows) and the app's Dockerfile copies in.
+- The image's `HEALTHCHECK` runs `/forge-healthcheck`, a Go binary the `ubuntu` base image downloads from the pinned forgetool release for the build architecture, so images built on it inherit it. It reads `/healthchecks.yaml`, which `include/.dockerignore` lets into the build context (next to the legacy `container-test.yaml`, which it also allows) and the app's Dockerfile copies in.
 - Every `tcp` and `http` entry is probed from inside the container on `127.0.0.1`. Docker reports the container healthy only when all of them pass, so a wrong port or path here makes the health wait time out even when the app is up. `healthCommands` are probed the same way.
 - An `http` entry without `statusCode` accepts any 2xx or 3xx. Set `statusCode` only when the app must answer exactly that code.
 - `filePaths` are NOT part of the container `HEALTHCHECK`. They are start-up waits in tests only.
