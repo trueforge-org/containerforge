@@ -30,14 +30,14 @@ ENV VITE_APP_VERSION=${APP_VERSION} \
     VITE_RELEASE_CHANNEL=${RELEASE_CHANNEL}
 WORKDIR /src
 RUN npm install -g pnpm@12.24.0 \
-    && pnpm install --frozen-lockfile --filter aurral-frontend \
-    && pnpm --filter aurral-frontend run build
+    && pnpm install --frozen-lockfile --config.engine-strict=false --filter aurral-frontend \
+    && pnpm --config.engine-strict=false --filter aurral-frontend run build
 
 # Production backend dependencies. UNVERIFIED: upstream uses the vite-plus (vp) CLI; this uses pnpm.
 FROM source AS backend-deps
 WORKDIR /src
 RUN npm install -g pnpm@12.24.0 \
-    && pnpm install --frozen-lockfile --prod --filter aurral --filter aurral-backend \
+    && pnpm install --frozen-lockfile --config.engine-strict=false --prod --filter aurral --filter aurral-backend \
     && cd backend \
     && node -e "require('sharp')"
 
