@@ -15,6 +15,7 @@
   "port-no-probe:deluge:8112",
   "port-no-probe:diskover:443",
   "port-no-probe:dokuwiki:443",
+  "port-no-probe:flexo:7878",
   "port-no-probe:flood:3000",
   "port-no-probe:flood:4500",
   "port-no-probe:foldingathome:36330",

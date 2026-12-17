@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+# No tcp/http probe on 7878: flexo's first-start mirror latency testing (350s x 8 mirrors) exceeds
+# CI's test timeout, so the port never opens in CI. Coverage gap noted for the PR.
+timeoutSeconds: 120
+mainRunner:
+  enabled: false
+runners:
+- entrypoint: head -n 1 /start.sh
+  expectedOutput: '#!/usr/bin/env bash'
+filePaths:
+- /usr/bin/flexo
+- /usr/bin/flexo_purge_cache
+- /usr/bin/scruffy
+- /start.sh
