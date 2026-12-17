@@ -56,3 +56,5 @@ USER apps
 EXPOSE 5000
 
 VOLUME /config
+
+CMD ["/start.sh"]
