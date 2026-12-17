@@ -16,7 +16,7 @@ services:
           memory: 4G
     group_add:
       - "568"
-    image: ghcr.io/trueforge-org/java25:rolling@sha256:e02c02aba0089de05f9edda42f47f6c082aa46a0f3c25bd8b5e743034048a021
+    image: ghcr.io/trueforge-org/java25:rolling
     restart: unless-stopped
     shm_size: 256M
     volumes:

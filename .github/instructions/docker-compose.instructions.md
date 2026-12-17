@@ -20,7 +20,7 @@ paths:
 
 ## Required sections
 
-- The app service is the service named like the app directory (override with `x-forgetool.service`). Its `image:` is the published `ghcr.io/trueforge-org/<app>:rolling`. Tests swap in the image under test, so never point it at anything else.
+- The app service is the service named like the app directory (override with `x-forgetool.service`). Its `image:` is the published `ghcr.io/trueforge-org/<app>:rolling`. Tests swap in the image under test, so never point it at anything else. Images in this file and in `ci/*.yaml` use a tag only (`:rolling`), never an `@sha256:` digest pin, including dependency services.
 - `ports`: every port the container exposes, bound to `127.0.0.1` where it makes sense, for example `"127.0.0.1:2283:2283"`.
 - `environment`: every env var the app reads, with defaults that match what `start.sh` and the upstream app expect.
 - `volumes`: every mountable path. `/config` MUST be listed when the app persists state, as a bind mount below `/mnt/tank/apps/<app>/` (tests replace it with an empty temp dir).
