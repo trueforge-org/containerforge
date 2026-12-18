@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=browserless/browserless versioning=semver
-  default = "2.66.0"
+  default = "2.66.1"
 }
 
 variable "LICENSE" {
