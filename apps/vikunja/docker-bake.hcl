@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=go-vikunja/vikunja versioning=semver
-  default = "2.8.0"
+  default = "2.9.1"
 }
 
 variable "LICENSE" {
