@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=npm depName=node-red versioning=semver
-  default = "5.0.11"
+  default = "5.0.12"
 }
 
 variable "LICENSE" {
