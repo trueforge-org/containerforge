@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=docker.io/collabora/code versioning=loose
-  default = "26.04.6.2.1"
+  default = "26.04.7.1.1"
 }
 
 variable "LICENSE" {
