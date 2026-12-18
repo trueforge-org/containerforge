@@ -10,11 +10,11 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  default = "AGPL-3.0-or-later"
+  default = "LGPL-2.1-or-later"
 }
 
 variable "SOURCE" {
-  default = "null"
+  default = "https://ffmpeg.org"
 }
 
 group "default" {
