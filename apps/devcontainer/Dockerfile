@@ -118,7 +118,7 @@ ENV sternVersion=1.35.0
 # renovate: datasource=github-releases depName=cloudnative-pg/cloudnative-pg
 ENV cnpgVersion=1.31.0
 # renovate: datasource=github-releases depName=cert-manager/cmctl
-ENV cmctlVersion=2.6.2
+ENV cmctlVersion=2.7.0
 # renovate: datasource=github-releases depName=velero-io/velero
 ENV veleroVersion=1.19.0
 # renovate: datasource=github-releases depName=restic/restic
