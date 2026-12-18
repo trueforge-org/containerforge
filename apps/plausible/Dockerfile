@@ -18,8 +18,8 @@ RUN apt-get update && \
 
 # UNVERIFIED: Node 24 per upstream Dockerfile. Copying binaries from a bookworm image may not match this glibc;
 # installing Node in this stage is the alternative.
-COPY --from=node:26.15.1-bookworm-slim@sha256:f0998f07e1c8e9b5a537a36d4ca451c4a396716763543034a03d417f437af702 /usr/local/bin/node /usr/local/bin/
-COPY --from=node:26.15.1-bookworm-slim@sha256:f0998f07e1c8e9b5a537a36d4ca451c4a396716763543034a03d417f437af702 /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY --from=node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e /usr/local/bin/node /usr/local/bin/
+COPY --from=node:26.15.1-bookworm-slim@sha256:7aca44a7e957ff8170d0ea1fcfdc4c5828cd31927abd829007d4e5b668ad207e /usr/local/lib/node_modules /usr/local/lib/node_modules
 # COPY --from dereferences the npm/npx symlinks, which then cannot find ../lib, so recreate them
 RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
   ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
