@@ -5,7 +5,7 @@ FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e
 ARG VERSION
 ARG TARGETARCH
 # renovate: datasource=pypi depName=playwright
-ARG PLAYWRIGHT_VERSION=1.66.0
+ARG PLAYWRIGHT_VERSION=1.66.1
 USER root
 
 ENV PYTHONUNBUFFERED=1
