@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "RTORRENT_VERSION" {
   // renovate: datasource=github-releases depName=rakshasa/rtorrent versioning=semver
-  default = "0.16.29"
+  default = "0.16.30"
 }
 
 variable "LICENSE" {
