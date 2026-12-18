@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=squat/generic-device-plugin versioning=semver
-  default = "0.2.0"
+  default = "0.3.0"
 }
 
 variable "LICENSE" {
