@@ -1,7 +1,7 @@
 # Initial draft from drafts/Docker Hub/medium/servas/plan.md (option 1: ubuntu + apt PHP-FPM + nginx). Not built yet.
 
 # PHP stage: fetch the upstream source and install PHP dependencies with composer.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS php
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS php
 ARG VERSION
 # UNVERIFIED: PHP minor version. Check `apt-cache policy` on the base and pin it.
 ARG PHP_VERSION=8.5
@@ -53,7 +53,7 @@ RUN echo "**** build frontend assets ****" && \
     rm -rf /tmp/npm
 
 # Final stage: ubuntu with PHP-FPM and nginx, running as apps.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 ARG VERSION
 # UNVERIFIED: must match the PHP stage.
 ARG PHP_VERSION=8.5
