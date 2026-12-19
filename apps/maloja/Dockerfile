@@ -1,4 +1,4 @@
-FROM python:3.12@sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba
+FROM python:3.12@sha256:08014668eda23ecf1ba93c55148b13cf382771baa1b5ce80e9dc7b55f12b8a76
 
 ARG VERSION
 USER root
