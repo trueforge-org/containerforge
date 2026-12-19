@@ -4,7 +4,7 @@
 FROM --platform=$BUILDPLATFORM docker.io/tonistiigi/xx@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6 AS xx
 # web-vault digest publishes only linux/amd64; its static files are architecture-independent.
 FROM --platform=linux/amd64 docker.io/vaultwarden/web-vault@sha256:7baaa7d5349742548b6c44e557c1512157b22010cdf314ccc399ffdcacb5eb52 AS vault
-FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100.1-slim-trixie@sha256:996ea1f6b13cbc7c6af06cca5e109a178aadc9717bfcd58ca64240f9bbc15e7c AS build
+FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100.1-slim-trixie@sha256:b8045c47a5ba54672e6385f68219693b246593369c73d6c77396e464aae9c128 AS build
 
 ARG VERSION
 ARG TARGETPLATFORM
