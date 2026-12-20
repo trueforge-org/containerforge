@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Wizarrrr/wizarr versioning=loose
-  default = "2026.12.0"
+  default = "2026.12.1"
 }
 
 variable "LICENSE" {
