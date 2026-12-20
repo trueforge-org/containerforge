@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "MEDIAINFOLIB_VERSION" {
   // renovate: datasource=github-releases depName=MediaArea/MediaInfoLib versioning=loose
-  default = "26.10"
+  default = "26.12"
 }
 
 variable "ZENLIB_VERSION" {
