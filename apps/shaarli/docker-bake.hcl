@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=shaarli/Shaarli versioning=semver
-  default = "0.16.11"
+  default = "0.16.12"
 }
 
 // sha256 of shaarli-v${VERSION}-full.zip, taken from the GitHub release asset digest and checked by downloading the asset.
