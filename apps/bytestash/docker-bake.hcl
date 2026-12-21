@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=jordan-dalby/ByteStash versioning=semver
-  default = "v1.6.2"
+  default = "v1.6.3"
 }
 
 variable "LICENSE" {
