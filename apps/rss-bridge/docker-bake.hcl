@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=RSS-Bridge/rss-bridge versioning=loose
-  default = "2025-08-05"
+  default = "2026-12-19"
 }
 
 variable "CURL_IMPERSONATE_VERSION" {
