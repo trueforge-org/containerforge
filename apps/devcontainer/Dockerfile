@@ -90,7 +90,7 @@ ENV chartTestingVersion=3.15.0
 # renovate: datasource=github-releases depName=derailed/k9s
 ENV k9sVersion=0.60.0
 # renovate: datasource=github-releases depName=starship/starship
-ENV starshipVersion=1.28.0
+ENV starshipVersion=1.28.1
 # renovate: datasource=github-releases depName=trueforge-org/clustertool
 ENV clustertoolVersion=5.1.0
 
@@ -112,13 +112,13 @@ ENV taskVersion=3.55.0
 # renovate: datasource=github-releases depName=cilium/cilium-cli
 ENV ciliumVersion=0.20.3
 # renovate: datasource=github-releases depName=cilium/hubble
-ENV hubbleVersion=1.20.5
+ENV hubbleVersion=1.20.6
 # renovate: datasource=github-releases depName=stern/stern
 ENV sternVersion=1.35.0
 # renovate: datasource=github-releases depName=cloudnative-pg/cloudnative-pg
 ENV cnpgVersion=1.31.0
 # renovate: datasource=github-releases depName=cert-manager/cmctl
-ENV cmctlVersion=2.6.2
+ENV cmctlVersion=2.7.0
 # renovate: datasource=github-releases depName=velero-io/velero
 ENV veleroVersion=1.19.0
 # renovate: datasource=github-releases depName=restic/restic
@@ -136,11 +136,11 @@ ENV buildxVersion=0.39.1
 # renovate: datasource=github-releases depName=docker/compose
 ENV composeVersion=5.8.1
 # renovate: datasource=github-releases depName=hadolint/hadolint
-ENV hadolintVersion=2.16.1
+ENV hadolintVersion=2.17.0
 # renovate: datasource=github-releases depName=google/go-containerregistry
 ENV craneVersion=0.22.1
 # renovate: datasource=github-releases depName=sigstore/cosign
-ENV cosignVersion=3.1.6
+ENV cosignVersion=3.1.7
 # renovate: datasource=github-releases depName=aquasecurity/trivy
 ENV trivyVersion=0.77.0
 # renovate: datasource=github-releases depName=koalaman/shellcheck
@@ -392,7 +392,7 @@ RUN krew install pv-mounter \
 # The server is only used as an installer here, the editor still downloads its own server into the shared /vscode volume.
 # Extension versions are not pinned, as Renovate has no Marketplace datasource.
 # renovate: datasource=github-releases depName=microsoft/vscode
-ENV vscodeVersion=1.151.0
+ENV vscodeVersion=1.151.1
 RUN set -eux; \
     arch="${TARGETARCH/amd64/x64}"; \
     meta="$(curl -fsSL "https://update.code.visualstudio.com/api/versions/${vscodeVersion}/server-linux-${arch}/stable")"; \

@@ -15,7 +15,7 @@ ENV \
   HOME=/tmp
 
 # uv is not in the python base, so it is copied from the same pinned image flexget uses.
-COPY --from=ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /bin/
 
 # UNVERIFIED: the install commands below are a sketch. Check deploy/all-in-one and backend/docker at the tag for the exact
 # uv and yarn steps.
@@ -64,7 +64,7 @@ RUN echo "*** Installing runtime packages ***" && \
     xmlsec1 && \
   rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/trueforge-org/caddy:2.11.9@sha256:5ae91b62e5fb5968e3ef5425a6189abc88bc75471c5b28e8b283bc4bd1caa7b2 /app/caddy /usr/local/bin/caddy
+COPY --from=ghcr.io/trueforge-org/caddy:2.11.9@sha256:d5fdf1fbe77e454462a963b879311c01307cdb570877471e138006998f81d7d9 /app/caddy /usr/local/bin/caddy
 COPY --from=build /app/baserow /app/baserow
 
 # Premium and enterprise code is not shipped in this image (see the bake LICENSE note).

@@ -19,7 +19,7 @@ services:
     environment:
       FG_CONFIG_FILE: /config/config.yml
       FG_LOG_LEVEL: info
-      FG_WEBUI_PASSWORD: ${FLEXGET_FGWEBUI_PASSWORD:-changeme}
+      FG_WEBUI_PASSWORD: ${FLEXGET_FGWEBUI_PASSWORD:-changeme-flexget-placeholder}
       TZ: Etc/UTC
     group_add:
       - "568"

@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=appdaemon
-  default = "4.5.16"
+  default = "4.6.0"
 }
 
 variable "LICENSE" {

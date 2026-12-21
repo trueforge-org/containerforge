@@ -1,11 +1,14 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+# The version must match VERSION, which CI exports. Without VERSION the grep fails.
 services:
   recyclarr:
     command:
-      - --version
+      - /app/recyclarr/recyclarr --version | grep -F "v${VERSION:-} " && echo "recyclarr version matches"
     entrypoint:
-      - /app/recyclarr/recyclarr
+      - /bin/sh
+      - -c
 x-forgetool:
   test:
-    expectedOutput: 9.1.0
+    exitCode: 0
+    expectedOutput: recyclarr version matches
     mode: oneshot

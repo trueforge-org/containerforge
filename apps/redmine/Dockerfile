@@ -1,7 +1,7 @@
 # Initial draft from plan.md. UNVERIFIED items are marked inline.
 # Redmine needs a PostgreSQL database to serve pages (plan section 10 decision is still open).
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS build
 ARG VERSION
 USER root
 
@@ -48,7 +48,7 @@ RUN rm -rf files log tmp db/schema.rb config/database.yml \
  && ln -s /tmp/redmine/database.yml config/database.yml \
  && ln -s /tmp/public/assets public/assets
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 USER root
 
 # Runtime libraries only. Package names libxml2-16 and libxslt1.1 follow the bazarr sibling; libyaml-0-2 is UNVERIFIED.

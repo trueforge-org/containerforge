@@ -1,7 +1,7 @@
 # ser2sock 1.5.5 (GPL-3.0-only), built from the upstream tag on the ContainerForge ubuntu base.
 # Upstream: https://github.com/nutechsoftware/ser2sock (tags only, no published checksum; the tag is pinned by VERSION).
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS build
 
 ARG VERSION
 
@@ -27,7 +27,7 @@ RUN curl -fsSL -o /tmp/ser2sock.tar.gz "https://github.com/nutechsoftware/ser2so
     make && \
     install -D -m 0755 ser2sock /out/usr/local/bin/ser2sock
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 # socat is only used for the virtual serial pair in demo mode (start.sh). libssl is already in the base.
 USER root
