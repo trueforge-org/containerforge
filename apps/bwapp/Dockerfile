@@ -1,6 +1,6 @@
 # LICENSING BLOCKER (see plan.md section 10): bWAPP is CC BY-NC-ND 4.0. Confirm with the maintainers
 # before this image is published. This draft repackages the upstream zip unmodified.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 ARG VERSION
 # UNVERIFIED: SHA256 of bWAPPv${VERSION}.zip, computed and pinned at implementation time (no published checksum)
 ARG BWAPP_SHA256

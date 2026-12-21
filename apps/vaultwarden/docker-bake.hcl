@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=dani-garcia/vaultwarden versioning=semver
-  default = "1.37.5"
+  default = "1.38.0"
 }
 
 // UNVERIFIED: GitHub reports AGPL-3.0. Confirm -only or -or-later from LICENSE.txt.
