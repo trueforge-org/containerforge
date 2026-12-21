@@ -24,7 +24,7 @@ RUN \
     "https://github.com/netdata/netdata/releases/download/${VERSION}/netdata-${NETDATA_ARCH}-latest.gz.run" && \
   curl -fsSL -o /tmp/netdata.sha256sums.txt \
     "https://github.com/netdata/netdata/releases/download/${VERSION}/sha256sums.txt" && \
-  (cd /tmp && grep " ./netdata-${NETDATA_ARCH}-latest.gz.run\$" netdata.sha256sums.txt | sed 's#\./##' | sha256sum -c -) && \
+  (cd /tmp && grep -E " \*?\./netdata-${NETDATA_ARCH}-latest\.gz\.run\$" netdata.sha256sums.txt | awk '{print $1 "  netdata.gz.run"}' | sha256sum -c -) && \
   chmod +x /tmp/netdata.gz.run && \
   # Extract the payload only. The installer refuses to run with --target/--keep, and the payload is hard-wired to the /opt/netdata prefix (wrappers and shebangs), so it cannot be relocated to /app.
   /tmp/netdata.gz.run --accept --noexec --target /opt/netdata && \

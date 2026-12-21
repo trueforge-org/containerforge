@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=netdata/netdata versioning=semver
-  default = "v2.13.0"
+  default = "v2.13.1"
 }
 
 variable "LICENSE" {
