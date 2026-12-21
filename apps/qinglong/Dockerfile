@@ -19,6 +19,15 @@ RUN mkdir -p /tmp/ql && \
     pnpm install --prod --frozen-lockfile --store-dir /tmp/pnpm-store && \
     rm -rf /tmp/pnpm-store /tmp/npm-cache
 
+# The tag archive has no built panel. The npm package of the same version ships it in static/.
+RUN mkdir -p /tmp/ql-npm && \
+    curl -fL "https://registry.npmjs.org/@whyour/qinglong/-/qinglong-${VERSION}.tgz" | \
+        tar xz -C /tmp/ql-npm --strip-components=1 && \
+    test -f /tmp/ql-npm/static/build/app.js && \
+    rm -rf /tmp/ql/static && \
+    mv /tmp/ql-npm/static /tmp/ql/static && \
+    rm -rf /tmp/ql-npm
+
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
 
 ARG VERSION
@@ -35,11 +44,14 @@ COPY --from=build /tmp/ql /app/qinglong
 COPY --from=build /tmp/ql/LICENSE /usr/share/licenses/qinglong/LICENSE
 
 # Upstream hardcodes /ql/data. /app is read-only at runtime, so the data path is linked to /config/data now.
+# Qinglong and OpenSSH use the passwd home (/home/apps) for ~/.ssh, so it is linked to /config/.ssh.
 RUN mkdir -p /config && \
     chown -R apps:apps /app /config && \
     chmod -R 755 /app && \
     rm -rf /app/qinglong/data && \
-    ln -s /config/data /app/qinglong/data
+    ln -s /config/data /app/qinglong/data && \
+    mkdir -p /home/apps && \
+    ln -s /config/.ssh /home/apps/.ssh
 
 ENV QL_DIR=/app/qinglong \
     QL_CONTAINER=true \
