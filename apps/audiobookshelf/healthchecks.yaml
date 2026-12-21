@@ -8,5 +8,5 @@ http:
     path: /
 filePaths:
   - /app/audiobookshelf/dist-server/index.js
-  - /app/audiobookshelf/client/dist/index.html
+  - /app/audiobookshelf/client-react/.next/BUILD_ID
   - /usr/share/licenses/audiobookshelf/LICENSE
