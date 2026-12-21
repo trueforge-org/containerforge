@@ -13,7 +13,7 @@ RUN set -eux; \
 
 RUN set -eux; \
     curl -fSL --retry 5 -o /tmp/dl/tomcat.tar.gz \
-        https://downloads.apache.org/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62.tar.gz; \
+        https://archive.apache.org/dist/tomcat/tomcat-10/v10.1.62/bin/apache-tomcat-10.1.62.tar.gz; \
     tar -xzf /tmp/dl/tomcat.tar.gz -C /usr/local/tomcat --strip-components=1; \
     rm -rf /usr/local/tomcat/webapps/* /tmp/dl/tomcat.tar.gz; \
     chmod -R a+rX /usr/local/tomcat
