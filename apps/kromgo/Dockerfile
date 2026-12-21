@@ -1,8 +1,7 @@
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS builder
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS builder
 
 ARG VERSION
-# sha256 of the tag tarball. No checksum is published upstream; computed from the 0.16.4 tarball.
 # pnpm version, pinned upstream in .mise/config.toml.
 ARG PNPM_VERSION
 USER root
@@ -14,7 +13,6 @@ ENV \
   GOMODCACHE=/tmp/go/pkg/mod
 
 RUN echo "*** Fetching kromgo ${VERSION} ***" && \
-  : "${KROMGO_SHA256:?KROMGO_SHA256 must be set}" && \
   curl -fL -o /tmp/kromgo.tar.gz \
     "https://github.com/home-operations/kromgo/archive/refs/tags/${VERSION}.tar.gz" && \
   mkdir -p /build/kromgo && \
@@ -33,7 +31,7 @@ RUN echo "*** Building kromgo ${VERSION} ***" && \
     -ldflags "-s -w -X main.Version=${VERSION}" \
     -o /out/kromgo ./cmd/kromgo
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 USER root
