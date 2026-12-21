@@ -12,7 +12,7 @@ variable "VERSION" {
 // pnpm version pinned upstream in .mise/config.toml for kromgo 0.16.4.
 variable "PNPM_VERSION" {
   // renovate: datasource=npm depName=pnpm versioning=semver
-  default = "12.18.0"
+  default = "12.30.1"
 }
 
 variable "LICENSE" {
