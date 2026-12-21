@@ -60,7 +60,4 @@ USER apps
 COPY --chmod=0755 . /
 
 EXPOSE 8080
-# The content server listens on port 8080; healthcheck.sh reads /container-test.yaml
-# and probes tcp 8080 + http GET / inside the container.
-HEALTHCHECK CMD ["/healthcheck.sh"]
 VOLUME /config
