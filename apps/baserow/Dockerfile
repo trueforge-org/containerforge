@@ -64,7 +64,7 @@ RUN echo "*** Installing runtime packages ***" && \
     xmlsec1 && \
   rm -rf /var/lib/apt/lists/*
 
-COPY --from=ghcr.io/trueforge-org/caddy:2.11.9@sha256:5ae91b62e5fb5968e3ef5425a6189abc88bc75471c5b28e8b283bc4bd1caa7b2 /app/caddy /usr/local/bin/caddy
+COPY --from=ghcr.io/trueforge-org/caddy:2.11.9@sha256:d5fdf1fbe77e454462a963b879311c01307cdb570877471e138006998f81d7d9 /app/caddy /usr/local/bin/caddy
 COPY --from=build /app/baserow /app/baserow
 
 # Premium and enterprise code is not shipped in this image (see the bake LICENSE note).
