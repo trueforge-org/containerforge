@@ -1,5 +1,5 @@
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS build
 
 ARG VERSION
 ARG TARGETARCH
@@ -43,7 +43,7 @@ RUN pnpm i --frozen-lockfile --aggregate-output && \
 # Drop dev dependencies from the workspace. UNVERIFIED that pnpm prune works with this workspace.
 RUN pnpm prune --prod
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION
 ARG TARGETARCH

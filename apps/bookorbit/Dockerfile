@@ -1,7 +1,7 @@
 # Python + Node base as used by apps/changedetection and other python apps.
 # UNVERIFIED: the Node major in this base must satisfy the server package.json "engines" (upstream uses Node 26).
 # If it does not, use option B in plan.md section 3.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS base
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS base
 
 ARG VERSION
 
@@ -73,7 +73,7 @@ RUN python3 -m venv /opt/bookorbit-python \
  && rm -f /tmp/kobo-cloudscraper.txt
 
 # Runtime. Fresh copy of the base, so the pnpm/npm build tooling is not shipped.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS runtime
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS runtime
 
 ARG VERSION
 

@@ -3,7 +3,7 @@
 # UNVERIFIED items are marked inline.
 
 # Web UI build (node). UNVERIFIED: node version available on this base; npm ci needs a lockfile in web/.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS web-build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS web-build
 
 ARG VERSION
 USER root
@@ -21,7 +21,7 @@ RUN echo "*** Building Frigate web UI ***" && \
   cp -a /tmp/frigate/web/dist /output/app/frigate/web
 
 # Backend build on the python base. Upstream builds from a pinned commit (a19e23ae) and this uses the release tag.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION
 ARG TARGETARCH

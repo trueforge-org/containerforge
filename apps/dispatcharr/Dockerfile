@@ -1,6 +1,6 @@
 # frontend build stage: upstream builds the frontend with node 24
 # UNVERIFIED: the python base must ship a Node version compatible with frontend/package.json.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS frontend
 
 ARG VERSION
 USER root
@@ -20,7 +20,7 @@ RUN \
   rm -rf /tmp/.npm
 
 ############## runtime stage ##############
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 # set version label
 ARG VERSION

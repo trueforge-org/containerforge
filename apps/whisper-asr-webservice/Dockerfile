@@ -3,7 +3,7 @@
 # Upstream requires Python >=3.12,<3.14 (pyproject at v1.11.0). The python base is 3.15.2, so the app venv
 # is created from a uv-managed Python 3.13 interpreter instead of the base interpreter.
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 # set version label
 ARG VERSION

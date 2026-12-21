@@ -1,5 +1,5 @@
 # Static stage: npm builds the web assets; only app/static is kept.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS static
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS static
 
 ARG VERSION
 USER root
@@ -18,7 +18,7 @@ RUN \
   rm -rf /tmp/src/app/static/node_modules /tmp/wizarr.tar.gz /tmp/npm-cache
 
 # Backend stage: Python venv, translations and source, built on the python base.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS backend
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS backend
 
 ARG VERSION
 USER root
@@ -54,7 +54,7 @@ RUN \
 COPY --from=static /tmp/src/app/static/ /app/wizarr/app/static/
 
 # Final stage: runtime only.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 # set version label
 ARG VERSION
