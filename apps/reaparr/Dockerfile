@@ -31,19 +31,16 @@ RUN bun install --frozen-lockfile && \
   NUXT_PUBLIC_VERSION="${VERSION}" \
   bun run generate --fail-on-error
 
-# UNVERIFIED: the sdk tag 10.0 (upstream); pin the digest at port time.
-# .NET SDK 10.0 is installed from the Ubuntu repos on the trueforge ubuntu base.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS server
+# .NET 11 SDK (Reaparr 1.x targets net11.0, which the ubuntu:26.04 archive does not ship).
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:2a660309f71c98a08ed4f643fa97af262918c1ceb692121c05b08ad9b5e36e01 AS server
 
 ARG VERSION
 ARG TARGETARCH
-USER root
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
     DOTNET_NOLOGO=1
 
-RUN apt-get update && \
-  apt-get install -y --no-install-recommends dotnet-sdk-10.0 && \
-  rm -rf /var/lib/apt/lists/*
+COPY --from=source /src /src
+WORKDIR /src
 
 RUN case "${TARGETARCH}" in \
     amd64) RID=linux-x64 ;; \
@@ -84,6 +81,9 @@ RUN echo "*** Building GPAC v${GPAC_VERSION} (MP4Box) ***" && \
   make -j"$(nproc)" && \
   test -x bin/gcc/MP4Box
 
+# ASP.NET Core 11 runtime (glibc), copied into the runtime stage below.
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:5cc5fe85eb117efd296c76547c44d24ff2aea1e90000a881f0a1c15748efda60 AS dotnet-runtime
+
 # Runtime stage: ubuntu (glibc).
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
@@ -95,7 +95,6 @@ USER root
 RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    aspnetcore-runtime-10.0 \
     ffmpeg \
     libicu-dev \
     libkrb5-3 \
@@ -104,6 +103,8 @@ RUN echo "*** Installing runtime packages ***" && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
+COPY --from=dotnet-runtime /usr/share/dotnet /usr/share/dotnet
+RUN ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet
 COPY --from=server /app/publish /app
 COPY --from=client /build/ClientApp/.output/public /app/wwwroot
 COPY --from=gpac /build/gpac/bin/gcc/MP4Box /usr/bin/MP4Box
