@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Anuken/Mindustry versioning=loose
-  default = "160.8"
+  default = "160.9"
 }
 
 variable "LICENSE" {
