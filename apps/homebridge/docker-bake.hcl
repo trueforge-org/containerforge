@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=homebridge/homebridge-apt-pkg versioning=semver
-  default = "v2.0.30"
+  default = "v2.0.31"
 }
 
 variable "LICENSE" {
