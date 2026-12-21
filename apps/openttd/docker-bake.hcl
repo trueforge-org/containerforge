@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=OpenTTD/OpenTTD versioning=loose
-  default = "15.3"
+  default = "16.0"
 }
 
 // UNVERIFIED: GitHub reports NOASSERTION; believed GPL-2.0-or-later, confirm against upstream COPYING.

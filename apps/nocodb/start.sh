@@ -18,5 +18,8 @@ if [[ -z "${NC_DB:-}" && -z "${NC_DB_JSON:-}" && -z "${NC_DB_JSON_FILE:-}" ]]; t
   echo "NC_DB not set: using local SQLite in /config"
 fi
 
-cd /config
-exec /app/Noco
+mkdir -p "${NC_TOOL_DIR:-/config/tool}"
+
+cd /app
+# As upstream: keep WASM off TurboFan, the reflection SQL parser otherwise needs ~1 GB.
+exec node --no-wasm-dynamic-tiering --no-wasm-tier-up /app/docker/index.js

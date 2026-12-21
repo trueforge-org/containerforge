@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/pi-hole/pihole versioning=docker
-  default = "2026.11.0"
+  default = "2026.12.0"
 }
 
 variable "FTL_VERSION" {
