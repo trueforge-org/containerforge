@@ -1,7 +1,7 @@
-# Only amd64: the flood asset URL below is flood-linux-x64. No arm64 asset is confirmed.
+# Only amd64: the rtorrent build stage below is gated to amd64.
 # Ubuntu 26.04 ships rtorrent 0.9.8, not RTORRENT_VERSION, so rtorrent and libtorrent are built from the upstream release tarballs.
 # The SHA256 values were computed from the downloaded tarballs (upstream publishes no checksum file).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS rtorrent-build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS rtorrent-build
 
 ARG RTORRENT_VERSION
 ARG TARGETARCH
@@ -38,7 +38,7 @@ RUN echo "*** Building rtorrent ${RTORRENT_VERSION} ***" && \
   rm -rf /tmp/rtorrent-build && \
   rm -rf /var/lib/apt/lists/*
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 ARG RTORRENT_VERSION
@@ -59,11 +59,15 @@ RUN echo "*** Installing rtorrent runtime libraries and mediainfo ***" && \
 COPY --from=rtorrent-build /usr/local/bin/rtorrent /usr/local/bin/rtorrent
 # nginx is dropped unless flood needs it (UNVERIFIED).
 
+# flood comes from npm and runs on the base image's Node, which has full ICU.
+# The pkg-built release binary embeds a small-icu Node without Intl.Segmenter and crashes.
 RUN echo "*** Installing flood ${VERSION} ***" && \
   mkdir -p /app && \
-  curl -fsSL -o /app/flood \
-    "https://github.com/jesec/flood/releases/download/v${VERSION}/flood-linux-x64" && \
-  chmod 0755 /app/flood
+  npm install --prefix /app --cache /tmp/npm-cache --omit=dev --no-audit --no-fund "flood@${VERSION}" && \
+  ln -s /app/node_modules/flood/dist/index.js /app/flood && \
+  chmod 0755 /app/node_modules/flood/dist/index.js && \
+  rm -rf /tmp/npm-cache && \
+  /app/flood --version
 
 USER apps
 COPY --chmod=0755 . /

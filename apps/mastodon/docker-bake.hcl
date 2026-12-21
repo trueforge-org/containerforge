@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=mastodon/mastodon versioning=loose
-  default = "5.0.2"
+  default = "5.0.4"
 }
 
 variable "LICENSE" {

@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 ARG TARGETARCH
@@ -42,13 +42,6 @@ RUN \
         libffi-dev \
         libgdbm-dev \
         libdb-dev && \
-    # Mastodon 5.0.2 requires Ruby 4.0.10 (Gemfile), but the ubuntu:26.04 base
-    # image only provides Ruby 3.3.8 via apt. Compile Ruby 4.0.10 so bundler is happy.
-    git clone --depth=1 https://github.com/rbenv/ruby-build.git /tmp/ruby-build && \
-    PREFIX=/usr/local /tmp/ruby-build/install.sh && \
-    ruby-build 4.0.10 /usr/local && \
-    rm -rf /tmp/ruby-build && \
-    ruby --version && \
     echo "**** install mastodon ****" && \
     mkdir -p /app/www && \
     (curl -fsL -o \
@@ -59,6 +52,13 @@ RUN \
     tar xf \
         /tmp/mastodon.tar.gz -C \
         /app/www/ --strip-components=1 && \
+    # The Gemfile requires the Ruby version in upstream's .ruby-version, which
+    # apt does not ship, so build that version into /usr/local with ruby-build.
+    git clone --depth=1 https://github.com/rbenv/ruby-build.git /tmp/ruby-build && \
+    PREFIX=/usr/local /tmp/ruby-build/install.sh && \
+    ruby-build "$(tr -d '[:space:]' < /app/www/.ruby-version)" /usr/local && \
+    rm -rf /tmp/ruby-build && \
+    ruby --version && \
     cd /app/www && \
     bundle config set --local deployment 'true' && \
     bundle config set --local without 'development test exclude' && \

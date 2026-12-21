@@ -343,12 +343,34 @@ jobs:
     outputs:
       digest: ${{ steps.digest.outputs.digest }}
     steps:
-      - name: Download Digests
+      # Download each digest by its exact name. A `pattern` download lists every artifact of the run first,
+      # and that listing stops at 1000, so bulk PRs that build many apps miss digests past that point.
+      - name: Download Digest (amd64)
+        if: ${{ contains(fromJson(needs.plan.outputs.platforms), 'linux/amd64') }}
         uses: actions/download-artifact@484a0b528fb4d7bd804637ccb632e47a0e638317
         with:
+          name: ${{ inputs.app }}-digests-amd64
           path: ${{ runner.temp }}/digests
-          pattern: ${{ inputs.app }}-digests-*
-          merge-multiple: true
+
+      - name: Download Digest (arm64)
+        if: ${{ contains(fromJson(needs.plan.outputs.platforms), 'linux/arm64') }}
+        uses: actions/download-artifact@484a0b528fb4d7bd804637ccb632e47a0e638317
+        with:
+          name: ${{ inputs.app }}-digests-arm64
+          path: ${{ runner.temp }}/digests
+
+      - name: Check Digests
+        env:
+          PLATFORMS: ${{ needs.plan.outputs.platforms }}
+          DIGESTS_DIR: ${{ runner.temp }}/digests
+        run: |-
+          # Never publish a manifest list that is missing a platform.
+          expected=$(jq length <<< "${PLATFORMS}")
+          found=$(find "${DIGESTS_DIR}" -maxdepth 1 -type f | wc -l)
+          if [[ "${found}" -ne "${expected}" ]]; then
+            echo "::error::Expected ${expected} digest(s) for ${PLATFORMS}, found ${found}"
+            exit 1
+          fi
 
       - name: Login to GHCR
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4

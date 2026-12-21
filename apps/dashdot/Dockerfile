@@ -47,22 +47,16 @@ WORKDIR /tmp/src
 RUN set -eux; \
     corepack enable; \
     yarn --immutable; \
-    yarn build:prod; \
-    node scripts/strip_package_json.js
+    yarn build:prod
 
 # Stage the runtime tree the way upstream's prod stage does, under /app/dashdot.
-# UNVERIFIED: the production install (`yarn` in the staged tree) on this layout.
+# Since v8 the bundles run with node directly and need no node_modules.
 RUN set -eux; \
-    mkdir -p /app/dashdot/server/dist /app/dashdot/view/dist /app/dashdot/cli/dist /app/dashdot/.yarn /usr/share/licenses/dashdot; \
-    cp -r /tmp/src/apps/server/dist/. /app/dashdot/server/dist/; \
-    cp -r /tmp/src/apps/view/dist/. /app/dashdot/view/dist/; \
-    cp -r /tmp/src/apps/cli/dist/. /app/dashdot/cli/dist/; \
-    cp /tmp/src/dist/package.json /app/dashdot/package.json; \
-    cp -r /tmp/src/.yarn/releases /app/dashdot/.yarn/; \
-    cp /tmp/src/.yarnrc.yml /app/dashdot/; \
-    printf '{"version":"%s","buildhash":"unknown"}\n' "${VERSION}" > /app/dashdot/version.json; \
-    cd /app/dashdot; \
-    yarn
+    mkdir -p /app/dashdot/server /app/dashdot/view /app/dashdot/cli; \
+    cp -r /tmp/src/apps/server/dist /app/dashdot/server/; \
+    cp -r /tmp/src/apps/view/dist /app/dashdot/view/; \
+    cp -r /tmp/src/apps/cli/dist /app/dashdot/cli/; \
+    printf '{"version":"%s","buildhash":"unknown"}\n' "${VERSION}" > /app/dashdot/version.json
 
 ############## runtime ##############
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6

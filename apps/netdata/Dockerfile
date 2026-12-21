@@ -1,5 +1,5 @@
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 # set version label
 ARG VERSION
@@ -24,7 +24,7 @@ RUN \
     "https://github.com/netdata/netdata/releases/download/${VERSION}/netdata-${NETDATA_ARCH}-latest.gz.run" && \
   curl -fsSL -o /tmp/netdata.sha256sums.txt \
     "https://github.com/netdata/netdata/releases/download/${VERSION}/sha256sums.txt" && \
-  (cd /tmp && grep " ./netdata-${NETDATA_ARCH}-latest.gz.run\$" netdata.sha256sums.txt | sed 's#\./##' | sha256sum -c -) && \
+  (cd /tmp && grep -E " \*?\./netdata-${NETDATA_ARCH}-latest\.gz\.run\$" netdata.sha256sums.txt | awk '{print $1 "  netdata.gz.run"}' | sha256sum -c -) && \
   chmod +x /tmp/netdata.gz.run && \
   # Extract the payload only. The installer refuses to run with --target/--keep, and the payload is hard-wired to the /opt/netdata prefix (wrappers and shebangs), so it cannot be relocated to /app.
   /tmp/netdata.gz.run --accept --noexec --target /opt/netdata && \

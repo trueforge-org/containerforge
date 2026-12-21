@@ -6,12 +6,12 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=jesec/flood versioning=semver
-  default = "4.18.1"
+  default = "4.20.1"
 }
 
 variable "RTORRENT_VERSION" {
   // renovate: datasource=github-releases depName=rakshasa/rtorrent versioning=semver
-  default = "0.16.29"
+  default = "0.16.30"
 }
 
 variable "LICENSE" {

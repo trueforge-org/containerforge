@@ -6,4 +6,4 @@ http:
   - port: '5000'
     path: /
 filePaths:
-  - /app/venv/bin/octoprint
+  - /usr/local/bin/octoprint
