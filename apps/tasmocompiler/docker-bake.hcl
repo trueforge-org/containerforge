@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=benzino77/tasmocompiler versioning=semver
-  default = "14.0.3"
+  default = "14.1.0"
 }
 
 variable "LICENSE" {
