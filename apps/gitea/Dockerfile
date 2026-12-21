@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 ARG TARGETARCH
@@ -11,17 +11,13 @@ ENV HOME=/config \
   GITEA_TEMP=/tmp/gitea \
   TMPDIR=/tmp/gitea
 
-# Checksums from the upstream .sha256 files for v28.4.0. Update them together with VERSION.
 RUN echo "*** Installing Gitea ***" && \
-  case "${TARGETARCH}" in \
-    amd64) gitea_sha="154e775bd6bb589fc14cd93a689d8fbc64090aaa3ec537f0e3af298b13c6d386" ;; \
-    arm64) gitea_sha="5f8aad6a9fdb115170afc6691cb7dcb5f492dea82c5224385622cff093f66dbb" ;; \
-    *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
-  esac && \
   asset="gitea-${VERSION}-linux-${TARGETARCH}" && \
   curl -fsSL -o "/tmp/${asset}" \
     "https://github.com/go-gitea/gitea/releases/download/v${VERSION}/${asset}" && \
-  echo "${gitea_sha}  /tmp/${asset}" | sha256sum -c - && \
+  curl -fsSL -o "/tmp/${asset}.sha256" \
+    "https://github.com/go-gitea/gitea/releases/download/v${VERSION}/${asset}.sha256" && \
+  (cd /tmp && sha256sum -c "${asset}.sha256") && \
   mkdir -p /app/gitea && \
   install -m 0755 "/tmp/${asset}" /app/gitea/gitea && \
   echo "*** Installing license (release binary does not ship LICENSE, so fetch it from the tag) ***" && \
@@ -29,7 +25,7 @@ RUN echo "*** Installing Gitea ***" && \
   curl -fsSL -o /usr/share/licenses/gitea/LICENSE \
     "https://raw.githubusercontent.com/go-gitea/gitea/v${VERSION}/LICENSE" && \
   echo "*** Cleaning Up ***" && \
-  rm -f "/tmp/${asset}"
+  rm -f "/tmp/${asset}" "/tmp/${asset}.sha256"
 
 USER apps
 COPY --chmod=0755 . /

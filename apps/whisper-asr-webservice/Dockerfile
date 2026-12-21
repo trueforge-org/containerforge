@@ -10,7 +10,7 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.17@sha256:8378047194bd6f361220fb1a9af9cebb3f348ae967f2c7d5997d47fc3dd64fe9 /uv /uvx /usr/local/bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /uvx /usr/local/bin/
 
 # Model cache is in /config so large downloads survive restarts. Upstream reads ASR_MODEL_PATH (app/config.py).
 # UV_PYTHON_INSTALL_DIR is world-readable so the venv's interpreter link works for the apps user.
