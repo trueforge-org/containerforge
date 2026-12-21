@@ -5,8 +5,7 @@ ARG NODE_VERSION
 ARG TARGETARCH
 USER root
 
-# Node 24 LTS, pinned and checked against the upstream SHASUMS. The base image's Node 26 dropped
-# buffer.SlowBuffer, which breaks the jsonwebtoken bundled with Next.js. Caches go to /tmp.
+# Node is pinned by NODE_VERSION, separately from the base image's Node. Caches go to /tmp.
 ENV \
   HOME=/tmp \
   NEXT_TELEMETRY_DISABLED=1 \
@@ -27,6 +26,8 @@ RUN echo "*** Installing Node ${NODE_VERSION} ***" && \
   rm /tmp/node.tar.xz && \
   /opt/node/bin/node --version
 
+# Node 26 removed buffer.SlowBuffer, which the jsonwebtoken bundled with Next.js 12 reads on load.
+# The sed makes it fall back to Buffer.
 RUN echo "*** Downloading SerpBear ${VERSION} ***" && \
   mkdir -p /build/serpbear && \
   curl -fsSL -o \
@@ -40,6 +41,8 @@ RUN echo "*** Downloading SerpBear ${VERSION} ***" && \
   cd /build/serpbear && \
   rm -rf data __tests__ __mocks__ && \
   npm ci && \
+  sed -i 's/\.SlowBuffer;e\.exports=bufferEq/.SlowBuffer||n;e.exports=bufferEq/' \
+    node_modules/next/dist/compiled/jsonwebtoken/index.js && \
   npm run build && \
   echo "*** Cleaning Up ***" && \
   rm -rf /tmp/*
@@ -72,6 +75,7 @@ COPY --from=build /build/serpbear/entrypoint.sh /app/entrypoint.sh
 
 # Runtime npm packages, pinned to the versions the upstream Dockerfile installs.
 # The upstream image runs `npx sequelize-cli` and `npx concurrently` from /app.
+# This install also replaces the patched next, so the SlowBuffer patch is applied again.
 RUN echo "*** Installing runtime packages ***" && \
   cd /app && \
   rm -f package.json && \
@@ -84,9 +88,11 @@ RUN echo "*** Installing runtime packages ***" && \
     sequelize-cli@6.6.5 \
     concurrently@7.6.0 \
     @isaacs/ttlcache@1.4.1 && \
+  sed -i 's/\.SlowBuffer;e\.exports=bufferEq/.SlowBuffer||n;e.exports=bufferEq/' \
+    node_modules/next/dist/compiled/jsonwebtoken/index.js && \
   npx concurrently --version && \
   npx sequelize-cli --version && \
-  node -e "['croner','cryptr','dotenv','@googleapis/searchconsole','@isaacs/ttlcache'].forEach(m=>require(m))" && \
+  node -e "['croner','cryptr','dotenv','@googleapis/searchconsole','@isaacs/ttlcache','next/dist/compiled/jsonwebtoken'].forEach(m=>require(m))" && \
   echo "*** Redirecting data to /config ***" && \
   rm -rf /app/data && \
   ln -s /config/data /app/data && \

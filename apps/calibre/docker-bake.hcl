@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=kovidgoyal/calibre versioning=loose
-  default = "9.20.0"
+  default = "9.21.0"
 }
 
 variable "LICENSE" {
