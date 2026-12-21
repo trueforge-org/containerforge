@@ -21,10 +21,6 @@ RUN \
   tar xf \
     /tmp/abs.tar.gz -C \
     /tmp/src --strip-components=1 && \
-  echo "**** build client ****" && \
-  cd /tmp/src/client && \
-  npm ci && \
-  npm run generate && \
   echo "**** build server ****" && \
   cd /tmp/src && \
   npm ci --include=dev --ignore-scripts && \
@@ -42,9 +38,10 @@ RUN \
   ! grep -q "SlowBuffer;" /tmp/src/node_modules/buffer-equal-constant-time/index.js && \
   echo "**** stage runtime tree ****" && \
   mkdir -p \
-    /app/audiobookshelf/client && \
+    /app/audiobookshelf && \
+  echo "**** fetch the React client runtime pinned in package.json (v3 removed the Vue client) ****" && \
+  node scripts/fetch-client-react-runtime.js --out /app/audiobookshelf/client-react && \
   cp -a /tmp/src/dist-server /app/audiobookshelf/ && \
-  cp -a /tmp/src/client/dist /app/audiobookshelf/client/ && \
   cp -a /tmp/src/node_modules /app/audiobookshelf/ && \
   cp -a /tmp/src/package.json /app/audiobookshelf/ && \
   install -D -m 0644 \

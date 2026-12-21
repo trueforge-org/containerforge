@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=shlinkio/shlink versioning=semver
-  default = "5.2.0"
+  default = "5.2.1"
 }
 
 variable "RR_VERSION" {
