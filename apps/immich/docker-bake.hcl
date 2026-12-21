@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=immich-app/immich versioning=semver
-  default = "4.0.0"
+  default = "4.0.1"
 }
 
 variable "LICENSE" {
