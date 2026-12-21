@@ -3,7 +3,6 @@
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
 ARG VERSION
-ARG XO_REF
 
 USER root
 WORKDIR /app/xen-orchestra
@@ -26,12 +25,19 @@ ENV HOME=/tmp \
     npm_config_cache=/tmp/npm \
     TURBO_TELEMETRY_DISABLED=1
 
-# The source is pinned to a commit, because the version tags do not match the xo-server package version.
+# vatesfr/xen-orchestra has no tags for xo-server releases, and the ronivay image tags (VERSION) are the
+# xo-server package version. Check out the commit that sets packages/xo-server to VERSION.
 # A git checkout is used instead of a tarball, because the xo-server build runs `git rev-parse --short HEAD`.
-RUN git init -q /app/xen-orchestra && \
+RUN git clone -q --filter=blob:none --no-checkout --single-branch --branch master \
+      https://github.com/vatesfr/xen-orchestra.git /app/xen-orchestra && \
     cd /app/xen-orchestra && \
-    git fetch -q --depth 1 https://github.com/vatesfr/xen-orchestra.git "${XO_REF}" && \
-    git checkout -q FETCH_HEAD
+    ref="" && \
+    for c in $(git log --format=%H -- packages/xo-server/package.json); do \
+      v="$(git show "${c}:packages/xo-server/package.json" | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).version')"; \
+      if [ "${v}" = "${VERSION}" ]; then ref="${c}"; elif [ -n "${ref}" ]; then break; fi; \
+    done && \
+    if [ -z "${ref}" ]; then echo "No vatesfr/xen-orchestra commit sets xo-server to ${VERSION}" >&2; exit 1; fi && \
+    git checkout -q "${ref}"
 
 # UNVERIFIED: yarn 1.22.22 may already be in the base. Install it only if it is missing.
 RUN command -v yarn >/dev/null 2>&1 || npm i -g yarn@1.22.22
@@ -54,7 +60,7 @@ RUN yarn config set network-timeout 200000 && \
     yarn build && \
     rm -rf /tmp/* /app/xen-orchestra/.git
 
-# Fails when XO_REF is not the commit for VERSION (see docker-bake.hcl).
+# Fails when the checked-out source is not xo-server VERSION.
 RUN test "$(node -p "require('./packages/xo-server/package.json').version")" = "${VERSION}"
 
 # Plugins are symlinked into xo-server/node_modules, as upstream does.

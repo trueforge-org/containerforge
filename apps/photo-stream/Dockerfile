@@ -1,7 +1,7 @@
 # Initial draft from drafts/Docker Hub/medium/photo-stream/plan.md. Not built yet.
 # Build-once static site: Jekyll runs in the build stage and nginx serves the output.
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS build
 ARG VERSION
 USER root
 ENV GEM_HOME=/tmp/gems \
