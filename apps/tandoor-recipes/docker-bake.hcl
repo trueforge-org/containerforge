@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=TandoorRecipes/recipes versioning=semver
-  default = "2.7.10"
+  default = "2.7.11"
 }
 
 variable "LICENSE" {
