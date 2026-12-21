@@ -21,7 +21,7 @@ export SECRET_KEY_BASE="${SECRET_KEY_BASE:-precompile_placeholder}"
 cd /app/www || exit 1
 
 if [[ "${RUN_DB_PREPARE:-false}" == "true" ]] && [[ -n "${DATABASE_URL:-}" ]]; then
-    /usr/bin/bundle exec rails db:prepare
+    bundle exec rails db:prepare
 fi
 
 if [[ -z "${DATABASE_URL:-}" ]] || [[ -z "${REDIS_URL:-}" ]]; then
@@ -29,4 +29,4 @@ if [[ -z "${DATABASE_URL:-}" ]] || [[ -z "${REDIS_URL:-}" ]]; then
     exec node -e "require('http').createServer((req,res)=>{res.writeHead(200,{'Content-Type':'text/plain'});res.end('Mastodon requires DATABASE_URL and REDIS_URL to run fully.');}).listen(3000,'0.0.0.0')"
 fi
 
-exec /usr/bin/bundle exec rails s -b 0.0.0.0 -p 3000
+exec bundle exec rails s -b 0.0.0.0 -p 3000

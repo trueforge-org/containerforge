@@ -8,6 +8,11 @@ services:
     cap_drop:
       - ALL
     container_name: mastodon
+    depends_on:
+      postgresql:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
     privileged: false
     deploy:
       resources:
@@ -21,7 +26,7 @@ services:
       DATABASE_URL: postgresql://mastodon:${MASTODON_POSTGRES_PASSWORD:-changeme}@postgresql:5432/mastodon
       OTP_SECRET: ""
       REDIS_URL: redis://:${MASTODON_VALKEY_PASSWORD:-changeme}@valkey:6379
-      RUN_DB_PREPARE: "false"
+      RUN_DB_PREPARE: "true"
       SECRET_KEY_BASE: ""
       TZ: Etc/UTC
     group_add:
@@ -40,32 +45,53 @@ services:
         source: /mnt/tank/apps/mastodon/config
         target: /config
         read_only: false
-#   postgresql:
-#     cap_drop:
-#       - ALL
-#     container_name: postgresql
-#     deploy:
-#       resources:
-#         limits:
-#           cpus: 4
-#           memory: "4294967296"
-#     environment:
-#       POSTGRES_DB: mastodon
-#       POSTGRES_PASSWORD: ${MASTODON_POSTGRES_PASSWORD:-changeme}
-#       POSTGRES_USER: mastodon
-#       TZ: Etc/UTC
-#     group_add:
-#       - "568"
-#     image: ghcr.io/trueforge-org/postgresql:rolling
-#     ports:
-#       - mode: ingress
-#         host_ip: 127.0.0.1
-#         target: 5432
-#         published: "5432"
-#         protocol: tcp
-#     restart: unless-stopped
-#     shm_size: "268435456"
-#     volumes:
-#       - type: bind
-#         source: /mnt/tank/apps/postgresql/config
-#         target: /config
+  postgresql:
+    cap_drop:
+      - ALL
+    container_name: postgresql
+    privileged: false
+    deploy:
+      resources:
+        limits:
+          cpus: 4
+          memory: 4G
+    environment:
+      POSTGRES_DB: mastodon
+      POSTGRES_PASSWORD: ${MASTODON_POSTGRES_PASSWORD:-changeme}
+      POSTGRES_USER: mastodon
+      TZ: Etc/UTC
+    group_add:
+      - "568"
+    image: ghcr.io/trueforge-org/postgresql:rolling
+    restart: unless-stopped
+    shm_size: 256M
+    volumes:
+      - type: bind
+        source: /mnt/tank/apps/mastodon/postgresql
+        target: /config
+        read_only: false
+  valkey:
+    cap_drop:
+      - ALL
+    container_name: valkey
+    privileged: false
+    deploy:
+      resources:
+        limits:
+          cpus: 4
+          memory: 4G
+    environment:
+      TZ: Etc/UTC
+      VALKEY_APPENDONLY: "yes"
+      VALKEY_DATA_DIR: /config
+      VALKEY_PASSWORD: ${MASTODON_VALKEY_PASSWORD:-changeme}
+    group_add:
+      - "568"
+    image: ghcr.io/trueforge-org/valkey:rolling
+    restart: unless-stopped
+    shm_size: 256M
+    volumes:
+      - type: bind
+        source: /mnt/tank/apps/mastodon/valkey
+        target: /config
+        read_only: false
