@@ -31,7 +31,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c9517795
 # renovate: datasource=github-releases depName=amnezia-vpn/amneziawg-tools
 ARG AWGTOOLS_BRANCH=v3.1.20260812
 # renovate: datasource=github-tags depName=amnezia-vpn/amneziawg-go
-ARG AWGGO_BRANCH=v3.1.20261116
+ARG AWGGO_BRANCH=v3.1.20261221
 
 USER root
 WORKDIR /build
