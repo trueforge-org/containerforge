@@ -1,7 +1,14 @@
 FROM python:3.12@sha256:6a5147c10864953ec4f0bfb231392018cf6eef451f6226a1355f8009864d4a31
 
 ARG VERSION
+ARG TARGETARCH
 USER root
+
+# renovate: datasource=github-releases depName=trueforge-org/forgetool
+ARG FORGETOOL_VERSION=v4.4.0
+RUN curl -fsSL --retry 3 -o /forge-healthcheck \
+        "https://github.com/trueforge-org/forgetool/releases/download/${FORGETOOL_VERSION}/forge-healthcheck_${FORGETOOL_VERSION#v}_linux_${TARGETARCH}" \
+    && chmod 0755 /forge-healthcheck
 
 RUN set -eux; \
   apt-get update && \
@@ -22,7 +29,7 @@ RUN set -eux; \
 
 USER apps
 COPY --chmod=0755 . /
-HEALTHCHECK CMD ["/healthcheck.sh"]
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 CMD ["/forge-healthcheck"]
 
 ENV MALOJA_DATA_DIRECTORY=/config \
     MALOJA_SKIP_SETUP=yes
