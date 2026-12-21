@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=whyour/qinglong versioning=semver
-  default = "2.24.0"
+  default = "2.25.0"
 }
 
 variable "LICENSE" {

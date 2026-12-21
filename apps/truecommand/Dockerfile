@@ -2,7 +2,7 @@ FROM docker.io/ixsystems/truecommand:3.3.0@sha256:35a6bb629397c70b4fa79426df5bdd
 
 # Closed-source vendor payload: TrueCommand Middleware (Go binary, amd64 only).
 # The vendor image ships /usr/bin/truecommand-mw and its default config in /etc/middleware.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 ARG TARGETARCH

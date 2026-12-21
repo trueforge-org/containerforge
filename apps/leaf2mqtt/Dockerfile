@@ -1,5 +1,5 @@
 # hadolint ignore=DL3007
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS builder
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS builder
 
 ARG VERSION
 ARG TARGETARCH
@@ -39,7 +39,7 @@ RUN dart pub get \
     && mkdir -p /out \
     && dart compile exe src/leaf_2_mqtt.dart -o /out/leaf_2_mqtt
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 # Runtime libraries for the AOT binary are UNVERIFIED. Check with ldd in the builder and add packages only if missing.
 COPY --from=builder --chmod=0755 /out/leaf_2_mqtt /app/bin/leaf_2_mqtt
