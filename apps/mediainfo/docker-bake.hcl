@@ -6,17 +6,17 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=MediaArea/MediaInfo versioning=loose
-  default = "26.10"
+  default = "26.12"
 }
 
 variable "MEDIAINFOLIB_VERSION" {
   // renovate: datasource=github-releases depName=MediaArea/MediaInfoLib versioning=loose
-  default = "26.10"
+  default = "26.12"
 }
 
 variable "ZENLIB_VERSION" {
   // renovate: datasource=github-releases depName=MediaArea/ZenLib versioning=loose
-  default = "0.4.41"
+  default = "0.4.42"
 }
 
 variable "LICENSE" {

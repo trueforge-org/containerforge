@@ -9,12 +9,13 @@ WORKDIR /app
 
 EXPOSE 3000 8080 6881
 
-# Install Flood next to qBittorrent. Upstream publishes no checksums for the release binaries.
-RUN set -eux; \
-    FLOODARCH="${TARGETARCH/amd64/x64}"; \
-    curl -fsSL "https://github.com/jesec/flood/releases/download/v${FLOOD_VERSION}/flood-linux-${FLOODARCH}" -o /app/flood; \
-    chown root:root /app/flood; \
-    chmod 755 /app/flood
+# Install Flood next to qBittorrent, from npm onto the base image's Node, which has full ICU.
+# The pkg-built release binary embeds a small-icu Node without Intl.Segmenter and crashes.
+RUN npm install --prefix /app --cache /tmp/npm-cache --omit=dev --no-audit --no-fund "flood@${FLOOD_VERSION}" && \
+    ln -s /app/node_modules/flood/dist/index.js /app/flood && \
+    chmod 755 /app/node_modules/flood/dist/index.js && \
+    rm -rf /tmp/npm-cache && \
+    /app/flood --version
 
 USER apps
 COPY --chmod=0755 . /

@@ -9,11 +9,13 @@ WORKDIR /app
 
 EXPOSE 3000 4500
 
-# Install Flood
-ARG FLOOD_VERSION
-RUN curl -fsSL "https://github.com/jesec/flood/releases/download/v${VERSION}/flood-linux-x64" -o "/app/flood" && \
-    chmod 755 "/app/flood" && \
-    chown -R apps:apps /app
+# Install Flood from npm onto the base image's Node, which has full ICU.
+# The pkg-built release binary embeds a small-icu Node without Intl.Segmenter and crashes.
+RUN npm install --prefix /app --cache /tmp/npm-cache --omit=dev --no-audit --no-fund "flood@${VERSION}" && \
+    ln -s /app/node_modules/flood/dist/index.js /app/flood && \
+    chmod 755 /app/node_modules/flood/dist/index.js && \
+    rm -rf /tmp/npm-cache && \
+    /app/flood --version
 
 
 USER apps
