@@ -1,5 +1,5 @@
 # build stage: UI (Node 22). The trueforge ubuntu base ships node, so node: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS frontend
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS frontend
 
 ARG VERSION
 WORKDIR /frontend-build
@@ -24,7 +24,7 @@ RUN npm install -g --force corepack@latest && \
   pnpm i --frozen-lockfile && \
   pnpm build
 # build stage: backend (Go). The trueforge ubuntu base ships go and git, so golang: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS backend
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS backend
 
 ARG VERSION
 ARG TARGETARCH
@@ -53,7 +53,7 @@ RUN \
     go build -trimpath -ldflags="-s -w" -o /out/slash ./bin/slash/main.go
 
 # runtime stage
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 # set version label
 ARG VERSION

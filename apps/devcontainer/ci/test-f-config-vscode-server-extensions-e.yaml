@@ -1,4 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+# The extensions are baked into /config, which a dev container uses from the image.
+# A named volume is filled from the image, unlike the empty bind mount of the base file.
 services:
   devcontainer:
     command:
@@ -6,6 +8,9 @@ services:
       - /config/.vscode-server/extensions/extensions.json
     entrypoint:
       - test
+    volumes:
+      - type: volume
+        target: /config
 x-forgetool:
   test:
     mode: oneshot
