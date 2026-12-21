@@ -4,11 +4,16 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4
 
 ARG VERSION
 ARG TARGETARCH
+# renovate: datasource=github-releases depName=libvips/libvips versioning=semver
+ARG LIBVIPS_VERSION=8.19.0
 USER root
 
 ENV \
   PNPM_HOME=/tmp/pnpm-store \
-  SHARP_FORCE_GLOBAL_LIBVIPS=true
+  SHARP_FORCE_GLOBAL_LIBVIPS=true \
+  RUSTUP_HOME=/tmp/rustup \
+  CARGO_HOME=/tmp/cargo \
+  PATH=/tmp/cargo/bin:${PATH}
 
 # UNVERIFIED: Node major version must match v3.4.2 `engines` / `.nvmrc`; pin it once read from the source.
 RUN echo "*** Installing build dependencies ***" && \
@@ -19,8 +24,31 @@ RUN echo "*** Installing build dependencies ***" && \
     git \
     libvips-dev \
     nodejs \
-    npm && \
+    meson \
+    ninja-build \
+    npm \
+    pkg-config \
+    unzip \
+    xz-utils && \
   rm -rf /var/lib/apt/lists/*
+
+# @immich/native-core links libvips 8.19, newer than the 8.18 in the Ubuntu archive. Build it like upstream's base image.
+RUN echo "*** Building libvips ***" && \
+  curl -fL -o /tmp/vips.tar.xz \
+    "https://github.com/libvips/libvips/releases/download/v${LIBVIPS_VERSION}/vips-${LIBVIPS_VERSION}.tar.xz" && \
+  mkdir -p /tmp/vips && \
+  tar xJf /tmp/vips.tar.xz -C /tmp/vips --strip-components=1 && \
+  cd /tmp/vips && \
+  meson setup build --prefix=/usr/local --buildtype=release --libdir=lib -Dintrospection=disabled && \
+  ninja -C build install && \
+  ldconfig && \
+  mkdir -p /output/usr/local/lib && \
+  cp -a /usr/local/lib/libvips*.so* /usr/local/lib/vips-modules-* /output/usr/local/lib/ && \
+  cd / && rm -rf /tmp/vips /tmp/vips.tar.xz
+
+# @immich/native-core is a Rust napi-rs addon that the server imports.
+RUN echo "*** Installing Rust toolchain ***" && \
+  curl -fsSL https://sh.rustup.rs | sh -s -- -y --no-modify-path --profile minimal --default-toolchain stable
 
 # No checksum file is published upstream; the source is pinned by tag.
 RUN echo "*** Downloading Immich source ***" && \
@@ -30,15 +58,28 @@ RUN echo "*** Downloading Immich source ***" && \
   tar xzf /tmp/immich.tar.gz -C /tmp/immich --strip-components=1 && \
   rm /tmp/immich.tar.gz
 
+# Reverse geocoding data, fetched like upstream's base-server image does. The server refuses to start without it.
+RUN echo "*** Downloading geodata ***" && \
+  mkdir -p /output/app/immich/build/geodata && \
+  cd /output/app/immich/build/geodata && \
+  curl -fsSLO https://download.geonames.org/export/dump/cities500.zip && \
+  curl -fsSLO https://download.geonames.org/export/dump/admin1CodesASCII.txt && \
+  curl -fsSLO https://download.geonames.org/export/dump/admin2Codes.txt && \
+  curl -fsSLO https://download.geonames.org/export/dump/countryInfo.txt && \
+  curl -fsSLO https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson && \
+  unzip -q cities500.zip && \
+  rm cities500.zip && \
+  date --iso-8601=seconds | tr -d "\n" > geodata-date.txt
+
 WORKDIR /tmp/immich
 
-# UNVERIFIED: sdk and plugin-sdk filter names, the web build output path and the cli layout must be confirmed
-# against the v3.4.2 workspace. Build order follows upstream: sdk, server, web, cli.
+# Build order follows upstream server/Dockerfile: sdk, plugin-sdk, native-core, server, web, cli.
 RUN echo "*** Building Immich ***" && \
-  npm install -g pnpm@12.15.0 && \
+  npm install -g pnpm@12.26.0 && \
   pnpm install --frozen-lockfile && \
   pnpm --filter @immich/sdk build && \
   pnpm --filter @immich/plugin-sdk build && \
+  pnpm --filter @immich/native-core build && \
   pnpm --filter immich build && \
   pnpm --filter immich --prod deploy /output/app/immich/server && \
   pnpm --filter immich-web build && \
@@ -59,8 +100,9 @@ USER root
 ENV \
   NODE_ENV=production \
   HOME=/config \
+  IMMICH_BUILD_DATA=/app/immich/build \
+  IMMICH_MEDIA_LOCATION=/config/data \
   PATH=/app/immich/server/bin:${PATH}
-# UNVERIFIED: a media-root variable (for example IMMICH_MEDIA_LOCATION=/data) must be read from the v3.4.2 source before it is set.
 
 # UNVERIFIED: the Node runtime version must match the build stage.
 RUN echo "*** Installing runtime dependencies ***" && \
@@ -74,7 +116,8 @@ RUN echo "*** Installing runtime dependencies ***" && \
 COPY --from=build /output/ /
 
 RUN echo "*** Setting up paths ***" && \
-  ln -s /config/data /data && \
+  ldconfig && \
+  ln -s ../web /app/immich/build/www && \
   chown -R apps:apps /app/immich && chmod -R 755 /app/immich
 
 USER apps
