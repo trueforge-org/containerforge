@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /start.sh
+  - /app/tdarr-node/Tdarr_Node
+  - /app/tdarr-node/rust/Tdarr_Node_Rust
+  - /app/configs/Tdarr_Node_Config.json
+  - /app/logs/Tdarr_Node_Log.txt

@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8080'
+filePaths:
+  - /start.sh
+  - /app/venv/bin/weblate
+  - /app/venv/bin/granian
+  - /usr/sbin/nginx
+  - /etc/weblate/nginx/nginx.conf

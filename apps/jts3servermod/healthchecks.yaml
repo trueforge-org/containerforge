@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/jts3servermod/JTS3ServerMod.jar
+  - /defaults/jts3servermod-config/server1/JTS3ServerMod_server.cfg

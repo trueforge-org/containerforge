@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '5080'
+filePaths:
+  - /app/openobserve
+  - /usr/share/licenses/openobserve/LICENSE

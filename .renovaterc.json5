@@ -13,6 +13,13 @@
       matchStrings: ['# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)\\n\\s+default: (?<currentValue>\\S+)'],
     },
   ],
+  packageRules: [
+    {
+      description: 'Compose files are examples and test bases: never pin digests',
+      matchFileNames: ['apps/*/docker-compose.yaml', 'apps/*/ci/*.yaml'],
+      pinDigests: false,
+    },
+  ],
   ignorePaths: [
     'porting/**',
     '*.mise.toml*',

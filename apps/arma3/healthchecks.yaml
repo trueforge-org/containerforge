@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# No tcp or http probe: the server listens on UDP only (settings.yaml), and udp probe
+# support in forgetool is UNVERIFIED. Do not add a fake tcp probe.
+filePaths:
+  - /start.sh
+  - /defaults/server.cfg
+  - /usr/local/share/steamcmd/steamcmd.sh

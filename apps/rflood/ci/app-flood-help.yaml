@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  rflood:
+    command:
+      - --help
+    entrypoint:
+      - /app/flood
+x-forgetool:
+  test:
+    mode: oneshot

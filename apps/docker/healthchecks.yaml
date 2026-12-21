@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '2376'
+filePaths:
+  - /usr/local/bin/dockerd
+  - /usr/local/bin/docker
+  - /usr/local/bin/runc
+  - /usr/local/bin/containerd
+healthCommands:
+  - command: dockerd --version
+    expectedExitCode: 0

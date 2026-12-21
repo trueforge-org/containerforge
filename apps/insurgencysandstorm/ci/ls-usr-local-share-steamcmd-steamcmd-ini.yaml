@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  insurgencysandstorm:
+    command:
+      - /usr/local/share/steamcmd/steamcmd-init.sh
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /usr/local/share/steamcmd/steamcmd-init.sh
+    mode: oneshot

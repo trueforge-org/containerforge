@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '3000'
+http:
+  # UNVERIFIED: "/" may redirect to /setup on first start; check which status the probe accepts.
+  - port: '3000'
+    path: /
+filePaths:
+  - /app/bin/bundle
+  - /usr/share/licenses/docuseal/LICENSE
+  - /usr/lib/libpdfium.so

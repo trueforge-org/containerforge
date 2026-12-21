@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  stationeers:
+    command:
+      - /scripts/stationeers-start.sh
+      - /start.sh
+      - /usr/local/bin/steamcmd
+      - /usr/local/share/steamcmd/steamcmd.sh
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /scripts/stationeers-start.sh
+    mode: oneshot

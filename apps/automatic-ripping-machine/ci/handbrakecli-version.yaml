@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  automatic-ripping-machine:
+    command:
+      - --version
+    entrypoint:
+      - HandBrakeCLI
+x-forgetool:
+  test:
+    mode: oneshot

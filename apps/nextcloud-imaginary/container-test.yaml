@@ -1,8 +1,0 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
-
-runners:
-# TODO: reenable
-# - command: /usr/local/bin/imaginary -version
-#   expectedExitCode: 1
-#   expectedOutput: dev
-- entrypoint: test -x /usr/local/bin/imaginary

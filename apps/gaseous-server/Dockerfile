@@ -1,6 +1,6 @@
 # Initial draft from plan.md. UNVERIFIED items are marked inline.
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS build
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS build
 ARG VERSION
 ARG TARGETARCH
 USER root
@@ -44,7 +44,7 @@ RUN case "${TARGETARCH}" in \
  && cd /tmp/src/gaseous-server \
  && dotnet publish gaseous-server.csproj -c Release -r "${RID}" --self-contained true -o /tmp/out
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 USER root
 
 # ICU is needed by the .NET runtime (UNVERIFIED whether this app needs it; check the startup log).

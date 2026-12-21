@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '9898'
+http:
+  - port: '9898'
+    path: /
+filePaths:
+  - /app/backrest/backrest
+  - /app/backrest/restic
+  - /start.sh

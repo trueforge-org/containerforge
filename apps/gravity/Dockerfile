@@ -4,7 +4,7 @@
 ARG VERSION="v0.34.0"
 
 ############## web UI build ##############
-FROM docker.io/library/node:26@sha256:dbb2466ce9312874d6fb2e7424c0b85a11ba3da17d1c322d0760c78c47d031ff AS web
+FROM docker.io/library/node:26@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21 AS web
 ARG VERSION
 ENV NODE_ENV=production \
     npm_config_cache=/tmp/npm
@@ -19,7 +19,7 @@ RUN set -eux; \
     make web-build
 
 ############## Go build ##############
-FROM docker.io/library/golang:1.27@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build
+FROM docker.io/library/golang:1.27@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS build
 ARG VERSION
 ARG TARGETARCH
 
@@ -52,7 +52,7 @@ RUN set -eux; \
       -o /tmp/out/gravity ./cmd/server/main
 
 ############## runtime ##############
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 USER root
 

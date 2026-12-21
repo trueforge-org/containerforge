@@ -1,7 +1,7 @@
 # Build stage: compile the Angular UI and the Spring Boot jar (the UI is bundled into the jar as static resources).
 # Only the jar, and the unrar helper are copied into the runtime image.
 # hadolint ignore=DL3007
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS builder
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS builder
 
 ARG VERSION
 
@@ -50,7 +50,7 @@ RUN chmod 0755 ./gradlew && \
 
 # Runtime stage. The java25 base is a JRE (Temurin), which is enough for java -jar.
 # hadolint ignore=DL3007
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:e02c02aba0089de05f9edda42f47f6c082aa46a0f3c25bd8b5e743034048a021
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:6e77c5812e299df998a2c65e47fd0c031acd3f500c4c121a071fb6fea3ea3d51
 
 ARG TARGETARCH
 

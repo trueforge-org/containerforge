@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '4567'
+filePaths:
+  - /app/tachidesk/Suwayomi-Server.jar
+  - /usr/share/licenses/tachidesk-docker/LICENSE
+  - /start.sh

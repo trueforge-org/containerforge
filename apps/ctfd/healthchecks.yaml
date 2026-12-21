@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+http:
+  - port: '8000'
+    path: /
+tcp:
+  - port: '8000'
+filePaths:
+  - /start.sh
+  - /app/CTFd/CTFd/__init__.py

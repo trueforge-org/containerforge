@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  breitbandmessung-de:
+    command:
+      - -version
+    entrypoint:
+      - /usr/local/bin/supercronic
+x-forgetool:
+  test:
+    expectedOutput: 0.2.52
+    mode: oneshot

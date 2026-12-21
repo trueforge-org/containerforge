@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=bassings/CouchPotatoServer versioning=loose
-  default = "3.312.0"
+  default = "3.324.0"
 }
 
 variable "LICENSE" {

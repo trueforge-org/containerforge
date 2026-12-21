@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/scripts/lib/ipv4.sh
+  - /app/scripts/lib/notify.sh
+  - /app/venv/bin/apprise

@@ -1,6 +1,6 @@
 # UNVERIFIED (initial draft): the Wine and Xvfb package names on ubuntu 26.04, the Steam build pin and
 # the start path have not been run. The V Rising server is Windows-only, so Wine runs it on Linux.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 USER root

@@ -1,11 +1,11 @@
 # UNVERIFIED: upstream build dependencies image (photoview/dependencies:trixie) is taken from the upstream
 # Dockerfile. Confirm it is public and versioned for this tag, or replace it with package installs
 # from the upstream scripts/ helpers.
-FROM photoview/dependencies:trixie@sha256:a671e9065f35225e923be4c785deb491945d0eb6976214a10b2380206630fccf AS dependencies
+FROM photoview/dependencies:trixie@sha256:21074db1be7a3abac3461678dce54f3502c288b1e280c5a2bae42bc1fdae3951 AS dependencies
 
 # UNVERIFIED: the Node major is not pinned by the plan. Upstream uses node:18, which is EOL.
 # The trueforge ubuntu base ships node, so node: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS ui
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS ui
 ARG VERSION
 ENV UI_PUBLIC_URL=/ \
   npm_config_cache=/tmp/npm
@@ -23,7 +23,7 @@ RUN mkdir -p /src && \
 # Go binaries are built in this stage only. Bookworm matches the upstream v2.4.0 build stage: the
 # libheif Go binding pinned by go.mod (v1.15.1) does not compile against trixie's libheif headers.
 # The trueforge ubuntu base ships go and git, so golang: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS api
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS api
 ARG VERSION
 USER root
 ENV \
@@ -54,7 +54,7 @@ RUN mkdir -p /src /out && \
   cp -r /src/api/data /out/data && \
   rm -rf /tmp/photoview.tar.gz /tmp/gocache /tmp/gomodcache
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 USER root
 

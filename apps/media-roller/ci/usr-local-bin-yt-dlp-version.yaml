@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  media-roller:
+    command:
+      - --version
+    entrypoint:
+      - /usr/local/bin/yt-dlp
+x-forgetool:
+  test:
+    expectedOutput: 2026.11.23
+    mode: oneshot

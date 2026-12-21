@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '27015'
+filePaths:
+  - /start.sh
+  - /app/bin/x64/factorio
+  - /defaults/config.ini

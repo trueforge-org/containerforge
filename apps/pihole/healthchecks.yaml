@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+healthCommands:
+  - command: dig +short +time=2 @127.0.0.1 pi.hole
+tcp:
+  - port: '53'
+  - port: '8080'

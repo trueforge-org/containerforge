@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  xmrig:
+    command:
+      - --version
+    entrypoint:
+      - /usr/bin/xmrig
+x-forgetool:
+  test:
+    expectedOutput: XMRig 6.25.0
+    mode: oneshot

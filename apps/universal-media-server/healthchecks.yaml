@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '9001'
+  - port: '9002'
+http:
+  - port: '9001'
+    path: /
+filePaths:
+  - /app/ums/ums.jar
+  - /usr/share/licenses/universal-media-server/LICENSE

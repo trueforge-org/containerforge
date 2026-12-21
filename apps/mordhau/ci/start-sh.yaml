@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  mordhau:
+    entrypoint:
+      - /start.sh
+    environment:
+      STEAM_INSTALL_DIR: /config/with space
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: 'ERROR: STEAM_INSTALL_DIR must not contain whitespace.'
+    mode: oneshot

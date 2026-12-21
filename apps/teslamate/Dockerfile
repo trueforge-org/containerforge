@@ -1,4 +1,4 @@
-FROM elixir:1.20.5-otp-29@sha256:d1bb8fde23a55a659c2059417ce4ad099e3efc95e8b444315f5874877fccd02e AS builder
+FROM elixir:1.20.5-otp-29@sha256:031c0f8566f50bfd44390feab31247c4261ea49d084bca1d274886983ddbedd2 AS builder
 # UNVERIFIED: pin the elixir:1.20.4-otp-29 digest at implementation time
 ARG VERSION
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
@@ -25,7 +25,7 @@ RUN mix release --path /opt/built \
     && mkdir -p /opt/legal \
     && cp /opt/app/NOTICE /opt/app/LICENSE /opt/legal/
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates libodbc2 libsctp1 libssl3t64 libstdc++6 tini tzdata \

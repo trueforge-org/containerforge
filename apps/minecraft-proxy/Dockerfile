@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:e02c02aba0089de05f9edda42f47f6c082aa46a0f3c25bd8b5e743034048a021
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:6e77c5812e299df998a2c65e47fd0c031acd3f500c4c121a071fb6fea3ea3d51
 
 # set version label
 ARG VERSION
@@ -10,7 +10,7 @@ ARG MC_MONITOR_VERSION=1.22.0
 # renovate: datasource=github-releases depName=itzg/rcon-cli
 ARG RCON_CLI_VERSION=1.10.0
 # renovate: datasource=github-releases depName=itzg/mc-image-helper
-ARG MC_HELPER_VERSION=1.82.1
+ARG MC_HELPER_VERSION=1.82.2
 
 RUN \
   echo "**** install helper tools (checked against the checksums each release publishes) ****" && \

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  prometheus-pve-exporter:
+    command:
+      - --help
+    entrypoint:
+      - /app/venv/bin/pve_exporter
+x-forgetool:
+  test:
+    expectedOutput: usage
+    mode: oneshot

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  llalon-github-backup:
+    command:
+      - --version
+    entrypoint:
+      - git
+x-forgetool:
+  test:
+    expectedOutput: git version
+    mode: oneshot

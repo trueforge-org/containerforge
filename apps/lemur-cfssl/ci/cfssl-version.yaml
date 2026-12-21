@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  lemur-cfssl:
+    command:
+      - version
+    entrypoint:
+      - cfssl
+x-forgetool:
+  test:
+    mode: oneshot

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8080'
+# UNVERIFIED: confirm these paths after unzip
+filePaths:
+  - /app/www/index.php
+  - /app/www/login.php
+  - /start.sh

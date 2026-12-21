@@ -1,5 +1,5 @@
 ---
-description: "Use when porting/rebuilding a Dockerfile into the ContainerForge layout under apps/<app>/. Triggers: 'port this Dockerfile', 'convert to containerforge', 'rebuild as forge container', 'add new app from Dockerfile', 'create app from existing Dockerfile'. Produces settings.yaml, start.sh, docker-bake.hcl, container-test.yaml, renovate annotations, builds, tests, and opens a PR adding the new app."
+description: "Use when porting/rebuilding a Dockerfile into the ContainerForge layout under apps/<app>/. Triggers: 'port this Dockerfile', 'convert to containerforge', 'rebuild as forge container', 'add new app from Dockerfile', 'create app from existing Dockerfile'. Produces docker-compose.yaml, healthchecks.yaml, start.sh, docker-bake.hcl, renovate annotations, builds, tests, and opens a PR adding the new app."
 name: "Container Porter"
 tools: [read, edit, search, execute, web, todo, agent]
 argument-hint: "Path or URL to a Dockerfile (and optional app name)"
@@ -14,7 +14,8 @@ You operate exclusively on `apps/<app>/`.
 
 - [`.github/copilot-instructions.md`](../copilot-instructions.md) — universal rules + dispatch table
 - [`.github/instructions/build-test-protocol.instructions.md`](../instructions/build-test-protocol.instructions.md) — **the build/run/test loop, log success criteria, DB-dep exception, round limit**. This agent's iterate-until-green loop IS that protocol.
-- The other files in `.github/instructions/` apply to each file you create (Dockerfile, docker-bake, settings.yaml, container-test, start-script, plus python-runtime / go-runtime when relevant).
+- **Transitional:** every app keeps both the legacy files (`settings.yaml`, `container-test.yaml`) and the new ones (`docker-compose.yaml`, `healthchecks.yaml`, `ci/`). Edit BOTH sets for anything that exists in both (ports, env, volumes, probes, skips), keep the probes identical, run `--config apps/<app>/container-test.yaml` when the local forgetool is old and `--dir apps/<app>` when it supports it, and never delete the legacy files. Create both sets for a new app.
+- The other files in `.github/instructions/` apply to each file you create (Dockerfile, docker-bake, docker-compose, compose-testing (`healthchecks.yaml` and `ci/`), start-script, plus python-runtime / go-runtime when relevant).
 
 If anything below appears to conflict with the protocol or an instruction file, the instruction file wins.
 
@@ -56,7 +57,7 @@ Then load the matching language-runtime instructions file (python-runtime / go-r
 3. **Reference siblings.** Use `runSubagent` (Explore) to look at 2–3 sibling apps of the same family for layout/patterns. Do not invent new patterns.
 4. **Plan.** Build a todo list with `manage_todo_list`.
 5. **Scaffold `apps/<app>/`** following the instruction files exactly:
-   - `Dockerfile`, `docker-bake.hcl`, `settings.yaml`, `start.sh`, `container-test.yaml`
+   - `Dockerfile`, `docker-bake.hcl`, `docker-compose.yaml` (example and test base, with dependencies as wired services), `healthchecks.yaml`, the legacy `settings.yaml` and `container-test.yaml` (same facts and identical probes), `start.sh`, and `ci/*.yaml` overlays only where a scenario is needed (for example a oneshot `--version` check)
    - `defaults/`, `etc/`, `app/` only when required for runtime copy
    - `DOWNSTREAM_CHANGES.md` only if this app is itself used as a `FROM` base elsewhere
 6. **Run the protocol loop end-to-end** (bake-print → build → run+log-check → test). Iterate until green or until the round limit is hit; if blocked by network/upstream, surface to the user instead of hacking around it.
@@ -70,7 +71,7 @@ Then load the matching language-runtime instructions file (python-runtime / go-r
 When done, reply with:
 - App path created
 - Base image used and version pinned
-- Build + test result summary
+- Build + test result summary (`forgetool containers test --image ... --dir apps/<app>`, or `--config apps/<app>/container-test.yaml` with an old forgetool)
 - PR URL
 - Any caveats (e.g. arm64 not yet validated)
 

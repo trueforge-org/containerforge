@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json",
+  "title": "Container compose file (docker-compose.yaml and ci/*.yaml)",
+  "description": "The compose specification plus the x-forgetool extension block that forgetool containers test reads. Compose ignores x-* keys, so the files stay valid for docker compose.",
+  "allOf": [
+    {
+      "$ref": "https://raw.githubusercontent.com/compose-spec/compose-spec/master/schema/compose-spec.json"
+    }
+  ],
+  "properties": {
+    "x-forgetool": {
+      "$ref": "#/$defs/forgetool"
+    }
+  },
+  "$defs": {
+    "forgetool": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Test and tooling metadata. In ci/*.yaml it is deep-merged over the base file: maps merge, lists and scalars replace.",
+      "properties": {
+        "service": {
+          "type": "string",
+          "description": "Name of the app service. Defaults to the app directory name."
+        },
+        "skip": {
+          "type": "string",
+          "description": "When non-empty the scenario is skipped and this is the reason (for example the app needs Kubernetes, an API key, or its dependencies are not wired yet). Set it to an empty string in a ci/ file to run that scenario anyway."
+        },
+        "upstream-env-url": {
+          "type": "string",
+          "description": "Link to the upstream environment variable documentation (used by the website)."
+        },
+        "test": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Test-only settings of a scenario.",
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": [
+                "service",
+                "oneshot"
+              ],
+              "default": "service",
+              "description": "service: start the stack and wait for the app to pass healthchecks.yaml. oneshot: run the app service to completion and check its exit code and output."
+            },
+            "timeoutSeconds": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Wait timeout in seconds. Runtime enforces a 180 second minimum."
+            },
+            "expectedOutput": {
+              "type": "string",
+              "description": "Substring that the output of a oneshot run must contain."
+            },
+            "exitCode": {
+              "type": "integer",
+              "description": "Expected exit code of a oneshot run. Defaults to 0."
+            }
+          }
+        }
+      }
+    }
+  }
+}

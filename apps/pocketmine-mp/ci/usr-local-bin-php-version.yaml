@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  pocketmine-mp:
+    command:
+      - --version
+    entrypoint:
+      - /usr/local/bin/php
+x-forgetool:
+  test:
+    expectedOutput: PHP 8.2.30
+    mode: oneshot

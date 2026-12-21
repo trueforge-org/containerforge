@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '10011'
+  - port: '30033'
+filePaths:
+  - /app/ts3server
+  - /usr/local/lib/libts3_ssh.so
+  - /usr/share/licenses/teamspeak3/LICENSE

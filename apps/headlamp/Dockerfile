@@ -1,7 +1,7 @@
 
 # Fetch the prebuilt release tarball for the target arch.
 # The tarball has one top-level directory (Headlamp-<version>-linux-<arch>/), stripped on extract.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS fetch
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS fetch
 ARG VERSION
 ARG TARGETARCH
 USER root
@@ -21,7 +21,7 @@ RUN echo "*** Fetching Headlamp ${VERSION} (${TARGETARCH}) ***" && \
   cp -a /tmp/hl/resources/frontend /tmp/out/ && \
   rm -rf /tmp/hl
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 USER root
 

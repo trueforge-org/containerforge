@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '9000'
+filePaths:
+  - /app/twonky/twonkyserver
+  - /usr/bin/ffmpeg
+  - /usr/share/licenses/twonky-server/NOTICES-Server.txt

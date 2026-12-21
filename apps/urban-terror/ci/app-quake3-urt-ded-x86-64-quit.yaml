@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  urban-terror:
+    command:
+      - +quit
+    entrypoint:
+      - /app/Quake3-UrT-Ded.x86_64
+x-forgetool:
+  test:
+    expectedOutput: ioQ3
+    mode: oneshot

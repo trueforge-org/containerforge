@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+healthCommands:
+  - command: test -d /app/ui/dist/metube
+tcp:
+  - port: '8081'
+http:
+  - port: '8081'
+    path: /
+filePaths:
+  - /start.sh
+  - /app/app/main.py
+  - /app/venv/bin/python
+  - /usr/local/bin/ffmpeg
+  - /usr/local/bin/ffprobe
+  - /usr/local/bin/bgutil-pot
+  - /usr/share/licenses/metube/LICENSE

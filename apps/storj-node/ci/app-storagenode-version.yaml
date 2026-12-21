@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  storj-node:
+    command:
+      - version
+    entrypoint:
+      - /app/storagenode
+x-forgetool:
+  test:
+    exitCode: 0
+    expectedOutput: v1.166.4
+    mode: oneshot

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '7474'
+http:
+  - port: '7474'
+    path: /
+filePaths:
+  - /app/autobrr
+  - /app/autobrrctl
+  - /usr/share/licenses/autobrr/LICENSE

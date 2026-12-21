@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "BUN_VERSION" {
   // renovate: datasource=docker depName=docker.io/oven/bun versioning=semver
-  default = "1.4.5"
+  default = "1.5.0"
 }
 
 variable "VTRACER_VERSION" {

@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8866'
+filePaths:
+  - /app/nextpvr/NextPVRServer.dll
+  - /app/nextpvr/NextPVRServer.runtimeconfig.json
+  - /usr/share/licenses/nextpvr/LICENSE.txt
+  - /start.sh

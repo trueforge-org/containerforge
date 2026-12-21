@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '3000'
+http:
+  # UNVERIFIED path: use '/' if /docs is absent in this release
+  - port: '3000'
+    path: /docs
+filePaths:
+  - /app/package.json
+  - /usr/share/licenses/browserless-chrome/LICENSE

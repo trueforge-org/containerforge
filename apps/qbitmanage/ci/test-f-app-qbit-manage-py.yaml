@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  qbitmanage:
+    command:
+      - -f
+      - /app/qbit_manage.py
+    entrypoint:
+      - test
+x-forgetool:
+  test:
+    mode: oneshot

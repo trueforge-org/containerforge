@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/bin/leaf_2_mqtt
+  - /usr/share/licenses/leaf2mqtt/LICENSE

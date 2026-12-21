@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '5216'
+http:
+  - port: '5216'
+    path: /api/config
+filePaths:
+  - /app/myspeed/server/index.js

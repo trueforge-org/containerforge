@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '2222'
+filePaths:
+  - /app/venv/bin/borg
+  - /etc/ssh/sshd_config
+  - /config/ssh/ssh_host_ed25519_key

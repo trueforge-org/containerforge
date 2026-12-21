@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: "8080"
+filePaths:
+  - /app/miniflux/miniflux
+  - /usr/share/licenses/miniflux/LICENSE
+  # narrowed: requires external postgresql; full functional test not feasible in single-container suite

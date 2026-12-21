@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/generic-device-plugin/generic-device-plugin
+  - /usr/share/licenses/generic-device-plugin/LICENSE

@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // Must match a luarvique/openwebrx release tag; owrx/version.py is checked against it at build time.
   // renovate: datasource=docker depName=slechev/openwebrxplus-softmbe versioning=loose
-  default = "1.2.133"
+  default = "1.2.134"
 }
 
 variable "LICENSE" {

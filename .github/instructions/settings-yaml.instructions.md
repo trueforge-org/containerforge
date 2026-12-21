@@ -5,6 +5,9 @@ paths:
   - "apps/**/settings.yaml"
 ---
 
+> **Transitional:** this file covers the legacy test system. While it still exists, the same facts must also be reflected in the compose files (see `compose-testing.instructions.md` and `docker-compose.instructions.md`). While both exist, the probes (`http`, `tcp`, `healthCommands`, `filePaths`) in `container-test.yaml` and `healthchecks.yaml` must stay identical: edit both.
+
+
 # settings.yaml Rules (apps/**/settings.yaml)
 
 ## Schema header

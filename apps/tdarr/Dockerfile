@@ -2,7 +2,7 @@
 # Upstream is the LinuxServer jammy base with s6 and root. This image is built on the trueforge Ubuntu base
 # and runs as apps. Tools come from the 26.04 archive, not from upstream builds (plan section 3).
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 ARG TARGETARCH

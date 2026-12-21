@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json",
+  "title": "Container healthchecks",
+  "description": "Schema for apps/*/healthchecks.yaml. The file drives the in-container HEALTHCHECK (forge-healthcheck) and is also read by forgetool containers test, so both use the same probes. Test-only settings live in docker-compose.yaml and ci/*.yaml (x-forgetool).",
+  "examples": [
+    {
+      "http": [
+        {
+          "port": "8123",
+          "path": "/"
+        }
+      ]
+    },
+    {
+      "tcp": [
+        {
+          "port": "8000"
+        }
+      ],
+      "filePaths": [
+        "/usr/local/bin/yq"
+      ]
+    },
+    {
+      "healthCommands": [
+        {
+          "command": "mycommand",
+          "expectedExitCode": 7,
+          "expectedContent": "ok",
+          "matchContent": true
+        }
+      ]
+    }
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "http": {
+      "type": "array",
+      "description": "HTTP probes against 127.0.0.1 inside the container. Each item sends a GET without following redirects. Without statusCode any 2xx or 3xx response is healthy.",
+      "examples": [
+        [
+          {
+            "port": "8123",
+            "path": "/",
+            "statusCode": 200
+          }
+        ]
+      ],
+      "items": {
+        "$ref": "#/$defs/httpTestConfig"
+      }
+    },
+    "tcp": {
+      "type": "array",
+      "description": "TCP probes: each port must accept a connection on 127.0.0.1 inside the container.",
+      "examples": [
+        [
+          {
+            "port": "8000"
+          }
+        ]
+      ],
+      "items": {
+        "$ref": "#/$defs/tcpTestConfig"
+      }
+    },
+    "healthCommands": {
+      "type": "array",
+      "description": "Exec probes, run as `sh -c <command>`. Exit code defaults to 0; set matchContent to require expectedContent in the output.",
+      "examples": [
+        [
+          {
+            "command": "mycommand"
+          },
+          {
+            "command": "mycommand --check",
+            "expectedExitCode": 7,
+            "expectedContent": "ok",
+            "matchContent": true
+          }
+        ]
+      ],
+      "items": {
+        "$ref": "#/$defs/healthCommandTestConfig"
+      }
+    },
+    "filePaths": {
+      "type": "array",
+      "description": "Files that must exist in the container. Checked by the tests as start-up waits (not by the in-container HEALTHCHECK).",
+      "examples": [
+        [
+          "/usr/local/bin/yq",
+          "/bin/sh"
+        ]
+      ],
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "\\S",
+        "description": "Absolute file path expected to exist in the container filesystem.",
+        "examples": [
+          "/usr/local/bin/yq",
+          "/bin/sh"
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "httpTestConfig": {
+      "title": "HTTP test",
+      "description": "Configuration for a single HTTP readiness check used in Containerforge Container Health Checks.",
+      "examples": [
+        {
+          "port": "8123",
+          "path": "/",
+          "statusCode": 200
+        }
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "port"
+      ],
+      "properties": {
+        "port": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Container port number to probe (string form, e.g. \"8123\").",
+          "examples": [
+            "8123",
+            "8080"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "default": "/",
+          "description": "HTTP path requested on the port. Defaults to `/` when omitted.",
+          "examples": [
+            "/",
+            "/healthz"
+          ]
+        },
+        "statusCode": {
+          "type": "integer",
+          "description": "Expected HTTP status code. When omitted, any 2xx or 3xx response is healthy (both in the container HEALTHCHECK and in tests).",
+          "examples": [
+            200,
+            400,
+            403
+          ]
+        }
+      }
+    },
+    "tcpTestConfig": {
+      "title": "TCP test",
+      "description": "Configuration for a single TCP listening check used in Containerforge Container Health Checks, using only a container port.",
+      "examples": [
+        {
+          "port": "8000"
+        }
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "port"
+      ],
+      "properties": {
+        "port": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Container port number to wait on (string form, e.g. \"8000\").",
+          "examples": [
+            "8000",
+            "8123"
+          ]
+        }
+      }
+    },
+    "healthCommandTestConfig": {
+      "title": "Health command test",
+      "description": "Configuration for a single exec-based health command used in Containerforge Container Health Checks. Commands are executed as `sh -c <command>` while the container is running.",
+      "examples": [
+        {
+          "command": "mycommand"
+        },
+        {
+          "command": "mycommand --check",
+          "expectedExitCode": 7,
+          "expectedContent": "ok",
+          "matchContent": true
+        }
+      ],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "command"
+      ],
+      "properties": {
+        "command": {
+          "$ref": "#/$defs/nonEmptyString",
+          "description": "Shell command to execute inside the running container.",
+          "examples": [
+            "mycommand",
+            "mycommand --check"
+          ]
+        },
+        "expectedExitCode": {
+          "type": "integer",
+          "description": "Expected command exit code. Runtime defaults to 0 when omitted.",
+          "examples": [
+            0,
+            7
+          ]
+        },
+        "expectedContent": {
+          "type": "string",
+          "description": "Expected substring in command output. Used only when matchContent is true.",
+          "examples": [
+            "ok",
+            "ready"
+          ]
+        },
+        "matchContent": {
+          "type": "boolean",
+          "description": "Enable substring matching against command output.",
+          "examples": [
+            true,
+            false
+          ]
+        }
+      }
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S",
+      "description": "String that must contain at least one non-whitespace character.",
+      "examples": [
+        "8123",
+        "/"
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  plexanisync:
+    command:
+      - -c
+      - __import__('plexanisync'),__import__('plexapi'),__import__('requests'),__import__('ruyaml');print('imports-ok')
+    entrypoint:
+      - /app/venv/bin/python
+    environment:
+      PYTHONPATH: /app/plexanisync
+x-forgetool:
+  test:
+    expectedOutput: imports-ok
+    mode: oneshot

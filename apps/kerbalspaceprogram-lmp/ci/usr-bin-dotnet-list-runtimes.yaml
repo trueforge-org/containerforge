@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  kerbalspaceprogram-lmp:
+    command:
+      - --list-runtimes
+    entrypoint:
+      - /usr/bin/dotnet
+x-forgetool:
+  test:
+    expectedOutput: Microsoft.AspNetCore.App 10.0
+    mode: oneshot

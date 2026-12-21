@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  arksurvivalevolved:
+    command:
+      - --version
+    entrypoint:
+      - arkmanager
+x-forgetool:
+  test:
+    expectedOutput: 'Version:'
+    exitCode: 1
+    mode: oneshot

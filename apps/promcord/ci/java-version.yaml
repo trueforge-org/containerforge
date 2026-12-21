@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  promcord:
+    command:
+      - --version
+    entrypoint:
+      - java
+x-forgetool:
+  test:
+    expectedOutput: openjdk 17
+    mode: oneshot

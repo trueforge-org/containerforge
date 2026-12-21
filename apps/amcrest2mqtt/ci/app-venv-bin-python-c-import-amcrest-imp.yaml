@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  amcrest2mqtt:
+    command:
+      - -c
+      - __import__('amcrest'),__import__('paho.mqtt.client'),__import__('slugify');print('imports'+'-ok')
+    entrypoint:
+      - /app/venv/bin/python
+x-forgetool:
+  test:
+    expectedOutput: imports-ok
+    mode: oneshot

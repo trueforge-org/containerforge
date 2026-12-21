@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  ffmpeg-mkvdts2ac3:
+    command:
+      - --version
+    entrypoint:
+      - mkvmerge
+x-forgetool:
+  test:
+    mode: oneshot

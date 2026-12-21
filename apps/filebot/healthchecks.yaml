@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/filebot/filebot.sh
+  - /usr/share/licenses/filebot/NOTICE
+  # UNVERIFIED: fpcalc path from the libchromaprint-tools package.
+  - /usr/bin/fpcalc
+  - /start.sh

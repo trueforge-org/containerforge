@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  corekeeper:
+    entrypoint:
+      - /start.sh
+    environment:
+      STEAM_USERNAME: tester
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: STEAM_PASSWORD is required when using authenticated Steam login
+    mode: oneshot

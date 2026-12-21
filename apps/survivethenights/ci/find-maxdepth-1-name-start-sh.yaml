@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  survivethenights:
+    command:
+      - /
+      - -maxdepth
+      - "1"
+      - -name
+      - start.sh
+    entrypoint:
+      - find
+x-forgetool:
+  test:
+    expectedOutput: /start.sh
+    mode: oneshot

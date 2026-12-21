@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  gluetun:
+    command:
+      - /gluetun
+    entrypoint:
+      - readlink
+x-forgetool:
+  test:
+    expectedOutput: /config
+    mode: oneshot

@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '3000'
+filePaths:
+  - /start.sh
+  - /app/invidious/invidious
+  - /usr/share/licenses/invidious/LICENSE

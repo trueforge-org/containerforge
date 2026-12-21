@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /manager
+  - /usr/local/bin/rclone
+  - /usr/local/bin/restic
+  - /usr/local/bin/syncthing
+  - /usr/local/bin/diskrsync
+  - /usr/local/bin/diskrsync-tcp

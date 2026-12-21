@@ -1,5 +1,5 @@
 # Build stage: upstream builder image (tag only). UNVERIFIED: pin the digest before merge.
-FROM --platform=$BUILDPLATFORM quay.io/projectquay/golang:1.26 AS build
+FROM --platform=$BUILDPLATFORM quay.io/projectquay/golang:1.27@sha256:ca79dfd71bc54f5bbec651a6cedbd0673f3e6d436b67781b8ea41bb7e0ec4233 AS build
 
 ARG VERSION
 ARG TARGETOS
@@ -26,7 +26,7 @@ RUN set -eux; \
     go build -ldflags "-s -w" -a -o /out/csi-addons-manager cmd/manager/main.go
 
 # Final stage
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 USER root

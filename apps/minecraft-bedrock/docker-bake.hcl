@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=itzg/docker-minecraft-bedrock-server versioning=loose
-  default = "2026.12.1"
+  default = "2026.12.2"
 }
 
 variable "SET_PROPERTY_VERSION" {

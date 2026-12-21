@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# UNVERIFIED: no port probe yet. Add a tcp or udp probe once the port is confirmed in settings.yaml.
+filePaths:
+  - /app/counterstrike2d/cs2d_dedicated
+  - /usr/share/licenses/counterstrike2d/NOTICE
+  - /start.sh

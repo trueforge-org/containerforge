@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  orcaslicer:
+    command:
+      - /app/orcaslicer/AppRun
+      - /app/orcaslicer/bin/orca-slicer
+      - /usr/bin/Xvfb
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /usr/bin/Xvfb
+    mode: oneshot

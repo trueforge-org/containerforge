@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/xonotic/xonotic-linux64-dedicated
+  - /app/xonotic/data/xonotic-20230620-data.pk3
+  - /defaults/server.cfg

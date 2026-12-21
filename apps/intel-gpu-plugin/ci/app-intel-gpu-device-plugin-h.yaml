@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  intel-gpu-plugin:
+    command:
+      - -h
+    entrypoint:
+      - /app/intel_gpu_device_plugin
+x-forgetool:
+  test:
+    expectedOutput: Usage
+    mode: oneshot

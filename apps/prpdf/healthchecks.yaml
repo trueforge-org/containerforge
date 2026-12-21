@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/prpdf/prpdf.py
+  - /app/venv/bin/flask
+  - /usr/bin/gs
+  - /usr/bin/tesseract
+http:
+  - port: '5000'
+    path: /

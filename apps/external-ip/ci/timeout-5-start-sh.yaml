@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  external-ip:
+    command:
+      - "5"
+      - /start.sh
+    entrypoint:
+      - timeout
+    environment:
+      DELAY: bogus
+x-forgetool:
+  test:
+    exitCode: 124
+    expectedOutput: Bad parameter for DELAY
+    mode: oneshot

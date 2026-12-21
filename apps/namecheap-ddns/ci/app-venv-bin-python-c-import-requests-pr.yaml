@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  namecheap-ddns:
+    command:
+      - -c
+      - __import__('requests');print('requests'+'-ok')
+    entrypoint:
+      - /app/venv/bin/python
+x-forgetool:
+  test:
+    exitCode: 0
+    expectedOutput: requests-ok
+    mode: oneshot

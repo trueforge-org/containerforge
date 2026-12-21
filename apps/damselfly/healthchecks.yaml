@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '6363'
+http:
+  - port: '6363'
+    path: /
+filePaths:
+  - /app/Damselfly.Web.Server
+  - /usr/share/licenses/damselfly/LICENSE

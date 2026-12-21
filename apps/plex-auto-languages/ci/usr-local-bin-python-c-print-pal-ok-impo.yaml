@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  plex-auto-languages:
+    command:
+      - -c
+      - print('pal'+'-ok'*__import__('os').path.isfile('/app/plex-auto-languages/main.py'))
+    entrypoint:
+      - /usr/local/bin/python
+x-forgetool:
+  test:
+    expectedOutput: pal-ok
+    mode: oneshot

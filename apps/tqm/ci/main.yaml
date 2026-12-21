@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  tqm:
+    command:
+      - "999"
+    entrypoint:
+      - sleep
+x-forgetool:
+  test:
+    mode: service

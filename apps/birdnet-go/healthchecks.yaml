@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8080'
+http:
+  - port: '8080'
+    path: /health
+filePaths:
+  - /app/birdnet-go/birdnet-go
+  - /usr/share/licenses/birdnet-go/LICENSE
+  - /start.sh

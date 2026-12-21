@@ -1,0 +1,61 @@
+---
+# yaml-language-server: $schema=https://json.schemastore.org/github-action.json
+name: Split Matrix
+description: Split a JSON array into 5 round-robin batches so no matrix goes over the 256 configuration limit
+
+inputs:
+  items:
+    description: JSON array of items to split
+    required: true
+
+outputs:
+  batch1:
+    description: Batch 1 (JSON array)
+    value: ${{ steps.split.outputs.batch1 }}
+  batch2:
+    description: Batch 2 (JSON array)
+    value: ${{ steps.split.outputs.batch2 }}
+  batch3:
+    description: Batch 3 (JSON array)
+    value: ${{ steps.split.outputs.batch3 }}
+  batch4:
+    description: Batch 4 (JSON array)
+    value: ${{ steps.split.outputs.batch4 }}
+  batch5:
+    description: Batch 5 (JSON array)
+    value: ${{ steps.split.outputs.batch5 }}
+
+runs:
+  using: composite
+  steps:
+    - name: Split
+      id: split
+      shell: bash
+      env:
+        ITEMS: ${{ inputs.items }}
+      run: |-
+        set -euo pipefail
+        batches=5
+        limit=256
+
+        total="$(jq -e 'length' <<< "${ITEMS}")"
+        {
+          echo '## Matrix batches'
+          echo
+          echo "${total} items split over ${batches} batches"
+          echo
+          echo '| Batch | Items |'
+          echo '|-------|-------|'
+        } >> "${GITHUB_STEP_SUMMARY}"
+
+        for ((b = 1; b <= batches; b++)); do
+          batch="$(jq -c --argjson n "${batches}" --argjson b "$((b - 1))" \
+            '[to_entries[] | select(.key % $n == $b) | .value]' <<< "${ITEMS}")"
+          count="$(jq 'length' <<< "${batch}")"
+          echo "| ${b} | ${count} |" >> "${GITHUB_STEP_SUMMARY}"
+          if (( count > limit )); then
+            echo "::error::Batch ${b} has ${count} items, which exceeds the matrix limit of ${limit}. Add more batches."
+            exit 1
+          fi
+          echo "batch${b}=${batch}" >> "${GITHUB_OUTPUT}"
+        done

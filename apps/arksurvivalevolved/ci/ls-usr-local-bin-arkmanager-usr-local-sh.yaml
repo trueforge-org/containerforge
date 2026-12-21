@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  arksurvivalevolved:
+    command:
+      - /usr/local/bin/arkmanager
+      - /usr/local/share/steamcmd/steamcmd.sh
+      - /defaults/arkmanager.cfg
+      - /start.sh
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /usr/local/bin/arkmanager
+    mode: oneshot

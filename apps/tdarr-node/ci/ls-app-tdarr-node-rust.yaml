@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  tdarr-node:
+    command:
+      - /app/tdarr-node/rust
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: Tdarr_Node_Rust
+    mode: oneshot

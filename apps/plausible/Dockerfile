@@ -18,8 +18,8 @@ RUN apt-get update && \
 
 # UNVERIFIED: Node 24 per upstream Dockerfile. Copying binaries from a bookworm image may not match this glibc;
 # installing Node in this stage is the alternative.
-COPY --from=node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f /usr/local/bin/node /usr/local/bin/
-COPY --from=node:26.15.0-bookworm-slim@sha256:4a5807762790d6e489c993634938788d597859e636be4c5219f4f3690119ba2f /usr/local/lib/node_modules /usr/local/lib/node_modules
+COPY --from=node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 /usr/local/bin/node /usr/local/bin/
+COPY --from=node:26.15.1-bookworm-slim@sha256:91800df00693b328158b9ed5ed77eb28d63afdba500fed37789eed57dc17e214 /usr/local/lib/node_modules /usr/local/lib/node_modules
 # COPY --from dereferences the npm/npx symlinks, which then cannot find ../lib, so recreate them
 RUN ln -sf ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm && \
   ln -sf ../lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
@@ -42,7 +42,7 @@ RUN mix deps.get --only ce && \
   mix sentry.package_source_code && \
   mix release plausible --path /out
 
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 

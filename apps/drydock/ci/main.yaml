@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  drydock:
+    environment:
+      DD_ANONYMOUS_AUTH_CONFIRM: "true"
+x-forgetool:
+  test:
+    mode: service

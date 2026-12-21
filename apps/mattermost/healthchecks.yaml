@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8065'
+http:
+  - port: '8065'
+    path: /api/v4/system/ping
+filePaths:
+  - /app/mattermost/bin/mattermost
+  - /app/mattermost/client

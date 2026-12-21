@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  godaddy-ddns:
+    command:
+      - "5"
+      - /start.sh
+    entrypoint:
+      - timeout
+x-forgetool:
+  test:
+    exitCode: 124
+    expectedOutput: missing required setting(s)
+    mode: oneshot

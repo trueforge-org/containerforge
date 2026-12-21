@@ -1,7 +1,11 @@
 ---
 # yaml-language-server: $schema=https://json.schemastore.org/github-action.json
 name: App Tests
-description: Takes an app and an app image, then runs the app tests with a pinned forgetool
+description: >-
+  Takes an app and an app image, then runs the app tests with a pinned forgetool. With a forgetool
+  that supports `containers test --dir` and an app that has a docker-compose.yaml, every compose
+  scenario runs (docker-compose.yaml plus each ci/*.yaml). Otherwise the legacy single-container
+  test from container-test.yaml runs.
 
 inputs:
   app:
@@ -30,4 +34,11 @@ runs:
       run: |-
         set -o pipefail
         mkdir -p "${RUNNER_TEMP}/test-logs"
-        forgetool containers test --image "${TEST_IMAGE}" --config "./apps/${APP}/container-test.yaml" 2>&1 | tee "${RUNNER_TEMP}/test-logs/${APP}.log"
+        log="${RUNNER_TEMP}/test-logs/${APP}.log"
+
+        # Both systems are supported while the apps carry both file sets. The compose system needs a
+        # forgetool with `containers test --dir` (captured first: grep -q would SIGPIPE the pipeline).
+        echo "::notice::Compose container tests for ${APP}"
+        # Skips are decided by forgetool from x-forgetool.skip in the compose files.
+        forgetool containers test --image "${TEST_IMAGE}" --dir "./apps/${APP}" 2>&1 | tee "${log}"
+        exit "${PIPESTATUS[0]}"

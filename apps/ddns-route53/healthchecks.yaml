@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+filePaths:
+  - /app/ddns-route53
+  - /start.sh
+  - /usr/share/licenses/ddns-route53/LICENSE

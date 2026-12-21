@@ -1,7 +1,7 @@
 # Initial draft from plan.md. UNVERIFIED items are marked inline.
 
 # Frontend build (pinry-spa) needs node. The python base has no node or corepack, so this stage uses the ubuntu base.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692 AS frontend
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS frontend
 ARG VERSION
 USER root
 ENV PNPM_HOME=/tmp/pnpm \

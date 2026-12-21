@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  traefik-forward-auth:
+    environment:
+      PROVIDERS_GOOGLE_CLIENT_ID: test-client-id
+      PROVIDERS_GOOGLE_CLIENT_SECRET: test-client-secret
+x-forgetool:
+  test:
+    mode: service

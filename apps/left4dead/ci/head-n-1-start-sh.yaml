@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  left4dead:
+    command:
+      - -n
+      - "1"
+      - /start.sh
+    entrypoint:
+      - head
+x-forgetool:
+  test:
+    expectedOutput: '#!/usr/bin/env bash'
+    mode: oneshot

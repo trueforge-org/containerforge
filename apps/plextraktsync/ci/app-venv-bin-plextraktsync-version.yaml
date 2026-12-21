@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  plextraktsync:
+    command:
+      - --version
+    entrypoint:
+      - /app/venv/bin/plextraktsync
+x-forgetool:
+  test:
+    expectedOutput: 0.36.0
+    mode: oneshot

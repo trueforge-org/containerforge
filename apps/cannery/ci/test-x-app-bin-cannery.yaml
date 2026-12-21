@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  cannery:
+    command:
+      - -x
+      - /app/bin/cannery
+    entrypoint:
+      - test
+x-forgetool:
+  test:
+    mode: oneshot

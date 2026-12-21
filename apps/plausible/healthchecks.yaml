@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+# UNVERIFIED: port 8000 may only open after the database connects
+tcp:
+  - port: '8000'
+filePaths:
+  - /app/bin/plausible
+  - /start.sh
+  - /usr/share/licenses/plausible/LICENSE.md

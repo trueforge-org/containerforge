@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
+
+tcp:
+  - port: '8073'
+http:
+  - port: '8073'
+    path: /metrics
+filePaths:
+  - /start.sh
+  - /defaults/openwebrx.conf

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  zurg:
+    command:
+      - version
+    entrypoint:
+      - /app/zurg/zurg
+x-forgetool:
+  test:
+    expectedOutput: Built At
+    mode: oneshot

@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  googlephotossync:
+    command:
+      - --version
+    entrypoint:
+      - gphotos-sync
+x-forgetool:
+  test:
+    expectedOutput: 3.2.5
+    mode: oneshot

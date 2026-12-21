@@ -1,0 +1,13 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  sinusbot:
+    command:
+      - /app/sinusbot/sinusbot
+      - /app/sinusbot/config.ini.dist
+      - /start.sh
+    entrypoint:
+      - ls
+x-forgetool:
+  test:
+    expectedOutput: /app/sinusbot/sinusbot
+    mode: oneshot
