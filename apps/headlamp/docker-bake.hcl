@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=headlamp-k8s/headlamp versioning=semver
-  default = "v0.46.0"
+  default = "v0.47.0"
 }
 
 variable "LICENSE" {
