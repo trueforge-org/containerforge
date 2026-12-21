@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=go-gitea/gitea versioning=semver
-  default = "28.4.0"
+  default = "28.5.0"
 }
 
 variable "LICENSE" {

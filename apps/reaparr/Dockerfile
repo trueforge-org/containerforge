@@ -1,7 +1,7 @@
 
 # UNVERIFIED: the ubuntu:26.04 digest comes from plan.md section 3; confirm it on ghcr.io before the first build.
 # Source stage: fetch and extract the tagged source once, for both build stages.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS source
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS source
 
 ARG VERSION
 USER root
@@ -16,7 +16,7 @@ RUN echo "*** Fetching Reaparr v${VERSION} ***" && \
 
 # UNVERIFIED: the Debian-based bun 1.4.0 tag (upstream uses the alpine variant); pin the digest at port time.
 # The trueforge ubuntu base ships node; bun is installed via its installer on ubuntu.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS client
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS client
 
 ARG VERSION
 USER root
@@ -31,19 +31,16 @@ RUN bun install --frozen-lockfile && \
   NUXT_PUBLIC_VERSION="${VERSION}" \
   bun run generate --fail-on-error
 
-# UNVERIFIED: the sdk tag 10.0 (upstream); pin the digest at port time.
-# .NET SDK 10.0 is installed from the Ubuntu repos on the trueforge ubuntu base.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS server
+# .NET 11 SDK (Reaparr 1.x targets net11.0, which the ubuntu:26.04 archive does not ship).
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:2a660309f71c98a08ed4f643fa97af262918c1ceb692121c05b08ad9b5e36e01 AS server
 
 ARG VERSION
 ARG TARGETARCH
-USER root
 ENV DOTNET_CLI_TELEMETRY_OPTOUT=1 \
     DOTNET_NOLOGO=1
 
-RUN apt-get update && \
-  apt-get install -y --no-install-recommends dotnet-sdk-10.0 && \
-  rm -rf /var/lib/apt/lists/*
+COPY --from=source /src /src
+WORKDIR /src
 
 RUN case "${TARGETARCH}" in \
     amd64) RID=linux-x64 ;; \
@@ -59,7 +56,7 @@ RUN case "${TARGETARCH}" in \
     -p:InformationalVersion="${VERSION}"
 
 # MP4Box comes from GPAC. The ubuntu:26.04 archive has no gpac package, so build it here.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9 AS gpac
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS gpac
 
 ARG GPAC_VERSION
 USER root
@@ -84,8 +81,11 @@ RUN echo "*** Building GPAC v${GPAC_VERSION} (MP4Box) ***" && \
   make -j"$(nproc)" && \
   test -x bin/gcc/MP4Box
 
+# ASP.NET Core 11 runtime (glibc), copied into the runtime stage below.
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:5cc5fe85eb117efd296c76547c44d24ff2aea1e90000a881f0a1c15748efda60 AS dotnet-runtime
+
 # Runtime stage: ubuntu (glibc).
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:cdd3e9c24cbd260e94aeef26bfc0a20e4a11f1d7c6c60920fd89c21205eecfc9
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
 USER root
@@ -95,7 +95,6 @@ USER root
 RUN echo "*** Installing runtime packages ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    aspnetcore-runtime-10.0 \
     ffmpeg \
     libicu-dev \
     libkrb5-3 \
@@ -104,6 +103,8 @@ RUN echo "*** Installing runtime packages ***" && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/*
 
+COPY --from=dotnet-runtime /usr/share/dotnet /usr/share/dotnet
+RUN ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet
 COPY --from=server /app/publish /app
 COPY --from=client /build/ClientApp/.output/public /app/wwwroot
 COPY --from=gpac /build/gpac/bin/gcc/MP4Box /usr/bin/MP4Box

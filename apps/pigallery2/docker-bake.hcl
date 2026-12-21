@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=bpatrik/pigallery2 versioning=semver
-  default = "3.8.0"
+  default = "4.0.0"
 }
 
 variable "LICENSE" {
