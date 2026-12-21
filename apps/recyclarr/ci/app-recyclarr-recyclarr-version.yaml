@@ -2,10 +2,11 @@
 services:
   recyclarr:
     command:
-      - --version
+      - /app/recyclarr/recyclarr --version | grep -F "v${VERSION:?VERSION must be set to the app version} "
     entrypoint:
-      - /app/recyclarr/recyclarr
+      - /bin/sh
+      - -c
 x-forgetool:
   test:
-    expectedOutput: 9.1.0
+    exitCode: 0
     mode: oneshot
