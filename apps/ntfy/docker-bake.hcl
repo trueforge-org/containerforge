@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=binwiederhier/ntfy versioning=semver
-  default = "2.38.4"
+  default = "2.39.0"
 }
 
 variable "LICENSE" {
