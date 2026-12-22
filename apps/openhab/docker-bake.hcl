@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=openhab/openhab-distro versioning=semver
-  default = "5.2.5"
+  default = "5.3.0"
 }
 
 variable "LICENSE" {
