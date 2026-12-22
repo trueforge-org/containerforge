@@ -1,4 +1,4 @@
-FROM elixir:1.20.5-otp-29@sha256:031c0f8566f50bfd44390feab31247c4261ea49d084bca1d274886983ddbedd2 AS builder
+FROM elixir:1.20.5-otp-29@sha256:236299437b11381a951b01fb245507e3cd183e387b06096184aef3ded823b854 AS builder
 # UNVERIFIED: pin the elixir:1.20.4-otp-29 digest at implementation time
 ARG VERSION
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
