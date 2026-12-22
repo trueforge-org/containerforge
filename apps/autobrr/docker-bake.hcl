@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=autobrr/autobrr versioning=semver
-  default = "1.93.0"
+  default = "1.94.0"
 }
 
 variable "LICENSE" {
