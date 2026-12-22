@@ -22,7 +22,9 @@ RUN \
     ffmpeg \
     imagemagick \
     libjpeg-turbo8 \
-    openssh-client && \
+    openssh-client \
+    libudev-dev \
+    libusb-1.0-0-dev && \
   echo "**** install octoprint ${VERSION} ****" && \
   mkdir -p /tmp/ds && \
   python3 -m pip download -d /tmp/ds \
@@ -37,8 +39,6 @@ RUN \
    curl -fsSL -o /usr/share/licenses/octoprint/LICENSE.txt \
     "https://raw.githubusercontent.com/OctoPrint/OctoPrint/${VERSION}/LICENSE.txt") && \
   echo "**** cleanup ****" && \
-  apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
-    build-essential libffi-dev libjpeg-dev zlib1g-dev libyaml-dev && \
   apt-get clean && \
   rm -rf \
     /tmp/* \
