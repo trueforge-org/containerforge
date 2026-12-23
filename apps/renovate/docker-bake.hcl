@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=renovate/renovate
-  default = "45.49.10"
+  default = "45.49.12"
 }
 
 variable "LICENSE" {
