@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=openobserve/openobserve versioning=semver
-  default = "v1.2.0"
+  default = "v1.3.0"
 }
 
 variable "LICENSE" {
