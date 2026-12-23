@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=mudler/LocalAI versioning=semver
-  default = "5.3.0"
+  default = "5.3.1"
 }
 
 variable "LICENSE" {
