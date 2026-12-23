@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "CURL_IMPERSONATE_VERSION" {
   // renovate: datasource=github-releases depName=lexiforest/curl-impersonate versioning=loose
-  default = "2.4.2"
+  default = "2.5.0"
 }
 
 variable "LICENSE" {
