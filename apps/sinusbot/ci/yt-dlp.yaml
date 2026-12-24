@@ -1,0 +1,15 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  sinusbot:
+    command:
+      - --verbose
+      - --simulate
+      - --ignore-config
+      - "https://127.0.0.1:1/"
+    entrypoint:
+      - yt-dlp
+x-forgetool:
+  test:
+    exitCode: 1
+    expectedOutput: 'JS runtimes: deno-'
+    mode: oneshot

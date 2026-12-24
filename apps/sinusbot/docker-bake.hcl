@@ -9,6 +9,16 @@ variable "VERSION" {
   default = "1.1h"
 }
 
+variable "YTDLP_VERSION" {
+  // renovate: datasource=github-releases depName=yt-dlp/yt-dlp versioning=loose
+  default = "2026.12.12"
+}
+
+variable "DENO_VERSION" {
+  // renovate: datasource=github-releases depName=denoland/deno versioning=semver
+  default = "2.9.10"
+}
+
 variable "LICENSE" {
   // UNVERIFIED: closed-source vendor licence. Linux use needs a TeamSpeak licence or a hosting provider.
   default = "UNVERIFIED"
@@ -26,6 +36,8 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    YTDLP_VERSION = "${YTDLP_VERSION}"
+    DENO_VERSION = "${DENO_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

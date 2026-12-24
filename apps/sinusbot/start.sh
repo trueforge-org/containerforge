@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upstream runs yt-dlp -U on every start. It is not run here, because it writes and needs network.
+# Upstream runs yt-dlp -U on every start. It is not run here, because yt-dlp is updated with the image.
 set -eu
 
 mkdir -p /config/data /config/scripts /tmp/home

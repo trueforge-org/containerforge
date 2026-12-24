@@ -21,11 +21,12 @@ RUN set -eux; \
 
 # Upstream generates en_US.UTF-8. C.UTF-8 is used instead. UNVERIFIED that the bot needs en_US.
 ENV HOME=/tmp/home \
+    DENO_DIR=/tmp/deno \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
 
 # Upstream's package list. Xvfb is the display the TeamSpeak client runs on.
-# TTS, yt-dlp, deno and x11vnc are left out.
+# Text-to-speech and x11vnc are left out.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
@@ -62,6 +63,8 @@ RUN set -eux; \
         libxslt1.1 \
         libxtst6 \
         procps \
+        python3 \
+        unzip \
         xvfb; \
     rm -rf /var/lib/apt/lists/*
 
@@ -81,6 +84,24 @@ RUN set -eux; \
     ln -sfn /config/config.ini /app/sinusbot/config.ini; \
     ln -sfn /config/data/private.dat /app/sinusbot/private.dat; \
     chmod -R a+rX /app/sinusbot; \
+    rm -rf /tmp/*
+
+# yt-dlp plays links from YouTube and other sites. It needs python3, and Deno to solve YouTube's JavaScript checks.
+ARG YTDLP_VERSION
+ARG DENO_VERSION
+RUN set -eux; \
+    mkdir /tmp/dl; \
+    cd /tmp/dl; \
+    curl -fsSLO "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/yt-dlp"; \
+    curl -fsSLO "https://github.com/yt-dlp/yt-dlp/releases/download/${YTDLP_VERSION}/SHA2-256SUMS"; \
+    grep ' yt-dlp$' SHA2-256SUMS | sha256sum -c -; \
+    curl -fsSLO "https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-x86_64-unknown-linux-gnu.zip"; \
+    curl -fsSLO "https://github.com/denoland/deno/releases/download/v${DENO_VERSION}/deno-x86_64-unknown-linux-gnu.zip.sha256sum"; \
+    sha256sum -c deno-x86_64-unknown-linux-gnu.zip.sha256sum; \
+    install -m 0755 yt-dlp /usr/local/bin/yt-dlp; \
+    unzip -q deno-x86_64-unknown-linux-gnu.zip -d /usr/local/bin; \
+    chmod 0755 /usr/local/bin/deno; \
+    echo 'YoutubeDLPath = "/usr/local/bin/yt-dlp"' >> /app/sinusbot/config.ini.dist; \
     rm -rf /tmp/*
 
 # TeamSpeak 3 client the bot drives. The path matches TS3Path in config.ini.dist.
