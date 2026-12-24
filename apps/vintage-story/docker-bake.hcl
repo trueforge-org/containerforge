@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=custom.vintagestory depName=vintagestory versioning=semver
-  default = "1.22.7"
+  default = "1.22.8"
 }
 
 variable "LICENSE" {
