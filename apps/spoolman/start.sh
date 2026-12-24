@@ -1,6 +1,18 @@
 #!/usr/bin/env bash
 set -eu
 
+# Upstream treats an empty variable as set and then refuses to start, for example on an empty SPOOLMAN_DB_NAME with SQLite.
+for var in "${!SPOOLMAN_@}"; do
+  if [ -z "${!var}" ]; then
+    unset "$var"
+  fi
+done
+
+# SQLite is a file and does not accept a port.
+if [ "${SPOOLMAN_DB_TYPE:-sqlite}" = "sqlite" ]; then
+  unset SPOOLMAN_DB_PORT
+fi
+
 # persistent data, logs and backups live in /config (an empty /config is fine)
 mkdir -p /config/data /config/logs /config/backups
 

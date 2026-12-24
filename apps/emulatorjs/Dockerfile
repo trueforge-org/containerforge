@@ -119,8 +119,9 @@ RUN \
   apt-get install -y --no-install-recommends \
     mame-tools && \
   mkdir -p /data && \
-  echo "**** allow non-root nginx to bind low ports ****" && \
-  setcap 'cap_net_bind_service=+ep' /usr/sbin/nginx && \
+  echo "**** add an nginx copy that may bind low ports ****" && \
+  cp /usr/sbin/nginx /usr/local/sbin/nginx-bind && \
+  setcap 'cap_net_bind_service=+ep' /usr/local/sbin/nginx-bind && \
   echo "**** cleanup ****" && \
   rm -rf \
     /tmp/* && \
