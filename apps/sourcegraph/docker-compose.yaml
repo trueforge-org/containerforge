@@ -7,6 +7,12 @@ x-forgetool:
 name: sourcegraph
 services:
   sourcegraph:
+    # The image runs as root and starts its own services, such as PostgreSQL, as other users.
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - SETGID
+      - SETUID
     cap_drop:
       - ALL
     container_name: sourcegraph
