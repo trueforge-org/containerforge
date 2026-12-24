@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Notifiarr/notifiarr versioning=loose
-  default = "v0.10.1"
+  default = "v0.11.0"
 }
 
 variable "LICENSE" {
