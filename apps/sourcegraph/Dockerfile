@@ -42,6 +42,6 @@ VOLUME /config
 
 EXPOSE 7080
 
-HEALTHCHECK --start-period=60s CMD ["/healthcheck.sh"]
+HEALTHCHECK --start-period=60s CMD ["curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:7080/healthz"]
 
 CMD ["/start.sh"]
