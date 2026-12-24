@@ -16,6 +16,11 @@ for var in APP_KEY DB_DATABASE DB_USERNAME DB_PASSWORD DB_HOST MAIL_USERNAME MAI
   file_env "$var"
 done
 
+# An empty APP_KEY in the environment would override the key stored in .env
+if [ -z "${APP_KEY:-}" ]; then
+  unset APP_KEY
+fi
+
 mkdir -p \
   "$CONFIG_DIR/storage" \
   "$CONFIG_DIR/database" \
