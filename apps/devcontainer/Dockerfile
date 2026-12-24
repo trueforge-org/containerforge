@@ -364,7 +364,7 @@ RUN printf '%s\n' \
 # Install fisher plugins
 # decors/fish-colored-man has no releases or tags, so it stays on its default branch
 # renovate: datasource=github-releases depName=jorgebucaran/fisher
-ENV fisherVersion=4.4.8
+ENV fisherVersion=5.0.0
 # renovate: datasource=github-releases depName=edc/bass versioning=loose
 ENV bassVersion=v1.0
 # renovate: datasource=github-releases depName=jorgebucaran/autopair.fish
