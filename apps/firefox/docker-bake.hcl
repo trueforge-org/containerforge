@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=custom.firefox depName=firefox versioning=loose
-  default = "161.0"
+  default = "162.0.2"
 }
 
 variable "LICENSE" {
