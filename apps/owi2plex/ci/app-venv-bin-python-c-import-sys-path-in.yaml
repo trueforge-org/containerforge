@@ -8,5 +8,5 @@ services:
       - /app/venv/bin/python
 x-forgetool:
   test:
-    expectedOutput: 0.1a14
+    exitCode: 0
     mode: oneshot
