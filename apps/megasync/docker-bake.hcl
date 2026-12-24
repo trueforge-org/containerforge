@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=custom.megasync depName=megasync versioning=loose
-  default = "6.7.1-1.1"
+  default = "7.0.1-1.1"
 }
 
 variable "LICENSE" {

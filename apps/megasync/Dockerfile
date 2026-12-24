@@ -4,14 +4,9 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# Fetch the vendor .deb for the target arch. Both URLs were HTTP 200 in the plan's check.
-RUN set -eux; \
-    case "${TARGETARCH}" in \
-        amd64) REPO="https://mega.nz/linux/repo/Debian_12/amd64" ;; \
-        arm64) REPO="https://mega.nz/linux/repo/xUbuntu_24.04/arm64" ;; \
-        *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
-    esac; \
-    curl -fsSL -o /tmp/megasync.deb "${REPO}/megasync_${VERSION}_${TARGETARCH}.deb"
+# Fetch the vendor .deb for the Ubuntu release of the base image.
+RUN curl -fsSL -o /tmp/megasync.deb \
+    "https://mega.nz/linux/repo/xUbuntu_26.04/${TARGETARCH}/megasync_${VERSION}_${TARGETARCH}.deb"
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
