@@ -19,6 +19,7 @@ RUN \
     pip \
     wheel && \
   pip3 install -U --no-cache-dir --find-links https://wheel-index.linuxserver.io/ubuntu/ \
+    "av<19" \
     git+https://github.com/rhasspy/wyoming-faster-whisper@v${VERSION} && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove \
