@@ -19,6 +19,7 @@ RUN \
     python-is-python3 && \
   echo "**** install runtime packages ****" && \
   apt-get install -y --no-install-recommends \
+    nginx \
     sqlite3 && \
   echo "**** pin npm to v10 (npm v11 omits optional peer deps required by budge) ****" && \
   npm install -g npm@10 && \
