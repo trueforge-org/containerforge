@@ -1,6 +1,24 @@
 #!/usr/bin/env bash
 set -eu
 
+# Upstream uses an empty variable as the value instead of its own default, which breaks these settings.
+for var in \
+    LOCAL_CACHE_MAX_SIZE_MB \
+    MAX_API_KEY_ATTEMPTS_PER_MINUTE \
+    MAX_SIZE_MB \
+    MAX_UPLOADS_PER_DAY \
+    MAX_UPLOADS_PER_HOUR \
+    MAX_UPLOADS_PER_MINUTE \
+    MAX_VIDEO_DURATION \
+    NAME_STRATEGY \
+    NUDE_FILTER_MAX_FRAMES \
+    NUDE_FILTER_VIDEO_INTERVAL \
+    REQUIRE_API_KEY_FOR_DELETE; do
+    if [ -z "${!var:-}" ]; then
+        unset "$var"
+    fi
+done
+
 # Persistent data lives in /config. Ephemeral state (nginx temp files, unix socket, local cache) lives in /tmp.
 # /app is read-only at runtime and is never written to.
 mkdir -p \
