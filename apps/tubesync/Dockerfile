@@ -32,7 +32,6 @@ RUN set -eux; \
     PIP_NO_CACHE_DIR=1 PIP_CACHE_DIR=/tmp/pip-cache /app/venv/bin/pip install --no-cache-dir --only-binary=:all: \
       django==6.0.* \
       django-huey \
-      "django-sass-processor[management-command]" \
       pillow \
       whitenoise \
       gunicorn \
@@ -51,9 +50,8 @@ RUN set -eux; \
       babi \
       "bgutil-ytdlp-pot-provider==2.0.2" \
       "django-tasks-db==0.13.0" \
-      "hat-syslog>=0.7" \
-      hat-juggler \
-      "huey[stats]>=3.5.0"
+      "hat-syslog==0.7.30" \
+      "huey[stats]==3.5.4"
 
 ############## runtime ##############
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
@@ -90,6 +88,15 @@ RUN set -eux; \
     mkdir -p /downloads/cache /downloads/audio /downloads/video; \
     chown -R apps:apps /downloads; \
     chmod -R 775 /downloads
+
+# WhiteNoise serves the CSS, fonts and images from STATIC_ROOT, which is read-only at runtime.
+# os._exit skips the app's syslog handlers, which retry for 90s at exit when no syslog server runs.
+# Loading the app creates files in /config and /downloads, so remove them again.
+RUN set -eux; \
+    cd /app/tubesync/tubesync; \
+    DJANGO_SETTINGS_MODULE=tubesync.settings /app/venv/bin/python -Bu -c 'import os, django; from django.core.management import call_command; django.setup(); call_command("collectstatic", interactive=False); os._exit(0)'; \
+    test -s static/styles/tubesync.css; \
+    rm -rf /config/cache /config/tasks /downloads/cache/.ignore /tmp/cache /tmp/pycache
 
 USER apps
 COPY --chmod=0755 . /
