@@ -17,8 +17,17 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-RUN mkdir -p /out/config /out/secrets/api /out/secrets/web /out/secrets/worker /out/secrets/body \
-    /out/secrets/db /out/secrets/dbsetup /out/secrets/valkey /out/app
+# /secrets/<name> are the mount points of the volumes `dexafix secrets init` fills (DexaFix's
+# deploy/docker-compose.yaml): a new named volume copies the owner of its mount point. init mounts the
+# workers' volumes side by side, at worker-<provider>; a worker mounts its own at worker.
+RUN mkdir -p /out/config /out/secrets/api /out/secrets/web /out/secrets/body /out/secrets/yow \
+    /out/secrets/db /out/secrets/dbsetup /out/secrets/valkey /out/secrets/worker \
+    /out/secrets/worker-withings /out/secrets/worker-strengthlevel /out/secrets/worker-oidc \
+    /out/secrets/worker-mail /out/secrets/worker-yow-capture /out/secrets/worker-yow-firmware \
+    /out/secrets/worker-yow-patch /out/app /out/link
+
+# DexaFix's Compose file and documentation call /dexafix; /app/dexafix stays for existing users.
+RUN ln -s /app/dexafix /out/link/dexafix
 
 RUN echo "**** install DexaFix ****" && \
     cd /out/app && \
@@ -37,6 +46,8 @@ RUN echo "**** install DexaFix ****" && \
 FROM scratch
 
 COPY --from=data --chown=568:568 /out/app /app
+# The directory, not the link itself: copying a single symlink would follow it.
+COPY --from=data /out/link/ /
 
 # The app runs as uid/gid 568. The /config volume (the ContainerForge convention) must be writable
 # by that user: with a bind mount run `chown 568:568 <dir>`; named volumes copy the image ownership.
@@ -61,8 +72,9 @@ ENV DEXAFIX_LISTEN=:8080 \
 # readings, scans and estimates can run as `serve body` too (8082), with a database of its own.
 # 8081 is the internal API and 8082 the body service: never publish them, keep them on a private
 # network. 8081 is only used by `serve api`, 8082 only by `serve body`, see
-# docs/15-split-deployment.md, docs/16-workers.md and docs/17-body-service.md.
-EXPOSE 8080 8081 8082 8443 8443/udp
+# docs/admin/06-split-deployment.md, docs/admin/07-workers.md and docs/admin/08-body-service.md.
+# 8090 and 8443 are the YOW gateway's plain and HTTPS listeners (`serve yow`, only used there).
+EXPOSE 8080 8081 8082 8090 8443 8443/udp
 
 # The image has no shell and no curl, so the shared /healthcheck.sh cannot run here: the binary
 # makes the GET request itself (`dexafix healthcheck URL`, exit 0 on 2xx).
