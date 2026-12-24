@@ -8,4 +8,6 @@ services:
       - python
 x-forgetool:
   test:
+    exitCode: 1
+    expectedOutput: Service host/port is not set.
     mode: oneshot
