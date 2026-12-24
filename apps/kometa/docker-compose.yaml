@@ -28,10 +28,6 @@ services:
     shm_size: 256M
     volumes:
       - type: bind
-        source: /mnt/tank/apps/kometa/app
-        target: /app
-        read_only: false
-      - type: bind
         source: /mnt/tank/apps/kometa/config
         target: /config
         read_only: false

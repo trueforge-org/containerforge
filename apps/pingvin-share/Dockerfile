@@ -1,6 +1,24 @@
-# Node 22 is the version upstream builds and runs with. The trueforge ubuntu base ships node,
-# so node: is not needed; the ubuntu base's node is used for both build and runtime.
+# Node 22 is the version upstream builds and runs with. The base images ship Node 26, which removed
+# SlowBuffer. The backend's jsonwebtoken still needs it, so Node 22 is installed next to it.
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS node22
+
+ARG NODE_VERSION
+ARG TARGETARCH
+USER root
+
+RUN case "${TARGETARCH}" in \
+      amd64) NODE_ARCH=x64 ;; \
+      arm64) NODE_ARCH=arm64 ;; \
+      *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac \
+ && cd /tmp \
+ && curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" \
+ && curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" \
+ && grep -F "  node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" SHASUMS256.txt | sha256sum -c - \
+ && mkdir -p /opt/node22 \
+ && tar -xJf "node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" -C /opt/node22 --strip-components=1 --no-same-owner \
+ && rm -f /tmp/node-v* /tmp/SHASUMS256.txt \
+ && /opt/node22/bin/node --version | grep -qx "v${NODE_VERSION}"
 
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
 
@@ -12,10 +30,7 @@ ENV npm_config_cache=/tmp/npm
 USER root
 
 # Node 22 lives in /opt/node22, next to the base image's Node 26, and is first on PATH.
-COPY --from=node22 /usr/local/bin/node /opt/node22/bin/node
-COPY --from=node22 /usr/local/lib/node_modules/npm /opt/node22/lib/node_modules/npm
-RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /opt/node22/bin/npm \
- && ln -s ../lib/node_modules/npm/bin/npx-cli.js /opt/node22/bin/npx
+COPY --from=node22 /opt/node22 /opt/node22
 ENV PATH=/opt/node22/bin:${PATH}
 
 # Fetch the source tree of the release tag. It includes reverse-proxy/ (Caddyfiles) and LICENSE.
@@ -52,10 +67,7 @@ ENV NODE_ENV=docker \
 USER root
 
 # Node 22 for the runtime, same as the build stage.
-COPY --from=node22 /usr/local/bin/node /opt/node22/bin/node
-COPY --from=node22 /usr/local/lib/node_modules/npm /opt/node22/lib/node_modules/npm
-RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /opt/node22/bin/npm \
- && ln -s ../lib/node_modules/npm/bin/npx-cli.js /opt/node22/bin/npx
+COPY --from=node22 /opt/node22 /opt/node22
 ENV PATH=/opt/node22/bin:${PATH}
 
 # UNVERIFIED: caddy package availability on this base. If it is missing, the routing decision in the PR is open (plan section 10).

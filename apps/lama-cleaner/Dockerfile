@@ -16,8 +16,9 @@ RUN \
     libgl1 \
     libglib2.0-0t64 && \
   echo "**** install CPU PyTorch ****" && \
+  # PyTorch 2.16 removed torch.jit.load and torch.jit.script, which IOPaint needs to load the lama model
   /app/venv/bin/pip install --no-cache-dir \
-    torch torchvision \
+    "torch<2.16" torchvision \
     --index-url https://download.pytorch.org/whl/cpu && \
   echo "**** install IOPaint ${VERSION} ****" && \
   # IOPaint pins Pillow==9.5.0 and gradio==4.21.0 (which pins numpy 1.x); neither has a wheel for this Python,

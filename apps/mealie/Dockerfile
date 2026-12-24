@@ -1,5 +1,5 @@
 # Upstream: mealie-recipes/mealie docker/Dockerfile @ v3.31.0 (node frontend, uv wheel, venv at /opt/mealie).
-# Adapted: ContainerForge python bases (3.14, required by requires-python), /config data via symlink, USER apps.
+# Adapted: ContainerForge python 3.15 bases (upstream supports only 3.14, see the build stage), /config data via symlink, USER apps.
 
 # Source fetched once by tag and shared by the later stages.
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS source
@@ -53,8 +53,13 @@ COPY --from=source /src /src
 COPY --from=frontend /out/dist /src/mealie/frontend
 
 # Wheel and hashed dependency list are built from uv.lock; the venv lives outside /app.
+# Upstream caps requires-python below 3.15, so uv.lock lists no Python 3.15 wheels and pip would compile
+# every package. Lift the cap and refresh the lock: the locked versions stay, the missing wheels are added.
 RUN pip install uv==0.13.7 && \
   cd /src && \
+  grep -qx 'requires-python = ">=3.14,<3.15"' pyproject.toml && \
+  sed -i 's/^requires-python = ">=3.14,<3.15"$/requires-python = ">=3.14"/' pyproject.toml && \
+  env -u UV_FROZEN -u UV_EXTRA_INDEX_URL uv lock && \
   uv build --out-dir /tmp/dist && \
   uv export --no-dev --extra pgsql --no-emit-project --no-editable \
     --format requirements-txt --output-file /tmp/dist/dependencies.txt && \
