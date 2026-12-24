@@ -1,14 +1,12 @@
 # The universal image replaces the end-of-support pwpush-ephemeral image. Ephemeral behaviour is SQLite
 # with /config not persisted, selected by settings.yaml defaults.
 ARG VERSION=2.17.4
-ARG RUBY_VERSION=4.0.10
 
-FROM docker.io/library/ruby:${RUBY_VERSION}-slim-trixie AS ruby
+FROM docker.io/library/ruby:4.0.10-slim-trixie AS ruby
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS build
 
 ARG VERSION
-ARG RUBY_VERSION
 
 USER root
 
@@ -52,7 +50,6 @@ RUN bundle install && \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
-ARG RUBY_VERSION
 
 USER root
 
