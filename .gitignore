@@ -6,3 +6,4 @@ containers.json
 temp/
 tmpwebsite/
 website/
+.claude/worktrees/
