@@ -1,6 +1,6 @@
 
 # stay on python 3.14 until ctranslate2 publishes cp315 wheels
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
 
 # set version label
 ARG VERSION
@@ -19,6 +19,7 @@ RUN \
     pip \
     wheel && \
   pip3 install -U --no-cache-dir --find-links https://wheel-index.linuxserver.io/ubuntu/ \
+    "av<19" \
     git+https://github.com/rhasspy/wyoming-faster-whisper@v${VERSION} && \
   echo "**** cleanup ****" && \
   apt-get purge -y --auto-remove \
