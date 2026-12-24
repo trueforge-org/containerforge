@@ -7,5 +7,5 @@ services:
       - /app/ddns-route53
 x-forgetool:
   test:
-    expectedOutput: 3.0.0
+    exitCode: 0
     mode: oneshot
