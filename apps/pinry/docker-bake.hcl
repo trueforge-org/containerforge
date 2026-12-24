@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=pinry/pinry versioning=semver
-  default = "2.1.16"
+  default = "2.1.17"
 }
 
 variable "LICENSE" {
