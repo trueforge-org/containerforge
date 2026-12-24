@@ -35,9 +35,12 @@ USER root
 WORKDIR /app
 
 COPY --from=frontend /tmp/src /app/pinry
-COPY --from=frontend /tmp/src/pinry-spa/dist /app/pinry/static
 
-# Upstream also installs nginx and pwgen; not carried over unless the runtime needs them (UNVERIFIED).
+# nginx serves the website, the static files and the uploads, and proxies the API and the admin to gunicorn.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends nginx \
+ && rm -rf /var/lib/apt/lists/*
+
 # pillow 11.3.0 and rpds-py 0.30.0 have no cp315 wheels and fail to build on this base. Move only these exact pins to the
 # first releases with cp315 wheels, so a newer upstream pin is used as is.
 RUN sed -i \
@@ -59,6 +62,10 @@ RUN printf '%s\n' \
     "DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': '/config/db/pinry.sqlite3'}}" \
     > /app/pinry/pinry/settings/local_settings.py \
  && grep -q "/config/db/pinry.sqlite3" /app/pinry/pinry/settings/local_settings.py
+
+# Collect the admin and API static files into STATIC_ROOT (/app/pinry/static), which nginx serves as /static/.
+RUN SECRET_KEY=build-only DJANGO_SETTINGS_MODULE=pinry.settings.docker \
+    /app/venv/bin/python /app/pinry/manage.py collectstatic --noinput
 
 ENV DJANGO_SETTINGS_MODULE=pinry.settings.docker \
     PYTHONPATH=/app/pinry \
