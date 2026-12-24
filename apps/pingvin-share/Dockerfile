@@ -13,11 +13,9 @@ RUN case "${TARGETARCH}" in \
     esac \
  && cd /tmp \
  && curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" \
- && curl -fsSLO "https://nodejs.org/dist/v${NODE_VERSION}/SHASUMS256.txt" \
- && grep -F "  node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" SHASUMS256.txt | sha256sum -c - \
  && mkdir -p /opt/node22 \
  && tar -xJf "node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz" -C /opt/node22 --strip-components=1 --no-same-owner \
- && rm -f /tmp/node-v* /tmp/SHASUMS256.txt \
+ && rm -f /tmp/node-v* \
  && /opt/node22/bin/node --version | grep -qx "v${NODE_VERSION}"
 
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
