@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=gaseous-project/gaseous-server versioning=semver
-  default = "v1.7.14"
+  default = "v2.0.0"
 }
 
 variable "LICENSE" {
