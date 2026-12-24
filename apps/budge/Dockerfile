@@ -36,9 +36,12 @@ RUN \
   cd /app/www/public/backend && \
   echo "**** bump bcrypt to v6 (v5 ships node-addon-api incompatible with Node 24, breaks arm64 source build) ****" && \
   npm pkg set "dependencies.bcrypt=^6.0.0" && \
+  echo "**** pin jwa to 1.4.2 (it compares token signatures with crypto.timingSafeEqual, 1.4.1 needs SlowBuffer, which Node 26 removed) ****" && \
+  npm pkg set "overrides.jwa=1.4.2" && \
   npm install && \
   npm run build && \
   npm prune --omit=dev && \
+  node -e "require('jsonwebtoken')" && \
   echo "**** install ynab importer ****" && \
   cd /app/www/public/ynab && \
   npm install && \
