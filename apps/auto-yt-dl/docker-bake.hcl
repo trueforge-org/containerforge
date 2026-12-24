@@ -21,7 +21,7 @@ variable "FLASK_VERSION" {
 
 variable "PYTUBE_VERSION" {
   // renovate: datasource=pypi depName=pytube
-  default = "15.1.0"
+  default = "17.0.0"
 }
 
 variable "LICENSE" {
