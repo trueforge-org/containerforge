@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=bakito/adguardhome-sync
-  default = "0.10.3"
+  default = "0.10.4"
 }
 
 variable "LICENSE" {
