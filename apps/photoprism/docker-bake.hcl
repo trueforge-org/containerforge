@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=photoprism/photoprism versioning=loose
-  default = "261029-963b58c50"
+  default = "261223-0b3d1d45a"
 }
 
 variable "LICENSE" {
