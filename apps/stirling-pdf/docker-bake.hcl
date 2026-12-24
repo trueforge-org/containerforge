@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Stirling-Tools/Stirling-PDF versioning=semver
-  default = "v3.6.2"
+  default = "v3.6.3"
 }
 
 variable "LICENSE" {
