@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  kometa:
+    environment:
+      KOMETA_RUN: "true"
+x-forgetool:
+  test:
+    expectedOutput: 'Config Error: tmdb sub-attribute apikey is blank'
+    mode: oneshot
