@@ -2,11 +2,10 @@
 services:
   owi2plex:
     command:
-      - -c
-      - __import__('sys').path.insert(0,'/app/venv/bin');print(__import__('owi2plex').__version__)
+      - --help
     entrypoint:
-      - /app/venv/bin/python
+      - /app/venv/bin/owi2plex
 x-forgetool:
   test:
-    exitCode: 0
+    expectedOutput: 'Usage: owi2plex'
     mode: oneshot
