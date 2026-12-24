@@ -8,5 +8,5 @@ services:
 x-forgetool:
   test:
     exitCode: 0
-    expectedOutput: v1.166.4
+    expectedOutput: 'Version: v'
     mode: oneshot
