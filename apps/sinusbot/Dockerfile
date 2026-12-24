@@ -1,3 +1,10 @@
+# The TeamSpeak client needs libxml2.so.2, which Ubuntu 26.04 replaced with an incompatible libxml2.so.16.
+FROM docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS libxml2
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends libxml2; \
+    rm -rf /var/lib/apt/lists/*
+
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 ARG VERSION
@@ -17,8 +24,8 @@ ENV HOME=/tmp/home \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8
 
-# UNVERIFIED: package names on 26.04 (t64 renames), mapped from upstream's bookworm list.
-# TTS, yt-dlp, deno and the Xvfb/x11vnc stack are left out.
+# Upstream's package list. Xvfb is the display the TeamSpeak client runs on.
+# TTS, yt-dlp, deno and x11vnc are left out.
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
@@ -28,18 +35,39 @@ RUN set -eux; \
         libasound2t64 \
         libatomic1 \
         libegl1 \
+        libevent-2.1-7t64 \
+        libgl1 \
         libglib2.0-0 \
+        libice6 \
+        liblcms2-2 \
         libnss3 \
         libpci3 \
+        libsm6 \
+        libxcb-icccm4 \
+        libxcb-image0 \
+        libxcb-keysyms1 \
+        libxcb-randr0 \
+        libxcb-render-util0 \
+        libxcb-shape0 \
+        libxcb-xinerama0 \
+        libxcb-xkb1 \
         libxcomposite1 \
         libxcursor1 \
-        libxkbcommon0; \
+        libxdamage1 \
+        libxext6 \
+        libxi6 \
+        libxkbcommon-x11-0 \
+        libxkbcommon0 \
+        libxrandr2 \
+        libxslt1.1 \
+        libxtst6 \
+        procps \
+        xvfb; \
     rm -rf /var/lib/apt/lists/*
 
 # Tarball at a fixed vendor URL. Extracted under /app, which is read-only at runtime.
 # Upstream install.sh renames scripts -> default_scripts and symlinks data, config and private.dat.
 # The same symlinks are made here, pointing into /config, so the state lives on the volume.
-# UNVERIFIED: tarball layout (scripts/, config.ini.dist, private.dat) was not read.
 RUN set -eux; \
     mkdir -p /app/sinusbot; \
     curl -fsSL -o /tmp/sinusbot.tar.bz2 \
@@ -56,6 +84,7 @@ RUN set -eux; \
     rm -rf /tmp/*
 
 # TeamSpeak 3 client the bot drives. The path matches TS3Path in config.ini.dist.
+# The bot refuses to start without its plugin in the client ("Library not found"). The GLX library is removed as upstream does.
 # The installer asks for the licence on stdin, so it is fed "y" with --noexec to skip its install step.
 ARG TS3_VERSION=3.6.2
 USER root
@@ -66,8 +95,14 @@ RUN set -eux; \
     echo y > /tmp/ts3.answer; \
     sh /tmp/ts3.run --noexec --target /opt/sinusbot/TeamSpeak3-Client-linux_amd64 < /tmp/ts3.answer > /dev/null; \
     test -x /opt/sinusbot/TeamSpeak3-Client-linux_amd64/ts3client_linux_amd64; \
+    mkdir -p /opt/sinusbot/TeamSpeak3-Client-linux_amd64/plugins; \
+    cp /app/sinusbot/plugin/libsoundbot_plugin.so /opt/sinusbot/TeamSpeak3-Client-linux_amd64/plugins/; \
+    rm -f /opt/sinusbot/TeamSpeak3-Client-linux_amd64/xcbglintegrations/libqxcb-glx-integration.so; \
     chmod -R a+rX /opt/sinusbot; \
     rm -rf /tmp/*
+
+# Placed in the client's own folder, so nothing else in the image uses it.
+COPY --from=libxml2 --chmod=0755 /usr/lib/x86_64-linux-gnu/libxml2.so.2 /opt/sinusbot/TeamSpeak3-Client-linux_amd64/
 
 USER apps
 COPY --chmod=0755 . /

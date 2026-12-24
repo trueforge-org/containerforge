@@ -22,6 +22,12 @@ services:
     group_add:
       - "568"
     image: ghcr.io/trueforge-org/sinusbot:rolling
+    ports:
+      - mode: ingress
+        # host_ip: 127.0.0.1
+        target: 8087
+        published: "8087"
+        protocol: tcp
     restart: unless-stopped
     shm_size: 256M
     volumes:
