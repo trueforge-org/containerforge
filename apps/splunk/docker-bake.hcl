@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=splunk/splunk
-  default = "10.6.2"
+  default = "10.9.0"
 }
 
 // Bump together with VERSION by hand: the build id is not derivable from the tag.
