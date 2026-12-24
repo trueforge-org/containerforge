@@ -6,6 +6,15 @@ set -euo pipefail
 
 mkdir -p /config/tubesync /config/state /config/tasks /tmp/cache
 
+# Use DJANGO_SECRET_KEY when it is set. Otherwise use a key stored in /config and generated once.
+if [ -z "${DJANGO_SECRET_KEY:-}" ]; then
+    if [ ! -s /config/.django_secret_key ]; then
+        (umask 077 && openssl rand -hex 32 > /config/.django_secret_key)
+    fi
+    DJANGO_SECRET_KEY="$(cat /config/.django_secret_key)"
+fi
+export DJANGO_SECRET_KEY
+
 cd /app/tubesync/tubesync || exit 1
 
 # Migrations run on every start. The SQLite database lives in /config.
