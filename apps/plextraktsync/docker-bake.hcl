@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=pypi depName=plextraktsync versioning=pep440
-  default = "0.36.0"
+  default = "0.36.1"
 }
 
 variable "LICENSE" {
