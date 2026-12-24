@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=lscr.io/linuxserver/unifi-network-application versioning=loose
-  default = "10.6.109"
+  default = "10.6.111"
 }
 
 variable "LICENSE" {
