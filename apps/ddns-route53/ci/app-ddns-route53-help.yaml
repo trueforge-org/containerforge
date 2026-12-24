@@ -1,12 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
 services:
-  owi2plex:
+  ddns-route53:
     command:
-      - -c
-      - __import__('sys').path.insert(0,'/app/venv/bin');print(__import__('owi2plex').__version__)
+      - --help
     entrypoint:
-      - /app/venv/bin/python
+      - /app/ddns-route53
 x-forgetool:
   test:
-    expectedOutput: 0.1a14
+    expectedOutput: 'Usage: ddns-route53'
     mode: oneshot

@@ -1,11 +1,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
 services:
-  ddns-route53:
+  owi2plex:
     command:
-      - --version
+      - --help
     entrypoint:
-      - /app/ddns-route53
+      - /app/venv/bin/owi2plex
 x-forgetool:
   test:
-    expectedOutput: 3.0.0
+    expectedOutput: 'Usage: owi2plex'
     mode: oneshot
