@@ -13,6 +13,8 @@ export POSTGRES_PORT="${POSTGRES_PORT:-5432}"
 export REDIS_HOST="${REDIS_HOST:-valkey}"
 export REDIS_PORT="${REDIS_PORT:-6379}"
 export TZ="${TZ:-Etc/UTC}"
+# settings_docker always loads the "customize" app, which is seeded in the data dir below.
+export PYTHONPATH="$WEBLATE_DATA_DIR/python${PYTHONPATH:+:$PYTHONPATH}"
 
 mkdir -p "$WEBLATE_DATA_DIR"/media "$WEBLATE_DATA_DIR"/fonts "$WEBLATE_DATA_DIR"/ssl \
   "$WEBLATE_DATA_DIR"/python/customize "$WEBLATE_CACHE_DIR" /tmp/run/granian /tmp/nginx
