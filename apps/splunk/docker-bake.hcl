@@ -6,15 +6,15 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=splunk/splunk
-  default = "10.6.2"
+  default = "10.9.0"
 }
 
 // Bump together with VERSION by hand: the build id is not derivable from the tag.
 variable "SPLUNK_BUILD" {
-  default = "10.6.2.5-b07ce3b48d58"
+  default = "10.9.0.3-ea9017c935fa"
 }
 
-// From the .sha512 file published next to the tarball (splunk-10.6.2.5-b07ce3b48d58-linux-amd64.tgz.sha512). Bump together with VERSION.
+// From the .sha512 file published next to the tarball (splunk-10.9.0.3-ea9017c935fa-linux-amd64.tgz.sha512). Bump together with VERSION.
 // Proprietary Splunk General Terms. Redistribution in a public image is not confirmed (see drafts plan).
 variable "LICENSE" {
   default = "LicenseRef-Splunk-General-Terms"
