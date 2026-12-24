@@ -2,10 +2,10 @@
 services:
   ddns-route53:
     command:
-      - --version
+      - --help
     entrypoint:
       - /app/ddns-route53
 x-forgetool:
   test:
-    exitCode: 0
+    expectedOutput: 'Usage: ddns-route53'
     mode: oneshot
