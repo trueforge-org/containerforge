@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "RR_VERSION" {
   // renovate: datasource=github-releases depName=roadrunner-server/roadrunner versioning=semver
-  default = "3.5.0"
+  default = "3.5.1"
 }
 
 variable "LICENSE" {

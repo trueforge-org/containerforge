@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=coreruleset/coreruleset versioning=semver
-  default = "4.31.0"
+  default = "4.32.0"
 }
 
 // UNVERIFIED: this is the CRS license. Confirm the ModSecurity engine (libapache2-mod-security2) license before merge.

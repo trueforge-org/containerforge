@@ -1,6 +1,6 @@
 # hadolint ignore=DL3007
 # Python 3.14, not 3.15: Weblate requires cel-expr-python, which publishes no wheel (and no sdist) for cp315.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS build
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232 AS build
 
 ARG VERSION
 
@@ -42,7 +42,7 @@ RUN /app/venv/bin/pip install --no-binary xmlsec --no-binary lxml \
     rm -rf /tmp/*
 
 # ---------------------------------------------------------------------------
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
 
 ARG VERSION
 

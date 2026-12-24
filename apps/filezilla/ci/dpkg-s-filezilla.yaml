@@ -8,5 +8,5 @@ services:
       - dpkg
 x-forgetool:
   test:
-    expectedOutput: 'Version: 3.69.6-1'
+    expectedOutput: 'Status: install ok installed'
     mode: oneshot

@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# UNVERIFIED: config.ini.dist is assumed to be in the vendor tarball (upstream install.sh uses it).
-# UNVERIFIED: whether the bot listens on 0.0.0.0 by default. Check config.ini ListenAddress/Port at runtime.
-# Upstream runs yt-dlp -U on every start. It is not run here, because it writes and needs network.
+# Upstream runs yt-dlp -U on every start. It is not run here, because yt-dlp is updated with the image.
 set -eu
 
 mkdir -p /config/data /config/scripts /tmp/home

@@ -6,7 +6,6 @@ variable "APP" {
 
 variable "VERSION" {
   // UNVERIFIED: no pinnable Pixark server version or build source found yet
-  // renovate: datasource=UNVERIFIED depName=UNVERIFIED
   default = "UNVERIFIED"
 }
 

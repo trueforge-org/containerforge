@@ -1,7 +1,6 @@
 
 
 
-# stay on python 3.14 until upstream stops passing positional args to sqlite3.connect (removed in 3.15)
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 # set version label
@@ -9,6 +8,7 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
+# Python 3.15 only accepts the timeout of sqlite3.connect as a keyword. The grep fails the build once upstream changes that line.
 RUN \
   echo "**** install build packages ****" && \
   apt-get update && \
@@ -35,6 +35,8 @@ RUN \
     /tmp/lazylibrarian.tar.gz -C \
     /app/lazylibrarian --strip-components=1 && \
   cd /app/lazylibrarian && \
+  grep -qF 'sqlite3.connect(DIRS.get_dbfile(), 20,)' lazylibrarian/database.py && \
+  sed -i 's/sqlite3\.connect(DIRS\.get_dbfile(), 20,)/sqlite3.connect(DIRS.get_dbfile(), timeout=20)/' lazylibrarian/database.py && \
   python3 -m venv /app/venv && \
   pip install -U --no-cache-dir \
     pip \

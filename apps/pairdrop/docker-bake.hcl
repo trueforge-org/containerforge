@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=schlagmichdoch/PairDrop versioning=loose
-  default = "1.11.3"
+  default = "1.11.5"
 }
 
 variable "LICENSE" {

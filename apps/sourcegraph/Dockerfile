@@ -1,4 +1,4 @@
-FROM docker.io/sourcegraph/server@sha256:57a5802dfb3fbe368a4bf720ef3dc854286344267ce6e2bac80072e51810fee7
+FROM docker.io/sourcegraph/server:6.12.5040@sha256:57a5802dfb3fbe368a4bf720ef3dc854286344267ce6e2bac80072e51810fee7
 
 ARG VERSION
 
@@ -42,6 +42,6 @@ VOLUME /config
 
 EXPOSE 7080
 
-HEALTHCHECK --start-period=60s CMD ["/healthcheck.sh"]
+HEALTHCHECK --start-period=60s CMD ["curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:7080/healthz"]
 
 CMD ["/start.sh"]

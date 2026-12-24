@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=danmed/TasmoBackupV1 versioning=loose
-  default = "1.08.01"
+  default = "1.09.00"
 }
 
 variable "LICENSE" {

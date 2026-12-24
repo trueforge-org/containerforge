@@ -29,11 +29,12 @@ RUN echo "*** Installing Node 20.19.5 ***" && \
     arm64) NODE_ARCH=arm64 ;; \
     *) echo "unsupported arch: ${TARGETARCH}" && exit 1 ;; \
   esac && \
-  curl -fsSL -o /tmp/node.tar.xz "https://nodejs.org/dist/v20.19.5/node-v20.19.5-linux-${NODE_ARCH}.tar.xz" && \
-  curl -fsSL -o /tmp/SHASUMS256.txt "https://nodejs.org/dist/v20.19.5/SHASUMS256.txt" && \
-  grep " node-v20.19.5-linux-${NODE_ARCH}.tar.xz$" /tmp/SHASUMS256.txt | sha256sum -c - && \
-  tar -xJf /tmp/node.tar.xz -C /usr/local --strip-components=1 --no-same-owner && \
-  rm /tmp/node.tar.xz /tmp/SHASUMS256.txt && \
+  cd /tmp && \
+  curl -fsSLO "https://nodejs.org/dist/v20.19.5/node-v20.19.5-linux-${NODE_ARCH}.tar.xz" && \
+  curl -fsSL -o SHASUMS256.txt "https://nodejs.org/dist/v20.19.5/SHASUMS256.txt" && \
+  grep " node-v20.19.5-linux-${NODE_ARCH}.tar.xz$" SHASUMS256.txt | sha256sum -c - && \
+  tar -xJf "node-v20.19.5-linux-${NODE_ARCH}.tar.xz" -C /usr/local --strip-components=1 --no-same-owner && \
+  rm "node-v20.19.5-linux-${NODE_ARCH}.tar.xz" SHASUMS256.txt && \
   node --version && \
   npm --version
 
@@ -61,10 +62,34 @@ FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c4
 
 USER root
 
-# UNVERIFIED: Chromium on Ubuntu is distributed differently (snap-based); a working browser package must be confirmed.
-# UNVERIFIED: ffmpeg, tini, fontconfig, tzdata and font package names on Ubuntu 26.04.
+# Ubuntu ships chromium only as a snap stub, so it comes from the Debian trixie archive, as in apps/flaresolverr.
+# Only the chromium packages are pinned to Debian.
 # Base packages already present in python must not be re-installed (check first).
 RUN echo "*** Installing runtime dependencies ***" && \
+  apt-get update && \
+  apt-get install -y --no-install-recommends debian-archive-keyring && \
+  printf '%s\n' \
+    'Types: deb' \
+    'URIs: http://deb.debian.org/debian' \
+    'Suites: trixie trixie-updates' \
+    'Components: main' \
+    'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+    '' \
+    'Types: deb' \
+    'URIs: http://deb.debian.org/debian-security' \
+    'Suites: trixie-security' \
+    'Components: main' \
+    'Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg' \
+    > /etc/apt/sources.list.d/debian-trixie.sources && \
+  printf '%s\n' \
+    'Package: *' \
+    'Pin: release o=Debian' \
+    'Pin-Priority: 100' \
+    '' \
+    'Package: chromium chromium-common chromium-sandbox' \
+    'Pin: release o=Debian' \
+    'Pin-Priority: 600' \
+    > /etc/apt/preferences.d/debian-chromium && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     ca-certificates \
@@ -81,6 +106,7 @@ RUN echo "*** Installing runtime dependencies ***" && \
     libpixman-1-0 \
     tini \
     tzdata && \
+  rm -f /etc/apt/sources.list.d/debian-trixie.sources /etc/apt/preferences.d/debian-chromium && \
   rm -rf /var/lib/apt/lists/*
 
 # TODO (not in this draft): the upstream Dockerfile downloads about 30 Google Fonts TTFs plus FiraCode v6.2
@@ -96,7 +122,7 @@ RUN echo "*** Installing runtime dependencies ***" && \
 COPY --from=build /usr/local/bin/node /usr/local/bin/node
 COPY --from=build /tmp/src /app
 
-# Custom fonts and the DOCKER marker live under /config at runtime; /app/config is a symlink to it.
+# Custom fonts live under /config at runtime; /app/config is a symlink to it.
 RUN rm -rf /app/config && \
   ln -s /config /app/config && \
   printf '<?xml version="1.0"?>\n<!DOCTYPE fontconfig SYSTEM "fonts.dtd">\n<fontconfig>\n  <dir>/config/fonts</dir>\n</fontconfig>\n' \

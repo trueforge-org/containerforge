@@ -1,5 +1,12 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
 
+tcp:
+  - port: '8087'
+http:
+  - port: '8087'
+    path: /api/v1/botId
+    statusCode: 200
 filePaths:
   - /app/sinusbot/sinusbot
   - /opt/sinusbot/TeamSpeak3-Client-linux_amd64/ts3client_linux_amd64
+  - /opt/sinusbot/TeamSpeak3-Client-linux_amd64/plugins/libsoundbot_plugin.so

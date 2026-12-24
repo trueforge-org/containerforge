@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ProtonMail/proton-bridge versioning=semver
-  default = "3.27.2"
+  default = "3.27.3"
 }
 
 variable "LICENSE" {

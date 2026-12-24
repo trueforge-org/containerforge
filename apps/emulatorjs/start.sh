@@ -53,12 +53,16 @@ shutdown() {
         kill -TERM "$pid" 2>/dev/null || true
     done
     wait
-    exit 0
+    exit "${1:-0}"
 }
 trap shutdown TERM INT
 
 # nginx (foreground via daemon off in nginx.conf)
-/usr/sbin/nginx -c /etc/nginx/nginx.conf &
+# nginx-bind has the NET_BIND_SERVICE file capability, for hosts that restrict ports below 1024.
+# The kernel refuses to run it when the container drops that capability, so use the plain binary then.
+NGINX=/usr/local/sbin/nginx-bind
+"${NGINX}" -v 2>/dev/null || NGINX=/usr/sbin/nginx
+"${NGINX}" -c /etc/nginx/nginx.conf &
 PIDS+=($!)
 
 # profile service
@@ -75,6 +79,9 @@ fi
 ( cd /emulatorjs && HOME=/data exec node index.js ) &
 PIDS+=($!)
 
-# exit when any child exits, then propagate shutdown to remaining children
+# no child should exit on its own: stop the others and report a failure
 wait -n
-shutdown
+RC=$?
+[[ ${RC} -ne 0 ]] || RC=1
+echo "[start] a service exited unexpectedly, stopping the container" >&2
+shutdown "${RC}"

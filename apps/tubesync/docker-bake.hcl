@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=meeb/tubesync versioning=semver
-  default = "0.19.4"
+  default = "0.20.1"
 }
 
 variable "LICENSE" {

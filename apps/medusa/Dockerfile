@@ -1,7 +1,6 @@
 
 
 
-# stay on python 3.14 until upstream stops passing positional args to sqlite3.connect (removed in 3.15)
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 # set version label
@@ -11,6 +10,7 @@ USER root
 
 ENV LANG='en_US.UTF-8'
 
+# Python 3.15 only accepts the timeout of sqlite3.connect as a keyword. The grep fails the build once upstream changes that line.
 RUN \
     echo "**** install build packages ****" && \
     apt-get update && \
@@ -31,6 +31,8 @@ RUN \
     tar xf /tmp/medusa.tar.gz -C \
         /app/medusa --strip-components=1 && \
     cd /app/medusa && \
+    grep -qF 'sqlite3.connect(self.path, 20, check_same_thread=False)' medusa/db.py && \
+    sed -i 's/sqlite3\.connect(self\.path, 20, /sqlite3.connect(self.path, timeout=20, /' medusa/db.py && \
     python3 -m venv /app/venv && \
     /app/venv/bin/pip install -U --no-cache-dir \
         setuptools && \

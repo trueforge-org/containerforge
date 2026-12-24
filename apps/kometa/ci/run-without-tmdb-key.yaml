@@ -1,11 +1,9 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
 services:
-  ddns-route53:
-    command:
-      - --version
-    entrypoint:
-      - /app/ddns-route53
+  kometa:
+    environment:
+      KOMETA_RUN: "true"
 x-forgetool:
   test:
-    expectedOutput: 3.0.0
+    expectedOutput: 'Config Error: tmdb sub-attribute apikey is blank'
     mode: oneshot

@@ -4,8 +4,14 @@ tcp:
   - port: '8000'
 http:
   - port: '8000'
+    path: /
+    statusCode: 200
+  - port: '8000'
     path: /api/v2/
     statusCode: 200
 filePaths:
   - /app/pinry/manage.py
   - /app/venv/bin/gunicorn
+  - /app/pinry/pinry-spa/dist/index.html
+  - /app/pinry/static/admin/css/base.css
+  - /defaults/nginx.conf

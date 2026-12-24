@@ -13,7 +13,7 @@ It is intentionally orchestration-only. File-shape rules still live in the match
 
 ## Two test systems (transitional)
 
-Every app carries a legacy set (`settings.yaml` + `container-test.yaml`) and a new set (`docker-compose.yaml` + `healthchecks.yaml` + optional `ci/*.yaml`). Both work for now. Edit BOTH sets for anything that exists in both (ports, env, volumes, dependencies, probes, skips, timeouts, runners/overlays), keep the probes in `container-test.yaml` and `healthchecks.yaml` identical, and never delete the legacy files yet. CI uses `--dir` when the pinned forgetool supports it and the app has a `docker-compose.yaml`, and otherwise runs the legacy test with the skip rules from `settings.yaml`. New apps get both sets until the legacy system is dropped. See `docs/testing-and-healthchecks.md`.
+Every app carries a legacy set (`settings.yaml` + `container-test.yaml`) and a new set (`docker-compose.yaml` + `healthchecks.yaml` + optional `ci/*.yaml`). Both work for now. Edit BOTH sets for anything that exists in both (ports, env, volumes, dependencies, probes, skips, timeouts, runners/overlays), keep the probes in `container-test.yaml` and `healthchecks.yaml` identical, and never delete the legacy files yet. CI runs only the compose system (`--dir`, see `.github/actions/app-tests/action.yaml`), so a change that is only in the legacy files is not tested there. New apps get both sets until the legacy system is dropped. See `docs/testing-and-healthchecks.md`.
 
 ## Universal rules
 

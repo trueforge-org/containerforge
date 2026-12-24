@@ -17,6 +17,7 @@ services:
           cpus: 4
           memory: 4G
     environment:
+      SECRET_KEY: ""
       TZ: Etc/UTC
     group_add:
       - "568"

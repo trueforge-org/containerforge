@@ -92,13 +92,13 @@ ENV k9sVersion=0.60.0
 # renovate: datasource=github-releases depName=starship/starship
 ENV starshipVersion=1.28.1
 # renovate: datasource=github-releases depName=trueforge-org/clustertool
-ENV clustertoolVersion=5.1.0
+ENV clustertoolVersion=5.2.0
 
 ### Cluster maintenance tools
 # renovate: datasource=github-releases depName=fluxcd/flux2
 ENV fluxVersion=2.10.2
 # renovate: datasource=github-releases depName=siderolabs/talos
-ENV talosctlVersion=1.14.8
+ENV talosctlVersion=1.15.0
 # renovate: datasource=github-releases depName=budimanjojo/talhelper
 ENV talhelperVersion=3.1.17
 # renovate: datasource=github-releases depName=helmfile/helmfile
@@ -126,7 +126,7 @@ ENV resticVersion=0.20.0
 # renovate: datasource=github-releases depName=kopia/kopia
 ENV kopiaVersion=0.23.1
 # renovate: datasource=github-releases depName=home-operations/flate
-ENV flateVersion=0.8.2
+ENV flateVersion=0.8.3
 
 ### Container image tools
 # renovate: datasource=docker depName=docker.io/library/docker versioning=docker
@@ -320,7 +320,7 @@ RUN pip install --no-cache-dir \
 
 # Install homebrew
 # renovate: datasource=github-releases depName=Homebrew/brew
-ENV brewVersion=7.0.21
+ENV brewVersion=7.0.22
 RUN if [ "${TARGETARCH}" = "amd64" ]; then \
       mkdir -p /usr/local/Homebrew && \
       curl -fsSL "https://github.com/Homebrew/brew/archive/refs/tags/${brewVersion}.tar.gz" | tar xz --strip 1 -C /usr/local/Homebrew && \
@@ -364,7 +364,7 @@ RUN printf '%s\n' \
 # Install fisher plugins
 # decors/fish-colored-man has no releases or tags, so it stays on its default branch
 # renovate: datasource=github-releases depName=jorgebucaran/fisher
-ENV fisherVersion=4.4.8
+ENV fisherVersion=5.0.0
 # renovate: datasource=github-releases depName=edc/bass versioning=loose
 ENV bassVersion=v1.0
 # renovate: datasource=github-releases depName=jorgebucaran/autopair.fish
@@ -372,7 +372,7 @@ ENV autopairVersion=2.1.0
 # renovate: datasource=github-tags depName=nickeb96/puffer-fish
 ENV pufferFishVersion=v1.1.0
 # renovate: datasource=github-releases depName=PatrickF1/fzf.fish versioning=loose
-ENV fzfFishVersion=v11.0
+ENV fzfFishVersion=v11.1
 RUN /usr/bin/fish -c "curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/${fisherVersion}/functions/fisher.fish | source; \
     fisher install jorgebucaran/fisher@${fisherVersion}; \
     fisher install decors/fish-colored-man; \

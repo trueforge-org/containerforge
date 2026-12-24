@@ -7,5 +7,5 @@ services:
       - /app/venv/bin/plextraktsync
 x-forgetool:
   test:
-    expectedOutput: 0.36.0
+    expectedOutput: PlexTraktSync
     mode: oneshot

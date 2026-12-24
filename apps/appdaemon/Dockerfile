@@ -1,5 +1,5 @@
 # stay on python 3.14 until appdaemon supports 3.15 (upstream requires-python <3.15)
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
+FROM ghcr.io/trueforge-org/python:3.14.8@sha256:f099b700b824b7760cb846418f84a2c14c2f04992320506ab3ca5b79d3ac1232
 
 ARG VERSION
 

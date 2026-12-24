@@ -6,14 +6,21 @@ ARG UV_VERSION=0.11.32
 USER root
 
 # lxml (pulled in by mediaflow-proxy) has no prebuilt wheel for this build, so it compiles against libxml2/libxslt headers.
+# The same goes for torrent-parse-rank, pydantic-core and orjson, which need Rust. Without cargo in PATH each of them
+# installs its own toolchain into one shared folder at the same time, and the build fails at random.
+# orjson needs Rust 1.95 or newer, which is newer than Ubuntu's default cargo package.
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
+        cargo-1.97 \
         gcc \
         libc6-dev \
         libxml2-dev \
         libxslt1-dev \
-        make && \
+        make \
+        rustc-1.97 && \
     rm -rf /var/lib/apt/lists/*
+
+ENV PATH="/usr/lib/rust-1.97/bin:${PATH}"
 
 RUN pip install --no-cache-dir "uv==${UV_VERSION}"
 

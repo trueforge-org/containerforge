@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=ubuntu_26_04 depName=filezilla versioning=loose
+  // renovate: datasource=repology depName=ubuntu_26_04/filezilla versioning=loose
   default = "3.69.6"
 }
 

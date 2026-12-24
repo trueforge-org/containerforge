@@ -9,6 +9,11 @@ variable "VERSION" {
   default = "1.13.0"
 }
 
+variable "NODE_VERSION" {
+  // renovate: datasource=docker depName=docker.io/library/node versioning=regex:^(?<major>22)\.(?<minor>\d+)\.(?<patch>\d+)$
+  default = "22.24.0"
+}
+
 variable "LICENSE" {
   default = "BSD-2-Clause"
 }
@@ -25,6 +30,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    NODE_VERSION = "${NODE_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

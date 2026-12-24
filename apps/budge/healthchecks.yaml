@@ -2,3 +2,10 @@
 
 tcp:
   - port: '5000'
+http:
+  - port: '5000'
+    path: /
+    statusCode: 200
+  - port: '5000'
+    path: /api/logout
+    statusCode: 200

@@ -2,9 +2,30 @@
 # Adapted: Ubuntu final stage, USER apps, port 8080, data in /config.
 
 FROM --platform=$BUILDPLATFORM docker.io/tonistiigi/xx@sha256:40fe21f44bb8cddf1eb1226db190d0a984118f62ee02a91b77d99448d28264a6 AS xx
-# web-vault digest publishes only linux/amd64; its static files are architecture-independent.
-FROM --platform=linux/amd64 docker.io/vaultwarden/web-vault@sha256:7baaa7d5349742548b6c44e557c1512157b22010cdf314ccc399ffdcacb5eb52 AS vault
-FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100.1-slim-trixie@sha256:bdf548b9314415469f081d13981d641e7720fb716ca288af2006993cdf8fd819 AS build
+
+# Each Vaultwarden release names the web-vault it belongs to, so the two always match without a second version to update.
+FROM --platform=$BUILDPLATFORM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS vault
+ARG VERSION
+USER root
+RUN set -eu; \
+  apt-get update; \
+  apt-get install -y --no-install-recommends ca-certificates curl; \
+  rm -rf /var/lib/apt/lists/*; \
+  mkdir /tmp/vault; \
+  cd /tmp/vault; \
+  curl -fsSL -o settings.yaml "https://raw.githubusercontent.com/dani-garcia/vaultwarden/${VERSION}/docker/DockerSettings.yaml"; \
+  VAULT_VERSION="$(sed -n 's/^vault_version: "\(v[0-9.]*\)"$/\1/p' settings.yaml)"; \
+  test -n "${VAULT_VERSION}"; \
+  echo "web-vault ${VAULT_VERSION} for Vaultwarden ${VERSION}"; \
+  file="bw_web_${VAULT_VERSION}.tar.gz"; \
+  url="https://github.com/dani-garcia/bw_web_builds/releases/download/${VAULT_VERSION}"; \
+  curl -fsSL -O "${url}/${file}" -O "${url}/sha256sums.txt"; \
+  grep -F "${file}" sha256sums.txt | grep -v '\.asc' > file.sha256; \
+  sha256sum -c file.sha256; \
+  tar xzf "${file}" -C / --no-same-owner; \
+  test -s /web-vault/index.html
+
+FROM --platform=$BUILDPLATFORM docker.io/library/rust:1.100.1-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS build
 
 ARG VERSION
 ARG TARGETPLATFORM

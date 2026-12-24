@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=tagspaces/tagspaces versioning=semver
-  default = "6.15.1"
+  default = "6.15.2"
 }
 
 variable "LICENSE" {

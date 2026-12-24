@@ -16,6 +16,11 @@ for var in APP_KEY DB_DATABASE DB_USERNAME DB_PASSWORD DB_HOST MAIL_USERNAME MAI
   file_env "$var"
 done
 
+# An empty APP_KEY in the environment would override the key stored in .env
+if [ -z "${APP_KEY:-}" ]; then
+  unset APP_KEY
+fi
+
 mkdir -p \
   "$CONFIG_DIR/storage" \
   "$CONFIG_DIR/database" \
@@ -33,8 +38,9 @@ if [ ! -f "$CONFIG_DIR/.env" ] || [ ! -s "$CONFIG_DIR/.env" ]; then
   cp "$APP_DIR/.env.example" "$CONFIG_DIR/.env"
 fi
 
-# Generate APP_KEY once when neither the environment nor .env provides one
-if [ -z "${APP_KEY:-}" ] && ! grep -q '^APP_KEY=base64:' "$CONFIG_DIR/.env"; then
+# Generate APP_KEY once when neither the environment nor .env provides one. Any existing key is kept, also a plain
+# 32 character one, because the stored 2FA accounts cannot be decrypted with a new key.
+if [ -z "${APP_KEY:-}" ] && ! grep -qE "^[[:space:]]*(export[[:space:]]+)?APP_KEY[[:space:]]*=[[:space:]]*[\"']?[^\"'#[:space:]]" "$CONFIG_DIR/.env"; then
   php "$APP_DIR/artisan" key:generate --force --no-interaction
 fi
 

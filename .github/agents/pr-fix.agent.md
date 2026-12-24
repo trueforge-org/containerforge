@@ -33,9 +33,9 @@ If anything below appears to conflict with the protocol or an instruction file, 
 2. **Sync.** `git fetch origin && git checkout <pr-head-ref> && git pull --ff-only`. Confirm `HEAD` matches the PR head SHA.
 3. **List failed checks.**
    ```sh
-   gh pr checks <pr> --json name,status,conclusion,link
+   gh pr checks <pr> --json name,bucket,state,link
    ```
-   Keep only `conclusion == failure` (or `cancelled` from a real step). Pull failed-job logs:
+   Keep only `bucket == fail` (or `cancel` from a real step). Pull failed-job logs:
    ```sh
    gh run view <run-id> --log-failed --job <job-id>
    ```

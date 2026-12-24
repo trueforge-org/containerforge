@@ -8,6 +8,7 @@ USER root
 # environment settings
 ENV NODE_ENV="production"
 
+# ua-parser-js v2 has no default ESM export: https://github.com/schlagmichdoch/PairDrop/issues/559
 RUN echo "**** install pairdrop ****" && \
   mkdir -p /app && \
   (curl -fL -o \
@@ -19,6 +20,8 @@ RUN echo "**** install pairdrop ****" && \
     /tmp/pairdrop.tar.gz -C \
     /app --strip-components=1 && \
   cd /app && \
+  sed -i 's/^import parser from "ua-parser-js";/import {UAParser as parser} from "ua-parser-js";/' server/peer.js && \
+  grep -q '^import {UAParser as parser} from "ua-parser-js";' server/peer.js && \
   npm ci --omit=dev && \
   chown -R apps:apps /app && chmod -R 755 /app && \
   echo "**** cleanup ****" && \

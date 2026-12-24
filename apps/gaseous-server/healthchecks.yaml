@@ -7,5 +7,6 @@ http:
     path: /api/v1.1/HealthCheck
 filePaths:
   - /app/gaseous-server/gaseous-server
-  - /app/gaseous-server/wwwroot/emulators/EmulatorJS
+  - /app/gaseous-server/wwwroot/emulators/EmulatorJS/data/loader.js
+  - /app/gaseous-server/wwwroot/emulators/EmulatorJS/data/cores/cores.json
   - /usr/share/licenses/gaseous-server/LICENSE

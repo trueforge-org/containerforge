@@ -3,14 +3,10 @@ services:
   llalon-github-backup:
     command:
       - -c
-      - '"import'
-      - sys;
-      - sys.path.insert(0,
-      - '''/app/github-backup'');'
-      - import
-      - backup"
+      - import sys; sys.path.insert(0, '/app/github-backup'); import backup; print(backup.main.__module__, backup.__file__)
     entrypoint:
       - python3
 x-forgetool:
   test:
+    expectedOutput: backup /app/github-backup/backup.py
     mode: oneshot

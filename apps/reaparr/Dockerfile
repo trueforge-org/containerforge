@@ -32,7 +32,7 @@ RUN bun install --frozen-lockfile && \
   bun run generate --fail-on-error
 
 # .NET 11 SDK (Reaparr 1.x targets net11.0, which the ubuntu:26.04 archive does not ship).
-FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:2a660309f71c98a08ed4f643fa97af262918c1ceb692121c05b08ad9b5e36e01 AS server
+FROM mcr.microsoft.com/dotnet/sdk:11.0@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS server
 
 ARG VERSION
 ARG TARGETARCH
@@ -82,7 +82,7 @@ RUN echo "*** Building GPAC v${GPAC_VERSION} (MP4Box) ***" && \
   test -x bin/gcc/MP4Box
 
 # ASP.NET Core 11 runtime (glibc), copied into the runtime stage below.
-FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:5cc5fe85eb117efd296c76547c44d24ff2aea1e90000a881f0a1c15748efda60 AS dotnet-runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0@sha256:7307feb1b08419ff3d001b9f0280fbc090f5ec31f8de3caddac5b460e9e284a9 AS dotnet-runtime
 
 # Runtime stage: ubuntu (glibc).
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e

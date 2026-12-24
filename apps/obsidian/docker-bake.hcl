@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=obsidianmd/obsidian-releases versioning=semver
-  default = "1.15.1"
+  default = "1.16.2"
 }
 
 variable "LICENSE" {

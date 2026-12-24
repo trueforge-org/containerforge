@@ -27,6 +27,8 @@ services:
       DB_PASSWORD: ""
       DB_PORT: "5432"
       DB_USERNAME: ""
+      # New users must verify their email address when this is "true", which needs a mail server and APP_URL.
+      ENFORCE_EMAIL_VERIFICATION: "false"
       TZ: Etc/UTC
       WEBAUTHN_NAME: 2FAuth
     group_add:
