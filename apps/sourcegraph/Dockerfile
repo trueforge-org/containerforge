@@ -1,4 +1,4 @@
-FROM docker.io/sourcegraph/server@sha256:57a5802dfb3fbe368a4bf720ef3dc854286344267ce6e2bac80072e51810fee7
+FROM docker.io/sourcegraph/server:6.12.5040@sha256:57a5802dfb3fbe368a4bf720ef3dc854286344267ce6e2bac80072e51810fee7
 
 ARG VERSION
 
