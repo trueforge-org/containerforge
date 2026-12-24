@@ -38,44 +38,15 @@ COPY --from=frontend /tmp/src /app/pinry
 COPY --from=frontend /tmp/src/pinry-spa/dist /app/pinry/static
 
 # Upstream also installs nginx and pwgen; not carried over unless the runtime needs them (UNVERIFIED).
-# requirements.txt is at the repo root (v2.1.15).
-# pillow 9.1.1 is an sdist that fails to build on the Python 3.15 base; 13.0.0 is the first release checked with cp315 wheels.
-# psycopg2-binary 2.8.6 has no cp315 wheel and needs pg_config to build; 2.9.13 ships cp315 wheels.
-# Replace only the pillow and psycopg2-binary entries, including its hashes, with the 13.0.0 hashes from PyPI. All other hashes stay verified.
-RUN awk 'BEGIN { skip = 0 } \
-      skip && /\\$/ { next } \
-      skip { skip = 0; next } \
-      /^psycopg2-binary==2\.8\.6/ { \
-        print "psycopg2-binary==2.9.13 ; python_version >= \"3.7\""; \
-        skip = 1; next } \
-      /^pillow==9\.1\.1/ { \
-        print "pillow==13.0.0 ; python_version >= \"3.7\""; \
-        skip = 1; next } \
-      { print }' /app/pinry/requirements.txt > /tmp/requirements.txt \
- && mv /tmp/requirements.txt /app/pinry/requirements.txt \
- && grep -q '^pillow==13\.0\.0' /app/pinry/requirements.txt \
- && grep -q '^psycopg2-binary==2\.9\.13' /app/pinry/requirements.txt \
- && ! grep -q '088df396b047477dd1bbc7de6e22f58400dae2f21310d9e2ec2933b2ef7dfa4f' /app/pinry/requirements.txt \
+# pillow 11.3.0 and rpds-py 0.30.0 have no cp315 wheels and fail to build on this base. Move only these exact pins to the
+# first releases with cp315 wheels, so a newer upstream pin is used as is.
+RUN sed -i \
+    -e 's/^pillow==11\.3\.0/pillow==12.3.0/' \
+    -e 's/^rpds-py==0\.30\.0/rpds-py==2026.5.1/' \
+    /app/pinry/requirements.txt \
  && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir -r /app/pinry/requirements.txt \
- && printf '%s\n' 'legacy-cgi==2.6.4' > /tmp/legacy-cgi.txt \
- && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir -r /tmp/legacy-cgi.txt \
  && chown -R root:root /app && chmod -R 755 /app \
  && rm -rf /tmp/*
-
-# django-filter 2.4.0 calls pkgutil.find_loader, which was removed in Python 3.14 (this base is 3.15).
-# Swap in importlib.util.find_spec for the same rest_framework check, and fail the build if the swap did not apply.
-RUN f=/app/venv/lib/python3.15/site-packages/django_filters/__init__.py \
- && sed -i -e 's/^import pkgutil$/import pkgutil, importlib.util/' \
-    -e "s/pkgutil\.find_loader('rest_framework')/importlib.util.find_spec('rest_framework')/" "$f" \
- && grep -q "importlib.util.find_spec('rest_framework')" "$f" \
- && ! grep -q 'find_loader' "$f"
-
-# urllib3 1.22 ships a vendored six that fails on Python 3.15 (urllib3.packages.six.moves). markdown 3.1.1 imports
-# xml.etree.cElementTree, which Python 3.9 removed. Pin urllib3 1.26.20 (requests 2.27.1 accepts it) and markdown 3.3.7
-# with hashes from PyPI, the same way the legacy-cgi pin is installed.
-RUN printf '%s\n' 'urllib3==1.26.20' 'markdown==3.3.7' > /tmp/urllib3.txt \
- && PIP_CACHE_DIR=/tmp/pip /app/venv/bin/pip install --no-cache-dir -r /tmp/urllib3.txt \
- && rm -f /tmp/urllib3.txt
 
 # Without DJANGO_SETTINGS_MODULE, manage.py falls back to pinry.settings.development, which needs the dev-only
 # django_extensions package and DEBUG=True. Use the upstream docker settings module instead (as Dockerfile.autobuild does).
