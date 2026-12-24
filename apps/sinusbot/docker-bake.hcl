@@ -5,9 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: no renovate datasource fits a closed vendor tarball. Pick one before the bake is final.
-  // renovate: datasource=custom.sinusbot depName=sinusbot versioning=loose
-  default = "1.1f"
+  // No Renovate lookup: upstream publishes no version list.
+  default = "1.1h"
 }
 
 variable "LICENSE" {
