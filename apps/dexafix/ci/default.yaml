@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+# The test replaces the secrets folder with an empty one that does not belong to 568:568, so init runs
+# as root here: the documented first-run way to hand it over.
+services:
+  init:
+    user: "0:0"
