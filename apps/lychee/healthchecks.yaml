@@ -2,3 +2,7 @@
 
 tcp:
   - port: '8000'
+http:
+  - port: '8000'
+    path: /setup-admin
+    statusCode: 200

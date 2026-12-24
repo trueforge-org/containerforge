@@ -10,8 +10,21 @@ mkdir -p \
     /config/sym \
     /config/log/lychee
 
-if [[ ! -f "${APP_DIR}/artisan" ]]; then
-    cp -a /app/www/. "${APP_DIR}/"
+# /config/www is a copy of the app, so update it when the image has another version. The links to the user data and
+# the custom CSS and JavaScript stay as they are. version.md comes last, so an interrupted update runs again.
+if ! cmp -s /app/www/version.md "${APP_DIR}/version.md"; then
+    echo "Installing Lychee $(cat /app/www/version.md) in ${APP_DIR}"
+    tar -C /app/www -cf - \
+        --exclude=./version.md \
+        --exclude=./.env \
+        --exclude=./storage/logs \
+        --exclude=./public/sym \
+        --exclude=./public/uploads \
+        --exclude=./public/dist/user.css \
+        --exclude=./public/dist/custom.js \
+        . | tar -C "${APP_DIR}" -xf -
+    touch "${APP_DIR}/public/dist/user.css" "${APP_DIR}/public/dist/custom.js"
+    cp /app/www/version.md "${APP_DIR}/version.md"
 fi
 
 if [[ ! -L "${APP_DIR}/public/uploads" ]]; then
@@ -56,7 +69,7 @@ if grep -qPe '^APP_KEY=$' /config/.env; then
     php artisan key:generate --no-interaction
 fi
 
-php artisan migrate --force 2>/dev/null || {
+php artisan migrate --force || {
     echo "⚠️  Migration failed, but continuing (database may not be configured yet)"
 }
 
