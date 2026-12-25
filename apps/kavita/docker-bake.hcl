@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=Kareadita/Kavita
+  // renovate: datasource=github-releases depName=Kareadita/Kavita versioning=loose extractVersion=^v(?<version>.+)$
   default = "0.8.8.3"
 }
 

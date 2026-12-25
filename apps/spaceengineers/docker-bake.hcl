@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=deb depName=wine registryUrl=https://archive.ubuntu.com/ubuntu
+  // renovate: datasource=deb depName=wine registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute&components=universe&binaryArch=amd64 versioning=deb
   default = "10.0~repack-12ubuntu1"
 }
 

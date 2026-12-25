@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-tags depName=convos-chat/convos versioning=semver
+  // renovate: datasource=github-tags depName=convos-chat/convos versioning=regex:^(?<major>\d+)\.(?<minor>\d+)(\.(?<patch>\d+))?$ extractVersion=^v(?<version>.+)$
   default = "8.07"
 }
 

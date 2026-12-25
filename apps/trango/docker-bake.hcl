@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=trango-io/trango-self-hosted packageName=https://github.com/trango-io/trango-self-hosted
+  // renovate: datasource=git-refs depName=https://github.com/trango-io/trango-self-hosted currentValue=master
   // The upstream repo has no releases or tags, so VERSION is a commit SHA.
   default = "4ba53cf75f9b2eb7bc2cdfaefaca29fd35ed11a8"
 }

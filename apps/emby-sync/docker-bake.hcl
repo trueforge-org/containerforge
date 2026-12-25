@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=cameronurnes/emby-sync packageName=https://github.com/cameronurnes/emby-sync currentDigest=63bd8b3e952aac416fa18dd1a1d16cb611f63a8e
+  // renovate: datasource=git-refs depName=https://github.com/cameronurnes/emby-sync currentValue=master
   default = "63bd8b3e952aac416fa18dd1a1d16cb611f63a8e"
 }
 

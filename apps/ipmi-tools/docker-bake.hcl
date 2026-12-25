@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=EdwardChamberlain/IPMI-Fan-Controller packageName=https://github.com/EdwardChamberlain/IPMI-Fan-Controller currentDigest=d1ea5f15163a5ca6a5e20d6ba5c9b2fea128b246
+  // renovate: datasource=git-refs depName=https://github.com/EdwardChamberlain/IPMI-Fan-Controller currentValue=main
   default = "d1ea5f15163a5ca6a5e20d6ba5c9b2fea128b246"
 }
 

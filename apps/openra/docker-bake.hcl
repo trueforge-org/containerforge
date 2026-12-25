@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=OpenRA/OpenRA versioning=loose
+  // renovate: datasource=github-releases depName=OpenRA/OpenRA versioning=regex:^release-(?<minor>\d{8})$
   default = "release-20250330"
 }
 

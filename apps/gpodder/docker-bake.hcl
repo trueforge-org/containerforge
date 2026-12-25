@@ -1,7 +1,7 @@
 target "docker-metadata-action" {}
 
-// renovate: datasource=github-tags depName=gpodder/gpodder versioning=semver
 variable "VERSION" {
+  // renovate: datasource=github-tags depName=gpodder/gpodder versioning=semver
   default = "3.11.5"
 }
 

@@ -4,8 +4,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.4@sha256:92fe2349794eaa4294c8e76c0c95177953
 # set version label
 ARG VERSION
 ARG TARGETARCH
-# steamcmd apt package version, aligned with apps/steamcmd/docker-bake.hcl VERSION
-ARG STEAMCMD_VERSION=20180105-5build1
 USER root
 
 RUN \
@@ -19,7 +17,7 @@ RUN \
   echo steamcmd steam/question select "I AGREE" | debconf-set-selections && \
   echo steamcmd steam/license note '' | debconf-set-selections && \
   apt-get install -y --no-install-recommends \
-    steamcmd:i386=0~${STEAMCMD_VERSION} \
+    steamcmd:i386=0~${VERSION} \
     wine64 \
     xvfb \
     xauth \

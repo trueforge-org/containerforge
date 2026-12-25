@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=ddworken/hishtory
+  // renovate: datasource=github-releases depName=ddworken/hishtory versioning=regex:^(?<major>\d+)\.(?<minor>\d+)(\.(?<patch>\d+))?$ extractVersion=^v(?<version>.+)$
   default = "0.335"
 }
 

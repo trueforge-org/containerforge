@@ -11,7 +11,7 @@ variable "VERSION" {
 }
 
 variable "UPTIMEROBOT_COMMIT" {
-  // renovate: datasource=git-refs depName=https://github.com/lekpamartin/uptimerobot_exporter versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/lekpamartin/uptimerobot_exporter currentValue=master
   default = "a64c74a3690080b2bfb65c947b050d8a76bef15b"
 }
 

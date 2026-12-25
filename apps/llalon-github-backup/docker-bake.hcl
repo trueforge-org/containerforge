@@ -10,8 +10,8 @@ variable "VERSION" {
 }
 
 variable "GITHUB_BACKUP_REF" {
-  // renovate: datasource=git-refs depName=https://github.com/abusesa/github-backup versioning=loose
-  default = "master"
+  // renovate: datasource=git-refs depName=https://github.com/abusesa/github-backup currentValue=master
+  default = "1edd06c0425a1061813f742479b21d7367a371ed"
 }
 
 variable "LICENSE" {

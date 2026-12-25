@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=MrBrax/LiveStreamDVR versioning=loose
+  // renovate: datasource=github-releases depName=MrBrax/LiveStreamDVR versioning=regex:^LiveStreamDVR-(?<minor>\d{4})-(?<patch>\d{2})-(?<build>\d{2})-.+$
   default = "LiveStreamDVR-2025-01-21-c2.4.3-s1.7.5.1-d1.1.2-v2.3.2.1"
 }
 

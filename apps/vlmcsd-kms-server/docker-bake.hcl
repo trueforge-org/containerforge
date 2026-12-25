@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-tags depName=Wind4/vlmcsd versioning=loose
+  // renovate: datasource=github-tags depName=Wind4/vlmcsd versioning=regex:^svn(?<minor>\d+)$
   default = "svn1113"
 }
 

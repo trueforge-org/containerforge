@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=HTPC-Manager/HTPC-Manager versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/HTPC-Manager/HTPC-Manager currentValue=master2
   default = "26a641bf"
 }
 

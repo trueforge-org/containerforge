@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://github.com/jwater7/docker-godaddy-publicip-updater versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/jwater7/docker-godaddy-publicip-updater currentValue=master
   default = "ab3b048"
 }
 

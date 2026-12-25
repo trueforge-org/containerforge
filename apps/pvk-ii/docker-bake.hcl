@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd
+  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // The game has no upstream version. This tracks the steamcmd base image.
   default = "20180105"
 }

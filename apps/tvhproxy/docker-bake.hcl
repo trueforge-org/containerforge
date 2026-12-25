@@ -10,7 +10,7 @@ variable "VERSION" {
 }
 
 variable "TVHPROXY_COMMIT" {
-  // renovate: datasource=git-refs depName=https://github.com/jkaberg/tvhProxy versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/jkaberg/tvhProxy currentValue=master
   default = "08096e664aca5b59059de7f609bd9e0aaba95191"
 }
 

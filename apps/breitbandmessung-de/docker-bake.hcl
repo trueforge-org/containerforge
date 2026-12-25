@@ -5,8 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://github.com/shneezin/breitbandmessung-node versioning=loose
-  // UNVERIFIED: renovate git-refs may need currentValue=master to track a bare commit SHA
+  // renovate: datasource=git-refs depName=https://github.com/shneezin/breitbandmessung-node currentValue=master
   default = "4cd4038a826b01ff433534f36f6a130fb7ac9635"
 }
 

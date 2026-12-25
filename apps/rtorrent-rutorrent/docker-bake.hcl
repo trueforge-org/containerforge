@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: UNVERIFIED datasource, see plan section 5. Candidate: datasource=git-refs depName=https://github.com/Novik/ruTorrent versioning=loose
-  default = "e7c81203eff5d43f6f2757ba4b05573d22f11e35"
+  // renovate: datasource=github-tags depName=Novik/ruTorrent versioning=semver extractVersion=^v(?<version>.+)$
+  default = "4.2.9"
 }
 
 variable "LICENSE" {

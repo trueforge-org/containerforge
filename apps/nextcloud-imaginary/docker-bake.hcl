@@ -10,7 +10,7 @@ variable "VERSION" {
 }
 
 variable "IMAGINARY_COMMIT" {
-  // renovate: datasource=git-refs depName=https://github.com/h2non/imaginary versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/h2non/imaginary currentValue=master
   default = "b632dae8cc321452c3f85bcae79c580b1ae1ed84"
 }
 

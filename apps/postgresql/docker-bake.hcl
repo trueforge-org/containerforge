@@ -5,17 +5,17 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=docker depName=docker.io/library/postgres
+  // renovate: datasource=docker depName=docker.io/library/postgres versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$
   default = "18.6"
 }
 
 variable "PG_MAJOR" {
-  // renovate: datasource=docker depName=docker.io/library/postgres
+  // renovate: datasource=docker depName=docker.io/library/postgres versioning=regex:^(?<major>\d+)$
   default = "18"
 }
 
 variable "BARMANVERSION" {
-  // renovate: datasource=pypi versioning=loose depName=barman
+  // renovate: datasource=pypi depName=barman versioning=loose
   default = "3.16.2"
 }
 

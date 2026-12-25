@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=bbernhard/signal-cli-rest-api versioning=semver
+  // renovate: datasource=github-releases depName=bbernhard/signal-cli-rest-api versioning=regex:^(?<major>\d+)\.(?<minor>\d+)(\.(?<patch>\d+))?$
   // UNVERIFIED: 0.101 matches the draft and the reviewed Dockerfile. 0.102 is the latest release (no assets); decide before the first build.
   default = "0.101"
 }

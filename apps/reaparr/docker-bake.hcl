@@ -10,8 +10,8 @@ variable "VERSION" {
 }
 
 // No checksum is published upstream; this is the sha256 of https://github.com/Reaparr/Reaparr/archive/refs/tags/v${VERSION}.tar.gz as fetched for this version.
-// renovate: datasource=github-tags depName=gpac/gpac versioning=loose
 variable "GPAC_VERSION" {
+  // renovate: datasource=github-tags depName=gpac/gpac versioning=loose
   default = "26.07.0"
 }
 

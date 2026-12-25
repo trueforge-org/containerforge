@@ -11,8 +11,7 @@ variable "VERSION" {
 
 variable "YT_DLP_VERSION" {
   // renovate: datasource=pypi depName=yt-dlp versioning=pep440
-  // UNVERIFIED: pin the current yt-dlp release before merge; empty installs the latest at build time
-  default = ""
+  default = "2026.12.12"
 }
 
 variable "LICENSE" {

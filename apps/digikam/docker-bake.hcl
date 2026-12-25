@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=UNVERIFIED depName=UNVERIFIED (KDE mirror, not github-releases; plan section 1)
+  // renovate: datasource=gitlab-tags depName=graphics/digikam registryUrl=https://invent.kde.org versioning=semver extractVersion=^v(?<version>.+)$
   default = "9.2.0"
 }
 

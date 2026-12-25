@@ -5,8 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=gitea depName=codeberg.org/nwithan8/tauticord versioning=semver
-  // UNVERIFIED: the Codeberg (gitea) renovate datasource is not confirmed against the Renovate docs.
+  // renovate: datasource=gitea-releases depName=nwithan8/tauticord registryUrl=https://codeberg.org versioning=semver
   default = "6.2.0"
 }
 

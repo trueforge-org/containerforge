@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=snapdrop/snapdrop
+  // renovate: datasource=git-refs depName=https://github.com/snapdrop/snapdrop currentValue=master
   default = "b8b78cc2"
 }
 

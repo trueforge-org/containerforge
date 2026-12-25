@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
+  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // UNVERIFIED: placeholder pinned to the steamcmd base version until the Avorion build id is decided.
   default = "20180105"
 }

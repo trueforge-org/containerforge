@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=kutzilla/docker-hetzner-ddns packageName=https://github.com/kutzilla/docker-hetzner-ddns currentDigest=511c9118d12c74f559a39cd0c5ced9ce9147bba2
+  // renovate: datasource=git-refs depName=https://github.com/kutzilla/docker-hetzner-ddns currentValue=master
   default = "511c9118d12c74f559a39cd0c5ced9ce9147bba2"
 }
 

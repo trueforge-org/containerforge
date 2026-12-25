@@ -15,7 +15,7 @@ variable "NODE_VERSION" {
 }
 
 variable "MINIO_VERSION" {
-  // renovate: datasource=github-tags depName=minio/minio versioning=loose
+  // renovate: datasource=github-tags depName=minio/minio versioning=regex:^RELEASE\.(?<minor>\d{4})-(?<patch>\d{2})-(?<build>\d{2})T[0-9-]+Z$
   default = "RELEASE.2025-10-15T17-29-55Z"
 }
 

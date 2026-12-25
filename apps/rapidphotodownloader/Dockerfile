@@ -14,7 +14,7 @@ RUN \
   echo "**** install rapid photo downloader ${VERSION} and display stack ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    rapid-photo-downloader=0.9.37-0ubuntu4.1 \
+    "rapid-photo-downloader=${VERSION}-*" \
     xvfb \
     x11vnc \
     novnc \

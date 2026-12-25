@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=docker depName=docker.io/library/odoo
+  // renovate: datasource=docker depName=docker.io/library/odoo versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$
   // UNVERIFIED: placeholder. The upstream tag 20.0 is not a release pin, and this datasource is not confirmed.
   default = "20.0"
 }

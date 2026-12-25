@@ -5,9 +5,9 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: game build version not known; needs a datasource chosen for SteamCMD-served games
-  // renovate: datasource=custom.steam depName=sonsoftheforest versioning=loose
-  default = "unverified"
+  // No game version exists to pin, so this is the version of the steamcmd package.
+  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute&components=multiverse&binaryArch=i386 versioning=deb extractVersion=^0~(?<version>.+)$
+  default = "20180105-5build1"
 }
 
 variable "LICENSE" {
