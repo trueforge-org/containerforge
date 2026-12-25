@@ -1,4 +1,4 @@
-FROM ghcr.io/trueforge-org/qbittorrent:5.3.1@sha256:80e0ecf4456f210745f1b9e9386fe8a2d79de63598143788811474401e2a31a2
+FROM ghcr.io/trueforge-org/qbittorrent:5.3.2@sha256:30e4d9a484451ed976419deb998913a7b8c81e7adbdd41073715926254ef58ea
 
 ARG TARGETARCH
 ARG VERSION
