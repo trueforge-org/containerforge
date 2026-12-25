@@ -44,9 +44,7 @@ USER root
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
         bind9 \
-        dnsutils \
-        libcap2-bin && \
-    setcap 'cap_net_bind_service=+ep' /usr/sbin/named && \
+        dnsutils && \
     install -d -o apps -g apps /config && \
     apt-get purge -y --auto-remove \
     && rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
