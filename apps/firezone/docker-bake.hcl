@@ -17,6 +17,11 @@ variable "OTP_VERSION" {
   default = "25.2.1"
 }
 
+variable "NODE_VERSION" {
+  // renovate: datasource=docker depName=docker.io/library/node versioning=regex:^(?<major>18)\.(?<minor>\d+)\.(?<patch>\d+)$
+  default = "18.20.8"
+}
+
 variable "LICENSE" {
   default = "Apache-2.0"
 }
@@ -35,6 +40,7 @@ target "image" {
     VERSION = "${VERSION}"
     ELIXIR_VERSION = "${ELIXIR_VERSION}"
     OTP_VERSION = "${OTP_VERSION}"
+    NODE_VERSION = "${NODE_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

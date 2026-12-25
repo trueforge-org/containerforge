@@ -7,13 +7,11 @@ ARG OTP_VERSION=25.2.1
 # Tag and digest read from Docker Hub on 2026-11-28; amd64 and arm64 are published.
 ARG BUILDER_IMAGE=hexpm/elixir:${ELIXIR_VERSION}-erlang-${OTP_VERSION}-ubuntu-jammy-20260509@sha256:a4ccc904c4e2aeb974a912e8306644c4d43a1d761fb5fbef237b8e9ce7bb51ca
 
-# Node 18.16.0 (.tool-versions of the 0.7.36 tag), taken from the official node image; yarn 1.x is installed via npm.
-# The trueforge ubuntu base ships node, so node: is not needed.
-FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS node
-
 FROM ${BUILDER_IMAGE} AS builder
 
 ARG VERSION
+ARG NODE_VERSION
+ARG TARGETARCH
 ENV MIX_ENV=prod \
     HEX_HOME=/tmp/hex \
     MIX_HOME=/tmp/mix \
@@ -21,9 +19,6 @@ ENV MIX_ENV=prod \
 
 WORKDIR /src
 
-COPY --from=node /usr/local/bin/node /usr/local/bin/node
-COPY --from=node /usr/local/bin/npm /usr/local/bin/npm
-COPY --from=node /usr/local/lib/node_modules /usr/local/lib/node_modules
 RUN \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -33,8 +28,19 @@ RUN \
     git \
     libatomic1 \
     python3 && \
-  rm -rf /var/lib/apt/lists/* && \
-  echo "**** install yarn ****" && \
+  rm -rf /var/lib/apt/lists/*
+
+# Upstream builds the web assets with Node 18. Its node-sass does not compile with the Node 26 of the base images.
+RUN \
+  echo "**** install node ${NODE_VERSION} and yarn ****" && \
+  case "${TARGETARCH}" in \
+    amd64) NODE_ARCH=x64 ;; \
+    arm64) NODE_ARCH=arm64 ;; \
+    *) echo "unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
+  esac && \
+  curl -fsSL -o /tmp/node.tar.gz \
+    "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-${NODE_ARCH}.tar.gz" && \
+  tar xzf /tmp/node.tar.gz -C /usr/local --strip-components=1 --no-same-owner && \
   npm install -g --no-audit --no-fund yarn@1.22.19
 
 RUN \
@@ -71,10 +77,14 @@ RUN \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     iproute2 \
+    libcap2-bin \
     libncurses6 \
     libstdc++6 \
     nftables \
     openssl && \
+  # start.sh uses this copy to pass NET_ADMIN on to Firezone, which runs as a normal user
+  cp /usr/bin/setpriv /usr/local/bin/with-net-admin && \
+  setcap cap_net_admin=ep /usr/local/bin/with-net-admin && \
   mkdir -p /usr/share/licenses/firezone && \
   rm -rf /var/lib/apt/lists/*
 

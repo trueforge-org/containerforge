@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Docker does not give NET_ADMIN to a normal user, even with cap_add. Start again with it when the container allows it.
+net_admin=(with-net-admin --inh-caps +net_admin --ambient-caps +net_admin)
+if [[ -z "${NET_ADMIN_PASSED:-}" ]] && "${net_admin[@]}" true 2>/dev/null; then
+  export NET_ADMIN_PASSED=1
+  exec "${net_admin[@]}" "$0" "$@"
+fi
+
 export TZ="${TZ:-Etc/UTC}"
 : "${PHOENIX_HTTP_PORT:=13000}"
 : "${EXTERNAL_URL:=http://localhost:${PHOENIX_HTTP_PORT}}"
@@ -28,8 +35,11 @@ if [[ ! -s "${secrets}" ]]; then
   )
 fi
 # only fill in values that are not already set in the environment
-while IFS='=' read -r key value; do
-  [[ -n "${key}" ]] || continue
+while read -r line; do
+  [[ -n "${line}" ]] || continue
+  # split by hand: IFS='=' would cut off the '=' at the end of a base64 value
+  key="${line%%=*}"
+  value="${line#*=}"
   [[ -n "${!key:-}" ]] || export "${key}=${value}"
 done < "${secrets}"
 
@@ -46,8 +56,8 @@ if [[ ! -f "${SAML_KEYFILE_PATH}" || ! -f "${SAML_CERTFILE_PATH}" ]]; then
     -subj "/C=US/ST=Denial/L=Firezone/O=Dis/CN=www.example.com" >/dev/null 2>&1
 fi
 
-# WireGuard data plane needs CAP_NET_ADMIN. Without it the portal still runs,
-# but no tunnels can be created. The upstream bootstrap is not run here.
+# The WireGuard interface and the firewall need NET_ADMIN. Firezone exits without it.
+# The upstream bootstrap is not run here.
 if ip link add cf-nettest0 type wireguard >/dev/null 2>&1; then
   ip link del cf-nettest0 >/dev/null 2>&1 || true
   # same steps as the upstream bootstrap script (interface, addresses, mtu, routes)
@@ -61,7 +71,7 @@ if ip link add cf-nettest0 type wireguard >/dev/null 2>&1; then
   [[ "${WIREGUARD_IPV4_ENABLED}" != "true" ]] || ip route replace "${WIREGUARD_IPV4_NETWORK}" dev "${WIREGUARD_INTERFACE_NAME}"
   [[ "${WIREGUARD_IPV6_ENABLED}" != "true" ]] || ip -6 route replace "${WIREGUARD_IPV6_NETWORK}" dev "${WIREGUARD_INTERFACE_NAME}"
 else
-  echo "WireGuard interface setup skipped: missing NET_ADMIN"
+  echo "WireGuard interface setup skipped: Firezone needs cap_add NET_ADMIN and WireGuard in the host's kernel" >&2
 fi
 
 # wait for postgresql, keep the process alive while it is unavailable
