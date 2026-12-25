@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  handbrake:
+    command:
+      - |
+        {
+          echo "YUV4MPEG2 W320 H240 F25:1 Ip A1:1 C420jpeg"
+          for _ in $$(seq 75); do echo FRAME; head -c 115200 /dev/urandom; done
+        } > /tmp/test.avi
+        cp /tmp/test.avi /storage/test.avi
+        /start.sh > /tmp/start.log 2>&1 &
+        for _ in $$(seq 60); do [ -f /output/test.mp4 ] && break; sleep 1; done
+        HandBrakeCLI -i /output/test.mp4 --scan > /tmp/scan.log 2>&1
+        grep -q "size: 320x240" /tmp/scan.log && grep -q "Video: h264" /tmp/scan.log && echo "converted to h264" || cat /tmp/start.log /tmp/scan.log
+    entrypoint:
+      - bash
+      - -c
+x-forgetool:
+  test:
+    expectedOutput: converted to h264
+    mode: oneshot
