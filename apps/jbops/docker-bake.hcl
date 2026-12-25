@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=blacktwin/JBOPS
-  default = "master"
+  // renovate: datasource=git-refs depName=https://github.com/blacktwin/JBOPS currentValue=master
+  default = "76a0636a34797ad1a10b230a6827eb1b395cf508"
 }
 
 variable "LICENSE" {

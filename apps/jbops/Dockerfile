@@ -19,7 +19,8 @@ RUN set -eux; \
         git \
     && rm -rf /var/lib/apt/lists/*; \
     rm -rf /app/venv; \
-    git clone --single-branch --branch "${VERSION}" https://github.com/blacktwin/JBOPS.git /tmp/jbops; \
+    git clone https://github.com/blacktwin/JBOPS.git /tmp/jbops; \
+    git -C /tmp/jbops checkout "${VERSION}"; \
     cp -a /tmp/jbops/. /app/; \
     pip install --upgrade --requirement requirements.txt; \
     chown -R root:root /app && chmod -R 755 /app; \
