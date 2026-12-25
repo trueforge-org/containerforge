@@ -4,9 +4,9 @@ variable "APP" {
   default = "handbrake"
 }
 
-// renovate: datasource=github-releases depName=HandBrake/HandBrake versioning=loose
 variable "VERSION" {
-  default = "1.11.2"
+  // renovate: datasource=github-releases depName=HandBrake/HandBrake versioning=loose
+  default = "1.12.0"
 }
 
 variable "LICENSE" {
