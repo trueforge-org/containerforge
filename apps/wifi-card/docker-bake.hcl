@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://github.com/bndw/wifi-card currentValue=master
-  default = "7a990dd2411f6c8758ad696bf737b509f9672953"
+  // renovate: datasource=github-releases depName=bndw/wifi-card versioning=semver extractVersion=^v(?<version>.+)$
+  default = "1.0.0"
 }
 
 variable "LICENSE" {
