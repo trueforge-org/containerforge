@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 // UNVERIFIED: no releases upstream. Pinned by commit SHA of techno-tim/littlelink-server.
-// renovate: datasource=git-refs depName=https://github.com/techno-tim/littlelink-server currentValue=main
 variable "VERSION" {
+  // renovate: datasource=git-refs depName=https://github.com/techno-tim/littlelink-server currentValue=main
   default = "e7fa7dbb3178fcd963e6472f25e96a874f496a11"
 }
 
