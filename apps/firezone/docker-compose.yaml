@@ -7,9 +7,8 @@ x-forgetool:
 name: firezone
 services:
   firezone:
-    # Firezone sets up a WireGuard interface and firewall rules, and does not start without these rights.
+    # Firezone sets up a WireGuard interface and firewall rules, and does not start without this.
     cap_add:
-      - DAC_OVERRIDE
       - NET_ADMIN
     cap_drop:
       - ALL
@@ -60,7 +59,6 @@ services:
         protocol: udp
     restart: unless-stopped
     shm_size: 256M
-    user: "0"
     volumes:
       - type: bind
         source: /mnt/tank/apps/firezone/config

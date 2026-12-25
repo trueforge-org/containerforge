@@ -77,10 +77,14 @@ RUN \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     iproute2 \
+    libcap2-bin \
     libncurses6 \
     libstdc++6 \
     nftables \
     openssl && \
+  # start.sh uses this copy to pass NET_ADMIN on to Firezone, which runs as a normal user
+  cp /usr/bin/setpriv /usr/local/bin/with-net-admin && \
+  setcap cap_net_admin=ep /usr/local/bin/with-net-admin && \
   mkdir -p /usr/share/licenses/firezone && \
   rm -rf /var/lib/apt/lists/*
 
