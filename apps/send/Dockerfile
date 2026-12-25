@@ -15,7 +15,7 @@ RUN \
   echo "**** fetch send ${VERSION} ****" && \
   mkdir -p /app/send && \
   curl -fL -o /tmp/send.tar.gz \
-    "https://gitlab.com/timvisee/send/-/archive/${VERSION}/send-${VERSION}.tar.gz" && \
+    "https://gitlab.com/timvisee/send/-/archive/v${VERSION}/send-v${VERSION}.tar.gz" && \
   tar xzf /tmp/send.tar.gz -C /app/send --strip-components=1 && \
   echo "**** build send ****" && \
   cd /app/send && \

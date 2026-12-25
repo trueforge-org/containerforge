@@ -5,9 +5,9 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://gitlab.com/timvisee/send currentValue=master
-  // Pinned to the tip of master (2026-12-02). The upstream publishes no releases, so a commit SHA is the only pin available.
-  default = "28669473202fa5e933b401c3bb5adec9c8701bb5"
+  // renovate: datasource=gitlab-tags depName=timvisee/send versioning=semver extractVersion=^v(?<version>.+)$
+  // The upstream publishes no releases, only version tags.
+  default = "3.5.1"
 }
 
 variable "LICENSE" {
