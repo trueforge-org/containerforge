@@ -5,20 +5,19 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://github.com/lancachenet/lancache-dns versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/lancachenet/lancache-dns currentValue=master
   // UNVERIFIED: 6b4b60e is the commit of the fetched Dockerfile, not confirmed as current master HEAD
   default = "6b4b60e"
 }
 
 variable "DNSTOOL_REF" {
-  // renovate: datasource=git-refs depName=https://github.com/lancachenet/dnstool versioning=loose
-  default = "main"
+  // renovate: datasource=git-refs depName=https://github.com/lancachenet/dnstool currentValue=main
+  default = "525ff662628c5bbf801f18c1572a1419ad8ca8c2"
 }
 
 variable "CACHE_DOMAINS_REF" {
-  // renovate: datasource=git-refs depName=https://github.com/uklans/cache-domains versioning=loose
-  // UNVERIFIED: branch only, pin to a commit once read
-  default = "master"
+  // renovate: datasource=git-refs depName=https://github.com/uklans/cache-domains currentValue=master
+  default = "f7d6206f4769d6bf0274b5ad79e6bebda7753b17"
 }
 
 variable "LICENSE" {
