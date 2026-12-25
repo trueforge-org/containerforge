@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=vrana/adminer versioning=semver
-  default = "6.3.3"
+  default = "6.3.4"
 }
 
 variable "LICENSE" {
