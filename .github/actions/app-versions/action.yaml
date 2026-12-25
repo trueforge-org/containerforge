@@ -70,7 +70,10 @@ runs:
           const upstreamVersion = process.env.UPSTREAM_VERSION;
           const strictSemverRegex = /^v?(\d+(\.\d+)?(\.\d+)?)/;
 
-          const parsedVersion = strictSemverRegex.exec(upstreamVersion);
+          // A commit is not a version, also when it starts with digits: 7e1ac98f would become 7.0.0
+          const isCommit = /^(?=.*[a-f])[0-9a-f]{7,40}$|^[0-9a-f]{40}$/.test(upstreamVersion);
+
+          const parsedVersion = isCommit ? null : strictSemverRegex.exec(upstreamVersion);
           const isValidSemver = parsedVersion !== null;
           const parsedSemver = isValidSemver ? semver.coerce(parsedVersion[0], {loose: true }) : null;
           const semanticVersion = isValidSemver ? `${parsedSemver.major}.${parsedSemver.minor}.${parsedSemver.patch}` : calver();
