@@ -372,7 +372,7 @@ ENV autopairVersion=2.1.0
 # renovate: datasource=github-tags depName=nickeb96/puffer-fish
 ENV pufferFishVersion=v1.1.0
 # renovate: datasource=github-releases depName=PatrickF1/fzf.fish versioning=loose
-ENV fzfFishVersion=v11.1
+ENV fzfFishVersion=v11.2
 RUN /usr/bin/fish -c "curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/${fisherVersion}/functions/fisher.fish | source; \
     fisher install jorgebucaran/fisher@${fisherVersion}; \
     fisher install decors/fish-colored-man; \
