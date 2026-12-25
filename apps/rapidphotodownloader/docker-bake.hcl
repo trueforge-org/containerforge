@@ -4,8 +4,9 @@ variable "APP" {
   default = "rapidphotodownloader"
 }
 
-// renovate: datasource=github-releases depName=damonlynch/rapid-photo-downloader versioning=loose
 variable "VERSION" {
+  // renovate: datasource=deb depName=rapid-photo-downloader registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute-updates&components=universe&binaryArch=amd64 versioning=loose extractVersion=^(?<version>\d+\.\d+\.\d+)
+  // The version of the Ubuntu 26.04 package.
   default = "0.9.37"
 }
 
