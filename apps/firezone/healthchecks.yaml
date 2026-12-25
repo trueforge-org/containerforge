@@ -2,5 +2,8 @@
 
 tcp:
   - port: '13000'
+http:
+  - port: '13000'
+    path: /
 filePaths:
   - /app/bin/firezone

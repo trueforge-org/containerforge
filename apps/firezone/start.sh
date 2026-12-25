@@ -28,8 +28,11 @@ if [[ ! -s "${secrets}" ]]; then
   )
 fi
 # only fill in values that are not already set in the environment
-while IFS='=' read -r key value; do
-  [[ -n "${key}" ]] || continue
+while read -r line; do
+  [[ -n "${line}" ]] || continue
+  # split by hand: IFS='=' would cut off the '=' at the end of a base64 value
+  key="${line%%=*}"
+  value="${line#*=}"
   [[ -n "${!key:-}" ]] || export "${key}=${value}"
 done < "${secrets}"
 
