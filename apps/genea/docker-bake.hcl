@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=genea-app/genea-app packageName=https://github.com/genea-app/genea-app currentDigest=<pin-commit-sha>
-  default = "main"
+  // renovate: datasource=git-refs depName=https://github.com/genea-app/genea-app currentValue=main
+  default = "6544e682b2a9cd9cf304680515b8f8b65a7cc649"
 }
 
 variable "LICENSE" {
