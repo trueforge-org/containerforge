@@ -11,7 +11,7 @@ variable "VERSION" {
 }
 
 variable "VALETUDO_MAPPER_COMMIT" {
-  // renovate: datasource=git-refs depName=https://github.com/rand256/valetudo-mapper versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/rand256/valetudo-mapper currentValue=master
   default = "54aba3534e9e797b9a22c0e134fa2706effd2e9d"
 }
 

@@ -5,11 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=deb depName=fossil registryUrl=https://archive.ubuntu.com/ubuntu versioning=loose
+  // renovate: datasource=deb depName=fossil registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute&components=universe&binaryArch=amd64 versioning=loose extractVersion=^1:(?<version>[0-9.]+)-
   default = "2.26"
 }
 
 variable "PACKAGE_VERSION" {
+  // renovate: datasource=deb depName=fossil registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute&components=universe&binaryArch=amd64 versioning=deb
   default = "1:2.26-2"
 }
 

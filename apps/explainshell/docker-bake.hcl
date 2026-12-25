@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=idank/explainshell packageName=https://github.com/idank/explainshell currentDigest=827ebe38da9822a10e89946551e377330a9de35e
+  // renovate: datasource=git-refs depName=https://github.com/idank/explainshell currentValue=master
   default = "827ebe38da9822a10e89946551e377330a9de35e"
 }
 

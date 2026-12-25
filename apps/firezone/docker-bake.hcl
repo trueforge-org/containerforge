@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-tags depName=firezone/firezone versioning=loose allowedVersions=/^0\.7\.\d+$/
+  // renovate: datasource=github-tags depName=firezone/firezone versioning=regex:^(?<major>0)\.(?<minor>7)\.(?<patch>\d+)$
   default = "0.7.36"
 }
 

@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=d8ahazard/FlexTV packageName=https://github.com/d8ahazard/FlexTV currentDigest=e36245e588c05d6c15a6e6289d44bead2ed89a0f
+  // renovate: datasource=git-refs depName=https://github.com/d8ahazard/FlexTV currentValue=master
   // No releases or tags upstream. Pinned to the commit SHA of the master (default) branch.
   default = "e36245e588c05d6c15a6e6289d44bead2ed89a0f"
 }

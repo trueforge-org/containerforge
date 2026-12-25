@@ -10,7 +10,7 @@ variable "VERSION" {
 }
 
 variable "FTL_VERSION" {
-  // renovate: datasource=github-releases depName=pi-hole/FTL versioning=semver
+  // renovate: datasource=github-releases depName=pi-hole/FTL versioning=loose
   default = "v6.9"
 }
 

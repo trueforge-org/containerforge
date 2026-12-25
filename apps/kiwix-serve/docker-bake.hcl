@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=deb depName=kiwix-tools registryUrl=https://archive.ubuntu.com/ubuntu
+  // renovate: datasource=deb depName=kiwix-tools registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute&components=universe&binaryArch=amd64 versioning=deb
   // UNVERIFIED: apt 3.7.0 is older than the upstream 3.8.2 tag. The apt route cannot give 3.8.2.
   default = "3.7.0-1.1build2"
 }

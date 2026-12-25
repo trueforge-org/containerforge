@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-tags depName=mediagoblin packageName=https://git.sr.ht/~mediagoblin/mediagoblin extractVersion=^v(?<version>\d+\.\d+\.\d+)$ versioning=semver
-  // UNVERIFIED: Renovate can list sr.ht tags. Release candidates are excluded by the regex.
+  // renovate: datasource=git-tags depName=https://git.sr.ht/~mediagoblin/mediagoblin extractVersion=^v(?<version>\d+\.\d+\.\d+)$ versioning=semver
+  // Release candidates are excluded by the regex.
   default = "0.15.0"
 }
 

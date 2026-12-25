@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=docker depName=quay.io/minio/aistor/minio versioning=loose
+  // renovate: datasource=docker depName=quay.io/minio/aistor/minio versioning=regex:^RELEASE\.(?<minor>\d{4})-(?<patch>\d{2})-(?<build>\d{2})T[0-9-]+Z$
   // UNVERIFIED: this tag format and the renovate datasource are not yet tested.
   default = "RELEASE.2026-09-19T17-05-25Z"
 }

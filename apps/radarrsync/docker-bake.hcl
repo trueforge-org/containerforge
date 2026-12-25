@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://github.com/dairefinn/RadarrSync versioning=loose
+  // renovate: datasource=git-refs depName=https://github.com/dairefinn/RadarrSync currentValue=master
   default = "7546e59b7c6ca50f42460e919ebd86eb254a2c57"
 }
 

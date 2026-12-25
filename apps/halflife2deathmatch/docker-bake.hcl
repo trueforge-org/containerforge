@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=deb depName=steamcmd registryUrl=https://archive.ubuntu.com/ubuntu
+  // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // Tracks the steamcmd base image (apps/steamcmd). No game version is pinned: SteamCMD serves the latest build.
   default = "20180105"
 }

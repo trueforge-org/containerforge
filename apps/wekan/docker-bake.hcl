@@ -5,8 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=github-releases depName=wekan/wekan versioning=semver
-  // Pinned to 13.20 as the draft asks; upstream latest and the chart use 13.35 (separate bump).
+  // renovate: datasource=github-releases depName=wekan/wekan versioning=regex:^(?<major>\d+)\.(?<minor>\d+)(\.(?<patch>\d+))?$ extractVersion=^v(?<version>.+)$
   default = "13.20"
 }
 
