@@ -13,7 +13,7 @@ RUN \
   echo "**** install handbrake cli ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    "handbrake-cli=${VERSION}*" && \
+    handbrake-cli && \
   echo "**** ship licence ****" && \
   mkdir -p /usr/share/licenses/handbrake && \
   cp /usr/share/doc/handbrake-cli/copyright /usr/share/licenses/handbrake/copyright && \

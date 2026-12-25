@@ -4,10 +4,9 @@ variable "APP" {
   default = "handbrake"
 }
 
+// renovate: datasource=github-releases depName=HandBrake/HandBrake versioning=loose
 variable "VERSION" {
-  // renovate: datasource=deb depName=handbrake-cli registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute&components=universe&binaryArch=amd64 versioning=loose extractVersion=^(?<version>\d+\.\d+\.\d+)
-  // The version of the Ubuntu 26.04 package.
-  default = "1.11.0"
+  default = "1.11.2"
 }
 
 variable "LICENSE" {
