@@ -11,7 +11,7 @@ RUN \
   echo "**** download source ****" && \
   mkdir -p /tmp/src && \
   curl -fL -o /tmp/wifi-card.tar.gz \
-    "https://github.com/bndw/wifi-card/archive/${VERSION}.tar.gz" && \
+    "https://github.com/bndw/wifi-card/archive/v${VERSION}.tar.gz" && \
   tar xzf /tmp/wifi-card.tar.gz -C /tmp/src --strip-components=1 && \
   echo "**** build frontend ****" && \
   cd /tmp/src && \
