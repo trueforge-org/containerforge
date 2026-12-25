@@ -20,7 +20,11 @@ services:
       CACHE_DISK_SIZE: 1000g
       CACHE_INDEX_SIZE: 500m
       CACHE_MAX_AGE: 3560d
+      CACHE_SLICE_SIZE: 1m
+      MIN_FREE_DISK: 10g
+      NGINX_LOG_FORMAT: cachelog
       NGINX_WORKER_PROCESSES: auto
+      UPSTREAM_DNS: 8.8.8.8 8.8.4.4
     group_add:
       - "568"
     image: ghcr.io/trueforge-org/lancache-monolithic:rolling
@@ -29,6 +33,16 @@ services:
         # host_ip: 127.0.0.1
         target: 80
         published: "80"
+        protocol: tcp
+      - mode: ingress
+        # host_ip: 127.0.0.1
+        target: 443
+        published: "443"
+        protocol: tcp
+      - mode: ingress
+        # host_ip: 127.0.0.1
+        target: 8080
+        published: "8080"
         protocol: tcp
     restart: unless-stopped
     shm_size: 256M
