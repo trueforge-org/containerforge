@@ -20,9 +20,8 @@ variable "XCADDY_VERSION" {
 }
 
 variable "VALKEY_PACKAGE_VERSION" {
-  // renovate: datasource=deb depName=valkey-server registryUrl=https://archive.ubuntu.com/ubuntu
-  // UNVERIFIED: copied from apps/valkey, not checked against ubuntu 26.04 for this image
-  default = "9.0.4-0ubuntu0.2"
+  // renovate: datasource=deb depName=valkey-server registryUrl=https://archive.ubuntu.com/ubuntu?suite=resolute-updates&components=main&binaryArch=amd64 versioning=deb
+  default = "9.0.6-0ubuntu0.1"
 }
 
 // UNVERIFIED: AGPL-3.0 per README. The plan could not confirm -only or -or-later.
