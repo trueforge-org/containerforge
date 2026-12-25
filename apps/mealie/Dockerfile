@@ -2,7 +2,7 @@
 # Adapted: ContainerForge python 3.15 bases (upstream supports only 3.14, see the build stage), /config data via symlink, USER apps.
 
 # Source fetched once by tag and shared by the later stages.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS source
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS source
 
 ARG VERSION
 USER root
@@ -14,7 +14,7 @@ RUN mkdir -p /src && \
   rm /tmp/mealie.tar.gz
 
 # Frontend build. UNVERIFIED: upstream uses node 26; the node major in this base is not confirmed.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS frontend
 
 USER root
 ENV npm_config_cache=/tmp/npm
@@ -29,7 +29,7 @@ RUN npm install -g pnpm@12.18.0 && \
   cp -a dist /out/dist && \
   rm -rf /tmp/*
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS build
 
 ARG VERSION
 USER root
@@ -75,7 +75,7 @@ RUN mkdir -p /nltk_data && \
   chmod -R a+rX /nltk_data && \
   rm -rf /tmp/*
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION
 USER root

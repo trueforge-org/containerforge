@@ -1,6 +1,6 @@
 # UNVERIFIED: Lemur 1.9.3 declares Python 3.10 to 3.13; this 3.15.2 base is untested.
 # If pip resolution or runtime fails, request a python 3.13 base instead of changing this tag.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION
 ARG CFSSL_VERSION

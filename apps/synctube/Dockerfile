@@ -11,7 +11,7 @@ RUN npm ci
 RUN haxelib setup /src/haxelib && haxelib install all --always && haxe build-all.hxml
 RUN rm -rf /src/.git
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION
 USER root

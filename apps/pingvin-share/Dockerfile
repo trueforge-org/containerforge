@@ -18,7 +18,7 @@ RUN case "${TARGETARCH}" in \
  && rm -f /tmp/node-v* \
  && /opt/node22/bin/node --version | grep -qx "v${NODE_VERSION}"
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS build
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS build
 
 ARG VERSION=1.13.0
 
@@ -53,7 +53,7 @@ RUN cd /tmp/src/frontend \
  && rm -rf /tmp/npm
 
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION=1.13.0
 

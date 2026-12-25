@@ -1,6 +1,6 @@
 # Stage 1: build the web UI (upstream stage "webui-build")
 # hadolint ignore=DL3007
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS webui
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS webui
 
 ARG VERSION
 
@@ -18,7 +18,7 @@ RUN curl -fsSL -o /tmp/qbitrr.tar.gz "https://github.com/Feramance/qBitrr/archiv
 
 # Stage 2: runtime
 # hadolint ignore=DL3007
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION
 

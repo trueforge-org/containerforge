@@ -1,6 +1,6 @@
 # Frontend stage: Node builds the static UI; only the dist folder is kept.
 # UNVERIFIED: frontend source path (src/frontend) and dist output at this tag.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS frontend
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS frontend
 
 ARG VERSION
 USER root
@@ -22,7 +22,7 @@ RUN \
 
 # Backend stage: Python dependencies in a uv-managed venv under the source tree.
 # UNVERIFIED: the Python package is at the repo root (not under src/) at this tag.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6 AS backend
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc AS backend
 
 ARG VERSION
 USER root
@@ -54,7 +54,7 @@ RUN \
     /tmp/uv-cache
 
 # Final stage: runtime only, no compilers and no Node.
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:8c093447482b41afabdb492eb897380e38b53d3a17739c23f05e302a5ac34bd6
+FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 # set version label
 ARG VERSION
