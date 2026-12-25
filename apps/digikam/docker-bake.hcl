@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=gitlab-tags depName=graphics/digikam registryUrl=https://invent.kde.org versioning=semver extractVersion=^v(?<version>.+)$
+  // renovate: datasource=custom.digikam depName=digikam versioning=semver
   default = "9.2.0"
 }
 

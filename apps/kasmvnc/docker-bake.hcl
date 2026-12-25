@@ -19,7 +19,7 @@ variable "KASMBINS_RELEASE" {
 }
 
 variable "XORG_VER" {
-  // renovate: datasource=gitlab-tags depName=xorg/xserver registryUrl=https://gitlab.freedesktop.org extractVersion=^xorg-server-(?<version>.+)$
+  // renovate: datasource=custom.xorg-server depName=xorg-server versioning=semver
   default = "21.1.14"
 }
 
