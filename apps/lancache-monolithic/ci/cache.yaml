@@ -1,0 +1,61 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  lancache-monolithic:
+    command:
+      - |
+        /start.sh > /tmp/start.log 2>&1 &
+        for _ in $$(seq 30); do
+          curl -fs -o /dev/null http://127.0.0.1/lancache-heartbeat && curl -fs -o /dev/null http://origin.test/ && break
+          sleep 1
+        done
+        get() { curl -fs -o "$$1" -D - -H "Host: origin.test" http://127.0.0.1/file.bin | tr -d '\r' | sed -n 's/^X-Upstream-Cache-Status: //p'; }
+        get /tmp/first > /tmp/status
+        get /tmp/second >> /tmp/status
+        curl -fs -o /tmp/origin http://origin.test/file.bin
+        cmp /tmp/first /tmp/origin && cmp /tmp/second /tmp/origin && echo "cache: $$(paste -sd " " /tmp/status)" || cat /tmp/start.log
+    depends_on:
+      origin:
+        condition: service_healthy
+    entrypoint:
+      - bash
+      - -c
+    environment:
+      UPSTREAM_DNS: 127.0.0.11
+  origin:
+    command:
+      - |
+        mkdir -p /tmp/www
+        echo ok > /tmp/www/index.html
+        head -c 3500000 /dev/urandom > /tmp/www/file.bin
+        cat > /tmp/origin.conf <<'EOT'
+        pid /tmp/origin.pid;
+        events {}
+        http {
+          client_body_temp_path /tmp/body;
+          proxy_temp_path /tmp/proxy;
+          fastcgi_temp_path /tmp/fastcgi;
+          uwsgi_temp_path /tmp/uwsgi;
+          scgi_temp_path /tmp/scgi;
+          server {
+            listen 80;
+            root /tmp/www;
+          }
+        }
+        EOT
+        exec nginx -c /tmp/origin.conf -g 'daemon off;'
+    entrypoint:
+      - bash
+      - -c
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://127.0.0.1/"]
+      interval: 2s
+      retries: 15
+    image: ghcr.io/trueforge-org/nginx:rolling
+    networks:
+      default:
+        aliases:
+          - origin.test
+x-forgetool:
+  test:
+    expectedOutput: 'cache: MISS HIT'
+    mode: oneshot

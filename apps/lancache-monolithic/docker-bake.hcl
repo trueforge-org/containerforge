@@ -5,15 +5,14 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=git-refs depName=https://github.com/lancachenet/monolithic versioning=loose
-  // Upstream publishes no releases or tags. Pinned to the commit the overlay was ported from (context/dockerfile-3f43cc7.md).
-  default = "3f43cc7"
+  // renovate: datasource=git-refs depName=https://github.com/lancachenet/monolithic currentValue=master
+  // Upstream publishes no releases or tags, so this is the commit the nginx config is built from.
+  default = "a68ad4bf07e2ea0c41c181df8cac2ab1bf41f404"
 }
 
 variable "CACHE_DOMAINS_REF" {
-  // renovate: datasource=git-refs depName=https://github.com/uklans/cache-domains versioning=loose
-  // UNVERIFIED: no commit SHA is recorded in the plan. Replace `master` with a verified commit SHA.
-  default = "master"
+  // renovate: datasource=git-refs depName=https://github.com/uklans/cache-domains currentValue=master
+  default = "f7d6206f4769d6bf0274b5ad79e6bebda7753b17"
 }
 
 variable "LICENSE" {
