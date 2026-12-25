@@ -4,7 +4,7 @@
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
-# ruTorrent git commit SHA, used as the content address for the web UI.
+# ruTorrent version
 ARG VERSION
 # sha256 of the ruTorrent archive, recorded at build time. No checksum is published.
 
@@ -25,9 +25,7 @@ RUN echo "*** Installing rTorrent and web stack ***" && \
 # UNVERIFIED: /usr/share/doc/rtorrent/copyright is the Debian-style licence path. rTorrent is GPL-2.0-only.
 RUN echo "*** Fetching ruTorrent ***" && \
   curl -fL -o /tmp/rutorrent.tar.gz \
-    "https://github.com/Novik/ruTorrent/archive/${VERSION}.tar.gz" && \
-  if [ -n "${RUTORRENT_SHA256}" ]; then \
-  fi && \
+    "https://github.com/Novik/ruTorrent/archive/v${VERSION}.tar.gz" && \
   mkdir -p /app/rutorrent && \
   tar -xzf /tmp/rutorrent.tar.gz -C /app/rutorrent --strip-components=1 && \
   rm -rf /app/rutorrent/conf/users /app/rutorrent/share /tmp/rutorrent.tar.gz && \
