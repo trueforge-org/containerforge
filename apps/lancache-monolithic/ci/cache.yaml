@@ -4,15 +4,15 @@ services:
     command:
       - |
         /start.sh > /tmp/start.log 2>&1 &
-        for i in $$(seq 30); do
+        for _ in $$(seq 30); do
           curl -fs -o /dev/null http://127.0.0.1/lancache-heartbeat && curl -fs -o /dev/null http://origin.test/ && break
           sleep 1
         done
         get() { curl -fs -o "$$1" -D - -H "Host: origin.test" http://127.0.0.1/file.bin | tr -d '\r' | sed -n 's/^X-Upstream-Cache-Status: //p'; }
-        first=$$(get /tmp/first)
-        second=$$(get /tmp/second)
+        get /tmp/first > /tmp/status
+        get /tmp/second >> /tmp/status
         curl -fs -o /tmp/origin http://origin.test/file.bin
-        cmp /tmp/first /tmp/origin && cmp /tmp/second /tmp/origin && echo "cache: $$first $$second" || cat /tmp/start.log
+        cmp /tmp/first /tmp/origin && cmp /tmp/second /tmp/origin && echo "cache: $$(paste -sd " " /tmp/status)" || cat /tmp/start.log
     depends_on:
       origin:
         condition: service_healthy
