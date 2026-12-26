@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/hauxir/imgpush currentValue=master
-  default = "9a44956c12da164d6198dfd932830e7a5a4c4adf"
+  default = "c561fdaf68de71b24785eaaaa887e8eac7f81e44"
 }
 
 variable "LICENSE" {
