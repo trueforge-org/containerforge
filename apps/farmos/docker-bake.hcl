@@ -6,8 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=farmOS/farmOS versioning=semver
-  // Tracks the 3.x line on purpose. Docker Hub latest and upstream main are 4.x (Drupal 11), which is not built here.
-  default = "3.5.12"
+  default = "4.1.1"
 }
 
 // UNVERIFIED: plain GPL-2.0 as reported by GitHub. Confirm -only or -or-later against the LICENSE.txt header.
