@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=github-releases depName=tracksapp/tracks versioning=loose
   // UNVERIFIED: tag format not checked; the chart image is unpinned (latest)
-  default = "2.7.1"
+  default = "2.8.0"
 }
 
 variable "LICENSE" {
