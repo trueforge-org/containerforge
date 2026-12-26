@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=andrii-kryvoviaz/slink extractVersion=^v(?<version>.+)$ versioning=semver
-  default = "1.14.6"
+  default = "1.14.9"
 }
 
 variable "CADDY_VERSION" {
