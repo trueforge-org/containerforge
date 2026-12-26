@@ -21,7 +21,7 @@ RUN go install github.com/swaggo/swag/cmd/swag@v1.16.4 && \
   go build -o /out/signal-cli-rest-api main.go
 
 # Final stage: JRE for the signal-cli JVM child process
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:6e77c5812e299df998a2c65e47fd0c031acd3f500c4c121a071fb6fea3ea3d51
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:1cc98f9fed0a1b405a8126c386434a046cac57566ba4181758c78f9a4c4d676d
 
 ARG VERSION
 ARG SIGNAL_CLI_VERSION
