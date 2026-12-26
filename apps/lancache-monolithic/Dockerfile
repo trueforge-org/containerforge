@@ -1,7 +1,7 @@
 # Upstream: https://github.com/lancachenet/monolithic
 # The build takes upstream's nginx config at VERSION. start.sh does what upstream's entrypoint hooks do, without root.
 
-FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a AS source
+FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:224cc29e7c011a49522ae753b8b30206277a6059dcccc6a9fa3aa30a5bea9062 AS source
 
 ARG VERSION
 ARG CACHE_DOMAINS_REF
@@ -21,7 +21,7 @@ RUN set -eux; \
 COPY --chmod=0755 scripts/generate-maps.sh /generate-maps.sh
 RUN /generate-maps.sh /out/cachedomains > /out/nginx/conf.d/30_maps.conf
 
-FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
+FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:224cc29e7c011a49522ae753b8b30206277a6059dcccc6a9fa3aa30a5bea9062
 
 # set version label
 ARG VERSION
