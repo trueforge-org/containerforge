@@ -6,8 +6,8 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=FoxxMD/multi-scrobbler versioning=semver
-  // UNVERIFIED: 0.21.2 not yet checked against upstream; 0.21.1 was the verified tag
-  default = "0.21.2"
+  // UNVERIFIED: 0.21.7 not yet checked against upstream; 0.21.1 was the verified tag
+  default = "0.21.7"
 }
 
 variable "LICENSE" {
