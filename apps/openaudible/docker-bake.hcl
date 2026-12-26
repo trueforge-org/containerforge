@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=openaudible/openaudible versioning=loose extractVersion=^v(?<version>.+)$
-  default = "5.3"
+  default = "5.4"
 }
 
 variable "LICENSE" {
