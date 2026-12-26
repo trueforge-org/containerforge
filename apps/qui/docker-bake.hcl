@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=autobrr/qui extractVersion=^v(?<version>.+)$
-  default = "1.31.1"
+  default = "1.40.0"
 }
 
 variable "LICENSE" {
