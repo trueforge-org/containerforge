@@ -1,5 +1,5 @@
 # Elixir/Erlang match upstream v3.2.2 .tool-versions (OTP 28 breaks the pinned x509 dependency)
-FROM hexpm/elixir:1.19.5-erlang-27.3.4.6-ubuntu-resolute-20260421@sha256:194e051f47430ce63bef2ffb8e871f5fcb2a7cfef42da7896a82f4f7766cbffa AS build
+FROM hexpm/elixir:1.20.1-erlang-27.3.4.6-ubuntu-resolute-20260421@sha256:b6f743ab23a709f59563d79e5906899ff01dc45de52d0f309074bd8613925d76 AS build
 
 ARG VERSION
 
