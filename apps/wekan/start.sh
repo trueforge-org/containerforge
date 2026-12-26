@@ -8,4 +8,4 @@ export ROOT_URL="${ROOT_URL:-http://localhost:${PORT}}"
 
 cd /build
 # UNVERIFIED: the entrypoint may start a bundled FerretDB only when WEKAN_DB=ferretdb; the default uses MONGO_URL.
-exec bash /build/wekan-entrypoint.sh
+exec node /build/wekan-entrypoint.mjs
