@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=n8n-io/n8n versioning=loose extractVersion=^n8n@(?<version>.+)$
-  default = "2.50.20"
+  default = "3.7.6"
 }
 
 variable "LICENSE" {
