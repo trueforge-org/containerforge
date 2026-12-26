@@ -4,16 +4,9 @@ variable "APP" {
   default = "drawio"
 }
 
-// UNVERIFIED: a newer release (32.7.7) exists and TrueCharts uses it. Kept at 32.7.4 per the plan's maintainer decision.
 variable "VERSION" {
   // renovate: datasource=github-releases depName=jgraph/drawio versioning=semver extractVersion=^v(?<version>.+)$
   default = "33.0.9"
-}
-
-// UNVERIFIED: renovate datasource for Tomcat 9 (maven artifact org.apache.tomcat:tomcat assumed).
-variable "TOMCAT_VERSION" {
-  // renovate: datasource=maven depName=org.apache.tomcat:tomcat versioning=semver
-  default = "11.0.30"
 }
 
 variable "LICENSE" {
@@ -32,7 +25,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    TOMCAT_VERSION = "${TOMCAT_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
