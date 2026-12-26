@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=storj/storj versioning=semver extractVersion=^v(?<version>.+)$
-  default = "1.166.4"
+  default = "1.168.0"
 }
 
 variable "LICENSE" {
