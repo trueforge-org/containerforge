@@ -13,6 +13,7 @@ RUN \
   echo "**** install build packages ****" && \
   apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
+    git \
     libdvbcsa-dev \
     libusb-1.0-0-dev \
     linux-headers-generic \
@@ -27,13 +28,8 @@ RUN \
     pcscd \
     libpcsclite1 && \
   echo "**** compile oscam ****" && \
-  mkdir -p /tmp/oscam && \
-  curl -o \
-    /tmp/oscam.tar.gz -L \
-    "https://git.streamboard.tv/common/oscam/-/archive/${VERSION}/oscam-${VERSION}.tar.gz" && \
-  tar xf \
-    /tmp/oscam.tar.gz -C \
-    /tmp/oscam --strip-components=1 && \
+  git clone -q --depth 1 --branch "${VERSION}" \
+    https://git.streamboard.info/common/oscam.git /tmp/oscam && \
   cd /tmp/oscam && \
   ./config.sh \
     --enable all \
@@ -58,13 +54,13 @@ RUN \
     /usr/sbin/pcscd && \
   chmod 755 \
     /usr/sbin/pcscd && \
-  echo "**** install PCSC drivers from Linuxserver S3 due to Cloudflare blocking curl download from source (original file at https://www3.hidglobal.com/sites/default/files/drivers/ifdokccid_linux_$TARGETARCH-v4.2.8.tar.gz) ****" && \
+  echo "**** install PCSC drivers from Linuxserver S3 due to Cloudflare blocking curl download from source (original file at https://www3.hidglobal.com/sites/default/files/drivers/ifdokccid_linux_x86_64-v4.2.8.tar.gz) ****" && \
   if [ "$TARGETARCH" = "amd64" ]; then \
     mkdir -p \
       /tmp/omnikey && \
-    curl -o \
+    curl -f -o \
       /tmp/omnikey.tar.gz -L \
-      "https://ci-tests.linuxserver.io/artifacts/ifdokccid_linux_$TARGETARCH-v4.2.8.tar.gz" && \
+      "https://ci-tests.linuxserver.io/artifacts/ifdokccid_linux_x86_64-v4.2.8.tar.gz" && \
     tar xzf \
       /tmp/omnikey.tar.gz -C \
       /tmp/omnikey --strip-components=2 && \
