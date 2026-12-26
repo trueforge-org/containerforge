@@ -10,7 +10,8 @@ variable "VERSION" {
 }
 
 variable "NODE_VERSION" {
-  // renovate: datasource=github-tags depName=nodejs/node extractVersion=^v(?<version>.+)$ versioning=semver
+  // notea is archived and its minio client needs Node 18 or older, so only 18.x is offered
+  // renovate: datasource=github-tags depName=nodejs/node extractVersion=^v(?<version>.+)$ versioning=regex:^(?<major>18)\.(?<minor>\d+)\.(?<patch>\d+)$
   default = "18.20.8"
 }
 
