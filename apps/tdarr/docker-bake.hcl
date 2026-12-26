@@ -6,8 +6,8 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=HaveAGitGat/Tdarr versioning=loose
-  // 3.10.00 is the latest release tag per the context (plan says re-check 3.09.00 vs 3.10.00). loose, not semver, because of the leading zero.
-  default = "3.10.00"
+  // 3.14.00 is the latest release tag per the context (plan says re-check 3.09.00 vs 3.14.00). loose, not semver, because of the leading zero.
+  default = "3.14.00"
 }
 
 variable "LICENSE" {
