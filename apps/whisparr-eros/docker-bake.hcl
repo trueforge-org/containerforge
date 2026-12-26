@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Whisparr/whisparr-eros versioning=loose extractVersion=^v(?<version>.+-release\..+)$
-  default = "3.3.8-release.1097"
+  default = "3.6.5-release.1886"
 }
 
 variable "LICENSE" {
