@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=zwave-js/zwave-js-ui versioning=loose extractVersion=^v(?<version>.+)$
-  default = "11.27.0"
+  default = "11.27.3"
 }
 
 variable "LICENSE" {
