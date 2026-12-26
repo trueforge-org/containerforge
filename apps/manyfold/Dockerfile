@@ -1,24 +1,24 @@
-FROM ghcr.io/trueforge-org/node:22.22.0
+FROM ghcr.io/trueforge-org/ubuntu:26.04
 
 ARG VERSION
-ARG TARGETARCH
 USER root
 
 ENV RAILS_ENV="production" \
     NODE_ENV="production" \
     RACK_ENV="production" \
-    DOCKER_TAG=lscr.io/linuxserver/manyfold:v${VERSION} \
     PORT=3214 \
     RAILS_SERVE_STATIC_FILES=true \
     APP_VERSION=v${VERSION} \
-    HOME=/config
+    HOME=/config \
+    PIDFILE=/tmp/manyfold/pids/server.pid
 
 RUN \
     apt-get update && \
     apt-get install -y --no-install-recommends \
-        libassimp-dev \
         file \
         imagemagick \
+        jq \
+        libassimp-dev \
         libheif-dev \
         libjpeg-dev \
         libwebp-dev \
@@ -28,13 +28,15 @@ RUN \
         pciutils \
         postgresql-client \
         ruby \
-        bundler && \
+        ruby-dev \
+        bundler \
+        nodejs \
+        npm && \
     apt-get install -y --no-install-recommends --no-install-suggests \
         build-essential \
         libffi-dev \
         libmariadb-dev \
         libpq-dev \
-        ruby-dev \
         libyaml-dev && \
     echo "**** install manyfold ****" && \
     mkdir -p /app/www && \
@@ -46,10 +48,13 @@ RUN \
         /tmp/manyfold.tar.gz -C \
         /app/www/ --strip-components=1 && \
     cd /app/www && \
-    npm install -g corepack && \
+    apt-get remove -y --auto-remove yarn >/dev/null 2>&1 || true && \
+    rm -f /usr/local/bin/yarn /usr/local/bin/yarnpkg && \
     corepack enable && \
     sed -i 's#"packageManager": "yarn@3[^"]*"#"packageManager": "yarn@4.5.3"#' package.json && \
     corepack prepare yarn@4.5.3 --activate && \
+    export HOME=/tmp && \
+    git config --global --add safe.directory /app/www && \
     yarn install && \
     gem install foreman && \
     RUBY=$(ruby -e 'print RUBY_VERSION') && \
@@ -83,13 +88,19 @@ RUN \
         /app/www/node_modules/ \
         /app/www/tmp/cache/ \
         /app/www/vendor/bundle/ruby/3.3.0/cache/* \
-        /tmp/*
+        /tmp/* && \
+    # /app is read-only at runtime: writable runtime dirs live under /tmp.
+    rm -rf /app/www/log /app/www/tmp && \
+    ln -s /tmp/manyfold/log /app/www/log && \
+    ln -s /tmp/manyfold/tmp /app/www/tmp
 
 USER apps
 COPY --chmod=0755 . /
-
 
 EXPOSE 3214
 
 WORKDIR /config
 VOLUME /config
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --start-interval=5s --retries=3 \
+    CMD ["/healthcheck.sh"]
