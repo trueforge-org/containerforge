@@ -7,7 +7,7 @@ variable "APP" {
 // UNVERIFIED: a newer release (32.7.7) exists and TrueCharts uses it. Kept at 32.7.4 per the plan's maintainer decision.
 variable "VERSION" {
   // renovate: datasource=github-releases depName=jgraph/drawio versioning=semver extractVersion=^v(?<version>.+)$
-  default = "32.7.10"
+  default = "32.8.8"
 }
 
 // UNVERIFIED: renovate datasource for Tomcat 9 (maven artifact org.apache.tomcat:tomcat assumed).
