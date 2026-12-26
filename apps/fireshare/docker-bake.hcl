@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "MEDIAMTX_VERSION" {
   // renovate: datasource=github-releases depName=bluenviron/mediamtx versioning=semver extractVersion=^v(?<version>.+)$
-  default = "1.22.1"
+  default = "1.23.0"
 }
 
 variable "LICENSE" {
