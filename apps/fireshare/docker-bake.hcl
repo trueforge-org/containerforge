@@ -6,8 +6,8 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=fireshare-app/fireshare versioning=semver
-  // UNVERIFIED: the plan read 1.10.2, later reports show newer tags (1.9.5, and 1.9.6 in a chart). Re-check before building.
-  default = "1.10.2"
+  // UNVERIFIED: the plan read 2.0.1, later reports show newer tags (1.9.5, and 1.9.6 in a chart). Re-check before building.
+  default = "2.0.1"
 }
 
 variable "LICENSE" {
