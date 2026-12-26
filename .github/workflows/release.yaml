@@ -22,27 +22,8 @@ on:
         default: false
 
 jobs:
-  prepare:
-    name: Prepare
-    timeout-minutes: 10
-    runs-on:
-      group: default
-    outputs:
-      changed-files: ${{ steps.changed-files.outputs.changed_files }}
-    steps:
-      - name: Get Changed Files
-        uses: bjw-s-labs/action-changed-files@147be9638332cf68fd60714a610509d7a9360d60 # v0.7.0
-        id: changed-files
-        with:
-          path: apps
-          include_only_directories: true
-          max_depth: 1
-
   changed:
-    if: ${{ needs.prepare.outputs.changed-files != '[]' || github.event_name == 'workflow_dispatch' }}
     name: Get Changed Apps
-    needs:
-      - prepare
     timeout-minutes: 10
     runs-on:
       group: default
@@ -59,11 +40,22 @@ jobs:
         with:
           persist-credentials: false
 
+      # Not from the GitHub API, which stops at 300 changed files
+      - name: Get Changed Folders
+        if: ${{ github.event_name == 'push' }}
+        id: changed-apps
+        env:
+          BASE: ${{ github.event.before }}
+          HEAD: ${{ github.sha }}
+        run: |-
+          apps="$(scripts/changed-apps.sh "${BASE}" "${HEAD}")"
+          echo "apps=${apps}" >> "${GITHUB_OUTPUT}"
+
       - name: Get Apps
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         id: apps
         env:
-          APPS: ${{ github.event_name == 'workflow_dispatch' && inputs.app || join(fromJSON(needs.prepare.outputs.changed-files), ' ') }}
+          APPS: ${{ github.event_name == 'workflow_dispatch' && inputs.app || join(fromJSON(steps.changed-apps.outputs.apps || '[]'), ' ') }}
         with:
           script: |-
             const { APPS } = process.env;
