@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=github-tags depName=redmine/redmine versioning=semver
   // Tag naming on the GitHub mirror is UNVERIFIED. If tags do not match, use a custom regex datasource on https://www.redmine.org/releases/.
-  default = "6.1.7"
+  default = "7.0.4"
 }
 
 variable "LICENSE" {
