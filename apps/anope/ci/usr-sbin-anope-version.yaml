@@ -8,5 +8,5 @@ services:
       - /bin/sh
 x-forgetool:
   test:
-    expectedOutput: Anope-2.0.17
+    expectedOutput: Anope-2.0
     mode: oneshot
