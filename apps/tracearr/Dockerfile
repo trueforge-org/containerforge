@@ -6,7 +6,7 @@ FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c4
 # set version label
 ARG VERSION
 # renovate: datasource=npm depName=pnpm
-ARG PNPM_VERSION=12.30.1
+ARG PNPM_VERSION=12.31.0
 USER root
 
 RUN \
