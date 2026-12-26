@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # JDK 25 base matches the upstream runtime (ubuntu:26.04 with openjdk-25).
-FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:6e77c5812e299df998a2c65e47fd0c031acd3f500c4c121a071fb6fea3ea3d51
+FROM ghcr.io/trueforge-org/java25:25.0.1@sha256:1cc98f9fed0a1b405a8126c386434a046cac57566ba4181758c78f9a4c4d676d
 
 ARG VERSION
 USER root
