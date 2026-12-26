@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=docker depName=ghcr.io/trueforge-org/steamcmd versioning=loose
   // UNVERIFIED: placeholder pinned to the steamcmd base version until the Avorion build id is decided.
-  default = "20180105"
+  default = "20180105.0.0"
 }
 
 // UNVERIFIED: Avorion license not yet read; set once checked against the Valve/Avorion EULA.
