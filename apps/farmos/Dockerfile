@@ -38,6 +38,7 @@ RUN echo "*** Installing PHP, nginx and build tools ***" && \
 
 # The `patch` package is required by cweagans/composer-patches to apply the Drupal core patches listed by farmos/farmos.
 # Same method as upstream build-farmOS.sh: composer-project (branch 4.x) requires farmos/farmos at the tag.
+# The install is repeated because git.drupalcode.org sometimes answers 429 for the patches.
 # Plugin list copied from upstream. Note: 4.x is a floating branch, so consider pinning a commit.
 RUN echo "*** Building farmOS ${VERSION} ***" && \
   git clone --depth 1 --branch 4.x https://github.com/farmOS/composer-project.git /app/farmos && \
@@ -53,7 +54,12 @@ RUN echo "*** Building farmOS ${VERSION} ***" && \
     composer config --no-plugins "allow-plugins.${p}" true; \
   done && \
   composer require "farmos/farmos:${VERSION}" --no-install && \
-  composer install --no-dev --no-interaction && \
+  for i in 1 2 3 4 5; do \
+    composer install --no-dev --no-interaction && break; \
+    if [ "$i" = 5 ]; then exit 1; fi; \
+    echo "composer install failed, trying again in $((i * 30)) seconds" && \
+    git clean -fdxq && sleep "$((i * 30))"; \
+  done && \
   sed -i "s|version: 4.x|version: ${VERSION}|g" web/profiles/farm/farm.info.yml && \
   echo "*** Moving the default sites directory out of the way so /config can hold it ***" && \
   mv /app/farmos/web/sites /app/farmos-sites-default && \
