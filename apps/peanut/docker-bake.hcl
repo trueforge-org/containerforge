@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Brandawg93/PeaNUT versioning=semver
   // UNVERIFIED: the v prefix handling of renovate. Latest upstream release is v6.2.0 (not yet pinned here).
-  default = "v6.1.2"
+  default = "v6.3.0"
 }
 
 variable "LICENSE" {
