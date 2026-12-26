@@ -2,6 +2,9 @@
 
 tcp:
   - port: '8080'
+http:
+  - port: '8080'
+    path: /
 filePaths:
   - /app/www/artisan
   - /app/www/vendor/inovector/mixpost/composer.json
