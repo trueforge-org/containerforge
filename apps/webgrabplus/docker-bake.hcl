@@ -5,7 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=docker depName=linuxserver/webgrabplus versioning=loose
+  // renovate: datasource=docker depName=linuxserver/webgrabplus versioning=semver
   default = "5.6.1"
 }
 
