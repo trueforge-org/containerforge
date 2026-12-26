@@ -6,11 +6,10 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=skrashevich/double-take versioning=loose
-  default = "1.13.12.0rc3"
+  default = "1.13.11"
 }
 
 variable "LICENSE" {
-  // UNVERIFIED for the fork: the upstream jakowenko/double-take is MIT. Confirm the fork's LICENSE.
   default = "MIT"
 }
 
