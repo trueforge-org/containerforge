@@ -1,47 +1,39 @@
-FROM ghcr.io/trueforge-org/java17:17.0.16@sha256:fb251092593e17fc75357e395a07cc61eadb5d584437a63adf20b7f326b87af3
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS build
 
 ARG VERSION
-ARG TOMCAT_VERSION
+USER root
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
+# Since version 33 draw.io runs on workerd with its own server, instead of Tomcat with a war file.
+RUN \
+  echo "**** download draw.io ${VERSION} ****" && \
+  mkdir -p /src /out/app/drawio/server /out/usr/local/bin /out/usr/share/licenses/drawio && \
+  curl -fsSL "https://github.com/jgraph/drawio/archive/refs/tags/v${VERSION}.tar.gz" | \
+    tar xz -C /src --strip-components=1 && \
+  rm -rf /src/src/main/webapp/WEB-INF /src/src/main/webapp/META-INF && \
+  mv /src/src/main/webapp /out/app/drawio/webapp && \
+  mv /src/src/main/server/selfhost /src/src/main/server/workers /out/app/drawio/server/ && \
+  mv /src/LICENSE /out/usr/share/licenses/drawio/drawio-LICENSE && \
+  sed -i 's#/usr/local/tomcat/webapps/draw"#/app/drawio/webapp"#' /out/app/drawio/server/selfhost/config.capnp && \
+  grep -q '"/app/drawio/webapp"' /out/app/drawio/server/selfhost/config.capnp && \
+  echo "**** install workerd, in the version that draw.io pins ****" && \
+  mkdir -p /tmp/workerd && \
+  cd /tmp/workerd && \
+  cp /out/app/drawio/server/selfhost/package*.json . && \
+  npm_config_cache=/tmp/npm npm ci --ignore-scripts --no-audit --no-fund && \
+  cp "$(node -p "require('workerd').default")" /out/usr/local/bin/workerd && \
+  /out/usr/local/bin/workerd --version && \
+  chmod -R u=rwX,go=rX /out && \
+  chmod 0755 /out/usr/local/bin/workerd /out/app/drawio/server/selfhost/entrypoint.sh
+
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 USER root
 
-RUN \
-  echo "**** install packages ****" && \
-  apt-get update && \
-  apt-get install -y --no-install-recommends \
-    unzip && \
-  echo "**** install tomcat ${TOMCAT_VERSION} ****" && \
-  mkdir -p /tmp/dl /app/tomcat && \
-  curl -fsSL -o /tmp/dl/tomcat.tar.gz \
-    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz" && \
-  curl -fsSL -o /tmp/dl/tomcat.tar.gz.sha512 \
-    "https://archive.apache.org/dist/tomcat/tomcat-11/v${TOMCAT_VERSION}/bin/apache-tomcat-${TOMCAT_VERSION}.tar.gz.sha512" && \
-  (cd /tmp/dl && echo "$(awk '{print $1}' tomcat.tar.gz.sha512)  tomcat.tar.gz" | sha512sum -c -) && \
-  tar xzf /tmp/dl/tomcat.tar.gz -C /app/tomcat --strip-components=1 && \
-  rm -rf /app/tomcat/webapps/* && \
-  echo "**** install draw.io ${VERSION} ****" && \
-  curl -fsSL -o /tmp/dl/draw.war \
-    "https://github.com/jgraph/drawio/releases/download/v${VERSION}/draw.war" && \
-  mkdir -p /app/tomcat/webapps/ROOT && \
-  unzip -q /tmp/dl/draw.war -d /app/tomcat/webapps/ROOT && \
-  echo "**** install licenses ****" && \
-  mkdir -p /usr/share/licenses/drawio && \
-  cp /app/tomcat/LICENSE /app/tomcat/NOTICE /usr/share/licenses/drawio/ && \
-  curl -fsSL -o /usr/share/licenses/drawio/drawio-LICENSE \
-    "https://raw.githubusercontent.com/jgraph/drawio/v${VERSION}/LICENSE" && \
-  echo "**** cleanup ****" && \
-  chmod -R a+rX /app && \
-  apt-get purge -y --auto-remove unzip && \
-  apt-get clean && \
-  rm -rf \
-    /tmp/* \
-    /var/lib/apt/lists/*
+COPY --from=build /out/ /
 
-# CATALINA_HOME stays read-only; Tomcat writes to CATALINA_BASE in /tmp (start.sh copies conf and webapp there).
 ENV HOME=/config \
-  CATALINA_HOME=/app/tomcat \
-  CATALINA_BASE=/tmp/tomcat \
-  CATALINA_TMPDIR=/tmp
+  TMPDIR=/tmp
 
 USER apps
 COPY --chmod=0755 . /

@@ -6,6 +6,6 @@ http:
   - port: '8080'
     path: /
 filePaths:
-  # UNVERIFIED: index.html at the root of draw.war.
-  - /app/tomcat/webapps/ROOT/index.html
+  - /app/drawio/webapp/index.html
+  - /usr/local/bin/workerd
   - /usr/share/licenses/drawio/drawio-LICENSE
