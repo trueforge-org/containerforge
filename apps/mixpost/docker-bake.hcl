@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "APP_VERSION" {
   // renovate: datasource=github-tags depName=inovector/MixpostApp versioning=semver extractVersion=^v(?<version>.+)$
-  default = "2.1.1"
+  default = "3.0.1"
 }
 
 variable "LICENSE" {
