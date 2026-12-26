@@ -6,8 +6,8 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=x1unix/go-playground versioning=semver
-  // upstream tags are v-prefixed (tag v3.0.0 exists); the Dockerfile adds the "v"
-  default = "3.0.0"
+  // upstream tags are v-prefixed (tag v3.1.0 exists); the Dockerfile adds the "v"
+  default = "3.1.0"
 }
 
 variable "LICENSE" {
