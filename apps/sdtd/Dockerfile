@@ -2,7 +2,7 @@
 # Base: apps/steamcmd provides SteamCMD and the 32-bit libraries. The registry digest is not in the plan, so pin it at build time.
 ARG VERSION=20180105-5build1
 # Published steamcmd tags drop the Debian revision (see .github/actions/app-versions), so use the upstream part.
-ARG BASE_VERSION=20180105@sha256:3ec6ae9427b4ae84f175bb5a6237d681bdb55b4a20ef1164eaed9b92b876d237
+ARG BASE_VERSION=20180105@sha256:7e2426adb2b9f287be6d96ec32e218b6669f889214922c888b9028f6173908d8
 FROM ghcr.io/trueforge-org/steamcmd:${BASE_VERSION}
 
 ARG VERSION
