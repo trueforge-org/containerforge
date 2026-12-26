@@ -12,7 +12,7 @@ ENV \
   COMPOSER_ALLOW_SUPERUSER=1
 
 # UNVERIFIED on 26.04: php-geos must provide the geos extension for PHP 8.5, and the PHP 8.5 build
-# must satisfy Drupal 10.6 (see plan section 10). Check with `php -m` in the build.
+# must satisfy Drupal 11.4 (see plan section 10). Check with `php -m` in the build.
 RUN echo "*** Installing PHP, nginx and build tools ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
@@ -37,24 +37,30 @@ RUN echo "*** Installing PHP, nginx and build tools ***" && \
   rm -rf /var/lib/apt/lists/*
 
 # The `patch` package is required by cweagans/composer-patches to apply the Drupal core patches listed by farmos/farmos.
-# Same method as upstream build-farmOS.sh: composer-project (branch 3.x) requires farmos/farmos at the tag.
-# Plugin list copied from upstream. Note: 3.x is a floating branch, so consider pinning a commit.
+# Same method as upstream build-farmOS.sh: composer-project (branch 4.x) requires farmos/farmos at the tag.
+# The install is repeated because git.drupalcode.org sometimes answers 429 for the patches.
+# Plugin list copied from upstream. Note: 4.x is a floating branch, so consider pinning a commit.
 RUN echo "*** Building farmOS ${VERSION} ***" && \
-  git clone --depth 1 --branch 3.x https://github.com/farmOS/composer-project.git /app/farmos && \
+  git clone --depth 1 --branch 4.x https://github.com/farmOS/composer-project.git /app/farmos && \
   cd /app/farmos && \
   for p in \
     composer/installers \
     cweagans/composer-patches \
     dealerdirect/phpcodesniffer-composer-installer \
     drupal/core-composer-scaffold \
-    oomphinc/composer-installers-extender \
     phpstan/extension-installer \
+    symfony/runtime \
     wikimedia/composer-merge-plugin; do \
     composer config --no-plugins "allow-plugins.${p}" true; \
   done && \
   composer require "farmos/farmos:${VERSION}" --no-install && \
-  composer install --no-dev --no-interaction && \
-  sed -i "s|version: 3.x|version: ${VERSION}|g" web/profiles/farm/farm.info.yml && \
+  for i in 1 2 3 4 5; do \
+    composer install --no-dev --no-interaction && break; \
+    if [ "$i" = 5 ]; then exit 1; fi; \
+    echo "composer install failed, trying again in $((i * 30)) seconds" && \
+    git clean -fdxq && sleep "$((i * 30))"; \
+  done && \
+  sed -i "s|version: 4.x|version: ${VERSION}|g" web/profiles/farm/farm.info.yml && \
   echo "*** Moving the default sites directory out of the way so /config can hold it ***" && \
   mv /app/farmos/web/sites /app/farmos-sites-default && \
   ln -s /config/sites /app/farmos/web/sites && \
