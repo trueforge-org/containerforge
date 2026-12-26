@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=standardnotes/app extractVersion=^@standardnotes/web@(?<version>.+)$ versioning=loose
-  default = "3.203.3"
+  default = "3.203.7"
 }
 
 variable "LICENSE" {
