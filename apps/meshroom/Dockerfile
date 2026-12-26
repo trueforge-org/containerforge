@@ -12,7 +12,7 @@ RUN test "${TARGETARCH}" = "amd64" || { echo "meshroom: amd64 only"; exit 1; }
 RUN \
   echo "**** download meshroom ${VERSION} ****" && \
   curl -fL -o /tmp/meshroom.tar.gz \
-    "https://zenodo.org/records/16887472/files/Meshroom-${VERSION}-Linux.tar.gz" && \
+    "https://github.com/alicevision/Meshroom/releases/download/v${VERSION}/Meshroom-${VERSION}-linux-full.tar.gz" && \
   mkdir -p /app/meshroom && \
   tar xzf /tmp/meshroom.tar.gz -C /app/meshroom --strip-components=1 && \
   rm -f /tmp/meshroom.tar.gz
@@ -32,7 +32,17 @@ RUN \
     libglu1-mesa \
     libice6 \
     libsm6 \
+    libxcb-cursor0 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-render-util0 \
+    libxcb-render0 \
+    libxcb-shape0 \
+    libxcb-util1 \
+    libxcb-xkb1 \
     libxi6 \
+    libxkbcommon-x11-0 \
     libxkbcommon0 \
     libxrender1 \
     libegl1 \

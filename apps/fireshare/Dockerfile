@@ -3,6 +3,7 @@
 FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
 
 ARG VERSION
+ARG MEDIAMTX_VERSION
 ARG TARGETARCH
 USER root
 
@@ -38,6 +39,22 @@ RUN \
   cp -r /tmp/src/migrations /app/migrations && \
   /app/venv/bin/pip install -U --no-cache-dir pip setuptools wheel && \
   /app/venv/bin/pip install --no-cache-dir /app/server && \
+  echo "**** install mediamtx ${MEDIAMTX_VERSION} for live streaming ****" && \
+  curl -fL "https://github.com/bluenviron/mediamtx/releases/download/v${MEDIAMTX_VERSION}/mediamtx_v${MEDIAMTX_VERSION}_linux_${TARGETARCH}.tar.gz" -o /tmp/mediamtx.tar.gz && \
+  tar xzf /tmp/mediamtx.tar.gz -C /usr/local/bin mediamtx && \
+  mkdir -p /defaults && \
+  cp /tmp/src/app/mediamtx/mediamtx.yml /defaults/mediamtx.yml && \
+  echo "**** adapt the upstream nginx config to a rootless image ****" && \
+  cp /tmp/src/app/nginx/error.html /tmp/src/app/nginx/api_unavailable.html /etc/nginx/ && \
+  sed -E \
+    -e '/^user +appuser;/d' \
+    -e 's#^error_log .*#error_log stderr warn;#' \
+    -e 's#^pid .*#pid /tmp/nginx.pid;#' \
+    -e 's#/var/cache/nginx/auth#/tmp/nginx/auth#' \
+    -e 's#((root|alias) +|-f )/(processed|data)/#\1/config/\3/#' \
+    -e 's#^http \{#http {\n    client_body_temp_path /tmp/nginx/client_body;\n    proxy_temp_path /tmp/nginx/proxy;\n    fastcgi_temp_path /tmp/nginx/fastcgi;\n    uwsgi_temp_path /tmp/nginx/uwsgi;\n    scgi_temp_path /tmp/nginx/scgi;#' \
+    /tmp/src/app/nginx/prod.conf > /defaults/nginx.conf.template && \
+  ! grep -nE '(root|alias|-f) +/(processed|data)/|/var/|appuser;' /defaults/nginx.conf.template && \
   echo "**** install licenses ****" && \
   mkdir -p /usr/share/licenses/fireshare && \
   cp /tmp/src/LICENSE /usr/share/licenses/fireshare/ && \
@@ -69,4 +86,6 @@ USER apps
 COPY --chmod=0755 . /
 
 EXPOSE 8080
+# RTMP input for live streaming
+EXPOSE 1935
 VOLUME /config

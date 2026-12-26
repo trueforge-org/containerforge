@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=alicevision/Meshroom versioning=loose extractVersion=^v(?<version>.+)$
-  default = "2025.1.0"
+  default = "2026.1.0"
 }
 
 variable "LICENSE" {
