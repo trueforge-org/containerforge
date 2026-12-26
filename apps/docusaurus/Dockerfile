@@ -23,7 +23,7 @@ COPY --chmod=0755 . /
 
 EXPOSE 3000
 # First start scaffolds the site and installs its dependencies before serving
-HEALTHCHECK --start-period=10m CMD ["/healthcheck.sh"]
+HEALTHCHECK --start-period=10m CMD ["/forge-healthcheck"]
 VOLUME /config
 
 WORKDIR /config

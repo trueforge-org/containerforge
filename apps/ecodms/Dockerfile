@@ -10,11 +10,14 @@ ENV DEBIAN_FRONTEND="noninteractive" \
     LD_LIBRARY_PATH="/opt/ecodms/ecodmsserver" \
     PATH="/usr/lib/postgresql/16/bin:${PATH}"
 
+# Ubuntu 26.04 has no PostgreSQL 16, which the vendor extension needs, so it comes from apt.postgresql.org.
 # The vendor repository only publishes noble (Ubuntu 24.04) packages, amd64 only.
 # Maintainer scripts are skipped (dpkg-deb -x): they need root, systemd/init, samba and a running PostgreSQL.
 RUN \
   echo "**** install packages ****" && \
   apt-get update && \
+  apt-get install --no-install-recommends -y postgresql-common && \
+  /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y && \
   apt-get install --no-install-recommends -y \
     libapr1t64 \
     libgcrypt20 \

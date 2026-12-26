@@ -29,8 +29,6 @@ COPY --chmod=0755 . /
 
 WORKDIR /config
 
-HEALTHCHECK CMD ["/healthcheck.sh"]
-
 EXPOSE 8484
 
 VOLUME /config

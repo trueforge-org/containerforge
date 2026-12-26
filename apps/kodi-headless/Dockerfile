@@ -33,6 +33,4 @@ USER apps
 EXPOSE 8080 9090 9777/udp
 VOLUME /config
 
-HEALTHCHECK CMD ["/healthcheck.sh"]
-
 CMD ["/start.sh"]
