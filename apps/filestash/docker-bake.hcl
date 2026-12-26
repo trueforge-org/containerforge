@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/mickael-kerjean/filestash currentValue=master
   // Pinned to a master commit (no release tags). Renovate proposes a bump on each upstream push.
-  default = "331fb8be7255a0a24a16c3f7c1e6710ffec428c6"
+  default = "086af95ca498141a3bfebfdbef694a2bd53b541b"
 }
 
 variable "LICENSE" {
