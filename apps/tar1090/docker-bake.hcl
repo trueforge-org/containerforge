@@ -7,7 +7,7 @@ variable "APP" {
 // Upstream has no releases. VERSION is the commit that holds the tar1090 "version" file (3.14.1827).
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/wiedehopf/tar1090 currentValue=master
-  default = "dd4985207b3b27d587d51ac06c2d0701567ba3cc"
+  default = "e638782107294680769c81c6a9322f0a7967b95e"
 }
 
 variable "READSB_REF" {
