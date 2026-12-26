@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=adoptium/temurin8-binaries versioning=regex:^(?<major>8)u(?<minor>\d+)-b(?<patch>\d+)$ extractVersion=^jdk(?<version>.+)$
-  default = "8u472-b08"
+  default = "8u514-b01"
 }
 
 variable "MAJOR" {
