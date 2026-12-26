@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 15
     # Fork PRs stay on the GitHub runners, so code from outside never runs on our own
     runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '"ubuntu-latest"' || '{"group":"default"}') }}
+    env:
+      # Some of our runners send artifacts to a local cache server, which must not decide whether a release works
+      ACTIONS_RESULTS_URL: https://results-receiver.actions.githubusercontent.com
     outputs:
       app-exists: ${{ steps.app-exists.outputs.exists }}
       platforms: ${{ steps.app-options.outputs.platforms }}
@@ -342,6 +345,9 @@ jobs:
       - plan
       - build
     if: ${{ needs.plan.outputs.fork != 'true' && needs.plan.outputs.promote-digest == '' }}
+    env:
+      # Some of our runners send artifacts to a local cache server, which must not decide whether a release works
+      ACTIONS_RESULTS_URL: https://results-receiver.actions.githubusercontent.com
     outputs:
       digest: ${{ steps.digest.outputs.digest }}
     steps:
@@ -420,6 +426,9 @@ jobs:
       - plan
       - merge
       - test
+    env:
+      # Some of our runners send artifacts to a local cache server, which must not decide whether a release works
+      ACTIONS_RESULTS_URL: https://results-receiver.actions.githubusercontent.com
     outputs:
       digest: ${{ steps.source.outputs.digest }}
     steps:
