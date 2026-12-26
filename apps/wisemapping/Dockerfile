@@ -43,6 +43,7 @@ RUN npm install -g --force corepack@latest && \
   corepack enable && \
   corepack prepare yarn@stable --activate && \
   yarn install
+RUN APP_CONFIG_TYPE=file:prod yarn build --concurrency 1
 # Leave a <base> placeholder for the nginx sub_filter
 RUN sed -i -E 's|<base [^>]*>||; s|<head>|<head><base>|' packages/webapp/dist/index.html
 
