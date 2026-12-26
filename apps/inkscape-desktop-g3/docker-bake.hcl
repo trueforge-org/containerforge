@@ -5,13 +5,13 @@ variable "APP" {
 }
 
 // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile
-// TODO: temporary disabled due to repology networking issues
-// repologydepName=ubuntu_26_04/inkscape versioning=loose
 variable "VERSION" {
-  default = "1.4.3"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
+  // renovate: datasource=deb depName=inkscape versioning=deb
   default = "1.4.3-0ubuntu2"
 }
 

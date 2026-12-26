@@ -15,12 +15,24 @@ paths:
 
 ## Renovate annotation
 
-- The `VERSION` default MUST be preceded by a renovate datasource comment, e.g.:
+- The `VERSION` default MUST be preceded by a renovate datasource comment, unless it is derived from another annotated variable (see below), e.g.:
   ```hcl
   // renovate: datasource=github-releases depName=<owner>/<repo> versioning=semver
   default = "1.2.3"
   ```
 - Use `versioning=loose` only when the upstream tags are not strict semver.
+- For a package from the Ubuntu 26.04 archive (`apt-get install`), put the annotation on the full apt version and derive `VERSION` from it, so that one update changes both. Leave out `registryUrl`: the shared Renovate config then looks in the release, updates and security suites. Do not use the `repology` datasource, because our Renovate cannot reach it.
+  ```hcl
+  variable "VERSION" {
+    // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+    default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
+  }
+
+  variable "PACKAGE_VERSION" {
+    // renovate: datasource=deb depName=<apt package> versioning=deb
+    default = "1:1.2.3-4ubuntu0.1"
+  }
+  ```
 
 ## Required targets
 

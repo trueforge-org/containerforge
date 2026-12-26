@@ -5,13 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile
-  // TODO: apt package version cannot be tracked by a stable datasource (upstream is at 6.27.0)
-  // repologydepName=ubuntu_26_04/xmrig versioning=loose
-  default = "6.25.0"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
+  // renovate: datasource=deb depName=xmrig versioning=deb
   default = "6.25.0+dfsg-1"
 }
 

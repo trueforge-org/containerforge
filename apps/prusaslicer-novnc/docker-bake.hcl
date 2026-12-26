@@ -5,13 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: set to the Ubuntu 26.04 prusa-slicer upstream version once checked.
-  // renovate: datasource=repology depName=ubuntu_26_04/prusa-slicer versioning=loose
-  default = "2.9.4"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
-  // Exact resolute (Ubuntu 26.04) apt version of prusa-slicer, checked against the archive Packages index. Must start with VERSION.
+  // renovate: datasource=deb depName=prusa-slicer versioning=deb
   default = "2.9.4+dfsg-4"
 }
 

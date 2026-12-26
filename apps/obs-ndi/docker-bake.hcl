@@ -10,11 +10,12 @@ variable "VERSION" {
 }
 
 variable "OBS_VERSION" {
-  // renovate: datasource=repology depName=ubuntu_26_04/obs-studio versioning=loose
-  default = "32.1.0"
+  // The upstream part of OBS_PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(OBS_PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "OBS_PACKAGE_VERSION" {
+  // renovate: datasource=deb depName=obs-studio versioning=deb
   default = "32.1.0-0ubuntu3"
 }
 

@@ -5,13 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile (valkey pattern, no renovate datasource).
-  // TODO: repology is disabled for now. Re-enable when it works: repologyDepName=ubuntu_26_04/apt-cacher-ng versioning=loose
-  default = "3.7.5"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
-  // UNVERIFIED: taken from packages.ubuntu.com for resolute. Confirm the exact pocket and string at build time.
+  // renovate: datasource=deb depName=apt-cacher-ng versioning=deb
   default = "3.7.5-1.1"
 }
 

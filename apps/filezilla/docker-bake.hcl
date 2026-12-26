@@ -5,8 +5,13 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=repology depName=ubuntu_26_04/filezilla versioning=loose
-  default = "3.69.6"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
+}
+
+variable "PACKAGE_VERSION" {
+  // renovate: datasource=deb depName=filezilla versioning=deb
+  default = "3.69.6-1"
 }
 
 variable "LICENSE" {
@@ -25,6 +30,7 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
+    PACKAGE_VERSION = "${PACKAGE_VERSION}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"

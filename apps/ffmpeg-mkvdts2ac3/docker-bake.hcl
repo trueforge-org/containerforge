@@ -5,12 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile
-  // TODO: Repology lookup for ubuntu_26_04/ffmpeg is disabled for now (networking issues); bump by hand
-  default = "8.0.1"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
+  // renovate: datasource=deb depName=ffmpeg versioning=deb
   default = "7:8.0.1-3ubuntu2"
 }
 

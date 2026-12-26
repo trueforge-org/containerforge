@@ -5,12 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=repology depName=ubuntu_26_04/krusader versioning=loose
-  default = "2.9.0"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
-  // Full apt version string from the Ubuntu 26.04 (resolute) archive, packages.ubuntu.com/resolute/krusader.
+  // renovate: datasource=deb depName=krusader versioning=deb
   default = "2:2.9.0-2build2"
 }
 
