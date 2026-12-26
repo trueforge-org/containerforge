@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=wisemapping/wisemapping-frontend versioning=loose
-  default = "6.0.11"
+  default = "6.0.12"
 }
 
 variable "BACKEND_REF" {
