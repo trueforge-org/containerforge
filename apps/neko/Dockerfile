@@ -20,12 +20,13 @@ RUN apt-get update && \
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS server
 ARG VERSION
 USER root
-ENV GOCACHE=/tmp/go-build GOPATH=/tmp/go
+# the server uses X11, GTK and GStreamer through cgo, which the base image turns off
+ENV CGO_ENABLED=1 GOCACHE=/tmp/go-build GOPATH=/tmp/go
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 WORKDIR /src
 RUN apt-get update && \
   apt-get install -y --no-install-recommends \
-    ca-certificates curl \
+    build-essential ca-certificates curl pkg-config \
     libx11-dev libxrandr-dev libxtst-dev libgtk-3-dev libxcvt-dev \
     libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev && \
   curl -fsSL "https://github.com/m1k1o/neko/archive/refs/tags/${VERSION}.tar.gz" | \
