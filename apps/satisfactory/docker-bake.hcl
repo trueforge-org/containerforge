@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=github-releases depName=robtme/satisfactory-server versioning=semver
   // draft version; v1.10.0 is newer, a maintainer should choose the version
-  default = "1.9.11"
+  default = "1.10.0"
 }
 
 variable "LICENSE" {
