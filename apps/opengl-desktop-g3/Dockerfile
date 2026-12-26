@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 
 # Base: the repo's KasmVNC web desktop (rootless, /config home). Mesa and VirtualGL are added on top.
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:53abd49dc208c7b24a8ec594bc69883eaba57c9174c18dc4a68058f07e49a5e8
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:a610a86223e782a96f89dacd9a8deed1ba720cf60db70c70cdddf871a01c433d
 
 ARG VERSION
 ARG TARGETARCH
