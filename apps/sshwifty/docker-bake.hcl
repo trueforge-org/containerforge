@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=nirui/sshwifty versioning=loose extractVersion=^(?<version>.+)-prebuild$
-  default = "0.4.13-beta-release"
+  default = "0.4.15-beta-release"
 }
 
 variable "LICENSE" {
