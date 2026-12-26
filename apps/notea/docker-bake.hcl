@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "NODE_VERSION" {
   // renovate: datasource=github-tags depName=nodejs/node extractVersion=^v(?<version>.+)$ versioning=semver
-  default = "18.20.7"
+  default = "18.20.8"
 }
 
 variable "MINIO_VERSION" {
