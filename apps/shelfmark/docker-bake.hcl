@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=github-releases depName=calibrain/shelfmark versioning=semver
   // UNVERIFIED: chart appVersion is 1.7.2; confirm the target release before merging
-  default = "v1.7.0"
+  default = "v1.7.2"
 }
 
 variable "LICENSE" {
