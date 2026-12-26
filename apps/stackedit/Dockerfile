@@ -21,9 +21,6 @@ RUN curl -fsSL "https://github.com/benweet/stackedit/archive/refs/tags/v${VERSIO
     # sqlite3@4.0.9 won't compile on the base image's Node 26. Neither native
     # binding is needed by the build (stackedit only uses abcjs's tunebook_svg).
     npm install --unsafe-perm --ignore-scripts && \
-    # node-sass has no native binding for Node 26 and sass-loader@7 hardcodes it,
-    # so point sass-loader at dart-sass (sass), which we installed above.
-    node -e 'const fs=require("fs");const p="node_modules/sass-loader/lib/loader.js";let s=fs.readFileSync(p,"utf8");s=s.replace(/require\("node-sass"\)/g,"require(\"sass\")");fs.writeFileSync(p,s);console.log("sass-loader patched to require sass (dart-sass)");' && \
     # build/build.js never calls process.exit() after webpack finishes, so the
     # Node event loop stays busy and npm run build never returns. Force exit so
     # the build step completes instead of hanging until CI's 1h30m timeout.

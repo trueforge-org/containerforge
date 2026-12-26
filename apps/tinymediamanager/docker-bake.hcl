@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=gitlab-tags depName=tinyMediaManager/tinyMediaManager versioning=semver extractVersion=^tinyMediaManager-(?<version>.+)$
-  default = "5.3.5"
+  default = "5.3.6"
 }
 
 variable "LICENSE" {

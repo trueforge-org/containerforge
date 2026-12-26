@@ -25,13 +25,13 @@ RUN apt-get update && \
         unzip \
     && rm -rf /var/lib/apt/lists/* /tmp/*
 
-# The aspnetcore-runtime-8.0 apt package is not in the Ubuntu 26.04 archive, so the .NET 8 ASP.NET Core
+# The aspnetcore-runtime-10.0 apt package is not in the Ubuntu 26.04 archive, so the .NET 10 ASP.NET Core
 # runtime comes from Microsoft's dotnet-install.sh (same approach as apps/webgrabplus). The script
 # publishes no checksum, so this download is not checksum-verified. The runtime is linked into /usr/bin
 # so that `dotnet` is on PATH for start.sh and the container tests.
 RUN curl -fsSL -o /tmp/dotnet-install.sh https://dot.net/v1/dotnet-install.sh && \
     chmod +x /tmp/dotnet-install.sh && \
-    /tmp/dotnet-install.sh -c 8.0 --runtime aspnetcore --install-dir /usr/share/dotnet && \
+    /tmp/dotnet-install.sh -c 10.0 --runtime aspnetcore --install-dir /usr/share/dotnet && \
     ln -s /usr/share/dotnet/dotnet /usr/bin/dotnet && \
     rm -f /tmp/dotnet-install.sh && \
     rm -rf /tmp/*

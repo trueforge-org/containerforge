@@ -5,14 +5,13 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile.
-  // No renovate rule: a github-tags rule on apache/httpd would pick releases Ubuntu does not package.
-  default = "2.4.66"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
-  // NOTE: Ubuntu 26.04 package revision, bumped by hand together with VERSION.
-  default = "2.4.66-2ubuntu2.9"
+  // renovate: datasource=deb depName=apache2 versioning=deb
+  default = "2.4.66-2ubuntu2.10"
 }
 
 variable "LICENSE" {
