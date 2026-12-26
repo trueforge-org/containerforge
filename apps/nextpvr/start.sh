@@ -12,7 +12,7 @@ mkdir -p /config
 # UNVERIFIED: the data directory is /config. The real switch (command line, env or appsettings.json)
 # is not confirmed. Do not guess it, check NextPVRServer.dll options before the first run.
 if [ -z "$(ls -A /config)" ] && [ -d "${NPVR_APP}/data" ]; then
-    cp -a "${NPVR_APP}/data/." /config/
+    cp -r "${NPVR_APP}/data/." /config/
 fi
 
 cd "${NPVR_APP}"

@@ -8,7 +8,7 @@ variable "VERSION" {
   // renovate: datasource=docker depName=nextpvr/nextpvr_amd64 versioning=loose
   // UNVERIFIED: the Docker Hub tag is only a version signal. The download zip is unversioned and
   // NPVR_SHA256 is bumped by hand. Check with maintainers.
-  default = "7.1.1.260616"
+  default = "7.2.0.261220"
 }
 
 variable "LICENSE" {

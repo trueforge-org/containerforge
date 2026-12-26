@@ -30,7 +30,7 @@ RUN echo "*** Installing WeKan entrypoint files ***" && \
   mkdir -p /tmp/wekan-src && \
   curl -fsSL "https://github.com/wekan/wekan/archive/refs/tags/v${VERSION}.tar.gz" \
     | tar xz -C /tmp/wekan-src --strip-components=1 && \
-  install -m 0755 /tmp/wekan-src/releases/ferretdb/wekan-entrypoint.sh /build/wekan-entrypoint.sh && \
+  install -m 0644 /tmp/wekan-src/releases/ferretdb/wekan-entrypoint.mjs /build/wekan-entrypoint.mjs && \
   install -m 0644 /tmp/wekan-src/releases/ferretdb/recovery-bridge.mjs /build/recovery-bridge.mjs && \
   install -m 0644 /tmp/wekan-src/releases/ferretdb/db-ready.mjs /build/db-ready.mjs && \
   install -D -m 0644 /tmp/wekan-src/LICENSE /usr/share/licenses/wekan/LICENSE && \

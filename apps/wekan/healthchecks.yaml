@@ -9,5 +9,5 @@ http:
     path: /
 filePaths:
   - /build/node
-  - /build/wekan-entrypoint.sh
+  - /build/wekan-entrypoint.mjs
   - /usr/share/licenses/wekan/LICENSE

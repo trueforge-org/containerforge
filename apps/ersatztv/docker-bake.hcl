@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ErsatzTV/ErsatzTV versioning=semver extractVersion=^v(?<version>.+)$
-  default = "26.3.0"
+  default = "26.17.0"
 }
 
 variable "LICENSE" {
