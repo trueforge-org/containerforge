@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=mongodb/mongo extractVersion=^r(?<version>\d+\.\d+\.\d+)$
-  default = "9.0.4"
+  default = "9.0.9"
 }
 
 variable "MONGOSH_VERSION" {
