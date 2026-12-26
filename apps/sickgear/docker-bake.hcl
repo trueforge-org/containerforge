@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=sickgear/sickgear extractVersion=^release_(?<version>.+)$
-  default = "3.36.8"
+  default = "3.36.22"
 }
 
 variable "LICENSE" {
