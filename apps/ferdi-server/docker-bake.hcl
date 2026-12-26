@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=ferdium/ferdium-server versioning=semver extractVersion=^v(?<version>.+)$
-  default = "2.0.14"
+  default = "2.0.15"
 }
 
 variable "LICENSE" {
