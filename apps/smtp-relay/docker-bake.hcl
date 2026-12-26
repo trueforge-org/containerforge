@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=deb depName=exim4-daemon-light versioning=deb
-  default = "4.99.1"
+  default = "4.99.1-1ubuntu1.7"
 }
 
 variable "LICENSE" {
