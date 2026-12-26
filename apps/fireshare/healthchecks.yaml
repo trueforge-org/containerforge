@@ -8,4 +8,5 @@ http:
 filePaths:
   - /app/build/index.html
   - /app/server/gunicorn.conf.py
+  - /usr/local/bin/mediamtx
   - /usr/share/licenses/fireshare/LICENSE

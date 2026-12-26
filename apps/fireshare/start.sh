@@ -18,7 +18,7 @@ done
 
 # ephemeral nginx and python scratch space
 mkdir -p /tmp/nginx/client_body /tmp/nginx/proxy /tmp/nginx/fastcgi \
-  /tmp/nginx/uwsgi /tmp/nginx/scgi /tmp/nginx/cache /tmp/pip
+  /tmp/nginx/uwsgi /tmp/nginx/scgi /tmp/nginx/auth /tmp/pip
 
 # secret key: env wins, else reuse the stored key, else generate and store it (umask 077)
 secret_file=/config/data/.secret_key
@@ -31,7 +31,10 @@ fi
 export SECRET_KEY
 
 # render the nginx template to /tmp
-sed "s/__FIRESHARE_PORT__/${FIRESHARE_PORT}/" /defaults/nginx.conf.template > /tmp/nginx.conf
+sed -e "s/__FIRESHARE_PORT__/${FIRESHARE_PORT}/" \
+  -e "s/__NGINX_WORKER_PROCESSES__/${NGINX_WORKER_PROCESSES:-2}/" \
+  -e "s|__S3_CA_BUNDLE__|${AWS_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}|" \
+  /defaults/nginx.conf.template > /tmp/nginx.conf
 nginx -c /tmp/nginx.conf
 
 cd /app/server
@@ -42,6 +45,24 @@ cd /app/server
 if [[ ! -e /config/data/.boomerangs_generated ]]; then
   /app/venv/bin/python -m fireshare.cli create-boomerang-posters || echo "create-boomerang-posters failed, continuing"
   touch /config/data/.boomerangs_generated
+fi
+
+# live streaming: MediaMTX takes the stream on port 1935, the live service handles chat and recordings
+is_off() { [[ "${1,,}" =~ ^(false|0|no|off)$ ]]; }
+if ! is_off "${ENABLE_LIVE_STREAMING:-}"; then
+  mkdir -p /config/processed/streams/rec /config/processed/streams/vods
+  export MTX_PATHDEFAULTS_RECORDPATH="/config/processed/streams/rec/%path/%Y-%m-%d_%H-%M-%S-%f%z"
+  if is_off "${ENABLE_LIVE_VODS:-}"; then
+    export MTX_PATHDEFAULTS_RECORD=no
+  fi
+  /usr/local/bin/mediamtx /defaults/mediamtx.yml &
+  (
+    while true; do
+      /app/venv/bin/fireshare live-service || true
+      echo "the live service stopped, restarting in 5s"
+      sleep 5
+    done
+  ) &
 fi
 
 exec /app/venv/bin/gunicorn --config /app/server/gunicorn.conf.py \
