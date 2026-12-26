@@ -1,0 +1,11 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/pkg/containers/test/container-test.schema.json
+
+timeoutSeconds: 180
+tcp:
+- port: '22300'
+http:
+- port: '22300'
+  path: /api/ping
+filePaths:
+- /app/joplin/packages/server/dist/index.js
+- /app/joplin/packages/server/package.json
