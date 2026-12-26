@@ -161,7 +161,8 @@ RUN \
     --with-xkb-output=/var/lib/xkb \
     --with-xkb-path=/usr/share/X11/xkb && \
   find . -name "Makefile" -exec sed -i 's/-Werror=array-bounds//g' {} \; && \
-  make -j4
+  echo "**** build without libvnc, the module for a full Xorg server, which can not link the static libturbojpeg ****" && \
+  make -j4 libvnc_la_LTLIBRARIES=
 
 RUN \
   echo "**** generate final output ****" && \
