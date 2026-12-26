@@ -7,7 +7,7 @@ variable "APP" {
 // UNVERIFIED: no releases upstream. Pinned by commit SHA of techno-tim/littlelink-server.
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/techno-tim/littlelink-server currentValue=main
-  default = "e7fa7dbb3178fcd963e6472f25e96a874f496a11"
+  default = "b4b4c4ed2b8907493453513bbe44196c7035daef"
 }
 
 // UNVERIFIED: MIT is confirmed for timothystewart6/littlelink-server only, not for the techno-tim fork.
