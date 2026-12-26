@@ -2,6 +2,7 @@
 services:
   clamav:
     command:
+      - --config-file=/defaults/clamd.conf
       - --version
     entrypoint:
       - clamd
