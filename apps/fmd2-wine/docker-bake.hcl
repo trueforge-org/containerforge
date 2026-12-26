@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=dazedcat19/FMD2 versioning=loose
-  default = "2.0.34.5"
+  default = "2.0.35.0"
 }
 
 variable "LICENSE" {
