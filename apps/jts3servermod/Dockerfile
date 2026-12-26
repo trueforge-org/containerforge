@@ -1,7 +1,7 @@
 # Upstream: galexrt/container-jts3servermod @ 4ecf611 (openjdk:8-jre-buster, tini, entrypoint.sh).
 # Adapted: java8 sibling base, tini dropped (start.sh execs java), vendor zip pinned by SHA-256, USER apps.
 
-FROM ghcr.io/trueforge-org/java8:8@sha256:6a1b9f367d7f471a12d643874cd28dd0c55cb9af6e2e1e3ce95738ffb91be702
+FROM ghcr.io/trueforge-org/java8:8@sha256:7c6a27b521ab391978b8a2fb544156062f7dc9f1f4a0a0e109ffb065a9a78657
 
 # VERSION is the wrapper image tag (label only). The vendor zip is unversioned.
 ARG VERSION
