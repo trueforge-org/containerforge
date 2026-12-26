@@ -1,7 +1,7 @@
 # UNVERIFIED: upstream build dependencies image (photoview/dependencies:trixie) is taken from the upstream
 # Dockerfile. Confirm it is public and versioned for this tag, or replace it with package installs
 # from the upstream scripts/ helpers.
-FROM photoview/dependencies:trixie@sha256:eedfd57500dab5063d85476f77864ad9adc7590f05815364b3b60b96221bfbd9 AS dependencies
+FROM photoview/dependencies:trixie@sha256:8f8b765c2a8db168f9809765d221051c4cd158729c1e62b254145be0691c1aae AS dependencies
 
 # UNVERIFIED: the Node major is not pinned by the plan. Upstream uses node:18, which is EOL.
 # The trueforge ubuntu base ships node, so node: is not needed.
