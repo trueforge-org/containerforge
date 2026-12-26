@@ -11,5 +11,12 @@ export SLSKD_SLSK_PASSWORD="${SLSKD_SLSK_PASSWORD:-PLACEHOLDER-change-me}"
 
 mkdir -p "${SLSKD_DOWNLOADS_DIR}" "${SLSKD_INCOMPLETE_DIR}"
 
+# slskd takes an empty variable as a value, so drop empty ones and let the config file or the default apply.
+for name in $(compgen -e SLSKD_); do
+  if [ -z "${!name}" ]; then
+    unset "${name}"
+  fi
+done
+
 # The Soulseek password is passed only through the environment, never as an argument.
 exec /app/slskd

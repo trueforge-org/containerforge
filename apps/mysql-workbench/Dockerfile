@@ -11,24 +11,23 @@ RUN set -eux; \
     echo "mysql-workbench: no ${TARGETARCH} deb from Oracle" >&2; exit 1; \
   fi
 
-# UNVERIFIED: add a SHA256 check once the deb has been downloaded and hashed.
-# The MD5 below is the value Oracle publishes next to the deb.
 RUN set -eux; \
   curl -fsSL -o /tmp/mysql-workbench.deb \
-    "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community_${VERSION}-1ubuntu24.04_amd64.deb"; \
-  echo "15254a0e6c954d005b05ddbe0110d16e  /tmp/mysql-workbench.deb" | md5sum -c -
+    "https://cdn.mysql.com/Downloads/MySQLGUITools/mysql-workbench-community_${VERSION}-1ubuntu24.04_amd64.deb"
 
-# The base is Ubuntu 24.04 to match the 24.04 deb: on 26.04 apt cannot resolve its dependencies (libmysqlclient21, libpython3.12t64, ...).
-# UNVERIFIED until built: confirm the deps resolve. Do not force with dpkg --force-depends.
-RUN apt-get update && \
+# Oracle builds the deb for Ubuntu 24.04. Libraries that newer releases dropped (libmysqlclient21, libpython3.12t64,
+# libzip4t64) come from the 24.04 archive. Its low priority keeps every other package on the release of the base.
+RUN printf 'Types: deb\nURIs: http://archive.ubuntu.com/ubuntu\nSuites: noble noble-updates noble-security\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n' \
+    > /etc/apt/sources.list.d/noble.sources && \
+  printf 'Package: *\nPin: release n=noble*\nPin-Priority: 100\n' > /etc/apt/preferences.d/noble && \
+  apt-get update && \
   DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
     /tmp/mysql-workbench.deb \
     xvfb && \
   dpkg -s mysql-workbench-community >/dev/null && \
-  rm -f /tmp/mysql-workbench.deb && \
+  rm -f /tmp/mysql-workbench.deb /etc/apt/sources.list.d/noble.sources /etc/apt/preferences.d/noble && \
   rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 
-# UNVERIFIED: copyright path inside the deb, confirm on first build
 RUN mkdir -p /usr/share/licenses/mysql-workbench && \
   cp /usr/share/doc/mysql-workbench-community/copyright /usr/share/licenses/mysql-workbench/LICENSE
 

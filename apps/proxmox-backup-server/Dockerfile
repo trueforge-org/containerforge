@@ -3,7 +3,6 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c9517795
 # ayufan packaging release (VERSION in docker-bake.hcl, e.g. 4.2.0-1)
 ARG VERSION
 ARG TARGETARCH
-# Per-arch SHA-256 of the release asset, set in docker-bake.hcl. The build fails if one is empty.
 
 ENV TZ=Etc/UTC \
     HOME=/config
@@ -12,12 +11,7 @@ USER root
 
 RUN set -eux; \
     curl -fsSL -o /tmp/pbs.tgz "https://github.com/ayufan/pve-backup-server-dockerfiles/releases/download/v${VERSION}/proxmox-backup-server-v${VERSION}-${TARGETARCH}.tgz"; \
-    case "${TARGETARCH}" in \
-        amd64) want="${PBS_SHA256_AMD64}" ;; \
-        arm64) want="${PBS_SHA256_ARM64}" ;; \
-        *) echo "unsupported arch ${TARGETARCH}" >&2; exit 1 ;; \
-    esac; \
-      mkdir -p /tmp/pbs; \
+    mkdir -p /tmp/pbs; \
     tar -xzf /tmp/pbs.tgz -C /tmp/pbs; \
     rm -f /tmp/pbs.tgz
 

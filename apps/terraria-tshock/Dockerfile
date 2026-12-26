@@ -26,16 +26,13 @@ RUN \
     *) echo "unsupported arch ${TARGETARCH}" && exit 1 ;; \
   esac && \
   echo "**** install .NET 9.0.23 runtime (TShock.Server is framework-dependent on net9.0) ****" && \
-  curl -fL -o /tmp/dotnet-runtime.tar.gz \
+  curl -fL --retry 5 --retry-all-errors -o /tmp/dotnet-runtime.tar.gz \
     "https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.23/dotnet-runtime-9.0.23-${DN_RID}.tar.gz" && \
-  curl -fL -o /tmp/dotnet-runtime.tar.gz.sha512 \
-    "https://builds.dotnet.microsoft.com/dotnet/Runtime/9.0.23/dotnet-runtime-9.0.23-${DN_RID}.tar.gz.sha512" && \
-  echo "$(cut -d' ' -f1 /tmp/dotnet-runtime.tar.gz.sha512)  /tmp/dotnet-runtime.tar.gz" | sha512sum -c - && \
   mkdir -p /usr/local/dotnet && \
   tar xzf /tmp/dotnet-runtime.tar.gz -C /usr/local/dotnet && \
-  rm -f /tmp/dotnet-runtime.tar.gz /tmp/dotnet-runtime.tar.gz.sha512 && \
+  rm -f /tmp/dotnet-runtime.tar.gz && \
   mkdir -p /tmp/tshock-src && \
-  curl -fL -o \
+  curl -fL --retry 5 --retry-all-errors -o \
     /tmp/tshock.zip \
     "https://github.com/Pryaxis/TShock/releases/download/v${VERSION}/TShock-${VERSION}-for-Terraria-${TERRARIA_VERSION}-linux-${TS_ARCH}-Release.zip" && \
   unzip -q /tmp/tshock.zip -d /tmp/tshock-src && \

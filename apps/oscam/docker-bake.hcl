@@ -13,7 +13,7 @@ variable "LICENSE" {
 }
 
 variable "SOURCE" {
-  default = "https://git.streamboard.tv/common/oscam"
+  default = "https://git.streamboard.info/common/oscam"
 }
 
 group "default" {
