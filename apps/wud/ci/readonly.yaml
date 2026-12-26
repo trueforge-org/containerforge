@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+services:
+  wud:
+    read_only: true
+    tmpfs:
+      - /tmp:rw,exec
+x-forgetool:
+  test:
+    mode: service

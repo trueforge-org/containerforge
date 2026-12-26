@@ -1,2 +1,15 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
 
+tcp:
+  - port: '3000'
+http:
+  - port: '3000'
+    path: /health
+    statusCode: 200
+  - port: '3000'
+    path: /
+    statusCode: 200
+filePaths:
+  - /app/dist/index.js
+  - /app/ui/index.html
+  - /config/wud.sqlite

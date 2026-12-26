@@ -16,12 +16,20 @@ services:
           memory: 4G
     environment:
       TZ: Etc/UTC
+      WUD_AUTH_ADMIN_PASSWORD: ${WUD_ADMIN_PASSWORD:-changeme}
+      WUD_AUTH_ADMIN_USER: ${WUD_ADMIN_USER:-admin}
       WUD_LOG_FORMAT: text
       WUD_REGISTRY_CUSTOM_TRUEFORGE_URL: https://oci.trueforge.org
       WUD_WATCHER_local_WATCHBYDEFAULT: "false"
     group_add:
       - "568"
     image: ghcr.io/trueforge-org/wud:rolling
+    ports:
+      - mode: ingress
+        # host_ip: 127.0.0.1
+        target: 3000
+        published: "3000"
+        protocol: tcp
     restart: unless-stopped
     shm_size: 256M
     volumes:
