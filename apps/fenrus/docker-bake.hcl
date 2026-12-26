@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/revenz/Fenrus currentValue=master
-  default = "c52d4966e3e657b5d38415101985c2f4c10d36c7"
+  default = "2c2e32d0fff778e2c5d14d29d740d4015c900bb1"
 }
 
 variable "LICENSE" {
