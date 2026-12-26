@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=github-releases depName=mattermost/mattermost versioning=semver
   // UNVERIFIED: renovate config not checked; upstream tags may not be plain semver
-  default = "12.1.2"
+  default = "12.2.1"
 }
 
 variable "LICENSE" {
