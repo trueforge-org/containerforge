@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=outline/outline versioning=semver extractVersion=^v(?<version>.+)$
-  default = "1.13.0"
+  default = "1.14.1"
 }
 
 // BUSL-1.1 is source-available, not open source (Additional Use Grant, Change Date 2030-11-15 to Apache-2.0).
