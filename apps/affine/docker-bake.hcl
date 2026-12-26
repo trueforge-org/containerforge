@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=toeverything/AFFiNE versioning=semver
-  default = "0.27.4"
+  default = "0.27.5"
 }
 
 // UNVERIFIED: GitHub reports NOASSERTION. Set the SPDX id after reading the repository LICENSE file.
