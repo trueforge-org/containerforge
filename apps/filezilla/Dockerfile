@@ -2,15 +2,16 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c9517795
 
 # set version label
 ARG VERSION
+ARG PACKAGE_VERSION
 ARG TARGETARCH
 USER root
 
 ENV HOME=/config \
   TZ=Etc/UTC
 
-# pin the Ubuntu archive package to the bake VERSION and fail if it drifts
+# pin the Ubuntu archive package to PACKAGE_VERSION and fail if VERSION does not match it
 RUN apt-get update && \
-  apt-get install -y --no-install-recommends filezilla=${VERSION}-1 xvfb && \
+  apt-get install -y --no-install-recommends "filezilla=${PACKAGE_VERSION}" xvfb && \
   dpkg -s filezilla | grep -q "^Version: ${VERSION}-" && \
   apt-get clean && \
   rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*

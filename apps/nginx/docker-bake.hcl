@@ -5,10 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile
-  // TODO: temporary disabled due to repology networking issues (it being in russia)
-  // repologydepName=ubuntu_26_04/nginx versioning=loose
-  default = "1.28.3-2ubuntu1.14"
+  // renovate: datasource=deb depName=nginx versioning=deb
+  default = "1.28.3-2ubuntu1.16"
 }
 
 variable "LICENSE" {

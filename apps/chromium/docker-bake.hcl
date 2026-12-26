@@ -5,8 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=repology depName=debian_13/chromium extractVersion=^(?<version>\d+\.\d+\.\d+\.\d+) versioning=loose
-  default = "156.0.8078.149"
+  // renovate: datasource=custom.debian-chromium depName=chromium versioning=loose
+  default = "156.0.8078.159"
 }
 
 variable "LICENSE" {

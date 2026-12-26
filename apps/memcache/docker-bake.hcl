@@ -5,10 +5,8 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile
-  // TODO: temporary disabled due to repology networking issues (it being in russia)
-  // repologydepName=ubuntu_26_04/memcached versioning=loose
-  default = "1.6.40-1"
+  // renovate: datasource=deb depName=memcached versioning=deb
+  default = "1.6.40-1ubuntu0.3"
 }
 
 variable "LICENSE" {

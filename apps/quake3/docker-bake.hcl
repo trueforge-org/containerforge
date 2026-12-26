@@ -5,11 +5,12 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // renovate: datasource=repology depName=ubuntu_26_04/ioquake3 versioning=loose
-  default = "1.36"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
+  // renovate: datasource=deb depName=ioquake3 versioning=deb
   default = "1.36+u20251228.3ef30e75+dfsg-1"
 }
 

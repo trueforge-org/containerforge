@@ -5,14 +5,13 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Ubuntu version is tied to the version of the base image in the Dockerfile
-  // TODO: temporary disabled due to repology networking issues (it being in russia)
-  // repologydepName=ubuntu_26_04/valkey versioning=loose
-  default = "9.0.4"
+  // The upstream part of PACKAGE_VERSION, without the apt epoch and revision
+  default = regex_replace(PACKAGE_VERSION, "^([0-9]+:)?([0-9.]+).*$", "$2")
 }
 
 variable "PACKAGE_VERSION" {
-  default = "9.0.4-0ubuntu0.2"
+  // renovate: datasource=deb depName=valkey-server versioning=deb
+  default = "9.0.6-0ubuntu0.1"
 }
 
 variable "LICENSE" {

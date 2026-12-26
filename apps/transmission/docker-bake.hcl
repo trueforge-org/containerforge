@@ -5,9 +5,7 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // NOTE: Alpine version is tied to the version of the base image in the Dockerfile
-  // TODO: temporary disabled due to repology networking issues (it being in russia)
-  // repologydepName=ubuntu_26_04/transmission versioning=loose
+  // renovate: datasource=deb depName=transmission-daemon extractVersion=^(?<version>\d+(\.\d+)+) versioning=loose
   default = "4.1.1"
 }
 

@@ -30,5 +30,10 @@ else
   echo "NDI runtime not installed: set NDI_ACCEPT_EULA=yes to download it, or mount it at /config/ndi"
 fi
 
+# The base script turns the login on when PASSWORD is set, also when it is empty
+if [[ -z "${PASSWORD:-}" ]]; then
+  unset PASSWORD
+fi
+
 # Hand off to the kasmvnc base script, which binds Xvnc and nginx on all interfaces
 exec /kasmvnc-start.sh "$@"
