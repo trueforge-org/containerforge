@@ -24,7 +24,7 @@ RUN apt-get update && \
     npm run build && \
     npm prune --omit=dev && \
     cd /app/src/ui && \
-    npm ci --include=dev --omit=optional --no-audit --no-fund && \
+    npm ci --include=dev --no-audit --no-fund && \
     npm run build && \
     chown -R apps:apps /app && chmod -R 755 /app && \
     rm -rf /var/lib/apt/lists/* /tmp/*
