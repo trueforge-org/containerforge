@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=gtsteffaniak/filebrowser extractVersion=^v(?<version>[0-9.]+)-stable$ versioning=semver
-  default = "2.1.0"
+  default = "2.1.1"
 }
 
 variable "LICENSE" {
