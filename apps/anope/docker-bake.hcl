@@ -6,9 +6,9 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=anope/anope versioning=loose
-  // UNVERIFIED: Dockerfile pins the apt package 2.0.17-1.1 (upstream release is 2.0.21).
+  // UNVERIFIED: Dockerfile pins the apt package 2.0.21-1.1 (upstream release is 2.0.21).
   // Renovate will propose 2.0.21, which the apt check rejects. Resolve before merge.
-  default = "2.0.17"
+  default = "2.0.21"
 }
 
 variable "LICENSE" {
