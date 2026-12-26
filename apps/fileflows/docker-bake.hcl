@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=docker depName=revenz/fileflows versioning=loose
   // UNVERIFIED: restrict to stable tags (e.g. allowedVersions=/^[0-9]+\.[0-9]+$/) in the renovate config
-  default = "26.11"
+  default = "26.12"
 }
 
 variable "LICENSE" {
