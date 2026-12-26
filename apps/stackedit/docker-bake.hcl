@@ -6,8 +6,8 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=benweet/stackedit extractVersion=^v(?<version>.+)$ versioning=semver
-  // UNVERIFIED: tags only (no releases), and it is not confirmed that 5.14.0 is the newest tag.
-  default = "5.14.0"
+  // UNVERIFIED: tags only (no releases), and it is not confirmed that 5.14.10 is the newest tag.
+  default = "5.14.10"
 }
 
 variable "LICENSE" {
