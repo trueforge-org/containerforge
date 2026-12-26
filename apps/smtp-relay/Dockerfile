@@ -4,6 +4,7 @@ FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c9517795
 
 # set version label
 ARG VERSION
+ARG PACKAGE_VERSION
 ARG TARGETARCH
 USER root
 
@@ -18,8 +19,10 @@ RUN \
   echo "**** install exim ****" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
-    exim4-daemon-light=${VERSION}-1ubuntu1.7 \
+    exim4-daemon-light=${PACKAGE_VERSION} \
     ca-certificates && \
+  echo "**** remove the setuid bit, exim cannot use it without capabilities ****" && \
+  chmod u-s /usr/sbin/exim4 && \
   echo "**** cleanup ****" && \
   apt-get clean && \
   rm -rf \

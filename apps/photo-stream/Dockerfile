@@ -32,7 +32,7 @@ RUN echo "**** build site ****" && \
     bundle exec jekyll build --destination /tmp/site && \
     rm -rf /tmp/gems /tmp/bundle /tmp/bundle-config
 
-FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
+FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:224cc29e7c011a49522ae753b8b30206277a6059dcccc6a9fa3aa30a5bea9062
 ARG VERSION
 USER root
 

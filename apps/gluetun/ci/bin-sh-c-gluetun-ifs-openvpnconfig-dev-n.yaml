@@ -3,7 +3,7 @@ services:
   gluetun:
     command:
       - -c
-      - gluetun${IFS}openvpnconfig>/dev/null&&test${IFS}-s${IFS}/gluetun/servers.json&&echo${IFS}servers-persisted
+      - gluetun openvpnconfig >/dev/null && test -s /gluetun/servers.json && echo servers-persisted
     entrypoint:
       - /bin/sh
     environment:

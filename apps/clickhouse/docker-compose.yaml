@@ -28,7 +28,7 @@ services:
         # host_ip: 127.0.0.1
         target: 8123
         published: "8123"
-        protocol: http
+        protocol: tcp
       - mode: ingress
         # host_ip: 127.0.0.1
         target: 9000

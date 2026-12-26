@@ -21,16 +21,13 @@ RUN curl -fsSL "https://github.com/benweet/stackedit/archive/refs/tags/v${VERSIO
     # sqlite3@4.0.9 won't compile on the base image's Node 26. Neither native
     # binding is needed by the build (stackedit only uses abcjs's tunebook_svg).
     npm install --unsafe-perm --ignore-scripts && \
-    # node-sass has no native binding for Node 26 and sass-loader@7 hardcodes it,
-    # so point sass-loader at dart-sass (sass), which we installed above.
-    node -e 'const fs=require("fs");const p="node_modules/sass-loader/lib/loader.js";let s=fs.readFileSync(p,"utf8");s=s.replace(/require\("node-sass"\)/g,"require(\"sass\")");fs.writeFileSync(p,s);console.log("sass-loader patched to require sass (dart-sass)");' && \
     # build/build.js never calls process.exit() after webpack finishes, so the
     # Node event loop stays busy and npm run build never returns. Force exit so
     # the build step completes instead of hanging until CI's 1h30m timeout.
     node -e 'const fs=require("fs");const p="build/build.js";let s=fs.readFileSync(p,"utf8");if(!s.includes("process.exit(0)")){s=s.replace("    ))\n  })\n})","    ))\n    process.exit(0)\n  })\n})");fs.writeFileSync(p,s);console.log("build.js patched to exit")}else{console.log("build.js already exits")}' && \
     NODE_ENV=production npm run build
 
-FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
+FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:224cc29e7c011a49522ae753b8b30206277a6059dcccc6a9fa3aa30a5bea9062
 
 USER root
 COPY --from=builder --chown=568:568 /tmp/src/dist/ /usr/share/nginx/html

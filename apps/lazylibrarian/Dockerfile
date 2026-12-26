@@ -35,8 +35,6 @@ RUN \
     /tmp/lazylibrarian.tar.gz -C \
     /app/lazylibrarian --strip-components=1 && \
   cd /app/lazylibrarian && \
-  grep -qF 'sqlite3.connect(DIRS.get_dbfile(), 20,)' lazylibrarian/database.py && \
-  sed -i 's/sqlite3\.connect(DIRS\.get_dbfile(), 20,)/sqlite3.connect(DIRS.get_dbfile(), timeout=20)/' lazylibrarian/database.py && \
   python3 -m venv /app/venv && \
   pip install -U --no-cache-dir \
     pip \
