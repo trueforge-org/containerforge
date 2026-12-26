@@ -12,8 +12,8 @@ variable "VERSION" {
 
 variable "SIGNAL_CLI_VERSION" {
   // renovate: datasource=github-releases depName=AsamK/signal-cli versioning=semver
-  // Parity with upstream 0.101 (0.14.8). Latest upstream is 0.14.10.
-  default = "0.14.8"
+  // Parity with upstream 0.101 (0.14.11). Latest upstream is 0.14.10.
+  default = "0.14.11"
 }
 
 variable "LICENSE" {
