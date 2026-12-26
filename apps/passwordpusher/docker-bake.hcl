@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=pglombardo/PasswordPusher versioning=semver extractVersion=^v(?<version>.+)$
-  default = "2.17.4"
+  default = "2.17.5"
 }
 
 variable "LICENSE" {
