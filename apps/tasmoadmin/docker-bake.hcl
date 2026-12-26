@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=TasmoAdmin/TasmoAdmin versioning=semver
-  default = "5.1.2"
+  default = "5.1.3"
 }
 
 variable "LICENSE" {
