@@ -20,7 +20,7 @@ RUN \
   unset GOPATH; go mod download && \
   unset GOPATH; go build -o /server -ldflags "-X main.ReleaseVersion=v0.`cat VERSION`" backend/server/server.go
 
-FROM ghcr.io/trueforge-org/postgresql-client:18.6.0@sha256:8609aae5ecdb4817040f5eb46b437b774cd46e185b5126bdac8391f9b9aaaa93
+FROM ghcr.io/trueforge-org/postgresql-client:18.7.0@sha256:a110eecd938ca848acc8df15c08fe6f9ad0c53d034b5f0ed841c8d8e19aebbc0
 
 # set version label
 ARG VERSION
