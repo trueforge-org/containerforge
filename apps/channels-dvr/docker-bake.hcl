@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=custom.channels-dvr depName=channels-dvr versioning=regex:^(?<minor>\d{4})\.(?<patch>\d{2})\.(?<build>\d{2})\.(?<revision>\d{4})$
   // The datasource reads https://cdn.channelsdvr.net/dvr/latest.txt and is defined in trueforge-org/renovate-config.
-  default = "2026.10.24.0621"
+  default = "2026.12.20.0521"
 }
 
 variable "LICENSE" {
