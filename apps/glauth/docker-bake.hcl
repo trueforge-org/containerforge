@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=glauth/glauth extractVersion=^GLAuth-v(?<version>.+)$
-  default = "2.5.5"
+  default = "2.5.6"
 }
 
 variable "LICENSE" {
