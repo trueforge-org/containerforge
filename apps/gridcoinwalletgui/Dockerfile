@@ -1,5 +1,5 @@
 # so add the published digest once the kasmvnc image exists. The tag matches apps/kasmvnc/docker-bake.hcl.
-FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:a610a86223e782a96f89dacd9a8deed1ba720cf60db70c70cdddf871a01c433d
+FROM ghcr.io/trueforge-org/kasmvnc:1.5.2@sha256:409be929a61ffb425afdd2d905b68bca8701704a8b4d249fc8df6e083867b6bc
 
 ARG VERSION
 ARG TARGETARCH
