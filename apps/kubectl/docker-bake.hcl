@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=kubernetes/kubernetes versioning=semver
-  default = "v1.31.14"
+  default = "v1.38.0"
 }
 
 variable "LICENSE" {
