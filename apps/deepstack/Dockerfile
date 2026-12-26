@@ -41,7 +41,8 @@ COPY --chmod=0755 . /
 
 EXPOSE 5000
 
-HEALTHCHECK CMD ["/healthcheck.sh"]
+COPY --from=ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e /forge-healthcheck /forge-healthcheck
+HEALTHCHECK CMD ["/forge-healthcheck"]
 
 VOLUME /config
 

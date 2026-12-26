@@ -31,6 +31,4 @@ EXPOSE 17500
 
 VOLUME /config
 
-HEALTHCHECK CMD ["/healthcheck.sh"]
-
 CMD ["/start.sh"]
