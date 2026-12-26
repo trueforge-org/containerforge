@@ -47,15 +47,16 @@ if [[ ! -e /config/data/.boomerangs_generated ]]; then
   touch /config/data/.boomerangs_generated
 fi
 
-# live streaming: MediaMTX takes the stream on port 1935, the live service handles chat and recordings
+# live streaming: MediaMTX takes the stream on port 1935, the live service handles chat and recordings.
+# MediaMTX always runs. With ENABLE_LIVE_STREAMING off, fireshare refuses every stream.
 is_off() { [[ "${1,,}" =~ ^(false|0|no|off)$ ]]; }
+mkdir -p /config/processed/streams/rec /config/processed/streams/vods
+export MTX_PATHDEFAULTS_RECORDPATH="/config/processed/streams/rec/%path/%Y-%m-%d_%H-%M-%S-%f%z"
+if is_off "${ENABLE_LIVE_VODS:-}"; then
+  export MTX_PATHDEFAULTS_RECORD=no
+fi
+/usr/local/bin/mediamtx /defaults/mediamtx.yml &
 if ! is_off "${ENABLE_LIVE_STREAMING:-}"; then
-  mkdir -p /config/processed/streams/rec /config/processed/streams/vods
-  export MTX_PATHDEFAULTS_RECORDPATH="/config/processed/streams/rec/%path/%Y-%m-%d_%H-%M-%S-%f%z"
-  if is_off "${ENABLE_LIVE_VODS:-}"; then
-    export MTX_PATHDEFAULTS_RECORD=no
-  fi
-  /usr/local/bin/mediamtx /defaults/mediamtx.yml &
   (
     while true; do
       /app/venv/bin/fireshare live-service || true
