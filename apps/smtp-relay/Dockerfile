@@ -21,6 +21,8 @@ RUN \
   apt-get install -y --no-install-recommends \
     exim4-daemon-light=${PACKAGE_VERSION} \
     ca-certificates && \
+  echo "**** remove the setuid bit, exim cannot use it without capabilities ****" && \
+  chmod u-s /usr/sbin/exim4 && \
   echo "**** cleanup ****" && \
   apt-get clean && \
   rm -rf \
