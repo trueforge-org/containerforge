@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/DenDianUgerah/reubah currentValue=main
-  default = "04469cf95ea7105f9d60e4906eab5533fb70ccd1"
+  default = "47aae9d339a6060b271ad205c8e5d6f1599e0eac"
 }
 
 variable "LICENSE" {
