@@ -1,6 +1,6 @@
 # Base as used by apps/airsonic-advanced and apps/java21 (Java runtime, USER apps).
 # UNVERIFIED: Komga 1.30.2 is built against Temurin 25 upstream. Confirm it starts on Java 21, else switch to java25.
-FROM ghcr.io/trueforge-org/java21:21.0.8@sha256:74ff0a341a39f9d6bb3addb3da3612850bc0771a5cb22ed52f415b87765d43d5
+FROM ghcr.io/trueforge-org/java21:21.0.8@sha256:0c32b819da51257269324ca39faea5577e1efb24a35762a49e6e2d06ee022126
 
 ARG VERSION
 
