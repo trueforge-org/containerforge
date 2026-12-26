@@ -566,8 +566,8 @@ jobs:
     needs:
       - publish
     timeout-minutes: 20
-    runs-on:
-      group: default
+    # Not on our own runners: some of them do not trust the certificate they get for sigstore.dev
+    runs-on: ubuntu-latest
     steps:
 
       - name: Install Cosign
