@@ -9,11 +9,12 @@ services:
       - -c
     command:
       - |
-        /start.sh &
+        /start.sh >/tmp/wud.log 2>&1 &
         curl -s -o /dev/null --retry 60 --retry-delay 1 --retry-connrefused http://127.0.0.1:3000/health
         curl -s -o /dev/null -w 'login=%{http_code} ' -u admin:changeme http://127.0.0.1:3000/api/containers
         curl -s -o /dev/null -w 'wrong=%{http_code} ' -u admin:wrong http://127.0.0.1:3000/api/containers
         curl -s -o /dev/null -w 'anonymous=%{http_code}\n' http://127.0.0.1:3000/api/containers
+        cat /tmp/wud.log
 x-forgetool:
   test:
     mode: oneshot
