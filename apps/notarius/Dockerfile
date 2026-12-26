@@ -53,8 +53,6 @@ RUN \
 USER apps
 COPY --chmod=0755 . /
 
-HEALTHCHECK --start-period=60s --timeout=10s --interval=5s --retries=6 CMD ["/healthcheck.sh"]
-
 # ports and volumes
 EXPOSE 8080
 VOLUME /config

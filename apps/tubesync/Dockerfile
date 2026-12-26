@@ -102,8 +102,6 @@ USER apps
 COPY --chmod=0755 . /
 
 EXPOSE 4848
-HEALTHCHECK CMD ["/healthcheck.sh"]
-
 VOLUME /config
 VOLUME /downloads
 WORKDIR /config

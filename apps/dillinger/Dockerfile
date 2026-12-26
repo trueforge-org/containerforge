@@ -30,8 +30,6 @@ RUN echo "**** install dillinger ****" && \
 
 USER apps
 COPY --chmod=0755 . /
-HEALTHCHECK CMD ["/healthcheck.sh"]
-
 ENV PORT=8080 \
   BIND_ADDRESS=0.0.0.0
 

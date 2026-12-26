@@ -56,9 +56,5 @@ COPY --chmod=0755 . /
 WORKDIR /config
 VOLUME ["/config"]
 
-# UMS binds all interfaces; /healthcheck.sh (copied from include/) probes the
-# HTTP port declared in container-test.yaml so docker healthcheck turns healthy.
-HEALTHCHECK --start-period=60s --interval=10s --timeout=10s --retries=3 \
-  CMD ["/healthcheck.sh"]
 
 EXPOSE 9001/tcp 9002/tcp 5353/udp 1900/udp

@@ -9,7 +9,7 @@ if [ ! -f /config/_config.yml ]; then
     echo "ERROR: /config has blog files but no _config.yml; refusing to overwrite them." >&2
     exit 1
   fi
-  cp -a /app/hexo-starter/. /config/
+  cp -r /app/hexo-starter/. /config/
 fi
 
 # Optional plugins, space separated npm names. Needs network on each start where set.

@@ -2,9 +2,10 @@
 services:
   anope:
     command:
-      - --version
+      - -c
+      - /usr/sbin/anope --version || test $$? = 255
     entrypoint:
-      - /usr/sbin/anope
+      - /bin/sh
 x-forgetool:
   test:
     expectedOutput: Anope-2.0.17

@@ -29,5 +29,9 @@ else
     fi
 fi
 
+# TEST_MODE skips the check of the folder permissions, because CI mounts /config from a folder of another user
+if [[ "${TEST_MODE:-false}" == "true" ]]; then
+    set -- --allow-insecure-datafolder "$@"
+fi
 
 exec duplicati-server "$@"

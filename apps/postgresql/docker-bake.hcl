@@ -6,12 +6,12 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=docker.io/library/postgres versioning=regex:^(?<major>\d+)\.(?<minor>\d+)$
-  default = "18.7"
+  default = "19.0"
 }
 
 variable "PG_MAJOR" {
   // renovate: datasource=docker depName=docker.io/library/postgres versioning=regex:^(?<major>\d+)$
-  default = "18"
+  default = "19"
 }
 
 variable "BARMANVERSION" {

@@ -2,6 +2,7 @@
 services:
   clamav:
     command:
+      - --config-file=/defaults/freshclam.conf
       - --version
     entrypoint:
       - freshclam
