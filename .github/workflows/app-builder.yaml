@@ -502,7 +502,8 @@ jobs:
     needs:
       - publish
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    # Only this runner pool: on the other one a DNS filter blocks sigstore.dev from time to time
+    runs-on: actions-runners-truecharts
     steps:
       - name: Install Cosign
         uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
@@ -578,8 +579,8 @@ jobs:
     needs:
       - publish
     timeout-minutes: 20
-    # Not on our own runners: some of them do not trust the certificate they get for sigstore.dev
-    runs-on: ubuntu-latest
+    # Only this runner pool: on the other one a DNS filter blocks sigstore.dev from time to time
+    runs-on: actions-runners-truecharts
     steps:
 
       - name: Install Cosign
