@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-tags depName=Novik/ruTorrent versioning=semver extractVersion=^v(?<version>.+)$
-  default = "4.2.9"
+  default = "4.2.11"
 }
 
 variable "LICENSE" {
