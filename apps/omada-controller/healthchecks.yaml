@@ -1,5 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
 
+healthCommands:
+  - command: curl -fsk -o /dev/null https://127.0.0.1:8043/login
 tcp:
   - port: '8043'
   - port: '8088'
