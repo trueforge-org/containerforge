@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=humhub/humhub versioning=semver extractVersion=^v(?<version>.*)$
-  default = "1.19.4"
+  default = "1.19.6"
 }
 
 variable "LICENSE" {
