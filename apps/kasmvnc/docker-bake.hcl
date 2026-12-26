@@ -20,7 +20,7 @@ variable "KASMBINS_RELEASE" {
 
 variable "XORG_VER" {
   // renovate: datasource=custom.xorg-server depName=xorg-server versioning=semver
-  default = "21.1.14"
+  default = "21.1.26"
 }
 
 variable "KASM_NOVNC_VERSION" {
