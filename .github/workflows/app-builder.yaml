@@ -24,7 +24,8 @@ jobs:
   plan:
     name: Plan
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    # Fork PRs stay on the GitHub runners, so code from outside never runs on our own
+    runs-on: ${{ fromJSON((github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && '"ubuntu-latest"' || '{"group":"default"}') }}
     outputs:
       app-exists: ${{ steps.app-exists.outputs.exists }}
       platforms: ${{ steps.app-options.outputs.platforms }}
@@ -335,7 +336,8 @@ jobs:
   merge:
     name: Merge
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    runs-on:
+      group: default
     needs:
       - plan
       - build
@@ -412,7 +414,8 @@ jobs:
     if: ${{ always() && inputs.release && (needs.plan.outputs.promote-digest != '' || (needs.merge.result == 'success' && needs.test.result == 'success')) }}
     name: Publish
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    runs-on:
+      group: default
     needs:
       - plan
       - merge
@@ -749,7 +752,8 @@ jobs:
       - test
       - test-fork
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    # Same as the plan job: fork PRs stay on the GitHub runners
+    runs-on: ${{ fromJSON(needs.plan.outputs.fork == 'false' && '{"group":"default"}' || '"ubuntu-latest"') }}
     steps:
       - name: Require a passing test on every platform
         env:
