@@ -5,7 +5,7 @@ USER root
 
 # Java runtime for the Minecraft servers Crafty starts. Only JRE 21 is copied here.
 # UNVERIFIED: upstream installs JREs 8, 11, 17, 21 and 25, and which ones are needed is not checked.
-COPY --from=ghcr.io/trueforge-org/java21:21.0.8@sha256:74ff0a341a39f9d6bb3addb3da3612850bc0771a5cb22ed52f415b87765d43d5 /opt/java/openjdk /opt/java/openjdk
+COPY --from=ghcr.io/trueforge-org/java21:21.0.8@sha256:0c32b819da51257269324ca39faea5577e1efb24a35762a49e6e2d06ee022126 /opt/java/openjdk /opt/java/openjdk
 ENV JAVA_HOME=/opt/java/openjdk \
     PATH=/opt/java/openjdk/bin:${PATH}
 
