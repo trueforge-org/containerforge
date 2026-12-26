@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=jeessy2/ddns-go versioning=semver
-  default = "6.18.4"
+  default = "6.18.5"
 }
 
 variable "LICENSE" {
