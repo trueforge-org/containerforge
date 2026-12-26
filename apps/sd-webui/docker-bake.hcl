@@ -10,8 +10,7 @@ variable "VERSION" {
 }
 
 variable "LICENSE" {
-  // UNVERIFIED: AGPL-3.0 per the upstream LICENSE.txt (GNU AGPL v3). Confirm -only vs -or-later.
-  default = "AGPL-3.0-only"
+  default = "AGPL-3.0-or-later"
 }
 
 variable "SOURCE" {
