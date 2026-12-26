@@ -27,7 +27,7 @@ RUN curl -fsSL "https://github.com/benweet/stackedit/archive/refs/tags/v${VERSIO
     node -e 'const fs=require("fs");const p="build/build.js";let s=fs.readFileSync(p,"utf8");if(!s.includes("process.exit(0)")){s=s.replace("    ))\n  })\n})","    ))\n    process.exit(0)\n  })\n})");fs.writeFileSync(p,s);console.log("build.js patched to exit")}else{console.log("build.js already exits")}' && \
     NODE_ENV=production npm run build
 
-FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:afb2fb56a8057f19a39b184f6b30cbe123d03735b1acbb5a3307b27d1d75d12a
+FROM ghcr.io/trueforge-org/nginx:1.28.3@sha256:224cc29e7c011a49522ae753b8b30206277a6059dcccc6a9fa3aa30a5bea9062
 
 USER root
 COPY --from=builder --chown=568:568 /tmp/src/dist/ /usr/share/nginx/html
