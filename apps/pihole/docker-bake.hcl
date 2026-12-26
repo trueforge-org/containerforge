@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "FTL_VERSION" {
   // renovate: datasource=github-releases depName=pi-hole/FTL versioning=loose
-  default = "v6.9"
+  default = "v6.9.1"
 }
 
 // pi-hole core release used by docker-pi-hole 2026.11.0. Upstream release builds resolve "master" to the latest
