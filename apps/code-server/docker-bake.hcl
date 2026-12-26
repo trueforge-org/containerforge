@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=coder/code-server extractVersion=^v(?<version>.+)$
-  default = "4.141.0"
+  default = "4.141.1"
 }
 
 variable "LICENSE" {
