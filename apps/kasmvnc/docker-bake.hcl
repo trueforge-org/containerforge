@@ -25,7 +25,7 @@ variable "XORG_VER" {
 
 variable "KASM_NOVNC_VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/kasmtech/noVNC currentValue=release/1.4.1
-  default = "46412d23aff1f45dffa83fafb04a683282c8db58"
+  default = "402c0c59d62424ff110bad8f14682deec7d4c780"
 }
 
 variable "LICENSE" {
