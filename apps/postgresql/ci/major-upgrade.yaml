@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/compose-forgetool.schema.json
+# Creates a database with the previous major version, then starts the image on it. The rows must survive.
+# Written in awk because forgetool does not keep an escaped dollar sign, which a shell script needs.
+services:
+  postgresql:
+    entrypoint:
+      - awk
+    command:
+      - |
+        function run(cmd) { if (system(cmd) != 0) { print "failed: " cmd; exit 1 } }
+        BEGIN {
+          new = ENVIRON["PG_MAJOR"]
+          old = new - 1
+          bin = "/usr/lib/postgresql/" old "/bin/"
+          data = "/config/" old
+          psql = "psql -h /tmp -U postgresql -d postgresql "
+          run(bin "initdb --username=postgresql -D " data " >/dev/null")
+          run(bin "pg_ctl -D " data " -o '-c unix_socket_directories=/tmp' -w start >/dev/null")
+          run("createdb -h /tmp -U postgresql postgresql")
+          run(psql "-qc 'CREATE TABLE probe AS SELECT generate_series(1, 1000) AS i'")
+          run(bin "pg_ctl -D " data " -m fast -w stop >/dev/null")
+          run("/start.sh postgres -c unix_socket_directories=/tmp &")
+          query = psql "-Atc \"SELECT count(*) FROM probe WHERE current_setting('server_version_num')::int / 10000 = " new "\" 2>/dev/null"
+          for (i = 0; i < 60 && rows != 1000; i++) { system("sleep 1"); query | getline rows; close(query) }
+          print "rows after the upgrade: " rows
+          system("pg_ctl -D /config/" new " -m fast -w stop >/dev/null")
+          exit (rows != 1000)
+        }
+x-forgetool:
+  test:
+    mode: oneshot
+    expectedOutput: "rows after the upgrade: 1000"
