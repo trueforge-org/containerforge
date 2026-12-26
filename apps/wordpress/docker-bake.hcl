@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=github-tags depName=WordPress/WordPress versioning=loose
   // UNVERIFIED: datasource and depName not confirmed against the tag format (plan section 1).
-  default = "7.1.5"
+  default = "7.2"
 }
 
 variable "LICENSE" {
