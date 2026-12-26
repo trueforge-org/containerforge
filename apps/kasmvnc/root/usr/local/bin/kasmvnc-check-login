@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Healthcheck for the web page: open without PASSWORD, and behind the login with it.
+set -uo pipefail
+
+status() {
+  curl -sS -m 5 -o /dev/null -w '%{http_code}' "$@" "http://127.0.0.1:${CUSTOM_PORT:-3000}/"
+}
+
+expect() {
+  if [[ "$2" != "$3" ]]; then
+    echo "$1: expected HTTP $2, got $3"
+    exit 1
+  fi
+}
+
+if [[ -z "${PASSWORD:-}" ]]; then
+  expect "page without a password" 200 "$(status)"
+  exit 0
+fi
+
+# The login goes through stdin, so that it is not in the process list
+login="$(printf '%s:%s' "${CUSTOM_USER:-apps}" "${PASSWORD}" | base64 -w0)"
+expect "page without a login" 401 "$(status)"
+expect "page with the login" 200 "$(printf 'Authorization: Basic %s\n' "${login}" | status -H @-)"

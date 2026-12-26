@@ -92,9 +92,10 @@ sed -i "s|SUBFOLDER|$SFOLDER|g" ${NGINX_CONFIG}
 if [ ! -z ${DISABLE_IPV6+x} ]; then
   sed -i '/listen \[::\]/d' ${NGINX_CONFIG}
 fi
-if [ ! -z ${PASSWORD+x} ]; then
+# The login is on only when a password is set: compose files pass an empty PASSWORD by default
+if [ -n "${PASSWORD:-}" ]; then
   mkdir -p /tmp/nginx
-  printf "${CUSER}:$(openssl passwd -apr1 ${PASSWORD})\n" > /tmp/nginx/.htpasswd
+  printf '%s:%s\n' "${CUSER}" "$(printf '%s' "${PASSWORD}" | openssl passwd -apr1 -stdin)" > /tmp/nginx/.htpasswd
   sed -i 's/#//g' ${NGINX_CONFIG}
   sed -i "s|/etc/nginx/.htpasswd|/tmp/nginx/.htpasswd|g" ${NGINX_CONFIG}
 fi
