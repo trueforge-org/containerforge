@@ -1,6 +1,15 @@
 #!/usr/bin/env bash
 set -e
 
+# Keep using /store when it is mounted, so existing setups do not lose their database
+if [[ -z "${WUD_STORE_PATH:-}" ]]; then
+    if mountpoint -q /store || [[ -e /store/wud.sqlite ]]; then
+        export WUD_STORE_PATH=/store
+    else
+        export WUD_STORE_PATH=/config
+    fi
+fi
+
 COMPOSE_DIR="${COMPOSE_DIR:-''}"
 COMPOSE_THRESHOLD="${THRESHOLD:-minor}"
 
