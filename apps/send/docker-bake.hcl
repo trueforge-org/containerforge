@@ -7,7 +7,7 @@ variable "APP" {
 variable "VERSION" {
   // renovate: datasource=gitlab-tags depName=timvisee/send versioning=semver extractVersion=^v(?<version>.+)$
   // The upstream publishes no releases, only version tags.
-  default = "3.5.1"
+  default = "3.5.2"
 }
 
 variable "LICENSE" {
