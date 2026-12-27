@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=OrcaSlicer/OrcaSlicer versioning=semver
-  default = "2.5.4"
+  default = "2.5.5"
 }
 
 variable "LICENSE" {
