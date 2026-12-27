@@ -2,7 +2,7 @@
 # with /config not persisted, selected by settings.yaml defaults.
 ARG VERSION=2.17.4
 
-FROM docker.io/library/ruby:4.0.10-slim-trixie@sha256:a8dbaa17068941812c9eeee3cfccf8ee4e46ca862eb70edf12659bc261b49f57 AS ruby
+FROM docker.io/library/ruby:4.1.0-slim-trixie@sha256:f256d8e2a1229fae4c101291b0b4ed535682536c9255e65eb95d889551689f29 AS ruby
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS build
 
