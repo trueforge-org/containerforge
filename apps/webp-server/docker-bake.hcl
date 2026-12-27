@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=webp-sh/webp_server_go versioning=loose
-  default = "0.16.2"
+  default = "0.16.5"
 }
 
 variable "LICENSE" {
