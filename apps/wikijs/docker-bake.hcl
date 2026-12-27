@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Requarks/wiki
-  default = "3.12.0"
+  default = "3.13.0"
 }
 
 variable "LICENSE" {
