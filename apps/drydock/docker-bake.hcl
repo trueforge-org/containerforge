@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=CodesWhat/drydock
-  default = "v1.8.1"
+  default = "v1.8.2"
 }
 
 variable "LICENSE" {
