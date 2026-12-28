@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=inovector/mixpost versioning=semver
-  default = "3.0.1"
+  default = "3.0.2"
 }
 
 variable "APP_VERSION" {
