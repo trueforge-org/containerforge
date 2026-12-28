@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=maven depName=org.xwiki.platform:xwiki-platform-distribution-war versioning=loose
-  default = "18.10.1"
+  default = "18.10.2"
 }
 
 variable "LICENSE" {
