@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=rogerfar/rdt-client versioning=semver
-  default = "2.0.149"
+  default = "2.0.150"
 }
 
 variable "LICENSE" {
