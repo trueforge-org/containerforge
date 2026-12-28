@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/tt-rss/tt-rss currentValue=main
-  default = "080d33abf09ddc78e99d3d7e0917a4780fe17c69"
+  default = "9977812d70ac51102da3dd44596967f0bffd74aa"
 }
 
 variable "LICENSE" {
