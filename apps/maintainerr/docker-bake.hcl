@@ -6,8 +6,8 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Maintainerr/Maintainerr versioning=semver
-  // plan builds 3.35.0; the chart pins 3.35.0 too (plan section 10 predates the chart bump)
-  default = "3.35.0"
+  // plan builds 3.36.0; the chart pins 3.36.0 too (plan section 10 predates the chart bump)
+  default = "3.36.0"
 }
 
 variable "LICENSE" {
