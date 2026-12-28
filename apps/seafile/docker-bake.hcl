@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=docker.io/seafileltd/seafile-mc versioning=semver
-  default = "14.0.12"
+  default = "14.0.13"
 }
 
 variable "LICENSE" {
