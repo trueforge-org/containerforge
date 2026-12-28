@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=selkies-project/sealskin versioning=loose
-  default = "0.5.3"
+  default = "0.6.1"
 }
 
 variable "LICENSE" {
