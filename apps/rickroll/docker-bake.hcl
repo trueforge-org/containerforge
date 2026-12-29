@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/modem7/docker-rickroll currentValue=master
-  default = "de86bcc0116a77c67ace47cae1ee9506d667b4dd"
+  default = "7cc8de7f09896b3d3a89f82390bd093a00b1c6bd"
 }
 
 variable "LICENSE" {
