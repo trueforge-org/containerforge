@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/RblSb/SyncTube currentValue=master
-  default = "8e8df1e3491c1852e84cc36b7efdd799040e4290"
+  default = "9aeeae822a601f50719f3886e6224b8e56e5a1c1"
 }
 
 variable "LICENSE" {
