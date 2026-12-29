@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/rroller/media-roller currentValue=master
-  default = "52b3f4652dd8cd2e8ea3faedb79226ba44b44137"
+  default = "aabaedc07e6819a304d2f6194878e56f9ff305a2"
 }
 
 variable "LICENSE" {
