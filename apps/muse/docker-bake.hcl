@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=museofficial/muse versioning=semver
-  default = "v2.12.2"
+  default = "v2.12.3"
 }
 
 variable "YT_DLP_VERSION" {
