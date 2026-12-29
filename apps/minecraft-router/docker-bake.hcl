@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=itzg/mc-router versioning=semver
-  default = "1.58.11"
+  default = "1.59.0"
 }
 
 variable "LICENSE" {
