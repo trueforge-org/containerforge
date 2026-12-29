@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=homer-dashboard/homer versioning=loose
-  default = "v26.12.3"
+  default = "v26.12.4"
 }
 
 variable "LICENSE" {
