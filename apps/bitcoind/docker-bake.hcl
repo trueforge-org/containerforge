@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=bitcoin/bitcoin versioning=regex:^(?<major>\d+)\.(?<minor>\d+)(\.(?<patch>\d+))?$ extractVersion=^v(?<version>.+)$
-  default = "32.1"
+  default = "32.2"
 }
 
 variable "LICENSE" {
