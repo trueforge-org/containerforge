@@ -1,2 +1,13 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/trueforge-org/forgetool/refs/heads/main/schemas/healthchecks.schema.json
 
+tcp:
+  - port: '8000'
+  - port: '8443'
+http:
+  - port: '8000'
+    path: /
+    statusCode: 200
+filePaths:
+  - /start.sh
+  - /app/sealskin/sealskin
+  - /config/ssl/server_key.pem
