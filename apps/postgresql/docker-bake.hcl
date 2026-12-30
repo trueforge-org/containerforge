@@ -16,7 +16,7 @@ variable "PG_MAJOR" {
 
 variable "BARMANVERSION" {
   // renovate: datasource=pypi depName=barman versioning=loose
-  default = "3.21.0"
+  default = "3.21.1"
 }
 
 variable "LICENSE" {
