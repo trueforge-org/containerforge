@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=fredrikburmester/streamystats versioning=semver
-  default = "v2.23.5"
+  default = "v2.23.6"
 }
 
 variable "LICENSE" {
