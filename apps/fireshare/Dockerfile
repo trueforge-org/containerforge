@@ -35,6 +35,8 @@ RUN \
   cp package.json /app/package.json && \
   cd /tmp && \
   echo "**** install server ****" && \
+  sed -i 's#/var/log/nginx/quick-share.log#/tmp/nginx/quick-share.log#' /tmp/src/app/server/fireshare/__init__.py && \
+  ! grep -rn '/var/log/' /tmp/src/app/server/fireshare && \
   cp -r /tmp/src/app/server /app/server && \
   cp -r /tmp/src/migrations /app/migrations && \
   /app/venv/bin/pip install -U --no-cache-dir pip setuptools wheel && \
@@ -51,6 +53,7 @@ RUN \
     -e 's#^error_log .*#error_log stderr warn;#' \
     -e 's#^pid .*#pid /tmp/nginx.pid;#' \
     -e 's#/var/cache/nginx/auth#/tmp/nginx/auth#' \
+    -e 's#/var/log/nginx/quick-share.log#/tmp/nginx/quick-share.log#' \
     -e 's#((root|alias) +|-f )/(processed|data)/#\1/config/\3/#' \
     -e 's#^http \{#http {\n    client_body_temp_path /tmp/nginx/client_body;\n    proxy_temp_path /tmp/nginx/proxy;\n    fastcgi_temp_path /tmp/nginx/fastcgi;\n    uwsgi_temp_path /tmp/nginx/uwsgi;\n    scgi_temp_path /tmp/nginx/scgi;#' \
     /tmp/src/app/nginx/prod.conf > /defaults/nginx.conf.template && \
