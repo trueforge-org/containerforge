@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=getgrav/grav versioning=loose
-  default = "2.2.48"
+  default = "2.2.49"
 }
 
 variable "LICENSE" {
