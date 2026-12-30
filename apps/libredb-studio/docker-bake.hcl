@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=libredb/libredb-studio versioning=semver
-  default = "2.8.0"
+  default = "2.9.0"
 }
 
 variable "LICENSE" {
