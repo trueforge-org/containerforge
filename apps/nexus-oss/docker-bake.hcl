@@ -11,7 +11,7 @@ variable "VERSION" {
 
 // Sonatype build suffix of the download archive (3.98.3-01). Not in the Docker tag, so renovate does not track it.
 variable "BUILD" {
-  default = "01"
+  default = "02"
 }
 
 variable "LICENSE" {
