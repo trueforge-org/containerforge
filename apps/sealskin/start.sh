@@ -44,6 +44,5 @@ if [ -S "${DOCKER_SOCK_PATH}" ]; then
 fi
 
 # Run SealSkin
-cd /opt/sealskin/server
-exec /app/venv/bin/python main.py
+exec /app/sealskin/sealskin
 

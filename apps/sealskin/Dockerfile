@@ -1,5 +1,5 @@
 
-FROM ghcr.io/trueforge-org/python:3.15.3@sha256:7380dc93c79c2a9d2cfbbae443fd37c41a89d685ce0fa13e5369bf20a07e21bc
+FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
 # set version label
 ARG VERSION
@@ -9,32 +9,27 @@ ENV HOME=/config
 
 # install software
 RUN \
-  echo "**** install build packages ****" && \
-  apt-get update && apt-get install -y --no-install-recommends \
-    zip && \
-  echo "**** install packages ****" && \
-  apt-get update && apt-get install -y --no-install-recommends \
-    caddy \
-    openssl && \
   echo "**** install sealskin ****" && \
-  mkdir /opt/sealskin && \
-  curl -o \
+  case "${TARGETARCH}" in \
+    amd64) sealskin_arch="x86_64" ;; \
+    arm64) sealskin_arch="aarch64" ;; \
+    *) echo "Unsupported arch: ${TARGETARCH}" >&2; exit 1 ;; \
+  esac && \
+  mkdir -p /app/sealskin && \
+  curl -fo \
     /tmp/sealskin.tar.gz -L \
-    "https://github.com/selkies-project/sealskin/archive/${VERSION}.tar.gz" && \
+    "https://github.com/selkies-project/sealskin/releases/download/${VERSION}/sealskin-server-v${VERSION}-linux-${sealskin_arch}.tar.gz" && \
   tar xf \
     /tmp/sealskin.tar.gz -C \
-    /opt/sealskin --strip-components=1 && \
-  /app/venv/bin/pip install --no-cache-dir -r /opt/sealskin/server/requirements.txt && \
-  cd /opt/sealskin/browser_extension && \
-  zip -r /sealskin.zip * && \
-  chown apps:apps /sealskin.zip && \
+    /app/sealskin --strip-components=1 --no-same-owner && \
   mkdir -p /storage && \
   chown apps:apps /storage && \
   echo "**** cleanup ****" && \
-  apt-get autoremove -y && \
   rm -rf \
     $HOME/.cache \
     /tmp/*
+
+COPY --from=ghcr.io/trueforge-org/caddy:2.11.9@sha256:d5fdf1fbe77e454462a963b879311c01307cdb570877471e138006998f81d7d9 /app/caddy /usr/local/bin/caddy
 
 # add local files
 USER apps
