@@ -40,6 +40,7 @@ RUN set -eux; \
       "psycopg[binary,pool]" \
       PySocks \
       "urllib3[socks]" \
+      authlib \
       "requests[socks]" \
       curl-cffi \
       yt-dlp \
