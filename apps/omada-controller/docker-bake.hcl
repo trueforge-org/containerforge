@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=docker depName=mbentley/omada-controller versioning=loose
-  default = "6.4.0.53"
+  default = "6.4.0.57"
 }
 
 variable "MONGODB_VERSION" {
