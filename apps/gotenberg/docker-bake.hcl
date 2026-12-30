@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=gotenberg/gotenberg versioning=semver extractVersion=^v(?<version>.+)$
-  default = "9.18.1"
+  default = "9.19.0"
 }
 
 variable "LOK_VERSION" {
