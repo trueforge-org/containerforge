@@ -7,5 +7,5 @@ filePaths:
   - /usr/share/licenses/icloudpd/LICENSE.md
 healthCommands:
   - command: /app/icloudpd --version
-    expectedContent: "1.36.2"
+    expectedContent: "1.37.1"
     matchContent: true
