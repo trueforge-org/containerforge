@@ -407,8 +407,17 @@ jobs:
           IMAGE: ghcr.io/${{ github.repository_owner }}/${{ inputs.app }}
           TAG: ${{ needs.plan.outputs.sandbox-tag }}
         run: |-
-          DIGEST=$(docker buildx imagetools inspect "${IMAGE}:${TAG}" --format '{{ json . }}' | jq --raw-output '.manifest.digest')
-          echo "digest=${DIGEST}" >> $GITHUB_OUTPUT
+          # GHCR can briefly answer "not found" for a tag that was just pushed, so retry and never export an empty digest.
+          for attempt in 1 2 3 4 5; do
+            DIGEST=$(docker buildx imagetools inspect "${IMAGE}:${TAG}" --format '{{ json . }}' | jq --raw-output '.manifest.digest // empty' || true)
+            [[ "${DIGEST}" =~ ^sha256:[0-9a-f]{64}$ ]] && break
+            if [[ "${attempt}" == 5 ]]; then
+              echo "::error::Could not read the digest of ${IMAGE}:${TAG} (got '${DIGEST}')"
+              exit 1
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "digest=${DIGEST}" >> "${GITHUB_OUTPUT}"
 
   publish:
     if: ${{ always() && inputs.release && (needs.plan.outputs.promote-digest != '' || (needs.merge.result == 'success' && needs.test.result == 'success')) }}
