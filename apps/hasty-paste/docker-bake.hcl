@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=enchant97/hasty-paste versioning=semver
-  default = "2.5.1"
+  default = "2.5.2"
 }
 
 variable "LICENSE" {
