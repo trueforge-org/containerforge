@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=fireshare-app/fireshare versioning=semver
-  default = "2.0.2"
+  default = "2.0.3"
 }
 
 variable "MEDIAMTX_VERSION" {
