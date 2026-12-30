@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://github.com/tvheadend/tvheadend currentValue=master
-  default = "097707171569e4505448502fa3998033057246df"
+  default = "697dd067780c36e1db7a12b12ef551d3b5a9b751"
 }
 
 variable "LICENSE" {
