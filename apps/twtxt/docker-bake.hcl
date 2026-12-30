@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-tags depName=https://git.mills.io/yarnsocial/yarn versioning=loose
-  default = "0.16.0"
+  default = "0.17.0"
 }
 
 // sha256 of the source tarball for VERSION.
