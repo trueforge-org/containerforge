@@ -3,7 +3,7 @@
 # Source stage: the upstream server tree from the official image, same version as VERSION.
 # Pinned to the amd64 manifest of the 14.0.11 index; the index has no linux/arm64 entry, so this image is amd64 only (see docker-bake.hcl).
 # renovate: datasource=docker depName=seafileltd/seafile-mc versioning=semver
-FROM docker.io/seafileltd/seafile-mc:14.0.12@sha256:5d3d6609812ea2341a133507e4ab05227eb0f453aff3a4a2e3ff34ae50d90e24 AS source
+FROM docker.io/seafileltd/seafile-mc:14.0.13@sha256:e27e596fd638897c7f3006904c5f5eb9ccee55375b361e90aa66c533df44296f AS source
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e
 
