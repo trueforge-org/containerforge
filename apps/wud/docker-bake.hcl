@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=getwud/wud
-  default = "9.12.0"
+  default = "9.13.0"
 }
 
 variable "LICENSE" {
