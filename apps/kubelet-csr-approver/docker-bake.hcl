@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=postfinance/kubelet-csr-approver versioning=semver
-  default = "v1.2.16"
+  default = "v1.3.0"
 }
 
 variable "LICENSE" {
