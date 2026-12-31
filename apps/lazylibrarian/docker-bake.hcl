@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=git-refs depName=https://gitlab.com/LazyLibrarian/LazyLibrarian currentValue=master
-  default = "ce9bf4b1582de0b637258d196231621695b741a2"
+  default = "ab3ed2dc41d7d73e80909d15d24705f91a3192a5"
 }
 
 variable "LICENSE" {
