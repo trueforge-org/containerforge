@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=anope/anope versioning=loose
-  default = "2.0.21"
+  default = "2.0.22"
 }
 
 variable "LICENSE" {
