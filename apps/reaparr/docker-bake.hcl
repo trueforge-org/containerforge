@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Reaparr/Reaparr versioning=semver
-  default = "1.0.0"
+  default = "1.1.0"
 }
 
 // No checksum is published upstream; this is the sha256 of https://github.com/Reaparr/Reaparr/archive/refs/tags/v${VERSION}.tar.gz as fetched for this version.
