@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ellite/Wallos versioning=semver
-  default = "6.3.1"
+  default = "6.3.3"
 }
 
 variable "LICENSE" {
