@@ -1,6 +1,6 @@
 # Build stage: upstream builds a static musl binary with Crystal on Alpine (see upstream docker/Dockerfile).
 # UNVERIFIED: the Crystal image digest must be pinned before merge.
-FROM 84codes/crystal:1.22.3-alpine@sha256:45097ef06e5f9b3b038abc34ac5d5300c1fd0cf74cf90780c29648a13360bd01 AS build
+FROM 84codes/crystal:1.22.3-alpine@sha256:9281641bcc03be282ab877f4a77d079e42533dcc5a17be141964513318a4eb79 AS build
 
 ARG VERSION
 ARG OPENSSL_VERSION=3.6.5
