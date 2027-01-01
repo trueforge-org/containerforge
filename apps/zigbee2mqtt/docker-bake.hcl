@@ -2,7 +2,7 @@ target "docker-metadata-action" {}
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Koenkk/zigbee2mqtt versioning=semver
-  default = "2.14.4"
+  default = "2.15.0"
 }
 
 variable "APP" {
