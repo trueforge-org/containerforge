@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Flexget/Flexget versioning=loose
-  default = "3.25.1"
+  default = "3.25.2"
 }
 
 variable "LICENSE" {
