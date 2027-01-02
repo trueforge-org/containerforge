@@ -23,6 +23,7 @@ RUN \
     php8.5-gd \
     php8.5-ldap \
     php8.5-mysql \
+    php-mbstring \
     php-pear \
     php-imagick \
     php8.5-xsl \
@@ -40,6 +41,19 @@ RUN \
     "https://piwigo.org/download/dlcounter.php?code=${VERSION}" && \
   unzip -q /tmp/piwigo.zip -d /tmp && \
   mv /tmp/piwigo/* /app/www/public && \
+  echo "**** link the writable folders to the volumes ****" && \
+  mkdir -p /app/defaults && \
+  for dir in _data language local plugins template-extension themes; do \
+    mv "/app/www/public/${dir}" /app/defaults/ && \
+    ln -s "/config/www/${dir}" "/app/www/public/${dir}"; \
+  done && \
+  for dir in galleries upload; do \
+    rm -rf "/app/www/public/${dir}" && \
+    ln -s "/gallery/${dir}" "/app/www/public/${dir}"; \
+  done && \
+  chmod -R a+rX /app && \
+  mkdir -p /gallery && \
+  chown apps:apps /gallery && \
   echo "**** cleanup ****" && \
   rm -rf \
     /tmp/*
