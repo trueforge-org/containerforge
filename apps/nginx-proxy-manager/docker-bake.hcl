@@ -11,7 +11,7 @@ variable "VERSION" {
 
 variable "OPENRESTY_VERSION" {
   // renovate: datasource=github-tags depName=openresty/openresty extractVersion=^v(?<version>.+)$ versioning=loose
-  default = "1.31.9.1"
+  default = "1.31.11.1"
 }
 
 // A renovate bump of OPENRESTY_VERSION also needs a matching OPENRESTY_SHA256.
