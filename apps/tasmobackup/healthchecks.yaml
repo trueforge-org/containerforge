@@ -3,7 +3,10 @@
 http:
   - port: '8080'
     path: /
+  - port: '8080'
+    path: /health.php
 filePaths:
   - /app/www/index.php
   - /app/www/backupall.php
+  - /app/www/HA_addon/config.yaml
   - /start.sh

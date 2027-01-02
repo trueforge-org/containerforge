@@ -19,7 +19,7 @@ services:
     environment:
       DBNAME: data/tasmobackup
       DBTYPE: sqlite
-      ${TASMOBACKUP_SQL__PASSWORD:-changeme}: ""
+      MYSQL_PASSWORD: ${TASMOBACKUP_SQL__PASSWORD:-changeme}
       MYSQL_SERVER: ""
       MYSQL_USERNAME: ""
       TZ: Etc/UTC

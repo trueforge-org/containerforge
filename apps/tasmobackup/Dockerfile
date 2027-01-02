@@ -10,6 +10,8 @@ RUN echo "*** Installing PHP and gettext ***" && \
   apt-get update && \
   apt-get install -y --no-install-recommends \
     gettext \
+    php-intl \
+    php-zip \
     php8.5-cli \
     php8.5-curl \
     php8.5-fpm \
@@ -25,7 +27,7 @@ RUN echo "*** Fetching TasmoBackup ${VERSION} ***" && \
     "https://github.com/danmed/TasmoBackupV1/archive/refs/tags/${VERSION}.tar.gz" && \
   mkdir -p /app/www && \
   tar -xzf /tmp/tasmobackup.tar.gz -C /app/www --strip-components=1 && \
-  rm -rf /app/www/HA_addon /app/www/install.sh /app/www/docker-compose.yml /app/www/tests /app/www/.git* && \
+  rm -rf /app/www/install.sh /app/www/docker-compose.yml /app/www/tests /app/www/.git* && \
   echo "*** Compiling translations and compressing static assets ***" && \
   for po in /app/www/locale/*/LC_MESSAGES/*.po; do msgfmt -o "${po%.po}.mo" "$po"; done && \
   find /app/www/resources -maxdepth 1 \( -name '*.js' -o -name '*.css' \) -exec gzip -k -9 {} \; && \
