@@ -2,3 +2,6 @@
 
 tcp:
   - port: '80'
+http:
+  - port: '80'
+    path: /install.php

@@ -1,80 +1,21 @@
 #!/usr/bin/env bash
+set -euo pipefail
 
+mkdir -p /config/www
+mkdir -p /gallery/galleries /gallery/upload || echo "/gallery is not writable for UID $(id -u), so photos cannot be uploaded" >&2
 
-# make our folders
-mkdir -p \
-    /config/www \
-    /config/www/local/config \
-    /config/gallery/upload \
-    /config/gallery/galleries
-
-if [[ -w /app/www/public ]]; then
-    # Migrate old data
-    if [[ -f /gallery/index.php ]]; then
-        echo "*******************************************************************************"
-        echo ""
-        echo "Migrating old install..."
-        mv /gallery/_data/ /config/www/_data
-        mv /gallery/language/ /config/www/language
-        mv /gallery/plugins/ /config/www/plugins
-        mv /gallery/themes/ /config/www/themes
-        mv /gallery/local/ /config/www/local
-        mv /gallery/template-extension/ /config/www/template-extension
-        rm /gallery/index.php
-        rm /config/www/gallery
-        sed -i "s|root /config/www/gallery;|root /app/www/public;|" /config/nginx/site-confs/default.conf
-        echo "Migration completed."
-        echo ""
-        echo "You can now safely delete everything in /gallery *except* for the upload and"
-        echo "galleries directories. If your photos are stored elsewhere you can ignore this."
-        echo ""
-        echo "*******************************************************************************"
-    fi
-
-    shopt -s globstar dotglob
-
-    symlinks=(
-        /app/www/public/upload
-        /app/www/public/galleries
-    )
-
-    for i in "${symlinks[@]}"; do
-        if [[ -d /gallery/"$(basename "$i")" && ! -L "$i" ]]; then
-            rm -rf "$i"
-        fi
-        if [[ -d /gallery/"$(basename "$i")" && ! -L "$i" ]]; then
-            ln -s /gallery/"$(basename "$i")" "$i"
-        fi
-    done
-
-    symlinks=(
-        /app/www/public/language
-        /app/www/public/plugins
-        /app/www/public/local
-        /app/www/public/themes
-        /app/www/public/_data
-        /app/www/public/template-extension
-    )
-
-    for i in "${symlinks[@]}"; do
-        if [[ -d /config/www/"$(basename "$i")" && ! -L "$i" ]]; then
-            rm -rf "$i"
-        fi
-        if [[ ! -d /config/www/"$(basename "$i")" && ! -L "$i" ]]; then
-            mv "$i" /config/www/
-        fi
-        if [[ -d /config/www/"$(basename "$i")" && ! -L "$i" ]]; then
-            ln -s /config/www/"$(basename "$i")" "$i"
-        fi
-    done
-
-    shopt -u globstar dotglob
+# The image links these folders to /config/www. The bundled files are copied on the first start and
+# after an update of Piwigo. Files that are not part of Piwigo are left alone.
+version="$(sed -n "s/^define('PHPWG_VERSION', '\(.*\)');.*/\1/p" /app/www/public/include/constants.php)"
+stamp=/config/www/.bundled-version
+if [[ ! -f "${stamp}" || "$(cat "${stamp}")" != "${version}" ]]; then
+    echo "Copying the bundled files of Piwigo ${version} to /config/www"
+    cp -r /app/defaults/. /config/www/
+    echo "${version}" > "${stamp}"
 fi
 
-# copy config
-if [[ ! -f "/config/www/local/config/config.inc.php" ]]; then
-    cp /app/www/public/include/config_default.inc.php /config/www/local/config/config.inc.php
-fi
+# Piwigo sends requests to itself, for example after an upload, so one worker would wait forever
+export PHP_CLI_SERVER_WORKERS="${PHP_CLI_SERVER_WORKERS:-4}"
 
 cd /app/www/public
 exec php -S 0.0.0.0:80
