@@ -2,9 +2,11 @@
 
 tcp:
   - port: '8080'
+http:
+  - port: '8080'
+    path: /
 filePaths:
   - /app/observium/discovery.php
   - /app/observium/html/index.php
   - /usr/share/licenses/observium/LICENSE.COMMUNITY
   - /start.sh
-  # No http probe: without a database the index page returns an error. The DB-gated path is run by hand (plan section 11).

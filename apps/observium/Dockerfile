@@ -7,7 +7,6 @@ ARG VERSION
 ARG TARGETARCH
 USER root
 
-# Apt packages are not version-pinned to the app; the app version is pinned by OBSERVIUM_SHA256.
 # UNVERIFIED: package names for ubuntu 26.04 (php8.5, php-apcu) and whether the base already ships any of them.
 RUN \
   echo "**** install runtime packages ****" && \
@@ -38,12 +37,11 @@ RUN \
   echo "**** fetch and verify observium ****" && \
   curl -fsSL -o \
     /tmp/observium.tar.gz \
-    "https://www.observium.org/observium-community-latest.tar.gz" && \
+    "https://www.observium.org/observium-community-${VERSION}.tar.gz" && \
   mkdir -p /app && \
   tar xzf \
     /tmp/observium.tar.gz -C \
     /app && \
-  # UNVERIFIED: exact format of the VERSION file; check on first build.
   grep -q "${VERSION}" /app/observium/VERSION && \
   echo "**** license files ****" && \
   mkdir -p /usr/share/licenses/observium && \
