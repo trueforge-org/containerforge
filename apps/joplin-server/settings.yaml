@@ -6,12 +6,14 @@ ports:
     protocol: tcp
     required: false
 env:
-  # UNVERIFIED: database (DB_CLIENT, POSTGRES_*) and mail (MAILER_*) variables are not listed until read from the server source.
   - name: APP_PORT
     default: "22300"
     required: false
   - name: NODE_ENV
     default: "production"
+    required: false
+  - name: SQLITE_DATABASE
+    default: "/config/db.sqlite"
     required: false
   - name: TZ
     default: "Etc/UTC"
@@ -19,5 +21,4 @@ env:
 volumes:
   - path: /config
     required: true
-opt_dependencies:
-  - name: postgresql
+dependencies: []
