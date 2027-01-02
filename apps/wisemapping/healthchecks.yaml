@@ -5,6 +5,8 @@ tcp:
 http:
   - port: '8080'
     path: /health
+  - port: '8080'
+    path: /api/restful/app/config
 filePaths:
   - /app/wisemapping-api.jar
   - /app/www/index.html

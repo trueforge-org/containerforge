@@ -2,7 +2,7 @@
 # Source tarballs are fetched with ADD and unpacked with tar, since ADD does not extract remote archives.
 
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:92fe2349794eaa4294c8e76c0c95177953828857ded84a37d6a3bdf703cd618e AS backend-build
-ARG BACKEND_REF
+ARG VERSION
 ARG TARGETARCH
 USER root
 ENV HOME=/tmp
@@ -17,8 +17,8 @@ RUN case "${TARGETARCH}" in amd64) JARCH=x64 ;; arm64) JARCH=aarch64 ;; *) echo 
     && rm /tmp/jdk.tar.gz
 ENV JAVA_HOME=/opt/java/openjdk
 ENV PATH=/opt/java/openjdk/bin:$PATH
-# BACKEND_REF is a develop commit; it does not map to a 6.x tag (UNVERIFIED which commit matches 6.0.11)
-ADD https://github.com/wisemapping/wisemapping-open-source/archive/${BACKEND_REF}.tar.gz /tmp/backend.tar.gz
+# Upstream tags the backend and the frontend with the same version
+ADD https://github.com/wisemapping/wisemapping-open-source/archive/refs/tags/${VERSION}.tar.gz /tmp/backend.tar.gz
 RUN mkdir -p /build/backend \
     && tar -xzf /tmp/backend.tar.gz -C /build/backend --strip-components=1 \
     && rm /tmp/backend.tar.gz
@@ -64,6 +64,7 @@ RUN case "${TARGETARCH}" in amd64) JARCH=x64 ;; arm64) JARCH=aarch64 ;; *) echo 
 ENV JAVA_HOME=/opt/java/openjdk
 ENV PATH=/opt/java/openjdk/bin:$PATH
 COPY --from=backend-build /build/backend/wise-api/target/wisemapping-api.jar /app/wisemapping-api.jar
+COPY --from=backend-build /build/backend/distribution/app-postgresql/app.yml /app/config/postgresql.yml
 COPY --from=frontend-build /build/frontend/packages/webapp/dist/ /app/www/
 COPY --from=backend-build /build/backend/LICENSE.md /usr/share/licenses/wisemapping/LICENSE.md
 # The app directory is read-only at runtime
