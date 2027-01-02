@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=domoticz/domoticz versioning=loose
-  default = "2026.4"
+  default = "2027.1"
 }
 
 // UNVERIFIED: GPL-3.0-only vs GPL-3.0-or-later depends on the source headers. Confirm before merge.
