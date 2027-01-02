@@ -21,18 +21,15 @@ RUN echo "*** Installing WeKan ${VERSION} bundle ***" && \
   curl -fsSL -O "https://github.com/wekan/wekan/releases/download/v${VERSION}/wekan-${VERSION}-${WEKAN_ARCH}.zip.sha256sum" && \
   sha256sum -c "wekan-${VERSION}-${WEKAN_ARCH}.zip.sha256sum" && \
   unzip -q "wekan-${VERSION}-${WEKAN_ARCH}.zip" -d /tmp/wekan/unpacked && \
-  cp -a /tmp/wekan/unpacked/bundle /build && \
+  cp -a "$(find /tmp/wekan/unpacked -maxdepth 2 -type d -name bundle -print -quit)" /build && \
   ln -sf /build/node /usr/local/bin/node
 
-# UNVERIFIED: the entrypoint and helper files come from the source tree at the tag (upstream copies them from releases/).
-# UNVERIFIED: exact paths of recovery-bridge.mjs and db-ready.mjs in the tree.
+# The entrypoint and its helpers come from the source tree at the tag. Every .mjs is copied, so new helpers are included.
 RUN echo "*** Installing WeKan entrypoint files ***" && \
   mkdir -p /tmp/wekan-src && \
   curl -fsSL "https://github.com/wekan/wekan/archive/refs/tags/v${VERSION}.tar.gz" \
     | tar xz -C /tmp/wekan-src --strip-components=1 && \
-  install -m 0644 /tmp/wekan-src/releases/ferretdb/wekan-entrypoint.mjs /build/wekan-entrypoint.mjs && \
-  install -m 0644 /tmp/wekan-src/releases/ferretdb/recovery-bridge.mjs /build/recovery-bridge.mjs && \
-  install -m 0644 /tmp/wekan-src/releases/ferretdb/db-ready.mjs /build/db-ready.mjs && \
+  install -m 0644 /tmp/wekan-src/releases/ferretdb/*.mjs /build/ && \
   install -D -m 0644 /tmp/wekan-src/LICENSE /usr/share/licenses/wekan/LICENSE && \
   chown -R apps:apps /build && chmod -R 755 /build && \
   rm -rf /tmp/*
