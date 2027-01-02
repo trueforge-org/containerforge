@@ -5,7 +5,6 @@ variable "APP" {
 }
 
 variable "VERSION" {
-  // UNVERIFIED: no renovate datasource tracks Observium CE (unversioned "latest" tarball). Needs a maintainer-added customDatasource; otherwise bump by hand and update OBSERVIUM_SHA256 in the Dockerfile.
   // renovate: datasource=custom.observium depName=observium-community versioning=loose
   default = "26.1"
 }
