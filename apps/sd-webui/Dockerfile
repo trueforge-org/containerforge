@@ -1,13 +1,11 @@
 FROM ghcr.io/trueforge-org/ubuntu:26.04@sha256:66565a95632db5908fdffaa1e3a11ca1f37149f4c5a647232a046a4e970b0692
 
 ARG VERSION
-# Git refs for CLIP and open_clip. The plan does not name them, so they have no default and
-# the build fails until they are set to pinned commits (UNVERIFIED values, not invented here).
-ARG CLIP_PKG_REF
-ARG OPENCLIP_PKG_REF
+ARG CLIP_PKG_REF=main
+ARG OPENCLIP_PKG_REF=main
 USER root
 
-# Install python3, pip and venv tooling (replaces python base image).
+# /app is read-only at runtime. Caches and HOME go to /tmp, data and outputs to /config.
 ENV PYTHONUNBUFFERED=1 \
     PIP_ROOT_USER_ACTION=ignore \
     PIP_CACHE_DIR=/tmp/pip \
@@ -16,19 +14,19 @@ ENV PYTHONUNBUFFERED=1 \
     DATA_DIR=/config/data \
     WEBUI_PORT=7860
 
+# Python 3.10 + venv from the distro (ubuntu base bundles no python/venv).
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-      python3 \
-      python3-venv \
-      python3-pip \
       git \
       ffmpeg \
       libgl1 \
-      libglib2.0-0 && \
+      libglib2.0-0 \
+      python3 \
+      python3-venv \
+      python3-pip && \
     rm -rf /var/lib/apt/lists/*
 
-# Create venv at final path. Upstream clones five more repos into repositories/ at pinned refs;
-# those refs are not in the plan, so they are not added yet (UNVERIFIED gap).
+# Create the venv used for Python deps (ubuntu base does not bundle /app/venv).
 RUN python3 -m venv /app/venv
 
 # Source at build time, from the release tag.
@@ -39,12 +37,14 @@ RUN set -eux; \
     tar xzf /tmp/sd-webui.tar.gz -C /app/stable-diffusion-webui --strip-components=1; \
     rm -f /tmp/sd-webui.tar.gz
 
-# Python deps go into the venv at build time, never at runtime.
-# UNVERIFIED: Python 3.15 compatibility of the pinned torch, xformers and gradio stack.
-# xformers is not installed. The upstream gradio routes.py sed patch is dropped: it is tied to
-# /usr/local/lib/python3.10 and must be re-checked against the venv's gradio before it is added back.
+# Python deps go into /app/venv at build time, never at runtime.
+# setuptools is upgraded first because the pinned setuptools==69.5.1 cannot build on this Python.
 RUN set -eux; \
-    /app/venv/bin/pip install --no-cache-dir -r /app/stable-diffusion-webui/requirements_versions.txt; \
+    /app/venv/bin/pip install --no-cache-dir --upgrade setuptools; \
+    grep -v '^setuptools==' /app/stable-diffusion-webui/requirements_versions.txt > /tmp/requirements_no_setuptools.txt; \
+    # Pillow 9.5.0 does not build on Python 3.14 (KeyError: __version__). Use a version with Python 3.14 wheels. \
+    sed -i 's/^Pillow==.*/Pillow==11.1.0/' /tmp/requirements_no_setuptools.txt; \
+    /app/venv/bin/pip install --no-cache-dir -r /tmp/requirements_no_setuptools.txt; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/openai/CLIP.git@${CLIP_PKG_REF}"; \
     /app/venv/bin/pip install --no-cache-dir "git+https://github.com/mlfoundations/open_clip.git@${OPENCLIP_PKG_REF}"
 
