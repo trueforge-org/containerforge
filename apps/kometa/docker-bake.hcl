@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Kometa-Team/Kometa
-  default = "2.5.5"
+  default = "3.0.0"
 }
 
 variable "LICENSE" {
