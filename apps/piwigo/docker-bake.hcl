@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=Piwigo/Piwigo versioning=loose
-  default = "16.5.0"
+  default = "17.0.0"
 }
 
 variable "LICENSE" {
