@@ -6,7 +6,7 @@ variable "APP" {
 
 variable "VERSION" {
   // renovate: datasource=github-releases depName=ClickHouse/ClickHouse versioning=loose extractVersion=^v(?<version>[0-9.]+)-stable$
-  default = "26.12.14.7"
+  default = "26.12.15.4"
 }
 
 variable "LICENSE" {
