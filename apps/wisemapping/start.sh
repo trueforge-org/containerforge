@@ -1,34 +1,19 @@
 #!/bin/sh
 set -eu
 
-mkdir -p /config /tmp/nginx /tmp/wisemapping
+mkdir -p /config /tmp/nginx
 
-# Spring placeholders read the database settings from the environment, so the
-# password never lands in a file or the process list.
+# The PostgreSQL settings are upstream's own file for this version. Spring reads the connection
+# from the environment, so the password never lands in a file or the process list.
+DB_CONFIG=""
 if [ -n "${WISEMAPPING_DB_URL:-}" ]; then
-  cat > /tmp/wisemapping/application.yml <<'EOF'
-spring:
-  datasource:
-    url: ${WISEMAPPING_DB_URL}
-    username: ${WISEMAPPING_DB_USER:wisemapping}
-    password: ${WISEMAPPING_DB_PASSWORD}
-    driver-class-name: org.postgresql.Driver
-    hikari:
-      data-source-properties:
-        prepareThreshold: 0
-  sql:
-    init:
-      mode: always
-      platform: postgresql
-      schema-locations: classpath:schema-postgresql.sql
-      data-locations: classpath:data-postgresql.sql
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-EOF
+  DB_CONFIG="file:/app/config/postgresql.yml,"
+  export SPRING_DATASOURCE_URL="${WISEMAPPING_DB_URL}"
+  export SPRING_DATASOURCE_USERNAME="${WISEMAPPING_DB_USER:-wisemapping}"
+  export SPRING_DATASOURCE_PASSWORD="${WISEMAPPING_DB_PASSWORD:-}"
+  # Flyway owns the schema. Upstream's PostgreSQL file also lets Hibernate compare the column types,
+  # and that check rejects the CHAR columns that upstream's own migrations create.
+  export SPRING_JPA_HIBERNATE_DDL_AUTO="${SPRING_JPA_HIBERNATE_DDL_AUTO:-none}"
 else
   echo "WISEMAPPING_DB_URL not set, using embedded in-memory HSQLDB (data is lost on restart)" >&2
 fi
@@ -40,5 +25,5 @@ nginx -c /etc/nginx/nginx.conf -g 'daemon off;' &
 # shellcheck disable=SC2086
 exec java -XX:-UseBASE64Intrinsics ${JAVA_OPTS:-} \
   -Dserver.port=8081 \
-  -Dspring.config.additional-location=optional:file:/tmp/wisemapping/,optional:file:/config/ \
+  -Dspring.config.additional-location="${DB_CONFIG}optional:file:/config/" \
   -jar /app/wisemapping-api.jar

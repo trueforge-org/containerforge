@@ -9,11 +9,6 @@ variable "VERSION" {
   default = "7.0.0"
 }
 
-variable "BACKEND_REF" {
-  // Pinned develop commit of wisemapping-open-source (no 6.x tags exist); bump manually. UNVERIFIED mapping to VERSION
-  default = "5099d14e6290138a97f599079eaf42daa2d2ad3c"
-}
-
 variable "LICENSE" {
   default = "LicenseRef-WiseMapping-WPL-1.0"
 }
@@ -30,7 +25,6 @@ target "image" {
   inherits = ["docker-metadata-action"]
   args = {
     VERSION = "${VERSION}"
-    BACKEND_REF = "${BACKEND_REF}"
   }
   labels = {
     "org.opencontainers.image.source" = "${SOURCE}"
