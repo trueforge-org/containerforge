@@ -8,7 +8,10 @@ ARG VERSION
 USER root
 
 # do not set CI=true: upstream skips install and build when CI is true
-ENV NEXT_TELEMETRY_DISABLED=1
+# pnpm rejects packages published less than 24h ago, which fails builds of fresh upstream releases.
+# The frozen lockfile still pins every version and hash.
+ENV NEXT_TELEMETRY_DISABLED=1 \
+    PNPM_CONFIG_MINIMUM_RELEASE_AGE=0
 
 RUN \
   echo "**** fetch source ****" && \
